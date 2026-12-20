@@ -1,0 +1,72 @@
+flashcards:
+  - id: fc-mat-operations-gauss
+    type: methode
+    recto: "Quelles sont les trois opérations élémentaires licites sur les lignes dans la méthode du pivot de Gauss ?"
+    verso: |
+      1. Échanger deux lignes : $L_i \leftrightarrow L_j$.
+      2. Multiplier une ligne par un réel **non nul** : $L_i \leftarrow \lambda L_i$ ($\lambda \neq 0$).
+      3. Ajouter à une ligne un multiple d'une **autre** ligne : $L_i \leftarrow L_i + \lambda L_j$ ($i \neq j$).
+      Elles conservent exactement l'ensemble des solutions.
+  - id: fc-mat-systeme-homogene
+    type: definition
+    recto: "Qu'est-ce qu'un système linéaire homogène, et quelle propriété de stabilité vérifie son ensemble de solutions ?"
+    verso: |
+      C'est un système à second membre nul : $AX = 0$.
+      Il admet toujours au moins la solution nulle $X = 0$. De plus, si $X_1$ et $X_2$ sont solutions, alors pour tous $\lambda, \mu \in \R$, $\lambda X_1 + \mu X_2$ est encore solution.
+  - id: fc-mat-cramer
+    type: definition
+    recto: "Qu'est-ce qu'un système de Cramer ?"
+    verso: |
+      C'est un système linéaire carré ($n$ équations, $n$ inconnues) qui admet une **unique solution**. Matriciellement, $AX = Y$ avec $A \in \mathcal{M}_n(\R)$ inversible, et l'unique solution est $X = A^{-1}Y$.
+  - id: fc-mat-produit-formule
+    type: formule
+    recto: "Condition d'existence et formule du coefficient $(i, j)$ du produit matriciel $AB$."
+    verso: |
+      Si $A \in \mathcal{M}_{n,p}(\R)$ et $B \in \mathcal{M}_{p,q}(\R)$ (nombre de colonnes de $A$ = nombre de lignes de $B$), alors $AB \in \mathcal{M}_{n,q}(\R)$ et :
+      $$(AB)_{i,j} = \sum_{k=1}^{p} a_{i,k}\,b_{k,j}.$$
+  - id: fc-mat-non-commutativite
+    type: hypotheses
+    recto: "Citer deux propriétés des réels qui sont **fausses** en général pour les matrices carrées."
+    verso: |
+      1. Le produit n'est pas commutatif : en général $AB \neq BA$, donc $(A+B)^2 = A^2 + AB + BA + B^2$.
+      2. Un produit peut être nul sans qu'aucun facteur ne soit nul : $AB = 0_n$ n'implique pas $A = 0_n$ ou $B = 0_n$.
+  - id: fc-mat-transposee-produit
+    type: formule
+    recto: "Que vaut la transposée d'un produit ${}^t(AB)$ ?"
+    verso: |
+      Pour $A \in \mathcal{M}_{n,p}(\R)$ et $B \in \mathcal{M}_{p,q}(\R)$ :
+      $${}^t(AB) = {}^t B\,{}^t A.$$
+      Attention : l'ordre des facteurs s'inverse !
+  - id: fc-mat-symetrique
+    type: definition
+    recto: "Comment caractérise-t-on une matrice symétrique à l'aide de la transposée ?"
+    verso: |
+      Une matrice **carrée** $A \in \mathcal{M}_n(\R)$ est symétrique si et seulement si ${}^t A = A$, c'est-à-dire $a_{i,j} = a_{j,i}$ pour tous $i, j \in \llbracket 1, n \rrbracket$.
+  - id: fc-mat-inversible-carre
+    type: hypotheses
+    recto: "Pour une matrice **carrée** $A \\in \\mathcal{M}_n(\\R)$, suffit-il de vérifier $AB = I_n$ pour prouver que $A$ est inversible ?"
+    verso: |
+      **Oui** (résultat admis au programme) : pour $A, B \in \mathcal{M}_n(\R)$, $AB = I_n \iff BA = I_n \iff A$ est inversible et $A^{-1} = B$. Attention : cela est faux pour des matrices rectangulaires.
+  - id: fc-mat-inverse-produit
+    type: formule
+    recto: "Si $A, B \\in \\mathcal{M}_n(\\R)$ sont inversibles, que vaut $(AB)^{-1}$ ?"
+    verso: |
+      $AB$ est inversible et $(AB)^{-1} = B^{-1}A^{-1}$ (ordre inversé). En revanche, $(A+B)^{-1}$ n'est en général pas égal à $A^{-1}+B^{-1}$ et peut même ne pas exister.
+  - id: fc-mat-triangulaire-inversible
+    type: hypotheses
+    recto: "Condition nécessaire et suffisante pour qu'une matrice triangulaire (ou diagonale) soit inversible."
+    verso: |
+      Une matrice triangulaire (supérieure ou inférieure) $T \in \mathcal{M}_n(\R)$ est inversible **si et seulement si** tous ses coefficients diagonaux $t_{i,i}$ sont **non nuls**.
+  - id: fc-mat-det-2x2
+    type: formule
+    recto: "Condition d'inversibilité et formule de l'inverse de $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$."
+    verso: |
+      $A$ est inversible si et seulement si $\det(A) = ad - bc \neq 0$, et dans ce cas :
+      $$A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
+  - id: fc-mat-polynome-annulateur
+    type: methode
+    recto: "Comment inverser une matrice $A$ qui vérifie $A^2 - 3A + 2I_n = 0_n$ ?"
+    verso: |
+      On isole $I_n$ et on factorise par $A$ :
+      $$A(3I_n - A) = 2I_n \implies A \cdot \frac{1}{2}(3I_n - A) = I_n.$$
+      Comme $A$ est carrée, $A$ est inversible et $A^{-1} = \frac{1}{2}(3I_n - A)$.

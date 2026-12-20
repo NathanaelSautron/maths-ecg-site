@@ -1,0 +1,53 @@
+pont:
+  titre: Réplication d'actifs, tableau de Léontief et systèmes linéaires
+  sections:
+    - titre: "Mini-cas : réplication d'un call et prix sans arbitrage"
+      contenu: |
+        Reprenons le marché à une période et deux états : $S_0 = 100$ €, $S_u = 120$ €, $S_d = 80$ €, taux sans risque $r = 5\,\%$, call de prix d'exercice $K = 100$ € de flux futur $Y = \begin{pmatrix} 20 \\ 0 \end{pmatrix}$.
+
+        Le portefeuille composé de $\alpha$ euros placés sans risque et $\beta$ actions vaut $\alpha(1+r) + \beta S_u$ en hausse et $\alpha(1+r) + \beta S_d$ en baisse. L'égalité des flux dans chaque état est le système matriciel $AX = Y$ avec :
+        $$A = \begin{pmatrix} 1{,}05 & 120 \\ 1{,}05 & 80 \end{pmatrix}, \qquad X = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}, \qquad Y = \begin{pmatrix} 20 \\ 0 \end{pmatrix}.$$
+
+        Comme $\det(A) = 1{,}05 \times (80 - 120) = -42 \neq 0$, $A$ est inversible :
+        $$A^{-1} = -\frac{1}{42}\begin{pmatrix} 80 & -120 \\ -1{,}05 & 1{,}05 \end{pmatrix}, \qquad X = A^{-1}Y = \begin{pmatrix} -800/21 \\ 1/2 \end{pmatrix} \approx \begin{pmatrix} -38{,}10 \\ 0{,}5 \end{pmatrix}.$$
+
+        Par absence d'arbitrage, le prix initial du call égale le coût initial du portefeuille réplicant :
+        $$C_0 = \alpha + \beta S_0 = -\frac{800}{21} + 50 = \frac{250}{21} \approx 11{,}90 \text{ euros}.$$
+        Si le call s'échangeait à $13$ €, on le vendrait $13$ €, on achèterait le portefeuille réplicant pour environ $11{,}90$ €, et on encaisserait environ $1{,}10$ € ($\frac{23}{21}$ €) sans aucun risque futur.
+    - titre: Probabilité historique et probabilité risque-neutre
+      horsProgramme: true
+      contenu: |
+        Récrivons le prix initial $C_0 = \begin{pmatrix} 1 & S_0 \end{pmatrix} X = \begin{pmatrix} 1 & S_0 \end{pmatrix} A^{-1} Y$. En notant $\begin{pmatrix} \psi_u & \psi_d \end{pmatrix} = \begin{pmatrix} 1 & S_0 \end{pmatrix} A^{-1}$ le vecteur des **prix d'états**, on obtient pour tout flux $Y = \begin{pmatrix} Y_u \\ Y_d \end{pmatrix}$ :
+        $$C_0 = \psi_u Y_u + \psi_d Y_d = \frac{1}{1+r}\big(q\,Y_u + (1-q)\,Y_d\big), \qquad q = \frac{(1+r)S_0 - S_d}{S_u - S_d}.$$
+
+        Avec nos données : $q = \dfrac{105 - 80}{120 - 80} = \dfrac{25}{40} = 0{,}625$, et $C_0 = \dfrac{0{,}625 \times 20 + 0{,}375 \times 0}{1{,}05} = \dfrac{12{,}5}{1{,}05} = \dfrac{250}{21} \approx 11{,}90$ €.
+
+        Ce nombre $q = 0{,}625$ est la **probabilité risque-neutre** de hausse (comprise entre $0$ et $1$ dès que $S_d < (1+r)S_0 < S_u$, condition d'absence d'arbitrage). Il ne faut surtout pas la confondre avec la **probabilité historique** $p$ (la fréquence réelle de hausse observée sur les marchés) :
+        - la probabilité **historique** $p$ sert à estimer le rendement attendu réel et le risque d'un portefeuille ;
+        - la probabilité **risque-neutre** $q$ n'est pas une prévision : c'est un outil de valorisation purement issu de l'inversion de la matrice $A$ et de l'absence d'arbitrage. C'est le cœur du projet **Option sur arbre binomial**.
+    - titre: "En économie : le tableau entrée-sortie de Léontief"
+      contenu: |
+        Dans une économie à $n$ secteurs (énergie, industrie, services...), chaque secteur consomme une partie de la production des autres pour produire. On note $c_{i,j}$ la valeur de bien $i$ nécessaire pour produire $1$ € de bien $j$ : la matrice $C = (c_{i,j}) \in \mathcal{M}_n(\R)$ est la **matrice des coefficients techniques**.
+
+        Si $X \in \mathcal{M}_{n,1}(\R)$ est le vecteur des productions totales et $D \in \mathcal{M}_{n,1}(\R)$ celui de la demande finale (ménages, État, exportations), l'équilibre ressources-emplois s'écrit :
+        $$X = CX + D \iff (I_n - C)X = D.$$
+
+        Lorsque $I_n - C$ est inversible, la production nécessaire pour satisfaire une demande finale $D$ vaut $X = (I_n - C)^{-1}D$. La matrice $(I_n - C)^{-1}$, appelée **matrice de Léontief**, mesure l'effet multiplicateur complet (direct et indirect) d'un choc de demande finale sur chaque secteur.
+    - titre: "Limites du modèle de réplication matricielle"
+      contenu: |
+        L'inversibilité de $A$ suppose que le marché est **complet** : il existe autant d'actifs non redondants que d'états possibles du monde. Sur un marché réel, les prix varient quasi continûment et subissent des sauts imprévus : un petit nombre d'actifs ne suffit plus à répliquer parfaitement n'importe quel flux.
+
+        Le modèle suppose également :
+        - **aucun coût de transaction**, aucune taxe, et une liquidité parfaite (on peut acheter $0{,}5$ action sans écart achat-vente) ;
+        - un **taux unique** pour prêter et pour emprunter (en pratique, le taux d'emprunt dépasse le taux de placement) ;
+        - la possibilité de vendre à découvert sans contrainte.
+
+        En pratique, le portefeuille réplicant donne une première approximation et une borne de couverture, mais laisse subsister un risque résiduel.
+    - titre: "Pont vers le machine learning : systèmes surdéterminés et moindres carrés"
+      horsProgramme: true
+      contenu: |
+        En régression linéaire multiple, on observe $n$ individus et $p$ variables explicatives avec $n \gg p$ : le système $AX = Y$ (où $A \in \mathcal{M}_{n,p}(\R)$) a beaucoup plus d'équations que d'inconnues et n'a en général **aucune solution exacte** à cause du bruit dans les données.
+
+        Plutôt que de résoudre $AX = Y$, on cherche le vecteur $X$ qui minimise l'erreur quadratique $\|AX - Y\|^2$. Cela conduit aux **équations normales** :
+        $$({}^t A A) X = {}^t A Y.$$
+        La matrice ${}^t A A \in \mathcal{M}_p(\R)$ est carrée et **symétrique** (car ${}^t({}^t A A) = {}^t A\,{}^t({}^t A) = {}^t A A$). Lorsqu'elle est inversible, l'estimateur des moindres carrés s'écrit $X = ({}^t A A)^{-1}\,{}^t A Y$.

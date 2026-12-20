@@ -1,0 +1,113 @@
+code:
+  - id: py-puissance-matrice
+    langage: python
+    titre: Calculer la puissance n-ième d'une matrice par boucle
+    consigne: |
+      Complète la fonction `puissance_matrice(A, n)` qui renvoie $A^n$ pour une matrice carrée `A` et un entier naturel `n` ($n \geqslant 0$).
+
+      Rappel de syntaxe exigible au programme ECG : utilise `np.shape(A)`, `np.eye(p)` et **`np.dot(M1, M2)`** (plutôt que l'opérateur `@` ou la méthode `M1.dot(M2)`).
+
+      Le script vérifie ensuite que pour $A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, on retrouve $A^n = \begin{pmatrix} 1 & 2n \\ 0 & 1 \end{pmatrix}$, puis calcule la répartition des clients entre deux fonds après $10$ années avec $M = \begin{pmatrix} 0{,}8 & 0{,}3 \\ 0{,}2 & 0{,}7 \end{pmatrix}$.
+    code: |
+      import numpy as np
+
+      def puissance_matrice(A, n):
+          p, q = np.shape(A)
+          res = np.eye(p)
+          # À COMPLÉTER : multiplier n fois res par A à l'aide de np.dot
+          return res
+
+      A = np.array([[1.0, 2.0], [0.0, 1.0]])
+      A5 = puissance_matrice(A, 5)
+      print("A^5 =\n", A5)
+
+      M = np.array([[0.8, 0.3], [0.2, 0.7]])
+      X0 = np.array([200.0, 800.0])
+      X10 = np.dot(puissance_matrice(M, 10), X0)
+      print("Clients à n = 10 :", X10)
+    solution: |
+      import numpy as np
+
+      def puissance_matrice(A, n):
+          p, q = np.shape(A)
+          res = np.eye(p)
+          for k in range(n):
+              res = np.dot(res, A)
+          return res
+
+      A = np.array([[1.0, 2.0], [0.0, 1.0]])
+      A5 = puissance_matrice(A, 5)
+      print("A^5 =\n", A5)
+
+      M = np.array([[0.8, 0.3], [0.2, 0.7]])
+      X0 = np.array([200.0, 800.0])
+      X10 = np.dot(puissance_matrice(M, 10), X0)
+      print("Clients à n = 10 :", X10)
+    test: |
+      A0 = puissance_matrice(A, 0)
+      assert np.sum(np.abs(A0 - np.eye(2))) < 1e-12, "A^0 doit valoir I_2"
+      attendu_A5 = np.array([[1.0, 10.0], [0.0, 1.0]])
+      assert np.sum(np.abs(A5 - attendu_A5)) < 1e-12, "A^5 doit valoir [[1, 10], [0, 1]]"
+      attendu_X10 = np.array([600.0 - 400.0 / (2**10), 400.0 + 400.0 / (2**10)])
+      assert np.sum(np.abs(X10 - attendu_X10)) < 1e-9, "X10 ne correspond pas à la formule théorique"
+
+  - id: py-replication-2x2
+    langage: python
+    titre: Réplication d'un call 2 × 2 par inversion matricielle
+    consigne: |
+      Complète `replique_call(S0, Su, Sd, r, K)` pour :
+      1. construire la matrice $A = \begin{pmatrix} 1+r & S_u \\ 1+r & S_d \end{pmatrix}$ et le vecteur $Y = \begin{pmatrix} \max(0, S_u - K) \\ \max(0, S_d - K) \end{pmatrix}$ ;
+      2. calculer le déterminant `det = a*d - b*c` et la matrice inverse $A^{-1}$ à l'aide de la formule $2 \times 2$ (sans utiliser `np.linalg.inv`, hors annexe S1) ;
+      3. calculer le portefeuille réplicant $X = A^{-1}Y$ avec `np.dot(A_inv, Y)` et le prix initial $C_0 = \alpha + \beta S_0$ ;
+      4. vérifier que `np.dot(A, X)` retrouve bien `Y`.
+    code: |
+      import numpy as np
+
+      def replique_call(S0, Su, Sd, r, K):
+          A = np.array([[1.0 + r, float(Su)], [1.0 + r, float(Sd)]])
+          Yu = max(0.0, Su - K)
+          Yd = max(0.0, Sd - K)
+          Y = np.array([Yu, Yd])
+
+          # À COMPLÉTER : calculer det, A_inv (formule 2x2) et X = A_inv * Y avec np.dot
+          det = 0.0
+          A_inv = np.zeros((2, 2))
+          X = np.zeros(2)
+
+          prix = X[0] + X[1] * S0
+          return A, Y, X, prix
+
+      A, Y, X, prix = replique_call(100, 120, 80, 0.05, 100)
+      verif = np.dot(A, X)
+      print("Portefeuille (alpha, beta) :", X)
+      print("Prix sans arbitrage C0     :", round(prix, 4))
+      print("Vérification A*X vs Y      :", verif, "vs", Y)
+    solution: |
+      import numpy as np
+
+      def replique_call(S0, Su, Sd, r, K):
+          A = np.array([[1.0 + r, float(Su)], [1.0 + r, float(Sd)]])
+          Yu = max(0.0, Su - K)
+          Yd = max(0.0, Sd - K)
+          Y = np.array([Yu, Yd])
+
+          det = A[0, 0] * A[1, 1] - A[0, 1] * A[1, 0]
+          A_inv = (1.0 / det) * np.array([[A[1, 1], -A[0, 1]], [-A[1, 0], A[0, 0]]])
+          X = np.dot(A_inv, Y)
+
+          prix = X[0] + X[1] * S0
+          return A, Y, X, prix
+
+      A, Y, X, prix = replique_call(100, 120, 80, 0.05, 100)
+      verif = np.dot(A, X)
+      print("Portefeuille (alpha, beta) :", X)
+      print("Prix sans arbitrage C0     :", round(prix, 4))
+      print("Vérification A*X vs Y      :", verif, "vs", Y)
+    test: |
+      assert abs(X[1] - 0.5) < 1e-12, "beta doit valoir 0.5"
+      assert abs(X[0] - (-800.0 / 21.0)) < 1e-12, "alpha doit valoir -800/21"
+      assert abs(prix - (250.0 / 21.0)) < 1e-12, "C0 doit valoir 250/21"
+      assert np.sum(np.abs(verif - Y)) < 1e-12, "A*X doit égaler Y"
+      A2, Y2, X2, p2 = replique_call(100, 130, 90, 0.10, 100)
+      assert abs(X2[1] - 0.75) < 1e-12, "pour Su=130, Sd=90, K=100, beta vaut 0.75"
+      assert np.sum(np.abs(np.dot(A2, X2) - Y2)) < 1e-12, "A2*X2 doit égaler Y2"

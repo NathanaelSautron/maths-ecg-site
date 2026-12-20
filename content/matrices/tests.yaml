@@ -1,0 +1,158 @@
+entree:
+  - id: e-mat-gauss
+    type: numerique
+    enonce: |
+      On considère le système $\begin{cases} 2x + y = 7 \\ x - y = 2 \end{cases}$. Que vaut $x$ ?
+    reponse: 3
+    tolerance: 0
+    explication: "En additionnant les deux équations : $3x = 9$, donc $x = 3$ (et $y = 1$)."
+    etape: systemes-gauss
+  - id: e-mat-produit
+    type: numerique
+    enonce: |
+      Soient $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ et $B = \begin{pmatrix} 0 & 1 \\ 2 & -1 \end{pmatrix}$. Que vaut le coefficient $(1, 2)$ du produit $AB$ ?
+    reponse: -1
+    tolerance: 0
+    explication: "1re ligne de $A$ multipliée par 2e colonne de $B$ : $(AB)_{1,2} = 1 \\times 1 + 2 \\times (-1) = -1$."
+    etape: operations-produit
+  - id: e-mat-transposee
+    type: vraifaux
+    enonce: "Pour toutes matrices carrées $A, B \\in \\mathcal{M}_n(\\R)$, on a ${}^t(AB) = {}^t A\\,{}^t B$."
+    reponse: false
+    explication: "Faux : l'ordre s'inverse lors de la transposition d'un produit, ${}^t(AB) = {}^t B\\,{}^t A$."
+    etape: operations-produit
+  - id: e-mat-det
+    type: numerique
+    enonce: |
+      Que vaut le déterminant de la matrice $A = \begin{pmatrix} 4 & 3 \\ 2 & 5 \end{pmatrix}$ ?
+    reponse: 14
+    tolerance: 0
+    explication: "$\\det(A) = 4 \\times 5 - 3 \\times 2 = 20 - 6 = 14$."
+    etape: determinant-2x2
+  - id: e-mat-diagonale
+    type: vraifaux
+    enonce: |
+      La matrice diagonale $D = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}$ est inversible.
+    reponse: false
+    explication: "Faux : une matrice triangulaire (ou diagonale) est inversible si et seulement si tous ses coefficients diagonaux sont non nuls. Ici $d_{2,2} = 0$."
+    etape: methodes-inversion
+
+sortie:
+  - id: s-mat-gauss-1
+    type: qcm
+    enonce: |
+      Combien de solutions admet le système $\begin{cases} x + y = 2 \\ 2x + 2y = 5 \end{cases}$ dans $\R^2$ ?
+    choix:
+      - "Aucune solution"
+      - "Une unique solution"
+      - "Deux solutions"
+      - "Une infinité de solutions"
+    reponses: [0]
+    explication: "En faisant $L_2 \\leftarrow L_2 - 2L_1$, on obtient $0 = 1$, équation impossible : le système n'admet aucune solution."
+    etape: systemes-gauss
+  - id: s-mat-gauss-2
+    type: vraifaux
+    enonce: "Si $X_1$ et $X_2$ sont deux solutions d'un système linéaire homogène $AX = 0$, alors $3X_1 - 2X_2$ est aussi solution de $AX = 0$."
+    reponse: true
+    explication: "Vrai : $A(3X_1 - 2X_2) = 3AX_1 - 2AX_2 = 0 - 0 = 0$. L'ensemble des solutions d'un système homogène est stable par combinaison linéaire."
+    etape: systemes-gauss
+  - id: s-mat-vocab-1
+    type: qcm
+    enonce: "Soient $A \\in \\mathcal{M}_{3,4}(\\R)$ et $B \\in \\mathcal{M}_{4,2}(\\R)$. Quelles expressions matricielles sont bien définies ? (plusieurs réponses possibles)"
+    choix:
+      - "$AB$"
+      - "$BA$"
+      - "$A + B$"
+      - "${}^t B\\,{}^t A$"
+    reponses: [0, 3]
+    explication: "$A$ est $(3,4)$ et $B$ est $(4,2)$, donc $AB$ est définie de taille $(3,2)$, et ${}^t B\\,{}^t A = {}^t(AB)$ est $(2,4) \\times (4,3) \\to (2,3)$. Ni $BA$ ni $A+B$ n'ont des tailles compatibles."
+    etape: matrices-vocabulaire
+  - id: s-mat-vocab-2
+    type: numerique
+    enonce: |
+      La matrice $S = \begin{pmatrix} 1 & 2 & -1 \\ 2 & 5 & 3 \\ -1 & x & 4 \end{pmatrix}$ est symétrique. Que vaut $x$ ?
+    reponse: 3
+    tolerance: 0
+    explication: "Une matrice symétrique vérifie ${}^t S = S$, soit $s_{3,2} = s_{2,3} = 3$."
+    etape: matrices-vocabulaire
+  - id: s-mat-prod-1
+    type: numerique
+    enonce: |
+      Soient $A = \begin{pmatrix} 2 & -1 \\ 0 & 3 \end{pmatrix}$ et $B = \begin{pmatrix} 1 & 4 \\ 2 & -1 \end{pmatrix}$. Que vaut le coefficient $(1, 2)$ de $AB$ ?
+    reponse: 9
+    tolerance: 0
+    explication: "1re ligne de $A$ par 2e colonne de $B$ : $(AB)_{1,2} = 2 \\times 4 + (-1) \\times (-1) = 8 + 1 = 9$."
+    etape: operations-produit
+  - id: s-mat-prod-2
+    type: vraifaux
+    enonce: "Pour toutes matrices carrées $A, B \\in \\mathcal{M}_n(\\R)$, on a $(A + B)^2 = A^2 + 2AB + B^2$."
+    reponse: false
+    explication: "Faux en général : $(A+B)^2 = A^2 + AB + BA + B^2$. L'égalité $A^2 + 2AB + B^2$ n'est vraie que si $A$ et $B$ commutent ($AB = BA$)."
+    etape: operations-produit
+  - id: s-mat-puiss-1
+    type: numerique
+    enonce: |
+      Soit $D = \begin{pmatrix} 2 & 0 \\ 0 & -1 \end{pmatrix}$. Que vaut la somme des coefficients diagonaux de $D^3$ ?
+    reponse: 7
+    tolerance: 0
+    explication: "$D$ est diagonale donc $D^3 = \\begin{pmatrix} 2^3 & 0 \\\\ 0 & (-1)^3 \\end{pmatrix} = \\begin{pmatrix} 8 & 0 \\\\ 0 & -1 \\end{pmatrix}$, et $8 + (-1) = 7$."
+    etape: puissances-suites
+  - id: s-mat-puiss-2
+    type: numerique
+    enonce: |
+      Soit $J = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$. On sait que $J^n = 2^{n-1} J$ pour tout $n \geqslant 1$. Que vaut le coefficient $(1, 1)$ de $J^4$ ?
+    reponse: 8
+    tolerance: 0
+    explication: "Pour $n = 4$, $J^4 = 2^3 J = 8 J$, donc tous ses coefficients valent $8$ (et non $1^4 = 1$)."
+    etape: puissances-suites
+  - id: s-mat-inv-1
+    type: qcm
+    enonce: "Soient $A, B \\in \\mathcal{M}_n(\\R)$ deux matrices inversibles. Quelles affirmations sont vraies ? (plusieurs réponses possibles)"
+    choix:
+      - "$(AB)^{-1} = B^{-1}A^{-1}$"
+      - "$(AB)^{-1} = A^{-1}B^{-1}$"
+      - "Pour tout $Y \\in \\mathcal{M}_{n,1}(\\R)$, le système $AX = Y$ admet une unique solution"
+      - "$A + B$ est toujours inversible"
+    reponses: [0, 2]
+    explication: "L'inverse d'un produit inverse l'ordre : $(AB)^{-1} = B^{-1}A^{-1}$. Si $A$ est inversible, $AX = Y \\iff X = A^{-1}Y$ (unique solution). En revanche $A + B$ peut être non inversible (ex. $B = -A$)."
+    etape: ecriture-inversibilite
+  - id: s-mat-inv-2
+    type: vraifaux
+    enonce: "Si deux matrices carrées $A, B \\in \\mathcal{M}_n(\\R)$ vérifient $AB = I_n$, alors $A$ est inversible et $BA = I_n$."
+    reponse: true
+    explication: "Vrai : pour une matrice carrée, un inverse à droite (ou à gauche) est automatiquement l'inverse bilatéral (propriété admise au programme)."
+    etape: ecriture-inversibilite
+  - id: s-mat-meth-1
+    type: qcm
+    enonce: "Une matrice carrée $A \\in \\mathcal{M}_n(\\R)$ vérifie $A^2 + 2A - 3I_n = 0_n$. Que vaut $A^{-1}$ ?"
+    choix:
+      - "$\\frac{1}{3}(A + 2I_n)$"
+      - "$\\frac{1}{3}(2I_n - A)$"
+      - "$\\frac{1}{2}(3I_n - A)$"
+      - "$A$ n'est pas inversible"
+    reponses: [0]
+    explication: "$A^2 + 2A = 3I_n \\iff A \\cdot \\frac{1}{3}(A + 2I_n) = I_n$. Comme $A$ est carrée, $A$ est inversible et $A^{-1} = \\frac{1}{3}(A + 2I_n)$."
+    etape: methodes-inversion
+  - id: s-mat-meth-2
+    type: numerique
+    enonce: |
+      Soit la matrice triangulaire supérieure $T = \begin{pmatrix} 2 & 5 & -1 \\ 0 & m - 3 & 4 \\ 0 & 0 & -1 \end{pmatrix}$. Pour quelle unique valeur réelle de $m$ la matrice $T$ n'est-elle **pas** inversible ?
+    reponse: 3
+    tolerance: 0
+    explication: "Une matrice triangulaire est inversible si et seulement si tous ses coefficients diagonaux sont non nuls. Ici $2 \\neq 0$ et $-1 \\neq 0$, donc $T$ n'est pas inversible si et seulement si $m - 3 = 0$, soit $m = 3$."
+    etape: methodes-inversion
+  - id: s-mat-det-1
+    type: numerique
+    enonce: |
+      Soit $A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}$. Que vaut le coefficient $(2, 1)$ de $A^{-1}$ ?
+    reponse: -1
+    tolerance: 0
+    explication: "$\\det(A) = 2 \\times 3 - 5 \\times 1 = 1 \\neq 0$, donc $A^{-1} = \\begin{pmatrix} 3 & -5 \\\\ -1 & 2 \\end{pmatrix}$ et $(A^{-1})_{2,1} = -1$."
+    etape: determinant-2x2
+  - id: s-mat-det-2
+    type: numerique
+    enonce: "Dans un marché à 2 états ($r = 10\\,\\%$, $S_u = 130$ €, $S_d = 90$ €), on réplique un call de prix d'exercice $K = 100$ € (flux $Y_u = 30$ €, $Y_d = 0$ €) par un portefeuille $(\\alpha, \\beta)$ vérifiant $AX = Y$. Que vaut $\\beta$, le nombre d'actions ? (valeur décimale)"
+    reponse: 0.75
+    tolerance: 0.001
+    explication: "De $1{,}1\\alpha + 130\\beta = 30$ et $1{,}1\\alpha + 90\\beta = 0$, on soustrait pour obtenir $40\\beta = 30$, soit $\\beta = \\frac{30}{40} = 0{,}75$."
+    etape: determinant-2x2

@@ -1,0 +1,54 @@
+id: matrices
+numero: 5
+titre: Systèmes linéaires et calcul matriciel
+niveau: A
+heures: 2.5
+ect: vu
+prerequis: [raisonnement]
+programme:
+  annee: 1
+  semestres: [1]
+  rubriques:
+    - "Systèmes linéaires : système homogène, système de Cramer, résolution par pivot de Gauss"
+    - "Ensemble des solutions (unique, vide, infini) et stabilité des solutions d'un système homogène"
+    - "Matrices réelles : matrices lignes, colonnes, carrées, triangulaires, diagonales, identité, transposée, symétriques"
+    - "Opérations matricielles : somme, produit par un réel, produit matriciel, transposée d'un produit"
+    - "Puissances d'une matrice carrée par récurrence et suites récurrentes linéaires"
+    - "Écriture matricielle AX = Y d'un système linéaire, matrices inversibles et inverse d'un produit"
+    - "Inversion par le système AX = Y, par un polynôme annulateur et cas d'une matrice triangulaire"
+    - "Déterminant et caractérisation de l'inversibilité d'une matrice 2 × 2"
+manuel: []
+objectif:
+  savoirFaire:
+    - "Résoudre un système linéaire par la méthode du pivot de Gauss et identifier les trois cas : solution unique, aucune solution ou infinité de solutions."
+    - "Effectuer des opérations matricielles (somme, produit, transposée) en respectant les dimensions et la non-commutativité."
+    - "Calculer les puissances $A^n$ d'une matrice carrée par récurrence et les relier à l'étude de suites récurrentes linéaires."
+    - "Déterminer si une matrice carrée est inversible et calculer son inverse par le système $AX = Y$, un polynôme annulateur ou la formule $2 \\times 2$."
+    - "Modéliser un problème de réplication financière ou un tableau entrée-sortie de Léontief sous forme $AX = Y$ et le résoudre en Python avec `numpy`."
+finance:
+  titre: Répliquer un call dans un marché à deux états
+  probleme: |
+    Dans un marché à une période et deux états (hausse ou baisse), deux actifs s'échangent aujourd'hui :
+    - une action cotée $S_0 = 100$ €, qui vaudra $S_u = 120$ € en cas de hausse et $S_d = 80$ € en cas de baisse ;
+    - un placement sans risque au taux $r = 5\,\%$ : $1$ € placé aujourd'hui rapporte $1{,}05$ € dans les deux états.
+
+    On considère un **call européen** de prix d'exercice $K = 100$ € sur cette action. Son flux à l'échéance vaut $Y_u = \max(0, 120 - 100) = 20$ € en hausse et $Y_d = \max(0, 80 - 100) = 0$ € en baisse.
+
+    Peut-on composer aujourd'hui un portefeuille de $\alpha$ euros placés sans risque et $\beta$ actions dont la valeur future reproduit exactement $(20, 0)$ dans les deux états ? Si oui, quel doit être le prix initial du call en l'absence d'arbitrage ?
+  resolution: |
+    La condition de réplication dans les deux états s'écrit sous forme matricielle $AX = Y$ :
+    $$\begin{pmatrix} 1{,}05 & 120 \\ 1{,}05 & 80 \end{pmatrix} \begin{pmatrix} \alpha \\ \beta \end{pmatrix} = \begin{pmatrix} 20 \\ 0 \end{pmatrix}.$$
+
+    Le déterminant de $A$ vaut $\det(A) = 1{,}05 \times 80 - 120 \times 1{,}05 = 1{,}05 \times (-40) = -42 \neq 0$, donc $A$ est inversible et le portefeuille réplicant est unique :
+    $$\beta = \frac{20 - 0}{120 - 80} = 0{,}5 \text{ action}, \qquad \alpha = \frac{0 - 80 \times 0{,}5}{1{,}05} = -\frac{40}{1{,}05} = -\frac{800}{21} \approx -38{,}10 \text{ euros}.$$
+    On achète $0{,}5$ action et on emprunte environ $38{,}10$ € au taux sans risque.
+
+    En l'absence d'opportunité d'arbitrage, deux portefeuilles qui donnent exactement les mêmes flux futurs dans tous les états doivent avoir le même coût aujourd'hui :
+    $$C_0 = \alpha + \beta S_0 = -\frac{800}{21} + 0{,}5 \times 100 = \frac{250}{21} \approx 11{,}90 \text{ euros}.$$
+
+    Point essentiel : ce prix ne dépend **pas** de la probabilité historique de hausse de l'action. Il repose sur un modèle idéalisé (marché complet à deux états, absence de frais de transaction, même taux pour prêter et emprunter).
+projetsDebloques: [p2-binomial]
+visualisations:
+  - id: replication-matrice
+    titre: Réplication d'un call dans un marché à 2 états
+    description: "Modifie $S_u$, $S_d$ et le prix d'exercice $K$ : observe $\\det(A)$, le portefeuille réplicant $(\\alpha, \\beta)$ et le prix sans arbitrage."

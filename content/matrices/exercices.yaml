@@ -1,0 +1,322 @@
+exercices:
+  - id: ex-gauss-trois-cas
+    palier: 1
+    titre: Pivot de Gauss et discussion selon un paramètre
+    minutes: 15
+    etapes: [systemes-gauss, ecriture-inversibilite]
+    enonce: |
+      Résoudre par la méthode du pivot de Gauss les deux systèmes linéaires suivants d'inconnues $(x, y, z) \in \R^3$ :
+
+      1. $(S_1) \quad \begin{cases} x - y + 2z = -1 \\ 2x + y + z = 4 \\ -x + 2y + z = -1 \end{cases}$
+      2. $(S_2) \quad \begin{cases} x + y + z = 2 \\ x + 2y + 3z = 5 \\ 2x + 3y + 4z = m \end{cases}$ où $m \in \R$ est un paramètre. On discutera selon les valeurs de $m$ l'existence et le nombre de solutions.
+    indices:
+      - "Pour $(S_1)$, élimine $x$ dans $L_2$ et $L_3$ avec $L_2 \\leftarrow L_2 - 2L_1$ et $L_3 \\leftarrow L_3 + L_1$."
+      - "Pour $(S_2)$, après élimination de $x$, compare les deux nouvelles lignes $L_2$ et $L_3$ : leurs membres de gauche sont identiques !"
+      - "Dans $(S_2)$, la dernière ligne devient $0 = m - 7$. Si $m = 7$, garde $z$ comme paramètre libre $t \\in \\R$ et exprime $y$ puis $x$ en fonction de $t$."
+    correction: |
+      **1.** On applique des opérations élémentaires sur les lignes de $(S_1)$ (qui conservent l'ensemble des solutions) :
+      $$(S_1) \iff \begin{cases} x - y + 2z = -1 & (L_1) \\ \phantom{x + {}} 3y - 3z = 6 & (L_2 \leftarrow L_2 - 2L_1) \\ \phantom{x + {}} y + 3z = -2 & (L_3 \leftarrow L_3 + L_1) \end{cases}$$
+
+      En divisant $L_2$ par $3$ ($L_2 \leftarrow \frac{1}{3}L_2$), on obtient $y - z = 2$, puis avec $L_3 \leftarrow L_3 - L_2$ :
+      $$(S_1) \iff \begin{cases} x - y + 2z = -1 \\ \phantom{x + {}} y - z = 2 \\ \phantom{x + y + {}} 4z = -4 \end{cases}$$
+
+      Par remontée : $z = -1$, puis $y = 2 + z = 1$, puis $x = -1 + y - 2z = -1 + 1 + 2 = 2$.
+      Vérification dans $(S_1)$ : $2 - 1 - 2 = -1$, $4 + 1 - 1 = 4$, $-2 + 2 - 1 = -1$.
+      $(S_1)$ est un système de Cramer et $\mathcal{S}_1 = \{(2, 1, -1)\}$.
+
+      **2.** Pour $(S_2)$, éliminons $x$ dans $L_2$ et $L_3$ :
+      $$(S_2) \iff \begin{cases} x + y + z = 2 & (L_1) \\ \phantom{x + {}} y + 2z = 3 & (L_2 \leftarrow L_2 - L_1) \\ \phantom{x + {}} y + 2z = m - 4 & (L_3 \leftarrow L_3 - 2L_1) \end{cases}$$
+
+      Avec $L_3 \leftarrow L_3 - L_2$ :
+      $$(S_2) \iff \begin{cases} x + y + z = 2 \\ \phantom{x + {}} y + 2z = 3 \\ \phantom{x + y + {}} 0 = m - 7 \end{cases}$$
+
+      - **Si $m \neq 7$** : la troisième équation $0 = m - 7$ est impossible, donc $(S_2)$ n'admet **aucune solution** : $\mathcal{S}_2 = \emptyset$.
+      - **Si $m = 7$** : la troisième équation est toujours vérifiée ($0 = 0$). L'inconnue $z$ est secondaire (paramètre libre $t \in \R$) :
+        $$z = t, \qquad y = 3 - 2t, \qquad x = 2 - y - z = 2 - (3 - 2t) - t = t - 1.$$
+        Le système admet une **infinité de solutions** :
+        $$\mathcal{S}_2 = \big\{(t - 1,\; 3 - 2t,\; t),\; t \in \R\big\}.$$
+    bareme:
+      - { critere: "Q1 : opérations élémentaires licites et système triangulaire exact", points: 3 }
+      - { critere: "Q1 : solution unique $(2, 1, -1)$ et vérification", points: 2 }
+      - { critere: "Q2 : réduction aboutissant à $0 = m - 7$", points: 2 }
+      - { critere: "Q2 : discussion $m \\neq 7$ ($\\mathcal{S}_2 = \\emptyset$)", points: 1 }
+      - { critere: "Q2 : cas $m = 7$ avec paramétrisation correcte $\\{(t-1, 3-2t, t), t \\in \\R\\}$", points: 2 }
+
+  - id: ex-operations-2x2
+    palier: 1
+    titre: Produit matriciel, transposée et inverse 2 × 2
+    minutes: 12
+    etapes: [matrices-vocabulaire, operations-produit, determinant-2x2]
+    enonce: |
+      On considère les matrices :
+      $$A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 & -2 \\ 0 & 4 \end{pmatrix}, \qquad Y = \begin{pmatrix} 4 \\ 11 \end{pmatrix}.$$
+
+      1. Calculer $AB$ et $BA$. Les matrices $A$ et $B$ commutent-elles ?
+      2. Vérifier sur cet exemple que ${}^t(AB) = {}^t B\,{}^t A$.
+      3. Montrer que $A$ est inversible, calculer $A^{-1}$ et vérifier $A A^{-1} = I_2$.
+      4. En déduire l'unique solution du système $AX = Y$.
+    indices:
+      - "Pour le produit $AB$, combine chaque ligne de $A$ avec chaque colonne de $B$."
+      - "Pour la transposée, échange lignes et colonnes : ${}^t A = \\begin{pmatrix} 2 & 5 \\\\ 1 & 3 \\end{pmatrix}$."
+      - "Utilise $\\det(A) = ad - bc$ puis la formule de l'inverse $2 \\times 2$ et $X = A^{-1}Y$."
+    correction: |
+      **1.** Les matrices $A$ et $B$ sont carrées d'ordre $2$, donc $AB$ et $BA$ sont bien définies dans $\mathcal{M}_2(\R)$ :
+      $$AB = \begin{pmatrix} 2 \times 1 + 1 \times 0 & 2 \times (-2) + 1 \times 4 \\ 5 \times 1 + 3 \times 0 & 5 \times (-2) + 3 \times 4 \end{pmatrix} = \begin{pmatrix} 2 & 0 \\ 5 & 2 \end{pmatrix},$$
+      $$BA = \begin{pmatrix} 1 \times 2 + (-2) \times 5 & 1 \times 1 + (-2) \times 3 \\ 0 \times 2 + 4 \times 5 & 0 \times 1 + 4 \times 3 \end{pmatrix} = \begin{pmatrix} -8 & -5 \\ 20 & 12 \end{pmatrix}.$$
+      Comme $AB \neq BA$, les matrices $A$ et $B$ ne commutent pas.
+
+      **2.** D'une part, ${}^t(AB) = \begin{pmatrix} 2 & 5 \\ 0 & 2 \end{pmatrix}$. D'autre part, ${}^t B = \begin{pmatrix} 1 & 0 \\ -2 & 4 \end{pmatrix}$ et ${}^t A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}$, d'où :
+      $${}^t B\,{}^t A = \begin{pmatrix} 1 \times 2 + 0 \times 1 & 1 \times 5 + 0 \times 3 \\ (-2) \times 2 + 4 \times 1 & (-2) \times 5 + 4 \times 3 \end{pmatrix} = \begin{pmatrix} 2 & 5 \\ 0 & 2 \end{pmatrix} = {}^t(AB).$$
+
+      **3.** On calcule le déterminant de $A$ : $\det(A) = 2 \times 3 - 1 \times 5 = 6 - 5 = 1 \neq 0$. Donc $A$ est inversible et :
+      $$A^{-1} = \frac{1}{1}\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}.$$
+      Contrôle : $A A^{-1} = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix} \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \begin{pmatrix} 6 - 5 & -2 + 2 \\ 15 - 15 & -5 + 6 \end{pmatrix} = I_2$.
+
+      **4.** $A$ étant inversible, $AX = Y \iff X = A^{-1}Y$, soit :
+      $$X = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}\begin{pmatrix} 4 \\ 11 \end{pmatrix} = \begin{pmatrix} 12 - 11 \\ -20 + 22 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}.$$
+      Vérification : $2(1) + 2 = 4$ et $5(1) + 3(2) = 11$.
+    bareme:
+      - { critere: "Q1 : $AB$ et $BA$ exacts, conclusion sur la non-commutativité", points: 3 }
+      - { critere: "Q2 : calcul séparé de ${}^t(AB)$ et ${}^t B\\,{}^t A$ et égalité constatée", points: 2 }
+      - { critere: "Q3 : $\\det(A) = 1 \\neq 0$, formule de $A^{-1}$ et vérification", points: 3 }
+      - { critere: "Q4 : $X = A^{-1}Y = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$", points: 2 }
+
+  - id: ex-polynome-annulateur
+    palier: 2
+    titre: Polynôme annulateur, inverse et puissances d'une matrice 3 × 3
+    minutes: 20
+    etapes: [operations-produit, puissances-suites, methodes-inversion]
+    enonce: |
+      On considère la matrice $A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 1 & 2 \end{pmatrix} \in \mathcal{M}_3(\R)$.
+
+      1. Calculer $A^2$, puis vérifier que $A^2 - 3A + 2I_3 = 0_3$.
+      2. En déduire que $A$ est inversible, exprimer $A^{-1}$ en fonction de $A$ et $I_3$, puis écrire $A^{-1}$ explicitement.
+      3. Démontrer par récurrence que pour tout $n \in \N$ :
+         $$A^n = (2^n - 1)A + (2 - 2^n)I_3.$$
+      4. En déduire l'expression explicite de la matrice $A^n$ pour tout $n \in \N$.
+    indices:
+      - "Question 2 : récris $A^2 - 3A + 2I_3 = 0_3$ sous la forme $A(\\dots) = I_3$."
+      - "Question 3 : pour l'hérédité, calcule $A^{n+1} = A^n A = (2^n - 1)A^2 + (2 - 2^n)A$, puis remplace $A^2$ par $3A - 2I_3$."
+      - "Question 4 : développe $(2^n - 1)A + (2 - 2^n)I_3$ coefficient par coefficient et vérifie ta formule pour $n = 0$, $n = 1$ et $n = 2$."
+    correction: |
+      **1.** On calcule $A^2$ :
+      $$A^2 = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 1 & 2 \end{pmatrix} \begin{pmatrix} 2 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 1 & 2 \end{pmatrix} = \begin{pmatrix} 4 & 3 & 0 \\ 0 & 1 & 0 \\ 0 & 3 & 4 \end{pmatrix}.$$
+      Alors :
+      $$A^2 - 3A + 2I_3 = \begin{pmatrix} 4 & 3 & 0 \\ 0 & 1 & 0 \\ 0 & 3 & 4 \end{pmatrix} - \begin{pmatrix} 6 & 3 & 0 \\ 0 & 3 & 0 \\ 0 & 3 & 6 \end{pmatrix} + \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix} = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = 0_3.$$
+
+      **2.** La relation précédente s'écrit $3A - A^2 = 2I_3$, soit :
+      $$A \cdot \frac{1}{2}(3I_3 - A) = I_3.$$
+      Comme $A$ est une matrice carrée, cette égalité (d'après le résultat admis du cours) assure que $A$ est inversible et :
+      $$A^{-1} = \frac{1}{2}(3I_3 - A) = \frac{1}{2}\begin{pmatrix} 1 & -1 & 0 \\ 0 & 2 & 0 \\ 0 & -1 & 1 \end{pmatrix} = \begin{pmatrix} \frac{1}{2} & -\frac{1}{2} & 0 \\ 0 & 1 & 0 \\ 0 & -\frac{1}{2} & \frac{1}{2} \end{pmatrix}.$$
+
+      **3.** Pour $n \in \N$, notons $\mathcal{P}(n)$ la propriété : « $A^n = (2^n - 1)A + (2 - 2^n)I_3$ ».
+      - *Initialisation* ($n = 0$) : $(2^0 - 1)A + (2 - 2^0)I_3 = 0 \cdot A + 1 \cdot I_3 = I_3 = A^0$, donc $\mathcal{P}(0)$ est vraie.
+      - *Hérédité* : supposons $\mathcal{P}(n)$ vraie pour un entier $n \in \N$ fixé. En multipliant par $A$ et en utilisant $A^2 = 3A - 2I_3$ :
+        $$A^{n+1} = A^n A = (2^n - 1)A^2 + (2 - 2^n)A = (2^n - 1)(3A - 2I_3) + (2 - 2^n)A.$$
+        Regroupons les coefficients de $A$ et de $I_3$ :
+        - coefficient de $A$ : $3(2^n - 1) + (2 - 2^n) = 2 \cdot 2^n - 1 = 2^{n+1} - 1$ ;
+        - coefficient de $I_3$ : $-2(2^n - 1) = 2 - 2^{n+1}$.
+        Donc $A^{n+1} = (2^{n+1} - 1)A + (2 - 2^{n+1})I_3$, ce qui prouve $\mathcal{P}(n+1)$.
+      - *Conclusion* : par principe de récurrence, $\mathcal{P}(n)$ est vraie pour tout $n \in \N$.
+
+      **4.** En explicitant coefficient par coefficient pour tout $n \in \N$ :
+      $$A^n = (2^n - 1)\begin{pmatrix} 2 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 1 & 2 \end{pmatrix} + (2 - 2^n)\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 2^n & 2^n - 1 & 0 \\ 0 & 1 & 0 \\ 0 & 2^n - 1 & 2^n \end{pmatrix}.$$
+      Contrôle : pour $n = 0$, $I_3$ ; pour $n = 1$, $A$ ; pour $n = 2$, $A^2$.
+    bareme:
+      - { critere: "Q1 : $A^2$ correct et vérification de $A^2 - 3A + 2I_3 = 0_3$", points: 3 }
+      - { critere: "Q2 : factorisation $A \\cdot \\frac{1}{2}(3I_3 - A) = I_3$, mention que $A$ est carrée, et $A^{-1}$ explicite", points: 4 }
+      - { critere: "Q3 : récurrence rédigée (initialisation à $n=0$, hérédité avec $A^2 = 3A - 2I_3$, conclusion)", points: 5 }
+      - { critere: "Q4 : expression explicite exacte de $A^n$", points: 3 }
+
+  - id: ex-leontief
+    palier: 2
+    titre: Tableau entrée-sortie de Léontief à deux secteurs
+    minutes: 20
+    etapes: [ecriture-inversibilite, methodes-inversion, determinant-2x2]
+    enonce: |
+      On modélise une économie simplifiée composée de deux secteurs : l'**Énergie** (secteur 1) et l'**Industrie** (secteur 2).
+      - Pour produire $1$ € d'Énergie, il faut consommer $0{,}2$ € d'Énergie et $0{,}1$ € d'Industrie.
+      - Pour produire $1$ € d'Industrie, il faut consommer $0{,}4$ € d'Énergie et $0{,}2$ € d'Industrie.
+
+      La matrice des coefficients techniques est donc $C = \begin{pmatrix} 0{,}2 & 0{,}4 \\ 0{,}1 & 0{,}2 \end{pmatrix}$.
+      On note $X = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}$ le vecteur des productions totales et $D = \begin{pmatrix} 120 \\ 90 \end{pmatrix}$ le vecteur de la demande finale (en millions d'euros).
+
+      1. Expliquer pourquoi l'équilibre entre production totale, consommations intermédiaires et demande finale s'écrit $(I_2 - C)X = D$.
+      2. Montrer que la matrice $I_2 - C$ est inversible et calculer $(I_2 - C)^{-1}$.
+      3. Déterminer la production totale $X$ nécessaire pour satisfaire la demande $D$, puis calculer les consommations intermédiaires $CX$ et vérifier $X - CX = D$.
+      4. La demande finale en Industrie augmente de $12$ M€ (la demande en Énergie restant inchangée). De combien doit augmenter la production de chaque secteur ? Interpréter la deuxième colonne de $(I_2 - C)^{-1}$.
+    indices:
+      - "Question 1 : les consommations intermédiaires totales valent $CX$, et la production totale doit couvrir $CX + D$."
+      - "Question 2 : calcule $I_2 - C = \\begin{pmatrix} 0{,}8 & -0{,}4 \\\\ -0{,}1 & 0{,}8 \\end{pmatrix}$, puis son déterminant et son inverse $2 \\times 2$."
+      - "Question 4 : par linéarité, une variation $\\Delta D = \\begin{pmatrix} 0 \\\\ 12 \\end{pmatrix}$ entraîne une variation $\\Delta X = (I_2 - C)^{-1}\\Delta D$."
+    correction: |
+      **1.** Pour produire $x_1$ M€ d'Énergie et $x_2$ M€ d'Industrie, les consommations intermédiaires valent $0{,}2 x_1 + 0{,}4 x_2$ en Énergie et $0{,}1 x_1 + 0{,}2 x_2$ en Industrie, soit le vecteur $CX$. Pour satisfaire à la fois ces consommations intermédiaires et la demande finale $D$, il faut $X = CX + D$, ce qui équivaut à :
+      $$I_2 X - CX = D \iff (I_2 - C)X = D.$$
+
+      **2.** On calcule :
+      $$I_2 - C = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} - \begin{pmatrix} 0{,}2 & 0{,}4 \\ 0{,}1 & 0{,}2 \end{pmatrix} = \begin{pmatrix} 0{,}8 & -0{,}4 \\ -0{,}1 & 0{,}8 \end{pmatrix}.$$
+      Son déterminant vaut :
+      $$\det(I_2 - C) = 0{,}8 \times 0{,}8 - (-0{,}4) \times (-0{,}1) = 0{,}64 - 0{,}04 = 0{,}6 = \frac{3}{5} \neq 0.$$
+      La matrice $I_2 - C$ est donc inversible et, d'après la formule d'inversion $2 \times 2$ :
+      $$(I_2 - C)^{-1} = \frac{5}{3}\begin{pmatrix} 0{,}8 & 0{,}4 \\ 0{,}1 & 0{,}8 \end{pmatrix} = \begin{pmatrix} \frac{4}{3} & \frac{2}{3} \\ \frac{1}{6} & \frac{4}{3} \end{pmatrix}.$$
+
+      **3.** Comme $I_2 - C$ est inversible, l'unique production totale solution est :
+      $$X = (I_2 - C)^{-1} D = \begin{pmatrix} \frac{4}{3} & \frac{2}{3} \\ \frac{1}{6} & \frac{4}{3} \end{pmatrix} \begin{pmatrix} 120 \\ 90 \end{pmatrix} = \begin{pmatrix} 160 + 60 \\ 20 + 120 \end{pmatrix} = \begin{pmatrix} 220 \\ 140 \end{pmatrix}.$$
+      Il faut produire $220$ M€ d'Énergie et $140$ M€ d'Industrie. Les consommations intermédiaires valent :
+      $$CX = \begin{pmatrix} 0{,}2 & 0{,}4 \\ 0{,}1 & 0{,}2 \end{pmatrix} \begin{pmatrix} 220 \\ 140 \end{pmatrix} = \begin{pmatrix} 44 + 56 \\ 22 + 28 \end{pmatrix} = \begin{pmatrix} 100 \\ 50 \end{pmatrix}.$$
+      On vérifie bien $X - CX = \begin{pmatrix} 220 - 100 \\ 140 - 50 \end{pmatrix} = \begin{pmatrix} 120 \\ 90 \end{pmatrix} = D$.
+
+      **4.** Notons $D' = D + \Delta D$ avec $\Delta D = \begin{pmatrix} 0 \\ 12 \end{pmatrix}$. La nouvelle production vaut $X' = (I_2 - C)^{-1}(D + \Delta D) = X + (I_2 - C)^{-1}\Delta D$, d'où une hausse de production :
+      $$\Delta X = (I_2 - C)^{-1}\begin{pmatrix} 0 \\ 12 \end{pmatrix} = \begin{pmatrix} \frac{2}{3} \times 12 \\ \frac{4}{3} \times 12 \end{pmatrix} = \begin{pmatrix} 8 \\ 16 \end{pmatrix}.$$
+      La production doit augmenter de $8$ M€ en Énergie et de $16$ M€ en Industrie.
+      Interprétation : la deuxième colonne $\begin{pmatrix} \frac{2}{3} \\ \frac{4}{3} \end{pmatrix}$ de $(I_2 - C)^{-1}$ donne le supplément de production de chaque secteur nécessaire pour livrer $1$ € supplémentaire de demande finale en Industrie (effets directs et indirects cumulés : produire plus d'Industrie consomme davantage d'Énergie, qui consomme elle-même davantage d'Industrie, etc.).
+    bareme:
+      - { critere: "Q1 : équation $X = CX + D$ justifiée puis factorisation $(I_2 - C)X = D$", points: 2 }
+      - { critere: "Q2 : $\\det(I_2 - C) = 0{,}6 \\neq 0$ et $(I_2 - C)^{-1}$ exact", points: 4 }
+      - { critere: "Q3 : $X = \\begin{pmatrix} 220 \\\\ 140 \\end{pmatrix}$, $CX = \\begin{pmatrix} 100 \\\\ 50 \\end{pmatrix}$ et vérification", points: 4 }
+      - { critere: "Q4 : $\\Delta X = \\begin{pmatrix} 8 \\\\ 16 \\end{pmatrix}$ et interprétation économique de la 2e colonne", points: 3 }
+
+  - id: ex-replication-suites
+    palier: 3
+    titre: Suites couplées et migration de clients entre deux fonds
+    minutes: 30
+    origine: type concours
+    etapes: [ecriture-inversibilite, puissances-suites, determinant-2x2]
+    enonce: |
+      Deux fonds d'investissement $A$ et $B$ se partagent un marché stable de $1\,000$ clients. Chaque année :
+      - $80\,\%$ des clients de $A$ restent chez $A$ et $20\,\%$ passent chez $B$ ;
+      - $70\,\%$ des clients de $B$ restent chez $B$ et $30\,\%$ passent chez $A$.
+
+      On note $u_n$ et $v_n$ le nombre de clients respectifs des fonds $A$ et $B$ à l'année $n$, avec $u_0 = 200$ et $v_0 = 800$. On pose $X_n = \begin{pmatrix} u_n \\ v_n \end{pmatrix}$.
+
+      1. Déterminer la matrice $M \in \mathcal{M}_2(\R)$ telle que $X_{n+1} = M X_n$ pour tout $n \in \N$. Montrer par récurrence que $X_n = M^n X_0$ pour tout $n \in \N$.
+      2. On donne $P = \begin{pmatrix} 3 & 1 \\ 2 & -1 \end{pmatrix}$ et $D = \begin{pmatrix} 1 & 0 \\ 0 & \frac{1}{2} \end{pmatrix}$.
+         a) Montrer que $P$ est inversible et calculer $P^{-1}$.
+         b) Vérifier que $M = P D P^{-1}$.
+      3. Démontrer par récurrence que pour tout $n \in \N$, $M^n = P D^n P^{-1}$.
+      4. En déduire les expressions explicites de $u_n$ et $v_n$ en fonction de $n$, ainsi que leurs limites quand $n \to +\infty$. Vérifier que $u_n + v_n = 1\,000$ pour tout $n \in \N$.
+      5. *Python.* Écrire une fonction `clients_apres(n)` (sans utiliser la formule explicite de la question 4) qui renvoie le vecteur $X_n$ à l'aide de `numpy` et de la syntaxe `np.dot`.
+    indices:
+      - "Question 1 : traduis l'énoncé en deux équations : $u_{n+1} = 0{,}8 u_n + 0{,}3 v_n$ et $v_{n+1} = 0{,}2 u_n + 0{,}7 v_n$."
+      - "Question 3 : pour l'hérédité, écris $M^{n+1} = M^n M = (P D^n P^{-1})(P D P^{-1})$ et simplifie $P^{-1}P = I_2$ par associativité."
+      - "Question 4 : comme $D$ est diagonale, $D^n = \\begin{pmatrix} 1 & 0 \\\\ 0 & (1/2)^n \\end{pmatrix}$. Calcule d'abord $P^{-1} X_0$, puis $D^n (P^{-1} X_0)$, puis $P\\big(D^n P^{-1} X_0\\big)$ : c'est bien plus rapide que de calculer $M^n$ en entier !"
+    correction: |
+      **1.** D'après l'énoncé, pour tout $n \in \N$ :
+      $$\begin{cases} u_{n+1} = 0{,}8\,u_n + 0{,}3\,v_n \\ v_{n+1} = 0{,}2\,u_n + 0{,}7\,v_n \end{cases} \iff X_{n+1} = M X_n \quad \text{avec} \quad M = \begin{pmatrix} 0{,}8 & 0{,}3 \\ 0{,}2 & 0{,}7 \end{pmatrix}.$$
+
+      Montrons par récurrence que $X_n = M^n X_0$ pour tout $n \in \N$ :
+      - *Initialisation* ($n = 0$) : $M^0 X_0 = I_2 X_0 = X_0$, vrai.
+      - *Hérédité* : si $X_n = M^n X_0$, alors $X_{n+1} = M X_n = M(M^n X_0) = (M M^n) X_0 = M^{n+1} X_0$ (par associativité).
+      - *Conclusion* : pour tout $n \in \N$, $X_n = M^n X_0$.
+
+      **2. a)** On calcule $\det(P) = 3 \times (-1) - 1 \times 2 = -5 \neq 0$. Donc $P$ est inversible et :
+      $$P^{-1} = -\frac{1}{5}\begin{pmatrix} -1 & -1 \\ -2 & 3 \end{pmatrix} = \frac{1}{5}\begin{pmatrix} 1 & 1 \\ 2 & -3 \end{pmatrix}.$$
+
+      **b)** On calcule :
+      $$P D = \begin{pmatrix} 3 & 1 \\ 2 & -1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & \frac{1}{2} \end{pmatrix} = \begin{pmatrix} 3 & \frac{1}{2} \\ 2 & -\frac{1}{2} \end{pmatrix},$$
+      puis :
+      $$P D P^{-1} = \frac{1}{5}\begin{pmatrix} 3 & \frac{1}{2} \\ 2 & -\frac{1}{2} \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 2 & -3 \end{pmatrix} = \frac{1}{5}\begin{pmatrix} 3 + 1 & 3 - \frac{3}{2} \\ 2 - 1 & 2 + \frac{3}{2} \end{pmatrix} = \frac{1}{5}\begin{pmatrix} 4 & \frac{3}{2} \\ 1 & \frac{7}{2} \end{pmatrix} = \begin{pmatrix} 0{,}8 & 0{,}3 \\ 0{,}2 & 0{,}7 \end{pmatrix} = M.$$
+
+      **3.** Montrons par récurrence que $M^n = P D^n P^{-1}$ pour tout $n \in \N$ :
+      - *Initialisation* ($n = 0$) : $P D^0 P^{-1} = P I_2 P^{-1} = P P^{-1} = I_2 = M^0$, vrai.
+      - *Hérédité* : si $M^n = P D^n P^{-1}$, alors par associativité :
+        $$M^{n+1} = M^n M = (P D^n P^{-1})(P D P^{-1}) = P D^n (P^{-1} P) D P^{-1} = P D^n I_2 D P^{-1} = P D^{n+1} P^{-1}.$$
+      - *Conclusion* : pour tout $n \in \N$, $M^n = P D^n P^{-1}$.
+
+      **4.** Comme $D$ est diagonale, $D^n = \begin{pmatrix} 1 & 0 \\ 0 & \left(\frac{1}{2}\right)^n \end{pmatrix}$ pour tout $n \in \N$. Calculons $X_n = P D^n (P^{-1} X_0)$ :
+      $$P^{-1} X_0 = \frac{1}{5}\begin{pmatrix} 1 & 1 \\ 2 & -3 \end{pmatrix}\begin{pmatrix} 200 \\ 800 \end{pmatrix} = \frac{1}{5}\begin{pmatrix} 1\,000 \\ -2\,000 \end{pmatrix} = \begin{pmatrix} 200 \\ -400 \end{pmatrix},$$
+      $$D^n (P^{-1} X_0) = \begin{pmatrix} 200 \\ -400 \left(\frac{1}{2}\right)^n \end{pmatrix},$$
+      $$X_n = \begin{pmatrix} 3 & 1 \\ 2 & -1 \end{pmatrix}\begin{pmatrix} 200 \\ -400 \left(\frac{1}{2}\right)^n \end{pmatrix} = \begin{pmatrix} 600 - 400 \left(\frac{1}{2}\right)^n \\ 400 + 400 \left(\frac{1}{2}\right)^n \end{pmatrix}.$$
+
+      On vérifie que $u_n + v_n = 600 + 400 = 1\,000$ pour tout $n \in \N$ (et $u_0 = 200$, $v_0 = 800$).
+      Comme $\left|\frac{1}{2}\right| < 1$, $\left(\frac{1}{2}\right)^n \xrightarrow[n\to+\infty]{} 0$, donc :
+      $$\lim_{n\to+\infty} u_n = 600 \qquad \text{et} \qquad \lim_{n\to+\infty} v_n = 400.$$
+      À long terme, le fonds $A$ capte $60\,\%$ des clients et le fonds $B$ $40\,\%$. *(Complément 2e année : $M$ est la transposée d'une matrice de transition d'une chaîne de Markov à deux états.)*
+
+      **5.**
+      ```python
+      import numpy as np
+
+      def clients_apres(n):
+          M = np.array([[0.8, 0.3], [0.2, 0.7]])
+          X = np.array([200.0, 800.0])
+          for k in range(n):
+              X = np.dot(M, X)
+          return X
+      ```
+    bareme:
+      - { critere: "Q1 : matrice $M$ exacte et récurrence pour $X_n = M^n X_0$", points: 3 }
+      - { critere: "Q2a : $\\det(P) = -5 \\neq 0$ et $P^{-1}$ exact", points: 3 }
+      - { critere: "Q2b : vérification détaillée de $M = P D P^{-1}$", points: 3 }
+      - { critere: "Q3 : récurrence propre pour $M^n = P D^n P^{-1}$ (dont $n = 0$)", points: 3 }
+      - { critere: "Q4 : expressions de $u_n$ et $v_n$, limites $600$ et $400$, vérification $u_n + v_n = 1\\,000$", points: 5 }
+      - { critere: "Q5 : fonction Python correcte utilisant `np.dot`", points: 3 }
+
+  - id: ex-defi-marche-3-etats
+    palier: 4
+    titre: "Défi : complétude d'un marché à trois états et prix sans arbitrage"
+    minutes: 35
+    origine: type concours
+    etapes: [systemes-gauss, ecriture-inversibilite, methodes-inversion]
+    enonce: |
+      Dans un marché à une période et **trois états** (Crise, Stable, Croissance), trois actifs s'échangent aujourd'hui :
+      - une obligation sans risque (prix initial $1$ €, rendement $r = 5\,\%$) : flux futur $(1{,}05,\; 1{,}05,\; 1{,}05)$ ;
+      - une action $S$ (prix initial $S_0 = 100$ €) : flux futur $(70,\; 105,\; 140)$ ;
+      - un troisième actif $Z$ de flux futur $(0,\; a,\; 20)$, où $a \in \R$ est un paramètre.
+
+      On cherche à répliquer un actif de flux futur $Y = \begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}$ à l'aide d'un portefeuille $X = \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}$ (quantités d'obligation, d'action et d'actif $Z$).
+
+      1. Écrire la matrice $A \in \mathcal{M}_3(\R)$ telle que la condition de réplication s'écrive $AX = Y$.
+      2. Appliquer la méthode du pivot de Gauss au système $AX = Y$ (avec $Y$ quelconque) pour déterminer pour quelles valeurs de $a \in \R$ la matrice $A$ est inversible. Expliquer financièrement pourquoi le marché échoue à être complet pour la valeur critique de $a$.
+      3. On suppose désormais $a = 0$ (l'actif $Z$ est un call de prix d'exercice $K = 120$ € sur l'action $S$).
+         a) Déduire de la question 2 la matrice inverse $A^{-1}$.
+         b) Calculer le portefeuille réplicant $X_{\text{crise}}$ d'une « assurance crise » qui verse $100$ € uniquement en cas de Crise et $0$ € dans les deux autres états ($Y = \begin{pmatrix} 100 \\ 0 \\ 0 \end{pmatrix}$).
+      4. Le prix initial du call $Z$ est $C_0 = 6$ €. En l'absence d'opportunité d'arbitrage, quel doit être le prix initial de l'« assurance crise » ? *(Hors programme ECG : vérifier que les trois prix d'états associés à $(1, 100, C_0)A^{-1}$ sont strictement positifs.)*
+    indices:
+      - "Question 1 : chaque ligne de $A$ correspond à un état (Crise, Stable, Croissance) et chaque colonne à un actif (obligation, action, $Z$)."
+      - "Question 2 : dans $AX = Y$, effectue $L_2 \\leftarrow L_2 - L_1$ et $L_3 \\leftarrow L_3 - L_1$, puis $L_3 \\leftarrow L_3 - 2L_2$. Le pivot de $x_3$ vaut $20 - 2a$."
+      - "Question 3a : remplace $a = 0$ dans le système triangulaire, remonte pour exprimer $x_3$, $x_2$ puis $x_1$ en fonction de $y_1, y_2, y_3$ : les coefficients forment les lignes de $A^{-1}$."
+    correction: |
+      **1.** L'égalité des flux dans chacun des trois états s'écrit $AX = Y$ avec :
+      $$A = \begin{pmatrix} 1{,}05 & 70 & 0 \\ 1{,}05 & 105 & a \\ 1{,}05 & 140 & 20 \end{pmatrix}, \qquad X = \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}, \qquad Y = \begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}.$$
+
+      **2.** Résolvons $AX = Y$ par le pivot de Gauss :
+      $$\begin{cases} 1{,}05 x_1 + 70 x_2 = y_1 & (L_1) \\ 1{,}05 x_1 + 105 x_2 + a x_3 = y_2 & (L_2) \\ 1{,}05 x_1 + 140 x_2 + 20 x_3 = y_3 & (L_3) \end{cases}$$
+      Avec $L_2 \leftarrow L_2 - L_1$ et $L_3 \leftarrow L_3 - L_1$ :
+      $$\iff \begin{cases} 1{,}05 x_1 + 70 x_2 = y_1 \\ 35 x_2 + a x_3 = y_2 - y_1 \\ 70 x_2 + 20 x_3 = y_3 - y_1 \end{cases}$$
+      Avec $L_3 \leftarrow L_3 - 2L_2$ :
+      $$\iff \begin{cases} 1{,}05 x_1 + 70 x_2 = y_1 \\ 35 x_2 + a x_3 = y_2 - y_1 \\ (20 - 2a) x_3 = y_1 - 2y_2 + y_3 \end{cases}$$
+
+      - **Si $a \neq 10$** : les trois pivots $1{,}05$, $35$ et $20 - 2a$ sont non nuls. Pour tout $Y \in \mathcal{M}_{3,1}(\R)$, le système admet une unique solution $X = BY$ : la matrice $A$ est **inversible** (le marché est complet).
+      - **Si $a = 10$** : la dernière ligne devient $0 = y_1 - 2y_2 + y_3$. Pour $Y = (1, 0, 0)$ par exemple, il n'y a aucune solution, donc $A$ n'est **pas inversible**.
+
+      *Interprétation financière* : lorsque $a = 10$, les flux de $Z$ sont $(0, 10, 20) = \frac{2}{7}\big((70, 105, 140) - (70, 70, 70)\big)$ ; l'actif $Z$ est déjà exactement réplicable par l'obligation et l'action. Il est redondant et n'apporte aucun degré de liberté supplémentaire pour couvrir un troisième état.
+
+      **3. a)** Pour $a = 0$, le système triangulaire devient :
+      $$\begin{cases} 1{,}05 x_1 + 70 x_2 = y_1 \\ 35 x_2 = y_2 - y_1 \\ 20 x_3 = y_1 - 2y_2 + y_3 \end{cases}$$
+      En remontant (avec $1{,}05 = \frac{21}{20}$) :
+      - $x_3 = \dfrac{1}{20} y_1 - \dfrac{1}{10} y_2 + \dfrac{1}{20} y_3$ ;
+      - $x_2 = -\dfrac{1}{35} y_1 + \dfrac{1}{35} y_2$ ;
+      - $1{,}05 x_1 = y_1 - 70 x_2 = y_1 - 2(y_2 - y_1) = 3y_1 - 2y_2$, d'où $x_1 = \dfrac{20}{21}(3y_1 - 2y_2) = \dfrac{20}{7} y_1 - \dfrac{40}{21} y_2$.
+
+      On en déduit que $A$ est inversible et :
+      $$A^{-1} = \begin{pmatrix} \frac{20}{7} & -\frac{40}{21} & 0 \\ -\frac{1}{35} & \frac{1}{35} & 0 \\ \frac{1}{20} & -\frac{1}{10} & \frac{1}{20} \end{pmatrix}.$$
+      Contrôle rapide sur la 1re ligne de $A A^{-1}$ : $\frac{21}{20}\cdot\frac{20}{7} + 70\cdot\left(-\frac{1}{35}\right) = 3 - 2 = 1$, $\frac{21}{20}\cdot\left(-\frac{40}{21}\right) + 70\cdot\frac{1}{35} = -2 + 2 = 0$, et $0$.
+
+      **b)** Pour $Y = \begin{pmatrix} 100 \\ 0 \\ 0 \end{pmatrix}$, le portefeuille réplicant est la première colonne de $A^{-1}$ multipliée par $100$ :
+      $$X_{\text{crise}} = A^{-1} Y = \begin{pmatrix} \frac{2\,000}{7} \\ -\frac{20}{7} \\ 5 \end{pmatrix}.$$
+      On place $\frac{2\,000}{7} \approx 285{,}71$ € sans risque, on vend à découvert $\frac{20}{7} \approx 2{,}86$ actions, et on achète $5$ calls.
+
+      **4.** Par absence d'opportunité d'arbitrage, le prix initial de l'assurance crise égale le coût initial du portefeuille réplicant :
+      $$P_{\text{crise}} = 1 \times \frac{2\,000}{7} + 100 \times \left(-\frac{20}{7}\right) + 6 \times 5 = \frac{2\,000 - 2\,000}{7} + 30 = 30 \text{ euros}.$$
+
+      *Vérification des prix d'états (hors programme ECG)* : en posant $P_0 = \begin{pmatrix} 1 & 100 & C_0 \end{pmatrix}$, on obtient :
+      $$\psi = P_0 A^{-1} = \begin{pmatrix} \frac{C_0}{20} & \frac{20}{21} - \frac{C_0}{10} & \frac{C_0}{20} \end{pmatrix}.$$
+      Pour $C_0 = 6$ €, les trois prix d'états valent $\psi = \left(\frac{3}{10},\; \frac{37}{105},\; \frac{3}{10}\right) \approx (0{,}300,\; 0{,}352,\; 0{,}300)$, tous strictement positifs (la condition d'absence d'arbitrage est $0 < C_0 < \frac{200}{21} \approx 9{,}52$ €), et leur somme vaut bien $\frac{20}{21} = \frac{1}{1{,}05}$. En multipliant par $1{,}05$, on obtient les probabilités risque-neutres $(0{,}315,\; 0{,}37,\; 0{,}315)$ : l'assurance crise vaut bien $\frac{0{,}315 \times 100}{1{,}05} = 30$ €.
+    bareme:
+      - { critere: "Q1 : matrice $A$ exacte", points: 2 }
+      - { critere: "Q2 : pivot de Gauss complet aboutissant à $(20 - 2a)x_3 = y_1 - 2y_2 + y_3$", points: 4 }
+      - { critere: "Q2 : condition $a \\neq 10$ et interprétation financière de la redondance à $a = 10$", points: 3 }
+      - { critere: "Q3a : remontée exacte et matrice $A^{-1}$ juste", points: 4 }
+      - { critere: "Q3b : portefeuille $X_{\\text{crise}} = (2000/7, -20/7, 5)$", points: 3 }
+      - { critere: "Q4 : prix sans arbitrage $30$ € (et vérification des prix d'états en bonus)", points: 4 }

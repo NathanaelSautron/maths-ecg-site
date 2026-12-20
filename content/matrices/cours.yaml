@@ -1,0 +1,295 @@
+etapes:
+  - id: systemes-gauss
+    titre: Systèmes linéaires et pivot de Gauss
+    intuition: |
+      Un **système linéaire** rassemble plusieurs équations du premier degré qui doivent être vérifiées en même temps — par exemple les flux futurs d'un portefeuille dans plusieurs scénarios économiques. La méthode du **pivot de Gauss** élimine les inconnues une par une, colonne par colonne, pour obtenir un système triangulaire facile à remonter.
+    exemple: |
+      Résolvons le système $(S)$ d'inconnues $(x, y, z) \in \R^3$ :
+      $$\begin{cases} x + 2y - z = 4 & (L_1) \\ 2x + 5y + z = 13 & (L_2) \\ -x - y + 3z = 0 & (L_3) \end{cases}$$
+
+      On choisit le coefficient $1$ de $x$ dans $L_1$ comme premier pivot, puis on élimine $x$ dans $L_2$ et $L_3$ :
+      - $L_2 \leftarrow L_2 - 2L_1$ donne $y + 3z = 5$ ;
+      - $L_3 \leftarrow L_3 + L_1$ donne $y + 2z = 4$.
+
+      Avec le nouveau pivot $1$ de $y$ dans $L_2$, on effectue $L_3 \leftarrow L_3 - L_2$ :
+      $$\begin{cases} x + 2y - z = 4 \\ \phantom{x + {}} y + 3z = 5 \\ \phantom{x + 2y + {}} -z = -1 \end{cases}$$
+
+      En remontant : $z = 1$, puis $y = 5 - 3 \times 1 = 2$, puis $x = 4 - 2 \times 2 + 1 = 1$. Le système admet une unique solution : $\mathcal{S} = \{(1, 2, 1)\}$.
+    enonce: |
+      Un **système linéaire** de $n$ équations à $p$ inconnues $x_1, \dots, x_p \in \R$ s'écrit :
+      $$\forall i \in \llbracket 1, n \rrbracket, \qquad \sum_{j=1}^{p} a_{i,j}\,x_j = b_i,$$
+      où les $a_{i,j}$ sont les coefficients et les $b_i$ forment le second membre.
+
+      - Le système est **homogène** lorsque $b_1 = \dots = b_n = 0$. Il admet toujours la solution nulle $(0, \dots, 0)$. De plus, **stabilité** : si $X_1$ et $X_2$ sont deux solutions d'un système homogène et $\lambda, \mu \in \R$, alors $\lambda X_1 + \mu X_2$ est encore solution (cette propriété prépare les sous-espaces vectoriels du second semestre).
+      - Un système est dit **de Cramer** s'il a autant d'équations que d'inconnues ($n = p$) et admet une **unique** solution.
+      - **Opérations élémentaires licites** (méthode du pivot de Gauss) : échanger deux lignes ($L_i \leftrightarrow L_j$), multiplier une ligne par un réel non nul ($L_i \leftarrow \lambda L_i$, $\lambda \neq 0$), ajouter à une ligne un multiple d'une autre ligne ($L_i \leftarrow L_i + \lambda L_j$, $i \neq j$). Elles transforment le système en un système **équivalent** (même ensemble de solutions).
+      - **Trois issues possibles** pour tout système linéaire réel : une **solution unique**, **aucune solution** (apparition d'une ligne incompatible $0 = c$ avec $c \neq 0$), ou une **infinité de solutions** (présence d'inconnues secondaires libres, servant de paramètres).
+    piege: |
+      Ne jamais faire $L_i \leftarrow 0 \cdot L_i$ (on perd l'équation), et ne jamais modifier deux lignes en se référant à une ligne qu'on vient d'écraser dans la même étape. Enfin, un système carré ($n$ équations, $n$ inconnues) n'est **pas** toujours de Cramer : si une ligne est combinaison linéaire des autres, il a soit aucune solution, soit une infinité.
+    question:
+      id: q-systemes-gauss
+      type: numerique
+      enonce: |
+        On considère le système triangulaire $\begin{cases} x + y + z = 6 \\ y + 2z = 5 \\ 2z = 2 \end{cases}$. Que vaut $x$ ?
+      reponse: 2
+      tolerance: 0
+      explication: "En remontant : $2z = 2 \\implies z = 1$, puis $y = 5 - 2(1) = 3$, et enfin $x = 6 - 3 - 1 = 2$."
+
+  - id: matrices-vocabulaire
+    titre: Matrices, types usuels et transposition
+    intuition: |
+      Une **matrice** est un tableau rectangulaire de nombres réels qui range ensemble tous les coefficients d'un système, d'un tableau entrée-sortie ou d'un jeu de données financières. La **transposition** échange simplement les lignes et les colonnes.
+    exemple: |
+      La matrice $A = \begin{pmatrix} 1 & -2 & 4 \\ 0 & 3 & 5 \end{pmatrix}$ appartient à $\mathcal{M}_{2,3}(\R)$ ($2$ lignes, $3$ colonnes). Son coefficient $a_{1,3}$ (1re ligne, 3e colonne) vaut $4$. Sa transposée appartient à $\mathcal{M}_{3,2}(\R)$ :
+      $${}^t A = \begin{pmatrix} 1 & 0 \\ -2 & 3 \\ 4 & 5 \end{pmatrix}.$$
+
+      La matrice carrée $S = \begin{pmatrix} 1 & 0{,}6 & -0{,}2 \\ 0{,}6 & 1 & 0{,}4 \\ -0{,}2 & 0{,}4 & 1 \end{pmatrix} \in \mathcal{M}_3(\R)$ vérifie ${}^t S = S$ : elle est **symétrique** (c'est la forme d'une matrice de corrélation entre 3 actifs).
+    enonce: |
+      Soient $n, p \in \N^*$.
+
+      - Une **matrice réelle** de taille $(n, p)$ est un tableau $A = (a_{i,j})_{\substack{1\leqslant i\leqslant n \\ 1\leqslant j\leqslant p}}$ de $n$ lignes et $p$ colonnes à coefficients dans $\R$. Leur ensemble est noté $\mathcal{M}_{n,p}(\R)$. La matrice nulle est notée $0_{n,p}$.
+      - Cas particuliers : **matrice ligne** ($\mathcal{M}_{1,p}(\R)$), **matrice colonne** ($\mathcal{M}_{n,1}(\R)$), **matrice carrée** d'ordre $n$ ($\mathcal{M}_n(\R) = \mathcal{M}_{n,n}(\R)$).
+      - Dans $\mathcal{M}_n(\R)$, les coefficients $a_{1,1}, \dots, a_{n,n}$ forment la **diagonale principale**. Une matrice $A \in \mathcal{M}_n(\R)$ est :
+        - **triangulaire supérieure** si $a_{i,j} = 0$ pour tout $i > j$ ;
+        - **triangulaire inférieure** si $a_{i,j} = 0$ pour tout $i < j$ ;
+        - **diagonale** si $a_{i,j} = 0$ pour tout $i \neq j$ ;
+        - la **matrice identité** $I_n$ si $a_{i,i} = 1$ pour tout $i$ et $a_{i,j} = 0$ pour tout $i \neq j$ (notation de Kronecker $\delta_{i,j}$).
+      - **Transposée** : pour $A = (a_{i,j}) \in \mathcal{M}_{n,p}(\R)$, sa transposée est la matrice ${}^t A \in \mathcal{M}_{p,n}(\R)$ dont le coefficient $(i, j)$ vaut $a_{j,i}$. On a ${}^t({}^t A) = A$, ${}^t(A + B) = {}^t A + {}^t B$ et ${}^t(\lambda A) = \lambda\,{}^t A$.
+      - **Matrice symétrique** : une matrice **carrée** $A \in \mathcal{M}_n(\R)$ est symétrique si et seulement si ${}^t A = A$.
+    piege: |
+      Dans $a_{i,j}$, le premier indice $i$ désigne toujours la **ligne** et le second $j$ la **colonne** (moyen mnémotechnique : « Li-Co »). De plus, une matrice rectangulaire ($n \neq p$) ne peut jamais être symétrique, car $A \in \mathcal{M}_{n,p}(\R)$ et ${}^t A \in \mathcal{M}_{p,n}(\R)$ n'ont même pas la même taille.
+    question:
+      id: q-matrices-vocabulaire
+      type: qcm
+      enonce: |
+        Soit $A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}$. Quelles affirmations sont exactes ? (plusieurs réponses possibles)
+      choix:
+        - "$A \\in \\mathcal{M}_{3,2}(\\R)$"
+        - "${}^t A \\in \\mathcal{M}_{3,2}(\\R)$"
+        - "Le coefficient $(2, 1)$ de ${}^t A$ vaut $2$"
+        - "Le coefficient $(2, 1)$ de ${}^t A$ vaut $4$"
+      reponses: [1, 2]
+      explication: "$A$ a $2$ lignes et $3$ colonnes donc $A \\in \\mathcal{M}_{2,3}(\\R)$ et ${}^t A \\in \\mathcal{M}_{3,2}(\\R)$. Le coefficient $(2, 1)$ de ${}^t A$ vaut $a_{1,2} = 2$."
+
+  - id: operations-produit
+    titre: Somme, produit matriciel et transposée d'un produit
+    intuition: |
+      Additionner deux matrices de même taille ou multiplier une matrice par un réel se fait coefficient par coefficient. Le **produit matriciel** $AB$ est différent : chaque coefficient $(i, j)$ combine la $i$-ième ligne de $A$ avec la $j$-ième colonne de $B$. C'est cette règle précise qui permet d'écrire un système linéaire sous la forme compacte $AX = Y$.
+    exemple: |
+      Avec $A = \begin{pmatrix} 1 & 2 \\ 0 & -1 \end{pmatrix}$ et $B = \begin{pmatrix} 2 & 1 \\ 3 & 0 \end{pmatrix}$ :
+      $$AB = \begin{pmatrix} 1 \times 2 + 2 \times 3 & 1 \times 1 + 2 \times 0 \\ 0 \times 2 + (-1) \times 3 & 0 \times 1 + (-1) \times 0 \end{pmatrix} = \begin{pmatrix} 8 & 1 \\ -3 & 0 \end{pmatrix},$$
+      alors que
+      $$BA = \begin{pmatrix} 2 \times 1 + 1 \times 0 & 2 \times 2 + 1 \times (-1) \\ 3 \times 1 + 0 \times 0 & 3 \times 2 + 0 \times (-1) \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 3 & 6 \end{pmatrix}.$$
+      On observe que $AB \neq BA$ : le produit matriciel n'est **pas commutatif**.
+
+      De plus, avec $C = \begin{pmatrix} 1 & -1 \\ 2 & -2 \end{pmatrix} \neq 0_2$ et $D = \begin{pmatrix} 3 & 1 \\ 3 & 1 \end{pmatrix} \neq 0_2$, on obtient $CD = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix} = 0_2$ !
+    enonce: |
+      - **Somme et produit par un scalaire** : pour $A, B \in \mathcal{M}_{n,p}(\R)$ et $\lambda \in \R$, $(A + B)_{i,j} = a_{i,j} + b_{i,j}$ et $(\lambda A)_{i,j} = \lambda a_{i,j}$.
+      - **Produit matriciel** : pour $A \in \mathcal{M}_{n,p}(\R)$ et $B \in \mathcal{M}_{p,q}(\R)$ (le nombre de colonnes de $A$ doit égaler le nombre de lignes de $B$), le produit $AB \in \mathcal{M}_{n,q}(\R)$ est défini pour tout $(i, j) \in \llbracket 1, n \rrbracket \times \llbracket 1, q \rrbracket$ par :
+        $$(AB)_{i,j} = \sum_{k=1}^{p} a_{i,k}\,b_{k,j}.$$
+      - **Lecture par colonnes** : la $j$-ième colonne de $AB$ est égale au produit $A\,C_j(B)$, où $C_j(B)$ désigne la $j$-ième colonne de $B$.
+      - **Propriétés** (lorsque les tailles sont compatibles) :
+        - associativité : $(AB)C = A(BC)$ ;
+        - distributivité : $A(B + C) = AB + AC$ et $(A + B)C = AC + BC$ ;
+        - compatibilité scalaire : $(\lambda A)B = A(\lambda B) = \lambda(AB)$ ;
+        - élément neutre : pour $A \in \mathcal{M}_{n,p}(\R)$, $I_n A = A$ et $A I_p = A$.
+      - **Transposée d'un produit** : pour $A \in \mathcal{M}_{n,p}(\R)$ et $B \in \mathcal{M}_{p,q}(\R)$ (en particulier pour deux matrices carrées de $\mathcal{M}_n(\R)$) :
+        $${}^t(AB) = {}^t B\,{}^t A.$$
+    piege: |
+      Deux réflexes issus des réels deviennent **faux** avec les matrices :
+      1. $(A + B)^2 = A^2 + AB + BA + B^2$ (et **non** $A^2 + 2AB + B^2$, sauf si $AB = BA$). De même $(A - B)(A + B) = A^2 + AB - BA - B^2$.
+      2. $AB = 0$ n'entraîne **pas** $A = 0$ ou $B = 0$ : on ne peut donc jamais « simplifier par $A$ » dans $AB = AC$ sans savoir que $A$ est inversible.
+      3. Pour la transposée d'un produit, l'ordre s'inverse : ${}^t(AB) = {}^t B\,{}^t A$.
+    question:
+      id: q-operations-produit
+      type: numerique
+      enonce: |
+        Soient $A = \begin{pmatrix} 1 & 3 \\ 2 & -1 \end{pmatrix}$ et $B = \begin{pmatrix} 2 & 0 \\ -1 & 4 \end{pmatrix}$. Que vaut le coefficient $(2, 1)$ du produit $AB$ ?
+      reponse: 5
+      tolerance: 0
+      explication: "On combine la 2e ligne de $A$ avec la 1re colonne de $B$ : $(AB)_{2,1} = 2 \\times 2 + (-1) \\times (-1) = 4 + 1 = 5$."
+
+  - id: puissances-suites
+    titre: Puissances d'une matrice carrée et suites récurrentes
+    intuition: |
+      Multiplier répétitivement un état initial $X_0$ par une matrice de transition $A$ produit la suite $X_1 = A X_0$, $X_2 = A^2 X_0$, ..., $X_n = A^n X_0$. Savoir calculer $A^n$ permet donc de prévoir directement l'état d'un système (clients, parts de marché, encours) au bout de $n$ périodes sans tout recalculer pas à pas.
+    exemple: |
+      Soit $A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$. Calculons les premières puissances :
+      $$A^0 = I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad A^1 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}, \quad A^2 = \begin{pmatrix} 1 & 4 \\ 0 & 1 \end{pmatrix}, \quad A^3 = \begin{pmatrix} 1 & 6 \\ 0 & 1 \end{pmatrix}.$$
+
+      On conjecture que pour tout $n \in \N$, $A^n = \begin{pmatrix} 1 & 2n \\ 0 & 1 \end{pmatrix}$. Démontrons-le par récurrence :
+      - *Initialisation* : pour $n = 0$, $A^0 = I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, vrai.
+      - *Hérédité* : supposons la formule vraie au rang $n \in \N$. Alors :
+        $$A^{n+1} = A^n A = \begin{pmatrix} 1 & 2n \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 2 + 2n \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 2(n+1) \\ 0 & 1 \end{pmatrix}.$$
+      - *Conclusion* : la formule est vraie pour tout $n \in \N$.
+    enonce: |
+      Soit $A \in \mathcal{M}_n(\R)$. On définit les **puissances** $A^k$ pour $k \in \N$ par récurrence :
+      $$A^0 = I_n \qquad \text{et} \qquad \forall k \in \N,\quad A^{k+1} = A^k A = A A^k.$$
+
+      - **Règles de calcul** : pour tous $p, q \in \N$, $A^{p+q} = A^p A^q$ et $(A^p)^q = A^{pq}$.
+      - **Matrice diagonale** : si $D = \mathrm{diag}(d_1, \dots, d_n)$, alors $D^0 = I_n$ et, pour tout $k \in \N^*$, $D^k = \mathrm{diag}(d_1^k, \dots, d_n^k)$ (également valable en $k = 0$ avec la convention $0^0 = 1$).
+      - **Application aux suites récurrentes linéaires** : si une suite de vecteurs colonnes $(X_k)_{k \in \N}$ vérifie $X_{k+1} = A X_k$ pour tout $k \in \N$, alors par récurrence immédiate :
+        $$\forall k \in \N, \qquad X_k = A^k X_0.$$
+      - **Méthode au semestre 1** : on calcule $A^2, A^3$, on conjecture une formule et on la démontre **par récurrence**, ou l'on exploite une relation donnée par l'énoncé (polynôme annulateur, ou écriture $A = P D P^{-1}$ qui donne $A^k = P D^k P^{-1}$ par récurrence). La formule du binôme de Newton pour deux matrices qui commutent n'est pas exigible au premier semestre.
+    piege: |
+      Attention : pour une matrice non diagonale, on n'élève **pas** chaque coefficient à la puissance $n$ ! Avec $J = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, $J^2 = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix} \neq \begin{pmatrix} 1^2 & 1^2 \\ 1^2 & 1^2 \end{pmatrix}$. De même, $(AB)^n \neq A^n B^n$ si $A$ et $B$ ne commutent pas. En Python, `A ** 3` élève coefficient par coefficient et ne calcule **pas** $A^3$.
+    question:
+      id: q-puissances-suites
+      type: numerique
+      enonce: |
+        Soit $A = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}$. En utilisant $A^n = \begin{pmatrix} 1 & 3n \\ 0 & 1 \end{pmatrix}$, que vaut le coefficient $(1, 2)$ de $A^5$ ?
+      reponse: 15
+      tolerance: 0
+      explication: "Pour $n = 5$, $(A^5)_{1,2} = 3 \\times 5 = 15$."
+
+  - id: ecriture-inversibilite
+    titre: "Écriture matricielle $AX = Y$ et matrices inversibles"
+    intuition: |
+      Tout système linéaire se résume en une seule équation matricielle : $AX = Y$. Si la matrice carrée $A$ possède une « matrice inverse » $A^{-1}$ telle que $A^{-1}A = I_n$, alors résoudre le système devient immédiat : on multiplie à gauche par $A^{-1}$ pour obtenir l'unique solution $X = A^{-1}Y$.
+    exemple: |
+      Le système $\begin{cases} 2x + y = 4 \\ 5x + 3y = 11 \end{cases}$ s'écrit $AX = Y$ avec :
+      $$A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}, \qquad X = \begin{pmatrix} x \\ y \end{pmatrix}, \qquad Y = \begin{pmatrix} 4 \\ 11 \end{pmatrix}.$$
+
+      Posons $B = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$. On vérifie :
+      $$AB = \begin{pmatrix} 2 \times 3 + 1 \times (-5) & 2 \times (-1) + 1 \times 2 \\ 5 \times 3 + 3 \times (-5) & 5 \times (-1) + 3 \times 2 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I_2.$$
+      Comme $A$ est carrée, $A$ est inversible, $A^{-1} = B$, et l'unique solution est :
+      $$X = A^{-1}Y = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} \begin{pmatrix} 4 \\ 11 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}.$$
+    enonce: |
+      - **Écriture matricielle** : tout système linéaire de $n$ équations à $p$ inconnues s'écrit $AX = Y$ avec $A \in \mathcal{M}_{n,p}(\R)$, $X \in \mathcal{M}_{p,1}(\R)$ et $Y \in \mathcal{M}_{n,1}(\R)$.
+      - **Définition** : une matrice **carrée** $A \in \mathcal{M}_n(\R)$ est **inversible** s'il existe $B \in \mathcal{M}_n(\R)$ telle que $AB = BA = I_n$. Une telle matrice $B$ est alors unique et notée $A^{-1}$.
+      - **Propriété admise fondamentale** : pour deux matrices **carrées** $A, B \in \mathcal{M}_n(\R)$, un inverse à gauche ou à droite suffit :
+        $$AB = I_n \iff BA = I_n \iff (A \text{ est inversible et } A^{-1} = B).$$
+      - **Lien avec les systèmes** : si $A \in \mathcal{M}_n(\R)$ est inversible, alors pour tout $Y \in \mathcal{M}_{n,1}(\R)$, le système $AX = Y$ est un système de Cramer dont l'**unique solution** est $X = A^{-1}Y$. En particulier, $AX = 0 \iff X = 0$.
+      - **Inverse d'un produit et propriétés** : si $A, B \in \mathcal{M}_n(\R)$ sont inversibles, alors :
+        - $AB$ est inversible et **$(AB)^{-1} = B^{-1}A^{-1}$** ;
+        - $A^{-1}$ est inversible et $(A^{-1})^{-1} = A$ ;
+        - ${}^t A$ est inversible et $({}^t A)^{-1} = {}^t(A^{-1})$ ;
+        - pour tout $k \in \N$, $A^k$ est inversible et $(A^k)^{-1} = (A^{-1})^k$.
+    piege: |
+      L'ordre s'inverse dans $(AB)^{-1} = B^{-1}A^{-1}$ : vérifie toujours $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = A I_n A^{-1} = I_n$.
+      Autre piège classique : en général $(A + B)^{-1} \neq A^{-1} + B^{-1}$. La somme de deux matrices inversibles peut même ne pas être inversible ($I_n + (-I_n) = 0_n$).
+    question:
+      id: q-ecriture-inversibilite
+      type: qcm
+      enonce: "Soient $A, B \\in \\mathcal{M}_n(\\R)$ deux matrices inversibles. Quelles égalités sont toujours vraies ? (plusieurs réponses possibles)"
+      choix:
+        - "$(AB)^{-1} = A^{-1}B^{-1}$"
+        - "$(AB)^{-1} = B^{-1}A^{-1}$"
+        - "$(A + B)^{-1} = A^{-1} + B^{-1}$"
+        - "$({}^t A)^{-1} = {}^t(A^{-1})$"
+      reponses: [1, 3]
+      explication: "L'inverse d'un produit inverse l'ordre : $(AB)^{-1} = B^{-1}A^{-1}$. De plus, ${}^t A \\, {}^t(A^{-1}) = {}^t(A^{-1}A) = {}^t I_n = I_n$, donc $({}^t A)^{-1} = {}^t(A^{-1})$. En revanche, la somme ne passe pas à l'inverse."
+
+  - id: methodes-inversion
+    titre: "Inverser une matrice : système $AX = Y$, polynôme annulateur, triangulaire"
+    intuition: |
+      En pratique, on dispose de trois méthodes efficaces pour prouver qu'une matrice carrée $A$ est inversible et trouver $A^{-1}$ : résoudre le système $AX = Y$ d'inconnue $X$ en fonction de $Y$, exploiter une relation algébrique vérifiée par $A$ (polynôme annulateur), ou inspecter la diagonale si $A$ est triangulaire.
+    exemple: |
+      **Exemple 1 (par le système $AX = Y$).** Soit $A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$. Résolvons $AX = Y$ avec $X = \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}$ et $Y = \begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}$ :
+      $$\begin{cases} x_1 + x_2 = y_1 \\ x_2 + x_3 = y_2 \\ x_1 + x_3 = y_3 \end{cases} \iff \begin{cases} x_1 + x_2 = y_1 \\ x_2 + x_3 = y_2 \\ -x_2 + x_3 = y_3 - y_1 \end{cases} \quad (L_3 \leftarrow L_3 - L_1).$$
+      Avec $L_3 \leftarrow L_3 + L_2$, on obtient $2x_3 = y_2 + y_3 - y_1$, puis en remontant :
+      $$x_3 = \frac{-y_1 + y_2 + y_3}{2}, \qquad x_2 = \frac{y_1 + y_2 - y_3}{2}, \qquad x_1 = \frac{y_1 - y_2 + y_3}{2}.$$
+      Le système admet une unique solution $X = BY$ pour tout $Y$, donc $A$ est inversible et :
+      $$A^{-1} = \frac{1}{2}\begin{pmatrix} 1 & -1 & 1 \\ 1 & 1 & -1 \\ -1 & 1 & 1 \end{pmatrix}.$$
+
+      **Exemple 2 (par polynôme annulateur).** La matrice $M = \begin{pmatrix} 4 & 2 \\ -1 & 1 \end{pmatrix}$ vérifie $M^2 - 5M + 6I_2 = 0_2$. En isolant $I_2$ :
+      $$M(5I_2 - M) = 6I_2 \implies M \cdot \frac{1}{6}(5I_2 - M) = I_2.$$
+      Comme $M$ est carrée, $M$ est inversible et $M^{-1} = \dfrac{1}{6}(5I_2 - M) = \begin{pmatrix} \frac{1}{6} & -\frac{1}{3} \\ \frac{1}{6} & \frac{2}{3} \end{pmatrix}$.
+    enonce: |
+      1. **Inversion par le système $AX = Y$** : on résout $AX = Y$ (pivot de Gauss) pour un second membre quelconque $Y \in \mathcal{M}_{n,1}(\R)$. Si l'on obtient une unique solution $X = BY$ avec $B \in \mathcal{M}_n(\R)$, alors $A$ est inversible et $A^{-1} = B$. S'il existe un $Y$ sans solution, ou un $X \neq 0$ tel que $AX = 0$, alors $A$ n'est pas inversible.
+      2. **Inversion par polynôme annulateur** : si $A \in \mathcal{M}_n(\R)$ vérifie une relation du type $a_d A^d + \dots + a_1 A + a_0 I_n = 0_n$ avec **$a_0 \neq 0$**, on factorise par $A$ :
+         $$A\left(-\frac{1}{a_0}\big(a_d A^{d-1} + \dots + a_1 I_n\big)\right) = I_n.$$
+         Par la propriété admise sur les matrices carrées, $A$ est inversible et la parenthèse est égale à $A^{-1}$.
+      3. **Condition d'inversibilité d'une matrice triangulaire** : une matrice triangulaire supérieure ou inférieure $T \in \mathcal{M}_n(\R)$ est inversible **si et seulement si tous ses coefficients diagonaux sont non nuls** ($\forall i \in \llbracket 1, n \rrbracket,\; t_{i,i} \neq 0$). En particulier, $\mathrm{diag}(d_1, \dots, d_n)$ est inversible si et seulement si aucun $d_i$ n'est nul, et son inverse est $\mathrm{diag}(1/d_1, \dots, 1/d_n)$.
+    piege: |
+      Dans un polynôme annulateur, le terme constant $a_0$ devant $I_n$ doit être **non nul**. Si $A^2 - 3A = 0_n$, on ne peut pas isoler $I_n$ : on a $A(A - 3I_n) = 0_n$, ce qui prouve même que si $A \neq 3I_n$, alors $A$ n'est **pas** inversible (sinon on multiplierait par $A^{-1}$ pour trouver $A = 3I_n$).
+    question:
+      id: q-methodes-inversion
+      type: qcm
+      enonce: "Une matrice carrée $A \\in \\mathcal{M}_n(\\R)$ vérifie $A^2 - 4A + 3I_n = 0_n$. Que vaut $A^{-1}$ ?"
+      choix:
+        - "$\\frac{1}{3}(4I_n - A)$"
+        - "$\\frac{1}{3}(A - 4I_n)$"
+        - "$\\frac{1}{4}(A + 3I_n)$"
+        - "On ne peut pas conclure que $A$ est inversible"
+      reponses: [0]
+      explication: "On récrit $A(4I_n - A) = 3I_n$, soit $A \\cdot \\frac{1}{3}(4I_n - A) = I_n$. Comme $A$ est carrée, $A$ est inversible et $A^{-1} = \\frac{1}{3}(4I_n - A)$."
+
+  - id: determinant-2x2
+    titre: "Déterminant et inverse d'une matrice $2 \\times 2$"
+    intuition: |
+      Pour une matrice $2 \times 2$, un seul nombre — son **déterminant** $ad - bc$ — décide immédiatement si la matrice est inversible et donne son inverse en une ligne. En finance, c'est exactement ce critère qui dit si un marché à deux états permet de répliquer n'importe quel actif dérivé.
+    exemple: |
+      Reprenons la matrice du marché à deux états ($r = 5\,\%$, $S_u = 120$, $S_d = 80$) :
+      $$A = \begin{pmatrix} 1{,}05 & 120 \\ 1{,}05 & 80 \end{pmatrix}.$$
+      Son déterminant vaut $\det(A) = 1{,}05 \times 80 - 120 \times 1{,}05 = -42 \neq 0$. Donc $A$ est inversible et :
+      $$A^{-1} = -\frac{1}{42}\begin{pmatrix} 80 & -120 \\ -1{,}05 & 1{,}05 \end{pmatrix}.$$
+
+      On vérifie : pour $Y = \begin{pmatrix} 20 \\ 0 \end{pmatrix}$, $X = A^{-1}Y = -\frac{1}{42}\begin{pmatrix} 1600 \\ -21 \end{pmatrix} = \begin{pmatrix} -800/21 \\ 1/2 \end{pmatrix}$.
+
+      Si $S_u = S_d$, alors $\det(A) = (1+r)(S_d - S_u) = 0$ : l'action a le même flux que l'obligation (à un facteur près), le marché est dégénéré et on ne peut plus répliquer un call quelconque.
+    enonce: |
+      Soit $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathcal{M}_2(\R)$. On appelle **déterminant** de $A$ le réel :
+      $$\det(A) = ad - bc.$$
+
+      **Théorème.** $A$ est inversible **si et seulement si** $\det(A) = ad - bc \neq 0$. Dans ce cas, son inverse est :
+      $$A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
+
+      *Moyen mnémotechnique* : on échange les deux coefficients diagonaux ($a$ et $d$), on change le signe des deux coefficients hors-diagonale ($b$ et $c$), et on divise par $ad - bc$.
+    piege: |
+      Les deux erreurs classiques : oublier de diviser par $ad - bc$, ou échanger $b$ et $c$ en plus de changer leurs signes. Un contrôle de 5 secondes évite tout drame : calcule le produit $A A^{-1}$ et vérifie que tu obtiens $I_2$.
+    question:
+      id: q-determinant-2x2
+      type: numerique
+      enonce: |
+        Soit $A = \begin{pmatrix} 3 & 2 \\ 4 & 3 \end{pmatrix}$. Que vaut le coefficient $(1, 2)$ de $A^{-1}$ ?
+      reponse: -2
+      tolerance: 0
+      explication: "$\\det(A) = 3 \\times 3 - 2 \\times 4 = 1 \\neq 0$, donc $A^{-1} = \\begin{pmatrix} 3 & -2 \\\\ -4 & 3 \\end{pmatrix}$ et $(A^{-1})_{1,2} = -2$."
+    viz: replication-matrice
+
+methodes:
+  - id: m-gauss
+    si: "On me demande de **résoudre un système linéaire** (avec ou sans paramètre)."
+    alors: |
+      1. J'écris les équations en colonnes alignées par inconnue et je numérote $L_1, L_2, \dots, L_n$.
+      2. Je choisis un pivot non nul dans la 1re colonne (en échangeant deux lignes si nécessaire) et j'annule les coefficients en dessous par des opérations $L_i \leftarrow L_i + \lambda L_1$. Je note chaque opération à droite de la ligne.
+      3. Si un pivot dépend d'un paramètre $m$, je **distingue les cas** (pivot nul vs pivot non nul) avant de diviser par ce pivot.
+      4. Une fois le système échelonné :
+         - une ligne $0 = c$ ($c \neq 0$) donne $\mathcal{S} = \emptyset$ ;
+         - autant de pivots que d'inconnues donne une unique solution par remontée ;
+         - moins de pivots que d'inconnues : je passe les inconnues secondaires en paramètres et j'exprime les inconnues principales en fonction d'elles.
+      5. Je vérifie ma solution en la reportant dans le système initial.
+  - id: m-produit
+    si: "Je dois **calculer un produit matriciel $AB$**."
+    alors: |
+      1. Je vérifie d'abord la compatibilité des tailles : $(n, p) \times (p, q) \to (n, q)$. Si les deux dimensions intérieures diffèrent, le produit n'existe pas.
+      2. Pour chaque coefficient $(i, j)$, je multiplie terme à terme la $i$-ième ligne de $A$ par la $j$-ième colonne de $B$, puis je somme.
+      3. Si $B$ comporte des colonnes particulières (comme un vecteur de base ou une colonne simple), j'utilise $C_j(AB) = A\,C_j(B)$.
+      4. Je ne suppose jamais que $AB = BA$ sans l'avoir vérifié.
+  - id: m-puissances
+    si: "On me demande de **calculer $A^n$** pour tout $n \\in \\N$."
+    alors: |
+      1. Si $A$ est diagonale : $D^n = \mathrm{diag}(d_1^n, \dots, d_p^n)$ directement.
+      2. Si l'énoncé fournit $A = P D P^{-1}$ : je démontre par récurrence que $A^n = P D^n P^{-1}$, puis je fais les produits.
+      3. Si l'énoncé fournit un polynôme annulateur (ex. $A^2 = 3A - 2I$) : j'exprime $A^n = a_n A + b_n I$ par récurrence.
+      4. Sinon, je calcule $A^2, A^3$, je conjecture la formule générale et je la prouve **par récurrence** en pensant au cas $n = 0$ ($A^0 = I_p$).
+    exemple: |
+      Pour $A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $A^2 = \begin{pmatrix} 1 & 4 \\ 0 & 1 \end{pmatrix}$ et $A^3 = \begin{pmatrix} 1 & 6 \\ 0 & 1 \end{pmatrix}$ conduisent à la conjecture $A^n = \begin{pmatrix} 1 & 2n \\ 0 & 1 \end{pmatrix}$, vérifiée à $n = 0$ ($I_2$) puis prouvée par récurrence.
+  - id: m-inverser
+    si: "On me demande de **montrer qu'une matrice carrée $A$ est inversible** et de calculer $A^{-1}$."
+    alors: |
+      Je choisis la voie la plus directe selon la forme de $A$ :
+      - **Taille $2 \times 2$** : je calcule $\det(A) = ad - bc$. S'il est non nul, j'applique $A^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.
+      - **Polynôme annulateur** avec terme constant non nul : j'isole $I_n$, je factorise $A B = I_n$ et je conclus (matrice carrée $\implies A^{-1} = B$).
+      - **Matrice triangulaire** : inversible si et seulement si aucun coefficient diagonal n'est nul ; on obtient $A^{-1}$ en résolvant $AX = Y$ par simple remontée.
+      - **Cas général ($3 \times 3$, etc.)** : je résous le système $AX = Y$ par pivot de Gauss ; si $X = BY$ de façon unique pour tout $Y$, alors $A^{-1} = B$.
+      Dans tous les cas, je contrôle rapidement $A A^{-1} = I_n$.
+  - id: m-python-matrices
+    si: "Je dois **manipuler des matrices en Python** (conforme à l'annexe ECG)."
+    alors: |
+      - Création : `np.array([[1, 2], [3, 4]])`, `np.zeros((n, p))`, `np.ones((n, p))`, `np.eye(n)`.
+      - Dimensions : `n, p = np.shape(A)`.
+      - **Produit matriciel** : j'écris **`np.dot(A, B)`** (syntaxe exigible) et **jamais** `A * B` (qui fait le produit coefficient par coefficient).
+      - **Transposée** : j'écris **`np.transpose(A)`** (syntaxe exigible).
+      - **Puissance matricielle** : j'utilise une boucle `for` partant de `np.eye(n)` avec `np.dot`, jamais `A ** k`.
