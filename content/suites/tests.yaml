@@ -1,0 +1,156 @@
+entree:
+  - id: e-suit-geom
+    type: numerique
+    enonce: "Calcule $\\displaystyle\\sum_{k=0}^{3} 2^k$."
+    reponse: 15
+    tolerance: 0
+    explication: "$\\frac{1 - 2^4}{1 - 2} = 2^4 - 1 = 15$ (soit $1 + 2 + 4 + 8$)."
+    etape: arith-geom
+  - id: e-suit-ag
+    type: numerique
+    enonce: "On pose $u_0 = 10$ et $u_{n+1} = 0{,}5\\,u_n + 3$. Quelle est la limite de $(u_n)$ ?"
+    reponse: 6
+    tolerance: 0
+    explication: "Le point fixe vérifie $\\ell = 0{,}5\\ell + 3 \\iff \\ell = 6$. Comme $|0{,}5| < 1$, $(u_n)$ converge vers $6$."
+    etape: arithmetico-geom
+  - id: e-suit-ordre2
+    type: qcm
+    enonce: "Quelle est l'équation caractéristique associée à $u_{n+2} = 5 u_{n+1} - 6 u_n$ ?"
+    choix:
+      - "$r^2 + 5r - 6 = 0$"
+      - "$r^2 - 5r + 6 = 0$"
+      - "$r^2 - 5r - 6 = 0$"
+      - "$5r^2 - 6r + 1 = 0$"
+    reponses: [1]
+    explication: "On passe tout dans le même membre : $u_{n+2} - 5 u_{n+1} + 6 u_n = 0$, ce qui donne $r^2 - 5r + 6 = 0$ (racines $2$ et $3$)."
+    etape: ordre-2
+  - id: e-suit-tlm
+    type: vraifaux
+    enonce: "Toute suite croissante et majorée par $5$ converge vers $5$."
+    reponse: false
+    explication: "Faux : elle converge vers une limite $\\ell \\leqslant 5$, qui peut être strictement inférieure à $5$ (ex. $u_n = 1 - \\frac1n$ converge vers $1$)."
+    etape: monotone-adjacentes
+  - id: e-suit-croiss
+    type: numerique
+    enonce: "Quelle est la limite de $\\dfrac{n^4}{1{,}1^n}$ quand $n \\to +\\infty$ ?"
+    reponse: 0
+    tolerance: 0
+    explication: "Par croissance comparée, comme $1{,}1 > 1$, la suite géométrique $1{,}1^n$ l'emporte sur $n^4$, donc la limite vaut $0$."
+    etape: croissances-comparees
+
+sortie:
+  - id: s-suit-monotonie
+    type: qcm
+    enonce: "Soit $u_n = \\dfrac{3n + 1}{n + 1}$ pour $n \\in \\N$. Quelle affirmation est vraie ?"
+    choix:
+      - "$(u_n)$ est strictement croissante et majorée par $3$."
+      - "$(u_n)$ est strictement décroissante et minorée par $1$."
+      - "$(u_n)$ n'est pas monotone."
+      - "$(u_n)$ tend vers $+\\infty$."
+    reponses: [0]
+    explication: "$u_{n+1} - u_n = \\dfrac{2}{(n+1)(n+2)} > 0$, et $u_n = 3 - \\dfrac{2}{n+1} < 3$ pour tout $n \\in \\N$."
+    etape: generalites
+  - id: s-suit-geom-somme
+    type: numerique
+    enonce: "Calcule $\\displaystyle\\sum_{k=1}^{5} 2^k$ (attention : la somme commence à $k = 1$)."
+    reponse: 62
+    tolerance: 0
+    explication: "$\\sum_{k=1}^{5} 2^k = 2 \\times \\frac{2^5 - 1}{2 - 1} = 2 \\times 31 = 62$ (ou $2 + 4 + 8 + 16 + 32 = 62$)."
+    etape: arith-geom
+  - id: s-suit-geom-lim
+    type: qcm
+    enonce: "Pour quelles valeurs de $q \\in \\R$ la suite $(q^n)$ converge-t-elle vers $0$ ?"
+    choix:
+      - "$q \\in \\left]-1, 1\\right[$"
+      - "$q \\in [-1, 1]$"
+      - "$q \\in [0, 1]$"
+      - "$q < 1$"
+    reponses: [0]
+    explication: "$q^n \\to 0 \\iff |q| < 1 \\iff q \\in \\left]-1, 1\\right[$. Pour $q = 1$, $q^n = 1 \\to 1$ ; pour $q \\leqslant -1$, $(q^n)$ n'a pas de limite."
+    etape: arith-geom
+  - id: s-suit-ag-terme
+    type: numerique
+    enonce: "Soit $u_0 = 2$ et $u_{n+1} = 0{,}5\\,u_n + 6$. Calcule $u_3$."
+    reponse: 10.75
+    tolerance: 0.001
+    explication: "Point fixe $\\ell = 12$, donc $u_n = 12 - 10 \\times 0{,}5^n$ et $u_3 = 12 - \\frac{10}{8} = 10{,}75$ (directement : $u_1 = 7$, $u_2 = 9{,}5$, $u_3 = 10{,}75$)."
+    etape: arithmetico-geom
+  - id: s-suit-ordre2-dist
+    type: numerique
+    enonce: "On définit $(u_n)$ par $u_0 = 3$, $u_1 = 5$ et $u_{n+2} = 3 u_{n+1} - 2 u_n$. Calcule $u_4$."
+    reponse: 33
+    tolerance: 0
+    explication: "Équation caractéristique $r^2 - 3r + 2 = 0$, racines $1$ et $2$, donc $u_n = \\lambda + \\mu 2^n$. Avec $u_0 = 3$ et $u_1 = 5$, on trouve $\\lambda = 1$ et $\\mu = 2$, d'où $u_4 = 1 + 2 \\times 16 = 33$."
+    etape: ordre-2
+  - id: s-suit-ordre2-double
+    type: qcm
+    enonce: "Quelle est la forme générale des suites vérifiant $u_{n+2} = 6 u_{n+1} - 9 u_n$ ?"
+    choix:
+      - "$u_n = \\lambda\\,3^n + \\mu\\,(-3)^n$"
+      - "$u_n = (\\lambda + \\mu n)\\,3^n$"
+      - "$u_n = \\lambda\\,3^n$"
+      - "$u_n = (\\lambda + \\mu n)\\,(-3)^n$"
+    reponses: [1]
+    explication: "L'équation caractéristique est $r^2 - 6r + 9 = (r - 3)^2 = 0$ : racine double $r_0 = 3$, d'où $u_n = (\\lambda + \\mu n)\\,3^n$."
+    etape: ordre-2
+  - id: s-suit-ordre-strict
+    type: vraifaux
+    enonce: "Si $u_n < v_n$ pour tout $n \\in \\N$, $u_n \\to \\ell$ et $v_n \\to \\ell'$, alors on a nécessairement $\\ell < \\ell'$."
+    reponse: false
+    explication: "Faux : le passage à la limite ne conserve que les inégalités **larges** ($\\ell \\leqslant \\ell'$). Exemple : $0 < \\frac{1}{n+1}$ pour tout $n$, mais les deux limites valent $0$."
+    etape: convergence-outils
+  - id: s-suit-gendarmes
+    type: numerique
+    enonce: "Quelle est la limite de $u_n = \\dfrac{4n + (-1)^n}{2n + 3}$ quand $n \\to +\\infty$ ?"
+    reponse: 2
+    tolerance: 0
+    explication: "Pour tout $n \\in \\N$, $\\dfrac{4n - 1}{2n + 3} \\leqslant u_n \\leqslant \\dfrac{4n + 1}{2n + 3}$. Les deux membres extrêmes tendent vers $\\frac42 = 2$, donc $u_n \\to 2$ par encadrement."
+    etape: convergence-outils
+  - id: s-suit-adjacentes
+    type: qcm
+    enonce: "Quelles conditions caractérisent deux suites **adjacentes** $(a_n)$ et $(b_n)$ ? (plusieurs réponses à cocher)"
+    choix:
+      - "$(a_n)$ est croissante."
+      - "$(b_n)$ est décroissante."
+      - "$(a_n)$ et $(b_n)$ sont toutes les deux positives."
+      - "$\\lim_{n\\to+\\infty}(b_n - a_n) = 0$."
+    reponses: [0, 1, 3]
+    explication: "La positivité n'est pas requise : il faut $(a_n)$ croissante, $(b_n)$ décroissante et $b_n - a_n \\to 0$."
+    etape: monotone-adjacentes
+  - id: s-suit-extraites
+    type: vraifaux
+    enonce: "Si $(u_{2n})$ converge vers $1$ et $(u_{2n+1})$ converge vers $1$, alors $(u_n)$ converge vers $1$."
+    reponse: true
+    explication: "Vrai : si les deux suites extraites des termes pairs et impairs convergent vers la **même** limite $\\ell$, alors la suite $(u_n)$ converge vers $\\ell$."
+    etape: monotone-adjacentes
+  - id: s-suit-croiss-lim
+    type: numerique
+    enonce: "Quelle est la limite de $u_n = \\dfrac{4^n + 10 n^5}{2 \\cdot 4^n - 3^n}$ quand $n \\to +\\infty$ ?"
+    reponse: 0.5
+    tolerance: 0.001
+    explication: "On factorise par $4^n$ : $u_n = \\dfrac{1 + 10 n^5 / 4^n}{2 - (3/4)^n} \\to \\dfrac{1 + 0}{2 - 0} = 0{,}5$ par croissances comparées et limite géométrique."
+    etape: croissances-comparees
+  - id: s-suit-croiss-piege
+    type: qcm
+    enonce: "Quelles suites convergent vers $0$ quand $n \\to +\\infty$ ? (plusieurs réponses possibles)"
+    choix:
+      - "$\\dfrac{(\\ln n)^3}{\\sqrt{n}}$"
+      - "$n^2 \\times (0{,}5)^n$"
+      - "$\\dfrac{n^2}{(0{,}5)^n}$"
+      - "$\\dfrac{2^n}{n^{100}}$"
+    reponses: [0, 1]
+    explication: "$\\frac{(\\ln n)^3}{n^{1/2}} \\to 0$ et $n^2 (0{,}5)^n = \\frac{n^2}{2^n} \\to 0$. En revanche, $\\frac{n^2}{(0{,}5)^n} = n^2 \\cdot 2^n \\to +\\infty$ et $\\frac{2^n}{n^{100}} \\to +\\infty$."
+    etape: croissances-comparees
+  - id: s-suit-iaf
+    type: numerique
+    enonce: "On suppose $I$ stable par $f$, $u_0 \\in I$, $\\ell \\in I$ point fixe de $f$, $|u_0 - \\ell| = 9$ et $|f'(x)| \\leqslant \\frac13$ sur $I$. Quelle majoration de $|u_4 - \\ell|$ donne l'IAF ? (valeur décimale à $10^{-3}$ près)"
+    reponse: 0.1111111111
+    tolerance: 0.001
+    explication: "$|u_4 - \\ell| \\leqslant \\left(\\frac13\\right)^4 \\times 9 = \\frac{9}{81} = \\frac19 \\approx 0{,}111$."
+    etape: iaf-contraction
+  - id: s-suit-point-fixe
+    type: vraifaux
+    enonce: "Si $f$ est croissante sur un intervalle stable $I$ et $u_0 \\in I$, alors la suite définie par $u_{n+1} = f(u_n)$ est toujours croissante *(complément 2e année)*."
+    reponse: false
+    explication: "Faux : la croissance de $f$ entraîne que $(u_n)$ est **monotone**, mais son sens dépend du signe de $u_1 - u_0$. Si $u_1 < u_0$, la suite est décroissante."
+    etape: point-fixe-recurrentes

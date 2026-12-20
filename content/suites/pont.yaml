@@ -1,0 +1,51 @@
+pont:
+  titre: Actualisation, emprunts, rentes et stabilité dynamique
+  sections:
+    - titre: "Capitalisation, actualisation et rentes : la suite géométrique en finance"
+      contenu: |
+        Un euro reçu aujourd'hui vaut davantage qu'un euro reçu dans $n$ années : placé au taux périodique $r > 0$, il devient $(1 + r)^n$ euros (**capitalisation**, suite géométrique de raison $1 + r > 1$).
+
+        Inversement, un flux certain $F_n$ reçu dans $n$ périodes a aujourd'hui une **valeur actuelle** $\dfrac{F_n}{(1 + r)^n}$ (**actualisation**, suite géométrique de raison $q = \dfrac{1}{1+r} \in \left]0, 1\right[$). Pour une **rente constante** versant $C$ euros à la fin de chacune des $N$ périodes :
+        $$V_0 = \sum_{k=1}^{N} \frac{C}{(1 + r)^k} = C\,\frac{1 - (1 + r)^{-N}}{r}.$$
+        Lorsque l'horizon $N$ tend vers $+\infty$, $(1 + r)^{-N} \to 0$ et la valeur converge vers la **perpétuité** :
+        $$V_\infty = \frac{C}{r}.$$
+        C'est le prix théorique d'une rente versant $C$ € chaque année indéfiniment au taux constant $r$.
+    - titre: Emprunt amortissable et structure des remboursements
+      contenu: |
+        Un emprunt amorti par mensualités constantes $m$ vérifie la relation arithmético-géométrique $C_{n+1} = (1 + t)\,C_n - m$. À chaque échéance $n+1$, la mensualité se décompose en :
+        - une part d'**intérêts** $I_{n+1} = t\,C_n$, qui décroît au fil du temps ;
+        - une part d'**amortissement du capital** $A_{n+1} = m - t\,C_n = C_n - C_{n+1}$.
+
+        En soustrayant deux relations successives, on vérifie que $A_{n+1} = (1 + t)\,A_n$ : l'amortissement du capital suit lui-même une **suite géométrique de raison $1 + t$**. Voilà pourquoi, sur un prêt de $20$ ans à $0{,}3\,\%$ par mois, il reste encore $58{,}9\,\%$ du capital à rembourser après $10$ ans.
+    - titre: "Modèle de Gordon-Shapiro : valoriser une action par ses dividendes"
+      horsProgramme: true
+      contenu: |
+        Si une entreprise verse un dividende $D_1$ l'année prochaine, puis fait croître son dividende à un taux annuel constant $g > -1$ ($D_k = D_1(1 + g)^{k-1}$), la valeur actuelle des $N$ premiers dividendes actualisés au taux $r > g$ est une somme géométrique de raison $q = \dfrac{1 + g}{1 + r} \in ]0, 1[$ :
+        $$P_0^{(N)} = \sum_{k=1}^{N} \frac{D_1(1 + g)^{k-1}}{(1 + r)^k} = \frac{D_1}{r - g}\left(1 - \left(\frac{1 + g}{1 + r}\right)^N\right).$$
+        Lorsque $N \to +\infty$, comme $0 < q < 1$, on obtient la **formule de Gordon-Shapiro** :
+        $$P_0 = \frac{D_1}{r - g}.$$
+        Exemple : avec $D_1 = 4$ €, $r = 8\,\%$ et $g = 3\,\%$, $P_0 = \dfrac{4}{0{,}08 - 0{,}03} = 80$ €. Le prix est extrêmement sensible à l'écart $r - g$ : si $g$ passe de $3\,\%$ à $4\,\%$, le prix bondit à $100$ € ($+25\,\%$).
+    - titre: Probabilité historique et taux risque-neutre dans l'actualisation
+      contenu: |
+        Les formules de ce chapitre supposent des flux **certains**, actualisés à un taux $r$. Pour un actif **risqué** (action, obligation d'entreprise), les flux futurs sont aléatoires : deux cadres coexistent en finance.
+
+        - Sous **probabilité historique** (celle du monde réel, estimée sur les données passées), on calcule l'espérance réelle des flux futurs et on les actualise à un taux $r$ intégrant une **prime de risque** (comme dans le modèle de Gordon-Shapiro).
+        - Sous **probabilité risque-neutre** (outil de valorisation sans arbitrage), on modifie les probabilités pour intégrer le prix du risque, puis on actualise au seul **taux sans risque** $r_f$.
+
+        Ne jamais confondre les deux : actualiser des flux espérés historiques au taux sans risque surestime systématiquement la valeur d'un actif risqué.
+    - titre: Limites des modèles à taux et flux constants
+      contenu: |
+        Les modèles de suites géométriques et arithmético-géométriques reposent sur des hypothèses fortes qui échouent souvent sur les marchés réels :
+        - **Courbe des taux plate** : en pratique, le taux d'actualisation dépend de la maturité (un taux à $1$ an diffère d'un taux à $20$ ans).
+        - **Risque de crédit et options cachées** : un emprunteur peut faire défaut ou rembourser par anticipation si les taux baissent (ce qui casse la suite déterministe $C_n$).
+        - **Croissance perpétuelle constante** : dans Gordon-Shapiro, supposer un taux de croissance $g$ constant à l'infini est irréaliste — aucune entreprise ne peut croître plus vite que l'économie indéfiniment.
+    - titre: "Pont vers le machine learning : la descente de gradient est une suite récurrente"
+      horsProgramme: true
+      contenu: |
+        Pour minimiser une fonction de perte quadratique $g(x) = 2x^2 - 12x + 5$ (minimum en $x^* = 3$), l'algorithme de **descente de gradient** à pas constant $\eta > 0$ définit la suite récurrente :
+        $$x_{n+1} = x_n - \eta\,g'(x_n) = x_n - \eta(4x_n - 12) = (1 - 4\eta)\,x_n + 12\eta.$$
+        C'est une **suite arithmético-géométrique** de point fixe $x^* = 3$ et de raison $a = 1 - 4\eta$ ! Elle converge vers $3$ pour tout $x_0$ si et seulement si $|1 - 4\eta| < 1 \iff 0 < \eta < 0{,}5$ :
+        - si $\eta$ est trop petit, $a \approx 1$ et la convergence est très lente ;
+        - si $\eta > 0{,}5$ (et $x_0 \neq 3$), $|a| > 1$ et les itérations **divergent** en oscillant.
+
+        Le théorème sur les suites arithmético-géométriques (et l'IAF pour des pertes plus générales) explique exactement pourquoi le choix du taux d'apprentissage (*learning rate* $\eta$) est critique en machine learning.

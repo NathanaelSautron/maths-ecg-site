@@ -1,0 +1,49 @@
+flashcards:
+  - id: fc-suit-somme-geom
+    type: formule
+    recto: "Que vaut la somme géométrique $\\displaystyle\\sum_{k=0}^{n} q^k$ (et $\\displaystyle\\sum_{k=p}^{n} q^k$) ?"
+    verso: "Si $q \\neq 1$ : $\\displaystyle\\sum_{k=0}^{n} q^k = \\dfrac{1 - q^{n+1}}{1 - q}$, et $\\displaystyle\\sum_{k=p}^{n} q^k = q^p\\,\\dfrac{1 - q^{n-p+1}}{1 - q}$. Si $q = 1$ : elle vaut le nombre de termes ($n+1$, ou $n-p+1$)."
+  - id: fc-suit-limite-geom
+    type: formule
+    recto: "Quelle est la limite de $(q^n)$ selon les valeurs de $q \\in \\R$ ?"
+    verso: "$+\\infty$ si $q > 1$ ; $1$ si $q = 1$ ; $0$ si $|q| < 1$ ; pas de limite si $q \\leqslant -1$."
+  - id: fc-suit-ag-methode
+    type: methode
+    recto: "Comment exprimer une suite arithmético-géométrique $u_{n+1} = a u_n + b$ ($a \\neq 1$) ?"
+    verso: "1. Résoudre le point fixe $\\ell = a\\ell + b$ ($\\ell = \\frac{b}{1-a}$). 2. Poser $v_n = u_n - \\ell$ et montrer $v_{n+1} = a v_n$. 3. En déduire $u_n = \\ell + a^n(u_0 - \\ell)$."
+  - id: fc-suit-ordre2
+    type: formule
+    recto: "Forme générale d'une suite vérifiant $u_{n+2} = a u_{n+1} + b u_n$ ($b \\neq 0$, racines réelles) ?"
+    verso: "Équation caractéristique $r^2 - ar - b = 0$. Si $\\Delta > 0$ (racines $r_1 \\neq r_2$) : $u_n = \\lambda r_1^n + \\mu r_2^n$. Si $\\Delta = 0$ (racine double $r_0$) : $u_n = (\\lambda + \\mu n)\\,r_0^n$."
+  - id: fc-suit-ordre-limite
+    type: hypotheses
+    recto: "Si $u_n < v_n$ pour tout $n$ et que $u_n \\to \\ell$ et $v_n \\to \\ell'$, que conclut-on ?"
+    verso: "$\\ell \\leqslant \\ell'$ (inégalité **large** !). Les inégalités strictes ne se conservent pas au passage à la limite (ex. $0 < \\frac1n$ mais $\\lim \\frac1n = 0$)."
+  - id: fc-suit-encadrement
+    type: hypotheses
+    recto: "Énoncé exact du théorème d'encadrement (des gendarmes)."
+    verso: "Si $v_n \\leqslant u_n \\leqslant w_n$ à partir d'un certain rang et si $(v_n)$ et $(w_n)$ convergent vers une **même** limite finie $\\ell$, alors $(u_n)$ converge et $\\lim u_n = \\ell$."
+  - id: fc-suit-tlm
+    type: formule
+    recto: "Que dit le théorème de la limite monotone ?"
+    verso: "Croissante majorée $\\Rightarrow$ converge ; croissante non majorée $\\Rightarrow$ tend vers $+\\infty$. Décroissante minorée $\\Rightarrow$ converge ; décroissante non minorée $\\Rightarrow$ tend vers $-\\infty$."
+  - id: fc-suit-adjacentes
+    type: definition
+    recto: "Définition et propriété fondamentale de deux suites adjacentes $(a_n)$ et $(b_n)$."
+    verso: "$(a_n)$ croissante, $(b_n)$ décroissante et $b_n - a_n \\to 0$. Elles convergent vers une **même limite** $\\ell$, et pour tout $n$, $a_n \\leqslant \\ell \\leqslant b_n$."
+  - id: fc-suit-extraites
+    type: hypotheses
+    recto: "Critère de convergence utilisant les suites extraites $(u_{2n})$ et $(u_{2n+1})$."
+    verso: "Si $(u_{2n})$ et $(u_{2n+1})$ convergent vers la **même** limite $\\ell$, alors $(u_n)$ converge vers $\\ell$. Si elles ont des limites distinctes, $(u_n)$ diverge."
+  - id: fc-suit-croissances
+    type: formule
+    recto: "Croissances comparées entre $(\\ln n)^b$, $n^a$ et $q^n$ (avec quelles hypothèses ?)."
+    verso: "Pour $a > 0$, $b > 0$ et **$q > 1$** : $\\dfrac{(\\ln n)^b}{n^a} \\to 0$, $\\dfrac{n^a}{q^n} \\to 0$ et $\\dfrac{(\\ln n)^b}{q^n} \\to 0$. Attention : pour $0 < r < 1$, c'est $n^a r^n \\to 0$."
+  - id: fc-suit-iaf
+    type: hypotheses
+    recto: "Hypothèses pour déduire $|u_n - \\ell| \\leqslant k^n |u_0 - \\ell|$ de l'IAF."
+    verso: "1. $I$ intervalle stable par $f$ avec $u_0 \\in I$ (donc $u_n \\in I$). 2. $\\ell \\in I$ point fixe ($f(\\ell) = \\ell$). 3. $f$ dérivable sur $I$ et $|f'| \\leqslant k$ sur $I$ avec **$k < 1$**."
+  - id: fc-suit-point-fixe
+    type: hypotheses
+    recto: "Théorème du point fixe et rôle de la croissance de $f$ pour $u_{n+1} = f(u_n)$ *(complément 2e année)* ?"
+    verso: "Si $(u_n)$ **converge** vers $\\ell$ et $f$ est **continue en $\\ell$**, alors $f(\\ell) = \\ell$. Si $f$ est croissante sur $I$ stable, $(u_n)$ est **monotone** (croissante si $u_1 \\geqslant u_0$, décroissante si $u_1 \\leqslant u_0$)."

@@ -1,0 +1,355 @@
+exercices:
+  - id: ex-suit-epargne
+    palier: 1
+    titre: Capitalisation d'une épargne à versements annuels
+    minutes: 12
+    etapes: [arith-geom, arithmetico-geom]
+    enonce: |
+      Un épargnant ouvre un compte avec un dépôt initial $u_0 = 5\,000$ €, rémunéré à $2\,\%$ par an (intérêts composés). À la fin de chaque année, après versement des intérêts, il ajoute $1\,000$ €. On note $u_n$ le capital (en euros) au bout de $n$ années :
+      $$\forall n \in \N,\qquad u_{n+1} = 1{,}02\,u_n + 1\,000.$$
+
+      1. Déterminer l'unique réel $\ell$ tel que $\ell = 1{,}02\,\ell + 1\,000$.
+      2. Poser $v_n = u_n - \ell$ pour tout $n \in \N$. Montrer que $(v_n)$ est géométrique, puis exprimer $u_n$ en fonction de $n$.
+      3. Calculer le capital $u_{10}$ au bout de $10$ ans (arrondi à l'euro près), puis donner la limite de $(u_n)$ quand $n \to +\infty$.
+      4. En déduire le montant total des intérêts perçus au cours des $10$ premières années.
+    indices:
+      - "Résous $-0{,}02\\,\\ell = 1\\,000$ : le point fixe $\\ell$ est négatif ici, c'est normal car le capital diverge vers $+\\infty$."
+      - "Écris $v_{n+1} = u_{n+1} - \\ell = (1{,}02\\,u_n + 1\\,000) - (1{,}02\\,\\ell + 1\\,000) = 1{,}02\\,v_n$."
+      - "Les intérêts perçus sur $10$ ans valent $u_{10}$ moins la somme des versements effectués ($u_0 + 10 \\times 1\\,000$)."
+    correction: |
+      **1.** On résout l'équation du point fixe :
+      $$\ell = 1{,}02\,\ell + 1\,000 \iff -0{,}02\,\ell = 1\,000 \iff \ell = -\frac{1\,000}{0{,}02} = -50\,000.$$
+
+      **2.** Posons $v_n = u_n - \ell = u_n + 50\,000$ pour tout $n \in \N$. Alors :
+      $$v_{n+1} = u_{n+1} - \ell = (1{,}02\,u_n + 1\,000) - (1{,}02\,\ell + 1\,000) = 1{,}02\,(u_n - \ell) = 1{,}02\,v_n.$$
+      La suite $(v_n)$ est donc géométrique de raison $q = 1{,}02$ et de premier terme $v_0 = u_0 + 50\,000 = 55\,000$.
+
+      Ainsi, pour tout $n \in \N$, $v_n = 55\,000 \times 1{,}02^n$, et donc :
+      $$u_n = 55\,000 \times 1{,}02^n - 50\,000.$$
+
+      **3.** Pour $n = 10$ :
+      $$u_{10} = 55\,000 \times 1{,}02^{10} - 50\,000 \approx 17\,044{,}69\text{ euros},$$
+      soit environ **$17\,045$ €**.
+
+      Comme $1{,}02 > 1$, $\lim_{n\to+\infty} 1{,}02^n = +\infty$, et comme $55\,000 > 0$, on obtient $\lim_{n\to+\infty} u_n = +\infty$.
+
+      **4.** En $10$ ans, l'épargnant a déposé de sa poche $5\,000 + 10 \times 1\,000 = 15\,000$ €. Les intérêts cumulés valent donc :
+      $$I_{10} = u_{10} - 15\,000 \approx 2\,044{,}69\text{ euros},$$
+      soit environ **$2\,045$ €**.
+    bareme:
+      - { critere: "Point fixe $\\ell = -50\\,000$", points: 2 }
+      - { critere: "Preuve que $(v_n)$ est géométrique de raison $1{,}02$ et calcul de $v_0 = 55\\,000$", points: 3 }
+      - { critere: "Forme explicite $u_n = 55\\,000 \\times 1{,}02^n - 50\\,000$", points: 2 }
+      - { critere: "Calcul de $u_{10} \\approx 17\\,045$ € et limite $+\\infty$ justifiée par $1{,}02 > 1$", points: 2 }
+      - { critere: "Intérêts cumulés $u_{10} - 15\\,000 \\approx 2\\,045$ €", points: 1 }
+
+  - id: ex-suit-ordre2
+    palier: 1
+    titre: Deux suites récurrentes linéaires d'ordre 2
+    minutes: 12
+    etapes: [ordre-2, croissances-comparees]
+    enonce: |
+      Déterminer l'expression explicite en fonction de $n \in \N$, puis la limite éventuelle, des deux suites suivantes :
+
+      1. $u_0 = 1$, $u_1 = 4$, et $\forall n \in \N,\ u_{n+2} = 5 u_{n+1} - 6 u_n$.
+      2. $v_0 = 1$, $v_1 = 2$, et $\forall n \in \N,\ v_{n+2} = v_{n+1} - \dfrac14 v_n$.
+    indices:
+      - "Passe tous les termes dans le même membre pour écrire l'équation caractéristique : $r^2 - 5r + 6 = 0$ pour $(u_n)$, $r^2 - r + \\frac14 = 0$ pour $(v_n)$."
+      - "Pour $(v_n)$, le discriminant est nul (racine double $r_0 = \\frac12$) : la forme générale est $v_n = (\\lambda + \\mu n)\\left(\\frac12\\right)^n$."
+      - "Pour la limite de $(u_n)$, factorise par $3^n$. Pour la limite de $(v_n)$, utilise les croissances comparées sur $\\frac{n}{2^n}$."
+    correction: |
+      **1.** La suite $(u_n)$ est récurrente linéaire d'ordre $2$. Son équation caractéristique est :
+      $$r^2 - 5r + 6 = 0.$$
+      Son discriminant vaut $\Delta = (-5)^2 - 4 \times 1 \times 6 = 1 > 0$. Les deux racines réelles distinctes sont $r_1 = 2$ et $r_2 = 3$.
+
+      D'après le cours, il existe un unique couple $(\lambda, \mu) \in \R^2$ tel que $\forall n \in \N,\ u_n = \lambda\,2^n + \mu\,3^n$. Les conditions initiales donnent :
+      $$\begin{cases} u_0 = 1 \iff \lambda + \mu = 1, \\ u_1 = 4 \iff 2\lambda + 3\mu = 4. \end{cases}$$
+      En soustrayant $2$ fois la première ligne à la seconde, on obtient $\mu = 2$, puis $\lambda = 1 - 2 = -1$. Donc :
+      $$\forall n \in \N,\qquad u_n = 2 \cdot 3^n - 2^n.$$
+      *Vérification* : $u_2 = 2 \times 9 - 4 = 14$, et par la récurrence $5 u_1 - 6 u_0 = 20 - 6 = 14$.
+
+      **Limite** : pour tout $n \in \N$, $u_n = 3^n\left(2 - \left(\dfrac23\right)^n\right)$. Comme $3 > 1$, $3^n \to +\infty$, et comme $\left|\dfrac23\right| < 1$, $\left(\dfrac23\right)^n \to 0$. Par produit, $\lim_{n\to+\infty} u_n = +\infty$.
+
+      **2.** L'équation caractéristique de $(v_n)$ est :
+      $$r^2 - r + \frac14 = 0 \iff \left(r - \frac12\right)^2 = 0.$$
+      Elle possède une racine réelle double $r_0 = \dfrac12$ ($\Delta = 0$). Il existe donc un unique couple $(\lambda, \mu) \in \R^2$ tel que $\forall n \in \N,\ v_n = (\lambda + \mu n)\left(\dfrac12\right)^n$.
+
+      Les conditions initiales donnent :
+      $$\begin{cases} v_0 = 1 \iff \lambda = 1, \\ v_1 = 2 \iff (\lambda + \mu)\,\dfrac12 = 2 \iff 1 + \mu = 4 \iff \mu = 3. \end{cases}$$
+      D'où :
+      $$\forall n \in \N,\qquad v_n = (1 + 3n)\left(\frac12\right)^n = \frac{1 + 3n}{2^n}.$$
+      *Vérification* : $v_2 = \dfrac{7}{4}$, et par la récurrence $v_1 - \frac14 v_0 = 2 - \frac14 = \frac74$.
+
+      **Limite** : $v_n = \dfrac{1}{2^n} + 3\,\dfrac{n}{2^n}$. Comme $2 > 1$, $\dfrac{1}{2^n} \to 0$ et, par **croissances comparées**, $\dfrac{n}{2^n} \to 0$. Par somme, $\lim_{n\to+\infty} v_n = 0$.
+    bareme:
+      - { critere: "Q1 : équation caractéristique $r^2 - 5r + 6 = 0$, racines $2$ et $3$", points: 2 }
+      - { critere: "Q1 : résolution du système et $u_n = 2 \\cdot 3^n - 2^n$", points: 2 }
+      - { critere: "Q1 : limite $+\\infty$ obtenue par factorisation par $3^n$", points: 2 }
+      - { critere: "Q2 : racine double $\\frac12$ et forme $(\\lambda + \\mu n)(\\frac12)^n$", points: 2 }
+      - { critere: "Q2 : résolution du système ($v_n = (1+3n)/2^n$) et limite $0$ par croissances comparées", points: 2 }
+
+  - id: ex-suit-emprunt
+    palier: 2
+    titre: Amortissement d'un emprunt et valeur actuelle d'une rente
+    minutes: 20
+    etapes: [arith-geom, arithmetico-geom, convergence-outils]
+    enonce: |
+      Une entreprise emprunte un capital $C_0 > 0$ au taux annuel constant $t > 0$ et s'engage à le rembourser en $N \in \N^*$ annuités constantes de montant $m > 0$, payées à la fin de chaque année. On note $C_n$ le capital restant dû juste après le paiement de la $n$-ième annuité. Ainsi :
+      $$\forall n \in \llbracket 0, N - 1 \rrbracket,\qquad C_{n+1} = (1 + t)\,C_n - m.$$
+
+      1. En introduisant une suite auxiliaire géométrique, exprimer $C_n$ en fonction de $C_0$, $m$, $t$ et $n$.
+      2. L'emprunt est entièrement amorti à l'issue de la $N$-ième année ($C_N = 0$). Démontrer que :
+         $$m = C_0\,\frac{t}{1 - (1+t)^{-N}}.$$
+      3. Retrouver cette formule directement à l'aide d'une somme géométrique en calculant la valeur actuelle des $N$ annuités :
+         $$V_0 = \sum_{k=1}^{N} \frac{m}{(1+t)^k}.$$
+      4. *Application numérique* : $C_0 = 120\,000$ €, $t = 0{,}04$ ($4\,\%$) et $N = 10$ ans. Calculer l'annuité $m$ au centime près, le coût total des intérêts $N m - C_0$, puis la limite de $m$ lorsque $N \to +\infty$ (et l'interpréter financièrement).
+    indices:
+      - "Pour la question 1, cherche $\\ell$ tel que $\\ell = (1+t)\\ell - m$ (attention : $t > 0$ assure $1 + t \\neq 1$)."
+      - "Pour la question 2, écris $C_N = 0$, isole $m$, puis divise numérateur et dénominateur par $(1+t)^N$."
+      - "Pour la question 3, pose $q = \\frac{1}{1+t} \\neq 1$ et applique la somme géométrique de $k = 1$ à $N$ (il y a $N$ termes, premier terme $q$)."
+    correction: |
+      **1.** Comme $t > 0$, on a $1 + t \neq 1$. L'équation du point fixe $\ell = (1+t)\ell - m$ donne $t\ell = m$, soit $\ell = \dfrac{m}{t}$.
+
+      Posons $v_n = C_n - \dfrac{m}{t}$. Pour tout $n \in \llbracket 0, N - 1 \rrbracket$ :
+      $$v_{n+1} = C_{n+1} - \frac{m}{t} = (1+t)C_n - m - \frac{m}{t} = (1+t)\left(C_n - \frac{m}{t}\right) = (1+t)v_n.$$
+      La suite $(v_n)$ est géométrique de raison $1+t$, donc $v_n = (1+t)^n v_0 = (1+t)^n\left(C_0 - \dfrac{m}{t}\right)$. On en déduit :
+      $$\forall n \in \llbracket 0, N \rrbracket,\qquad C_n = (1+t)^n\left(C_0 - \frac{m}{t}\right) + \frac{m}{t}.$$
+
+      **2.** La condition $C_N = 0$ s'écrit :
+      $$(1+t)^N\left(\frac{m}{t} - C_0\right) = \frac{m}{t} \iff \frac{m}{t}\big((1+t)^N - 1\big) = (1+t)^N C_0.$$
+      Comme $t > 0$ et $N \geqslant 1$, $(1+t)^N > 1$, donc on peut diviser par $(1+t)^N - 1 > 0$ puis par $(1+t)^N > 0$ :
+      $$m = C_0\,\frac{t\,(1+t)^N}{(1+t)^N - 1} = C_0\,\frac{t}{1 - (1+t)^{-N}}.$$
+
+      **3.** Posons $q = \dfrac{1}{1+t}$. Comme $t > 0$, on a $0 < q < 1$, donc $q \neq 1$. Par la formule de la somme géométrique (de $k = 1$ à $N$, soit $N$ termes) :
+      $$V_0 = m \sum_{k=1}^{N} q^k = m\,q\,\frac{1 - q^N}{1 - q} = m\,\frac{1}{1+t}\,\frac{1 - (1+t)^{-N}}{1 - \frac{1}{1+t}} = m\,\frac{1 - (1+t)^{-N}}{t}.$$
+      L'égalité $V_0 = C_0$ (le capital prêté aujourd'hui égale la somme des annuités actualisées au taux $t$) redonne immédiatement $m = C_0\,\dfrac{t}{1 - (1+t)^{-N}}$.
+
+      **4.** Avec $C_0 = 120\,000$, $t = 0{,}04$ et $N = 10$ :
+      $$m = 120\,000 \times \frac{0{,}04}{1 - 1{,}04^{-10}} \approx 14\,794{,}9133\text{ euros},$$
+      soit **$14\,794{,}91$ €** par an.
+
+      Le coût total des intérêts s'élève à $10\,m - C_0 \approx 147\,949{,}13 - 120\,000 = 27\,949{,}13$ €.
+
+      Lorsque $N \to +\infty$, comme $0 < \dfrac{1}{1+t} < 1$, on a $(1+t)^{-N} \to 0$, donc
+      $$\lim_{N\to+\infty} m = C_0\,t = 120\,000 \times 0{,}04 = 4\,800\text{ euros}.$$
+      *Interprétation* : si la durée tend vers l'infini, on ne rembourse jamais le principal et l'annuité tend vers les seuls intérêts annuels $C_0\,t$ (c'est la formule d'une **rente perpétuelle**).
+    bareme:
+      - { critere: "Q1 : point fixe $m/t$, suite géométrique $(v_n)$ et expression de $C_n$", points: 4 }
+      - { critere: "Q2 : condition $C_N = 0$ et obtention de $m$ (avec justification $(1+t)^N \\neq 1$)", points: 3 }
+      - { critere: "Q3 : somme géométrique de $k=1$ à $N$ avec $q = \\frac{1}{1+t} \\neq 1$ et simplification", points: 4 }
+      - { critere: "Q4 : $m \\approx 14\\,794{,}91$ € et coût des intérêts $\\approx 27\\,949{,}13$ €", points: 2 }
+      - { critere: "Q4 : limite $C_0 t = 4\\,800$ € justifiée par $(1+t)^{-N} \\to 0$ et interprétation", points: 2 }
+
+  - id: ex-suit-adjacentes
+    palier: 2
+    titre: Suites adjacentes et irrationalité d'une limite célèbre
+    minutes: 20
+    etapes: [generalites, monotone-adjacentes]
+    enonce: |
+      Pour tout $n \in \N^*$, on définit les deux suites $(u_n)$ et $(v_n)$ par :
+      $$u_n = \sum_{k=0}^{n} \frac{1}{k!}, \qquad v_n = u_n + \frac{1}{n \cdot n!}.$$
+      *(On rappelle que $0! = 1$ et que la limite commune de ces suites vaut le nombre $e$, résultat admis ici pour vérifier l'encadrement.)*
+
+      1. Montrer que la suite $(u_n)_{n \geqslant 1}$ est strictement croissante.
+      2. Montrer que pour tout $n \in \N^*$, $v_{n+1} - v_n = -\dfrac{1}{n(n+1)\,(n+1)!}$, et en déduire la monotonie de $(v_n)$.
+      3. Montrer que $(u_n)$ et $(v_n)$ sont adjacentes, donc convergent vers une même limite $\ell$. Donner un encadrement décimal de $\ell$ à $10^{-3}$ près à l'aide de $u_6$ et $v_6$.
+      4. *Irrationalité de $\ell$* : en raisonnant par l'absurde, supposer qu'il existe $(p, q) \in \N^* \times \N^*$ tel que $\ell = \dfrac{p}{q}$. À l'aide de l'inégalité stricte $u_q < \ell < v_q$, aboutir à une contradiction.
+    indices:
+      - "Pour la question 2, calcule $v_{n+1} - v_n = (u_{n+1} - u_n) + \\frac{1}{(n+1)(n+1)!} - \\frac{1}{n \\cdot n!}$ et factorise par $\\frac{1}{n!}$."
+      - "Pour la question 3, justifie pourquoi $u_n < \\ell < v_n$ (strictement !) grâce à la monotonie stricte."
+      - "Pour la question 4, multiplie $u_q < \\frac{p}{q} < u_q + \\frac{1}{q \\cdot q!}$ par $q!$ : montre que $q!\\,u_q$ et $q!\\,\\frac{p}{q}$ sont des entiers, puis regarde l'écart entre $q!\\,u_q$ et $q!\\,v_q$."
+    correction: |
+      **1.** Pour tout $n \in \N^*$ :
+      $$u_{n+1} - u_n = \frac{1}{(n+1)!} > 0.$$
+      La suite $(u_n)_{n \geqslant 1}$ est donc strictement croissante.
+
+      **2.** Pour tout $n \in \N^*$ :
+      $$v_{n+1} - v_n = (u_{n+1} - u_n) + \frac{1}{(n+1)\,(n+1)!} - \frac{1}{n \cdot n!} = \frac{1}{n!}\left(\frac{1}{n+1} + \frac{1}{(n+1)^2} - \frac{1}{n}\right).$$
+      Réduisons la parenthèse au dénominateur commun $n(n+1)^2$ :
+      $$\frac{n(n+1) + n - (n+1)^2}{n(n+1)^2} = \frac{n^2 + 2n - (n^2 + 2n + 1)}{n(n+1)^2} = \frac{-1}{n(n+1)^2}.$$
+      Comme $(n+1)\,n! = (n+1)!$, on obtient bien :
+      $$v_{n+1} - v_n = -\frac{1}{n(n+1)\,(n+1)!} < 0.$$
+      La suite $(v_n)_{n \geqslant 1}$ est donc strictement décroissante.
+
+      **3.** $(u_n)$ est croissante, $(v_n)$ est décroissante, et pour tout $n \in \N^*$ :
+      $$0 < v_n - u_n = \frac{1}{n \cdot n!} \leqslant \frac{1}{n} \xrightarrow[n\to+\infty]{} 0.$$
+      Par le théorème d'encadrement, $\lim_{n\to+\infty}(v_n - u_n) = 0$. Les suites $(u_n)$ et $(v_n)$ sont donc **adjacentes** : elles convergent vers une même limite $\ell \in \R$, et pour tout $n \in \N^*$, $u_n \leqslant \ell \leqslant v_n$.
+
+      En fait, comme $(u_n)$ est strictement croissante, on a pour tout $n \geqslant 1$, $u_n < u_{n+1} \leqslant \ell$, et de même $\ell \leqslant v_{n+1} < v_n$, donc **$u_n < \ell < v_n$**.
+
+      Pour $n = 6$ ($6! = 720$) :
+      $$u_6 = 1 + 1 + \frac12 + \frac16 + \frac{1}{24} + \frac{1}{120} + \frac{1}{720} = \frac{1\,957}{720} \approx 2{,}71806,$$
+      $$v_6 = u_6 + \frac{1}{6 \times 720} = \frac{11\,743}{4\,320} \approx 2{,}71829.$$
+      On obtient ainsi l'encadrement à $10^{-3}$ près (en fait d'amplitude $\frac{1}{4\,320} \approx 2{,}3 \cdot 10^{-4}$) :
+      $$2{,}7180 < \ell < 2{,}7183.$$
+
+      **4.** Supposons par l'absurde qu'il existe $(p, q) \in (\N^*)^2$ tel que $\ell = \dfrac{p}{q}$. D'après l'encadrement strict au rang $q \geqslant 1$ :
+      $$u_q < \frac{p}{q} < u_q + \frac{1}{q \cdot q!}.$$
+      Multiplions tous les membres par $q! > 0$ :
+      $$q!\,u_q < (q - 1)!\,p < q!\,u_q + \frac{1}{q}.$$
+      Or :
+      - $q!\,u_q = \displaystyle\sum_{k=0}^{q} \frac{q!}{k!}$ est une somme d'entiers (car pour $0 \leqslant k \leqslant q$, $k!$ divise $q!$), donc c'est un entier $N \in \N$ ;
+      - $(q-1)!\,p$ est également un entier $M \in \N$ ;
+      - comme $q \geqslant 1$, $\dfrac{1}{q} \leqslant 1$.
+
+      On obtient donc $N < M < N + 1$, ce qui est impossible car il n'existe aucun entier strictement compris entre deux entiers consécutifs $N$ et $N + 1$. **Contradiction.** Ainsi, $\ell$ (c'est-à-dire $e$) est irrationnel.
+    bareme:
+      - { critere: "Q1 : $u_{n+1} - u_n = \\frac{1}{(n+1)!} > 0$", points: 2 }
+      - { critere: "Q2 : calcul exact de $v_{n+1} - v_n = -\\frac{1}{n(n+1)(n+1)!} < 0$ et décroissance", points: 4 }
+      - { critere: "Q3 : vérification des 3 conditions des suites adjacentes et convergence vers $\\ell$", points: 3 }
+      - { critere: "Q3 : calcul de $u_6 = \\frac{1\\,957}{720}$ et $v_6 = \\frac{11\\,743}{4\\,320}$, encadrement", points: 3 }
+      - { critere: "Q4 : inégalité stricte justifiée, multiplication par $q!$, caractère entier et contradiction $N < M < N+1$", points: 4 }
+
+  - id: ex-suit-recurrente-iaf
+    palier: 3
+    titre: Étude d'une suite récurrente par monotonie et IAF
+    minutes: 30
+    origine: type concours
+    etapes: [monotone-adjacentes, iaf-contraction, point-fixe-recurrentes]
+    enonce: |
+      On considère la fonction $f$ définie sur $[0, +\infty[$ par :
+      $$\forall x \in [0, +\infty[,\qquad f(x) = \frac{3x + 2}{x + 4},$$
+      et la suite $(u_n)_{n \in \N}$ définie par $u_0 = 0$ et $\forall n \in \N,\ u_{n+1} = f(u_n)$.
+
+      1. Étudier les variations de $f$ sur $[0, +\infty[$ et montrer que l'intervalle $I = [0, 1]$ est stable par $f$.
+      2. Montrer par récurrence que pour tout $n \in \N$, $0 \leqslant u_n \leqslant u_{n+1} \leqslant 1$.
+      3. En déduire que $(u_n)$ converge vers un réel $\ell \in [0, 1]$, puis déterminer $\ell$ *(on citera le théorème du point fixe, complément 2e année)*.
+      4. Montrer que pour tout $x \in [0, 1]$, $0 < f'(x) \leqslant \dfrac{5}{8}$. À l'aide de l'inégalité des accroissements finis, démontrer que :
+         $$\forall n \in \N,\qquad |u_n - 1| \leqslant \left(\frac{5}{8}\right)^n.$$
+      5. Déterminer le plus petit entier $n_0$ tel que $\left(\dfrac{5}{8}\right)^{n_0} \leqslant 10^{-4}$. Que peut-on en déduire sur $|u_{n_0} - 1|$ ?
+      6. *Python.* Écrire une fonction `rang_precision(eps)` qui calcule les termes successifs de $(u_n)$ et renvoie le plus petit entier $n$ tel que $|u_n - 1| \leqslant \varepsilon$.
+    indices:
+      - "Q1 : dérive $f(x) = \\frac{3x+2}{x+4}$ en quotient : $f'(x) = \\frac{10}{(x+4)^2} > 0$. Pour la stabilité de $[0,1]$, calcule $f(0)$ et $f(1)$."
+      - "Q2 : pour l'hérédité de $0 \\leqslant u_n \\leqslant u_{n+1} \\leqslant 1$, applique la croissance de $f$ sur $[0, 1]$."
+      - "Q5 : résous $n \\ln(5/8) \\leqslant -4 \\ln 10$ en inversant le sens de l'inégalité car $\\ln(5/8) < 0$."
+    correction: |
+      **1.** $f$ est une fonction rationnelle dont le dénominateur $x + 4$ ne s'annule pas sur $[0, +\infty[$, donc $f$ est dérivable (et continue) sur $[0, +\infty[$. Pour tout $x \geqslant 0$ :
+      $$f'(x) = \frac{3(x + 4) - (3x + 2)}{(x + 4)^2} = \frac{10}{(x + 4)^2} > 0.$$
+      La fonction $f$ est donc strictement croissante sur $[0, +\infty[$.
+
+      Pour tout $x \in [0, 1]$, par croissance de $f$ :
+      $$0 \leqslant \frac12 = f(0) \leqslant f(x) \leqslant f(1) = \frac{5}{5} = 1.$$
+      Ainsi $f([0, 1]) \subset [0, 1]$ : l'intervalle $I = [0, 1]$ est **stable par $f$**.
+
+      **2.** Notons $\mathcal{P}(n)$ la propriété : « $0 \leqslant u_n \leqslant u_{n+1} \leqslant 1$ ».
+      - **Initialisation ($n = 0$)** : $u_0 = 0$ et $u_1 = f(0) = \dfrac12$, donc $0 \leqslant u_0 \leqslant u_1 \leqslant 1$. $\mathcal{P}(0)$ est vraie.
+      - **Hérédité** : soit $n \in \N$ tel que $\mathcal{P}(n)$ soit vraie : $0 \leqslant u_n \leqslant u_{n+1} \leqslant 1$. Comme $f$ est croissante sur $[0, 1]$ :
+        $$f(0) \leqslant f(u_n) \leqslant f(u_{n+1}) \leqslant f(1), \quad\text{soit}\quad 0 \leqslant \frac12 \leqslant u_{n+1} \leqslant u_{n+2} \leqslant 1.$$
+        Donc $\mathcal{P}(n+1)$ est vraie.
+
+      Par principe de récurrence, $\forall n \in \N,\ 0 \leqslant u_n \leqslant u_{n+1} \leqslant 1$.
+
+      **3.** D'après la question précédente, la suite $(u_n)$ est croissante et majorée par $1$. Par le **théorème de la limite monotone**, $(u_n)$ converge vers un réel $\ell$. De plus, par passage à la limite dans l'encadrement $0 \leqslant u_n \leqslant 1$, on a $\ell \in [0, 1]$.
+
+      Comme $f$ est continue sur $[0, +\infty[$, en particulier en $\ell$, le **théorème du point fixe** *(complément 2e année)* donne $f(\ell) = \ell$ :
+      $$\frac{3\ell + 2}{\ell + 4} = \ell \iff 3\ell + 2 = \ell^2 + 4\ell \iff \ell^2 + \ell - 2 = 0 \iff (\ell - 1)(\ell + 2) = 0.$$
+      Les solutions sont $\ell = 1$ et $\ell = -2$. Comme $\ell \in [0, 1]$, on conclut **$\ell = 1$**.
+
+      **4.** Pour tout $x \in [0, 1]$, on a $x + 4 \geqslant 4 > 0$, donc $(x + 4)^2 \geqslant 16$, d'où :
+      $$0 < f'(x) = \frac{10}{(x + 4)^2} \leqslant \frac{10}{16} = \frac{5}{8}.$$
+      Montrons par récurrence que $\forall n \in \N,\ |u_n - 1| \leqslant \left(\dfrac58\right)^n$.
+      - **Initialisation ($n = 0$)** : $|u_0 - 1| = |0 - 1| = 1 = \left(\dfrac58\right)^0$.
+      - **Hérédité** : supposons $|u_n - 1| \leqslant \left(\dfrac58\right)^n$. Comme $u_n \in [0, 1]$ et $1 \in [0, 1]$, et $|f'| \leqslant \dfrac58$ sur l'intervalle $[0, 1]$, l'**inégalité des accroissements finis** appliquée entre $u_n$ et $1$ donne :
+        $$|u_{n+1} - 1| = |f(u_n) - f(1)| \leqslant \frac58\,|u_n - 1| \leqslant \frac58 \left(\frac58\right)^n = \left(\frac58\right)^{n+1}.$$
+
+      Par récurrence, la majoration est établie pour tout $n \in \N$.
+
+      **5.** On résout, pour $n \in \N$ :
+      $$\left(\frac58\right)^n \leqslant 10^{-4} \iff n \ln\left(\frac58\right) \leqslant -4 \ln 10.$$
+      Comme $0 < \dfrac58 < 1$, on a $\ln\left(\dfrac58\right) < 0$, donc en divisant on **change le sens de l'inégalité** :
+      $$n \geqslant \frac{-4 \ln 10}{\ln(5/8)} = \frac{4 \ln 10}{\ln(8/5)} \approx 19{,}60.$$
+      Le plus petit entier convenable est **$n_0 = 20$** (on vérifie : $(5/8)^{19} \approx 1{,}32 \cdot 10^{-4}$ et $(5/8)^{20} \approx 8{,}27 \cdot 10^{-5}$). On en déduit que $|u_{20} - 1| \leqslant 10^{-4}$ (et même pour tout $n \geqslant 20$).
+
+      **6.**
+      ```python
+      import numpy as np
+
+      def rang_precision(eps):
+          u = 0.0
+          n = 0
+          while np.abs(u - 1) > eps:
+              u = (3 * u + 2) / (u + 4)
+              n = n + 1
+          return n
+      ```
+      *(Remarque : pour $\varepsilon = 10^{-4}$, l'algorithme renvoie $n = 11$, car près de $1$ la pente vaut $f'(1) = \frac{10}{25} = 0{,}4 < \frac58$, donc la suite converge en pratique plus vite que la borne uniforme $n_0 = 20$.)*
+    bareme:
+      - { critere: "Q1 : dérivée $f'(x) = \\frac{10}{(x+4)^2} > 0$, croissance et stabilité de $[0,1]$", points: 3 }
+      - { critere: "Q2 : récurrence complète (initialisation et hérédité via croissance de $f$)", points: 3 }
+      - { critere: "Q3 : théorème de la limite monotone, $\\ell \\in [0,1]$, continuité de $f$, point fixe $\\ell = 1$", points: 4 }
+      - { critere: "Q4 : majoration $|f'(x)| \\leqslant \\frac58$ sur $[0,1]$, IAF avec vérification $u_n, 1 \\in [0,1]$, récurrence", points: 4 }
+      - { critere: "Q5 : changement de sens en divisant par $\\ln(5/8) < 0$ et $n_0 = 20$", points: 3 }
+      - { critere: "Q6 : fonction Python correcte avec boucle while et critère d'arrêt", points: 3 }
+
+  - id: ex-suit-heron
+    palier: 4
+    titre: "Défi : méthode de Héron et vitesse quadratique"
+    minutes: 35
+    origine: type concours
+    etapes: [generalites, monotone-adjacentes, point-fixe-recurrentes]
+    enonce: |
+      Soit $a > 0$. On définit la suite de Héron $(u_n)_{n \in \N}$ par $u_0 > 0$ et :
+      $$\forall n \in \N,\qquad u_{n+1} = \frac{1}{2}\left(u_n + \frac{a}{u_n}\right).$$
+
+      1. Montrer par récurrence que pour tout $n \in \N$, $u_n$ est bien défini et $u_n > 0$.
+      2. Montrer que pour tout $n \in \N$ :
+         $$u_{n+1} - \sqrt{a} = \frac{(u_n - \sqrt{a})^2}{2 u_n}.$$
+         En déduire que pour tout $n \geqslant 1$, $u_n \geqslant \sqrt{a}$.
+      3. Montrer que la suite $(u_n)_{n \geqslant 1}$ est décroissante, puis qu'elle converge vers $\sqrt{a}$.
+      4. Montrer que pour tout $n \geqslant 1$ :
+         $$0 \leqslant u_{n+1} - \sqrt{a} \leqslant \frac{(u_n - \sqrt{a})^2}{2\sqrt{a}}.$$
+      5. On pose désormais $a = 2$ et $u_0 = 2$.
+         a) Calculer $u_1$ et vérifier que $0 \leqslant u_1 - \sqrt{2} \leqslant 10^{-1}$.
+         b) Montrer par récurrence que pour tout $n \geqslant 1$,
+            $$0 \leqslant u_n - \sqrt{2} \leqslant 10^{-2^{n-1}}.$$
+         c) Combien de décimales exactes de $\sqrt{2}$ sont garanties dès $n = 4$ ? Dès $n = 5$ ? Comparer cette vitesse à celle d'une convergence géométrique $k^n$.
+    indices:
+      - "Q2 : mets $\\frac12\\left(u_n + \\frac{a}{u_n}\\right) - \\sqrt{a}$ au dénominateur $2 u_n$ et reconnais une identité remarquable."
+      - "Q3 : calcule $u_{n+1} - u_n = \\frac{a - u_n^2}{2 u_n}$ pour $n \\geqslant 1$. Pour la limite $\\ell$, pense que $\\ell \\geqslant \\sqrt{a} > 0$, ce qui autorise le passage à la limite dans $u_{n+1} = \\frac12(u_n + a/u_n)$."
+      - "Q5b : utilise $2\\sqrt{2} > 1$, donc $u_{n+1} - \\sqrt{2} \\leqslant (u_n - \\sqrt{2})^2$, puis $(10^{-2^{n-1}})^2 = 10^{-2^n}$."
+    correction: |
+      **1.** Notons $\mathcal{P}(n)$ : « $u_n$ est bien défini et $u_n > 0$ ».
+      - **Initialisation** : $u_0 > 0$ par hypothèse.
+      - **Hérédité** : si $u_n$ est défini et $u_n > 0$, alors $\dfrac{a}{u_n}$ est défini et strictement positif (car $a > 0$), donc $u_{n+1} = \dfrac12\left(u_n + \dfrac{a}{u_n}\right)$ est bien défini et $u_{n+1} > 0$.
+
+      Par récurrence, $u_n$ est bien défini et strictement positif pour tout $n \in \N$.
+
+      **2.** Pour tout $n \in \N$ (avec $u_n > 0$) :
+      $$u_{n+1} - \sqrt{a} = \frac{u_n^2 + a - 2\sqrt{a}\,u_n}{2 u_n} = \frac{(u_n - \sqrt{a})^2}{2 u_n}.$$
+      Comme $(u_n - \sqrt{a})^2 \geqslant 0$ et $2 u_n > 0$, on a $u_{n+1} - \sqrt{a} \geqslant 0$ pour tout $n \in \N$, c'est-à-dire **$\forall n \geqslant 1,\ u_n \geqslant \sqrt{a}$**.
+
+      **3.** Pour tout $n \geqslant 1$ :
+      $$u_{n+1} - u_n = \frac{1}{2}\left(\frac{a}{u_n} - u_n\right) = \frac{a - u_n^2}{2 u_n}.$$
+      Or, pour $n \geqslant 1$, $u_n \geqslant \sqrt{a} > 0$, donc $u_n^2 \geqslant a$, d'où $u_{n+1} - u_n \leqslant 0$. La suite $(u_n)_{n \geqslant 1}$ est donc **décroissante**.
+
+      Comme elle est de plus **minorée** par $\sqrt{a}$, le **théorème de la limite monotone** assure qu'elle converge vers un réel $\ell$. Par passage à la limite dans $u_n \geqslant \sqrt{a}$, on obtient $\ell \geqslant \sqrt{a} > 0$.
+
+      La fonction $f : x \mapsto \dfrac12\left(x + \dfrac{a}{x}\right)$ étant continue sur $]0, +\infty[$ (ou directement par opérations algébriques sur les limites, puisque $\ell \neq 0$), le passage à la limite dans $u_{n+1} = \dfrac12\left(u_n + \dfrac{a}{u_n}\right)$ donne :
+      $$\ell = \frac12\left(\ell + \frac{a}{\ell}\right) \iff 2\ell^2 = \ell^2 + a \iff \ell^2 = a.$$
+      Comme $\ell > 0$, on conclut **$\lim_{n\to+\infty} u_n = \sqrt{a}$**.
+
+      **4.** Pour tout $n \geqslant 1$, $u_n \geqslant \sqrt{a} > 0$, donc $0 < \dfrac{1}{2 u_n} \leqslant \dfrac{1}{2\sqrt{a}}$. En multipliant par $(u_n - \sqrt{a})^2 \geqslant 0$ dans l'égalité de la question 2 :
+      $$0 \leqslant u_{n+1} - \sqrt{a} = \frac{(u_n - \sqrt{a})^2}{2 u_n} \leqslant \frac{(u_n - \sqrt{a})^2}{2\sqrt{a}}.$$
+
+      **5. a)** Pour $a = 2$ et $u_0 = 2$ : $u_1 = \dfrac12\left(2 + \dfrac22\right) = \dfrac32 = 1{,}5$. Comme $1{,}4^2 = 1{,}96 < 2$, on a $\sqrt{2} > 1{,}4$, d'où :
+      $$0 \leqslant u_1 - \sqrt{2} < 1{,}5 - 1{,}4 = 0{,}1 = 10^{-1}.$$
+      *(Plus précisément, $u_1 - \sqrt{2} \approx 0{,}0858$.)*
+
+      **b)** Montrons par récurrence sur $n \geqslant 1$ que $0 \leqslant u_n - \sqrt{2} \leqslant 10^{-2^{n-1}}$.
+      - **Initialisation ($n = 1$)** : $10^{-2^0} = 10^{-1}$, vérifié en 5a.
+      - **Hérédité** : supposons $0 \leqslant u_n - \sqrt{2} \leqslant 10^{-2^{n-1}}$ pour un entier $n \geqslant 1$. D'après la question 4, et comme $2\sqrt{2} > 1$ :
+        $$0 \leqslant u_{n+1} - \sqrt{2} \leqslant \frac{(u_n - \sqrt{2})^2}{2\sqrt{2}} \leqslant (u_n - \sqrt{2})^2 \leqslant \left(10^{-2^{n-1}}\right)^2 = 10^{-2 \cdot 2^{n-1}} = 10^{-2^n}.$$
+
+      La propriété est donc vraie pour tout $n \geqslant 1$.
+
+      **c)** Pour $n = 4$, $2^{4-1} = 8$, donc $0 \leqslant u_4 - \sqrt{2} \leqslant 10^{-8}$ : au moins **$8$ décimales** sont garanties (en réalité $u_4 - \sqrt{2} \approx 1{,}6 \cdot 10^{-12}$, soit $11$ décimales). Pour $n = 5$, $2^4 = 16$, donc au moins **$16$ décimales** sont garanties (en réalité $8{,}99 \cdot 10^{-25}$).
+
+      **Comparaison** : le nombre de décimales exactes **double à chaque itération** (convergence **quadratique**, liée au fait que $f'(\sqrt{a}) = 0$), alors que dans une convergence géométrique $|u_n - \ell| \leqslant k^n |u_0 - \ell|$, le nombre de décimales n'augmente que d'une quantité **constante** (linéaire en $n$) à chaque étape.
+    bareme:
+      - { critere: "Q1 : récurrence propre pour l'existence et la stricte positivité", points: 2 }
+      - { critere: "Q2 : identité $\\frac{(u_n - \\sqrt{a})^2}{2u_n}$ et déduction $u_n \\geqslant \\sqrt{a}$ pour $n \\geqslant 1$", points: 3 }
+      - { critere: "Q3 : décroissance pour $n \\geqslant 1$, théorème de la limite monotone, $\\ell \\geqslant \\sqrt{a} > 0$, équation $\\ell^2 = a$ et $\\ell = \\sqrt{a}$", points: 5 }
+      - { critere: "Q4 : majoration $u_{n+1} - \\sqrt{a} \\leqslant \\frac{(u_n - \\sqrt{a})^2}{2\\sqrt{a}}$", points: 2 }
+      - { critere: "Q5a : $u_1 = \\frac32$ et justification rigoureuse de $u_1 - \\sqrt{2} \\leqslant 10^{-1}$", points: 2 }
+      - { critere: "Q5b : récurrence avec $2\\sqrt{2} > 1$ et $(10^{-2^{n-1}})^2 = 10^{-2^n}$", points: 4 }
+      - { critere: "Q5c : $8$ puis $16$ décimales garanties et comparaison quadratique vs géométrique", points: 2 }

@@ -1,0 +1,174 @@
+code:
+  - id: py-suit-emprunt
+    langage: python
+    titre: Tableau d'amortissement d'un emprunt immobilier
+    consigne: |
+      On reprend le problème d'emprunt du chapitre : capital $C_0 = 200\,000$ €, taux mensuel $t = 0{,}003$, durée $N = 240$ mois.
+      1. Complète `mensualite(C0, t, N)` à l'aide de la formule $m = C_0\,\dfrac{t}{1 - (1+t)^{-N}}$.
+      2. Complète `capitaux_restants(C0, t, m, N)` pour calculer par récurrence la liste `[C_0, C_1, ..., C_N]` des capitaux restants dus selon $C_{n+1} = (1+t)\,C_n - m$.
+      3. Vérifie que $C_{240} \approx 0$, lis le capital restant dû à mi-parcours ($n = 120$) et trace la courbe d'amortissement.
+    code: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def mensualite(C0, t, N):
+          # À COMPLÉTER : renvoyer la mensualité constante m
+          return 0.0
+
+      def capitaux_restants(C0, t, m, N):
+          cap = [C0]
+          c = C0
+          for k in range(N):
+              # À COMPLÉTER : mettre à jour c par récurrence et l'ajouter à cap
+              pass
+          return cap
+
+      C0 = 200000.0
+      t = 0.003
+      N = 240
+
+      m = mensualite(C0, t, N)
+      cap = capitaux_restants(C0, t, m, N)
+      interets_totaux = N * m - C0
+
+      print("Mensualité :", round(m, 2), "€")
+      print("Intérêts totaux :", round(interets_totaux, 2), "€")
+      if len(cap) > 120:
+          print("Capital restant dû à mi-parcours (mois 120) :", round(cap[120], 2), "€")
+      print("Capital restant dû en fin de prêt :", round(cap[-1], 6), "€")
+
+      mois = np.arange(0, len(cap), 1)
+      plt.plot(mois, cap)
+      plt.xlabel("Mois n")
+      plt.ylabel("Capital restant dû (€)")
+      plt.title("Amortissement d'un emprunt de 200 000 € sur 20 ans (0,3 %/mois)")
+      plt.show()
+    solution: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def mensualite(C0, t, N):
+          return C0 * t / (1 - (1 + t)**(-N))
+
+      def capitaux_restants(C0, t, m, N):
+          cap = [C0]
+          c = C0
+          for k in range(N):
+              c = (1 + t) * c - m
+              cap.append(c)
+          return cap
+
+      C0 = 200000.0
+      t = 0.003
+      N = 240
+
+      m = mensualite(C0, t, N)
+      cap = capitaux_restants(C0, t, m, N)
+      interets_totaux = N * m - C0
+
+      print("Mensualité :", round(m, 2), "€")
+      print("Intérêts totaux :", round(interets_totaux, 2), "€")
+      if len(cap) > 120:
+          print("Capital restant dû à mi-parcours (mois 120) :", round(cap[120], 2), "€")
+      print("Capital restant dû en fin de prêt :", round(cap[-1], 6), "€")
+
+      mois = np.arange(0, len(cap), 1)
+      plt.plot(mois, cap)
+      plt.xlabel("Mois n")
+      plt.ylabel("Capital restant dû (€)")
+      plt.title("Amortissement d'un emprunt de 200 000 € sur 20 ans (0,3 %/mois)")
+      plt.show()
+    test: |
+      assert len(cap) == N + 1, "la liste doit contenir N + 1 termes (de C_0 à C_N)"
+      assert np.abs(m - 1170.222934) < 1e-4, "mensualité attendue ≈ 1170,22 €"
+      assert np.abs(cap[N]) < 1e-5, "le capital restant dû en fin de prêt doit être nul"
+      assert np.abs(cap[120] - 117781.99) < 0.1, "à mi-parcours, il reste environ 117 781,99 €"
+      assert np.abs(interets_totaux - 80853.50) < 0.1, "intérêts totaux attendus ≈ 80 853,50 €"
+
+  - id: py-suit-recurrente
+    langage: python
+    titre: "Vitesse de convergence : √(2 + uₙ) contre méthode de Héron"
+    consigne: |
+      On compare la vitesse de convergence de deux suites récurrentes :
+      - $(u_n)$ définie par $u_0 = 0$ et $u_{n+1} = \sqrt{2 + u_n}$, qui converge vers $\ell_1 = 2$ (convergence géométrique) ;
+      - $(v_n)$ définie par $v_0 = 2$ et $v_{n+1} = \dfrac12\left(v_n + \dfrac{2}{v_n}\right)$ (Héron), qui converge vers $\ell_2 = \sqrt{2}$ (convergence quadratique).
+
+      Complète les fonctions `suite_racine(u0, eps)` et `suite_heron(v0, eps)` pour qu'elles renvoient la liste des termes calculés jusqu'à ce que l'erreur absolue soit inférieure ou égale à `eps`, puis observe le nombre d'itérations nécessaires pour $\varepsilon = 10^{-10}$ et le graphique de $\log_{10}(\text{erreur})$.
+    code: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def suite_racine(u0, eps):
+          termes = [u0]
+          u = u0
+          # À COMPLÉTER : boucle while tant que |u - 2| > eps
+          return termes
+
+      def suite_heron(v0, eps):
+          termes = [v0]
+          v = v0
+          rac2 = np.sqrt(2)
+          # À COMPLÉTER : boucle while tant que |v - rac2| > eps
+          return termes
+
+      eps = 1e-10
+      termes_u = suite_racine(0.0, eps)
+      termes_v = suite_heron(2.0, eps)
+
+      print("u_{n+1} = sqrt(2 + u_n) : itérations =", len(termes_u) - 1, "  dernier terme =", termes_u[-1])
+      print("Héron pour sqrt(2)      : itérations =", len(termes_v) - 1, "  dernier terme =", termes_v[-1])
+
+      err_u = np.abs(np.array(termes_u) - 2.0)
+      err_v = np.abs(np.array(termes_v) - np.sqrt(2))
+
+      plt.plot(np.arange(0, len(err_u), 1), np.log(err_u) / np.log(10), label="sqrt(2 + u_n)")
+      plt.plot(np.arange(0, len(err_v), 1), np.log(err_v) / np.log(10), label="Héron")
+      plt.xlabel("Itération n")
+      plt.ylabel("log10(|erreur|)")
+      plt.title("Convergence géométrique vs quadratique (seuil 10^-10)")
+      plt.legend()
+      plt.show()
+    solution: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def suite_racine(u0, eps):
+          termes = [u0]
+          u = u0
+          while np.abs(u - 2.0) > eps:
+              u = np.sqrt(2.0 + u)
+              termes.append(u)
+          return termes
+
+      def suite_heron(v0, eps):
+          termes = [v0]
+          v = v0
+          rac2 = np.sqrt(2)
+          while np.abs(v - rac2) > eps:
+              v = 0.5 * (v + 2.0 / v)
+              termes.append(v)
+          return termes
+
+      eps = 1e-10
+      termes_u = suite_racine(0.0, eps)
+      termes_v = suite_heron(2.0, eps)
+
+      print("u_{n+1} = sqrt(2 + u_n) : itérations =", len(termes_u) - 1, "  dernier terme =", termes_u[-1])
+      print("Héron pour sqrt(2)      : itérations =", len(termes_v) - 1, "  dernier terme =", termes_v[-1])
+
+      err_u = np.abs(np.array(termes_u) - 2.0)
+      err_v = np.abs(np.array(termes_v) - np.sqrt(2))
+
+      plt.plot(np.arange(0, len(err_u), 1), np.log(err_u) / np.log(10), label="sqrt(2 + u_n)")
+      plt.plot(np.arange(0, len(err_v), 1), np.log(err_v) / np.log(10), label="Héron")
+      plt.xlabel("Itération n")
+      plt.ylabel("log10(|erreur|)")
+      plt.title("Convergence géométrique vs quadratique (seuil 10^-10)")
+      plt.legend()
+      plt.show()
+    test: |
+      assert len(termes_u) - 1 == 18, "suite_racine doit converger en 18 itérations à 10^-10"
+      assert len(termes_v) - 1 == 4, "suite_heron doit converger en 4 itérations à 10^-10"
+      assert np.abs(termes_u[-1] - 2.0) <= 1e-10, "le dernier terme de u doit être à <= 10^-10 de 2"
+      assert np.abs(termes_v[-1] - np.sqrt(2)) <= 1e-10, "le dernier terme de v doit être à <= 10^-10 de sqrt(2)"
+      assert np.abs(termes_v[1] - 1.5) < 1e-12, "v_1 doit valoir 1,5"

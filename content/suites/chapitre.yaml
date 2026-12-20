@@ -1,0 +1,58 @@
+id: suites
+numero: 3
+titre: Suites réelles, suites récurrentes
+niveau: B
+heures: 3
+ect: partiel
+prerequis: [raisonnement]
+programme:
+  annee: 1
+  semestres: [1, 2, 3]
+  rubriques:
+    - "Généralités sur les suites réelles : monotonie, suites bornées"
+    - "Suites arithmétiques et géométriques, somme des termes d'une suite géométrique"
+    - "Suites arithmético-géométriques (méthode du point fixe)"
+    - "Suites récurrentes linéaires d'ordre 2 (équation caractéristique à racines réelles)"
+    - "Convergence : définition, opérations, passage à la limite dans une inégalité, encadrement"
+    - "Théorème de la limite monotone, suites adjacentes, suites extraites (u2n) et (u2n+1)"
+    - "Croissances comparées des suites ((ln n)^b, n^a, q^n)"
+    - "Inégalité des accroissements finis appliquée à un+1 = f(un) (|f'| ≤ k < 1)"
+    - "Suites récurrentes un+1 = f(un) : point fixe, cas f croissante (complément 2e année)"
+manuel:
+  - source: manuel-2
+    chapitre: Chapitre 6
+    pages: 181-200
+    note: "Suites récurrentes un+1 = f(un) (tome 1 absent pour la 1re année)"
+objectif:
+  savoirFaire:
+    - "Étudier la monotonie d'une suite et déterminer le terme général d'une suite arithmétique, géométrique, arithmético-géométrique ou récurrente linéaire d'ordre 2 (à racines réelles)."
+    - "Calculer une somme géométrique finie sans oublier le cas $q = 1$ ni le nombre de termes."
+    - "Prouver la convergence d'une suite par encadrement, limite monotone, suites adjacentes ou suites extraites $(u_{2n})$ et $(u_{2n+1})$."
+    - "Lever une forme indéterminée à l'aide des croissances comparées entre $(\\ln n)^b$, $n^a$ et $q^n$."
+    - "Majorer l'erreur $|u_n - \\ell|$ par l'inégalité des accroissements finis lorsque $|f'| \\leqslant k < 1$, et étudier une suite $u_{n+1} = f(u_n)$ via le point fixe *(complément 2e année)*."
+    - "Modéliser un emprunt amortissable ou une rente constante et calculer numériquement une suite récurrente en Python."
+finance:
+  titre: Quelle mensualité pour amortir un emprunt immobilier ?
+  probleme: |
+    Un ménage emprunte un capital $C_0 = 200\,000$ € sur $20$ ans ($N = 240$ mensualités) au taux mensuel constant $t = 0{,}003$ ($0{,}3\,\%$ par mois). À la fin de chaque mois $n$, les intérêts $t\,C_n$ s'ajoutent au capital restant dû $C_n$, puis la banque prélève une mensualité constante $m$ :
+    $$C_{n+1} = (1 + t)\,C_n - m.$$
+
+    Quelle mensualité $m$ permet de solder exactement l'emprunt au bout de $240$ mois ($C_{240} = 0$) ? Quel est le coût total des intérêts, et combien reste-t-il à rembourser exactement à mi-parcours ($n = 120$) ?
+  resolution: |
+    $(C_n)$ est une **suite arithmético-géométrique** de raison $1 + t \neq 1$. Son point fixe vaut $\ell = \dfrac{-m}{1 - (1+t)} = \dfrac{m}{t}$. La suite auxiliaire $v_n = C_n - \dfrac{m}{t}$ est géométrique de raison $1 + t$, d'où pour tout $n \in \N$ :
+    $$C_n = (1 + t)^n \left(C_0 - \frac{m}{t}\right) + \frac{m}{t}.$$
+
+    La condition d'amortissement $C_N = 0$ équivaut à $(1+t)^N C_0 = \dfrac{m}{t}\big((1+t)^N - 1\big)$, soit :
+    $$m = C_0\,\frac{t}{1 - (1+t)^{-N}}.$$
+    On retrouve exactement le principe d'**actualisation d'une rente constante** : la somme géométrique des mensualités actualisées vaut $C_0 = \displaystyle\sum_{k=1}^{N} \frac{m}{(1+t)^k}$.
+
+    - **Mensualité** : $m = 200\,000 \times \dfrac{0{,}003}{1 - 1{,}003^{-240}} \approx 1\,170{,}22$ € par mois (valeur non arrondie : $1\,170{,}2229$ €).
+    - **Coût total des intérêts** : $240\,m - C_0 \approx 280\,853{,}50 - 200\,000 = 80\,853{,}50$ €, soit environ $40{,}4\,\%$ du capital emprunté.
+    - **Capital restant dû à mi-parcours** ($10$ ans, $n = 120$) : $C_{120} \approx 117\,781{,}99$ €, soit encore **$58{,}9\,\%$** du capital initial ! En début de prêt, la part d'intérêts ($t\,C_n$) domine et le capital s'amortit lentement.
+
+    Lorsque $N \to +\infty$, $(1+t)^{-N} \to 0$ et $m \to C_0\,t = 600$ € : on ne paie alors plus que les intérêts, sans jamais rembourser le capital (rente perpétuelle). Ce modèle suppose un taux fixe et aucun remboursement anticipé ni défaut.
+projetsDebloques: []
+visualisations:
+  - id: suites-recurrentes
+    titre: Trajectoire en escalier d'une suite récurrente
+    description: "Fais varier $u_0$ et la fonction $f$ (arithmético-géométrique, $\\sqrt{2+x}$ ou Héron) pour observer la convergence vers le point fixe $\\ell$."

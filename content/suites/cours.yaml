@@ -1,0 +1,377 @@
+etapes:
+  - id: generalites
+    titre: Généralités, monotonie et suites bornées
+    intuition: |
+      Une **suite réelle** est une fonction définie sur $\N$ (ou à partir d'un rang $n_0$) à valeurs dans $\R$ : elle décrit l'évolution d'une grandeur étape par étape (capital mensuel, prix journalier, erreur d'un algorithme). Avant de chercher sa limite, on observe deux propriétés fondamentales : dans quel sens elle évolue (**monotonie**) et si elle reste enfermée entre deux barrières (**bornes**).
+    exemple: |
+      Considérons la suite explicite $u_n = \dfrac{2n + 1}{n + 2}$ pour $n \in \N$.
+
+      - **Monotonie** : pour tout $n \in \N$,
+        $$u_{n+1} - u_n = \frac{2n+3}{n+3} - \frac{2n+1}{n+2} = \frac{(2n+3)(n+2) - (2n+1)(n+3)}{(n+3)(n+2)} = \frac{3}{(n+2)(n+3)} > 0.$$
+        La suite $(u_n)$ est donc strictement croissante.
+      - **Bornes** : $u_n = \dfrac{2(n+2) - 3}{n+2} = 2 - \dfrac{3}{n+2}$. Ainsi, pour tout $n \in \N$, $\dfrac12 = u_0 \leqslant u_n < 2$ : la suite est bornée.
+    enonce: |
+      Une **suite réelle** $(u_n)_{n \geqslant n_0}$ peut être définie :
+      - de manière **explicite** : $u_n = f(n)$ (restriction d'une fonction de variable réelle aux entiers) ;
+      - par une **relation de récurrence** : donnée des premiers termes et d'une relation reliant $u_{n+1}$ (ou $u_{n+2}$) aux termes précédents.
+
+      **Monotonie.** La suite $(u_n)_{n \geqslant n_0}$ est dite :
+      - **croissante** (resp. **décroissante**) si $\forall n \geqslant n_0,\ u_{n+1} \geqslant u_n$ (resp. $u_{n+1} \leqslant u_n$) ;
+      - **monotone** si elle est croissante ou décroissante (éventuellement à partir d'un certain rang).
+
+      Pour étudier la monotonie, on dispose de trois outils :
+      1. le signe de $u_{n+1} - u_n$ ;
+      2. si $u_n > 0$ pour tout $n$, la comparaison de $\dfrac{u_{n+1}}{u_n}$ à $1$ ;
+      3. si $u_n = f(n)$, les variations de la fonction $f$ sur $[n_0, +\infty[$.
+
+      **Suites bornées.** $(u_n)$ est **majorée** (resp. **minorée**) s'il existe $M \in \R$ (resp. $m \in \R$) tel que $\forall n \geqslant n_0,\ u_n \leqslant M$ (resp. $u_n \geqslant m$). Elle est **bornée** si elle est à la fois majorée et minorée, c'est-à-dire s'il existe $C \geqslant 0$ tel que $\forall n \geqslant n_0,\ |u_n| \leqslant C$.
+    piege: |
+      Ne compare **jamais** $\dfrac{u_{n+1}}{u_n}$ à $1$ sans avoir vérifié que $u_n > 0$ ! Si $u_n = -2^n < 0$, on a $\dfrac{u_{n+1}}{u_n} = 2 > 1$, alors que la suite est **décroissante** ($-1, -2, -4, \dots$).
+
+      De même, « majorée » ne signifie pas « convergente » : $(-1)^n$ est bornée entre $-1$ et $1$, mais diverge.
+    question:
+      id: q-suit-generalites
+      type: qcm
+      enonce: "On pose $u_n = \\dfrac{n}{2^n}$ pour tout $n \\in \\N^*$. Quelle affirmation est vraie ?"
+      choix:
+        - "La suite $(u_n)_{n \\geqslant 1}$ est strictement croissante."
+        - "La suite $(u_n)_{n \\geqslant 1}$ est décroissante."
+        - "La suite $(u_n)_{n \\geqslant 1}$ n'est pas monotone."
+        - "La suite $(u_n)_{n \\geqslant 1}$ n'est pas minorée."
+      reponses: [1]
+      explication: "Pour tout $n \\geqslant 1$, $u_n > 0$ et $\\dfrac{u_{n+1}}{u_n} = \\dfrac{n+1}{2n} \\leqslant 1$ car $n + 1 \\leqslant 2n \\iff n \\geqslant 1$. La suite est donc décroissante (avec $u_1 = u_2 = \\frac12$, puis strictement décroissante à partir de $n = 2$)."
+
+  - id: arith-geom
+    titre: Suites arithmétiques et géométriques
+    intuition: |
+      Une suite **arithmétique** ajoute la même quantité à chaque pas (intérêts simples) ; une suite **géométrique** multiplie par le même facteur à chaque pas (intérêts composés). Leur force tient à deux formules exactes : le terme de rang $n$ et la somme des $n+1$ premiers termes, base de toute l'actualisation financière.
+    exemple: |
+      Un placement de $1\,000$ € rémunéré au taux annuel composé de $5\,\%$ suit une suite géométrique de raison $q = 1{,}05$ : au bout de $10$ ans, le capital vaut
+      $$C_{10} = 1\,000 \times 1{,}05^{10} \approx 1\,628{,}89\text{ euros}.$$
+
+      Par ailleurs, pour $q = \dfrac12$ :
+      $$\sum_{k=0}^{5} \left(\frac12\right)^k = \frac{1 - (1/2)^6}{1 - 1/2} = 2\left(1 - \frac{1}{64}\right) = \frac{63}{32} = 1{,}96875.$$
+    enonce: |
+      **Suite arithmétique** de raison $r \in \R$ : $\forall n \in \N,\ u_{n+1} = u_n + r$.
+      - Terme général : $u_n = u_0 + nr$, et plus généralement $u_n = u_p + (n-p)r$ pour tous $n, p \in \N$.
+      - Somme de termes consécutifs : $\displaystyle\sum_{k=p}^{n} u_k = (n - p + 1)\,\frac{u_p + u_n}{2}$ (nombre de termes $\times$ moyenne du premier et du dernier).
+
+      **Suite géométrique** de raison $q \in \R$ : $\forall n \in \N,\ u_{n+1} = q\,u_n$.
+      - Terme général : $u_n = u_0\,q^n$, et pour $q \neq 0$, $u_n = u_p\,q^{n-p}$.
+      - **Somme géométrique** : pour tout $n \in \N$,
+        $$\sum_{k=0}^{n} q^k = \begin{cases} \dfrac{1 - q^{n+1}}{1 - q} & \text{si } q \neq 1, \\[8pt] n + 1 & \text{si } q = 1. \end{cases}$$
+        Plus généralement, pour $p \leqslant n$ et $q \neq 1$ : $\displaystyle\sum_{k=p}^{n} q^k = q^p\,\frac{1 - q^{n-p+1}}{1 - q}$.
+      - **Limite de $(q^n)$** :
+        - si $q > 1$ : $\lim q^n = +\infty$ ;
+        - si $q = 1$ : $\lim q^n = 1$ ;
+        - si $|q| < 1$ (c'est-à-dire $-1 < q < 1$) : $\lim q^n = 0$ ;
+        - si $q \leqslant -1$ : $(q^n)$ n'a **pas de limite** (elle oscille).
+    piege: |
+      Deux erreurs classiques coûtent cher en copie :
+      1. Appliquer $\dfrac{1 - q^{n+1}}{1 - q}$ sans vérifier $q \neq 1$ (division par $0$ si $q = 1$).
+      2. Oublier le **$+1$** dans le nombre de termes : de $k = 0$ à $k = n$, il y a $n + 1$ termes ; de $k = p$ à $k = n$, il y a $n - p + 1$ termes.
+    question:
+      id: q-suit-arith-geom
+      type: numerique
+      enonce: "Calcule la somme géométrique $S = \\displaystyle\\sum_{k=0}^{4} 3^k$."
+      reponse: 121
+      tolerance: 0
+      explication: "Comme $3 \\neq 1$, $S = \\dfrac{1 - 3^5}{1 - 3} = \\dfrac{3^5 - 1}{2} = \\dfrac{243 - 1}{2} = 121$ (vérification : $1 + 3 + 9 + 27 + 81 = 121$)."
+
+  - id: arithmetico-geom
+    titre: Suites arithmético-géométriques
+    intuition: |
+      À chaque étape, on multiplie par $a$ **et** on ajoute $b$ : $u_{n+1} = a\,u_n + b$. C'est exactement l'équation d'un compte épargne à versements réguliers ou d'un emprunt à mensualités constantes. L'astuce est un changement d'origine : en mesurant l'écart au **point fixe** $\ell$, le terme constant $b$ disparaît et la suite devient purement géométrique.
+    exemple: |
+      Soit $u_0 = 1$ et $\forall n \in \N,\ u_{n+1} = \dfrac12 u_n + 3$.
+
+      1. **Point fixe** : on résout $\ell = \dfrac12 \ell + 3 \iff \dfrac12 \ell = 3 \iff \ell = 6$.
+      2. **Suite auxiliaire** : posons $v_n = u_n - 6$. Pour tout $n \in \N$,
+         $$v_{n+1} = u_{n+1} - 6 = \left(\frac12 u_n + 3\right) - \left(\frac12 \times 6 + 3\right) = \frac12(u_n - 6) = \frac12 v_n.$$
+         $(v_n)$ est géométrique de raison $\dfrac12$ et de premier terme $v_0 = u_0 - 6 = -5$.
+      3. **Forme explicite et limite** : $v_n = -5\left(\dfrac12\right)^n$, d'où $u_n = 6 - 5\left(\dfrac12\right)^n$. Comme $\left|\dfrac12\right| < 1$, $(u_n)$ converge vers $6$.
+    enonce: |
+      Soient $a, b \in \R$ et $(u_n)$ définie par $u_0 \in \R$ et $\forall n \in \N,\ u_{n+1} = a\,u_n + b$.
+
+      - **Si $a = 1$** : $(u_n)$ est arithmétique de raison $b$, donc $u_n = u_0 + nb$.
+      - **Si $a \neq 1$** : l'équation $\ell = a\ell + b$ admet une unique solution $\ell = \dfrac{b}{1 - a}$ (le point fixe). La suite auxiliaire $v_n = u_n - \ell$ est **géométrique de raison $a$** :
+        $$\forall n \in \N,\quad v_{n+1} = a\,v_n, \quad\text{donc}\quad u_n = a^n\,(u_0 - \ell) + \ell.$$
+      - **Convergence** (pour $a \neq 1$ et $u_0 \neq \ell$) : $(u_n)$ converge si et seulement si $|a| < 1$, et dans ce cas $\lim_{n\to+\infty} u_n = \ell$. Si $u_0 = \ell$, la suite est constante égale à $\ell$.
+    piege: |
+      Dans une copie de concours, **ne parachute jamais** la formule $u_n = a^n(u_0 - \ell) + \ell$ sans la redémontrer ! Le programme demande explicitement de savoir **se ramener à une suite géométrique** : écris l'équation du point fixe $\ell = a\ell + b$, pose $v_n = u_n - \ell$ et montre $v_{n+1} = a v_n$ en trois lignes.
+    question:
+      id: q-suit-ag
+      type: numerique
+      enonce: "On définit $(u_n)$ par $u_0 = 5$ et $u_{n+1} = 0{,}8\\,u_n + 4$. Quelle est la limite de $(u_n)$ ?"
+      reponse: 20
+      tolerance: 0
+      explication: "Le point fixe vérifie $\\ell = 0{,}8\\ell + 4 \\iff 0{,}2\\ell = 4 \\iff \\ell = 20$. Comme $|0{,}8| < 1$, $u_n = 20 - 15 \\times 0{,}8^n \\to 20$."
+    viz: suites-recurrentes
+
+  - id: ordre-2
+    titre: Suites récurrentes linéaires d'ordre 2
+    intuition: |
+      Quand un terme dépend des **deux** précédents selon $u_{n+2} = a\,u_{n+1} + b\,u_n$, on cherche d'abord des solutions géométriques élémentaires $u_n = r^n$ ($r \neq 0$). En remplaçant dans la récurrence et en divisant par $r^n$, on tombe sur une équation du second degré : l'**équation caractéristique**. Toute solution est ensuite une combinaison linéaire des solutions de base.
+    exemple: |
+      Soit $u_0 = 2$, $u_1 = 5$ et $\forall n \in \N,\ u_{n+2} = 3 u_{n+1} - 2 u_n$.
+
+      1. **Équation caractéristique** : $r^2 - 3r + 2 = 0$, soit $(r - 1)(r - 2) = 0$. Deux racines réelles distinctes : $r_1 = 1$ et $r_2 = 2$.
+      2. **Forme générale** : il existe $(\lambda, \mu) \in \R^2$ tel que $\forall n \in \N,\ u_n = \lambda \cdot 1^n + \mu \cdot 2^n = \lambda + \mu\,2^n$.
+      3. **Conditions initiales** :
+         $$\begin{cases} u_0 = 2 \iff \lambda + \mu = 2, \\ u_1 = 5 \iff \lambda + 2\mu = 5. \end{cases}$$
+         Par différence, $\mu = 3$, puis $\lambda = -1$. D'où $\forall n \in \N,\ u_n = 3 \cdot 2^n - 1$.
+
+      Vérification rapide : $u_0 = 2$, $u_1 = 5$, $u_2 = 11 = 3 \times 5 - 2 \times 2$.
+    enonce: |
+      Soient $a, b \in \R$ avec $b \neq 0$, et $(u_n)$ vérifiant $\forall n \in \N,\ u_{n+2} = a\,u_{n+1} + b\,u_n$. On lui associe son **équation caractéristique** :
+      $$r^2 - a\,r - b = 0, \qquad \Delta = a^2 + 4b.$$
+
+      Au programme ECG, on se limite au cas où les racines sont réelles ($\Delta \geqslant 0$) :
+      - **Si $\Delta > 0$**, l'équation possède deux racines réelles distinctes $r_1$ et $r_2$. Il existe un unique couple $(\lambda, \mu) \in \R^2$ tel que :
+        $$\forall n \in \N,\qquad u_n = \lambda\,r_1^n + \mu\,r_2^n.$$
+      - **Si $\Delta = 0$**, l'équation possède une racine réelle double $r_0 = \dfrac{a}{2}$. Il existe un unique couple $(\lambda, \mu) \in \R^2$ tel que :
+        $$\forall n \in \N,\qquad u_n = (\lambda + \mu\,n)\,r_0^n.$$
+
+      Dans les deux cas, les constantes $\lambda$ et $\mu$ se déterminent en résolvant le système formé par les conditions initiales $u_0$ et $u_1$.
+    piege: |
+      Deux pièges très fréquents :
+      1. **Erreur de signe** : la relation $u_{n+2} = a u_{n+1} + b u_n$ donne $r^2 - ar - b = 0$ (tout passer dans le même membre : $u_{n+2} - a u_{n+1} - b u_n = 0$), pas $r^2 + ar + b = 0$ !
+      2. **Racine double** : oublier le facteur $n$ dans $(\lambda + \mu n)\,r_0^n$. Et vérifie **toujours** ta formule sur $u_2$ !
+    question:
+      id: q-suit-ordre2
+      type: numerique
+      enonce: "On définit $(u_n)$ par $u_0 = 1$, $u_1 = 4$ et $u_{n+2} = 4 u_{n+1} - 4 u_n$. Calcule $u_3$."
+      reponse: 32
+      tolerance: 0
+      explication: "Équation caractéristique : $r^2 - 4r + 4 = (r-2)^2 = 0$, racine double $r_0 = 2$. Donc $u_n = (\\lambda + \\mu n)2^n$. Avec $u_0 = 1$ on a $\\lambda = 1$, et $u_1 = (1+\\mu)\\cdot 2 = 4$ donne $\\mu = 1$. Ainsi $u_n = (1+n)2^n$ et $u_3 = 4 \\times 8 = 32$ (vérification directe : $u_2 = 16 - 4 = 12$, $u_3 = 48 - 16 = 32$)."
+
+  - id: convergence-outils
+    titre: Convergence, opérations et encadrement
+    intuition: |
+      Dire que $(u_n)$ converge vers $\ell$, c'est dire que quelle que soit la fenêtre ouverte choisie autour de $\ell$, aussi étroite soit-elle, tous les termes de la suite finissent par y entrer définitivement. Pour calculer une limite, on combine les limites connues par opérations algébriques ou on coince la suite entre deux suites de même limite.
+    exemple: |
+      Soit $u_n = \dfrac{2n + (-1)^n}{n + 1}$ pour $n \in \N$. Comme $-1 \leqslant (-1)^n \leqslant 1$, on a pour tout $n \in \N$ :
+      $$\frac{2n - 1}{n + 1} \leqslant u_n \leqslant \frac{2n + 1}{n + 1}.$$
+      Or, pour tout $n \geqslant 1$, $\dfrac{2n - 1}{n + 1} = \dfrac{2 - \frac1n}{1 + \frac1n} \to 2$ et $\dfrac{2n + 1}{n + 1} = \dfrac{2 + \frac1n}{1 + \frac1n} \to 2$. Par le **théorème d'encadrement**, $(u_n)$ converge vers $2$.
+    enonce: |
+      **Définition.** $(u_n)$ **converge** vers $\ell \in \R$ si tout intervalle ouvert contenant $\ell$ contient tous les termes $u_n$ à partir d'un certain rang (hormis un nombre fini d'indices). On écrit $\lim_{n\to+\infty} u_n = \ell$.
+      - Si elle existe, la limite est **unique**.
+      - $(u_n)$ tend vers $+\infty$ si pour tout réel $A$, $u_n \geqslant A$ à partir d'un certain rang (de même pour $-\infty$). Une suite qui ne converge vers aucun réel est dite **divergente** (limite infinie ou absence de limite).
+      - Toute suite convergente est **bornée**.
+
+      **Opérations algébriques.** Si $u_n \to \ell$ et $v_n \to \ell'$ (réels), alors $u_n + v_n \to \ell + \ell'$, $u_n v_n \to \ell\ell'$, et si $\ell' \neq 0$, $\dfrac{u_n}{v_n} \to \dfrac{\ell}{\ell'}$. Les **formes indéterminées** sont $\infty - \infty$, $0 \times \infty$, $\dfrac{\infty}{\infty}$ et $\dfrac{0}{0}$.
+
+      **Ordre et encadrement.**
+      - **Passage à la limite dans une inégalité** : si $u_n \leqslant v_n$ à partir d'un certain rang et si $u_n \to \ell \in \R$ et $v_n \to \ell' \in \R$, alors $\ell \leqslant \ell'$.
+      - **Théorème d'encadrement (gendarmes)** : si $v_n \leqslant u_n \leqslant w_n$ à partir d'un certain rang et si $v_n \to \ell$ et $w_n \to \ell$ ($\ell \in \R$), alors $(u_n)$ **converge** et $\lim u_n = \ell$.
+      - **Comparaison à l'infini** : si $u_n \geqslant v_n$ à partir d'un certain rang et $v_n \to +\infty$, alors $u_n \to +\infty$ (et résultat symétrique pour $-\infty$).
+    piege: |
+      Une inégalité **stricte** ne se conserve pas à la limite : on a $0 < \dfrac{1}{n+1}$ pour tout $n \in \N$, mais à la limite $0 \leqslant 0$, pas $0 < 0$ ! En copie, transforme toujours $<$ en $\leqslant$ au moment du passage à la limite.
+
+      De même, n'écris $\lim(u_n + v_n) = \lim u_n + \lim v_n$ qu'après avoir vérifié que les deux limites existent (et ne forment pas $\infty - \infty$).
+    question:
+      id: q-suit-conv
+      type: vraifaux
+      enonce: "Si $u_n > 0$ pour tout $n \\in \\N$ et si $(u_n)$ converge vers $\\ell$, alors $\\ell > 0$."
+      reponse: false
+      explication: "Faux : le passage à la limite rend les inégalités **larges**, donc on peut seulement conclure $\\ell \\geqslant 0$. Contre-exemple : $u_n = \\frac{1}{n+1} > 0$, mais $\\ell = 0$."
+
+  - id: monotone-adjacentes
+    titre: Limite monotone, suites adjacentes et suites extraites
+    intuition: |
+      Comment prouver qu'une suite **converge** quand on ne connaît pas encore sa limite ? Trois théorèmes d'existence puissants répondent à ce problème : une suite qui monte sans pouvoir dépasser un plafond doit se stabiliser (**limite monotone**) ; deux suites qui avancent l'une vers l'autre en se rapprochant finissent par se rencontrer (**suites adjacentes**) ; et si les termes pairs et impairs visent la même cible, toute la suite y va (**suites extraites**).
+    exemple: |
+      Considérons $a_n = 1 - \dfrac{1}{n}$ et $b_n = 1 + \dfrac{1}{n}$ pour $n \in \N^*$.
+      - $(a_n)$ est croissante ($a_{n+1} - a_n = \frac{1}{n(n+1)} > 0$) ;
+      - $(b_n)$ est décroissante ($b_{n+1} - b_n = -\frac{1}{n(n+1)} < 0$) ;
+      - $b_n - a_n = \dfrac{2}{n} \to 0$.
+
+      Elles sont donc **adjacentes**, et convergent vers une même limite $\ell$ vérifiant $a_n \leqslant \ell \leqslant b_n$ pour tout $n \geqslant 1$ (ici $\ell = 1$).
+    enonce: |
+      **Théorème de la limite monotone.**
+      - Toute suite **croissante et majorée** converge (et si $\forall n,\ u_n \leqslant M$, alors $\ell \leqslant M$).
+      - Toute suite **décroissante et minorée** converge (et si $\forall n,\ u_n \geqslant m$, alors $\ell \geqslant m$).
+      - Toute suite croissante **non majorée** tend vers $+\infty$ ; toute suite décroissante **non minorée** tend vers $-\infty$.
+
+      **Suites adjacentes.** Deux suites $(a_n)$ et $(b_n)$ sont dites **adjacentes** si :
+      1. $(a_n)$ est croissante ;
+      2. $(b_n)$ est décroissante ;
+      3. $\lim_{n\to+\infty} (b_n - a_n) = 0$.
+
+      **Théorème** : deux suites adjacentes **convergent** et ont la **même limite** $\ell$. De plus, pour tout $n$, $a_n \leqslant \ell \leqslant b_n$, ce qui fournit un encadrement numérique de $\ell$ d'amplitude $b_n - a_n$.
+
+      **Suites extraites $(u_{2n})$ et $(u_{2n+1})$.**
+      - Si $(u_n)$ converge vers $\ell$, alors $(u_{2n})$ et $(u_{2n+1})$ convergent aussi vers $\ell$.
+      - **Réciproquement**, si $(u_{2n})$ et $(u_{2n+1})$ convergent vers la **même** limite $\ell$, alors $(u_n)$ converge vers $\ell$.
+      - **Contraposée** : si $(u_{2n})$ et $(u_{2n+1})$ ont des limites différentes (ou si l'une diverge), alors $(u_n)$ **diverge**.
+    piege: |
+      1. Une suite croissante et majorée par $M$ converge vers une limite $\ell \leqslant M$, **pas forcément égale à $M$** ! Exemple : $u_n = 1 - \frac{1}{n}$ est croissante et majorée par $5$, mais converge vers $1$.
+      2. Pour les suites extraites, il faut que $(u_{2n})$ et $(u_{2n+1})$ aient la **même** limite : pour $u_n = (-1)^n$, $u_{2n} = 1 \to 1$ et $u_{2n+1} = -1 \to -1$, donc $(u_n)$ diverge.
+    question:
+      id: q-suit-monotone
+      type: vraifaux
+      enonce: "Pour $n \\in \\N^*$, on pose $u_n = (-1)^n + \\dfrac{1}{n}$. Les suites $(u_{2n})$ et $(u_{2n+1})$ convergent toutes les deux, donc $(u_n)$ converge."
+      reponse: false
+      explication: "$u_{2n} = 1 + \\frac{1}{2n} \\to 1$ et $u_{2n+1} = -1 + \\frac{1}{2n+1} \\to -1$. Leurs limites sont **distinctes** ($1 \\neq -1$), donc $(u_n)$ diverge."
+
+  - id: croissances-comparees
+    titre: Croissances comparées des suites usuelles
+    intuition: |
+      Lorsque $n \to +\infty$, toutes les suites qui tendent vers $+\infty$ ne grandissent pas à la même vitesse. À l'infini, les **puissances** $n^a$ ($a > 0$) écrasent toujours les **logarithmes** $(\ln n)^b$, et les **suites géométriques** $q^n$ ($q > 1$) écrasent toujours les puissances $n^a$ — même pour un exposant $a = 100$ et une raison $q = 1{,}01$ !
+    exemple: |
+      Calculons la limite de $u_n = \dfrac{3^n + n^4}{3^n - 2^n}$ pour $n \geqslant 1$.
+
+      On met en facteur le terme dominant ($3^n$) au numérateur et au dénominateur :
+      $$u_n = \frac{3^n\left(1 + \dfrac{n^4}{3^n}\right)}{3^n\left(1 - \left(\dfrac{2}{3}\right)^n\right)} = \frac{1 + \dfrac{n^4}{3^n}}{1 - \left(\dfrac{2}{3}\right)^n}.$$
+      Par croissance comparée ($3 > 1$), $\dfrac{n^4}{3^n} \to 0$, et comme $\left|\dfrac23\right| < 1$, $\left(\dfrac23\right)^n \to 0$. Par quotient, $\lim_{n\to+\infty} u_n = \dfrac{1 + 0}{1 - 0} = 1$.
+    enonce: |
+      **Théorème des croissances comparées** (admis). Pour tous réels $a > 0$, $b > 0$ et $q > 1$ :
+      $$\lim_{n\to+\infty} \frac{(\ln n)^b}{n^a} = 0, \qquad \lim_{n\to+\infty} \frac{n^a}{q^n} = 0, \qquad \lim_{n\to+\infty} \frac{(\ln n)^b}{q^n} = 0.$$
+
+      **Conséquence utile** : si $0 < r < 1$ et $a > 0$, alors en posant $q = \dfrac{1}{r} > 1$, on obtient
+      $$\lim_{n\to+\infty} n^a\,r^n = \lim_{n\to+\infty} \frac{n^a}{q^n} = 0.$$
+
+      Hiérarchie à retenir en $+\infty$ (pour $b > 0$, $a > 0$, $q > 1$) :
+      $$(\ln n)^b \;\ll\; n^a \;\ll\; q^n.$$
+    piege: |
+      Vérifie **toujours** les hypothèses sur les paramètres !
+      - Pour $\dfrac{n^a}{q^n} \to 0$, il faut **$q > 1$**. Si $q = 1$, $\dfrac{n^a}{1^n} = n^a \to +\infty$ ; si $0 < q < 1$, $\dfrac{n^a}{q^n} \to +\infty$ !
+      - Dans une somme ou un quotient, ne « simplifie » jamais à vue : **factorise par le terme dominant** afin d'appliquer proprement les opérations sur les limites.
+    question:
+      id: q-suit-croiss
+      type: qcm
+      enonce: "Quelle est la limite de $u_n = \\dfrac{2n^3 + 5^n}{3 \\cdot 5^n - n^{10}}$ quand $n \\to +\\infty$ ?"
+      choix:
+        - "$0$"
+        - "$\\dfrac13$"
+        - "$-\\infty$"
+        - "$+\\infty$"
+      reponses: [1]
+      explication: "On factorise par $5^n$ : $u_n = \\dfrac{\\frac{2n^3}{5^n} + 1}{3 - \\frac{n^{10}}{5^n}}$. Par croissance comparée ($5 > 1$), $\\frac{n^3}{5^n} \\to 0$ et $\\frac{n^{10}}{5^n} \\to 0$, donc $u_n \\to \\dfrac{1}{3}$."
+
+  - id: iaf-contraction
+    titre: Inégalité des accroissements finis et suites contractantes
+    intuition: |
+      Si la pente $|f'(x)|$ d'une fonction reste inférieure à une constante $k < 1$ sur un intervalle $I$ contenant les termes de la suite et le point fixe $\ell$, alors chaque application de $f$ **rapproche** $u_n$ de $\ell$ d'un facteur au moins $k$. L'erreur $|u_n - \ell|$ décroît alors au moins aussi vite que la suite géométrique $k^n |u_0 - \ell|$ : non seulement on prouve la convergence, mais on sait aussi **à quelle vitesse** !
+    exemple: |
+      Soit $f(x) = \sqrt{2 + x}$ sur $I = [1, +\infty[$, et la suite $u_0 = 1$, $u_{n+1} = f(u_n)$.
+      - $I$ est stable par $f$ : si $x \geqslant 1$, $f(x) \geqslant \sqrt{3} \geqslant 1$. De plus $\ell = 2 \in I$ vérifie $f(2) = 2$.
+      - $f$ est dérivable sur $I$ et $f'(x) = \dfrac{1}{2\sqrt{2 + x}}$. Pour tout $x \geqslant 1$,
+        $$0 < f'(x) \leqslant \frac{1}{2\sqrt{3}} = k < 1 \qquad (k \approx 0{,}289).$$
+      - Par l'IAF, pour tout $n \in \N$, $|u_{n+1} - 2| = |f(u_n) - f(2)| \leqslant k\,|u_n - 2|$.
+      - Par récurrence : $|u_n - 2| \leqslant k^n\,|u_0 - 2| = \left(\dfrac{1}{2\sqrt{3}}\right)^n$. Comme $0 \leqslant k < 1$, $k^n \to 0$, donc $u_n \to 2$. À $n = 5$, on garantit déjà $|u_5 - 2| \leqslant k^5 \approx 2{,}0 \cdot 10^{-3}$ (l'écart réel vaut $1{,}07 \cdot 10^{-3}$).
+    enonce: |
+      **Inégalité des accroissements finis (IAF).** Soit $f$ une fonction dérivable sur un intervalle $I$. S'il existe $k \geqslant 0$ tel que $\forall x \in I,\ |f'(x)| \leqslant k$, alors :
+      $$\forall (a, b) \in I^2,\qquad |f(b) - f(a)| \leqslant k\,|b - a|.$$
+
+      **Application aux suites récurrentes $u_{n+1} = f(u_n)$.** On suppose que :
+      1. $I$ est un intervalle **stable** par $f$ (pour tout $x \in I$, $f(x) \in I$) et $u_0 \in I$ (donc par récurrence $\forall n \in \N,\ u_n \in I$) ;
+      2. $\ell \in I$ est un point fixe de $f$ ($f(\ell) = \ell$) ;
+      3. $f$ est dérivable sur $I$ et il existe **$k \in [0, 1[$** tel que $\forall x \in I,\ |f'(x)| \leqslant k$.
+
+      Alors, par récurrence immédiate à l'aide de l'IAF :
+      $$\forall n \in \N,\qquad |u_n - \ell| \leqslant k^n\,|u_0 - \ell|.$$
+      Comme $0 \leqslant k < 1$, $k^n \to 0$, donc par encadrement $(u_n)$ **converge vers $\ell$**. De plus, cette majoration permet de trouver un rang $n$ garantissant $|u_n - \ell| \leqslant \varepsilon$ en résolvant $k^n |u_0 - \ell| \leqslant \varepsilon$ par passage au logarithme.
+    piege: |
+      Trois hypothèses sont **indispensables** avant d'appliquer l'IAF à $u_n$ et $\ell$ :
+      1. vérifier que $u_n \in I$ pour tout $n$ (par stabilité de $I$ et récurrence) **et** que $\ell \in I$ ;
+      2. vérifier que $k$ est une **constante indépendante de $x$** ;
+      3. vérifier que **$k < 1$** (strictement) pour conclure que $k^n \to 0$.
+    question:
+      id: q-suit-iaf
+      type: numerique
+      enonce: "On suppose $I$ stable par $f$, $u_0 \\in I$, $\\ell \\in I$ point fixe, $|u_0 - \\ell| = 4$ et $|f'(x)| \\leqslant \\frac12$ sur $I$. Quelle majoration de $|u_3 - \\ell|$ donne l'IAF ?"
+      reponse: 0.5
+      tolerance: 0
+      explication: "Par l'IAF et récurrence, $|u_3 - \\ell| \\leqslant \\left(\\frac12\\right)^3 |u_0 - \\ell| = \\frac18 \\times 4 = 0{,}5$."
+    viz: suites-recurrentes
+
+  - id: point-fixe-recurrentes
+    titre: "Suites $u_{n+1} = f(u_n)$ : point fixe et cas $f$ croissante (complément 2e année)"
+    intuition: |
+      *(Complément 2e année — semestre 3.)* Graphiquement, construire $u_{n+1} = f(u_n)$ revient à rebondir en escalier entre la courbe $y = f(x)$ et la droite $y = x$. Si cet escalier se tasse vers un point $\ell$, et si la courbe ne « saute » pas en $\ell$ (continuité), ce point est forcément une intersection des deux courbes : $f(\ell) = \ell$. Et lorsque $f$ est **croissante**, les rebonds vont toujours dans la même direction : la suite $(u_n)$ est automatiquement monotone.
+    exemple: |
+      Soit $u_0 = 0$ et $u_{n+1} = f(u_n)$ avec $f(x) = \sqrt{2 + x}$.
+      1. **Stabilité** : $f$ est croissante sur $[-2, +\infty[$, avec $f(0) = \sqrt{2}$ et $f(2) = 2$, donc $f([0, 2]) = [\sqrt{2}, 2] \subset [0, 2]$. Comme $u_0 = 0 \in [0, 2]$, par récurrence $\forall n \in \N,\ 0 \leqslant u_n \leqslant 2$.
+      2. **Monotonie** : $f$ est croissante et $u_0 = 0 \leqslant \sqrt{2} = u_1$. Par récurrence, $u_n \leqslant u_{n+1} \implies f(u_n) \leqslant f(u_{n+1}) \implies u_{n+1} \leqslant u_{n+2}$. Donc $(u_n)$ est croissante.
+      3. **Convergence** : croissante et majorée par $2$, $(u_n)$ converge vers un réel $\ell \in [0, 2]$ (par passage à la limite dans $0 \leqslant u_n \leqslant 2$).
+      4. **Point fixe** : $f$ est continue en $\ell \in [0, 2]$, donc $f(\ell) = \ell$, soit $\sqrt{2 + \ell} = \ell \iff \ell^2 - \ell - 2 = 0$ avec $\ell \geqslant 0$. Les racines sont $-1$ et $2$ ; comme $\ell \in [0, 2]$, on conclut $\ell = 2$.
+    enonce: |
+      *Cette étape relève du programme de 2e année (complément 2e année, manuel Ellipses Chapitre 6, p. 181–200).*
+
+      Soit $f$ une fonction définie sur une partie $A \subset \R$ et $(u_n)$ une suite d'éléments de $A$ vérifiant $\forall n \in \N,\ u_{n+1} = f(u_n)$.
+
+      - **Point fixe** : on appelle point fixe de $f$ tout réel $x \in A$ tel que $f(x) = x$.
+      - **Théorème du point fixe** : si $(u_n)$ **converge** vers un réel $\ell$ et si $f$ est **continue en $\ell$**, alors $\ell$ est un point fixe de $f$ :
+        $$f(\ell) = \ell.$$
+      - **Cas où $f$ est croissante** sur un intervalle stable $I$ : la suite $(u_n)$ est **monotone**. Plus précisément, par récurrence :
+        - si $u_1 \geqslant u_0$, alors $(u_n)$ est **croissante** ;
+        - si $u_1 \leqslant u_0$, alors $(u_n)$ est **décroissante**.
+      - **Cas où $f$ est décroissante** sur $I$ : alors $f \circ f$ est croissante sur $I$, donc les suites extraites $(u_{2n})$ et $(u_{2n+1})$ sont monotones (de sens contraires).
+    piege: |
+      Deux erreurs classiques éliminatoires en concours :
+      1. **Passer à la limite avant de prouver la convergence** ! L'existence d'un point fixe $\ell$ ne prouve **pas** que $(u_n)$ converge. Exemple : $u_{n+1} = 2 u_n - 1$ avec $u_0 = 2$ a pour point fixe $\ell = 1$, mais $u_n = 2^n + 1 \to +\infty$.
+      2. **Confondre « $f$ croissante » et « $(u_n)$ croissante »** : si $f$ est croissante, $(u_n)$ est seulement *monotone*. Si $u_1 < u_0$, la suite est **décroissante** !
+    question:
+      id: q-suit-rec
+      type: qcm
+      enonce: "Soit $f(x) = \\frac13 x + 2$ (fonction croissante sur $\\R$) et $(u_n)$ définie par $u_0 = 6$ et $u_{n+1} = f(u_n)$. Quel est le comportement de $(u_n)$ ?"
+      choix:
+        - "Elle est croissante et tend vers $+\\infty$."
+        - "Elle est croissante et converge vers $3$."
+        - "Elle est décroissante et converge vers $3$."
+        - "Elle oscille sans limite."
+      reponses: [2]
+      explication: "$f$ est croissante donc $(u_n)$ est monotone. Or $u_1 = f(6) = 4 < 6 = u_0$, donc $(u_n)$ est **décroissante**. Son point fixe vérifie $\\ell = \\frac13 \\ell + 2 \\iff \\ell = 3$, et comme $u_0 = 6 > 3$, elle décroît vers $3$."
+    viz: suites-recurrentes
+
+methodes:
+  - id: m-suit-monotonie
+    si: "On me demande le **sens de variation** d'une suite $(u_n)$."
+    alors: |
+      1. **Premier réflexe** : calculer $u_{n+1} - u_n$ et étudier son signe (mise au même dénominateur, factorisation, quantité conjuguée).
+      2. **S'il y a des puissances, produits ou factorielles** et si je vérifie d'abord que $u_n > 0$ pour tout $n$ : calculer $\dfrac{u_{n+1}}{u_n}$ et le comparer à $1$.
+      3. **Si $u_n = f(n)$** : étudier les variations de la fonction $f$ sur $[n_0, +\infty[$ via le signe de $f'$.
+      4. **Si $u_{n+1} = f(u_n)$ avec $f$ croissante** *(complément 2e année)* : calculer $u_1 - u_0$ puis prouver la monotonie par récurrence.
+
+  - id: m-suit-ag
+    si: "La suite vérifie **$u_{n+1} = a\\,u_n + b$** (arithmético-géométrique)."
+    alors: |
+      1. Si $a = 1$, reconnaître une suite arithmétique ($u_n = u_0 + nb$).
+      2. Si $a \neq 1$, résoudre l'équation du point fixe $\ell = a\ell + b$, soit $\ell = \dfrac{b}{1-a}$.
+      3. Poser $v_n = u_n - \ell$ et vérifier en une ligne que $v_{n+1} = a\,v_n$ : $(v_n)$ est géométrique de raison $a$.
+      4. En déduire $v_n = a^n (u_0 - \ell)$, puis $u_n = \ell + a^n (u_0 - \ell)$, et conclure sur la limite selon $|a|$.
+    exemple: |
+      Pour $u_{n+1} = 1{,}02\,u_n + 1\,000$ : $\ell = \frac{1\,000}{1 - 1{,}02} = -50\,000$, puis $v_n = u_n + 50\,000$ vérifie $v_{n+1} = 1{,}02\,v_n$.
+
+  - id: m-suit-ordre2
+    si: "La suite vérifie **$u_{n+2} = a\\,u_{n+1} + b\\,u_n$** (linéaire d'ordre 2)."
+    alors: |
+      1. Écrire l'équation caractéristique $r^2 - ar - b = 0$ (attention aux signes !) et calculer $\Delta = a^2 + 4b$.
+      2. Si $\Delta > 0$ (racines $r_1 \neq r_2$) : écrire $u_n = \lambda r_1^n + \mu r_2^n$.
+      3. Si $\Delta = 0$ (racine double $r_0$) : écrire $u_n = (\lambda + \mu n)\,r_0^n$.
+      4. Déterminer $(\lambda, \mu)$ grâce à $u_0$ et $u_1$, puis **vérifier la formule sur $u_2$** pour éviter toute erreur de calcul.
+
+  - id: m-suit-limite
+    si: "Je dois calculer une **limite** avec une forme indéterminée."
+    alors: |
+      1. **Fraction rationnelle / sommes de termes de natures différentes** : factoriser par le terme **dominant** en haut et en bas selon la hiérarchie $(\ln n)^b \ll n^a \ll q^n$ ($q > 1$), puis invoquer les croissances comparées.
+      2. **Présence de $(-1)^n$** : encadrer $-1 \leqslant (-1)^n \leqslant 1$ et appliquer le théorème d'encadrement (ou séparer $(u_{2n})$ et $(u_{2n+1})$).
+      3. **Différence de racines carrées** : multiplier et diviser par la quantité conjuguée.
+
+  - id: m-suit-iaf
+    si: "On me demande une **vitesse de convergence** ou un rang $n$ tel que $|u_n - \\ell| \\leqslant \\varepsilon$."
+    alors: |
+      1. Montrer la stabilité d'un intervalle $I$ contenant $u_0$ et le point fixe $\ell$ (pour avoir $u_n \in I$ pour tout $n$).
+      2. Calculer $f'(x)$ et trouver une constante **$k < 1$** telle que $\forall x \in I,\ |f'(x)| \leqslant k$.
+      3. Appliquer l'IAF entre $u_n$ et $\ell$ : $|u_{n+1} - \ell| \leqslant k\,|u_n - \ell|$, puis conclure par récurrence que $|u_n - \ell| \leqslant k^n\,|u_0 - \ell|$.
+      4. Pour un seuil $\varepsilon > 0$, résoudre $k^n |u_0 - \ell| \leqslant \varepsilon$ en passant au logarithme (**sans oublier de changer le sens de l'inégalité** quand on divise par $\ln k < 0$).
+
+  - id: m-suit-recurrente
+    si: "On me demande d'étudier la convergence de **$u_{n+1} = f(u_n)$** *(complément 2e année)*."
+    alors: |
+      Plan en 4 temps (toujours dans cet ordre !) :
+      1. **Existence et stabilité** : trouver un intervalle $I$ stable par $f$ contenant $u_0$ et montrer par récurrence que $\forall n,\ u_n \in I$.
+      2. **Monotonie** : si $f$ est croissante sur $I$, comparer $u_1$ et $u_0$ (ou étudier le signe de $f(x) - x$) puis conclure par récurrence.
+      3. **Existence de la limite** : invoquer le théorème de la limite monotone, puis encadrer $\ell$ par passage à la limite dans l'encadrement de $u_n$.
+      4. **Valeur de la limite** : citer la continuité de $f$ en $\ell$ et résoudre l'équation du point fixe $f(\ell) = \ell$ en ne gardant que la solution compatible avec l'encadrement de $\ell$.
