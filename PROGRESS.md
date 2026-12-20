@@ -1,36 +1,34 @@
 # Avancement
 
-Dernière mise à jour : 20 décembre 2026 — Phase 2 + Semaine 1 complète (5 chapitres sur 25) + déploiement GitHub Pages.
+Dernière mise à jour : 20 décembre 2026 — Étape B livrée et déployée sur GitHub Pages (`NathanaelSautron/maths-ecg-site`).
 
-## Phases
-| Phase | État |
+## Étapes du projet
+| Étape | État |
 |---|---|
-| 0. Cadrage | ✅ validé (`docs/cadrage-phase0.md`) |
-| 1. Config + application + chapitre pilote (`va-discretes`) | ✅ livré |
-| 2. Diagnostic, planning recalculé, session du jour, flashcards globales, carnet, tableau de bord | ✅ livré et vérifié |
-| 3. Contenu (25 chapitres, un commit par chapitre) | 🔄 5 / 25 rédigés et vérifiés (Semaine 1 complète + pilote) |
-| 4. Projets P1–P6 et mode concours | à faire (prérequis de P2 rédigés : ch. 5 + ch. 11) |
+| Étape A. Audit BO 2021 Annexe 2 et carte détaillée (10 modules, 50 chapitres) | ✅ validé (`docs/cadrage-programme.md`) |
+| Étape B. Suppression complète du calendrier, Accueil libre, Programme (50 sommaires), Formulaire général, 5 fiches de synthèse | ✅ livré, testé et déployé |
+| Étape C. Rédaction des chapitres (un commit par chapitre) | 🔄 5 / 50 rédigés et vérifiés |
 
-## Chapitres (5 rédigés sur 25) + Diagnostic
-| Contenu | Niveau | Rédigé | Vérifié (`verificateur-maths`) | Code exécuté | Notes |
+## Chapitres rédigés (5 / 50) + Diagnostic
+| Contenu | Code | Rédigé | Vérifié (`verificateur-maths`) | Code exécuté | Notes |
 |---|---|---|---|---|---|
-| diagnostic initial (25 questions, 24 ch.) | — | ✅ | ✅ 25/25 (SymPy, Python 3, SQLite3) | ✅ | 7 blocs, chrono 45 min, calibre le planning |
-| raisonnement (ch. 1) | C | ✅ | ✅ 37/37 (100 %) ; 3 retouches mineures intégrées | ✅ CPython | S1 ; viz `sommes-recurrence` ; tome 1 absent |
-| polynomes (ch. 2) | C | ✅ | ✅ 57/57 (100 %) ; 3 retouches mineures intégrées | ✅ CPython | S1 ; viz `polynome-racines` (taux actuariel) |
-| suites (ch. 3) | B | ✅ | ✅ 52/52 (71/71 sous-questions, 100 %) | ✅ CPython | S1 ; viz `suites-recurrentes` ; `manuel-2` ch. 6 p. 181-200 |
-| matrices (ch. 5) | A | ✅ | ✅ 63/63 (100 %) ; 3 retouches mineures intégrées | ✅ CPython | S1 ; viz `replication-matrice` ; débloque P2 avec ch. 11 |
-| va-discretes (ch. 11) | A | ✅ | ✅ 55/56 puis 12/12 contre-vérifiés | ✅ CPython + Pyodide | pilote ; viz `lois-discretes` + `pertes-credit` |
-| 20 autres chapitres | | — | — | — | voir `content/carte.yaml` (prochaine vague : Semaine 2 — ch. 4, 6, 7, 8) |
+| diagnostic initial (25 questions) | — | ✅ | ✅ 25/25 (SymPy, Python 3, SQLite3) | ✅ | 7 blocs, conseille seulement les notions à revoir |
+| `raisonnement` | 0.1 | ✅ | ✅ 37/37 + synthèse SymPy | ✅ CPython | Module 0 · viz `sommes-recurrence` + fiche synthèse |
+| `polynomes` | 0.2 | ✅ | ✅ 57/57 + synthèse SymPy | ✅ CPython | Module 0 · viz `polynome-racines` + fiche synthèse |
+| `suites` | 0.3 | ✅ | ✅ 52/52 + synthèse SymPy | ✅ CPython | Module 0 · viz `suites-recurrentes` + fiche synthèse |
+| `matrices` | 0.6 | ✅ | ✅ 63/63 + synthèse SymPy | ✅ CPython | Module 0 · viz `replication-matrice` + fiche synthèse |
+| `va-discretes` | 0.8 | ✅ | ✅ 55/56 puis 12/12 + synthèse SymPy | ✅ CPython + Pyodide | Module 0 · viz `lois-discretes` + `pertes-credit` + fiche synthèse |
+| 45 autres chapitres | — | À venir | — | — | Sommaires détaillés visibles sur `#/programme` |
 
 ## Ce qui marche (exécuté le 20/12/2026)
-- `npm run check` : 5 chapitres + diagnostic validés (Zod + KaTeX), 14 blocs Python exécutés/compilés (CPython), types, 26 tests unitaires, build Pages, build fichier unique, `check:source` (0 fichier suivi dans `source/`, 65 766 suites de 12 mots contrôlées).
-- `npm run e2e -- --screens` : parcours Chromium complet (session du jour, diagnostic 25 questions, planning recalculé, 5 chapitres + visualisations, carnet d'erreurs, Python Pyodide, flashcards FSRS globales, tableau de bord, export/import, thème sombre, mobile 390 px, fichier unique hors ligne).
-- Séparation des dépôts : sources PDF sauvegardées dans le dépôt privé `NathanaelSautron/maths-ecg-sources`, site public propre sans `source/` sur GitHub Pages (`NathanaelSautron/maths-ecg-site`).
+- `npm run check` : 5 chapitres + 5 fiches de synthèse + carte 50 chapitres/10 modules + diagnostic validés (Zod + KaTeX), 14 blocs Python exécutés/compilés (CPython), types TypeScript, tests unitaires (y compris import d'une ancienne sauvegarde JSON v1 sous `mecg_progress_v1`), build Pages, build fichier unique, `check:source` (0 fichier suivi dans `source/`, 65 766 suites de 12 mots contrôlées).
+- `npm run e2e -- --screens` : 23/23 réussis dans Chromium (Accueil, Diagnostic, Programme 50 chapitres + recherche/filtres + chapitre à venir, 12 onglets dont Fiche de synthèse, Formulaire général, 5 chapitres + visualisations, carnet d'erreurs, Python Pyodide, flashcards FSRS, tableau de bord par module/étiquette, export/import, thème sombre, mobile 390 px, fichier unique hors ligne).
+- Déploiement GitHub Pages vert sur `NathanaelSautron/maths-ecg-site` (`https://nathanaelsautron.github.io/maths-ecg-site/` → HTTP 200).
 
 ## Limites connues / doutes
 - Python dans le **fichier unique** : nécessite internet (Pyodide chargé depuis GitHub Pages puis jsDelivr).
-- Barèmes des exercices de totaux différents (10 à 20 points) : assumé, le score est affiché en points et en pourcentage.
-- Ancien dépôt public `NathanaelSautron/maths-ecg` : contient encore les PDF initiaux (accès 403 depuis cet environnement) — à passer en privé ou supprimer côté GitHub maintenant que `maths-ecg-sources` (privé) et `maths-ecg-site` (public) sont en place.
+- Les 5 fiches de synthèse ajoutées à l'Étape B ont été vérifiées par SymPy sur les formules clés ; elles n'ont pas encore fait l'objet d'un passage séparé par `verificateur-maths`.
 
-## Prochaine session (phase 3 — suite)
-Semaine 2 : ch. 4 (`fonctions`), ch. 6 (`integration`), ch. 7 (`series`), ch. 8 (`developpements-limites`), par vagues de 2 chapitres en parallèle avec `verificateur-maths` indépendant.
+## Prochaine étape (Étape C)
+1. Rédiger `9.1 info-python` puis `9.3 info-numpy` (prérequis informatiques avant le Module 2).
+2. Enchaîner sur le Module 1 (`1.1 espaces-vectoriels`, `1.2 applications-lineaires`, `1.3 sommes-directes-trace`, `1.4 diagonalisation`), puis Modules 2, 4, 5, 6, 7, 8 (Module 3 au besoin, Module 0 en fiches courtes).
