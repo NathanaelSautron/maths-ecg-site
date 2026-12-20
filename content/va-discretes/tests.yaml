@@ -1,0 +1,127 @@
+entree:
+  - id: e-geom
+    type: numerique
+    enonce: "$X \\hookrightarrow \\mathcal{G}\\left(\\frac14\\right)$. Que vaut $\\E(X)$ ?"
+    reponse: 4
+    tolerance: 0
+    explication: "$\\E(X) = \\frac1p = 4$."
+    etape: geometrique
+  - id: e-affine
+    type: numerique
+    enonce: "$\\V(X) = 5$. Que vaut $\\V(2X + 3)$ ?"
+    reponse: 20
+    tolerance: 0
+    explication: "$\\V(2X+3) = 2^2 \\times 5 = 20$."
+    etape: variance
+  - id: e-existence
+    type: vraifaux
+    enonce: "Si $P(X=n) = \\frac{1}{n(n+1)}$ pour $n \\in \\N^*$, alors $X$ admet une espérance."
+    reponse: false
+    explication: "$n P(X=n) = \\frac{1}{n+1}$ : série divergente, donc pas d'espérance."
+    etape: esperance
+  - id: e-binom
+    type: numerique
+    enonce: "$X \\hookrightarrow \\mathcal{B}(4\\,;\\,0{,}5)$. Que vaut $P(X = 2)$ ?"
+    reponse: 0.375
+    tolerance: 0.0005
+    explication: "$\\binom42 \\times 0{,}5^4 = \\frac{6}{16} = 0{,}375$."
+    etape: binomiale
+  - id: e-poisson
+    type: numerique
+    enonce: "$X \\hookrightarrow \\mathcal{P}(3)$. Que vaut $\\E(X^2)$ ?"
+    reponse: 12
+    tolerance: 0
+    explication: "$\\E(X^2) = \\V(X) + \\E(X)^2 = 3 + 9 = 12$."
+    etape: poisson
+
+sortie:
+  - id: s-systeme
+    type: vraifaux
+    enonce: "Si $X(\\Omega) = \\{1, 2, 3\\}$, alors $P(X=1) + P(X=2) + P(X=3) = 1$."
+    reponse: true
+    explication: "Les événements $[X=1]$, $[X=2]$, $[X=3]$ forment le système complet associé à $X$."
+    etape: definition
+  - id: s-loi-c
+    type: numerique
+    enonce: "Pour $k \\in \\N^*$, $P(X = k) = \\dfrac{c}{2^k}$. Que vaut $c$ ?"
+    reponse: 1
+    tolerance: 0
+    explication: "$\\sum_{k \\geqslant 1} \\frac{1}{2^k} = 1$, donc $c = 1$."
+    etape: loi
+  - id: s-image
+    type: numerique
+    enonce: "$X$ suit la loi uniforme sur $\\{-3, -2, \\dots, 3\\}$ (chaque entier a la même probabilité) et $Y = X^2$. Que vaut $P(Y = 4)$ ? (valeur décimale)"
+    reponse: 0.2857142857
+    tolerance: 0.001
+    explication: "$[Y=4] = [X=-2] \\cup [X=2]$ : $P(Y=4) = \\frac27 \\approx 0{,}286$, car il y a 7 valeurs."
+    etape: loi-image
+  - id: s-existence
+    type: qcm
+    enonce: "Pour quelle(s) loi(s) sur $\\N^*$ la variable $X$ admet-elle une espérance ? (plusieurs réponses possibles)"
+    choix:
+      - "$P(X=k) = \\frac{1}{k(k+1)}$"
+      - "$P(X=k) = \\frac{1}{2^k}$"
+      - "$P(X=k) = \\frac{6}{\\pi^2 k^2}$"
+      - "$P(X=k) = \\frac{4}{k(k+1)(k+2)}$"
+    reponses: [1, 3]
+    explication: "$k P(X=k)$ vaut $\\frac{1}{k+1}$ (diverge), $\\frac{k}{2^k}$ (converge), $\\frac{6}{\\pi^2 k}$ (diverge), $\\frac{4}{(k+1)(k+2)}$ (converge)."
+    etape: esperance
+  - id: s-transfert
+    type: numerique
+    enonce: "$X \\hookrightarrow \\mathcal{U}(\\llbracket 1, 4 \\rrbracket)$. Que vaut $\\E\\left(\\frac{1}{X}\\right)$ ? (valeur décimale)"
+    reponse: 0.5208333333
+    tolerance: 0.001
+    explication: "$\\frac14\\left(1 + \\frac12 + \\frac13 + \\frac14\\right) = \\frac14 \\times \\frac{25}{12} = \\frac{25}{48} \\approx 0{,}521$. Ce n'est pas $\\frac{1}{\\E(X)} = 0{,}4$."
+    etape: transfert
+  - id: s-koenig
+    type: numerique
+    enonce: "$\\E(X) = 2$ et $\\E(X^2) = 7$. Que vaut $\\V(1 - 3X)$ ?"
+    reponse: 27
+    tolerance: 0
+    explication: "$\\V(X) = 7 - 4 = 3$, puis $\\V(1-3X) = 9 \\times 3 = 27$."
+    etape: variance
+  - id: s-sans-remise
+    type: vraifaux
+    enonce: "On tire successivement et sans remise 3 boules d'une urne de 5 rouges et 5 noires. Le nombre de rouges tirées suit $\\mathcal{B}\\left(3, \\frac12\\right)$."
+    reponse: false
+    explication: "Sans remise, les tirages ne sont pas indépendants : ce n'est pas une loi binomiale."
+    etape: binomiale
+  - id: s-binom-var
+    type: numerique
+    enonce: "$X \\hookrightarrow \\mathcal{B}(50\\,;\\,0{,}1)$. Que vaut $\\V(X)$ ?"
+    reponse: 4.5
+    tolerance: 0
+    explication: "$np(1-p) = 50 \\times 0{,}1 \\times 0{,}9 = 4{,}5$."
+    etape: binomiale
+  - id: s-uniforme
+    type: numerique
+    enonce: "$X \\hookrightarrow \\mathcal{U}(\\llbracket 0, 9 \\rrbracket)$. Que vaut $\\V(X)$ ?"
+    reponse: 8.25
+    tolerance: 0
+    explication: "10 valeurs : $\\frac{10^2 - 1}{12} = 8{,}25$."
+    etape: uniforme
+  - id: s-geom-queue
+    type: numerique
+    enonce: "$X \\hookrightarrow \\mathcal{G}(0{,}1)$. Que vaut $P(X > 3)$ ?"
+    reponse: 0.729
+    tolerance: 0.0005
+    explication: "$P(X > 3) = 0{,}9^3 = 0{,}729$ : les trois premières épreuves sont des échecs."
+    etape: geometrique
+  - id: s-geom-support
+    type: qcm
+    enonce: "On note $Y$ le nombre d'**échecs** avant le premier succès, dans des épreuves indépendantes de paramètre $p$. Quelle affirmation est vraie ?"
+    choix:
+      - "$Y \\hookrightarrow \\mathcal{G}(p)$"
+      - "$Y + 1 \\hookrightarrow \\mathcal{G}(p)$"
+      - "$Y - 1 \\hookrightarrow \\mathcal{G}(p)$"
+      - "$Y \\hookrightarrow \\mathcal{B}(p)$"
+    reponses: [1]
+    explication: "Le rang du premier succès vaut $Y + 1$, qui suit $\\mathcal{G}(p)$. $Y$ prend la valeur 0, donc ne suit pas $\\mathcal{G}(p)$."
+    etape: geometrique
+  - id: s-poisson
+    type: numerique
+    enonce: "$X \\hookrightarrow \\mathcal{P}(1)$. Que vaut $P(X \\leqslant 1)$ ? (à $10^{-3}$ près)"
+    reponse: 0.7357588823
+    tolerance: 0.001
+    explication: "$e^{-1}(1 + 1) = 2e^{-1} \\approx 0{,}736$."
+    etape: poisson

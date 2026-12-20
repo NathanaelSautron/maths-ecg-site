@@ -1,0 +1,36 @@
+pont:
+  titre: Rendement, risque et perte attendue
+  sections:
+    - titre: "Mini-cas : rendement et risque d'une action"
+      contenu: |
+        Un analyste résume l'année à venir d'une action par trois scénarios :
+
+        | Scénario | Récession | Stagnation | Croissance |
+        |---|---|---|---|
+        | Rendement $R$ | $-10\,\%$ | $0\,\%$ | $+15\,\%$ |
+        | Probabilité | $0{,}3$ | $0{,}2$ | $0{,}5$ |
+
+        - **Rendement espéré** : $\E(R) = -10 \times 0{,}3 + 0 + 15 \times 0{,}5 = 4{,}5\,\%$.
+        - **Risque** : $\E(R^2) = 100 \times 0{,}3 + 225 \times 0{,}5 = 142{,}5$ (en $\%^2$), donc $\V(R) = 142{,}5 - 4{,}5^2 = 122{,}25$ et $\sigma(R) \approx 11{,}06\,\%$.
+
+        La gestion d'actifs compare des placements par ce couple (rendement espéré, écart-type). Un placement sans risque à $3\,\%$ a $\sigma = 0$ : sa loi est certaine.
+    - titre: Rapport rendement sur risque
+      horsProgramme: true
+      contenu: |
+        Le **ratio de Sharpe** rapporte l'excès de rendement au risque : $\dfrac{\E(R) - r_f}{\sigma(R)}$. Ici, $\dfrac{4{,}5 - 3}{11{,}06} \approx 0{,}14$. Il ne voit que les deux premiers moments : deux actions de même espérance et de même variance peuvent avoir des risques de krach très différents.
+    - titre: Perte attendue d'un portefeuille de crédit
+      horsProgramme: true
+      contenu: |
+        Les banques écrivent la perte attendue $\mathrm{EL} = \mathrm{PD} \times \mathrm{LGD} \times \mathrm{EAD}$ : probabilité de défaut, perte en cas de défaut (en proportion), exposition. Avec 100 prêts de 1 M€, $\mathrm{PD} = 2\,\%$ et $\mathrm{LGD} = 60\,\%$, la perte est $L = 0{,}6\,N$ M€ avec $N \hookrightarrow \mathcal{B}(100\,;\,0{,}02)$. Donc $\E(L) = 0{,}6 \times 2 = 1{,}2$ M€, par linéarité de l'espérance. Le problème du chapitre supposait une perte totale ($\mathrm{LGD} = 100\,\%$), d'où 2 M€.
+    - titre: Probabilité historique, probabilité risque-neutre
+      contenu: |
+        Le $p = 0{,}02$ de ce chapitre est une **probabilité historique** : la fréquence de défaut observée sur le passé, qui décrit le monde réel.
+
+        Pour **valoriser** un produit (projet « arbre binomial »), on utilise une autre probabilité, dite **risque-neutre**. Elle n'est pas une prévision : c'est un outil de prix, choisi pour qu'aucun arbitrage ne soit possible. Les deux coexistent : la probabilité historique sert à mesurer le risque, la probabilité risque-neutre à fixer les prix.
+    - titre: "Limites du modèle : indépendance et queues épaisses"
+      contenu: |
+        Le modèle binomial suppose les défauts **indépendants**. En crise, les défauts sont fortement corrélés : la probabilité d'avoir 15 défauts ou plus sur 100 est alors bien plus grande que ce que donne $\mathcal{B}(100\,;\,0{,}02)$, où elle vaut environ $2 \cdot 10^{-9}$. Une VaR calculée sous hypothèse d'indépendance **sous-estime** donc le risque extrême.
+    - titre: "Pont vers le machine learning : classer un emprunteur"
+      horsProgramme: true
+      contenu: |
+        Un modèle de *scoring* prédit pour chaque emprunteur $i$ une probabilité $p_i$ de défaut. Le défaut observé $Y_i \hookrightarrow \mathcal{B}(p_i)$ est une variable de Bernoulli. L'entraînement d'une régression logistique cherche les $p_i$ qui rendent les défauts observés les plus probables : c'est le principe du **maximum de vraisemblance**, au programme du chapitre Estimation.

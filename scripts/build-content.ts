@@ -1,0 +1,103 @@
+/**
+ * Valide le contenu (Zod + compilation KaTeX) et produit src/generated/content.json.
+ *   npx tsx scripts/build-content.ts              → valide tout et écrit le JSON
+ *   npx tsx scripts/build-content.ts --check <f>  → valide seulement le chapitre contenant <f> (hook PostToolUse)
+ */
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, resolve, sep } from 'node:path';
+import { parse } from 'yaml';
+import { CarteSchema, ChapitreSchema, type Carte, type Chapitre } from '../src/content/schema';
+import { VIZ_IDS } from '../src/viz/ids';
+
+const ROOT = resolve(import.meta.dirname, '..');
+const CONTENT = join(ROOT, 'content');
+const FILES = ['chapitre', 'cours', 'exercices', 'code', 'pont', 'flashcards', 'tests'] as const;
+
+function readYaml(path: string): unknown {
+  try {
+    return parse(readFileSync(path, 'utf8'));
+  } catch (e) {
+    throw new Error(`${relative(ROOT, path)} : YAML invalide\n${(e as Error).message}`);
+  }
+}
+
+function formatIssues(file: string, issues: { path: PropertyKey[]; message: string }[]): string {
+  return issues.map((i) => `  ${file} › ${i.path.map(String).join('.') || '(racine)'} : ${i.message}`).join('\n');
+}
+
+export function loadCarte(): Carte {
+  const r = CarteSchema.safeParse(readYaml(join(CONTENT, 'carte.yaml')));
+  if (!r.success) throw new Error('content/carte.yaml invalide\n' + formatIssues('carte.yaml', r.error.issues));
+  const ids = new Set([...r.data.chapitres.map((c) => c.id), ...r.data.projets.map((p) => p.id)]);
+  const errs: string[] = [];
+  for (const x of [...r.data.chapitres, ...r.data.projets])
+    for (const p of x.prerequis) if (!ids.has(p)) errs.push(`  carte.yaml › ${x.id} : prérequis inconnu ${p}`);
+  if (errs.length) throw new Error('content/carte.yaml incohérente\n' + errs.join('\n'));
+  return r.data;
+}
+
+export function loadChapitre(dir: string, carte: Carte): Chapitre {
+  const id = dir.split(sep).pop()!;
+  const raw: Record<string, unknown> = {};
+  for (const f of FILES) {
+    const p = join(dir, `${f}.yaml`);
+    if (!existsSync(p)) {
+      if (f === 'code') continue;
+      throw new Error(`content/${id}/${f}.yaml manquant`);
+    }
+    const data = readYaml(p);
+    if (f === 'chapitre') raw.meta = data;
+    else Object.assign(raw, data as object);
+  }
+  const r = ChapitreSchema.safeParse(raw);
+  if (!r.success) throw new Error(`content/${id} invalide\n` + formatIssues(id, r.error.issues));
+  const c = r.data;
+  const errs: string[] = [];
+  if (c.meta.id !== id) errs.push(`  ${id} › meta.id (${c.meta.id}) ≠ nom du dossier`);
+  const prevu = carte.chapitres.find((x) => x.id === id);
+  if (!prevu) errs.push(`  ${id} : absent de carte.yaml`);
+  const known = new Set(carte.chapitres.map((x) => x.id));
+  for (const p of c.meta.prerequis) if (!known.has(p)) errs.push(`  ${id} › prérequis inconnu ${p}`);
+  const projets = new Set(carte.projets.map((p) => p.id));
+  for (const p of c.meta.projetsDebloques) if (!projets.has(p)) errs.push(`  ${id} › projet inconnu ${p}`);
+  for (const v of c.meta.visualisations)
+    if (!VIZ_IDS.includes(v.id as (typeof VIZ_IDS)[number])) errs.push(`  ${id} › visualisation non enregistrée dans src/viz/ids.ts : ${v.id}`);
+  if (errs.length) throw new Error(`content/${id} incohérent\n` + errs.join('\n'));
+  return c;
+}
+
+function chapterDirs(): string[] {
+  return readdirSync(CONTENT)
+    .map((d) => join(CONTENT, d))
+    .filter((d) => statSync(d).isDirectory() && existsSync(join(d, 'chapitre.yaml')));
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const carte = loadCarte();
+  if (args[0] === '--check') {
+    const target = resolve(args[1] ?? '');
+    const rel = relative(CONTENT, target);
+    if (rel.startsWith('..')) return;
+    const top = rel.split(sep)[0];
+    if (top === 'carte.yaml' || !top) return console.log('carte.yaml valide');
+    const dir = join(CONTENT, top);
+    if (!existsSync(join(dir, 'chapitre.yaml'))) return console.log(`content/${top} : chapitre.yaml absent, validation reportée`);
+    loadChapitre(dir, carte);
+    return console.log(`content/${top} valide (schéma + KaTeX)`);
+  }
+  const chapitres = chapterDirs()
+    .map((d) => loadChapitre(d, carte))
+    .sort((a, b) => a.meta.numero - b.meta.numero);
+  const out = join(ROOT, 'src', 'generated');
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, 'content.json'), JSON.stringify({ carte, chapitres }));
+  console.log(`Contenu valide : ${chapitres.length} chapitre(s) rédigé(s) sur ${carte.chapitres.length}.`);
+}
+
+try {
+  main();
+} catch (e) {
+  console.error((e as Error).message);
+  process.exit(1);
+}

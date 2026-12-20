@@ -1,0 +1,234 @@
+// Parcours de bout en bout dans Chromium (Playwright), sur le build dist/ servi par vite preview,
+// puis sur le fichier unique dist-single/index.html ouvert en file://.
+// Usage : npm run build && npm run build:single && npm run e2e     (option --screens pour garder des captures)
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import { readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const require = createRequire(import.meta.url);
+let playwright;
+try {
+  playwright = require('playwright');
+} catch {
+  playwright = require('/opt/node-tools/node_modules/playwright');
+}
+const racine = join(import.meta.dirname, '..', '..');
+const SCREENS = process.argv.includes('--screens') ? join(racine, 'test-results') : null;
+if (SCREENS) mkdirSync(SCREENS, { recursive: true });
+const { chapitres } = JSON.parse(readFileSync(join(racine, 'src/generated/content.json'), 'utf8'));
+const ch = chapitres.find((c) => c.meta.id === 'va-discretes');
+const PORT = 4179;
+const BASE = `http://localhost:${PORT}/`;
+
+let ok = 0;
+const echecs = [];
+async function etape(nom, f) {
+  try {
+    await f();
+    ok++;
+    console.log(`  ✓ ${nom}`);
+  } catch (e) {
+    echecs.push(nom);
+    console.log(`  ✗ ${nom}\n    ${String(e.message).split('\n').slice(0, 4).join('\n    ')}`);
+  }
+}
+const attendre = (cond, msg) => {
+  if (!cond) throw new Error(msg);
+};
+
+async function repondre(page, q, juste = true) {
+  const bloc = page.locator(`[data-question="${q.id}"]`);
+  if (q.type === 'qcm') {
+    const idx = juste ? q.reponses : [q.reponses[0] === 0 ? 1 : 0];
+    for (const i of idx) await bloc.locator('.choice').nth(i).click();
+  } else if (q.type === 'numerique') {
+    await bloc.locator('input').fill(juste ? String(q.reponse).replace('.', ',') : String(q.reponse + 1000));
+  } else {
+    await bloc.getByRole('button', { name: (juste ? q.reponse : !q.reponse) ? 'Vrai' : 'Faux', exact: true }).click();
+  }
+  await bloc.getByRole('button', { name: 'Valider' }).click();
+}
+
+// ---------- serveur ----------
+const serveur = spawn(process.execPath, [join(racine, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(PORT), '--strictPort'], { cwd: racine, stdio: 'pipe' });
+await new Promise((res, rej) => {
+  const t = setTimeout(() => rej(new Error('vite preview ne démarre pas')), 30000);
+  serveur.stdout.on('data', (d) => String(d).includes(String(PORT)) && (clearTimeout(t), res()));
+});
+
+const navigateur = await playwright.chromium.launch();
+const erreursConsole = [];
+try {
+  const ctx = await navigateur.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  page.on('console', (m) => m.type() === 'error' && erreursConsole.push(m.text()));
+  page.on('pageerror', (e) => erreursConsole.push(String(e)));
+
+  console.log('Site (dist/ via vite preview)');
+  await etape('accueil affiché', async () => {
+    await page.goto(BASE);
+    await page.getByRole('heading', { level: 1 }).first().waitFor();
+    if (SCREENS) await page.screenshot({ path: join(SCREENS, 'accueil.png') });
+  });
+  await etape('parcours : 25 chapitres, le pilote est cliquable', async () => {
+    await page.goto(BASE + '#/parcours');
+    const cartes = page.locator('.chap-card');
+    attendre((await cartes.count()) === 25, `${await cartes.count()} cartes`);
+    await page.locator('a.chap-card[href="#/chapitre/va-discretes"]').click();
+    await page.getByRole('tab', { name: 'Objectif' }).waitFor();
+  });
+  await etape('chapitre : 11 onglets, formules KaTeX rendues', async () => {
+    attendre((await page.getByRole('tab').count()) === 11, 'nombre d’onglets');
+    await page.getByRole('tab', { name: 'Cours' }).click();
+    await page.getByRole('heading', { name: ch.etapes[0].titre }).waitFor();
+    attendre((await page.locator('.katex').count()) > 5, 'pas de KaTeX');
+  });
+  await etape('test d’entrée réussi (5/5) : accès direct aux exercices proposé', async () => {
+    await page.getByRole('tab', { name: 'Test d’entrée' }).click();
+    for (const q of ch.entree) await repondre(page, q);
+    await page.getByRole('button', { name: 'Terminer et voir la correction' }).click();
+    await page.getByText('5 sur 5.').waitFor();
+    await page.getByRole('button', { name: 'Aller aux exercices' }).click();
+    await page.getByText('Quatre paliers').waitFor();
+  });
+  await etape('cours : l’étape suivante se débloque après la réponse', async () => {
+    await page.getByRole('tab', { name: 'Cours' }).click();
+    const suivante = page.getByRole('button', { name: 'Étape suivante →' });
+    attendre(await suivante.isDisabled(), 'bouton déjà actif');
+    await repondre(page, ch.etapes[0].question, false);
+    await page.getByText('Pas tout à fait.').waitFor();
+    attendre(!(await suivante.isDisabled()), 'bouton toujours bloqué');
+    await suivante.click();
+    await page.getByRole('heading', { name: ch.etapes[1].titre }).waitFor();
+    await repondre(page, ch.etapes[1].question, true);
+    await page.getByText('Juste.').waitFor();
+  });
+  await etape('visualisation : changer de loi redessine le diagramme', async () => {
+    await page.getByRole('tab', { name: 'Visualiser' }).click();
+    const svg = page.locator('.viz svg').first();
+    await svg.waitFor();
+    const avant = await svg.innerHTML();
+    await page.locator('.viz select').first().selectOption('poisson');
+    attendre((await svg.innerHTML()) !== avant, 'SVG inchangé');
+  });
+  await etape('exercice : 3 indices, correction, barème, type d’erreur obligatoire', async () => {
+    await page.getByRole('tab', { name: 'Exercices' }).click();
+    const ex = page.locator('.card').filter({ hasText: ch.exercices.find((x) => x.palier === 1).titre }).first();
+    for (let i = 1; i <= 3; i++) await ex.getByRole('button', { name: `Indice ${i} sur 3` }).click();
+    attendre((await ex.locator('details').count()) === 3, 'indices');
+    await ex.getByRole('button', { name: /voir la correction/ }).click();
+    await ex.getByLabel('Critère 1').check();
+    const enreg = ex.getByRole('button', { name: /Enregistrer/ });
+    attendre(await enreg.isDisabled(), 'enregistrement possible sans type d’erreur');
+    await ex.getByLabel('Calcul').check();
+    await enreg.click();
+    const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
+    attendre(p.carnet.length === 1 && p.carnet[0].types[0] === 'calcul', 'carnet non rempli');
+  });
+  await etape('Python : la solution s’exécute dans Pyodide et ses tests passent', async () => {
+    await page.getByRole('tab', { name: 'Python' }).click();
+    for (const b of ch.code) {
+      const bloc = page.locator(`[data-code="${b.id}"]`);
+      await bloc.locator('textarea').fill(b.solution);
+      await bloc.getByRole('button', { name: 'Exécuter et vérifier' }).click();
+      await bloc.getByText('Les vérifications passent.').waitFor({ timeout: 180000 });
+      if (b.solution.includes('plt.show')) attendre((await bloc.locator('img.code-img').count()) > 0, `${b.id} : pas de figure`);
+    }
+  });
+  await etape('Python : un test qui échoue est signalé', async () => {
+    const b = ch.code[0];
+    const bloc = page.locator(`[data-code="${b.id}"]`);
+    await bloc.getByRole('button', { name: 'Réinitialiser' }).click();
+    await bloc.getByRole('button', { name: 'Exécuter et vérifier' }).click();
+    await bloc.locator('.callout.err, .code-out .err').first().waitFor({ timeout: 60000 });
+  });
+  await etape('pont : étiquettes « Hors programme ECG »', async () => {
+    await page.getByRole('tab', { name: 'Finance et ML' }).click();
+    await page.getByRole('heading', { name: ch.pont.titre }).waitFor();
+    attendre((await page.locator('.hp-label').count()) === ch.pont.sections.filter((s) => s.horsProgramme).length, 'étiquettes HP');
+  });
+  await etape('flashcards : révision FSRS enregistrée', async () => {
+    await page.getByRole('tab', { name: 'Flashcards' }).click();
+    await page.getByRole('button', { name: 'Afficher la réponse' }).click();
+    await page.getByRole('button', { name: 'Correct' }).click();
+    const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
+    attendre(Object.keys(p.cartes).length === 1, 'carte non enregistrée');
+  });
+  await etape('test de sortie à 75 % : non validé, renvoi aux étapes ratées', async () => {
+    await page.getByRole('tab', { name: 'Test de sortie' }).click();
+    for (const [i, q] of ch.sortie.entries()) await repondre(page, q, i >= 3);
+    await page.getByRole('button', { name: 'Terminer et voir la correction' }).click();
+    await page.getByText('Pas encore validé').waitFor();
+    const lien = page.getByRole('button', { name: /^Étape \d+ :/ }).first();
+    const nom = await lien.innerText();
+    await lien.click();
+    await page.getByRole('heading', { name: nom.replace(/^Étape \d+ : /, '') }).waitFor();
+  });
+  await etape('test de sortie à 83 % : chapitre validé', async () => {
+    await page.getByRole('tab', { name: 'Test de sortie' }).click();
+    for (const [i, q] of ch.sortie.entries()) await repondre(page, q, i >= 2);
+    await page.getByRole('button', { name: 'Terminer et voir la correction' }).click();
+    await page.getByText('Chapitre validé.').waitFor();
+    attendre((await page.locator('.tabs .done').count()) >= 2, 'onglets non cochés');
+  });
+  await etape('sauvegarde : export JSON téléchargé puis réimporté', async () => {
+    await page.goto(BASE + '#/sauvegarde');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Télécharger la sauvegarde/ }).click()]);
+    const chemin = await dl.path();
+    const json = JSON.parse(readFileSync(chemin, 'utf8'));
+    attendre(json.chapitres['va-discretes'].sortie.score === 10, 'score exporté');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.locator('input[type=file]').setInputFiles(chemin);
+    await page.waitForFunction(() => !!localStorage.getItem('mecg_progress_v1'));
+    const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
+    attendre(p.chapitres['va-discretes'].sortie.score === 10, 'import');
+  });
+  await etape('thème sombre et clavier', async () => {
+    await page.goto(BASE + '#/chapitre/va-discretes?onglet=cours');
+    await page.getByRole('button', { name: 'Changer de thème' }).first().click();
+    attendre((await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'thème');
+    if (SCREENS) await page.screenshot({ path: join(SCREENS, 'cours-sombre.png') });
+    await page.keyboard.press('Tab');
+    attendre(await page.evaluate(() => document.activeElement && document.activeElement !== document.body), 'focus clavier');
+  });
+  await etape('mobile (390 px) : pas de débordement horizontal', async () => {
+    const m = await navigateur.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+    for (const url of ['', '#/parcours', '#/chapitre/va-discretes?onglet=cours', '#/chapitre/va-discretes?onglet=viz']) {
+      await m.goto(BASE + url);
+      await m.waitForTimeout(300);
+      const largeur = await m.evaluate(() => document.documentElement.scrollWidth);
+      attendre(largeur <= 392, `${url || 'accueil'} : largeur ${largeur}`);
+    }
+    if (SCREENS) await m.screenshot({ path: join(SCREENS, 'mobile-viz.png'), fullPage: false });
+    await m.close();
+  });
+  await etape('aucune erreur dans la console', async () => {
+    const vraies = erreursConsole.filter((e) => !/favicon/.test(e));
+    attendre(vraies.length === 0, vraies.slice(0, 3).join('\n'));
+  });
+
+  console.log('Fichier unique (dist-single/index.html en file://)');
+  const fichier = join(racine, 'dist-single', 'index.html');
+  await etape('le fichier unique s’ouvre hors ligne et affiche un chapitre', async () => {
+    attendre(existsSync(fichier), 'dist-single/index.html absent');
+    const s = await navigateur.newPage();
+    const errs = [];
+    s.on('pageerror', (e) => errs.push(String(e)));
+    await s.route(/^https?:/, (r) => r.abort());
+    await s.goto('file://' + fichier + '#/chapitre/va-discretes?onglet=cours');
+    await s.getByRole('heading', { name: ch.etapes[0].titre }).waitFor();
+    attendre((await s.locator('.katex').count()) > 5, 'KaTeX');
+    await s.getByRole('tab', { name: 'Visualiser' }).click();
+    await s.locator('.viz svg').first().waitFor();
+    attendre(errs.length === 0, errs.join('\n'));
+    await s.close();
+  });
+} finally {
+  await navigateur.close();
+  serveur.kill();
+}
+
+console.log(`\n${ok} réussis, ${echecs.length} échoué(s)${echecs.length ? ' : ' + echecs.join(' ; ') : ''}`);
+process.exit(echecs.length ? 1 : 0);

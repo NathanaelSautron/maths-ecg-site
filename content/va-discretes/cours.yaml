@@ -1,0 +1,291 @@
+etapes:
+  - id: definition
+    titre: Variable aléatoire discrète
+    intuition: |
+      Une variable aléatoire associe un **nombre** à chaque issue d'une expérience : le gain d'un pari, le nombre de défauts dans un portefeuille, le rang du premier succès. Elle est *discrète* quand on peut numéroter ses valeurs possibles, en nombre fini ou infini.
+    exemple: |
+      On lance deux fois une pièce équilibrée et on note $X$ le nombre de « pile ». Alors $\Omega = \{PP, PF, FP, FF\}$ et $X(\Omega) = \{0, 1, 2\}$.
+
+      Les événements $[X=0]$, $[X=1]$, $[X=2]$ valent $\{FF\}$, $\{PF, FP\}$ et $\{PP\}$ : ils sont deux à deux incompatibles et leur réunion est $\Omega$.
+    enonce: |
+      Soit $(\Omega, \mathcal{A}, P)$ un espace probabilisé.
+
+      - Une **variable aléatoire réelle** est une application $X : \Omega \to \R$ telle que, pour tout réel $x$, $\{\omega \in \Omega \,/\, X(\omega) \leqslant x\} \in \mathcal{A}$. Le programme n'exige pas de le démontrer.
+      - $X$ est **discrète** si l'ensemble de ses valeurs $X(\Omega)$ peut être indexé par une partie finie ou infinie de $\N$ : $X(\Omega) = \{x_i,\ i \in I\}$ avec $I \subset \N$.
+      - La famille $\big([X = x]\big)_{x \in X(\Omega)}$ est alors un **système complet d'événements**, appelé système complet associé à $X$.
+
+      Notations : $[X \in I]$, $[X = x]$, $[X \leqslant x]$.
+    piege: |
+      $X$ est une **fonction**, pas un nombre. On ne peut pas écrire « $X = 2$ » comme une égalité vraie ou fausse : on écrit l'**événement** $[X = 2]$, puis sa probabilité $P(X = 2)$.
+    question:
+      id: q-definition
+      type: vraifaux
+      enonce: "Si $X(\\Omega) = \\N^*$, la famille $\\big([X = k]\\big)_{k \\geqslant 1}$ est un système complet d'événements."
+      reponse: true
+      explication: "Les événements $[X=k]$ sont deux à deux incompatibles (une issue n'a qu'une image) et leur réunion est $\\Omega$ (toute issue a une image dans $\\N^*$). C'est un système complet dénombrable."
+
+  - id: loi
+    titre: Loi d'une variable discrète
+    intuition: |
+      Connaître la **loi** de $X$, c'est savoir avec quelle probabilité $X$ prend chacune de ses valeurs. Pour une variable discrète, cette liste de probabilités suffit à calculer tout ce qui concerne $X$.
+    exemple: |
+      Avec $X$ le nombre de « pile » en deux lancers :
+
+      | $x$ | 0 | 1 | 2 |
+      |---|---|---|---|
+      | $P(X=x)$ | $\tfrac14$ | $\tfrac12$ | $\tfrac14$ |
+
+      La somme vaut bien $\tfrac14 + \tfrac12 + \tfrac14 = 1$.
+    enonce: |
+      La loi d'une variable aléatoire discrète $X$ est caractérisée par la donnée de $X(\Omega)$ et des nombres $P(X = x)$ pour $x \in X(\Omega)$.
+
+      Comme $\big([X=x]\big)_{x \in X(\Omega)}$ est un système complet d'événements :
+      $$\sum_{x \in X(\Omega)} P(X = x) = 1,$$
+      la somme étant celle d'une série convergente quand $X(\Omega)$ est infini.
+    piege: |
+      Donner une formule pour $P(X = k)$ sans préciser **pour quels $k$** ne suffit pas : la loi commence toujours par $X(\Omega)$. Par exemple, $P(X=k) = \frac{1}{2^k}$ définit une loi sur $\N^*$, mais pas sur $\N$ : la somme vaudrait alors $2$.
+    question:
+      id: q-loi
+      type: numerique
+      enonce: "On pose $P(X=k) = c \\left(\\tfrac{1}{3}\\right)^k$ pour tout $k \\in \\N$. Quelle valeur de $c$ fait de cette suite une loi de probabilité ?"
+      reponse: 0.6666666667
+      tolerance: 0.001
+      explication: "$\\sum_{k=0}^{+\\infty} \\left(\\tfrac13\\right)^k = \\frac{1}{1-1/3} = \\frac32$, donc $c \\times \\frac32 = 1$ et $c = \\frac23$. Les $c(1/3)^k$ sont bien positifs."
+
+  - id: loi-image
+    titre: "Loi de $Y = g(X)$"
+    intuition: |
+      Si l'on connaît la loi de $X$, on obtient celle de $Y = g(X)$ en **regroupant** les valeurs de $X$ qui donnent la même valeur de $Y$.
+    exemple: |
+      $X$ suit la loi uniforme sur $\{-2,-1,0,1,2\}$, et $Y = X^2$. Alors $Y(\Omega) = \{0, 1, 4\}$ et
+      $$P(Y=4) = P(X=-2) + P(X=2) = \tfrac25,\quad P(Y=1) = \tfrac25,\quad P(Y=0) = \tfrac15.$$
+    enonce: |
+      Soit $X$ une variable aléatoire discrète et $g$ une fonction définie sur $X(\Omega)$. Alors $Y = g(X)$ est une variable aléatoire discrète, $Y(\Omega) = g\big(X(\Omega)\big)$ et, pour tout $y \in Y(\Omega)$ :
+      $$P(Y = y) = \sum_{\substack{x \in X(\Omega) \\ g(x) = y}} P(X = x).$$
+    piege: |
+      Quand $g$ n'est pas injective, écrire $P(Y=4) = P(X=2)$ oublie l'antécédent $-2$. Cherche toujours **tous** les antécédents de $y$ dans $X(\Omega)$.
+    question:
+      id: q-loi-image
+      type: qcm
+      enonce: "$X$ suit la loi uniforme sur $\\{-1, 0, 1, 2\\}$ et $Y = |X|$. Que vaut $P(Y = 1)$ ?"
+      choix: ["$\\frac14$", "$\\frac12$", "$\\frac34$", "$\\frac13$"]
+      reponses: [1]
+      explication: "$[Y=1] = [X=-1] \\cup [X=1]$, réunion de deux événements incompatibles de probabilité $\\frac14$ chacun : $P(Y=1) = \\frac12$."
+
+  - id: esperance
+    titre: Espérance
+    intuition: |
+      L'espérance est la **moyenne des valeurs de $X$ pondérée par leurs probabilités**. C'est la valeur moyenne observée si l'on répète l'expérience un grand nombre de fois. Quand il y a une infinité de valeurs, cette moyenne est une somme de série, qui peut ne pas exister.
+    exemple: |
+      Un pari rapporte $10$ € avec probabilité $0{,}2$ et coûte $3$ € sinon. Le gain $G$ vérifie
+      $$\E(G) = 10 \times 0{,}2 + (-3) \times 0{,}8 = 2 - 2{,}4 = -0{,}4.$$
+      En moyenne, on perd 40 centimes par pari.
+    enonce: |
+      Soit $X$ une variable aléatoire discrète.
+
+      - Si $X(\Omega)$ est fini, $X$ admet une espérance : $\displaystyle \E(X) = \sum_{x \in X(\Omega)} x\,P(X=x)$.
+      - Si $X(\Omega)$ est infini, $X$ **admet une espérance si et seulement si** la série $\sum x\,P(X=x)$ est **absolument convergente**, et alors $\E(X)$ est la somme de cette série.
+
+      $X$ est dite **centrée** si $\E(X) = 0$.
+    piege: |
+      L'existence se démontre **avant** le calcul. Exemple : $P(X=n) = \frac{1}{n(n+1)}$ pour $n \geqslant 1$ définit bien une loi (somme télescopique égale à $1$). Mais $n\,P(X=n) = \frac{1}{n+1}$ est le terme général d'une série divergente : $X$ n'a **pas** d'espérance.
+
+      Pour une variable à valeurs positives, la convergence absolue se réduit à la convergence.
+    question:
+      id: q-esperance
+      type: vraifaux
+      enonce: "Si $P(X = n) = \\frac{6}{\\pi^2 n^2}$ pour tout $n \\in \\N^*$, alors $X$ admet une espérance."
+      reponse: false
+      explication: "$n\\,P(X=n) = \\frac{6}{\\pi^2 n}$ est positif et c'est $\\frac{6}{\\pi^2}$ fois le terme général de la série harmonique, qui diverge. $X$ n'admet pas d'espérance, bien que la loi soit correcte ($\\sum 1/n^2 = \\pi^2/6$)."
+
+  - id: transfert
+    titre: Théorème de transfert et linéarité
+    intuition: |
+      Pour calculer $\E\big(g(X)\big)$, inutile de chercher la loi de $g(X)$ : il suffit de **pondérer les $g(x)$ par les probabilités de $X$**.
+    exemple: |
+      Avec $X$ uniforme sur $\{-2,-1,0,1,2\}$ :
+      $$\E(X^2) = \tfrac15\big(4 + 1 + 0 + 1 + 4\big) = 2.$$
+      On retrouve le résultat obtenu avec la loi de $Y = X^2$ : $0 \times \tfrac15 + 1 \times \tfrac25 + 4 \times \tfrac25 = 2$.
+    enonce: |
+      **Théorème de transfert** (admis). Soit $X$ discrète et $g$ définie sur $X(\Omega)$. Si $X(\Omega)$ est infini, $g(X)$ admet une espérance si et seulement si la série $\sum g(x)\,P(X=x)$ est absolument convergente. Dans ce cas :
+      $$\E\big(g(X)\big) = \sum_{x \in X(\Omega)} g(x)\,P(X=x).$$
+
+      **Propriétés** (admises). Si $X$ et $Y$ admettent une espérance et si $a, b$ sont réels :
+      - linéarité : $\E(aX + Y) = a\,\E(X) + \E(Y)$, en particulier $\E(aX+b) = a\,\E(X) + b$ ;
+      - positivité : si $X \geqslant 0$, alors $\E(X) \geqslant 0$.
+    piege: |
+      En général, $\E\big(g(X)\big) \neq g\big(\E(X)\big)$. Avec $X$ uniforme sur $\{-2,\dots,2\}$ : $\E(X^2) = 2$, alors que $\big(\E(X)\big)^2 = 0$.
+    question:
+      id: q-transfert
+      type: numerique
+      enonce: "$X$ prend les valeurs $0, 1, 2$ avec les probabilités $\\frac12, \\frac14, \\frac14$. Calcule $\\E\\big(2^X\\big)$."
+      reponse: 2
+      tolerance: 0
+      explication: "Par transfert : $\\E(2^X) = 2^0 \\times \\frac12 + 2^1 \\times \\frac14 + 2^2 \\times \\frac14 = \\frac12 + \\frac12 + 1 = 2$."
+
+  - id: variance
+    titre: Variance et écart-type
+    intuition: |
+      La variance mesure la **dispersion de $X$ autour de sa moyenne** : c'est la moyenne des carrés des écarts à $\E(X)$. L'écart-type, sa racine, s'exprime dans la même unité que $X$. En finance, c'est la mesure de risque la plus simple.
+    exemple: |
+      Avec le pari précédent ($G = 10$ avec probabilité $0{,}2$, $G = -3$ sinon) :
+      $$\E(G^2) = 100 \times 0{,}2 + 9 \times 0{,}8 = 27{,}2 \quad\text{et}\quad \V(G) = 27{,}2 - (-0{,}4)^2 = 27{,}04.$$
+      Donc $\sigma(G) = \sqrt{27{,}04} = 5{,}2$ €.
+    enonce: |
+      Si $X^2$ admet une espérance (on dit que $X$ admet un moment d'ordre 2), alors $X$ admet une espérance (résultat admis) et une **variance** :
+      $$\V(X) = \E\Big(\big(X - \E(X)\big)^2\Big) \geqslant 0, \qquad \sigma(X) = \sqrt{\V(X)}.$$
+
+      - **Kœnig-Huygens** : $\V(X) = \E(X^2) - \big(\E(X)\big)^2$.
+      - Pour tous réels $a, b$ : $\V(aX + b) = a^2\,\V(X)$.
+      - Si $\sigma(X) > 0$, la variable $X^* = \dfrac{X - \E(X)}{\sigma(X)}$ est **centrée réduite** : $\E(X^*) = 0$ et $\V(X^*) = 1$.
+      - $\V(X) = 0$ si et seulement si $X$ est presque sûrement constante : il existe $c$ tel que $P(X = c) = 1$. C'est la caractérisation de la loi certaine par la variance.
+    piege: |
+      $\V(aX+b) = a^2\V(X)$ et non $a\V(X) + b$ : une translation ne change pas la dispersion, et un changement d'échelle la multiplie par $a^2$. En particulier, $\V(-X) = \V(X)$.
+    question:
+      id: q-variance
+      type: numerique
+      enonce: "$\\V(X) = 5$. Calcule $\\V(3 - 2X)$."
+      reponse: 20
+      tolerance: 0
+      explication: "$\\V(3 - 2X) = (-2)^2\\,\\V(X) = 4 \\times 5 = 20$. La constante 3 ne joue aucun rôle."
+
+  - id: binomiale
+    titre: Lois de Bernoulli et binomiale
+    intuition: |
+      Une **épreuve de Bernoulli** a deux issues : succès (probabilité $p$) ou échec. Si on la répète $n$ fois **de façon indépendante**, le nombre de succès suit la loi binomiale. C'est le modèle du nombre de défauts dans un portefeuille de prêts indépendants.
+    exemple: |
+      Un QCM a 10 questions, et un candidat répond au hasard à chacune (1 bonne réponse sur 4), de façon indépendante. Le nombre $S$ de bonnes réponses suit $\mathcal{B}(10\,;\,\tfrac14)$ :
+      $$P(S = 0) = \left(\tfrac34\right)^{10} \approx 0{,}056, \qquad \E(S) = 2{,}5, \qquad \V(S) = 10 \times \tfrac14 \times \tfrac34 = 1{,}875.$$
+    enonce: |
+      - **Bernoulli** $\mathcal{B}(p)$, $p \in [0,1]$ : $X(\Omega) = \{0, 1\}$, $P(X=1) = p$, $P(X=0) = 1-p$. Alors $\E(X) = p$ et $\V(X) = p(1-p)$.
+      - **Binomiale** $\mathcal{B}(n, p)$, $n \in \N^*$, $p \in [0,1]$ : $X(\Omega) = \llbracket 0, n \rrbracket$ et
+      $$\forall k \in \llbracket 0, n \rrbracket,\quad P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}.$$
+      Alors $\E(X) = np$ et $\V(X) = np(1-p)$.
+      - **Situation type** : $X$ est le nombre de succès lors de $n$ épreuves de Bernoulli **indépendantes** et de **même** paramètre $p$.
+      - **Formule du binôme** : pour $a, b$ réels, $(a+b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$. Quand $a, b > 0$, elle exprime que la somme des probabilités de $\mathcal{B}\big(n, \frac{a}{a+b}\big)$ vaut $1$.
+    piege: |
+      Dès deux tirages, des tirages **sans remise** ne sont pas indépendants : le nombre de boules rouges tirées sans remise ne suit **pas** une loi binomiale. Dans une copie, justifie toujours l'indépendance et le paramètre commun.
+    question:
+      id: q-binomiale
+      type: numerique
+      enonce: "$X \\hookrightarrow \\mathcal{B}(10\\,;\\,0{,}3)$. Calcule $P(X = 0)$ à $10^{-3}$ près."
+      reponse: 0.0282
+      tolerance: 0.0006
+      explication: "$P(X=0) = \\binom{10}{0}(0{,}3)^0(0{,}7)^{10} = 0{,}7^{10} \\approx 0{,}0282$."
+    viz: lois-discretes
+
+  - id: uniforme
+    titre: Loi uniforme discrète
+    intuition: |
+      Toutes les valeurs d'un intervalle d'entiers ont la **même probabilité** : c'est le dé équilibré, le tirage d'un numéro au hasard.
+    exemple: |
+      Pour un dé équilibré, $X \hookrightarrow \mathcal{U}(\llbracket 1, 6 \rrbracket)$ :
+      $$\E(X) = \frac{6+1}{2} = 3{,}5, \qquad \V(X) = \frac{6^2 - 1}{12} = \frac{35}{12}.$$
+    enonce: |
+      - $X \hookrightarrow \mathcal{U}(\llbracket 1, n \rrbracket)$ : $P(X=k) = \frac1n$ pour $k \in \llbracket 1, n \rrbracket$, $\E(X) = \frac{n+1}{2}$ et $\V(X) = \frac{n^2-1}{12}$.
+      - Pour $(a, b) \in \N^2$ avec $a \leqslant b$, $X \hookrightarrow \mathcal{U}(\llbracket a, b \rrbracket)$ prend chacune des $n = b-a+1$ valeurs avec la probabilité $\frac{1}{b-a+1}$. On s'y ramène par $X = Y + a - 1$ avec $Y \hookrightarrow \mathcal{U}(\llbracket 1, n \rrbracket)$, d'où
+      $$\E(X) = \frac{a+b}{2}, \qquad \V(X) = \frac{(b-a+1)^2 - 1}{12}.$$
+    piege: |
+      L'intervalle $\llbracket a, b \rrbracket$ contient $b - a + 1$ entiers, pas $b - a$. Sur $\llbracket 0, 9 \rrbracket$, il y a 10 valeurs et $\V(X) = \frac{10^2-1}{12} = 8{,}25$.
+    question:
+      id: q-uniforme
+      type: numerique
+      enonce: "$X \\hookrightarrow \\mathcal{U}(\\llbracket 3, 7 \\rrbracket)$. Calcule $\\V(X)$."
+      reponse: 2
+      tolerance: 0
+      explication: "Il y a $n = 7 - 3 + 1 = 5$ valeurs, donc $\\V(X) = \\frac{5^2 - 1}{12} = \\frac{24}{12} = 2$."
+
+  - id: geometrique
+    titre: Loi géométrique
+    intuition: |
+      On répète une épreuve de Bernoulli jusqu'au **premier succès**. Le rang de ce premier succès suit la loi géométrique : c'est l'année du premier défaut d'un emprunteur, ou le nombre de lancers pour obtenir un six.
+    exemple: |
+      Un emprunteur fait défaut chaque année avec probabilité $0{,}05$, indépendamment d'une année à l'autre. L'année $T$ du premier défaut suit $\mathcal{G}(0{,}05)$ :
+      $$\E(T) = \frac{1}{0{,}05} = 20 \text{ ans}, \qquad P(T > 10) = 0{,}95^{10} \approx 0{,}599.$$
+    enonce: |
+      $X \hookrightarrow \mathcal{G}(p)$, $p \in \left]0, 1\right[$ : $X(\Omega) = \N^*$ et
+      $$\forall k \in \N^*,\quad P(X = k) = p\,(1-p)^{k-1}.$$
+      Alors $\E(X) = \dfrac1p$ et $\V(X) = \dfrac{1-p}{p^2}$.
+
+      **Situation type** : rang du premier succès dans une suite d'épreuves de Bernoulli indépendantes de même paramètre $p$ (processus sans mémoire). Pour tout $k \in \N$, $P(X > k) = (1-p)^k$ : les $k$ premières épreuves sont des échecs.
+    piege: |
+      La loi géométrique du programme commence à $1$ : $X(\Omega) = \N^*$. Si l'on compte le nombre d'**échecs** avant le premier succès, on obtient $X - 1$, qui prend la valeur $0$ et **ne suit pas** $\mathcal{G}(p)$.
+    question:
+      id: q-geometrique
+      type: numerique
+      enonce: "$X \\hookrightarrow \\mathcal{G}\\left(\\frac14\\right)$. Calcule $\\V(X)$."
+      reponse: 12
+      tolerance: 0
+      explication: "$\\V(X) = \\frac{1 - 1/4}{(1/4)^2} = \\frac{3/4}{1/16} = 12$."
+    viz: lois-discretes
+
+  - id: poisson
+    titre: Loi de Poisson
+    intuition: |
+      La loi de Poisson modélise le **nombre d'événements rares** sur une période : défauts dans un très grand portefeuille, sinistres d'un assureur, ordres reçus par seconde. Elle n'a qu'un paramètre $\lambda$, à la fois moyenne et variance.
+    exemple: |
+      Un desk reçoit en moyenne 2 ordres atypiques par jour, et on modélise leur nombre $N$ par $\mathcal{P}(2)$ :
+      $$P(N = 0) = e^{-2} \approx 0{,}135, \qquad P(N \leqslant 2) = e^{-2}\left(1 + 2 + \tfrac{4}{2}\right) = 5e^{-2} \approx 0{,}677.$$
+    enonce: |
+      $X \hookrightarrow \mathcal{P}(\lambda)$, $\lambda > 0$ : $X(\Omega) = \N$ et
+      $$\forall k \in \N,\quad P(X = k) = e^{-\lambda} \frac{\lambda^k}{k!}.$$
+      Alors $\E(X) = \V(X) = \lambda$.
+
+      **Contexte** : la loi $\mathcal{P}(\lambda)$ est loi limite des lois $\mathcal{B}\big(n, \frac{\lambda}{n}\big)$ quand $n \to +\infty$, une notion précisée en 2e année. Elle approche donc le nombre de succès dans un grand nombre d'épreuves de faible probabilité.
+    piege: |
+      Pour calculer $\E(X)$ ou $\V(X)$ « à la main », on utilise la série exponentielle $\sum \frac{\lambda^k}{k!} = e^{\lambda}$, en commençant par décaler l'indice. Calcule $\E\big(X(X-1)\big) = \lambda^2$ plutôt que $\E(X^2)$ directement : le $k(k-1)$ se simplifie avec $k!$.
+    question:
+      id: q-poisson
+      type: numerique
+      enonce: "$X \\hookrightarrow \\mathcal{P}(2)$. Calcule $\\E(X^2)$."
+      reponse: 6
+      tolerance: 0
+      explication: "Par Kœnig-Huygens, $\\E(X^2) = \\V(X) + \\E(X)^2 = 2 + 4 = 6$."
+    viz: lois-discretes
+
+methodes:
+  - id: m-loi
+    si: "On me demande la **loi** de $X$."
+    alors: |
+      1. J'écris $X(\Omega)$, l'ensemble des valeurs possibles, en justifiant la plus petite et la plus grande.
+      2. Pour chaque $x \in X(\Omega)$, j'exprime l'événement $[X = x]$ avec les événements de l'énoncé, puis je calcule sa probabilité : indépendance, probabilités composées ou totales, dénombrement.
+      3. Je contrôle que $\sum P(X=x) = 1$. Ce contrôle détecte la plupart des erreurs.
+  - id: m-reconnaitre
+    si: "Je dois **reconnaître une loi usuelle**."
+    alors: |
+      Je cherche l'expérience type et je l'écris dans la copie :
+      - nombre de succès en $n$ épreuves de Bernoulli indépendantes de même paramètre $p$ → $\mathcal{B}(n,p)$ ;
+      - rang du premier succès dans une suite de telles épreuves → $\mathcal{G}(p)$ ;
+      - choix au hasard d'un entier de $\llbracket a, b\rrbracket$ → $\mathcal{U}(\llbracket a,b\rrbracket)$ ;
+      - événements rares, ou loi donnée par $e^{-\lambda}\lambda^k/k!$ → $\mathcal{P}(\lambda)$.
+
+      Ensuite seulement, j'utilise les formules d'espérance et de variance du cours, sans les redémontrer.
+    exemple: |
+      « Les 100 prêts font défaut indépendamment, chacun avec probabilité $0{,}02$ : $N$ compte les succès de 100 épreuves de Bernoulli indépendantes de paramètre $0{,}02$, donc $N \hookrightarrow \mathcal{B}(100\,;\,0{,}02)$. »
+  - id: m-existence
+    si: "On me demande si $X$ (ou $g(X)$) **admet une espérance**, avec $X(\\Omega)$ infini."
+    alors: |
+      1. J'écris la série $\sum x\,P(X=x)$, ou $\sum g(x)\,P(X=x)$ par transfert.
+      2. Si ses termes sont positifs, j'étudie sa convergence : série géométrique ou ses dérivées, série exponentielle, série harmonique $\sum \frac1k$ (elle diverge : $\sum_{k=n+1}^{2n} \frac1k \geqslant n \times \frac{1}{2n} = \frac12$, donc $H_{2^m} \geqslant 1 + \frac m2$, et la suite croissante $(H_n)$ tend vers $+\infty$), ou calcul direct des sommes partielles. *Complément 2e année* : séries de Riemann et critères de comparaison.
+      3. Sinon, j'étudie la série des valeurs absolues.
+      4. Je conclus en une phrase : « la série converge absolument, donc $X$ admet une espérance et … ».
+  - id: m-variance
+    si: "On me demande **$\\V(X)$**."
+    alors: |
+      1. Si la loi est usuelle, je cite le cours.
+      2. Sinon, je calcule $\E(X^2)$ par transfert, en justifiant son existence, puis Kœnig-Huygens : $\V(X) = \E(X^2) - \E(X)^2$.
+      3. Pour les lois sur $\N$ avec une factorielle ou une puissance, je calcule plutôt $\E\big(X(X-1)\big)$, puis $\E(X^2) = \E\big(X(X-1)\big) + \E(X)$.
+      4. Je vérifie que $\V(X) \geqslant 0$.
+  - id: m-transformation
+    si: "On me demande la loi ou les moments de **$Y = aX + b$** ou **$Y = g(X)$**."
+    alors: |
+      - Moments de $aX+b$ : $\E(aX+b) = a\E(X)+b$ et $\V(aX+b) = a^2\V(X)$, sans recalculer de loi.
+      - Loi de $g(X)$ : $Y(\Omega) = g(X(\Omega))$, puis pour chaque $y$ je somme $P(X=x)$ sur **tous** les antécédents $x$ de $y$.
+      - Si seule l'espérance de $g(X)$ est demandée, j'utilise le théorème de transfert, sans chercher la loi de $Y$.
+  - id: m-simulation
+    si: "On me demande de **simuler** une loi en Python."
+    alors: |
+      - Avec `rd.random()`, qui suit une loi uniforme sur $[0, 1[$, une épreuve de Bernoulli de paramètre $p$ s'écrit `rd.random() < p`.
+      - Binomiale : je compte les succès de $n$ épreuves. Géométrique : boucle `while` jusqu'au premier succès, en comptant les épreuves.
+      - Pour vérifier, je compare la moyenne empirique d'un grand échantillon à $\E(X)$ : la loi faible des grands nombres, vue en 2e année, justifie ce contrôle.
+      - Les fonctions `rd.binomial(n, p, N)`, `rd.geometric(p, N)` et `rd.poisson(lam, N)` génèrent directement des échantillons.

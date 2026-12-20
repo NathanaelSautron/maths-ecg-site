@@ -1,0 +1,48 @@
+id: va-discretes
+numero: 11
+titre: Variables aléatoires discrètes et lois usuelles
+niveau: A
+heures: 3.5
+ect: partiel
+prerequis: [series, probabilites]
+programme:
+  annee: 1
+  semestres: [2]
+  rubriques:
+    - Généralités sur les variables aléatoires réelles
+    - Variable aléatoire discrète, loi, loi de g(X)
+    - Espérance, théorème de transfert, variance, formule de Kœnig-Huygens
+    - Variable centrée réduite
+    - "Lois usuelles finies : certaine, Bernoulli, binomiale, uniforme"
+    - "Lois usuelles infinies : géométrique, Poisson"
+    - Simulation de lois usuelles avec numpy.random
+manuel: []
+objectif:
+  savoirFaire:
+    - "Déterminer la loi d'une variable aléatoire discrète : ensemble des valeurs $X(\\Omega)$, puis $P(X=x)$ pour chaque valeur."
+    - "Reconnaître une loi usuelle à partir de l'expérience et le justifier en une phrase de copie."
+    - "Justifier l'existence d'une espérance par convergence absolue, puis la calculer, y compris avec le théorème de transfert."
+    - "Calculer une variance par la formule de Kœnig-Huygens et utiliser $\\V(aX+b)=a^2\\V(X)$."
+    - "Simuler une loi usuelle en Python et comparer moyenne empirique et espérance."
+finance:
+  titre: Combien de prêts vont faire défaut ?
+  probleme: |
+    Une banque détient 100 prêts de 1 M€. Chaque emprunteur fait défaut dans l'année avec la probabilité $p = 0{,}02$, indépendamment des autres. On suppose qu'un prêt en défaut est **perdu en totalité** (1 M€). On note $N$ le nombre de défauts ; la perte vaut donc $N$ M€.
+
+    La direction des risques pose trois questions : combien de défauts attendre en moyenne ? Avec quelle dispersion ? Et quelle perte ne sera dépassée qu'avec une probabilité d'au plus 1 % ?
+  resolution: |
+    $N$ compte les succès (« défaut ») dans 100 épreuves de Bernoulli indépendantes de même paramètre $0{,}02$ : $N \hookrightarrow \mathcal{B}(100\,;\,0{,}02)$.
+
+    - Perte moyenne : $\E(N) = 100 \times 0{,}02 = 2$, soit 2 M€.
+    - Dispersion : $\sigma(N) = \sqrt{100 \times 0{,}02 \times 0{,}98} = 1{,}4$, soit 1,4 M€.
+    - Seuil à 99 % : le plus petit entier $k$ tel que $P(N \leqslant k) \geqslant 0{,}99$. On trouve $P(N \leqslant 5) \approx 0{,}9845$ et $P(N \leqslant 6) \approx 0{,}9959$, donc $k = 6$, soit 6 M€. En finance, ce quantile s'appelle la **VaR à 99 %** (Hors programme ECG).
+
+    La limite du modèle est l'indépendance. En récession, les défauts arrivent ensemble, et la loi binomiale sous-estime alors fortement la probabilité de pertes extrêmes.
+projetsDebloques: [p2-binomial]
+visualisations:
+  - id: lois-discretes
+    titre: Explorer les lois usuelles
+    description: "Choisis une loi et ses paramètres : diagramme en bâtons, espérance et intervalle $[\\E(X)-\\sigma, \\E(X)+\\sigma]$."
+  - id: pertes-credit
+    titre: Pertes d'un portefeuille de prêts
+    description: "Nombre de prêts, probabilité de défaut, niveau de confiance : loi des pertes, perte moyenne et quantile (VaR)."

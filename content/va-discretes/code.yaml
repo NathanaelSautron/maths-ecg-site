@@ -1,0 +1,104 @@
+code:
+  - id: py-geometrique
+    langage: python
+    titre: Simuler une loi géométrique avec rd.random
+    consigne: |
+      Complète `simule_geometrique(p)` : elle répète des épreuves de Bernoulli de paramètre `p` (succès si `rd.random() < p`) et renvoie le **rang du premier succès**. Le programme compare ensuite la moyenne de 100 000 simulations à $\E(X) = \frac1p$.
+    code: |
+      import numpy.random as rd
+
+      def simule_geometrique(p):
+          rang = 1
+          # À COMPLÉTER : tant que l'épreuve est un échec, passer à l'épreuve suivante
+          return rang
+
+      p = 0.2
+      echantillon = [simule_geometrique(p) for _ in range(100000)]
+      moyenne = sum(echantillon) / len(echantillon)
+      print("moyenne empirique :", round(moyenne, 3), "  espérance 1/p :", 1 / p)
+    solution: |
+      import numpy.random as rd
+
+      def simule_geometrique(p):
+          rang = 1
+          while rd.random() >= p:
+              rang = rang + 1
+          return rang
+
+      p = 0.2
+      echantillon = [simule_geometrique(p) for _ in range(100000)]
+      moyenne = sum(echantillon) / len(echantillon)
+      print("moyenne empirique :", round(moyenne, 3), "  espérance 1/p :", 1 / p)
+    test: |
+      assert min(echantillon) >= 1, "le rang du premier succès vaut au moins 1"
+      assert abs(moyenne - 5) < 0.1, "la moyenne devrait être proche de 1/p = 5"
+      freq1 = echantillon.count(1) / len(echantillon)
+      assert abs(freq1 - 0.2) < 0.01, "P(X = 1) devrait être proche de p"
+
+  - id: py-pertes-credit
+    langage: python
+    titre: Pertes d'un portefeuille de 100 prêts
+    consigne: |
+      $N \hookrightarrow \mathcal{B}(100\,;\,0{,}02)$ est le nombre de défauts. Complète le code pour :
+      1. calculer la loi exacte de $N$ et le plus petit $k$ tel que $P(N \leqslant k) \geqslant 0{,}99$ (la VaR à 99 %) ;
+      2. simuler 100 000 portefeuilles avec `rd.binomial` et comparer la moyenne simulée à $\E(N) = 2$ ;
+      3. tracer l'histogramme des défauts simulés.
+    code: |
+      import numpy as np
+      import numpy.random as rd
+      import matplotlib.pyplot as plt
+
+      n, p = 100, 0.02
+      # loi exacte par récurrence : P(N=k+1) = P(N=k) * (n-k) p / ((k+1)(1-p))
+      loi = np.zeros(n + 1)
+      loi[0] = (1 - p)**n
+      for k in range(n):
+          loi[k + 1] = loi[k] * (n - k) * p / ((k + 1) * (1 - p))
+
+      # 1. VaR à 99 % : plus petit k tel que P(N <= k) >= 0.99
+      var99 = None
+      # À COMPLÉTER (boucle while sur les probabilités cumulées)
+
+      # 2. Simulation
+      N = None  # À COMPLÉTER : 100 000 réalisations de B(n, p)
+
+      print("VaR 99 % exacte :", var99)
+      print("moyenne simulée :", np.mean(N), "  espérance :", n * p)
+
+      # 3. Histogramme
+      plt.hist(N, bins=np.arange(-0.5, 12.5, 1), density=True)
+      plt.xlabel("nombre de défauts")
+      plt.title("Défauts sur 100 prêts, p = 2 %")
+      plt.show()
+    solution: |
+      import numpy as np
+      import numpy.random as rd
+      import matplotlib.pyplot as plt
+
+      n, p = 100, 0.02
+      # loi exacte par récurrence : P(N=k+1) = P(N=k) * (n-k) p / ((k+1)(1-p))
+      loi = np.zeros(n + 1)
+      loi[0] = (1 - p)**n
+      for k in range(n):
+          loi[k + 1] = loi[k] * (n - k) * p / ((k + 1) * (1 - p))
+
+      k, cumul = 0, loi[0]
+      while cumul < 0.99:
+          k = k + 1
+          cumul = cumul + loi[k]
+      var99 = k
+
+      N = rd.binomial(n, p, 100000)
+
+      print("VaR 99 % exacte :", var99)
+      print("moyenne simulée :", np.mean(N), "  espérance :", n * p)
+
+      plt.hist(N, bins=np.arange(-0.5, 12.5, 1), density=True)
+      plt.xlabel("nombre de défauts")
+      plt.title("Défauts sur 100 prêts, p = 2 %")
+      plt.show()
+    test: |
+      assert abs(sum(loi) - 1) < 1e-12, "la loi doit sommer à 1"
+      assert var99 == 6, "la VaR à 99 % vaut 6 défauts"
+      assert len(N) == 100000
+      assert abs(np.mean(N) - 2) < 0.05, "la moyenne simulée doit être proche de 2"

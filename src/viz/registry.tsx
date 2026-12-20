@@ -1,0 +1,15 @@
+import type { ComponentType } from 'react';
+import type { VizId } from './ids';
+import { LoisDiscretes } from './LoisDiscretes';
+import { PertesCredit } from './PertesCredit';
+
+/** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
+export const VIZ: Record<VizId, ComponentType> = {
+  'lois-discretes': LoisDiscretes,
+  'pertes-credit': PertesCredit,
+};
+
+export function Viz({ id }: { id: string }) {
+  const C = (VIZ as Record<string, ComponentType | undefined>)[id];
+  return C ? <C /> : <p className="callout err">Visualisation inconnue : {id}</p>;
+}

@@ -1,0 +1,34 @@
+# Carte des chapitres et des projets (voir docs/cadrage-phase0.md). Un chapitre rédigé a son dossier content/<id>/.
+chapitres:
+  - { id: raisonnement, numero: 1, titre: "Raisonnement, ensembles, sommes, récurrence", niveau: C, heures: 1, ect: vu, prerequis: [], semaine: 1, finance: "—" }
+  - { id: polynomes, numero: 2, titre: "Polynômes", niveau: C, heures: 1, ect: vu, prerequis: [raisonnement], semaine: 1, finance: "Taux actuariel, racine d'un polynôme" }
+  - { id: suites, numero: 3, titre: "Suites réelles, suites récurrentes", niveau: B, heures: 3, ect: partiel, prerequis: [raisonnement], semaine: 1, finance: "Actualisation, rentes, emprunt" }
+  - { id: fonctions, numero: 4, titre: "Fonctions d'une variable : limites, continuité, dérivation, convexité", niveau: B, heures: 2.5, ect: vu, prerequis: [suites], semaine: 2, finance: "Prix d'une obligation selon le taux" }
+  - { id: matrices, numero: 5, titre: "Systèmes linéaires et calcul matriciel", niveau: A, heures: 2.5, ect: vu, prerequis: [raisonnement], semaine: 1, finance: "Réplication d'un actif" }
+  - { id: integration, numero: 6, titre: "Intégration sur un segment", niveau: B, heures: 2, ect: vu, prerequis: [fonctions], semaine: 2, finance: "Capitalisation continue" }
+  - { id: series, numero: 7, titre: "Séries numériques", niveau: B, heures: 2.5, ect: partiel, prerequis: [suites], semaine: 2, finance: "Perpétuité, obligation" }
+  - { id: developpements-limites, numero: 8, titre: "Négligeabilité, équivalents, développements limités", niveau: B, heures: 2.5, ect: nouveau, prerequis: [fonctions, series], semaine: 2, finance: "Duration, convexité, delta, gamma" }
+  - { id: integrales-generalisees, numero: 9, titre: "Intégrales généralisées", niveau: B, heures: 2.5, ect: partiel, prerequis: [integration, developpements-limites], semaine: 3, finance: "Prérequis des densités" }
+  - { id: probabilites, numero: 10, titre: "Espaces probabilisés, conditionnement, indépendance", niveau: A, heures: 2, ect: vu, prerequis: [raisonnement], semaine: 3, finance: "Bayes : défaut sachant un signal" }
+  - { id: va-discretes, numero: 11, titre: "Variables aléatoires discrètes et lois usuelles", niveau: A, heures: 3.5, ect: partiel, prerequis: [series, probabilites], semaine: 3, finance: "Rendement et risque" }
+  - { id: espaces-vectoriels, numero: 12, titre: "ℝⁿ, espaces vectoriels, applications linéaires", niveau: B, heures: 4, ect: nouveau, prerequis: [matrices], semaine: 4, finance: "Facteurs de risque comme base" }
+  - { id: couples-discrets, numero: 13, titre: "Couples discrets, covariance, suites de variables", niveau: A, heures: 4, ect: partiel, prerequis: [va-discretes], semaine: 4, finance: "Portefeuille à deux actifs" }
+  - { id: diagonalisation, numero: 14, titre: "Diagonalisation", niveau: A, heures: 4, ect: partiel, prerequis: [espaces-vectoriels], semaine: 5, finance: "Idée de l'ACP" }
+  - { id: equations-differentielles, numero: 15, titre: "Équations et systèmes différentiels", niveau: B, heures: 3, ect: nouveau, prerequis: [integration, diagonalisation], semaine: 5, finance: "Retour à la moyenne d'un taux" }
+  - { id: statistiques, numero: 16, titre: "Statistiques univariées et bivariées, régression", niveau: B, heures: 2.5, ect: partiel, prerequis: [couples-discrets], semaine: 6, finance: "Bêta d'une action" }
+  - { id: graphes, numero: 17, titre: "Graphes", niveau: B, heures: 2, ect: nouveau, prerequis: [matrices], semaine: 6, finance: "Réseau d'expositions interbancaires" }
+  - { id: markov, numero: 18, titre: "Chaînes de Markov", niveau: A, heures: 3, ect: nouveau, prerequis: [diagonalisation, graphes, va-discretes], semaine: 6, finance: "Migration de notation de crédit" }
+  - { id: python, numero: 19, titre: "Python : bases, numpy, simulation, pandas", niveau: A, heures: 3.5, ect: partiel, prerequis: [], semaine: 6, finance: "Simulation de trajectoires" }
+  - { id: densites, numero: 20, titre: "Variables à densité, lois usuelles, transferts", niveau: A, heures: 5, ect: partiel, prerequis: [integrales-generalisees, va-discretes], semaine: 7, finance: "Loi log-normale, queues épaisses" }
+  - { id: convergences, numero: 21, titre: "Convergences et approximations, théorème limite central", niveau: A, heures: 4, ect: partiel, prerequis: [couples-discrets, densites], semaine: 7, finance: "Monte-Carlo, VaR" }
+  - { id: estimation, numero: 22, titre: "Estimation ponctuelle et par intervalle de confiance", niveau: A, heures: 4, ect: partiel, prerequis: [convergences], semaine: 8, finance: "IC sur un rendement moyen" }
+  - { id: sql, numero: 23, titre: "SQL", niveau: C, heures: 1, ect: vu, prerequis: [], semaine: 8, finance: "Base de transactions" }
+  - { id: deux-variables, numero: 24, titre: "Fonctions de deux variables et optimisation", niveau: A, heures: 5, ect: nouveau, prerequis: [developpements-limites, diagonalisation], semaine: 9, finance: "Allocation entre deux actifs" }
+  - { id: complements, numero: 25, titre: "Compléments hors programme : orthogonalité, ACP, Lagrange, Markowitz", niveau: HP, heures: 3, ect: nouveau, prerequis: [diagonalisation, statistiques, deux-variables], semaine: 9, finance: "ACP des taux, frontière efficiente" }
+projets:
+  - { id: p1-obligation, numero: 1, titre: "Obligation : prix, taux actuariel, duration, convexité", heures: 2, prerequis: [suites, series, fonctions, developpements-limites], semaine: 3, resume: "Valoriser une obligation et mesurer sa sensibilité au taux." }
+  - { id: p2-binomial, numero: 2, titre: "Option sur arbre binomial", heures: 3, prerequis: [va-discretes, matrices], semaine: 4, resume: "Absence d'arbitrage, réplication, probabilité risque-neutre, une puis plusieurs périodes." }
+  - { id: p3-monte-carlo, numero: 3, titre: "Option par Monte-Carlo", heures: 3, prerequis: [densites, convergences, estimation, python], semaine: 8, resume: "Simuler le sous-jacent, intervalle de confiance sur le prix, vitesse de convergence." }
+  - { id: p4-black-scholes, numero: 4, titre: "Black-Scholes", heures: 3, prerequis: [p2-binomial, p3-monte-carlo, developpements-limites], semaine: 9, resume: "La formule comme limite du binomial, lecture des grecques, limites du modèle." }
+  - { id: p5-structure, numero: 5, titre: "Produit structuré à capital protégé", heures: 2, prerequis: [p1-obligation, p4-black-scholes], semaine: 10, resume: "Zéro-coupon + option ; effet des taux et de la volatilité." }
+  - { id: p6-couverture, numero: 6, titre: "Couverture et risque", heures: 2, prerequis: [p4-black-scholes, convergences, estimation], semaine: 10, resume: "Couverture en delta simulée, VaR et Expected Shortfall." }

@@ -1,0 +1,53 @@
+flashcards:
+  - id: fc-loi
+    type: definition
+    recto: "Que faut-il donner pour décrire la **loi** d'une variable aléatoire discrète $X$ ?"
+    verso: "L'ensemble $X(\\Omega)$ des valeurs, puis $P(X=x)$ pour tout $x \\in X(\\Omega)$. Ces nombres sont positifs et de somme $1$."
+  - id: fc-esperance-existence
+    type: hypotheses
+    recto: "Hypothèse d'existence de $\\E(X)$ quand $X(\\Omega)$ est infini ?"
+    verso: "La série $\\sum x\\,P(X=x)$ doit être **absolument convergente**. Si $X \\geqslant 0$, la convergence suffit."
+  - id: fc-transfert
+    type: formule
+    recto: "Théorème de transfert pour une variable discrète $X$."
+    verso: "$\\E\\big(g(X)\\big) = \\sum_{x \\in X(\\Omega)} g(x)\\,P(X=x)$, sous réserve de convergence absolue de la série quand $X(\\Omega)$ est infini."
+  - id: fc-koenig
+    type: formule
+    recto: "Formule de Kœnig-Huygens."
+    verso: "$\\V(X) = \\E(X^2) - \\big(\\E(X)\\big)^2$, valable si $X$ admet un moment d'ordre 2."
+  - id: fc-affine
+    type: formule
+    recto: "$\\E(aX+b)$ et $\\V(aX+b)$ ?"
+    verso: "$\\E(aX+b) = a\\E(X) + b$ et $\\V(aX+b) = a^2\\V(X)$."
+  - id: fc-centree-reduite
+    type: definition
+    recto: "Variable centrée réduite associée à $X$ ?"
+    verso: "Si $\\sigma(X) > 0$ : $X^* = \\dfrac{X - \\E(X)}{\\sigma(X)}$, avec $\\E(X^*) = 0$ et $\\V(X^*) = 1$."
+  - id: fc-binomiale
+    type: formule
+    recto: "Loi $\\mathcal{B}(n,p)$ : situation, loi, espérance, variance."
+    verso: "Nombre de succès en $n$ épreuves de Bernoulli **indépendantes** de même paramètre $p$. $P(X=k) = \\binom nk p^k(1-p)^{n-k}$ pour $k \\in \\llbracket 0,n \\rrbracket$, $\\E = np$, $\\V = np(1-p)$."
+  - id: fc-geometrique
+    type: formule
+    recto: "Loi $\\mathcal{G}(p)$ : situation, loi, espérance, variance."
+    verso: "Rang du **premier succès**. $X(\\Omega) = \\N^*$, $P(X=k) = p(1-p)^{k-1}$, $\\E = \\frac1p$, $\\V = \\frac{1-p}{p^2}$, $P(X > k) = (1-p)^k$."
+  - id: fc-poisson
+    type: formule
+    recto: "Loi $\\mathcal{P}(\\lambda)$ : loi, espérance, variance."
+    verso: "$X(\\Omega) = \\N$, $P(X=k) = e^{-\\lambda}\\frac{\\lambda^k}{k!}$, $\\E(X) = \\V(X) = \\lambda$."
+  - id: fc-uniforme
+    type: formule
+    recto: "Loi $\\mathcal{U}(\\llbracket a,b \\rrbracket)$ : espérance et variance."
+    verso: "Avec $n = b-a+1$ valeurs : $\\E = \\frac{a+b}{2}$ et $\\V = \\frac{n^2-1}{12}$."
+  - id: fc-variance-nulle
+    type: hypotheses
+    recto: "Que signifie $\\V(X) = 0$ ?"
+    verso: "$X$ est presque sûrement constante : il existe $c$ tel que $P(X = c) = 1$. C'est une loi certaine."
+  - id: fc-methode-moment-poisson
+    type: methode
+    recto: "Réflexe pour calculer $\\E(X^2)$ quand la loi contient $k!$."
+    verso: "Calculer $\\E\\big(X(X-1)\\big)$ : $\\frac{k(k-1)}{k!} = \\frac{1}{(k-2)!}$. Puis $\\E(X^2) = \\E(X(X-1)) + \\E(X)$."
+  - id: fc-methode-reconnaitre
+    type: methode
+    recto: "Comment justifier dans une copie que $X \\hookrightarrow \\mathcal{B}(n,p)$ ?"
+    verso: "« $X$ compte le nombre de succès lors de $n$ épreuves de Bernoulli indépendantes de même paramètre $p$. » Indépendance et paramètre commun doivent apparaître."

@@ -1,0 +1,243 @@
+exercices:
+  - id: ex-loi-parametre
+    palier: 1
+    titre: Une loi à un paramètre
+    minutes: 10
+    etapes: [loi, esperance, variance]
+    enonce: |
+      Une variable aléatoire $X$ prend les valeurs $-1$, $0$ et $2$ avec
+      $$P(X=-1) = a, \qquad P(X=0) = 2a, \qquad P(X=2) = 3a,$$
+      où $a$ est un réel.
+
+      1. Déterminer $a$.
+      2. Calculer $\E(X)$.
+      3. Calculer $\V(X)$.
+    indices:
+      - "Une loi de probabilité est faite de nombres positifs dont la somme vaut 1."
+      - "Pour la variance, calcule d'abord $\\E(X^2)$ par le théorème de transfert."
+      - "$\\E(X^2) = (-1)^2 a + 0^2 \\times 2a + 2^2 \\times 3a$, puis Kœnig-Huygens."
+    correction: |
+      **1.** Les événements $[X=-1]$, $[X=0]$, $[X=2]$ forment un système complet, donc $a + 2a + 3a = 1$, soit $a = \frac16$. On vérifie que $\frac16$, $\frac26$ et $\frac36$ sont bien dans $[0, 1]$.
+
+      **2.** $X(\Omega)$ est fini, donc $X$ admet une espérance :
+      $$\E(X) = (-1) \times \tfrac16 + 0 \times \tfrac26 + 2 \times \tfrac36 = \tfrac{-1 + 6}{6} = \tfrac56.$$
+
+      **3.** Par le théorème de transfert, $\E(X^2) = 1 \times \tfrac16 + 0 + 4 \times \tfrac36 = \tfrac{13}{6}$. Par la formule de Kœnig-Huygens :
+      $$\V(X) = \E(X^2) - \E(X)^2 = \tfrac{13}{6} - \tfrac{25}{36} = \tfrac{78 - 25}{36} = \tfrac{53}{36}.$$
+    bareme:
+      - { critere: "Équation $6a = 1$ justifiée par le système complet, et $a = \\frac16$", points: 2 }
+      - { critere: "Vérification de la positivité des probabilités", points: 1 }
+      - { critere: "$\\E(X) = \\frac56$ avec la formule écrite", points: 2 }
+      - { critere: "$\\E(X^2) = \\frac{13}{6}$ par transfert", points: 2 }
+      - { critere: "$\\V(X) = \\frac{53}{36}$ par Kœnig-Huygens", points: 3 }
+
+  - id: ex-de-gain
+    palier: 1
+    titre: Le gain d'un jeu de dé
+    minutes: 8
+    etapes: [uniforme, transfert, variance]
+    enonce: |
+      On lance un dé équilibré à six faces et on note $X$ le résultat. Le joueur reçoit $G = 2X - 5$ euros (un gain négatif est une perte).
+
+      1. Donner la loi de $X$, son espérance et sa variance.
+      2. En déduire $\E(G)$ et $\V(G)$, sans calculer la loi de $G$.
+      3. Calculer $P(G > 0)$.
+    indices:
+      - "$X$ suit une loi uniforme : laquelle, sur quel intervalle d'entiers ?"
+      - "$G$ est une transformation affine de $X$ : utilise $\\E(aX+b)$ et $\\V(aX+b)$."
+      - "$[G > 0] = [2X - 5 > 0] = [X \\geqslant 3]$ car $X$ est entier."
+    correction: |
+      **1.** Le dé étant équilibré, $X \hookrightarrow \mathcal{U}(\llbracket 1, 6 \rrbracket)$ : $P(X=k) = \frac16$ pour $k \in \llbracket 1, 6\rrbracket$. D'après le cours :
+      $$\E(X) = \tfrac{6+1}{2} = \tfrac72, \qquad \V(X) = \tfrac{6^2-1}{12} = \tfrac{35}{12}.$$
+
+      **2.** Par linéarité, $\E(G) = 2\E(X) - 5 = 7 - 5 = 2$. Et $\V(G) = 2^2\,\V(X) = 4 \times \frac{35}{12} = \frac{35}{3}$.
+
+      **3.** $X$ étant à valeurs entières, $G > 0 \iff X > \frac52 \iff X \geqslant 3$. Donc $P(G > 0) = P(X \in \{3,4,5,6\}) = \frac46 = \frac23$.
+    bareme:
+      - { critere: "Loi uniforme reconnue et justifiée, $\\E(X)$ et $\\V(X)$ corrects", points: 3 }
+      - { critere: "$\\E(G) = 2$ par linéarité", points: 2 }
+      - { critere: "$\\V(G) = \\frac{35}{3}$ avec le facteur $a^2$", points: 3 }
+      - { critere: "$P(G>0) = \\frac23$ avec l'équivalence d'événements", points: 2 }
+
+  - id: ex-premier-defaut
+    palier: 2
+    titre: L'année du premier défaut
+    minutes: 20
+    etapes: [geometrique, variance]
+    enonce: |
+      Un emprunteur fait défaut au cours d'une année donnée avec la probabilité $p = 0{,}05$, indépendamment des autres années. On note $T$ le numéro de l'année de son premier défaut (on suppose qu'il finit par en connaître un).
+
+      1. Reconnaître la loi de $T$. Donner $\E(T)$ et $\sigma(T)$.
+      2. Montrer que pour tout $k \in \N$, $P(T > k) = (1-p)^k$. Calculer $P(T > 10)$.
+      3. Soient $n, k \in \N$. Montrer que $P_{[T > n]}(T > n + k) = P(T > k)$ et interpréter.
+      4. Pour quelle durée $k$ la probabilité de n'avoir connu aucun défaut au bout de $k$ ans passe-t-elle sous $\frac12$ ?
+    indices:
+      - "Chaque année est une épreuve de Bernoulli de « succès » = défaut. $T$ est le rang du premier succès."
+      - "$[T > k]$ signifie : aucun défaut pendant les $k$ premières années. Utilise l'indépendance."
+      - "$[T > n+k] \\subset [T > n]$, donc $P([T>n+k] \\cap [T>n]) = P(T>n+k)$. Pour la question 4, résous $(0{,}95)^k < \\frac12$ avec le logarithme."
+    correction: |
+      **1.** Les années successives sont des épreuves de Bernoulli indépendantes de même paramètre $p = 0{,}05$ (succès = défaut), et $T$ est le rang du premier succès. Donc $T \hookrightarrow \mathcal{G}(0{,}05)$, et
+      $$\E(T) = \tfrac{1}{0{,}05} = 20, \qquad \V(T) = \tfrac{1 - 0{,}05}{0{,}05^2} = \tfrac{0{,}95}{0{,}0025} = 380, \qquad \sigma(T) = \sqrt{380} \approx 19{,}5.$$
+
+      **2.** Soit $k \in \N$. Notons $D_i$ l'événement « défaut l'année $i$ ». $[T > k]$ est réalisé si et seulement si aucun défaut n'a lieu pendant les années $1$ à $k$ : $[T>k] = \overline{D_1} \cap \dots \cap \overline{D_k}$ (événement certain $\Omega$ si $k = 0$). Par indépendance mutuelle, $P(T > k) = (1-p)^k$. Numériquement, $P(T > 10) = 0{,}95^{10} \approx 0{,}599$.
+
+      **3.** $P(T > n) = (1-p)^n > 0$, donc la probabilité conditionnelle est définie. Comme $[T > n+k] \subset [T > n]$ :
+      $$P_{[T>n]}(T > n+k) = \frac{P(T > n+k)}{P(T > n)} = \frac{(1-p)^{n+k}}{(1-p)^n} = (1-p)^k = P(T > k).$$
+      Interprétation : savoir que l'emprunteur n'a pas fait défaut pendant $n$ ans ne change pas la loi du temps qu'il reste à attendre. Le modèle est **sans mémoire**, ce qui est peu réaliste pour un emprunteur réel : sa qualité de crédit évolue avec le temps.
+
+      **4.** On cherche le plus petit $k$ tel que $0{,}95^k < \frac12$, c'est-à-dire $k \ln(0{,}95) < -\ln 2$. Comme $\ln(0{,}95) < 0$, cela équivaut à $k > \frac{\ln 2}{-\ln 0{,}95} \approx 13{,}5$. Donc $k = 14$ ans : $0{,}95^{13} \approx 0{,}513$ et $0{,}95^{14} \approx 0{,}488$.
+    bareme:
+      - { critere: "Loi géométrique justifiée : épreuves indépendantes, même paramètre, rang du premier succès", points: 3 }
+      - { critere: "$\\E(T) = 20$ et $\\sigma(T) \\approx 19{,}5$", points: 2 }
+      - { critere: "$[T>k]$ écrit comme intersection, puis indépendance : $(1-p)^k$", points: 3 }
+      - { critere: "Probabilité conditionnelle bien définie ($P(T>n) > 0$) et calcul correct", points: 3 }
+      - { critere: "Interprétation « sans mémoire » et critique du modèle", points: 2 }
+      - { critere: "Inégalité résolue avec le changement de sens ($\\ln 0{,}95 < 0$) : $k = 14$", points: 2 }
+
+  - id: ex-sans-variance
+    palier: 2
+    titre: Une espérance sans variance
+    minutes: 25
+    etapes: [loi, esperance, variance]
+    enonce: |
+      Pour $k \in \N^*$, on pose $u_k = \dfrac{1}{k(k+1)(k+2)}$.
+
+      1. Montrer que pour tout $k \in \N^*$, $u_k = \dfrac12\left(\dfrac{1}{k(k+1)} - \dfrac{1}{(k+1)(k+2)}\right)$.
+      2. En déduire que la série $\sum u_k$ converge et calculer sa somme.
+      3. Déterminer la constante $c$ telle que $P(X = k) = c\,u_k$ pour $k \in \N^*$ définisse la loi d'une variable aléatoire $X$.
+      4. Montrer que $X$ admet une espérance et la calculer.
+      5. $X$ admet-elle une variance ?
+    indices:
+      - "Pour la question 1, réduis au même dénominateur le membre de droite."
+      - "Somme partielle télescopique : $\\sum_{k=1}^{n} (a_k - a_{k+1}) = a_1 - a_{n+1}$ avec $a_k = \\frac{1}{k(k+1)}$."
+      - "$k\\,P(X=k) = \\frac{4}{(k+1)(k+2)} = 4\\left(\\frac{1}{k+1} - \\frac{1}{k+2}\\right)$. Pour la variance, minore $k^2 P(X=k)$ par $\\frac{2}{3k}$, puis les sommes partielles."
+    correction: |
+      **1.** Pour $k \in \N^*$ :
+      $$\frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)} = \frac{(k+2) - k}{k(k+1)(k+2)} = \frac{2}{k(k+1)(k+2)} = 2u_k.$$
+
+      **2.** Posons $a_k = \frac{1}{k(k+1)}$. Pour $n \in \N^*$, la somme est télescopique :
+      $$\sum_{k=1}^{n} u_k = \frac12 \sum_{k=1}^{n} (a_k - a_{k+1}) = \frac12\left(\frac12 - \frac{1}{(n+1)(n+2)}\right) \xrightarrow[n\to+\infty]{} \frac14.$$
+      La série $\sum u_k$ converge et $\sum_{k=1}^{+\infty} u_k = \frac14$.
+
+      **3.** Il faut $c\,u_k \geqslant 0$ pour tout $k$ et $\sum c\,u_k = 1$, donc $c = 4$. Réciproquement, $c = 4$ convient : les $4u_k$ sont positifs et de somme 1.
+
+      **4.** $X$ est à valeurs positives, et pour $k \in \N^*$ :
+      $$k\,P(X=k) = \frac{4}{(k+1)(k+2)} = 4\left(\frac{1}{k+1} - \frac{1}{k+2}\right).$$
+      La somme partielle vaut $4\left(\frac12 - \frac{1}{n+2}\right) \to 2$. La série $\sum k P(X=k)$, à termes positifs, converge donc (absolument) : $X$ admet une espérance et $\E(X) = 2$.
+
+      **5.** Par le théorème de transfert, $X^2$ admet une espérance si et seulement si $\sum k^2 P(X=k)$ converge (termes positifs). Or
+      $$k^2 P(X=k) = \frac{4k}{(k+1)(k+2)} \geqslant \frac{4k}{(2k)(3k)} = \frac{2}{3k} \quad (k \geqslant 1),$$
+      donc pour tout $n \geqslant 1$, $\displaystyle\sum_{k=1}^{n} k^2 P(X=k) \geqslant \frac23 \sum_{k=1}^{n} \frac1k$. Les sommes partielles de la série harmonique tendent vers $+\infty$, donc celles de $\sum k^2 P(X=k)$ aussi : cette série diverge. $X$ n'admet pas de moment d'ordre 2, donc **pas de variance**.
+
+      Morale : une espérance finie ne garantit pas une variance finie. En finance, c'est le cas de certaines lois à queue épaisse, pour lesquelles la volatilité n'est pas une mesure de risque pertinente.
+    bareme:
+      - { critere: "Décomposition vérifiée", points: 2 }
+      - { critere: "Somme partielle télescopique et limite $\\frac14$", points: 4 }
+      - { critere: "$c = 4$ avec positivité et somme 1", points: 2 }
+      - { critere: "Convergence absolue justifiée (termes positifs) et $\\E(X) = 2$", points: 5 }
+      - { critere: "Minoration des sommes partielles par $\\frac23 \\sum \\frac1k$ (série harmonique) et conclusion « pas de variance »", points: 5 }
+      - { critere: "Rédaction : existence annoncée avant chaque calcul", points: 2 }
+
+  - id: ex-poisson-concours
+    palier: 3
+    titre: Trois calculs sur la loi de Poisson
+    minutes: 35
+    origine: type concours
+    etapes: [poisson, transfert, variance]
+    enonce: |
+      Soit $\lambda > 0$ et $X \hookrightarrow \mathcal{P}(\lambda)$.
+
+      1. Montrer que $X(X-1)$ admet une espérance et que $\E\big(X(X-1)\big) = \lambda^2$. En déduire $\V(X)$.
+      2. Montrer que $\dfrac{1}{X+1}$ admet une espérance et que $\E\left(\dfrac{1}{X+1}\right) = \dfrac{1 - e^{-\lambda}}{\lambda}$.
+      3. On note $A$ l'événement « $X$ est pair ».
+         a) Justifier que $P(A) = \displaystyle\sum_{k=0}^{+\infty} \frac{1 + (-1)^k}{2}\, P(X=k)$.
+         b) En déduire que $P(A) = \dfrac{1 + e^{-2\lambda}}{2}$.
+         c) Comparer $P(A)$ à $\frac12$ et commenter.
+      4. *Python.* Écrire une fonction `frequence_pair(lam, N)` qui simule $N$ réalisations de $\mathcal{P}(\lambda)$ et renvoie la fréquence des valeurs paires.
+    indices:
+      - "Question 1 : pour $k \\geqslant 2$, $\\frac{k(k-1)}{k!} = \\frac{1}{(k-2)!}$. Décale l'indice et reconnais la série exponentielle."
+      - "Question 2 : $\\frac{1}{k+1} \\cdot \\frac{\\lambda^k}{k!} = \\frac{1}{\\lambda} \\cdot \\frac{\\lambda^{k+1}}{(k+1)!}$. La somme commence alors à l'indice 1."
+      - "Question 3 : $\\frac{1+(-1)^k}{2}$ vaut 1 si $k$ est pair et 0 sinon. Utilise $\\sum \\frac{\\lambda^k}{k!} = e^{\\lambda}$ et $\\sum \\frac{(-\\lambda)^k}{k!} = e^{-\\lambda}$."
+    correction: |
+      **1.** Par le théorème de transfert, $X(X-1)$ admet une espérance si et seulement si la série $\sum k(k-1) P(X=k)$ converge absolument. Ses termes sont positifs et nuls pour $k \in \{0,1\}$. Pour $N \geqslant 2$ :
+      $$\sum_{k=2}^{N} k(k-1)\, e^{-\lambda}\frac{\lambda^k}{k!} = \lambda^2 e^{-\lambda} \sum_{k=2}^{N} \frac{\lambda^{k-2}}{(k-2)!} = \lambda^2 e^{-\lambda} \sum_{j=0}^{N-2} \frac{\lambda^{j}}{j!} \xrightarrow[N\to+\infty]{} \lambda^2 e^{-\lambda} e^{\lambda} = \lambda^2.$$
+      Donc $\E\big(X(X-1)\big) = \lambda^2$. Comme $X$ admet une espérance $\E(X) = \lambda$, par linéarité $X^2 = X(X-1) + X$ admet une espérance :
+      $$\E(X^2) = \lambda^2 + \lambda, \qquad \V(X) = \lambda^2 + \lambda - \lambda^2 = \lambda.$$
+
+      **2.** Par le théorème de transfert, $\frac{1}{X+1}$ admet une espérance si et seulement si $\sum \frac{1}{k+1} P(X=k)$ converge absolument ; ses termes sont positifs. Pour $N \in \N$, avec $j = k+1$ :
+      $$\sum_{k=0}^{N} \frac{e^{-\lambda}}{k+1}\cdot\frac{\lambda^k}{k!} = \frac{e^{-\lambda}}{\lambda} \sum_{j=1}^{N+1} \frac{\lambda^{j}}{j!} = \frac{e^{-\lambda}}{\lambda}\left(\sum_{j=0}^{N+1} \frac{\lambda^{j}}{j!} - 1\right) \xrightarrow[N\to+\infty]{} \frac{e^{-\lambda}}{\lambda}\left(e^{\lambda} - 1\right).$$
+      La série converge, donc $\frac{1}{X+1}$ admet une espérance et $\E\left(\frac{1}{X+1}\right) = \dfrac{1 - e^{-\lambda}}{\lambda}$.
+
+      **3. a)** $A = \bigcup_{n \in \N} [X = 2n]$, réunion d'événements deux à deux incompatibles, donc $P(A) = \sum_{n=0}^{+\infty} P(X = 2n)$. Comme $\frac{1+(-1)^k}{2}$ vaut 1 si $k$ est pair et 0 sinon, les sommes partielles d'indice $2N+1$ de la série proposée sont égales à $\sum_{n=0}^{N} P(X=2n)$. Les termes étant positifs, la série proposée converge et a la même somme.
+
+      **b)** Les séries $\sum P(X=k)$ et $\sum (-1)^k P(X=k) = \sum e^{-\lambda}\frac{(-\lambda)^k}{k!}$ convergent (série exponentielle en $\lambda$ et en $-\lambda$). Par linéarité :
+      $$P(A) = \frac12\left(\sum_{k=0}^{+\infty} e^{-\lambda}\frac{\lambda^k}{k!} + \sum_{k=0}^{+\infty} e^{-\lambda}\frac{(-\lambda)^k}{k!}\right) = \frac12\left(1 + e^{-\lambda}e^{-\lambda}\right) = \frac{1 + e^{-2\lambda}}{2}.$$
+
+      **c)** $e^{-2\lambda} > 0$, donc $P(A) > \frac12$ : une variable de Poisson est plus souvent paire qu'impaire. L'écart $\frac{e^{-2\lambda}}{2}$ tend vers 0 quand $\lambda \to +\infty$ ; il vient surtout de la valeur 0, très probable quand $\lambda$ est petit.
+
+      **4.**
+      ```python
+      import numpy as np
+      import numpy.random as rd
+
+      def frequence_pair(lam, N):
+          x = rd.poisson(lam, N)
+          compteur = 0
+          for v in x:
+              if np.floor(v / 2) * 2 == v:
+                  compteur = compteur + 1
+          return compteur / N
+      ```
+      Avec $\lambda = 1$ et $N = 10^5$, on obtient environ $0{,}568$, proche de $\frac{1 + e^{-2}}{2} \approx 0{,}5677$.
+    bareme:
+      - { critere: "Q1 : existence par transfert (termes positifs) et décalage d'indice", points: 3 }
+      - { critere: "Q1 : $\\E(X(X-1)) = \\lambda^2$ puis $\\V(X) = \\lambda$", points: 3 }
+      - { critere: "Q2 : existence par transfert (termes positifs, sommes partielles)", points: 2 }
+      - { critere: "Q2 : calcul avec la série exponentielle privée de son premier terme", points: 3 }
+      - { critere: "Q3a : justification par la réunion d'événements incompatibles", points: 2 }
+      - { critere: "Q3b : linéarité justifiée par la convergence des deux séries, résultat", points: 4 }
+      - { critere: "Q3c : comparaison et commentaire", points: 1 }
+      - { critere: "Q4 : fonction correcte, avec rd.poisson ou une simulation équivalente", points: 2 }
+
+  - id: ex-amincissement
+    palier: 4
+    titre: "Défi : ordres gagnants d'un desk"
+    minutes: 40
+    origine: type concours
+    etapes: [poisson, binomiale, loi]
+    enonce: |
+      Le nombre $N$ d'ordres passés par un desk en une journée suit $\mathcal{P}(\lambda)$, avec $\lambda > 0$. Chaque ordre est gagnant avec la probabilité $p \in \left]0,1\right[$, indépendamment des autres et du nombre d'ordres. On note $K$ le nombre d'ordres gagnants. On admet que :
+      - sachant $[N = 0]$, $K = 0$ ;
+      - pour tout $n \in \N^*$, sachant $[N = n]$, $K$ suit la loi $\mathcal{B}(n, p)$.
+
+      1. Pour $k \in \N$ et $n \in \N$, donner $P_{[N=n]}(K = k)$. On distinguera $n < k$ et $n \geqslant k$.
+      2. Montrer que $K \hookrightarrow \mathcal{P}(\lambda p)$.
+      3. En déduire $\E(K)$ et interpréter.
+      4. Quelle est la loi du nombre $L = N - K$ d'ordres perdants ? Justifier en une phrase.
+    indices:
+      - "Si $n < k$, on ne peut pas avoir $k$ gagnants parmi $n$ ordres. Pour $n \\geqslant k$, c'est une probabilité binomiale (elle vaut aussi 1 ou 0 quand $n = 0$)."
+      - "Applique la formule des probabilités totales avec le système complet $([N=n])_{n \\in \\N}$, puis écris $\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$ : le $n!$ se simplifie avec celui de la loi de Poisson."
+      - "Pose $j = n - k$ et fais sortir $\\frac{(\\lambda p)^k}{k!}$. Il reste $\\sum_j \\frac{(\\lambda(1-p))^j}{j!} = e^{\\lambda(1-p)}$."
+    correction: |
+      **1.** Soit $k \in \N$. Si $n < k$, $P_{[N=n]}(K=k) = 0$. Si $n \geqslant k$ (avec la convention $\binom{0}{0} = 1$, qui couvre $n = k = 0$) :
+      $$P_{[N=n]}(K=k) = \binom{n}{k} p^k (1-p)^{n-k}.$$
+
+      **2.** Comme $\lambda > 0$, $P(N=n) > 0$ pour tout $n$, et $([N=n])_{n\in\N}$ est un système complet d'événements. Par la formule des probabilités totales, pour $k \in \N$ :
+      $$P(K = k) = \sum_{n=0}^{+\infty} P(N=n)\, P_{[N=n]}(K=k) = \sum_{n=k}^{+\infty} e^{-\lambda}\frac{\lambda^n}{n!}\cdot\frac{n!}{k!\,(n-k)!}\,p^k(1-p)^{n-k}.$$
+      En posant $j = n - k$ :
+      $$P(K=k) = e^{-\lambda}\frac{(\lambda p)^k}{k!}\sum_{j=0}^{+\infty}\frac{\big(\lambda(1-p)\big)^j}{j!} = e^{-\lambda}\frac{(\lambda p)^k}{k!}\,e^{\lambda(1-p)} = e^{-\lambda p}\frac{(\lambda p)^k}{k!}.$$
+      La série écrite converge (série exponentielle). Donc $K(\Omega) = \N$ et $K \hookrightarrow \mathcal{P}(\lambda p)$, avec $\lambda p > 0$.
+
+      **3.** $\E(K) = \lambda p = \E(N) \times p$ : en moyenne, une proportion $p$ des ordres sont gagnants. Ce résultat est intuitif, mais le défi était de montrer que la loi entière reste une loi de Poisson.
+
+      **4.** Les rôles de « gagnant » et « perdant » sont symétriques : chaque ordre est perdant avec probabilité $1 - p \in \left]0,1\right[$, indépendamment. Le même calcul, avec $1-p$ à la place de $p$, donne $L \hookrightarrow \mathcal{P}\big(\lambda(1-p)\big)$.
+
+      *Remarque, complément 2e année (indépendance de deux variables discrètes)* : $K$ et $L$ sont même indépendantes. C'est la propriété d'**amincissement** de la loi de Poisson, qui sert à modéliser les sinistres d'un assureur par type de risque.
+    bareme:
+      - { critere: "Q1 : les deux cas, y compris $n < k$", points: 2 }
+      - { critere: "Q2 : système complet cité et $P(N=n) > 0$ justifié", points: 3 }
+      - { critere: "Q2 : simplification des factorielles", points: 3 }
+      - { critere: "Q2 : changement d'indice et série exponentielle", points: 4 }
+      - { critere: "Q2 : conclusion avec $K(\\Omega) = \\N$ et le paramètre $\\lambda p$", points: 2 }
+      - { critere: "Q3 : $\\E(K) = \\lambda p$ et interprétation", points: 2 }
+      - { critere: "Q4 : $L \\hookrightarrow \\mathcal{P}(\\lambda(1-p))$ justifiée", points: 2 }

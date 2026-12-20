@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-single/
+public/pyodide/
+src/generated/
+*.log
+.DS_Store
+test-results/
+*.tsbuildinfo
+
+# Sources (programmes, manuels PDF, répertoires Major Prépa) : jamais commités dans le dépôt public.
+# Récupération via bash scripts/fetch-sources.sh depuis le dépôt privé maths-ecg-sources.
+source/
