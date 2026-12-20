@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { parse } from 'yaml';
-import { CarteSchema, ChapitreSchema, type Carte, type Chapitre } from '../src/content/schema';
+import { CarteSchema, ChapitreSchema, DiagnosticSchema, type Carte, type Chapitre, type Diagnostic } from '../src/content/schema';
 import { VIZ_IDS } from '../src/viz/ids';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -33,6 +33,17 @@ export function loadCarte(): Carte {
   for (const x of [...r.data.chapitres, ...r.data.projets])
     for (const p of x.prerequis) if (!ids.has(p)) errs.push(`  carte.yaml › ${x.id} : prérequis inconnu ${p}`);
   if (errs.length) throw new Error('content/carte.yaml incohérente\n' + errs.join('\n'));
+  return r.data;
+}
+
+export function loadDiagnostic(carte: Carte): Diagnostic {
+  const r = DiagnosticSchema.safeParse(readYaml(join(CONTENT, 'diagnostic.yaml')));
+  if (!r.success) throw new Error('content/diagnostic.yaml invalide\n' + formatIssues('diagnostic.yaml', r.error.issues));
+  const known = new Set(carte.chapitres.map((c) => c.id));
+  const errs: string[] = [];
+  for (const q of r.data.questions)
+    if (!known.has(q.chapitre)) errs.push(`  diagnostic.yaml › ${q.id} : chapitre inconnu ${q.chapitre}`);
+  if (errs.length) throw new Error('content/diagnostic.yaml incohérent\n' + errs.join('\n'));
   return r.data;
 }
 
@@ -81,18 +92,23 @@ function main() {
     if (rel.startsWith('..')) return;
     const top = rel.split(sep)[0];
     if (top === 'carte.yaml' || !top) return console.log('carte.yaml valide');
+    if (top === 'diagnostic.yaml') {
+      loadDiagnostic(carte);
+      return console.log('diagnostic.yaml valide (schéma + KaTeX)');
+    }
     const dir = join(CONTENT, top);
     if (!existsSync(join(dir, 'chapitre.yaml'))) return console.log(`content/${top} : chapitre.yaml absent, validation reportée`);
     loadChapitre(dir, carte);
     return console.log(`content/${top} valide (schéma + KaTeX)`);
   }
+  const diagnostic = loadDiagnostic(carte);
   const chapitres = chapterDirs()
     .map((d) => loadChapitre(d, carte))
     .sort((a, b) => a.meta.numero - b.meta.numero);
   const out = join(ROOT, 'src', 'generated');
   mkdirSync(out, { recursive: true });
-  writeFileSync(join(out, 'content.json'), JSON.stringify({ carte, chapitres }));
-  console.log(`Contenu valide : ${chapitres.length} chapitre(s) rédigé(s) sur ${carte.chapitres.length}.`);
+  writeFileSync(join(out, 'content.json'), JSON.stringify({ carte, chapitres, diagnostic }));
+  console.log(`Contenu valide : ${chapitres.length} chapitre(s) rédigé(s) sur ${carte.chapitres.length}, diagnostic (${diagnostic.questions.length} questions).`);
 }
 
 try {

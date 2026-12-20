@@ -16,7 +16,10 @@ export function binomPmf(n: number, p: number): number[] {
 /** Loi de Poisson tronquée à kmax (la masse restante est ignorée). */
 export function poissonPmf(lambda: number, kmax: number): number[] {
   const out: number[] = [];
-  for (let k = 0; k <= kmax; k++) out.push(Math.exp(-lambda + k * Math.log(lambda) - logFact(k)));
+  for (let k = 0; k <= kmax; k++) {
+    if (lambda <= 0) out.push(k === 0 ? 1 : 0);
+    else out.push(Math.exp(-lambda + k * Math.log(lambda) - logFact(k)));
+  }
   return out;
 }
 /** Loi géométrique sur N* : indice i ↔ valeur i+1, tronquée à kmax. */

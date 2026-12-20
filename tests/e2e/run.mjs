@@ -16,7 +16,7 @@ try {
 const racine = join(import.meta.dirname, '..', '..');
 const SCREENS = process.argv.includes('--screens') ? join(racine, 'test-results') : null;
 if (SCREENS) mkdirSync(SCREENS, { recursive: true });
-const { chapitres } = JSON.parse(readFileSync(join(racine, 'src/generated/content.json'), 'utf8'));
+const { chapitres, diagnostic } = JSON.parse(readFileSync(join(racine, 'src/generated/content.json'), 'utf8'));
 const ch = chapitres.find((c) => c.meta.id === 'va-discretes');
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}/`;
@@ -66,15 +66,30 @@ try {
   page.on('pageerror', (e) => erreursConsole.push(String(e)));
 
   console.log('Site (dist/ via vite preview)');
-  await etape('accueil affiché', async () => {
+  await etape('accueil : session du jour en 3 temps affichée', async () => {
     await page.goto(BASE);
-    await page.getByRole('heading', { level: 1 }).first().waitFor();
+    await page.getByRole('heading', { level: 1, name: /Session du jour/ }).waitFor();
+    attendre((await page.locator('.session-step').count()) === 3, '3 temps de session');
     if (SCREENS) await page.screenshot({ path: join(SCREENS, 'accueil.png') });
   });
-  await etape('parcours : 25 chapitres, le pilote est cliquable', async () => {
+  await etape('diagnostic : 25 questions, enregistrement et recalcul du planning', async () => {
+    await page.goto(BASE + '#/diagnostic');
+    await page.getByRole('button', { name: /Commencer le diagnostic/ }).click();
+    for (const [idx, q] of diagnostic.questions.entries()) await repondre(page, q, idx % 5 !== 0);
+    await page.getByRole('button', { name: /Terminer le diagnostic/ }).click();
+    await page.getByText(/Diagnostic enregistré : 20\/25/).waitFor();
+    await page.getByRole('button', { name: 'Voir le bilan par thème' }).click();
+    await page.getByText('Dernier résultat').waitFor();
+    if (SCREENS) await page.screenshot({ path: join(SCREENS, 'diagnostic.png') });
+    const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
+    attendre(p.diagnostic && p.diagnostic.score === 20, 'diagnostic non enregistré');
+  });
+  await etape('parcours : 25 chapitres, planning recalculé, le pilote est cliquable', async () => {
     await page.goto(BASE + '#/parcours');
+    await page.getByText('Planning recalculé').waitFor();
     const cartes = page.locator('.chap-card');
     attendre((await cartes.count()) === 25, `${await cartes.count()} cartes`);
+    if (SCREENS) await page.screenshot({ path: join(SCREENS, 'parcours.png') });
     await page.locator('a.chap-card[href="#/chapitre/va-discretes"]').click();
     await page.getByRole('tab', { name: 'Objectif' }).waitFor();
   });
@@ -126,8 +141,17 @@ try {
     const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
     attendre(p.carnet.length === 1 && p.carnet[0].types[0] === 'calcul', 'carnet non rempli');
   });
+  await etape('carnet d’erreurs : consultation, filtre et résolution', async () => {
+    await page.goto(BASE + '#/carnet');
+    await page.getByRole('heading', { level: 1, name: /Carnet d’erreurs/ }).waitFor();
+    await page.getByText(ch.exercices.find((x) => x.palier === 1).titre).waitFor();
+    if (SCREENS) await page.screenshot({ path: join(SCREENS, 'carnet.png') });
+    await page.getByRole('button', { name: 'Marquer résolu' }).click();
+    const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
+    attendre(p.carnet[0].resolu === true, 'carnet non marqué résolu');
+  });
   await etape('Python : la solution s’exécute dans Pyodide et ses tests passent', async () => {
-    await page.getByRole('tab', { name: 'Python' }).click();
+    await page.goto(BASE + '#/chapitre/va-discretes?onglet=code');
     for (const b of ch.code) {
       const bloc = page.locator(`[data-code="${b.id}"]`);
       await bloc.locator('textarea').fill(b.solution);
@@ -148,15 +172,31 @@ try {
     await page.getByRole('heading', { name: ch.pont.titre }).waitFor();
     attendre((await page.locator('.hp-label').count()) === ch.pont.sections.filter((s) => s.horsProgramme).length, 'étiquettes HP');
   });
-  await etape('flashcards : révision FSRS enregistrée', async () => {
+  await etape('flashcards : révision FSRS dans le chapitre puis page globale', async () => {
     await page.getByRole('tab', { name: 'Flashcards' }).click();
     await page.getByRole('button', { name: 'Afficher la réponse' }).click();
     await page.getByRole('button', { name: 'Correct' }).click();
+    await page.goto(BASE + '#/flashcards');
+    await page.getByRole('heading', { level: 1, name: 'Flashcards' }).waitFor();
+    if (SCREENS) await page.screenshot({ path: join(SCREENS, 'flashcards.png') });
+    await page.getByRole('button', { name: 'Afficher la réponse' }).click();
+    await page.getByRole('button', { name: /Facile/ }).click();
     const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
-    attendre(Object.keys(p.cartes).length === 1, 'carte non enregistrée');
+    attendre(Object.keys(p.cartes).length === 2, `attendu 2 cartes enregistrées, trouvé ${Object.keys(p.cartes).length}`);
+  });
+  await etape('tableau de bord : saisie manuelle de temps et budget hebdo', async () => {
+    await page.goto(BASE + '#/tableau');
+    await page.getByRole('heading', { level: 1, name: 'Tableau de bord' }).waitFor();
+    await page.locator('.inline-form input[type="number"]').fill('45');
+    await page.getByRole('button', { name: 'Ajouter au journal' }).click();
+    await page.getByText(/45 min ajoutées/).waitFor();
+    await page.getByLabel('Heures par semaine').selectOption('12');
+    if (SCREENS) await page.screenshot({ path: join(SCREENS, 'tableau.png') });
+    const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
+    attendre(p.heuresSemaine === 12 && Object.values(p.journal).reduce((a, b) => a + b, 0) >= 45, 'tableau non persisté');
   });
   await etape('test de sortie à 75 % : non validé, renvoi aux étapes ratées', async () => {
-    await page.getByRole('tab', { name: 'Test de sortie' }).click();
+    await page.goto(BASE + '#/chapitre/va-discretes?onglet=sortie');
     for (const [i, q] of ch.sortie.entries()) await repondre(page, q, i >= 3);
     await page.getByRole('button', { name: 'Terminer et voir la correction' }).click();
     await page.getByText('Pas encore validé').waitFor();
@@ -177,13 +217,13 @@ try {
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Télécharger la sauvegarde/ }).click()]);
     const chemin = await dl.path();
     const json = JSON.parse(readFileSync(chemin, 'utf8'));
-    attendre(json.chapitres['va-discretes'].sortie.score === 10, 'score exporté');
+    attendre(json.chapitres['va-discretes'].sortie.score === 10 && json.diagnostic.score === 20, 'score exporté');
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     await page.locator('input[type=file]').setInputFiles(chemin);
     await page.waitForFunction(() => !!localStorage.getItem('mecg_progress_v1'));
     const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
-    attendre(p.chapitres['va-discretes'].sortie.score === 10, 'import');
+    attendre(p.chapitres['va-discretes'].sortie.score === 10 && p.diagnostic.score === 20, 'import');
   });
   await etape('thème sombre et clavier', async () => {
     await page.goto(BASE + '#/chapitre/va-discretes?onglet=cours');
@@ -195,7 +235,7 @@ try {
   });
   await etape('mobile (390 px) : pas de débordement horizontal', async () => {
     const m = await navigateur.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
-    for (const url of ['', '#/parcours', '#/chapitre/va-discretes?onglet=cours', '#/chapitre/va-discretes?onglet=viz']) {
+    for (const url of ['', '#/diagnostic', '#/parcours', '#/flashcards', '#/carnet', '#/tableau', '#/chapitre/va-discretes?onglet=cours', '#/chapitre/va-discretes?onglet=viz']) {
       await m.goto(BASE + url);
       await m.waitForTimeout(300);
       const largeur = await m.evaluate(() => document.documentElement.scrollWidth);

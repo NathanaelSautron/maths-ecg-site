@@ -29,8 +29,9 @@ describe('lois discrètes', () => {
     const u = uniformPmf(0, 9);
     expect(moments(u.map((_, i) => i), u).v).toBeCloseTo(8.25, 12);
   });
-  it('cas limites p = 0 et p = 1', () => {
+  it('cas limites p = 0, p = 1 et lambda = 0', () => {
     expect(binomPmf(3, 0)).toEqual([1, 0, 0, 0]);
     expect(binomPmf(3, 1)).toEqual([0, 0, 0, 1]);
+    expect(poissonPmf(0, 3)).toEqual([1, 0, 0, 0]);
   });
 });

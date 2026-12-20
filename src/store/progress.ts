@@ -59,6 +59,17 @@ const CarnetEntreeSchema = z.object({
   retour: z.string(),
   resolu: z.boolean().default(false),
 });
+export type CarnetEntree = z.infer<typeof CarnetEntreeSchema>;
+
+const DiagnosticEtatSchema = z.object({
+  date: z.string(),
+  dureeSecondes: z.number().int().min(0),
+  score: z.number().int().min(0),
+  total: z.number().int().positive(),
+  /** Résultat par identifiant de question (true = juste, false = faux). */
+  reponses: z.record(z.string(), z.boolean()),
+});
+export type DiagnosticEtat = z.infer<typeof DiagnosticEtatSchema>;
 
 export const ProgressSchema = z.object({
   version: z.literal(1),
@@ -67,6 +78,9 @@ export const ProgressSchema = z.object({
   carnet: z.array(CarnetEntreeSchema).default([]),
   /** Minutes travaillées par jour (AAAA-MM-JJ). */
   journal: z.record(z.string(), z.number()).default({}),
+  diagnostic: DiagnosticEtatSchema.optional(),
+  /** Budget cible en heures par semaine (10 h par défaut). */
+  heuresSemaine: z.number().min(2).max(40).optional(),
   dernierExport: z.string().optional(),
 });
 export type Progress = z.infer<typeof ProgressSchema>;
@@ -129,8 +143,33 @@ export function resoudreCarnet(chapitre: string, exercice: string) {
   });
 }
 
+export function rouvrirCarnet(chapitre: string, exercice: string, retour = new Date().toISOString()) {
+  ecrire({
+    ...etat,
+    carnet: etat.carnet.map((x) => (x.chapitre === chapitre && x.exercice === exercice ? { ...x, resolu: false, retour } : x)),
+  });
+}
+
+export function reporterCarnet(chapitre: string, exercice: string, jours = 3, depuis = new Date()) {
+  const retour = new Date(depuis.getTime() + jours * 86400000).toISOString();
+  ecrire({
+    ...etat,
+    carnet: etat.carnet.map((x) => (x.chapitre === chapitre && x.exercice === exercice && !x.resolu ? { ...x, retour } : x)),
+  });
+}
+
+export function enregistrerDiagnostic(d: DiagnosticEtat) {
+  ecrire({ ...etat, diagnostic: DiagnosticEtatSchema.parse(d) });
+}
+
+export function majHeuresSemaine(h: number) {
+  const val = Math.min(40, Math.max(2, Math.round(h * 2) / 2));
+  ecrire({ ...etat, heuresSemaine: val });
+}
+
 export function ajouterMinutes(minutes: number, jour = new Date().toISOString().slice(0, 10)) {
-  ecrire({ ...etat, journal: { ...etat.journal, [jour]: (etat.journal[jour] ?? 0) + minutes } });
+  if (!Number.isFinite(minutes) || minutes <= 0) return;
+  ecrire({ ...etat, journal: { ...etat.journal, [jour]: (etat.journal[jour] ?? 0) + Math.round(minutes) } });
 }
 
 export function exporter(): string {
@@ -159,7 +198,11 @@ export function reinitialiser() {
 
 /** Vrai si le dernier export date de plus de 7 jours (ou n'a jamais eu lieu alors qu'il y a des données). */
 export function exportEnRetard(p: Progress, maintenant = new Date()): boolean {
-  const aDesDonnees = Object.keys(p.chapitres).length > 0 || Object.keys(p.cartes).length > 0;
+  const aDesDonnees =
+    Object.keys(p.chapitres).length > 0 ||
+    Object.keys(p.cartes).length > 0 ||
+    !!p.diagnostic ||
+    Object.keys(p.journal).length > 0;
   if (!aDesDonnees) return false;
   if (!p.dernierExport) return true;
   return maintenant.getTime() - new Date(p.dernierExport).getTime() > 7 * 24 * 3600 * 1000;

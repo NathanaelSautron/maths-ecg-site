@@ -51,8 +51,16 @@ export function ChapterPage() {
   const plan = planifieById(id);
   const [params, setParams] = useSearchParams();
   const onglet = (ONGLETS.find(([k]) => k === params.get('onglet'))?.[0] ?? 'objectif') as Onglet;
+  const exCible = params.get('ex');
   const p = useProgress();
   useMinuteur();
+
+  useEffect(() => {
+    if (onglet === 'exercices' && exCible) {
+      const el = document.getElementById(`ex-${exCible}`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [onglet, exCible]);
 
   if (!ch) {
     return (

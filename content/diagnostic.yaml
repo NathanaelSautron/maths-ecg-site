@@ -1,0 +1,341 @@
+titre: Diagnostic initial ECT → ECG
+dureeMinutes: 45
+introduction: |
+  Vingt-cinq questions couvrant les 24 chapitres du programme officiel de maths appliquées ECG (1re et 2e années).
+  Compte environ 45 minutes, au brouillon, sans calculatrice ni cours. Ce diagnostic n'est pas noté : il sert uniquement
+  à calibrer ton planning sur 10 semaines en repérant ce qui est déjà acquis depuis l'ECT et ce qui mérite la priorité.
+blocs:
+  - id: bases-analyse
+    titre: Bases & analyse de 1re année
+    description: Raisonnement, polynômes, suites, fonctions d'une variable et intégration sur un segment.
+  - id: analyse-avancee
+    titre: Séries, développements limités & intégrales généralisées
+    description: Outils analytiques clés de fin de 1re année et de 2e année.
+  - id: algebre-ed
+    titre: Matrices, algèbre linéaire & équations différentielles
+    description: Calcul matriciel, espaces vectoriels, diagonalisation et équations différentielles.
+  - id: probas-discretes
+    titre: Probabilités & variables aléatoires discrètes
+    description: Conditionnement, lois discrètes usuelles et couples discrets.
+  - id: graphes-markov
+    titre: Graphes & chaînes de Markov
+    description: Matrice d'adjacence, chemins et loi stationnaire.
+  - id: densites-stats
+    titre: Statistiques, densités, convergences & estimation
+    description: Régression, lois à densité, théorème limite central et estimation.
+  - id: deux-var-info
+    titre: Deux variables, Python & SQL
+    description: Optimisation libre dans $\R^2$, algorithmique Python (annexe ECG) et requêtes SQL.
+questions:
+  # --- Bloc 1 : Bases & analyse de 1re année ---
+  - id: diag-raisonnement
+    bloc: bases-analyse
+    chapitre: raisonnement
+    type: numerique
+    enonce: |
+      Calculer la somme $\displaystyle S = \sum_{k=1}^{20} (3k - 1)$.
+    reponse: 610
+    tolerance: 0
+    explication: |
+      Par linéarité de la somme :
+      $$S = 3\sum_{k=1}^{20} k - \sum_{k=1}^{20} 1 = 3 \times \frac{20 \times 21}{2} - 20 = 630 - 20 = 610.$$
+  - id: diag-polynomes
+    bloc: bases-analyse
+    chapitre: polynomes
+    type: qcm
+    enonce: |
+      Quelles sont toutes les racines réelles du polynôme $P(x) = x^3 - 6x^2 + 11x - 6$ ? (plusieurs réponses)
+    choix:
+      - "$x = 1$"
+      - "$x = 2$"
+      - "$x = 3$"
+      - "$x = 6$"
+    reponses: [0, 1, 2]
+    explication: |
+      $P(1) = 1 - 6 + 11 - 6 = 0$, donc $P(x) = (x - 1)(x^2 - 5x + 6) = (x - 1)(x - 2)(x - 3)$. Les racines sont $1$, $2$ et $3$.
+  - id: diag-suites
+    bloc: bases-analyse
+    chapitre: suites
+    type: numerique
+    enonce: |
+      On considère la suite définie par $u_0 = 2$ et, pour tout $n \in \N$, $u_{n+1} = 0{,}5\,u_n + 3$. Quelle est la limite $\ell$ de $(u_n)$ ?
+    reponse: 6
+    tolerance: 0
+    explication: |
+      Le point fixe vérifie $\ell = 0{,}5\,\ell + 3$, d'où $\ell = 6$. La suite $(u_n - 6)$ est géométrique de raison $0{,}5 \in ]-1, 1[$, donc $u_n - 6 \to 0$ et $u_n \to 6$.
+  - id: diag-fonctions
+    bloc: bases-analyse
+    chapitre: fonctions
+    type: qcm
+    enonce: |
+      Soit $f(x) = x\ln(x) - x$ définie sur $]0, +\infty[$. Quelles affirmations sont vraies ? (plusieurs réponses)
+    choix:
+      - "$f'(x) = \\ln(x)$ pour tout $x > 0$"
+      - "$f$ est convexe sur $]0, +\\infty[$"
+      - "$f$ admet un minimum global en $x = 1$, qui vaut $-1$"
+      - "$f$ est croissante sur $]0, 1[$"
+    reponses: [0, 1, 2]
+    explication: |
+      Pour tout $x > 0$, $f'(x) = \ln(x) + 1 - 1 = \ln(x)$ et $f''(x) = \frac{1}{x} > 0$, donc $f$ est convexe sur $]0, +\infty[$.
+      $f'$ s'annule en $x = 1$ en passant du négatif au positif : $f$ est décroissante sur $]0, 1]$ et croissante sur $[1, +\infty[$, avec un minimum global $f(1) = -1$.
+  - id: diag-integration
+    bloc: bases-analyse
+    chapitre: integration
+    type: numerique
+    enonce: |
+      Calculer l'intégrale $\displaystyle I = \int_0^1 x\,e^x\,\mathrm{d}x$.
+    reponse: 1
+    tolerance: 0
+    explication: |
+      Par intégration par parties ($u(x) = x$, $v'(x) = e^x$, fonctions de classe $\mathcal{C}^1$ sur $[0, 1]$) :
+      $$I = \big[x e^x\big]_0^1 - \int_0^1 e^x\,\mathrm{d}x = e - (e - 1) = 1.$$
+
+  # --- Bloc 2 : Séries, DL & Intégrales généralisées ---
+  - id: diag-series
+    bloc: analyse-avancee
+    chapitre: series
+    type: numerique
+    enonce: |
+      Calculer la somme de la série géométrique dérivée $\displaystyle \sum_{k=1}^{+\infty} k \left(\frac{1}{3}\right)^{k-1}$.
+    reponse: 2.25
+    tolerance: 0.001
+    explication: |
+      Comme $\left|\frac{1}{3}\right| < 1$, la série géométrique dérivée converge et vaut
+      $$\frac{1}{\left(1 - \frac{1}{3}\right)^2} = \frac{1}{(2/3)^2} = \frac{9}{4} = 2{,}25.$$
+  - id: diag-dl
+    bloc: analyse-avancee
+    chapitre: developpements-limites
+    type: qcm
+    enonce: |
+      Quel est le développement limité à l'ordre $2$ au voisinage de $0$ de $f(x) = \ln(1 + 2x) - 2x$ ?
+    choix:
+      - "$-2x^2 + o(x^2)$"
+      - "$-x^2 + o(x^2)$"
+      - "$2x^2 + o(x^2)$"
+      - "$-4x^2 + o(x^2)$"
+    reponses: [0]
+    explication: |
+      En $0$, $2x \to 0$ et $\ln(1 + u) = u - \frac{u^2}{2} + o(u^2)$. Avec $u = 2x$ (et $o((2x)^2) = o(x^2)$) :
+      $$\ln(1 + 2x) - 2x = 2x - \frac{(2x)^2}{2} + o(x^2) - 2x = -2x^2 + o(x^2).$$
+  - id: diag-integrales-gen
+    bloc: analyse-avancee
+    chapitre: integrales-generalisees
+    type: numerique
+    enonce: |
+      L'intégrale généralisée $\displaystyle \int_1^{+\infty} \frac{1}{x^3}\,\mathrm{d}x$ converge (intégrale de Riemann d'exposant $3 > 1$). Quelle est sa valeur ?
+    reponse: 0.5
+    tolerance: 0.001
+    explication: |
+      Pour $A > 1$, $\displaystyle \int_1^A x^{-3}\,\mathrm{d}x = \left[-\frac{1}{2x^2}\right]_1^A = \frac{1}{2} - \frac{1}{2A^2} \xrightarrow[A \to +\infty]{} \frac{1}{2} = 0{,}5$.
+
+  # --- Bloc 3 : Matrices, algèbre linéaire & équations différentielles ---
+  - id: diag-matrices
+    bloc: algebre-ed
+    chapitre: matrices
+    type: numerique
+    enonce: |
+      Soit $A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$. Quelle est la trace (somme des coefficients diagonaux) de $A^2$ ?
+    reponse: 7
+    tolerance: 0
+    explication: |
+      $A^2 = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 5 & 3 \\ 3 & 2 \end{pmatrix}$, donc $\mathrm{tr}(A^2) = 5 + 2 = 7$.
+  - id: diag-ev
+    bloc: algebre-ed
+    chapitre: espaces-vectoriels
+    type: numerique
+    enonce: |
+      Soit $f$ une application linéaire de $\R^4$ dans $\R^3$ telle que $\dim(\ker f) = 2$. Quel est le rang de $f$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      Par le théorème du rang ($\R^4$ est de dimension finie $4$) : $\mathrm{rg}(f) = \dim(\R^4) - \dim(\ker f) = 4 - 2 = 2$.
+  - id: diag-diag
+    bloc: algebre-ed
+    chapitre: diagonalisation
+    type: vraifaux
+    enonce: |
+      La matrice $M = \begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix}$ est diagonalisable dans $\mathcal{M}_2(\R)$.
+    reponse: false
+    explication: |
+      $M$ est triangulaire supérieure : son unique valeur propre est $3$. Si $M$ était diagonalisable, elle serait semblable à $3I_2$, donc égale à $3I_2$, ce qui est faux.
+  - id: diag-ed
+    bloc: algebre-ed
+    chapitre: equations-differentielles
+    type: numerique
+    enonce: |
+      Soit $y$ la solution sur $\R$ de l'équation différentielle $y'(t) + 2y(t) = 6$ vérifiant $y(0) = 1$. Que vaut $y\left(\dfrac{\ln 2}{2}\right)$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      Solution constante particulière $y_p(t) = 3$ ; solution générale $y(t) = 3 + C e^{-2t}$. La condition $y(0) = 1$ donne $C = -2$, soit $y(t) = 3 - 2e^{-2t}$.
+      Pour $t = \frac{\ln 2}{2}$, $e^{-2t} = e^{-\ln 2} = \frac{1}{2}$, donc $y\left(\frac{\ln 2}{2}\right) = 3 - 2 \times \frac{1}{2} = 2$.
+
+  # --- Bloc 4 : Probabilités & VA discrètes ---
+  - id: diag-probas
+    bloc: probas-discretes
+    chapitre: probabilites
+    type: numerique
+    enonce: |
+      Dans un portefeuille d'entreprises, la probabilité de défaut est $P(D) = 0{,}1$. Un indicateur d'alerte $S$ se déclenche dans $90\,\%$ des cas de défaut ($P_D(S) = 0{,}9$), mais aussi dans $10\,\%$ des entreprises saines ($P_{\overline{D}}(S) = 0{,}1$).
+      Sachant que l'alerte se déclenche, quelle est la probabilité de défaut $P_S(D)$ ?
+    reponse: 0.5
+    tolerance: 0.001
+    explication: |
+      Par la formule des probabilités totales (système complet $(D, \overline{D})$) :
+      $$P(S) = P(D)P_D(S) + P(\overline{D})P_{\overline{D}}(S) = 0{,}1 \times 0{,}9 + 0{,}9 \times 0{,}1 = 0{,}18 \neq 0.$$
+      Comme $P(D \cap S) = 0{,}09$, la formule de Bayes donne $P_S(D) = \dfrac{0{,}09}{0{,}18} = 0{,}5$.
+  - id: diag-va-discretes-1
+    bloc: probas-discretes
+    chapitre: va-discretes
+    type: numerique
+    enonce: |
+      Soit $X \hookrightarrow \mathcal{B}(20\,;\,0{,}1)$. Calculer $\V(2X - 5)$.
+    reponse: 7.2
+    tolerance: 0.001
+    explication: |
+      $\V(X) = np(1 - p) = 20 \times 0{,}1 \times 0{,}9 = 1{,}8$, puis $\V(2X - 5) = 2^2 \V(X) = 4 \times 1{,}8 = 7{,}2$.
+  - id: diag-va-discretes-2
+    bloc: probas-discretes
+    chapitre: va-discretes
+    type: numerique
+    enonce: |
+      Soit $X \hookrightarrow \mathcal{G}(0{,}25)$ (loi géométrique sur $\N^*$). Calculer la probabilité conditionnelle $P_{[X > 3]}(X > 5)$ (fraction ou décimal à $10^{-3}$ près).
+    reponse: 0.5625
+    tolerance: 0.001
+    explication: |
+      Comme $P(X > 3) = 0{,}75^3 > 0$, la propriété d'absence de mémoire de la loi géométrique donne :
+      $$P_{[X > 3]}(X > 5) = P(X > 2) = (1 - 0{,}25)^2 = 0{,}75^2 = \frac{9}{16} = 0{,}5625.$$
+  - id: diag-couples
+    bloc: probas-discretes
+    chapitre: couples-discrets
+    type: numerique
+    enonce: |
+      Deux variables aléatoires $X$ et $Y$ admettent un moment d'ordre $2$ avec $\V(X) = 4$, $\V(Y) = 9$ et $\Cov(X, Y) = -1$. Calculer $\V(X - 2Y)$.
+    reponse: 44
+    tolerance: 0
+    explication: |
+      $$\V(X - 2Y) = \V(X) + (-2)^2\V(Y) + 2 \times 1 \times (-2)\,\Cov(X, Y) = 4 + 36 - 4(-1) = 44.$$
+
+  # --- Bloc 5 : Graphes & chaînes de Markov ---
+  - id: diag-graphes
+    bloc: graphes-markov
+    chapitre: graphes
+    type: numerique
+    enonce: |
+      Un graphe orienté à $3$ sommets $(1, 2, 3)$ a pour matrice d'adjacence
+      $$A = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}.$$
+      Combien existe-t-il de chemins orientés de longueur $2$ allant du sommet $1$ au sommet $2$ ?
+    reponse: 1
+    tolerance: 0
+    explication: |
+      Le nombre de chemins de longueur $2$ de $1$ à $2$ est le coefficient $(1, 2)$ de $A^2$ :
+      $$(A^2)_{1,2} = a_{1,1}a_{1,2} + a_{1,2}a_{2,2} + a_{1,3}a_{3,2} = 0 \times 1 + 1 \times 0 + 1 \times 1 = 1$$
+      (c'est l'unique chemin $1 \to 3 \to 2$).
+  - id: diag-markov
+    bloc: graphes-markov
+    chapitre: markov
+    type: numerique
+    enonce: |
+      Une chaîne de Markov à deux états (1 : sain, 2 : sous surveillance) a pour matrice de transition
+      $$P = \begin{pmatrix} 0{,}8 & 0{,}2 \\ 0{,}6 & 0{,}4 \end{pmatrix}.$$
+      Si $\pi = (\pi_1, \pi_2)$ est son unique probabilité stationnaire ($\pi P = \pi$ et $\pi_1 + \pi_2 = 1$), que vaut $\pi_1$ ?
+    reponse: 0.75
+    tolerance: 0.001
+    explication: |
+      La première équation de $\pi P = \pi$ donne $0{,}8\,\pi_1 + 0{,}6\,\pi_2 = \pi_1$, soit $0{,}2\,\pi_1 = 0{,}6\,\pi_2$, d'où $\pi_1 = 3\pi_2$.
+      Avec $\pi_1 + \pi_2 = 1$, on obtient $4\pi_2 = 1$, donc $\pi_2 = 0{,}25$ et $\pi_1 = 0{,}75$.
+
+  # --- Bloc 6 : Statistiques, densités, convergences & estimation ---
+  - id: diag-stats
+    bloc: densites-stats
+    chapitre: statistiques
+    type: numerique
+    enonce: |
+      Sur une série bivariée (rendement du marché $x$ et rendement d'une action $y$), on mesure une covariance empirique $\mathrm{cov}(x, y) = 0{,}036$ et un écart-type empirique du marché $s_x = 0{,}15$.
+      Quel est le coefficient directeur $\hat{a}$ (le bêta empirique) de la droite de régression linéaire de $y$ en $x$ ?
+    reponse: 1.6
+    tolerance: 0.001
+    explication: |
+      La variance empirique vaut $v_x = s_x^2 = 0{,}15^2 = 0{,}0225$, donc
+      $$\hat{a} = \frac{\mathrm{cov}(x, y)}{v_x} = \frac{0{,}036}{0{,}0225} = \frac{360}{225} = \frac{8}{5} = 1{,}6.$$
+  - id: diag-densites
+    bloc: densites-stats
+    chapitre: densites
+    type: numerique
+    enonce: |
+      Soit $X$ une variable aléatoire suivant une loi exponentielle $\mathcal{E}(\lambda)$ d'espérance $\E(X) = 5$. Calculer $P(X \geqslant 5\ln 2)$.
+    reponse: 0.5
+    tolerance: 0.001
+    explication: |
+      Pour $X \hookrightarrow \mathcal{E}(\lambda)$, $\E(X) = \frac{1}{\lambda} = 5$, donc $\lambda = \frac{1}{5}$.
+      Pour tout $t \geqslant 0$, $P(X \geqslant t) = e^{-\lambda t}$, d'où $P(X \geqslant 5\ln 2) = e^{-\ln 2} = \frac{1}{2} = 0{,}5$.
+  - id: diag-convergences
+    bloc: densites-stats
+    chapitre: convergences
+    type: numerique
+    enonce: |
+      Soit $(X_1, \dots, X_{64})$ un échantillon de $64$ variables indépendantes de même loi d'écart-type $\sigma = 4$. Quel est l'écart-type de la moyenne empirique $\overline{X}_{64} = \dfrac{1}{64}\sum_{k=1}^{64} X_k$ ?
+    reponse: 0.5
+    tolerance: 0.001
+    explication: |
+      Par indépendance, $\V(\overline{X}_{64}) = \dfrac{\sigma^2}{64}$, donc $\sigma(\overline{X}_{64}) = \dfrac{\sigma}{\sqrt{64}} = \dfrac{4}{8} = 0{,}5$.
+  - id: diag-estimation
+    bloc: densites-stats
+    chapitre: estimation
+    type: numerique
+    enonce: |
+      Soit $(T_n)_{n \geqslant 1}$ un estimateur sans biais d'un paramètre $\theta$, de variance $\V(T_n) = \dfrac{9}{n}$. Quel est son risque quadratique pour $n = 36$ ?
+    reponse: 0.25
+    tolerance: 0.001
+    explication: |
+      Le risque quadratique vaut $r_\theta(T_n) = \V(T_n) + b_\theta(T_n)^2$. L'estimateur étant sans biais ($b_\theta(T_n) = 0$), on a $r_\theta(T_{36}) = \frac{9}{36} = 0{,}25$.
+
+  # --- Bloc 7 : Deux variables, Python & SQL ---
+  - id: diag-deux-var
+    bloc: deux-var-info
+    chapitre: deux-variables
+    type: qcm
+    enonce: |
+      On considère la fonction de classe $\mathcal{C}^2$ sur $\R^2$ définie par $f(x, y) = x^2 + 2y^2 - 4x + 4y + 1$. Quelles affirmations sont vraies ? (plusieurs réponses)
+    choix:
+      - "L'unique point critique est $(2, -1)$"
+      - "La matrice hessienne en tout point est $\\begin{pmatrix} 2 & 0 \\\\ 0 & 4 \\end{pmatrix}$"
+      - "$f$ admet un minimum local en $(2, -1)$, qui vaut $-5$"
+      - "$(2, -1)$ est un point col"
+    reponses: [0, 1, 2]
+    explication: |
+      $\nabla f(x, y) = (2x - 4,\, 4y + 4) = (0, 0) \iff (x, y) = (2, -1)$.
+      La matrice hessienne vaut $\begin{pmatrix} 2 & 0 \\ 0 & 4 \end{pmatrix}$, dont les valeurs propres $2$ et $4$ sont strictement positives : $f$ présente un minimum local en $(2, -1)$, de valeur $f(2, -1) = 4 + 2 - 8 - 4 + 1 = -5$.
+  - id: diag-python
+    bloc: deux-var-info
+    chapitre: python
+    type: numerique
+    enonce: |
+      Quelle valeur affiche le script Python suivant ?
+
+      ```python
+      s = 0
+      for k in range(1, 5):
+          s = s + k * k
+      print(s)
+      ```
+    reponse: 30
+    tolerance: 0
+    explication: |
+      `range(1, 5)` parcourt les entiers $1, 2, 3, 4$ (la borne supérieure $5$ est exclue).
+      La somme vaut $1^2 + 2^2 + 3^2 + 4^2 = 1 + 4 + 9 + 16 = 30$.
+  - id: diag-sql
+    bloc: deux-var-info
+    chapitre: sql
+    type: qcm
+    enonce: |
+      Une base contient deux tables : `clients(id_client, nom)` et `ordres(id_ordre, id_client, montant)`.
+      Quelle requête renvoie le `nom` du client et le `montant` pour tous les ordres d'un montant strictement supérieur à `1000` ?
+    choix:
+      - "`SELECT clients.nom, ordres.montant FROM clients INNER JOIN ordres ON clients.id_client = ordres.id_client WHERE ordres.montant > 1000`"
+      - "`SELECT nom, montant FROM clients WHERE montant > 1000`"
+      - "`SELECT clients.nom, ordres.montant FROM clients INNER JOIN ordres ON clients.nom = ordres.montant WHERE ordres.montant > 1000`"
+      - "`DELETE FROM ordres WHERE montant > 1000`"
+    reponses: [0]
+    explication: |
+      Il faut joindre `clients` et `ordres` sur la clé commune `id_client` via `INNER JOIN ... ON`, puis filtrer les montants strictement supérieurs à `1000` avec `WHERE`.

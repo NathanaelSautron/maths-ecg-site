@@ -217,3 +217,54 @@ export const CarteSchema = z.object({
   ),
 });
 export type Carte = z.output<typeof CarteSchema>;
+
+// ---------- Diagnostic initial (phase 2) ----------
+const DiagBase = { ...QBase, bloc: Id, chapitre: Id };
+export const DiagnosticQuestionSchema = z.discriminatedUnion('type', [
+  z.object({
+    ...DiagBase,
+    type: z.literal('qcm'),
+    choix: z.array(MdInline).min(2).max(6),
+    reponses: z.array(z.number().int().min(0)).min(1),
+  }),
+  z.object({
+    ...DiagBase,
+    type: z.literal('numerique'),
+    reponse: z.number(),
+    tolerance: z.number().min(0).default(0),
+    unite: z.string().optional(),
+  }),
+  z.object({
+    ...DiagBase,
+    type: z.literal('vraifaux'),
+    reponse: z.boolean(),
+  }),
+]);
+export type DiagnosticQuestion = z.output<typeof DiagnosticQuestionSchema>;
+
+export const DiagnosticSchema = z
+  .object({
+    titre: z.string().min(3),
+    dureeMinutes: z.number().int().positive(),
+    introduction: Md,
+    blocs: z.array(z.object({ id: Id, titre: z.string().min(3), description: MdInline })).min(1),
+    questions: z.array(DiagnosticQuestionSchema).min(10),
+  })
+  .superRefine((d, ctx) => {
+    const blocs = new Set<string>();
+    for (const b of d.blocs) {
+      if (blocs.has(b.id)) ctx.addIssue({ code: 'custom', message: `bloc en double : ${b.id}` });
+      blocs.add(b.id);
+    }
+    const qids = new Set<string>();
+    for (const q of d.questions) {
+      if (qids.has(q.id)) ctx.addIssue({ code: 'custom', message: `question en double : ${q.id}` });
+      qids.add(q.id);
+      if (!blocs.has(q.bloc)) ctx.addIssue({ code: 'custom', message: `${q.id} : bloc inconnu ${q.bloc}` });
+      if (q.type === 'qcm') {
+        for (const r of q.reponses)
+          if (r >= q.choix.length) ctx.addIssue({ code: 'custom', message: `${q.id} : réponse ${r} hors des choix` });
+      }
+    }
+  });
+export type Diagnostic = z.output<typeof DiagnosticSchema>;
