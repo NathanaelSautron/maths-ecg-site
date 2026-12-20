@@ -1,0 +1,52 @@
+flashcards:
+  - id: fc-py-divisions
+    type: definition
+    recto: |
+      En Python, quelle est la différence entre `/`, `//` et `%` ?
+    verso: |
+      - `/` : division réelle, renvoie toujours un `float` (`4 / 2 == 2.0`).
+      - `//` : quotient de la division euclidienne, arrondi vers $-\infty$ (`7 // 2 == 3`, `-7 // 2 == -4`).
+      - `%` : reste de la division euclidienne (`7 % 2 == 1`).
+  - id: fc-py-flottants
+    type: methode
+    recto: |
+      Pourquoi `0.1 + 0.2 == 0.3` vaut-il `False` en Python, et comment comparer deux flottants ?
+    verso: |
+      Les flottants sont stockés en base $2$ (IEEE 754) : $0{,}1$ et $0{,}2$ n'ont pas d'écriture binaire finie. On teste toujours avec une tolérance : `abs(a - b) < 1e-12`.
+  - id: fc-py-slicing
+    type: formule
+    recto: |
+      Que renvoie le slicing `L[a:b]` sur une liste `L` ? Modifie-t-il `L` ?
+    verso: |
+      Il renvoie une **nouvelle liste** contenant les éléments d'indices $a, a+1, \dots, b-1$ (borne `b` exclue, donc $b - a$ éléments si $0 \leqslant a \leqslant b \leqslant \text{len}(L)$). Il ne modifie pas `L`.
+  - id: fc-py-mutables
+    type: definition
+    recto: |
+      Quels types de base sont **immuables** et lesquels sont **mutables** en Python ?
+    verso: |
+      - **Immuables** : `int`, `float`, `bool`, `str`, `tuple`.
+      - **Mutables** : `list`, `dict`, `set`.
+  - id: fc-py-aliasing
+    type: methode
+    recto: |
+      Que fait `b = a` quand `a` est une liste, et comment faire une vraie copie ?
+    verso: |
+      `b = a` crée un **alias** (même objet en mémoire : modifier `b` modifie `a`). Pour une copie indépendante d'une liste de nombres : `b = a.copy()` ou `b = a[:]`.
+  - id: fc-py-matrice-piege
+    type: hypotheses
+    recto: |
+      Pourquoi `M = [[0] * 3] * 3` est-il un piège pour créer une matrice $3 \times 3$ ?
+    verso: |
+      Les 3 lignes pointent vers la **même liste** en mémoire : modifier `M[0][0]` modifie toute la colonne 0. Écrire `M = [[0] * 3 for _ in range(3)]`.
+  - id: fc-py-return-print
+    type: definition
+    recto: |
+      Quelle différence entre `print(x)` et `return x` dans une fonction ?
+    verso: |
+      `print(x)` affiche `x` à l'écran et renvoie `None` (la fonction continue). `return x` quitte immédiatement la fonction et renvoie la valeur `x` à l'appelant.
+  - id: fc-py-drawdown
+    type: formule
+    recto: |
+      Comment calculer le maximum drawdown d'une série de prix $P$ en une seule passe ?
+    verso: |
+      Maintenir le sommet courant `pic = max(pic, p)` et mettre à jour `mdd = max(mdd, (pic - p) / pic)` à chaque prix `p`.

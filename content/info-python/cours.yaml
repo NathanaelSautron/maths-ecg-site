@@ -1,0 +1,167 @@
+etapes:
+  - id: types-flottants
+    titre: Rappel ECT (5 min) — Types, divisions et flottants IEEE 754
+    intuition: |
+      En ECT, tu as déjà manipulé `int`, `float`, `bool`, `str`. Le vrai point critique en calcul scientifique et en finance concerne les **flottants** : un ordinateur stocke les réels en base $2$ avec une précision finie (norme IEEE 754 double précision, environ $15$ à $17$ chiffres significatifs). Les décimaux simples en base $10$ comme $0{,}1$ ou $0{,}2$ n'ont pas d'écriture finie en base $2$, ce qui crée de minuscules erreurs d'arrondi.
+    exemple: |
+      ```python
+      7 / 2      # 3.5  (division réelle, toujours float)
+      7 // 2     # 3    (quotient euclidien, int)
+      7 % 2      # 1    (reste euclidien : 7 = 2*3 + 1)
+      0.1 + 0.2  # 0.30000000000000004
+      abs((0.1 + 0.2) - 0.3) < 1e-12  # True
+      ```
+    enonce: |
+      - **Types scalaires** : `int` (entiers de précision arbitraire en Python), `float` (flottants IEEE 754 sur 64 bits), `bool` (`True`/`False`), `str` (chaînes immuables).
+      - **Opérateurs** : `/` renvoie toujours un `float` ; `//` donne le quotient de la division euclidienne (arrondi vers $-\infty$, donc `-7 // 2 == -4`) ; `%` donne le reste ; `**` calcule la puissance.
+      - **Règle d'or sur les flottants** (admis) : ne jamais écrire `x == y` entre deux résultats de calculs flottants ; comparer `abs(x - y) < tol` (par exemple `tol = 1e-12`).
+    piege: |
+      Écrire `while x != 1.0: x += 0.1` provoque une **boucle infinie**, car après $10$ ajouts, `x` vaut `0.9999999999999999` et ne sera jamais strictement égal à `1.0`. Utiliser un compteur entier `for k in range(10):` ou une condition d'inégalité `while x < 1.0 - 1e-12:`.
+    question:
+      id: q-types-flottants
+      type: qcm
+      enonce: |
+        Parmi les expressions Python suivantes, lesquelles s'évaluent à `True` ? (plusieurs réponses)
+      choix:
+        - "`7 // 2 == 3`"
+        - "`0.1 + 0.2 == 0.3`"
+        - "`abs((0.1 + 0.2) - 0.3) < 1e-12`"
+        - "`type(4 / 2) == float`"
+      reponses: [0, 2, 3]
+      explication: |
+        `7 // 2` vaut `3` (division euclidienne). `4 / 2` vaut `2.0`, qui est de type `float`. En revanche `0.1 + 0.2` vaut `0.30000000000000004 != 0.3` en IEEE 754, d'où la comparaison avec tolérance `1e-12`.
+
+  - id: listes-dicts
+    titre: Listes, tuples, compréhensions et dictionnaires
+    intuition: |
+      Une **liste** ordonne une série chronologique (par exemple les prix quotidiens d'une action), un **tuple** regroupe des données figées (une paire `(date, prix)`), et un **dictionnaire** associe chaque clé unique à une valeur (un portefeuille `{"AAPL": 10, "MSFT": 5}` ou un carnet de prix).
+    exemple: |
+      ```python
+      prix = [100.0, 105.0, 102.9, 108.045]
+      # Slicing : prix[1:] exclut le premier élément, prix[:-1] exclut le dernier
+      rendements = [(prix[i] - prix[i - 1]) / prix[i - 1] for i in range(1, len(prix))]
+
+      qt = {"AAPL": 10, "MSFT": 5}
+      cours = {"AAPL": 180.0, "MSFT": 400.0}
+      valeur = sum(qt[t] * cours[t] for t in qt)  # 3800.0
+      ```
+    enonce: |
+      - **Indexation & slicing** : les indices commencent à `0` ; `L[-1]` est le dernier élément ; `L[a:b]` extrait les indices $a, a+1, \dots, b-1$ (la borne `b` est exclue) et renvoie une **nouvelle liste**.
+      - **Compréhensions** : `[expr for x in iterable if cond]` construit une liste de manière concise et lisible. (Note programme ECG : en copie d'examen, les boucles explicites avec `.append()` restent toujours acceptées et parfois attendues.)
+      - **Dictionnaires** (`dict`) : accès en temps moyen $O(1)$ par `d[cle]` (lève `KeyError` si absent) ou `d.get(cle, defaut)`. Itération sur les clés (`for k in d:`) ou les couples (`for k, v in d.items():`).
+      - **Tuples** : `(a, b)` est **immuable** (non modifiable après création) et peut servir de clé de dictionnaire, contrairement à une liste.
+    piege: |
+      Croire que `L[1:4]` contient 4 éléments : il contient `4 - 1 = 3` éléments (`L[1]`, `L[2]`, `L[3]`). De même `range(1, n)` s'arrête à `n - 1`.
+    question:
+      id: q-listes-dicts
+      type: numerique
+      enonce: |
+        Soit `L = [10, 20, 30, 40, 50]`. Quelle valeur renvoie `sum(L[1:4])` ?
+      reponse: 90
+      tolerance: 0
+      explication: |
+        `L[1:4]` extrait les éléments d'indices 1, 2 et 3, soit `[20, 30, 40]`, dont la somme vaut $20 + 30 + 40 = 90$.
+
+  - id: mutabilite-copie
+    titre: Mutabilité, aliasing et pièges de copie
+    intuition: |
+      En Python, une variable est une **étiquette** collée sur un objet en mémoire, pas une boîte qui contient sa propre copie. Si deux variables pointent vers la même liste (`b = a`), modifier `b` modifie aussi `a`. Ce bug silencieux est l'une des premières causes d'erreur quand on manipule des séries de prix ou des matrices de listes.
+    exemple: |
+      ```python
+      # Piège 1 : aliasing
+      a = [100, 110]
+      b = a           # même objet en mémoire !
+      b[0] = 999      # a vaut maintenant [999, 110]
+      c = a.copy()    # vraie copie superficielle (ou list(a), ou a[:])
+
+      # Piège 2 : matrice par multiplication de liste
+      M_bug = [[0] * 3] * 3
+      M_bug[0][0] = 1  # modifie les 3 lignes à la fois !
+      M_ok = [[0] * 3 for _ in range(3)]  # 3 listes indépendantes
+      ```
+    enonce: |
+      - **Immuables** (`int`, `float`, `bool`, `str`, `tuple`) : toute opération crée un nouvel objet ; `y = x; y += 1` ne modifie jamais `x`.
+      - **Mutables** (`list`, `dict`, `set`) : modifiables en place (`append`, `L[i] = ...`, `d[k] = ...`). L'affectation `b = a` crée un **alias** (même référence).
+      - **Copie** : `a.copy()` ou `a[:]` fait une copie superficielle (suffisante pour une liste de nombres). Pour une liste de listes, construire chaque ligne séparément par compréhension `[[0]*p for _ in range(n)]` (ou `[ligne.copy() for ligne in M]`).
+      - **Effet de bord** : une fonction qui modifie la liste reçue en argument altère la donnée de l'appelant. Sauf besoin explicite, travailler sur une copie ou renvoyer une nouvelle liste.
+    piege: |
+      Écrire `def normaliser(L): L[0] = 1; return L` détruit la liste originale passée par l'utilisateur. De même, ne jamais utiliser une valeur par défaut mutable dans une signature (`def f(L=[]):`), qui serait partagée entre tous les appels.
+    question:
+      id: q-mutabilite
+      type: numerique
+      enonce: |
+        On exécute le code suivant :
+        ```python
+        M = [[0] * 2] * 3
+        M[0][1] = 5
+        res = M[0][1] + M[1][1] + M[2][1]
+        ```
+        Quelle est la valeur finale de `res` ?
+      reponse: 15
+      tolerance: 0
+      explication: |
+        `[[0] * 2] * 3` duplique 3 fois la **même référence** de sous-liste. Modifier `M[0][1] = 5` change donc `M[1][1]` et `M[2][1]` en `5`, d'où `res = 5 + 5 + 5 = 15`.
+
+  - id: boucles-fonctions
+    titre: Boucles, fonctions pures et tests par assertions
+    intuition: |
+      En finance comme en algorithmique de concours, un calcul doit être **réutilisable** et **vérifiable**. Une fonction pure prend des paramètres, ne modifie pas de variables globales et renvoie son résultat par `return` (jamais seulement par `print`). On la valide immédiatement sur des cas limites connus à l'aide de `assert`.
+    exemple: |
+      ```python
+      def capital_compose(c0, taux):
+          val = c0
+          for r in taux:
+              val = val * (1.0 + r)
+          return val
+
+      assert abs(capital_compose(100.0, [0.1, -0.1]) - 99.0) < 1e-12
+      assert abs(capital_compose(100.0, []) - 100.0) < 1e-12
+      ```
+    enonce: |
+      - **`for` vs `while`** : utiliser `for` dès que le nombre d'itérations ou l'itérable est connu ; réserver `while` aux critères d'arrêt (seuil atteint, convergence) en s'assurant de la **terminaison** (variant entier ou garde-fou `max_iter`).
+      - **`return` vs `print`** : `print` affiche à l'écran et renvoie `None` ; `return` renvoie une valeur exploitable par le reste du programme et quitte immédiatement la fonction.
+      - **Tests unitaires simples** : tester systématiquement un cas normal, un cas dégénéré (liste vide, taux nul, $n = 0$) et une identité analytique connue via `assert`.
+    piege: |
+      Mettre `return` **à l'intérieur** d'une boucle `for` par erreur d'indentation : la fonction s'arrête dès la première itération et renvoie un résultat partiel.
+    viz: courbe-rendements
+    question:
+      id: q-boucles-fonctions
+      type: numerique
+      enonce: |
+        Soit la fonction :
+        ```python
+        def mystere(L):
+            s = 0
+            for x in L:
+                if x > 0:
+                    s = s + x
+            return s
+        ```
+        Que renvoie `mystere([-3, 4, 0, 7, -1, 2])` ?
+      reponse: 13
+      tolerance: 0
+      explication: |
+        La boucle additionne uniquement les éléments strictement positifs : $4 + 7 + 2 = 13$.
+
+methodes:
+  - id: m-comparer-flottants
+    si: "tu dois tester l'égalité de deux résultats issus de calculs flottants"
+    alors: |
+      Ne jamais écrire `a == b`. Utiliser `abs(a - b) < 1e-12` (tolérance absolue) ou `abs(a - b) <= 1e-9 * max(1.0, abs(a), abs(b))` si les grandeurs sont très grandes (par exemple des montants en millions d'euros).
+  - id: m-parcours-rendements
+    si: "tu dois calculer une grandeur entre éléments consécutifs d'une liste `P` (rendements, accroissements)"
+    alors: |
+      Parcourir `for i in range(1, len(P)):` (ou `range(len(P) - 1)` avec `P[i + 1]` et `P[i]`) pour ne jamais dépasser les bornes (`IndexError`). Vérifier que `len(P) >= 2` et que le dénominateur `P[i - 1]` est non nul.
+    exemple: |
+      ```python
+      def rendements(P):
+          return [(P[i] - P[i - 1]) / P[i - 1] for i in range(1, len(P))]
+      ```
+  - id: m-eviter-aliasing
+    si: "une fonction reçoit une liste ou un dictionnaire et doit renvoyer une version transformée"
+    alors: |
+      Construire une nouvelle liste (par compréhension ou `res = []` + `.append`) ou copier explicitement l'entrée (`copie = L.copy()`) avant toute modification, afin de ne jamais corrompre la donnée de l'appelant.
+  - id: m-invariant-max-drawdown
+    si: "tu dois calculer le maximum drawdown (ou le gain maximal achat-puis-vente) en une seule passe"
+    alors: |
+      Maintenir deux accumulateurs mis à jour au fil de la boucle : le sommet courant `pic = max(pic, prix)` et la pire baisse relative `mdd = max(mdd, (pic - prix) / pic)`. On évite ainsi une double boucle en $O(n^2)$.

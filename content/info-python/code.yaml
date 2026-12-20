@@ -1,0 +1,156 @@
+code:
+  - id: py-rendements-cumul
+    langage: python
+    titre: Rendements journaliers, cumulé et moyenne géométrique
+    consigne: |
+      Complète les deux fonctions :
+      1. `rendements(prix)` : renvoie la liste des rendements arithmétiques $r_t = \frac{P_t - P_{t-1}}{P_{t-1}}$ pour $t = 1, \dots, n-1$ (sans modifier `prix`).
+      2. `rendement_cumule(R)` : renvoie $\prod_{r \in R} (1 + r) - 1$ (vaut `0.0` si `R` est vide).
+
+      Le script teste tes fonctions sur `P = [100.0, 110.0, 99.0, 108.9]`.
+    code: |
+      def rendements(prix):
+          # À COMPLÉTER : renvoyer la liste des (P[i] - P[i-1]) / P[i-1]
+          return []
+
+      def rendement_cumule(R):
+          # À COMPLÉTER : calculer le produit des (1 + r) puis retirer 1
+          return 0.0
+
+      P = [100.0, 110.0, 99.0, 108.9]
+      R = rendements(P)
+      cum = rendement_cumule(R)
+      print("Rendements :", [round(x, 4) for x in R])
+      print("Cumulé     :", round(cum * 100, 4), "%")
+    solution: |
+      def rendements(prix):
+          return [(prix[i] - prix[i - 1]) / prix[i - 1] for i in range(1, len(prix))]
+
+      def rendement_cumule(R):
+          prod = 1.0
+          for r in R:
+              prod = prod * (1.0 + r)
+          return prod - 1.0
+
+      P = [100.0, 110.0, 99.0, 108.9]
+      R = rendements(P)
+      cum = rendement_cumule(R)
+      print("Rendements :", [round(x, 4) for x in R])
+      print("Cumulé     :", round(cum * 100, 4), "%")
+    test: |
+      assert len(R) == 3, "Il doit y avoir 3 rendements pour 4 prix"
+      assert abs(R[0] - 0.1) < 1e-12 and abs(R[1] - (-0.1)) < 1e-12 and abs(R[2] - 0.1) < 1e-12, "Valeurs de R incorrectes"
+      assert abs(cum - 0.089) < 1e-12, "Le rendement cumulé doit valoir 0.089"
+      assert abs(rendement_cumule([]) - 0.0) < 1e-12, "Une liste vide doit renvoyer 0.0"
+      assert P == [100.0, 110.0, 99.0, 108.9], "Ne pas modifier la liste P en place"
+
+  - id: py-portefeuille-dict
+    langage: python
+    titre: Valorisation et poids d'un portefeuille (dictionnaires)
+    consigne: |
+      Complète `valoriser(qt, cours)` qui reçoit deux dictionnaires partageant les mêmes clés (tickers) et renvoie le couple `(valeur_totale, poids)` où `poids` est un dictionnaire `{ticker: poids}`.
+    code: |
+      def valoriser(qt, cours):
+          # À COMPLÉTER : calculer valeur_totale et le dictionnaire des poids
+          valeur_totale = 0.0
+          poids = {}
+          return valeur_totale, poids
+
+      qt = {"A": 50, "B": 20, "C": 100}
+      cours = {"A": 40.0, "B": 150.0, "C": 50.0}
+      val, w = valoriser(qt, cours)
+      print("Valeur totale :", val)
+      print("Poids         :", w)
+    solution: |
+      def valoriser(qt, cours):
+          valeur_totale = 0.0
+          for k, q in qt.items():
+              valeur_totale += q * cours[k]
+          poids = {k: (q * cours[k]) / valeur_totale for k, q in qt.items()}
+          return valeur_totale, poids
+
+      qt = {"A": 50, "B": 20, "C": 100}
+      cours = {"A": 40.0, "B": 150.0, "C": 50.0}
+      val, w = valoriser(qt, cours)
+      print("Valeur totale :", val)
+      print("Poids         :", w)
+    test: |
+      assert abs(val - 10000.0) < 1e-12, "La valeur totale doit valoir 10000.0"
+      assert abs(w["A"] - 0.2) < 1e-12 and abs(w["B"] - 0.3) < 1e-12 and abs(w["C"] - 0.5) < 1e-12, "Poids attendus : 0.2, 0.3, 0.5"
+      assert abs(sum(w.values()) - 1.0) < 1e-12, "La somme des poids doit valoir 1"
+
+  - id: py-max-drawdown
+    langage: python
+    titre: Maximum drawdown en une passe
+    consigne: |
+      Complète `max_drawdown(P)` qui calcule la pire baisse relative depuis un sommet antérieur $\max_{i \leqslant j} \frac{P_i - P_j}{P_i}$ en une seule boucle sur `P`.
+    code: |
+      def max_drawdown(P):
+          pic = P[0]
+          mdd = 0.0
+          # À COMPLÉTER : mettre à jour pic et mdd pour chaque prix de P
+          return mdd
+
+      serie = [100.0, 120.0, 90.0, 110.0, 84.0, 130.0]
+      m = max_drawdown(serie)
+      print("Max drawdown :", round(m * 100, 2), "%")
+    solution: |
+      def max_drawdown(P):
+          pic = P[0]
+          mdd = 0.0
+          for prix in P:
+              if prix > pic:
+                  pic = prix
+              dd = (pic - prix) / pic
+              if dd > mdd:
+                  mdd = dd
+          return mdd
+
+      serie = [100.0, 120.0, 90.0, 110.0, 84.0, 130.0]
+      m = max_drawdown(serie)
+      print("Max drawdown :", round(m * 100, 2), "%")
+    test: |
+      assert abs(m - 0.3) < 1e-12, "MDD attendu : 0.30 (30 %)"
+      assert abs(max_drawdown([100.0, 105.0, 110.0, 120.0]) - 0.0) < 1e-12, "Série croissante -> MDD nul"
+      assert abs(max_drawdown([100.0, 50.0]) - 0.5) < 1e-12, "Chute de 100 à 50 -> MDD 0.5"
+
+  - id: py-copie-flottants
+    langage: python
+    titre: Corriger un aliasing et une comparaison de flottants
+    consigne: |
+      La fonction `appliquer_choc(prix, choc)` doit renvoyer une **nouvelle liste** où chaque prix est multiplié par `1 + choc`, **sans modifier** la liste `prix` reçue en argument.
+      La fonction `est_proche(a, b, tol=1e-12)` doit tester `|a - b| < tol`.
+    code: |
+      def appliquer_choc(prix, choc):
+          # À COMPLÉTER : corriger pour ne pas modifier prix en place
+          res = prix
+          for i in range(len(res)):
+              res[i] = res[i] * (1.0 + choc)
+          return res
+
+      def est_proche(a, b, tol=1e-12):
+          # À COMPLÉTER : remplacer l'égalité exacte par une tolérance
+          return a == b
+
+      base = [100.0, 200.0]
+      choque = appliquer_choc(base, -0.1)
+      print("Base   :", base)
+      print("Choqué :", choque)
+      print("0.1 + 0.2 ≈ 0.3 :", est_proche(0.1 + 0.2, 0.3))
+    solution: |
+      def appliquer_choc(prix, choc):
+          return [p * (1.0 + choc) for p in prix]
+
+      def est_proche(a, b, tol=1e-12):
+          return abs(a - b) < tol
+
+      base = [100.0, 200.0]
+      choque = appliquer_choc(base, -0.1)
+      print("Base   :", base)
+      print("Choqué :", choque)
+      print("0.1 + 0.2 ≈ 0.3 :", est_proche(0.1 + 0.2, 0.3))
+    test: |
+      assert base == [100.0, 200.0], "La liste base ne doit pas être modifiée !"
+      assert est_proche(choque[0], 90.0) and est_proche(choque[1], 180.0), "Valeurs choquées attendues : [90.0, 180.0]"
+      assert est_proche(0.1 + 0.2, 0.3) is True, "0.1 + 0.2 doit être reconnu proche de 0.3"
+      assert est_proche(0.1 + 0.2, 0.31) is False, "0.31 n'est pas proche de 0.3"

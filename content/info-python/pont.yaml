@@ -1,0 +1,19 @@
+pont:
+  titre: "Python en finance quantitative : fiabilité numérique et structure du code"
+  sections:
+    - titre: Erreurs d'arrondi et comptabilité financière
+      horsProgramme: true
+      contenu: |
+        En finance de marché, les calculs scientifiques (pricing d'options, optimisation de portefeuille, simulation Monte-Carlo) utilisent des flottants IEEE 754 sur 64 bits (`float` / `np.float64`) pour la vitesse, en contrôlant les tolérances.
+
+        En revanche, en **comptabilité** ou sur les **carnets d'ordres** (centimes, coupons exacts, réconciliation back-office), une erreur de $10^{-16}$ répétée sur des millions de transactions devient inacceptable : on utilise alors des entiers en centimes ou le module standard `decimal.Decimal` en base 10.
+    - titre: Effet de bord et backtests silencieux
+      horsProgramme: true
+      contenu: |
+        Dans un moteur de backtest, passer une liste ou un dictionnaire de positions à une fonction qui le modifie en place (*aliasing*) est une source classique de bugs difficiles à détecter : les positions historiques sont écrasées par la date suivante.
+
+        Écrire des fonctions **pures** (qui ne modifient pas leurs entrées) et ajouter des `assert` simples sur les invariants (par exemple `abs(sum(w.values()) - 1.0) < 1e-12` pour des poids de portefeuille) élimine la majorité de ces erreurs avant même d'utiliser `numpy` ou `pandas`.
+    - titre: Limite du Python pur et passage à numpy
+      horsProgramme: false
+      contenu: |
+        Les boucles `for` en Python pur sont idéales pour comprendre un algorithme (calcul de rendement cumulé, maximum drawdown, récurrence). Dès que l'on manipule des matrices ou $100\,000$ trajectoires Monte-Carlo, les boucles Python deviennent lentes : le chapitre **9.3 (`numpy` et `matplotlib`)** remplace ces boucles par des opérations vectorisées en C.

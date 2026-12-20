@@ -1,0 +1,199 @@
+exercices:
+  - id: ex-py-trace-flottants
+    palier: 1
+    titre: Tracer des expressions, slicing et flottants à la main
+    minutes: 10
+    etapes: [types-flottants, listes-dicts]
+    enonce: |
+      Sans exécuter Python, déterminer la valeur exacte renvoyée par chacune des expressions suivantes (en précisant le type pour les questions 1 et 2) :
+      1. `17 // 5` et `17 % 5`.
+      2. `10 / 2` et `2 ** 3 ** 2` (attention à l'associativité de `**` !).
+      3. Avec `P = [100, 104, 102, 108, 105]`, que valent `P[1:4]`, `P[-2]` et `len(P[2:])` ?
+      4. Pourquoi l'expression `(0.1 + 0.2) == 0.3` vaut-elle `False` et comment réécrire ce test proprement ?
+    indices:
+      - "Pour la question 2, l'opérateur `**` est associatif à droite : `2 ** 3 ** 2` se lit `2 ** (3 ** 2)`."
+      - "En slicing `P[a:b]`, l'indice `b` est exclu ; `P[-1]` est le dernier élément, donc `P[-2]` est l'avant-dernier."
+      - "En base 2, $0{,}1 = 1/10$ a un développement binaire infini périodique ; on compare deux flottants avec `abs(a - b) < tol`."
+    correction: |
+      1. $17 = 5 \times 3 + 2$, donc `17 // 5` vaut `3` (type `int`) et `17 % 5` vaut `2` (type `int`).
+      2. `10 / 2` vaut `5.0` (type `float`, car `/` renvoie toujours un flottant). L'opérateur `**` est associatif à droite : `2 ** (3 ** 2) = 2 ** 9 = 512` (type `int`).
+      3. `P[1:4]` vaut `[104, 102, 108]` (indices 1, 2, 3) ; `P[-2]` vaut `108` ; `P[2:]` vaut `[102, 108, 105]`, donc `len(P[2:])` vaut `3`.
+      4. Les nombres $0{,}1$ et $0{,}2$ n'ont pas d'écriture binaire finie en norme IEEE 754 : `0.1 + 0.2` vaut `0.30000000000000004`. On remplace le test par `abs((0.1 + 0.2) - 0.3) < 1e-12`.
+    bareme:
+      - critere: "Division euclidienne `17 // 5 = 3` et `17 % 5 = 2` (type `int`)"
+        points: 2
+      - critere: "`10 / 2 = 5.0` (`float`) et `2 ** 3 ** 2 = 512`"
+        points: 3
+      - critere: "Slicing `P[1:4]`, `P[-2]` et `len(P[2:])` exacts"
+        points: 3
+      - critere: "Explication binaire IEEE 754 et test par tolérance `abs(...) < 1e-12`"
+        points: 2
+
+  - id: ex-py-aliasing-debug
+    palier: 2
+    titre: Corriger trois bugs classiques (aliasing, indentation, matrice)
+    minutes: 15
+    etapes: [mutabilite-copie, boucles-fonctions]
+    enonce: |
+      On donne trois extraits Python bogués. Pour chacun, expliquer précisément le bug, donner ce que produit le code actuel, puis proposer une version corrigée.
+
+      **Extrait A** (centrer une série de rendements sans altérer la série initiale) :
+      ```python
+      def centrer(R):
+          m = sum(R) / len(R)
+          res = R
+          for i in range(len(res)):
+              res[i] = res[i] - m
+          return res
+      ```
+      **Extrait B** (construire la matrice identité $I_3$ sous forme de liste de listes) :
+      ```python
+      I = [[0] * 3] * 3
+      for i in range(3):
+          I[i][i] = 1
+      ```
+      **Extrait C** (tester si tous les rendements d'une liste `R` sont positifs ou nuls) :
+      ```python
+      def tous_positifs(R):
+          for r in R:
+              if r >= 0:
+                  return True
+              else:
+                  return False
+      ```
+    indices:
+      - "Extrait A : `res = R` ne copie pas la liste ; la boucle modifie `R` en place."
+      - "Extrait B : `[[0] * 3] * 3` fait pointer les trois lignes vers la même liste en mémoire."
+      - "Extrait C : `return True` dans la boucle interrompt la fonction dès le premier élément `>= 0`."
+    correction: |
+      - **Extrait A** : `res = R` crée un alias vers la même liste. Après l'appel `centrer(R)`, la liste `R` d'origine a été écrasée par les valeurs centrées.
+        *Correction* : `return [r - m for r in R]` (ou `res = R.copy()` avant la boucle).
+      - **Extrait B** : `[[0] * 3] * 3` crée une seule liste `[0, 0, 0]` référencée trois fois. La boucle met successivement `1` aux indices 0, 1 et 2 de cette unique ligne, produisant `[[1, 1, 1], [1, 1, 1], [1, 1, 1]]` au lieu de $I_3$.
+        *Correction* : `I = [[0] * 3 for _ in range(3)]` avant la boucle `for i in range(3): I[i][i] = 1`.
+      - **Extrait C** : dès la première itération, la fonction exécute soit `return True`, soit `return False`, sans jamais inspecter `R[1:]`. Sur `R = [0.02, -0.05]`, elle renvoie à tort `True`.
+        *Correction* : ne renvoyer `True` qu'**après** la fin de la boucle :
+
+      ```python
+      def tous_positifs(R):
+          for r in R:
+              if r < 0:
+                  return False
+          return True
+      ```
+    bareme:
+      - critere: "Extrait A : aliasing identifié et correction sans effet de bord"
+        points: 4
+      - critere: "Extrait B : résultat `[[1,1,1], ...]` prédit et correction par compréhension"
+        points: 4
+      - critere: "Extrait C : arrêt prématuré identifié et `return True` placé hors boucle"
+        points: 4
+
+  - id: ex-py-portefeuille
+    palier: 3
+    titre: Valorisation, poids et rééquilibrage d'un portefeuille
+    minutes: 20
+    etapes: [listes-dicts, boucles-fonctions]
+    origine: type concours
+    enonce: |
+      Un gérant détient un portefeuille représenté par un dictionnaire de quantités `qt = {"A": 50, "B": 20, "C": 100}` et les prix unitaires `prix_0 = {"A": 40.0, "B": 150.0, "C": 50.0}` à $t = 0$.
+      À $t = 1$, les prix deviennent `prix_1 = {"A": 44.0, "B": 135.0, "C": 55.0}`.
+
+      1. Calculer la valeur totale $V_0$ à $t = 0$, les poids initiaux $w_A, w_B, w_C$, puis la valeur $V_1$ à $t = 1$ et le rendement global $R_p = \frac{V_1 - V_0}{V_0}$.
+      2. Vérifier que $R_p = w_A r_A + w_B r_B + w_C r_C$, où $r_i$ est le rendement de l'actif $i$ entre $t = 0$ et $t = 1$.
+      3. Écrire en Python une fonction `poids_portefeuille(qt, prix)` qui renvoie un dictionnaire `{actif: poids}` sans modifier `qt` ni `prix`, et qui lève une erreur (`ValueError`) si la valeur totale est nulle ou négative.
+    indices:
+      - "À $t = 0$ : $50 \\times 40 = 2\\,000$, $20 \\times 150 = 3\\,000$, $100 \\times 50 = 5\\,000$, donc $V_0 = 10\\,000$ €."
+      - "À $t = 1$ : $r_A = +10\\,\\%$, $r_B = -10\\,\\%$, $r_C = +10\\,\\%$."
+      - "Dans la fonction, calculer d'abord `total = sum(qt[k] * prix[k] for k in qt)`, tester `if total <= 0: raise ValueError(...)`, puis construire un nouveau dictionnaire."
+    correction: |
+      1. **Valorisation à $t = 0$** :
+         - Actif A : $50 \times 40 = 2\,000$ € ($w_A = 0{,}20$).
+         - Actif B : $20 \times 150 = 3\,000$ € ($w_B = 0{,}30$).
+         - Actif C : $100 \times 50 = 5\,000$ € ($w_C = 0{,}50$).
+         - Valeur totale : $V_0 = 10\,000$ €.
+
+         **Valorisation à $t = 1$** :
+         - Actif A : $50 \times 44 = 2\,200$ €.
+         - Actif B : $20 \times 135 = 2\,700$ €.
+         - Actif C : $100 \times 55 = 5\,500$ €.
+         - Valeur totale : $V_1 = 10\,400$ €, d'où $R_p = \frac{10\,400 - 10\,000}{10\,000} = +4\,\%$.
+
+      2. **Décomposition par rendements individuels** :
+         $r_A = \frac{44 - 40}{40} = +10\,\%$, $r_B = \frac{135 - 150}{150} = -10\,\%$, $r_C = \frac{55 - 50}{50} = +10\,\%$.
+         $$w_A r_A + w_B r_B + w_C r_C = 0{,}20 \times 0{,}10 + 0{,}30 \times (-0{,}10) + 0{,}50 \times 0{,}10 = 0{,}02 - 0{,}03 + 0{,}05 = 0{,}04 = R_p.$$
+
+      3. **Fonction Python** :
+
+      ```python
+      def poids_portefeuille(qt, prix):
+          total = 0.0
+          for actif, q in qt.items():
+              total += q * prix[actif]
+          if total <= 0:
+              raise ValueError("Valeur totale du portefeuille non strictement positive")
+          return {actif: (q * prix[actif]) / total for actif, q in qt.items()}
+      ```
+    bareme:
+      - critere: "$V_0 = 10\\,000$ €, poids $(0{,}20 ; 0{,}30 ; 0{,}50)$, $V_1 = 10\\,400$ € et $R_p = 4\\,\\%$"
+        points: 5
+      - critere: "Vérification exacte de $R_p = \\sum w_i r_i$"
+        points: 3
+      - critere: "Fonction Python pure, sans effet de bord, avec garde-fou `total <= 0`"
+        points: 4
+
+  - id: ex-py-max-drawdown
+    palier: 4
+    titre: Maximum drawdown en une passe et justification d'invariant
+    minutes: 25
+    etapes: [boucles-fonctions, types-flottants]
+    origine: type concours
+    enonce: |
+      Soit une série de prix strictement positifs $P = [P_0, P_1, \dots, P_{n-1}]$ ($n \geqslant 1$). Le **maximum drawdown** (perte maximale depuis un sommet antérieur) est défini par :
+      $$\mathrm{MDD}(P) = \max_{0 \leqslant i \leqslant j \leqslant n-1} \frac{P_i - P_j}{P_i}.$$
+
+      1. Calculer $\mathrm{MDD}(P)$ à la main sur $P = [100,\ 120,\ 90,\ 110,\ 84,\ 130]$.
+      2. Expliquer pourquoi l'algorithme naïf testant tous les couples $(i, j)$ avec $i \leqslant j$ effectue $\frac{n(n+1)}{2}$ évaluations.
+      3. Écrire une fonction `max_drawdown(P)` qui calcule $\mathrm{MDD}(P)$ en **une seule boucle** (environ $n$ opérations), et prouver sa correction par un invariant de boucle.
+    indices:
+      - "Sur $P = [100, 120, 90, 110, 84, 130]$, le sommet $120$ précède le creux $84$ : baisse de $(120 - 84)/120 = 36/120 = 30\\,\\%$."
+      - "Pour $j$ fixé, $\\max_{i \\leqslant j} \\frac{P_i - P_j}{P_i} = 1 - \\frac{P_j}{\\max_{i \\leqslant j} P_i}$ car $x \\mapsto 1 - P_j / x$ est croissante sur $]0, +\\infty[$."
+      - "Maintenir l'invariant : à la fin de l'étape $k$, `pic` vaut $\\max_{0 \\leqslant i \\leqslant k} P_i$ et `mdd` vaut $\\max_{0 \\leqslant i \\leqslant j \\leqslant k} \\frac{P_i - P_j}{P_i}$."
+    correction: |
+      1. **Calcul à la main** :
+         - Sommet atteint à $j=1$ : $120$.
+         - En $j=2$ ($P_2 = 90$) : drawdown $\frac{120 - 90}{120} = 25\,\%$.
+         - En $j=4$ ($P_4 = 84$) : drawdown $\frac{120 - 84}{120} = \frac{36}{120} = 30\,\%$.
+         - En $j=5$ ($P_5 = 130$) : nouveau sommet, drawdown nul.
+         Donc $\mathrm{MDD}(P) = 0{,}30$ ($30\,\%$).
+
+      2. **Coût naïf** : pour chaque $i \in \{0, \dots, n-1\}$, il y a $n - i$ indices $j \geqslant i$, soit $\sum_{i=0}^{n-1}(n - i) = \sum_{k=1}^n k = \frac{n(n+1)}{2}$ couples (quadratique en $n$).
+
+      3. **Algorithme linéaire et invariant** :
+         Pour $j$ fixé, $P_i > 0$ et $P_j > 0$, donc $\frac{P_i - P_j}{P_i} = 1 - \frac{P_j}{P_i}$ est maximal lorsque $P_i$ est maximal sur $\{0, \dots, j\}$.
+
+      ```python
+      def max_drawdown(P):
+          pic = P[0]
+          mdd = 0.0
+          for prix in P:
+              if prix > pic:
+                  pic = prix
+              dd = (pic - prix) / pic
+              if dd > mdd:
+                  mdd = dd
+          return mdd
+      ```
+
+      *Invariant de boucle* : après avoir traité `P[0..k]`, `pic` $= \max_{0 \leqslant i \leqslant k} P_i$ et `mdd` $= \max_{0 \leqslant i \leqslant j \leqslant k} \frac{P_i - P_j}{P_i}$.
+         - **Initialisation ($k=0$)** : `pic` $= P_0$, `dd` $= 0$, `mdd` $= 0$.
+         - **Hérédité** : au rang $k+1$, `pic` devient $\max(\max_{i \leqslant k} P_i, P_{k+1}) = \max_{i \leqslant k+1} P_i$, puis `dd` $= \max_{i \leqslant k+1} \frac{P_i - P_{k+1}}{P_i}$, donc `mdd` devient bien le maximum sur $0 \leqslant i \leqslant j \leqslant k+1$.
+         - **Terminaison** : la boucle parcourt une liste finie de longueur $n$ ; à la sortie ($k = n-1$), `mdd` $= \mathrm{MDD}(P)$.
+    bareme:
+      - critere: "Calcul exact $\\mathrm{MDD}(P) = 30\\,\\%$ sur l'exemple"
+        points: 3
+      - critere: "Nombre de couples $\\frac{n(n+1)}{2}$ justifié"
+        points: 2
+      - critere: "Code linéaire exact en une seule boucle"
+        points: 4
+      - critere: "Invariant de boucle énoncé et démontré (initialisation + hérédité)"
+        points: 5

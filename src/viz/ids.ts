@@ -6,5 +6,6 @@ export const VIZ_IDS = [
   'polynome-racines',
   'suites-recurrentes',
   'replication-matrice',
+  'courbe-rendements',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

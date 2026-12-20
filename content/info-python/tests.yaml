@@ -1,0 +1,159 @@
+entree:
+  - id: e-py-div
+    type: numerique
+    enonce: |
+      Quelle valeur renvoie l'expression Python `23 // 5` ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      $23 = 5 \times 4 + 3$, donc le quotient euclidien `23 // 5` vaut `4`.
+  - id: e-py-slice
+    type: numerique
+    enonce: |
+      Avec `L = [2, 5, 8, 11, 14]`, quelle valeur renvoie `L[1:4][-1]` ?
+    reponse: 11
+    tolerance: 0
+    explication: |
+      `L[1:4]` vaut `[5, 8, 11]`, et son dernier élément `[-1]` est `11`.
+  - id: e-py-alias
+    type: numerique
+    enonce: |
+      On exécute :
+      ```python
+      a = [1, 2, 3]
+      b = a
+      b[1] = 10
+      ```
+      Que vaut `sum(a)` ?
+    reponse: 14
+    tolerance: 0
+    explication: |
+      `b` est un alias de `a` : `a` vaut désormais `[1, 10, 3]`, donc `sum(a) = 14`.
+  - id: e-py-dict
+    type: numerique
+    enonce: |
+      Avec `d = {"A": 3, "B": 5}`, que vaut `d.get("C", 2) + d["A"]` ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      `"C"` est absente de `d`, donc `d.get("C", 2)` renvoie `2`. Avec `d["A"] = 3`, la somme vaut `5`.
+  - id: e-py-float
+    type: vraifaux
+    enonce: |
+      En Python, l'expression `(0.1 + 0.2) == 0.3` s'évalue à `True`.
+    reponse: false
+    explication: |
+      Faux : en arithmétique flottante IEEE 754, `0.1 + 0.2` vaut `0.30000000000000004 != 0.3`.
+
+sortie:
+  - id: s-py-mod
+    etape: types-flottants
+    type: numerique
+    enonce: |
+      Quelle valeur renvoie `29 % 6` ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      $29 = 6 \times 4 + 5$, donc le reste vaut `5`.
+  - id: s-py-pow
+    etape: types-flottants
+    type: numerique
+    enonce: |
+      Quelle valeur renvoie `2 ** 3 ** 2` en Python ?
+    reponse: 512
+    tolerance: 0
+    explication: |
+      `**` est associatif à droite : `2 ** (3 ** 2) = 2 ** 9 = 512`.
+  - id: s-py-float-tol
+    etape: types-flottants
+    type: qcm
+    enonce: |
+      Quelle est la bonne manière de tester en Python si deux flottants calculés `x` et `y` sont égaux à $10^{-12}$ près ?
+    choix:
+      - "`x == y`"
+      - "`abs(x - y) < 1e-12`"
+      - "`x - y < 1e-12`"
+      - "`int(x) == int(y)`"
+    reponses: [1]
+    explication: |
+      Il faut la valeur absolue `abs(x - y) < 1e-12` (sans `abs`, `x - y < 1e-12` serait vrai dès que `x < y`).
+  - id: s-py-comp
+    etape: listes-dicts
+    type: numerique
+    enonce: |
+      Quelle valeur renvoie `sum([k * k for k in range(1, 5)])` ?
+    reponse: 30
+    tolerance: 0
+    explication: |
+      `range(1, 5)` parcourt $1, 2, 3, 4$, donc $1^2 + 2^2 + 3^2 + 4^2 = 1 + 4 + 9 + 16 = 30$.
+  - id: s-py-dict-val
+    etape: listes-dicts
+    type: numerique
+    enonce: |
+      On pose `qt = {"X": 4, "Y": 10}` et `p = {"X": 25, "Y": 12}`. Que vaut `sum(qt[k] * p[k] for k in qt)` ?
+    reponse: 220
+    tolerance: 0
+    explication: |
+      $4 \times 25 + 10 \times 12 = 100 + 120 = 220$.
+  - id: s-py-tuple
+    etape: mutabilite-copie
+    type: vraifaux
+    enonce: |
+      Un `tuple` est mutable en Python : on peut modifier son premier élément par `t[0] = 5`.
+    reponse: false
+    explication: |
+      Faux : un `tuple` est immuable ; `t[0] = 5` lève une `TypeError`.
+  - id: s-py-copie
+    etape: mutabilite-copie
+    type: numerique
+    enonce: |
+      On exécute :
+      ```python
+      a = [10, 20, 30]
+      b = a.copy()
+      b[0] = 99
+      ```
+      Que vaut `a[0]` ?
+    reponse: 10
+    tolerance: 0
+    explication: |
+      `a.copy()` crée une nouvelle liste indépendante ; modifier `b` ne change pas `a[0]`, qui reste `10`.
+  - id: s-py-matrice
+    etape: mutabilite-copie
+    type: qcm
+    enonce: |
+      Comment créer correctement une matrice $3 \times 4$ de zéros (3 lignes indépendantes de 4 zéros) en Python pur ?
+    choix:
+      - "`[[0] * 4] * 3`"
+      - "`[[0] * 4 for _ in range(3)]`"
+      - "`[0] * 12`"
+      - "`[[0 for _ in range(4)] for _ in range(3)]`"
+    reponses: [1, 3]
+    explication: |
+      Les expressions 2 et 4 construisent 3 listes distinctes en mémoire. `[[0] * 4] * 3` duplique 3 fois la même référence.
+  - id: s-py-return
+    etape: boucles-fonctions
+    type: numerique
+    enonce: |
+      On exécute :
+      ```python
+      def f(L):
+          for x in L:
+              if x < 0:
+                  return x
+          return 0
+      ```
+      Que renvoie `f([3, 5, -2, -7, 1])` ?
+    reponse: -2
+    tolerance: 0
+    explication: |
+      Dès que `x = -2 < 0`, `return x` quitte immédiatement la fonction et renvoie `-2`.
+  - id: s-py-cumul
+    etape: boucles-fonctions
+    type: numerique
+    enonce: |
+      Un capital de $100$ € subit $+20\,\%$ puis $-20\,\%$. Quelle est sa valeur finale en euros ?
+    reponse: 96
+    tolerance: 0
+    explication: |
+      $100 \times 1{,}20 \times 0{,}80 = 100 \times (1 - 0{,}04) = 96$ €.

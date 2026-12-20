@@ -1,0 +1,39 @@
+id: info-python
+titre: Bases de Python
+prerequis: []
+programme:
+  annee: 1
+  semestres: [1, 2]
+  rubriques:
+    - Types de base, variables, opérateurs et flottants
+    - Listes, tuples, dictionnaires et compréhensions
+    - Structures de contrôle (conditions, boucles for et while)
+    - Fonctions, portée, mutabilité et tests simples
+manuel: []
+objectif:
+  savoirFaire:
+    - "Réactiver les bases de Python (types, boucles, fonctions, listes, dictionnaires) en moins de 5 minutes."
+    - "Éviter les pièges classiques : comparaisons exactes de flottants (`0.1 + 0.2`), aliasing de listes (`b = a`) et `[[0]*n]*n`."
+    - "Modéliser une série de prix ou un portefeuille avec des listes et dictionnaires, puis écrire des fonctions pures testées par `assert`."
+    - "Calculer rendements arithmétiques, rendement cumulé et maximum drawdown en Python pur."
+finance:
+  titre: Rendement moyen arithmétique vs rendement cumulé d'un actif
+  probleme: |
+    Un actif cote successivement $P = [100,\ 110,\ 99,\ 108{,}9]$ sur quatre séances.
+    Un analyste calcule les trois rendements journaliers $r_t = \frac{P_t - P_{t-1}}{P_{t-1}}$, prend leur moyenne arithmétique, et annonce une performance cumulée de $3 \times \bar{r} = +10\,\%$.
+
+    Pourquoi son calcul surestime-t-il la performance réelle ? Comment écrire un script Python fiable qui calcule les rendements, la performance cumulée et le rendement moyen géométrique par séance ?
+  resolution: |
+    Les rendements journaliers valent :
+    $$r_1 = \frac{110 - 100}{100} = +10\,\%, \qquad r_2 = \frac{99 - 110}{110} = -10\,\%, \qquad r_3 = \frac{108{,}9 - 99}{99} = +10\,\%.$$
+
+    - **Moyenne arithmétique** : $\bar{r} = \frac{0{,}10 - 0{,}10 + 0{,}10}{3} = \frac{1}{30} \approx 3{,}333\,\%$. Multiplier par $3$ donne $+10\,\%$, ce qui ignore l'effet de composition.
+    - **Performance cumulée réelle** :
+      $$R_{\text{cum}} = (1 + r_1)(1 + r_2)(1 + r_3) - 1 = 1{,}1 \times 0{,}9 \times 1{,}1 - 1 = 1{,}089 - 1 = +8{,}9\,\% = \frac{108{,}9 - 100}{100}.$$
+    - **Rendement géométrique par séance** : $r_g = (1{,}089)^{1/3} - 1 \approx 2{,}883\,\% < 3{,}333\,\%$.
+
+    L'écart vient de l'asymétrie des variations : $+10\,\%$ puis $-10\,\%$ donne $1{,}1 \times 0{,}9 = 0{,}99$, soit une perte de $1\,\%$ (*volatility drag*). En Python, il faut en plus éviter les tests `==` entre flottants (`1.1 * 0.9 * 1.1` vaut `1.0890000000000002` en IEEE 754) et toujours tester avec une tolérance `abs(a - b) < 1e-12`.
+visualisations:
+  - id: courbe-rendements
+    titre: Effet de la volatilité sur un capital composé
+    description: "Fais varier l'amplitude alternée $\\pm r$ et le nombre de cycles : la moyenne arithmétique reste nulle, mais le capital final décroît comme $100\\,(1-r^2)^k$."

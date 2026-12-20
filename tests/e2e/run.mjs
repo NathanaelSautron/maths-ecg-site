@@ -110,7 +110,7 @@ try {
     await page.getByText('Sommaire détaillé', { exact: true }).waitFor();
     await page.goto(BASE + '#/programme');
     await page.getByLabel('Filtrer par état').selectOption('redige');
-    attendre((await cartes.count()) === 5, `attendu 5 rédigés, trouvé ${await cartes.count()}`);
+    attendre((await cartes.count()) === chapitres.length, `attendu ${chapitres.length} rédigés, trouvé ${await cartes.count()}`);
     await page.getByRole('link', { name: /Variables aléatoires discrètes/ }).click();
     await page.getByRole('tab', { name: 'Objectif' }).waitFor();
   });

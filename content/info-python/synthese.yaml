@@ -1,0 +1,25 @@
+resume: |
+  Réflexes Python essentiels pour le calcul scientifique et la finance : arithmétique flottante, listes/dictionnaires, mutabilité et fonctions pures testées.
+sections:
+  - titre: Types, opérateurs et flottants IEEE 754
+    statut: admis
+    contenu: |
+      - `/` renvoie toujours un `float` ; `//` et `%` donnent le quotient et le reste de la division euclidienne ; `**` est associatif à droite (`2 ** 3 ** 2 == 512`).
+      - **Flottants** : ne jamais tester `a == b` sur des résultats flottants (`0.1 + 0.2 != 0.3`). Comparer `abs(a - b) < tol` (ex. `1e-12`).
+  - titre: Listes, slicing et dictionnaires
+    statut: admis
+    contenu: |
+      - `L[a:b]` extrait les indices $a, \dots, b-1$ (borne `b` exclue) dans une **nouvelle liste** ; `L[-1]` est le dernier élément.
+      - Dictionnaires : accès par clé `d[k]` ou `d.get(k, defaut)`, parcours `for k, v in d.items():`.
+      - Compréhensions : `[expr for x in iterable if cond]` et `{k: expr for k, v in d.items()}`.
+  - titre: Mutabilité, aliasing et copies
+    statut: admis
+    contenu: |
+      - **Immuables** : `int`, `float`, `bool`, `str`, `tuple`. **Mutables** : `list`, `dict`, `set`.
+      - `b = a` crée un **alias** sur une liste ; utiliser `a.copy()` ou `a[:]` pour une copie superficielle.
+      - Matrice de listes : toujours `[[0] * p for _ in range(n)]`, jamais `[[0] * p] * n`.
+  - titre: Rendements composés et maximum drawdown
+    statut: demontre
+    contenu: |
+      - **Rendement cumulé** : $\displaystyle R_{\text{cum}} = \prod_{t=1}^T (1 + r_t) - 1 = \frac{P_T - P_0}{P_0}$. Pour $r \neq 0$, une alternance $+r$ puis $-r$ donne $(1+r)(1-r) = 1 - r^2 < 1$.
+      - **Maximum drawdown** : $\displaystyle \mathrm{MDD}(P) = \max_{0 \leqslant i \leqslant j \leqslant n-1} \frac{P_i - P_j}{P_i}$, calculable en une passe ($O(n)$) en maintenant le sommet courant `pic = max(pic, p)`.
