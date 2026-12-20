@@ -1,0 +1,29 @@
+pont:
+  titre: "De la logique et des sommes à la finance quantitative"
+  sections:
+    - titre: "Produits de rendements : pourquoi la moyenne arithmétique trompe"
+      contenu: |
+        Sur $n$ périodes de rendements $r_1, \dots, r_n$, le capital évolue selon un **produit**, pas une somme :
+        $$C_n = C_0 \prod_{k=1}^{n} (1 + r_k).$$
+        Avec $+10\,\%$, $-5\,\%$ puis $+8\,\%$, le facteur cumulé vaut $1{,}1 \times 0{,}95 \times 1{,}08 = 1{,}1286$ (soit $+12{,}86\,\%$). Le rendement annuel équivalent (géométrique) vaut $(1{,}1286)^{1/3} - 1 \approx 4{,}12\,\%$, strictement inférieur à la moyenne arithmétique $\frac{10 - 5 + 8}{3} \approx 4{,}33\,\%$.
+
+        À l'extrême, $+50\,\%$ suivi de $-50\,\%$ affiche une moyenne arithmétique de $0\,\%$, mais un produit $1{,}5 \times 0{,}5 = 0{,}75$, soit **$-25\,\%$ de perte**. Ce simple contre-exemple rappelle pourquoi la volatilité ronge le rendement composé.
+    - titre: "Valorisation de flux actualisés et sommes doubles"
+      horsProgramme: true
+      contenu: |
+        En finance obligataire, le prix d'un actif versant des flux certains $F_1, \dots, F_n$ s'écrit comme une somme actualisée $\displaystyle V_0 = \sum_{k=1}^{n} \frac{F_k}{(1 + r)^k}$. Pour un portefeuille de $m$ obligations versant chacune des flux $F_{i,k}$ à la date $k$, la valeur totale du portefeuille est une **somme double** :
+        $$\sum_{i=1}^{m} \sum_{k=1}^{n} \frac{F_{i,k}}{(1 + r)^k} = \sum_{k=1}^{n} \frac{1}{(1 + r)^k} \left(\sum_{i=1}^{m} F_{i,k}\right).$$
+        Inverser l'ordre des sommes revient à agréger tous les flux par date d'échéance (l'échéancier de trésorerie du portefeuille) avant d'actualiser : c'est exactement la même manipulation algébrique que dans le cours.
+    - titre: "Absence d'arbitrage : logique pure et monde réel"
+      horsProgramme: true
+      contenu: |
+        La théorie de la valorisation repose sur un principe logique : l'**absence d'opportunité d'arbitrage** (AOA). Elle implique la *loi du prix unique* : deux portefeuilles de mêmes flux futurs ont le même prix aujourd'hui. Par **contraposée**, un écart de prix révèle un arbitrage.
+
+        Attention toutefois à deux distinctions essentielles :
+
+        - **Probabilité historique vs risque-neutre** : pour des flux incertains (actions, options), on ne peut pas actualiser les flux futurs avec les probabilités réelles (historiques) au taux sans risque. Le principe d'absence d'arbitrage conduit à définir une **probabilité risque-neutre**, outil de calcul de prix, distincte de la probabilité historique qui mesure le risque réel.
+        - **Limites du modèle** : les raisonnements par l'absurde sur l'arbitrage supposent l'absence de frais de transaction, une liquidité parfaite, un même taux d'emprunt et de prêt, et la possibilité de vendre à découvert sans contrainte. En pratique, de petits écarts de prix persistent tant qu'ils restent inférieurs aux frictions de marché.
+    - titre: "Ensembles $\\R^n$ et applications en machine learning"
+      horsProgramme: true
+      contenu: |
+        En apprentissage automatique, un client, une transaction ou une journée de marché est représenté par un vecteur $x = (x_1, \dots, x_d) \in \R^d$ (produit cartésien de $d$ variables explicatives). Un réseau de neurones profond n'est autre qu'une **composition d'applications** $f_L \circ \dots \circ f_2 \circ f_1$ de $\R^d$ dans $\R^p$. Quant à la fonction de coût sur $N$ observations, c'est une somme $\frac{1}{N} \sum_{i=1}^{N} \ell\big(f(x_i), y_i\big)$ qu'on minimise numériquement.

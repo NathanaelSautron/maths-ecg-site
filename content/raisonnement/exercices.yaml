@@ -1,0 +1,260 @@
+exercices:
+  - id: ex-logique-negation
+    palier: 1
+    titre: Négations, contraposée et disjonction des cas
+    minutes: 10
+    etapes: [logique-quantificateurs, implication-raisonnements]
+    enonce: |
+      1. Donner la négation de chacune des propositions suivantes et dire si la proposition initiale est vraie ou fausse (en justifiant) :
+         a) $(P_1)$ : « $\forall x \in \R,\; x^2 > 4 \implies x > 2$ » ;
+         b) $(P_2)$ : « $\forall n \in \N,\; \exists m \in \N,\; m > 2n$ ».
+      2. Écrire la contraposée de la proposition suivante pour $n \in \N$, puis la démontrer : « si $n^2$ est impair, alors $n$ est impair ».
+      3. Démontrer par disjonction des cas que pour tout $n \in \N$, l'entier $n(n+1)$ est pair.
+    indices:
+      - "Pour la négation de $P_1$, rappelle-toi que la négation de « $A \\implies B$ » est « $A$ et $(\\text{non } B)$ »."
+      - "Pour la question 2, la contraposée de « $n^2$ impair $\\implies n$ impair » est « $n$ pair $\\implies n^2$ pair ». Écris $n = 2k$."
+      - "Pour la question 3, distingue les deux cas : $n$ est pair ($n = 2k$) ou $n$ est impair ($n = 2k + 1$)."
+    correction: |
+      **1. a)** La négation de $(P_1)$ est : « $\exists x \in \R,\; x^2 > 4 \text{ et } x \leqslant 2$ ».
+      Cette négation est vraie : prenons $x = -3 \in \R$. On a $(-3)^2 = 9 > 4$ et $-3 \leqslant 2$. Ainsi, par contre-exemple, $(P_1)$ est **fausse**.
+
+      **b)** La négation de $(P_2)$ est : « $\exists n \in \N,\; \forall m \in \N,\; m \leqslant 2n$ ».
+      La proposition $(P_2)$ est **vraie** : soit $n \in \N$ fixé. En posant $m = 2n + 1$, on a bien $m \in \N$ et $m > 2n$.
+
+      **2.** La contraposée est : « si $n$ est pair, alors $n^2$ est pair ».
+      Démonstration : supposons $n$ pair. Il existe alors $k \in \N$ tel que $n = 2k$. On en déduit $n^2 = (2k)^2 = 4k^2 = 2(2k^2)$. Comme $2k^2 \in \N$, $n^2$ est pair. La contraposée étant vraie, l'implication initiale est démontrée.
+
+      **3.** Soit $n \in \N$. Procédons par disjonction des cas selon la parité de $n$ :
+      - *Cas 1 : $n$ est pair.* Il existe $k \in \N$ tel que $n = 2k$. Alors $n(n+1) = 2\big(k(2k+1)\big)$ est pair.
+      - *Cas 2 : $n$ est impair.* Il existe $k \in \N$ tel que $n = 2k + 1$. Alors $n + 1 = 2k + 2 = 2(k+1)$, donc $n(n+1) = 2\big((2k+1)(k+1)\big)$ est pair.
+
+      Dans tous les cas, $n(n+1)$ est pair.
+    bareme:
+      - { critere: "Q1a : négation exacte ($\\exists x \\in \\R,\\; x^2 > 4 \\text{ et } x \\leqslant 2$) et contre-exemple valide", points: 3 }
+      - { critere: "Q1b : négation exacte et témoin $m = 2n + 1$ (ou équivalent) justifiant que $(P_2)$ est vraie", points: 3 }
+      - { critere: "Q2 : contraposée bien formulée et prouvée via $n = 2k$", points: 2 }
+      - { critere: "Q3 : deux cas exhaustifs traités rigoureusement et conclusion", points: 2 }
+
+  - id: ex-sommes-telescopage
+    palier: 1
+    titre: Calculs de sommes et de produits par télescopage
+    minutes: 12
+    etapes: [sommes-produits]
+    enonce: |
+      Pour tout entier $n \geqslant 2$, on considère les trois expressions suivantes :
+      $$A_n = \sum_{k=1}^{n} (3k^2 - 2k + 1), \qquad B_n = \sum_{k=1}^{n} \frac{1}{k(k+1)}, \qquad P_n = \prod_{k=2}^{n} \left(1 - \frac{1}{k}\right).$$
+
+      1. Exprimer $A_n$ en fonction de $n$ à l'aide des formules usuelles, puis calculer $A_{10}$.
+      2. Vérifier que pour tout $k \in \N^*$, $\dfrac{1}{k(k+1)} = \dfrac{1}{k} - \dfrac{1}{k+1}$. En déduire une expression simple de $B_n$, puis calculer $B_{10}$.
+      3. Exprimer $P_n$ sous la forme d'un produit télescopique, simplifier $P_n$ en fonction de $n$, puis calculer $P_{10}$.
+    indices:
+      - "Pour $A_n$, utilise la linéarité de la somme et pense que $\\sum_{k=1}^{n} 1 = n$."
+      - "Pour $B_n$, fais apparaître une somme télescopique $\\sum_{k=1}^{n} (a_k - a_{k+1})$ avec $a_k = \\frac{1}{k}$."
+      - "Pour $P_n$, écris $1 - \\frac{1}{k} = \\frac{k-1}{k}$ : le numérateur de chaque facteur annule le dénominateur du facteur précédent."
+    correction: |
+      **1.** Par linéarité de la somme et d'après les formules usuelles $\sum_{k=1}^n k = \frac{n(n+1)}{2}$ et $\sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}$ :
+      $$A_n = 3\sum_{k=1}^{n} k^2 - 2\sum_{k=1}^{n} k + \sum_{k=1}^{n} 1 = 3 \cdot \frac{n(n+1)(2n+1)}{6} - 2 \cdot \frac{n(n+1)}{2} + n.$$
+      On met au dénominateur $2$ et on factorise par $n$ :
+      $$A_n = \frac{n\big((n+1)(2n+1) - 2(n+1) + 2\big)}{2} = \frac{n\big(2n^2 + 3n + 1 - 2n - 2 + 2\big)}{2} = \frac{n(2n^2 + n + 1)}{2}.$$
+      Contrôle pour $n = 1$ : $3 - 2 + 1 = 2$ et $\frac{1 \times 4}{2} = 2$.
+      Pour $n = 10$ : $A_{10} = \frac{10(200 + 10 + 1)}{2} = 5 \times 211 = 1\,055$.
+
+      **2.** Pour tout $k \in \N^*$ :
+      $$\frac{1}{k} - \frac{1}{k+1} = \frac{(k+1) - k}{k(k+1)} = \frac{1}{k(k+1)}.$$
+      On obtient une somme télescopique (avec le changement d'indice $j = k + 1$ dans la seconde somme) :
+      $$B_n = \sum_{k=1}^{n} \frac{1}{k} - \sum_{k=1}^{n} \frac{1}{k+1} = \sum_{k=1}^{n} \frac{1}{k} - \sum_{j=2}^{n+1} \frac{1}{j} = 1 - \frac{1}{n+1} = \frac{n}{n+1}.$$
+      Pour $n = 10$ : $B_{10} = \dfrac{10}{11}$.
+
+      **3.** Pour tout $k \in \llbracket 2, n \rrbracket$, $1 - \frac{1}{k} = \frac{k-1}{k} > 0$. Par télescopage multiplicatif (avec $j = k - 1$ au numérateur) :
+      $$P_n = \prod_{k=2}^{n} \frac{k-1}{k} = \frac{\displaystyle\prod_{k=2}^{n} (k-1)}{\displaystyle\prod_{k=2}^{n} k} = \frac{\displaystyle\prod_{j=1}^{n-1} j}{\displaystyle\prod_{k=2}^{n} k} = \frac{1}{n}.$$
+      Pour $n = 10$ : $P_{10} = \dfrac{1}{10}$.
+    bareme:
+      - { critere: "Q1 : linéarité, formules usuelles et simplification $A_n = \\frac{n(2n^2+n+1)}{2}$", points: 3 }
+      - { critere: "Q1 : calcul numérique $A_{10} = 1\\,055$", points: 1 }
+      - { critere: "Q2 : décomposition vérifiée, télescopage propre et $B_n = \\frac{n}{n+1}$, $B_{10} = \\frac{10}{11}$", points: 3 }
+      - { critere: "Q3 : réécriture $\\frac{k-1}{k}$, télescopage multiplicatif et $P_n = \\frac{1}{n}$, $P_{10} = \\frac{1}{10}$", points: 3 }
+
+  - id: ex-recurrence-cubes
+    palier: 2
+    titre: Somme des cubes et divisibilité par récurrence
+    minutes: 15
+    etapes: [recurrence, sommes-produits]
+    enonce: |
+      1. Démontrer par récurrence que pour tout $n \in \N^*$ :
+         $$\sum_{k=1}^{n} k^3 = \left(\frac{n(n+1)}{2}\right)^2.$$
+      2. En déduire la valeur exacte de $\displaystyle\sum_{k=1}^{10} k^3$, puis celle de $\displaystyle\sum_{k=5}^{10} k^3$.
+      3. Démontrer par récurrence que pour tout $n \in \N$, l'entier $4^n - 1$ est divisible par $3$ (c'est-à-dire qu'il existe $q \in \N$ tel que $4^n - 1 = 3q$).
+    indices:
+      - "Pour l'hérédité de la question 1, isole $(n+1)^3$ puis factorise par $\\frac{(n+1)^2}{4}$."
+      - "Pour $\\sum_{k=5}^{10} k^3$, retranche la somme de $1$ à $4$ (et non de $1$ à $5$ !) à la somme de $1$ à $10$."
+      - "Pour la question 3, écris $4^{n+1} - 1 = 4(4^n - 1) + 3$ (ou remplace $4^n$ par $3q + 1$)."
+    correction: |
+      **1.** Pour tout $n \in \N^*$, notons $\mathcal{P}(n)$ la propriété : « $\displaystyle\sum_{k=1}^{n} k^3 = \left(\frac{n(n+1)}{2}\right)^2$ ».
+
+      - *Initialisation* ($n = 1$) : $\sum_{k=1}^{1} k^3 = 1^3 = 1$ et $\left(\frac{1 \times 2}{2}\right)^2 = 1^2 = 1$, donc $\mathcal{P}(1)$ est vraie.
+      - *Hérédité* : soit $n \in \N^*$ fixé. Supposons $\mathcal{P}(n)$ vraie. Alors :
+        $$\sum_{k=1}^{n+1} k^3 = \left(\sum_{k=1}^{n} k^3\right) + (n+1)^3 = \frac{n^2(n+1)^2}{4} + (n+1)^3.$$
+        En factorisant par $\dfrac{(n+1)^2}{4}$ :
+        $$\sum_{k=1}^{n+1} k^3 = \frac{(n+1)^2}{4}\big(n^2 + 4(n+1)\big) = \frac{(n+1)^2 (n+2)^2}{4} = \left(\frac{(n+1)(n+2)}{2}\right)^2.$$
+        Ainsi $\mathcal{P}(n+1)$ est vraie.
+      - *Conclusion* : par principe de récurrence, pour tout $n \in \N^*$, $\displaystyle\sum_{k=1}^{n} k^3 = \left(\frac{n(n+1)}{2}\right)^2$.
+
+      **2.** Pour $n = 10$ : $\displaystyle\sum_{k=1}^{10} k^3 = \left(\frac{10 \times 11}{2}\right)^2 = 55^2 = 3\,025$.
+      Pour $n = 4$ : $\displaystyle\sum_{k=1}^{4} k^3 = \left(\frac{4 \times 5}{2}\right)^2 = 10^2 = 100$.
+      Par relation de Chasles sur les sommes :
+      $$\sum_{k=5}^{10} k^3 = \sum_{k=1}^{10} k^3 - \sum_{k=1}^{4} k^3 = 3\,025 - 100 = 2\,925.$$
+
+      **3.** Pour tout $n \in \N$, notons $\mathcal{Q}(n)$ la propriété : « il existe $q \in \N$ tel que $4^n - 1 = 3q$ ».
+
+      - *Initialisation* ($n = 0$) : $4^0 - 1 = 0 = 3 \times 0$ avec $0 \in \N$, donc $\mathcal{Q}(0)$ est vraie.
+      - *Hérédité* : soit $n \in \N$ fixé. Supposons $\mathcal{Q}(n)$ vraie : il existe $q \in \N$ tel que $4^n - 1 = 3q$, soit $4^n = 3q + 1$. Alors :
+        $$4^{n+1} - 1 = 4 \cdot 4^n - 1 = 4(3q + 1) - 1 = 12q + 3 = 3(4q + 1).$$
+        Comme $4q + 1 \in \N$, $\mathcal{Q}(n+1)$ est vraie.
+      - *Conclusion* : par principe de récurrence, pour tout $n \in \N$, $4^n - 1$ est divisible par $3$.
+    bareme:
+      - { critere: "Q1 : structure complète de la récurrence (énoncé de $\\mathcal{P}(n)$, initialisation à $n=1$, $n$ fixé dans l'hérédité, conclusion)", points: 3 }
+      - { critere: "Q1 : factorisation algébrique rigoureuse dans l'hérédité", points: 3 }
+      - { critere: "Q2 : $3\\,025$ puis $3\\,025 - 100 = 2\\,925$ (borne $4$ correcte)", points: 3 }
+      - { critere: "Q3 : initialisation à $n=0$ et hérédité rigoureuse avec $4q+1 \\in \\N$", points: 4 }
+
+  - id: ex-somme-double-bijection
+    palier: 3
+    titre: Somme double triangulaire et composée de bijections
+    minutes: 25
+    origine: type concours
+    etapes: [sommes-produits, ensembles, applications]
+    enonce: |
+      Les deux parties sont indépendantes.
+
+      **Partie A — Somme double triangulaire**
+
+      Soit $n \in \N^*$. On définit $S_n = \displaystyle\sum_{1 \leqslant i \leqslant j \leqslant n} i$.
+
+      1. Calculer $S_n$ en sommant d'abord sur $i$ (à $j$ fixé), puis sur $j$.
+      2. Retrouver le même résultat en inversant l'ordre de sommation (d'abord sur $j$ à $i$ fixé, puis sur $i$).
+      3. Calculer $S_6$.
+
+      **Partie B — Bijection et composée**
+
+      On définit les applications $f : \R \setminus \{2\} \to \R \setminus \{1\}$ et $g : \R \setminus \{1\} \to \R^*$ par :
+      $$\forall x \in \R \setminus \{2\},\quad f(x) = \frac{x + 1}{x - 2}, \qquad \forall t \in \R \setminus \{1\},\quad g(t) = \frac{1}{t - 1}.$$
+
+      1. Justifier par l'absurde que pour tout $x \in \R \setminus \{2\}$, $f(x) \neq 1$ (ce qui assure que $f$ est bien à valeurs dans $\R \setminus \{1\}$).
+      2. Montrer que $f$ est bijective et déterminer son application réciproque $f^{-1}$.
+      3. On admet que $g$ est bijective de réciproque $g^{-1} : \R^* \to \R \setminus \{1\},\; u \mapsto 1 + \dfrac{1}{u}$. Déterminer l'expression de $g \circ f$, puis calculer $(g \circ f)^{-1}$ de deux façons : directement à partir de $g \circ f$, puis à l'aide de la formule $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$.
+    indices:
+      - "Partie A : dans le premier ordre, $\\sum_{j=1}^{n} \\sum_{i=1}^{j} i = \\sum_{j=1}^{n} \\frac{j(j+1)}{2}$. Dans le second, $\\sum_{i=1}^{n} \\sum_{j=i}^{n} i$ : pour $i$ fixé, combien y a-t-il d'entiers $j$ entre $i$ et $n$ ?"
+      - "Partie B, Q2 : fixe $y \\in \\R \\setminus \\{1\\}$ et résous $\\frac{x+1}{x-2} = y$ d'inconnue $x \\in \\R \\setminus \\{2\\}$. Pense à vérifier que la solution trouvée est différente de $2$ !"
+      - "Partie B, Q3 : simplifie $f(x) - 1 = \\frac{x+1 - (x-2)}{x-2} = \\frac{3}{x-2}$ pour obtenir une expression très simple de $(g \\circ f)(x)$."
+    correction: |
+      **Partie A**
+
+      **1.** En sommant d'abord sur $i$ de $1$ à $j$ (pour $j \in \llbracket 1, n \rrbracket$ fixé) :
+      $$S_n = \sum_{j=1}^{n} \left(\sum_{i=1}^{j} i\right) = \sum_{j=1}^{n} \frac{j(j+1)}{2} = \frac{1}{2}\left(\sum_{j=1}^{n} j^2 + \sum_{j=1}^{n} j\right).$$
+      D'après les formules usuelles :
+      $$S_n = \frac{1}{2}\left(\frac{n(n+1)(2n+1)}{6} + \frac{n(n+1)}{2}\right) = \frac{n(n+1)}{12}\big((2n+1) + 3\big) = \frac{n(n+1)(2n+4)}{12} = \frac{n(n+1)(n+2)}{6}.$$
+
+      **2.** En inversant l'ordre de sommation, $i$ parcourt $\llbracket 1, n \rrbracket$ et, pour $i$ fixé, $j$ parcourt $\llbracket i, n \rrbracket$, ce qui représente $n - i + 1$ termes identiques égaux à $i$ :
+      $$S_n = \sum_{i=1}^{n} \left(\sum_{j=i}^{n} i\right) = \sum_{i=1}^{n} i(n - i + 1) = (n + 1)\sum_{i=1}^{n} i - \sum_{i=1}^{n} i^2.$$
+      On remplace par les formules usuelles :
+      $$S_n = \frac{n(n+1)^2}{2} - \frac{n(n+1)(2n+1)}{6} = \frac{n(n+1)}{6}\big(3(n+1) - (2n+1)\big) = \frac{n(n+1)(n+2)}{6}.$$
+      Les deux méthodes donnent le même résultat (contrôle pour $n = 2$ : $1 + 1 + 2 = 4$ et $\frac{2 \times 3 \times 4}{6} = 4$).
+
+      **3.** Pour $n = 6$ : $S_6 = \dfrac{6 \times 7 \times 8}{6} = 56$.
+
+      **Partie B**
+
+      **1.** Soit $x \in \R \setminus \{2\}$. Supposons par l'absurde que $f(x) = 1$, c'est-à-dire $\frac{x+1}{x-2} = 1$. En multipliant par $x - 2 \neq 0$, on obtient $x + 1 = x - 2$, soit $1 = -2$, ce qui est absurde. Donc $f(x) \neq 1$, et $f$ est bien définie à valeurs dans $\R \setminus \{1\}$.
+
+      **2.** Soit $y \in \R \setminus \{1\}$ fixé. Cherchons les antécédents $x \in \R \setminus \{2\}$ tels que $f(x) = y$ :
+      $$\frac{x+1}{x-2} = y \iff x + 1 = y(x - 2) \iff x(y - 1) = 2y + 1.$$
+      Comme $y \neq 1$, on peut diviser par $y - 1 \neq 0$, ce qui donne l'unique candidat $x = \dfrac{2y + 1}{y - 1}$.
+      Vérifions que ce candidat appartient à l'ensemble de départ $\R \setminus \{2\}$ : si $\frac{2y+1}{y-1} = 2$, alors $2y + 1 = 2y - 2$, soit $1 = -2$, absurde. Donc $x \neq 2$.
+
+      Tout $y \in \R \setminus \{1\}$ admet donc un **unique** antécédent dans $\R \setminus \{2\}$. Ainsi $f$ est bijective, et sa réciproque est :
+      $$f^{-1} : \R \setminus \{1\} \to \R \setminus \{2\},\quad y \mapsto \frac{2y + 1}{y - 1}.$$
+
+      **3.** Pour tout $x \in \R \setminus \{2\}$, $f(x) - 1 = \frac{x+1 - (x-2)}{x-2} = \frac{3}{x-2}$, donc :
+      $$(g \circ f)(x) = \frac{1}{f(x) - 1} = \frac{x - 2}{3}.$$
+      $g \circ f$ va de $\R \setminus \{2\}$ dans $\R^*$.
+
+      - *Méthode directe* : pour $u \in \R^*$ fixé, $\frac{x - 2}{3} = u \iff x = 3u + 2$ (qui diffère bien de $2$ puisque $u \neq 0$). Donc $(g \circ f)^{-1}(u) = 3u + 2$.
+      - *Par la réciproque d'une composée* : $f$ et $g$ étant bijectives, $g \circ f$ est bijective et $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$. Pour tout $u \in \R^*$, $g^{-1}(u) = \frac{u + 1}{u} \neq 1$, donc :
+        $$(f^{-1} \circ g^{-1})(u) = \frac{2\left(1 + \frac{1}{u}\right) + 1}{\left(1 + \frac{1}{u}\right) - 1} = \frac{3 + \frac{2}{u}}{\frac{1}{u}} = 3u + 2.$$
+      On retrouve bien $(g \circ f)^{-1} : \R^* \to \R \setminus \{2\},\; u \mapsto 3u + 2$.
+    bareme:
+      - { critere: "Partie A Q1 : somme interne $\\frac{j(j+1)}{2}$, formules usuelles et résultat $\\frac{n(n+1)(n+2)}{6}$", points: 4 }
+      - { critere: "Partie A Q2 : inversion des bornes ($i$ de $1$ à $n$, $j$ de $i$ à $n$), nombre de termes $n - i + 1$ et même résultat", points: 4 }
+      - { critere: "Partie A Q3 : $S_6 = 56$", points: 1 }
+      - { critere: "Partie B Q1 : raisonnement par l'absurde rigoureux", points: 2 }
+      - { critere: "Partie B Q2 : résolution pour $y \\neq 1$, vérification que $x \\neq 2$, conclusion et expression de $f^{-1}$", points: 5 }
+      - { critere: "Partie B Q3 : $(g \\circ f)(x) = \\frac{x-2}{3}$ et calcul cohérent de $(g \\circ f)^{-1}(u) = 3u + 2$ par les deux méthodes", points: 4 }
+
+  - id: ex-defi-arbitrage-flux
+    palier: 4
+    titre: "Défi : inégalité de Bernoulli, prix sans arbitrage et valeur actuelle"
+    minutes: 30
+    origine: type concours
+    etapes: [implication-raisonnements, recurrence, sommes-produits]
+    enonce: |
+      On modélise un marché financier où l'on peut librement prêter, emprunter et vendre à découvert à un taux sans risque annuel constant $r > 0$, sans coûts de transaction.
+
+      1. **Inégalité de Bernoulli.** Soit $a > -1$ un réel fixé. Démontrer par récurrence que pour tout $n \in \N$,
+         $$(1 + a)^n \geqslant 1 + na.$$
+         Interpréter financièrement ce résultat pour $a = r > 0$.
+      2. **Prix sans arbitrage par l'absurde.** Une obligation zéro-coupon verse exactement $100$ € dans $n$ ans ($n \in \N^*$) et rien avant. On suppose l'absence d'opportunité d'arbitrage (aucune stratégie de coût initial nul ne peut garantir un gain final strictement positif sans risque). Démontrer par l'absurde que son prix $P_0$ aujourd'hui vaut nécessairement $P_0 = \dfrac{100}{(1 + r)^n}$.
+      3. **Valeur actuelle d'une rente.** Une rente verse un flux constant $C > 0$ à la fin de chaque année de $k = 1$ à $n$ ($n \in \N^*$).
+         a) Soit $q \in \R \setminus \{1\}$. En développant $(1 - q)\displaystyle\sum_{k=0}^{n-1} q^k$, montrer par télescopage que $\displaystyle\sum_{k=0}^{n-1} q^k = \dfrac{1 - q^n}{1 - q}$.
+         b) En déduire, par un changement d'indice, que la valeur actuelle $\displaystyle V_0 = \sum_{k=1}^{n} \frac{C}{(1 + r)^k}$ vaut
+            $$V_0 = C \cdot \frac{1 - (1 + r)^{-n}}{r}.$$
+         c) Calculer $V_0$ (à $0{,}01$ € près) pour $C = 1\,000$ €, $r = 4\,\%$ et $n = 5$ ans.
+      4. *Python.* Écrire une fonction `valeur_actuelle(C, r, n)` qui calcule $V_0$ directement à l'aide d'une boucle `for` (sans utiliser la formule fermée).
+    indices:
+      - "Question 1 : dans l'hérédité, multiplie l'inégalité $(1+a)^n \\geqslant 1+na$ par $(1+a)$ en justifiant son signe ($1 + a > 0$), puis utilise $n a^2 \\geqslant 0$."
+      - "Question 2 : distingue deux cas absurdes. Si $P_0 < \\frac{100}{(1+r)^n}$, emprunte $P_0$ au taux $r$ pour acheter l'obligation ; à l'échéance, tu reçois $100$ € et ne rembourses que $P_0(1+r)^n < 100$ €. Fais l'opération inverse si $P_0 > \\frac{100}{(1+r)^n}$."
+      - "Question 3b : mets en facteur $\\frac{C}{1+r}$ et pose $j = k - 1$ avec $q = \\frac{1}{1+r} \\neq 1$ (car $r > 0$)."
+    correction: |
+      **1.** Soit $a > -1$ fixé. Pour tout $n \in \N$, notons $\mathcal{P}(n)$ la propriété : « $(1 + a)^n \geqslant 1 + na$ ».
+
+      - *Initialisation* ($n = 0$) : $(1 + a)^0 = 1$ et $1 + 0 \times a = 1$, donc $\mathcal{P}(0)$ est vraie.
+      - *Hérédité* : soit $n \in \N$ fixé tel que $\mathcal{P}(n)$ soit vraie. Comme $a > -1$, on a $1 + a > 0$, donc on peut multiplier l'inégalité par $1 + a$ sans en changer le sens :
+        $$(1 + a)^{n+1} = (1 + a)^n (1 + a) \geqslant (1 + na)(1 + a) = 1 + (n+1)a + na^2.$$
+        Or $n \in \N$ et $a^2 \geqslant 0$, donc $na^2 \geqslant 0$, d'où $(1 + a)^{n+1} \geqslant 1 + (n+1)a$. Ainsi $\mathcal{P}(n+1)$ est vraie.
+      - *Conclusion* : par principe de récurrence, $(1 + a)^n \geqslant 1 + na$ pour tout $n \in \N$.
+
+      *Interprétation financière* : pour $a = r > 0$, $(1+r)^n$ est le facteur de capitalisation composée et $1 + nr$ celui des intérêts simples. Les intérêts composés produisent toujours au moins autant que les intérêts simples (et strictement plus dès $n \geqslant 2$, car $n a^2 > 0$).
+
+      **2.** Supposons par l'absurde que $P_0 \neq \dfrac{100}{(1+r)^n}$. Procédons par disjonction des cas :
+
+      - *Cas 1 : $P_0 < \dfrac{100}{(1+r)^n}$.* Aujourd'hui, on emprunte $P_0$ € au taux $r$ et on achète l'obligation : coût initial nul. Dans $n$ ans, on encaisse $100$ € et on rembourse $P_0(1+r)^n < 100$ €, dégageant un profit certain $100 - P_0(1+r)^n > 0$. C'est une opportunité d'arbitrage : contradiction.
+      - *Cas 2 : $P_0 > \dfrac{100}{(1+r)^n}$.* Aujourd'hui, on vend l'obligation à découvert pour $P_0$ € et on place cette somme au taux $r$ : coût initial nul. Dans $n$ ans, le placement vaut $P_0(1+r)^n > 100$ € et on verse $100$ €, dégageant un profit certain $P_0(1+r)^n - 100 > 0$. C'est encore un arbitrage : contradiction.
+
+      Les deux cas étant absurdes, on conclut que $P_0 = \dfrac{100}{(1+r)^n}$. (Limite du modèle : en pratique, taux d'emprunt et de prêt diffèrent, et les frais empêchent d'exploiter un écart infime.)
+
+      **3. a)** Soit $q \in \R \setminus \{1\}$. En développant puis en posant $j = k + 1$ dans la seconde somme :
+      $$(1 - q)\sum_{k=0}^{n-1} q^k = \sum_{k=0}^{n-1} q^k - \sum_{k=0}^{n-1} q^{k+1} = \sum_{k=0}^{n-1} q^k - \sum_{j=1}^{n} q^j = q^0 - q^n = 1 - q^n.$$
+      Comme $q \neq 1$, on divise par $1 - q \neq 0$ : $\displaystyle\sum_{k=0}^{n-1} q^k = \frac{1 - q^n}{1 - q}$.
+
+      **b)** Posons $q = \dfrac{1}{1+r}$. Comme $r > 0$, on a $0 < q < 1$, donc $q \neq 1$. Avec le changement d'indice $j = k - 1$ :
+      $$V_0 = \sum_{k=1}^{n} C\, q^k = Cq \sum_{j=0}^{n-1} q^j = C \cdot \frac{1}{1+r} \cdot \frac{1 - (1+r)^{-n}}{1 - \frac{1}{1+r}}.$$
+      Or $(1+r)\left(1 - \frac{1}{1+r}\right) = (1+r) - 1 = r$, d'où $V_0 = C \cdot \dfrac{1 - (1+r)^{-n}}{r}$.
+
+      **c)** Pour $C = 1\,000$, $r = 0{,}04$ et $n = 5$ :
+      $$V_0 = 1\,000 \cdot \frac{1 - 1{,}04^{-5}}{0{,}04} \approx 4\,451{,}82 \text{ euros}.$$
+
+      **4.**
+      ```python
+      def valeur_actuelle(C, r, n):
+          total = 0.0
+          for k in range(1, n + 1):
+              total = total + C / ((1 + r) ** k)
+          return total
+      ```
+      Avec `valeur_actuelle(1000, 0.04, 5)`, on retrouve bien environ $4\,451{,}82$ €.
+    bareme:
+      - { critere: "Q1 : récurrence complète avec justification de $1 + a > 0$ et $na^2 \\geqslant 0$, + interprétation", points: 4 }
+      - { critere: "Q2 : raisonnement par l'absurde avec les deux cas et portefeuille d'arbitrage explicite dans chacun", points: 5 }
+      - { critere: "Q3a : télescopage propre et division justifiée par $q \\neq 1$", points: 3 }
+      - { critere: "Q3b : changement d'indice $j = k - 1$, $q = \\frac{1}{1+r} \\neq 1$ et simplification finale", points: 4 }
+      - { critere: "Q3c : valeur numérique $4\\,451{,}82$ euros à $0{,}01$ près", points: 2 }
+      - { critere: "Q4 : fonction Python correcte avec boucle for de $1$ à $n$", points: 2 }

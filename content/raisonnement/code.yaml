@@ -1,0 +1,122 @@
+code:
+  - id: py-sommes-usuelles
+    langage: python
+    titre: Vérifier des identités de sommes et une somme double
+    consigne: |
+      Complète les fonctions `somme_carres(n)` et `somme_double_triangle(n)` qui calculent respectivement
+      $$\sum_{k=1}^{n} k^2 \qquad \text{et} \qquad \sum_{1 \leqslant i \leqslant j \leqslant n} i$$
+      à l'aide de boucles `for` (sans utiliser les formules fermées). Le programme vérifie ensuite qu'elles coïncident avec $\dfrac{n(n+1)(2n+1)}{6}$ et $\dfrac{n(n+1)(n+2)}{6}$ pour tout $n$ de $1$ à $20$.
+    code: |
+      def somme_carres(n):
+          s = 0
+          # À COMPLÉTER : boucle for pour additionner k**2 de 1 à n
+          return s
+
+      def somme_double_triangle(n):
+          s = 0
+          # À COMPLÉTER : double boucle for pour 1 <= i <= j <= n
+          return s
+
+      for n in [1, 5, 10, 20]:
+          print("n =", n, "| carrés :", somme_carres(n), "| triangle :", somme_double_triangle(n))
+    solution: |
+      def somme_carres(n):
+          s = 0
+          for k in range(1, n + 1):
+              s = s + k ** 2
+          return s
+
+      def somme_double_triangle(n):
+          s = 0
+          for j in range(1, n + 1):
+              for i in range(1, j + 1):
+                  s = s + i
+          return s
+
+      for n in [1, 5, 10, 20]:
+          print("n =", n, "| carrés :", somme_carres(n), "| triangle :", somme_double_triangle(n))
+    test: |
+      for n in range(1, 21):
+          assert somme_carres(n) * 6 == n * (n + 1) * (2 * n + 1), "somme des carrés incorrecte"
+          assert somme_double_triangle(n) * 6 == n * (n + 1) * (n + 2), "somme double incorrecte"
+      assert somme_carres(10) == 385
+      assert somme_double_triangle(6) == 56
+
+  - id: py-rendements-flux
+    langage: python
+    titre: Produit de rendements et somme de flux actualisés
+    consigne: |
+      Complète deux fonctions financières :
+      1. `capital_final(C0, rendements)` qui calcule $C_n = C_0 \displaystyle\prod_{k=1}^{n} (1 + r_k)$ à partir d'une liste de rendements annuels ;
+      2. `valeur_actuelle_rente(C, r, n)` qui calcule $\displaystyle V_0 = \sum_{k=1}^{n} \frac{C}{(1 + r)^k}$ par une boucle `for`.
+
+      Le script trace ensuite la trajectoire du capital année par année.
+    code: |
+      import matplotlib.pyplot as plt
+
+      def capital_final(C0, rendements):
+          capital = C0
+          # À COMPLÉTER : multiplier capital par (1 + r) pour chaque rendement r
+          return capital
+
+      def valeur_actuelle_rente(C, r, n):
+          v = 0.0
+          # À COMPLÉTER : sommer C / (1 + r)**k pour k de 1 à n
+          return v
+
+      rendements = [0.10, -0.05, 0.08]
+      C_fin = capital_final(10000.0, rendements)
+      V0 = valeur_actuelle_rente(1000.0, 0.05, 4)
+      print("Capital final :", round(C_fin, 2), "€")
+      print("Valeur actuelle (4 ans, 5 %) :", round(V0, 2), "€")
+
+      # Trajectoire année par année
+      annees = [0]
+      valeurs = [10000.0]
+      for k in range(len(rendements)):
+          annees.append(k + 1)
+          valeurs.append(valeurs[k] * (1 + rendements[k]))
+
+      plt.plot(annees, valeurs, marker="o")
+      plt.xlabel("Année")
+      plt.ylabel("Capital (€)")
+      plt.title("Composition des rendements (+10 %, -5 %, +8 %)")
+      plt.show()
+    solution: |
+      import matplotlib.pyplot as plt
+
+      def capital_final(C0, rendements):
+          capital = C0
+          for r in rendements:
+              capital = capital * (1 + r)
+          return capital
+
+      def valeur_actuelle_rente(C, r, n):
+          v = 0.0
+          for k in range(1, n + 1):
+              v = v + C / ((1 + r) ** k)
+          return v
+
+      rendements = [0.10, -0.05, 0.08]
+      C_fin = capital_final(10000.0, rendements)
+      V0 = valeur_actuelle_rente(1000.0, 0.05, 4)
+      print("Capital final :", round(C_fin, 2), "€")
+      print("Valeur actuelle (4 ans, 5 %) :", round(V0, 2), "€")
+
+      annees = [0]
+      valeurs = [10000.0]
+      for k in range(len(rendements)):
+          annees.append(k + 1)
+          valeurs.append(valeurs[k] * (1 + rendements[k]))
+
+      plt.plot(annees, valeurs, marker="o")
+      plt.xlabel("Année")
+      plt.ylabel("Capital (€)")
+      plt.title("Composition des rendements (+10 %, -5 %, +8 %)")
+      plt.show()
+    test: |
+      assert abs(capital_final(10000.0, [0.20, -0.20]) - 9600.0) < 1e-9, "+20 % puis -20 % doit donner 9600"
+      assert abs(C_fin - 11286.0) < 1e-9, "le capital final sur (+10 %, -5 %, +8 %) vaut 11286"
+      formule_V0 = 1000.0 * (1 - (1.05 ** (-4))) / 0.05
+      assert abs(V0 - formule_V0) < 1e-9, "la somme directe doit égaler la formule fermée"
+      assert abs(valeur_actuelle_rente(1000.0, 0.04, 5) - 4451.822331016206) < 1e-6

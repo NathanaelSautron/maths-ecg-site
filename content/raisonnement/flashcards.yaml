@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-rais-negation-quant
+    type: methode
+    recto: "Comment nier une proposition quantifiée du type « $\\forall x \\in E,\\; \\exists y \\in F,\\; \\mathcal{P}(x, y)$ » ?"
+    verso: "On échange chaque $\\forall$ et $\\exists$ dans l'ordre, sans changer les ensembles, et on nie la propriété finale : « $\\exists x \\in E,\\; \\forall y \\in F,\\; \\text{non }\\mathcal{P}(x, y)$ »."
+  - id: fc-rais-implication
+    type: definition
+    recto: "Pour une implication $P \\implies Q$, quelles sont sa **réciproque**, sa **contraposée** et sa **négation** ?"
+    verso: "Réciproque : $Q \\implies P$. Contraposée : $(\\text{non } Q) \\implies (\\text{non } P)$ (équivalente à $P \\implies Q$). Négation : $P \\text{ et } (\\text{non } Q)$ (ce n'est pas une implication)."
+  - id: fc-rais-cn-cs
+    type: definition
+    recto: "Lorsque $P \\implies Q$ est vraie, laquelle est condition **suffisante** et laquelle est condition **nécessaire** ?"
+    verso: "$P$ est une condition **suffisante** (CS) pour $Q$ ; $Q$ est une condition **nécessaire** (CN) pour $P$."
+  - id: fc-rais-recurrence
+    type: hypotheses
+    recto: "Quelles sont les étapes obligatoires d'une démonstration par récurrence pour $\\forall n \\geqslant n_0,\\; \\mathcal{P}(n)$ ?"
+    verso: "1) Énoncer $\\mathcal{P}(n)$. 2) Initialisation : vérifier $\\mathcal{P}(n_0)$. 3) Hérédité : fixer $n \\geqslant n_0$, supposer $\\mathcal{P}(n)$ et prouver $\\mathcal{P}(n+1)$. 4) Conclusion par principe de récurrence."
+  - id: fc-rais-sommes-usuelles
+    type: formule
+    recto: "Formules de $\\displaystyle\\sum_{k=1}^{n} k$, $\\displaystyle\\sum_{k=1}^{n} k^2$ et $\\displaystyle\\sum_{k=0}^{n} q^k$ ?"
+    verso: "$\\displaystyle\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$, $\\displaystyle\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}$, et pour $q \\neq 1$ : $\\displaystyle\\sum_{k=0}^{n} q^k = \\frac{1 - q^{n+1}}{1 - q}$ (vaut $n+1$ si $q = 1$)."
+  - id: fc-rais-nombre-termes
+    type: formule
+    recto: "Combien y a-t-il de termes dans $\\displaystyle\\sum_{k=p}^{n} u_k$ ($p \\leqslant n$) ? Que vaut $\\displaystyle\\prod_{k=p}^{n} (\\lambda u_k)$ ?"
+    verso: "Il y a $n - p + 1$ termes. Et $\\displaystyle\\prod_{k=p}^{n} (\\lambda u_k) = \\lambda^{n - p + 1} \\prod_{k=p}^{n} u_k$."
+  - id: fc-rais-telescopage
+    type: formule
+    recto: "Formules de télescopage pour une somme et pour un produit (avec $a_k \\neq 0$)."
+    verso: "$\\displaystyle\\sum_{k=p}^{n} (a_{k+1} - a_k) = a_{n+1} - a_p$ et $\\displaystyle\\prod_{k=p}^{n} \\frac{a_{k+1}}{a_k} = \\frac{a_{n+1}}{a_p}$."
+  - id: fc-rais-demorgan
+    type: formule
+    recto: "Lois de De Morgan pour deux parties $A$ et $B$ d'un ensemble $E$."
+    verso: "$\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$ et $\\overline{A \\cap B} = \\overline{A} \\cup \\overline{B}$."
+  - id: fc-rais-inj-surj-bij
+    type: definition
+    recto: "Définitions d'une application $f : E \\to F$ **injective**, **surjective**, **bijective**."
+    verso: "Injective : $\\forall x, x' \\in E,\\; f(x) = f(x') \\implies x = x'$ (au plus un antécédent). Surjective : $\\forall y \\in F,\\; \\exists x \\in E,\\; f(x) = y$ (au moins un). Bijective : $\\forall y \\in F,\\; \\exists!\\, x \\in E,\\; f(x) = y$."
+  - id: fc-rais-composee-inv
+    type: formule
+    recto: "Si $f : E \\to F$ et $g : F \\to G$ sont bijectives, que vaut $(g \\circ f)^{-1}$ ?"
+    verso: "$g \\circ f$ est bijective et $(g \\circ f)^{-1} = f^{-1} \\circ g^{-1}$ (l'ordre s'inverse)."

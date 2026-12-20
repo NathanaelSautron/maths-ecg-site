@@ -1,0 +1,157 @@
+entree:
+  - id: e-negation
+    type: qcm
+    enonce: "Quelle est la négation de « $\\forall x \\in [0, 1],\\; f(x) > 0$ » ?"
+    choix:
+      - "« $\\exists x \\in [0, 1],\\; f(x) \\leqslant 0$ »"
+      - "« $\\forall x \\in [0, 1],\\; f(x) \\leqslant 0$ »"
+      - "« $\\exists x \\in [0, 1],\\; f(x) < 0$ »"
+      - "« $\\exists x \\notin [0, 1],\\; f(x) \\leqslant 0$ »"
+    reponses: [0]
+    explication: "On change $\\forall$ en $\\exists$, on conserve le domaine $x \\in [0, 1]$ et on nie $f(x) > 0$ en $f(x) \\leqslant 0$."
+    etape: logique-quantificateurs
+  - id: e-contraposee
+    type: qcm
+    enonce: "Quelle est la contraposée de « si $n$ est divisible par $6$, alors $n$ est pair » ?"
+    choix:
+      - "Si $n$ est impair, alors $n$ n'est pas divisible par $6$."
+      - "Si $n$ est pair, alors $n$ est divisible par $6$."
+      - "Si $n$ n'est pas divisible par $6$, alors $n$ est impair."
+      - "$n$ est divisible par $6$ et $n$ est impair."
+    reponses: [0]
+    explication: "La contraposée de $P \\implies Q$ est $(\\text{non } Q) \\implies (\\text{non } P)$ : « si $n$ est impair, alors $n$ n'est pas divisible par $6$ »."
+    etape: implication-raisonnements
+  - id: e-somme-k
+    type: numerique
+    enonce: "Que vaut $\\displaystyle\\sum_{k=1}^{20} k$ ?"
+    reponse: 210
+    tolerance: 0
+    explication: "$\\sum_{k=1}^{20} k = \\frac{20 \\times 21}{2} = 210$."
+    etape: sommes-produits
+  - id: e-demorgan
+    type: vraifaux
+    enonce: "Pour toutes parties $A$ et $B$ d'un ensemble $E$, on a $\\overline{A \\cup B} = \\overline{A} \\cup \\overline{B}$."
+    reponse: false
+    explication: "D'après la loi de De Morgan, $\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$ : la réunion devient une intersection."
+    etape: ensembles
+  - id: e-bijection
+    type: vraifaux
+    enonce: "L'application $f : \\R \\to \\R,\\; x \\mapsto x^2$ est bijective."
+    reponse: false
+    explication: "$f$ n'est ni injective ($f(-1) = f(1) = 1$) ni surjective ($-1$ n'a pas d'antécédent réel)."
+    etape: applications
+
+sortie:
+  - id: s-quant-ordre
+    type: vraifaux
+    enonce: "La proposition « $\\exists M \\in \\R,\\; \\forall x \\in \\R,\\; x \\leqslant M$ » est vraie."
+    reponse: false
+    explication: "Aucun réel $M$ fixé à l'avance ne majore tous les réels : pour $x = M + 1$, on a $x > M$. En revanche, « $\\forall x \\in \\R,\\; \\exists M \\in \\R,\\; x \\leqslant M$ » est vraie."
+    etape: logique-quantificateurs
+  - id: s-neg-double
+    type: qcm
+    enonce: "Quelle est la négation de « $\\exists a \\in \\R,\\; \\forall b \\in \\R,\\; a + b = 0$ » ?"
+    choix:
+      - "« $\\forall a \\in \\R,\\; \\exists b \\in \\R,\\; a + b \\neq 0$ »"
+      - "« $\\forall a \\in \\R,\\; \\forall b \\in \\R,\\; a + b \\neq 0$ »"
+      - "« $\\exists a \\in \\R,\\; \\forall b \\in \\R,\\; a + b \\neq 0$ »"
+      - "« $\\exists b \\in \\R,\\; \\forall a \\in \\R,\\; a + b \\neq 0$ »"
+    reponses: [0]
+    explication: "$\\exists a$ devient $\\forall a$, $\\forall b$ devient $\\exists b$, et $a + b = 0$ devient $a + b \\neq 0$."
+    etape: logique-quantificateurs
+  - id: s-cn-cs
+    type: qcm
+    enonce: "Pour un réel $x$, la condition « $x = 2$ » est, par rapport à « $x^2 = 4$ », une condition :"
+    choix:
+      - "suffisante mais non nécessaire"
+      - "nécessaire mais non suffisante"
+      - "nécessaire et suffisante"
+      - "ni nécessaire ni suffisante"
+    reponses: [0]
+    explication: "$x = 2 \\implies x^2 = 4$ est vraie (donc condition suffisante), mais la réciproque est fausse ($x = -2$ vérifie $x^2 = 4$ sans valoir $2$, donc condition non nécessaire)."
+    etape: implication-raisonnements
+  - id: s-contre-ex
+    type: vraifaux
+    enonce: "Pour démontrer que la proposition « tout nombre premier est impair » est fausse, il suffit d'exhiber l'entier $2$."
+    reponse: true
+    explication: "$2$ est premier et pair : un seul contre-exemple suffit pour réfuter une proposition universelle."
+    etape: implication-raisonnements
+  - id: s-rec-etapes
+    type: qcm
+    enonce: "Pour démontrer « $\\forall n \\geqslant 1,\\; \\mathcal{P}(n)$ » par récurrence simple, quelles affirmations sont exactes ? (plusieurs réponses possibles)"
+    choix:
+      - "Il faut vérifier $\\mathcal{P}(1)$ lors de l'initialisation."
+      - "Dans l'hérédité, on fixe $n \\geqslant 1$, on suppose $\\mathcal{P}(n)$ vraie et on démontre $\\mathcal{P}(n+1)$."
+      - "Dans l'hérédité, on suppose $\\mathcal{P}(n)$ vraie pour tout $n \\geqslant 1$."
+      - "Vérifier $\\mathcal{P}(1)$, $\\mathcal{P}(2)$ et $\\mathcal{P}(3)$ suffit si la formule semble régulière."
+    reponses: [0, 1]
+    explication: "Initialisation à $n_0 = 1$ et hérédité à $n$ fixé sont toutes deux indispensables. Supposer $\\mathcal{P}(n)$ pour tout $n$ est circulaire, et des vérifications finies ne prouvent jamais une propriété universelle."
+    etape: recurrence
+  - id: s-rec-rang
+    type: numerique
+    enonce: "Quel est le plus petit entier $n_0 \\geqslant 2$ tel que l'inégalité $2^n > n^2$ soit vraie pour tout entier $n \\geqslant n_0$ ?"
+    reponse: 5
+    tolerance: 0
+    explication: "Pour $n = 2$ ($4 > 4$), $n = 3$ ($8 > 9$) et $n = 4$ ($16 > 16$), l'inégalité échoue. À partir de $n_0 = 5$, $2^5 = 32 > 25 = 5^2$, et l'hérédité fonctionne car $2n^2 > (n+1)^2 \\iff (n-1)^2 > 2$, vraie dès $n \\geqslant 3$."
+    etape: recurrence
+  - id: s-somme-const
+    type: numerique
+    enonce: "Que vaut $\\displaystyle\\sum_{k=3}^{10} 5$ ?"
+    reponse: 40
+    tolerance: 0
+    explication: "Il y a $10 - 3 + 1 = 8$ termes égaux à $5$, donc la somme vaut $8 \\times 5 = 40$."
+    etape: sommes-produits
+  - id: s-somme-carres
+    type: numerique
+    enonce: "Que vaut $\\displaystyle\\sum_{k=1}^{6} k^2$ ?"
+    reponse: 91
+    tolerance: 0
+    explication: "$\\sum_{k=1}^{6} k^2 = \\frac{6 \\times 7 \\times 13}{6} = 91$."
+    etape: sommes-produits
+  - id: s-somme-double
+    type: numerique
+    enonce: "Que vaut $\\displaystyle\\sum_{i=1}^{3} \\sum_{j=1}^{4} (i + j)$ ?"
+    reponse: 54
+    tolerance: 0
+    explication: "$\\sum_{i=1}^{3} \\big(4i + (1+2+3+4)\\big) = \\sum_{i=1}^{3} (4i + 10) = 4 \\times 6 + 3 \\times 10 = 24 + 30 = 54$."
+    etape: sommes-produits
+  - id: s-ensembles-op
+    type: qcm
+    enonce: "Soient $A, B, C$ trois parties d'un ensemble $E$. Quelles égalités sont toujours vraies ? (plusieurs réponses possibles)"
+    choix:
+      - "$\\overline{A \\cap B} = \\overline{A} \\cup \\overline{B}$"
+      - "$A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$"
+      - "$\\overline{A \\cup B} = \\overline{A} \\cup \\overline{B}$"
+      - "$A \\cup (B \\cap C) = (A \\cup B) \\cap C$"
+    reponses: [0, 1]
+    explication: "Le choix 1 est la seconde loi de De Morgan et le choix 2 est la distributivité de $\\cap$ sur $\\cup$. Le choix 3 oublie d'inverser $\\cup$ en $\\cap$, et le choix 4 oublie $A$ dans le second facteur ($(A \\cup B) \\cap (A \\cup C)$)."
+    etape: ensembles
+  - id: s-produit-cart
+    type: numerique
+    enonce: "Si un ensemble fini $A$ contient $3$ éléments et un ensemble fini $B$ contient $5$ éléments, combien d'éléments contient le produit cartésien $A \\times B$ ?"
+    reponse: 15
+    tolerance: 0
+    explication: "Un couple $(a, b) \\in A \\times B$ se choisit de $3 \\times 5 = 15$ façons."
+    etape: ensembles
+  - id: s-inj-surj
+    type: qcm
+    enonce: "Soit $f : \\R \\to \\R_+$ définie par $f(x) = x^2$. Quelle affirmation décrit exactement $f$ ?"
+    choix:
+      - "$f$ est surjective mais non injective."
+      - "$f$ est injective mais non surjective."
+      - "$f$ est bijective."
+      - "$f$ n'est ni injective ni surjective."
+    reponses: [0]
+    explication: "Tout $y \\in \\R_+$ admet au moins un antécédent ($\\sqrt{y}$), donc $f$ est surjective. Mais $f(-1) = f(1) = 1$, donc $f$ n'est pas injective."
+    etape: applications
+  - id: s-composee-inv
+    type: qcm
+    enonce: "Soient $f : E \\to F$ et $g : F \\to G$ deux applications bijectives. Quelle est la réciproque de $g \\circ f$ ?"
+    choix:
+      - "$f^{-1} \\circ g^{-1}$"
+      - "$g^{-1} \\circ f^{-1}$"
+      - "$f \\circ g^{-1}$"
+      - "$g \\circ f^{-1}$"
+    reponses: [0]
+    explication: "On vérifie $(f^{-1} \\circ g^{-1}) \\circ (g \\circ f) = f^{-1} \\circ \\mathrm{id}_F \\circ f = \\mathrm{id}_E$ et $(g \\circ f) \\circ (f^{-1} \\circ g^{-1}) = \\mathrm{id}_G$."
+    etape: applications

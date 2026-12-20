@@ -1,0 +1,272 @@
+etapes:
+  - id: logique-quantificateurs
+    titre: Connecteurs logiques, quantificateurs et négation
+    intuition: |
+      Un énoncé mathématique est un contrat sans ambiguïté : « pour tout » exige que la propriété tienne dans **tous** les cas, tandis que « il existe » se contente d'**au moins un** témoin. L'ordre de ces deux mots change complètement le sens d'une phrase.
+    exemple: |
+      Considère les deux propositions suivantes :
+
+      - $P_1$ : « $\forall x \in \R,\; \exists y \in \R,\; y > x$ ». Elle est **vraie** : pour chaque réel $x$ fixé, on peut choisir $y = x + 1$ (qui dépend de $x$).
+      - $P_2$ : « $\exists y \in \R,\; \forall x \in \R,\; y > x$ ». Elle est **fausse** : aucun réel $y$ fixé à l'avance n'est strictement supérieur à tous les réels (en prenant $x = y$, on a $y \leqslant x$).
+
+      La négation de $Q$ : « $\forall n \in \N,\; n^2 > n$ » est « $\exists n \in \N,\; n^2 \leqslant n$ ». Cette négation est vraie (témoin $n = 0$ ou $n = 1$), donc $Q$ est fausse.
+    enonce: |
+      Soient $P$ et $Q$ deux propositions.
+
+      - **Connecteurs** : « $P$ et $Q$ » est vraie si et seulement si $P$ et $Q$ sont toutes deux vraies. « $P$ ou $Q$ » (ou **inclusif**) est vraie si et seulement si au moins l'une des deux est vraie.
+      - **Négation des connecteurs** (lois de De Morgan logiques) :
+        - $\text{non}(P \text{ et } Q) \iff (\text{non } P) \text{ ou } (\text{non } Q)$ ;
+        - $\text{non}(P \text{ ou } Q) \iff (\text{non } P) \text{ et } (\text{non } Q)$.
+      - **Quantificateurs** sur un ensemble $E$ pour une propriété $\mathcal{P}(x)$ :
+        - quantificateur universel $\forall$ : « $\forall x \in E,\; \mathcal{P}(x)$ » signifie que tout élément de $E$ vérifie $\mathcal{P}(x)$ ;
+        - quantificateur existentiel $\exists$ : « $\exists x \in E,\; \mathcal{P}(x)$ » signifie qu'au moins un élément de $E$ vérifie $\mathcal{P}(x)$ (on note $\exists!\, x \in E$ pour l'existence et l'unicité).
+      - **Négation des quantificateurs** :
+        $$\text{non}\big(\forall x \in E,\; \mathcal{P}(x)\big) \iff \big(\exists x \in E,\; \text{non }\mathcal{P}(x)\big),$$
+        $$\text{non}\big(\exists x \in E,\; \mathcal{P}(x)\big) \iff \big(\forall x \in E,\; \text{non }\mathcal{P}(x)\big).$$
+    piege: |
+      Deux pièges fréquents en copie :
+
+      1. **N'emploie jamais $\forall$ et $\exists$ comme abréviations** au milieu d'une phrase en français (on n'écrit pas « $\forall$ $x$ positif, la fonction est croissante » mais « Pour tout $x > 0$, la fonction est croissante »). Les quantificateurs s'utilisent uniquement dans une formule mathématique complète.
+      2. Ne permute jamais deux quantificateurs de natures différentes ($\forall$ et $\exists$) : l'élément introduit après un $\forall x$ peut dépendre de $x$, celui introduit avant ne le peut pas.
+    question:
+      id: q-logique-quant
+      type: qcm
+      enonce: "Quelle est la négation de la proposition « $\\forall x \\in \\R,\\; \\exists n \\in \\N,\\; x < n$ » ?"
+      choix:
+        - "« $\\exists x \\in \\R,\\; \\forall n \\in \\N,\\; x \\geqslant n$ »"
+        - "« $\\exists x \\in \\R,\\; \\forall n \\in \\N,\\; x > n$ »"
+        - "« $\\forall x \\in \\R,\\; \\exists n \\in \\N,\\; x \\geqslant n$ »"
+        - "« $\\exists x \\in \\R,\\; \\exists n \\in \\N,\\; x \\geqslant n$ »"
+      reponses: [0]
+      explication: "On remplace chaque $\\forall$ par $\\exists$, chaque $\\exists$ par $\\forall$, puis on nie la propriété finale : la négation de $x < n$ est $x \\geqslant n$ (et non $x > n$)."
+
+  - id: implication-raisonnements
+    titre: Implication, contraposée et modes de raisonnement
+    intuition: |
+      Une implication « $P \implies Q$ » promet une seule chose : si $P$ est vraie, alors $Q$ l'est aussi. Elle ne dit rien quand $P$ est fausse, et ne dit pas si $Q$ entraîne $P$. Savoir retourner une implication (contraposée) ou la nier (contre-exemple, absurde) débloque la moitié des démonstrations de prépa.
+    exemple: |
+      Soit $x \in \R$. Considère l'implication $(I)$ : « $x \geqslant 3 \implies x^2 \geqslant 9$ ».
+
+      - **Directe** : $(I)$ est vraie (la fonction carré est croissante sur $\R_+$).
+      - **Réciproque** : « $x^2 \geqslant 9 \implies x \geqslant 3$ » est **fausse**, par le **contre-exemple** $x = -4$ : $(-4)^2 = 16 \geqslant 9$ mais $-4 < 3$.
+      - **Contraposée** : « $x^2 < 9 \implies x < 3$ » est **vraie**, car elle est logiquement équivalente à $(I)$.
+
+      **Exemple de contraposée** : montrons que pour $n \in \N$, « $n^2$ pair $\implies n$ pair ». La contraposée est « $n$ impair $\implies n^2$ impair ». Si $n = 2k + 1$ ($k \in \N$), alors $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$, qui est impair. La contraposée est vraie, donc l'implication directe l'est aussi.
+    enonce: |
+      Soient $P$ et $Q$ deux propositions.
+
+      - **Implication** $P \implies Q$ : fausse uniquement lorsque $P$ est vraie et $Q$ est fausse. Sa **négation** est « $P$ et $(\text{non } Q)$ ».
+      - **Condition nécessaire / suffisante** : lorsque $P \implies Q$ est vraie, on dit que $P$ est une **condition suffisante** (CS) pour $Q$, et que $Q$ est une **condition nécessaire** (CN) pour $P$.
+      - **Équivalence** $P \iff Q$ : signifie $(P \implies Q)$ et $(Q \implies P)$ (condition nécessaire et suffisante).
+      - **Réciproque** de $P \implies Q$ : c'est $Q \implies P$ (en général de valeur de vérité indépendante de $P \implies Q$).
+      - **Contraposée** de $P \implies Q$ : c'est $(\text{non } Q) \implies (\text{non } P)$. Elle est **logiquement équivalente** à $P \implies Q$.
+      - **Quatre modes de raisonnement usuels** :
+        1. **Contre-exemple** : pour réfuter « $\forall x \in E,\; \mathcal{P}(x)$ », exhiber un seul $x_0 \in E$ tel que $\mathcal{P}(x_0)$ soit fausse.
+        2. **Disjonction des cas** : couvrir toutes les situations possibles (ex. $n$ pair / $n$ impair, ou $x \geqslant 0$ / $x < 0$) et conclure dans chaque cas.
+        3. **Contraposée** : pour prouver $P \implies Q$, supposer $(\text{non } Q)$ et démontrer $(\text{non } P)$.
+        4. **Absurde** : pour prouver $R$, supposer $(\text{non } R)$ et en déduire une contradiction.
+    piege: |
+      Confondre la **négation** d'une implication avec sa **contraposée** ou sa **réciproque**. La négation de « $P \implies Q$ » n'est **pas** une implication : c'est « $P$ et $(\text{non } Q)$ ». De même, dans une démonstration par l'absurde de $P \implies Q$, on suppose $P$ vraie **et** $Q$ fausse pour aboutir à une contradiction.
+    question:
+      id: q-implication
+      type: qcm
+      enonce: "On suppose vraie l'implication $(I)$ : « si un portefeuille est sans risque, alors son rendement vaut le taux sans risque $r_f$ ». Quelles affirmations traduisent correctement $(I)$ ou lui sont équivalentes ? (plusieurs réponses possibles)"
+      choix:
+        - "Avoir un rendement égal à $r_f$ est une condition nécessaire pour être sans risque."
+        - "Avoir un rendement égal à $r_f$ est une condition suffisante pour être sans risque."
+        - "Si le rendement d'un portefeuille diffère de $r_f$, alors ce portefeuille n'est pas sans risque."
+        - "Si un portefeuille n'est pas sans risque, alors son rendement diffère de $r_f$."
+      reponses: [0, 2]
+      explication: "Dans $P \\implies Q$, $Q$ est une condition nécessaire pour $P$ (choix 1) et la contraposée $(\\text{non } Q) \\implies (\\text{non } P)$ est équivalente à $(I)$ (choix 3). Les choix 2 et 4 correspondent à la réciproque, qui peut être fausse (un portefeuille risqué peut avoir un rendement moyen égal à $r_f$)."
+
+  - id: recurrence
+    titre: Raisonnement par récurrence
+    intuition: |
+      Prouver une propriété pour tous les entiers $n \geqslant n_0$, c'est comme faire tomber une file infinie de dominos : il faut pousser le **premier domino** (initialisation) et s'assurer que **chaque domino fait tomber le suivant** (hérédité).
+    exemple: |
+      Montrons que pour tout $n \in \N^*$, $\displaystyle \sum_{k=1}^{n} (2k - 1) = n^2$.
+
+      Pour $n \in \N^*$, notons $\mathcal{P}(n)$ la propriété : « $\displaystyle\sum_{k=1}^{n} (2k - 1) = n^2$ ».
+
+      - **Initialisation** ($n = 1$) : $\sum_{k=1}^{1} (2k - 1) = 1$ et $1^2 = 1$, donc $\mathcal{P}(1)$ est vraie.
+      - **Hérédité** : soit $n \in \N^*$ fixé tel que $\mathcal{P}(n)$ soit vraie. Alors :
+        $$\sum_{k=1}^{n+1} (2k - 1) = \left(\sum_{k=1}^{n} (2k - 1)\right) + \big(2(n+1) - 1\big) = n^2 + 2n + 1 = (n+1)^2.$$
+        Ainsi $\mathcal{P}(n+1)$ est vraie.
+      - **Conclusion** : par principe de récurrence, $\mathcal{P}(n)$ est vraie pour tout $n \in \N^*$.
+
+      Vérification pour $n = 4$ : $1 + 3 + 5 + 7 = 16 = 4^2$.
+    enonce: |
+      **Principe de récurrence** (admis). Soit $n_0 \in \N$ et, pour tout entier $n \geqslant n_0$, une proposition $\mathcal{P}(n)$ dépendant de $n$. Si :
+
+      1. **Initialisation** : $\mathcal{P}(n_0)$ est vraie ;
+      2. **Hérédité** : pour tout entier $n \geqslant n_0$, $\mathcal{P}(n) \implies \mathcal{P}(n+1)$ ;
+
+      alors pour tout entier $n \geqslant n_0$, $\mathcal{P}(n)$ est vraie.
+
+      Une rédaction complète en copie comporte toujours quatre temps : **énoncé explicite de $\mathcal{P}(n)$**, **initialisation**, **hérédité** (en fixant un entier $n \geqslant n_0$) et **conclusion**.
+    piege: |
+      Deux erreurs classiques coûtent l'intégralité des points :
+
+      1. Écrire dans l'hérédité « supposons $\mathcal{P}(n)$ vraie **pour tout $n$** » : ce serait supposer ce qu'on veut démontrer ! On écrit : « Soit $n \geqslant n_0$ fixé. Supposons $\mathcal{P}(n)$ vraie… ».
+      2. Oublier l'initialisation : une propriété fausse pour tout $n$ peut très bien être héréditaire (par exemple « $10^n + 1$ est multiple de $9$ », qui se transmet de $n$ à $n+1$ mais échoue dès $n = 0$).
+    question:
+      id: q-recurrence
+      type: vraifaux
+      enonce: "Pour tout $n \\in \\N$, on note $\\mathcal{P}(n)$ : « $4^n + 1$ est un multiple de $3$ ». Cette propriété est héréditaire, donc elle est vraie pour tout $n \\in \\N$."
+      reponse: false
+      explication: "L'hérédité est bien vraie car $4^{n+1} + 1 = 4(4^n + 1) - 3$, donc si $3$ divise $4^n + 1$, alors $3$ divise $4^{n+1} + 1$. Mais l'initialisation échoue ($4^0 + 1 = 2$ n'est pas multiple de $3$), donc $\\mathcal{P}(n)$ est en fait fausse pour tout $n$."
+
+  - id: sommes-produits
+    titre: "Sommes $\\sum$, produits $\\prod$, télescopage et sommes doubles"
+    intuition: |
+      Les symboles $\sum$ et $\prod$ compactent une addition ou une multiplication de nombreux termes. Comme un compteur de boucle `for`, l'indice est une variable **muette** : on peut le renommer ou le décaler pour faire apparaître des annulations en cascade (télescopage) ou des formules connues.
+    exemple: |
+      - **Sommes usuelles** : $\displaystyle\sum_{k=1}^{10} k = \frac{10 \times 11}{2} = 55$ et $\displaystyle\sum_{k=1}^{10} k^2 = \frac{10 \times 11 \times 21}{6} = 385$.
+      - **Télescopage** : $\displaystyle\sum_{k=1}^{5} \left(\frac{1}{k} - \frac{1}{k+1}\right) = \left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \dots + \left(\frac{1}{5} - \frac{1}{6}\right) = 1 - \frac{1}{6} = \frac{5}{6}$.
+      - **Produit de facteurs de capitalisation** : pour trois rendements annuels $+10\,\%$, $-5\,\%$ et $+8\,\%$, le facteur cumulé est
+        $$\prod_{k=1}^{3} (1 + r_k) = 1{,}1 \times 0{,}95 \times 1{,}08 = 1{,}1286.$$
+      - **Somme double rectangulaire** :
+        $$\sum_{(i,j) \in \llbracket 1, 2 \rrbracket \times \llbracket 1, 3 \rrbracket} i \cdot j = \left(\sum_{i=1}^{2} i\right)\left(\sum_{j=1}^{3} j\right) = (1 + 2)(1 + 2 + 3) = 3 \times 6 = 18.$$
+    enonce: |
+      Soient $p, n \in \N$ avec $p \leqslant n$, $(u_k)$ et $(v_k)$ des familles de réels, $\lambda \in \R$.
+
+      - **Notations** : $\displaystyle\sum_{k=p}^{n} u_k = u_p + \dots + u_n$ et $\displaystyle\prod_{k=p}^{n} u_k = u_p \times \dots \times u_n$ comportent **$n - p + 1$ termes** (en particulier $\displaystyle\sum_{k=p}^{n} 1 = n - p + 1$). Plus généralement, pour un sous-ensemble fini $A$ de $\N$ ou $\N^2$, $\displaystyle\sum_{\alpha \in A} u_\alpha$ somme $u_\alpha$ sur tous les indices $\alpha$ de $A$.
+      - **Linéarité** : $\displaystyle\sum_{k=p}^{n} (\lambda u_k + v_k) = \lambda \sum_{k=p}^{n} u_k + \sum_{k=p}^{n} v_k$. Pour un produit : $\displaystyle\prod_{k=p}^{n} (\lambda u_k) = \lambda^{n-p+1} \prod_{k=p}^{n} u_k$.
+      - **Formules usuelles** (démontrées par récurrence pour $n \in \N^*$, et pour $q \neq 1$ dans la somme géométrique) :
+        $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}, \qquad \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}, \qquad \sum_{k=0}^{n} q^k = \frac{1 - q^{n+1}}{1 - q}.$$
+      - **Changement d'indice** : par translation ($j = k + a$) ou renversement ($j = n - k$), on ajuste **à la fois** les bornes et l'expression sommée.
+      - **Télescopage** : $\displaystyle\sum_{k=p}^{n} (a_{k+1} - a_k) = a_{n+1} - a_p$ et, si les $a_k$ sont non nuls, $\displaystyle\prod_{k=p}^{n} \frac{a_{k+1}}{a_k} = \frac{a_{n+1}}{a_p}$.
+      - **Sommes doubles finies** :
+        - rectangle : $\displaystyle\sum_{i=1}^{n}\sum_{j=1}^{m} u_{i,j} = \sum_{j=1}^{m}\sum_{i=1}^{n} u_{i,j}$ (et si $u_{i,j} = a_i b_j$, cela se factorise en $\big(\sum_{i=1}^n a_i\big)\big(\sum_{j=1}^m b_j\big)$) ;
+        - triangle : $\displaystyle\sum_{1 \leqslant i \leqslant j \leqslant n} u_{i,j} = \sum_{j=1}^{n}\left(\sum_{i=1}^{j} u_{i,j}\right) = \sum_{i=1}^{n}\left(\sum_{j=i}^{n} u_{i,j}\right)$.
+    piege: |
+      Trois fautes très fréquentes :
+
+      1. Compter $n - p$ termes au lieu de **$n - p + 1$** : $\sum_{k=0}^{n} 1 = n + 1$, et non $n$.
+      2. Sortir une constante d'un produit sans l'élever à la puissance du nombre de termes : $\prod_{k=1}^{n} (2 u_k) = 2^n \prod_{k=1}^{n} u_k$, jamais $2 \prod_{k=1}^{n} u_k$.
+      3. Utiliser la formule géométrique $\frac{1 - q^{n+1}}{1 - q}$ sans vérifier $q \neq 1$ (pour $q = 1$, la somme vaut $n + 1$).
+    question:
+      id: q-sommes
+      type: numerique
+      enonce: "Calcule $\\displaystyle\\sum_{k=0}^{5} (2k + 1)$."
+      reponse: 36
+      tolerance: 0
+      explication: "La somme commence à $k = 0$ (il y a $6$ termes) : $2 \\sum_{k=0}^{5} k + \\sum_{k=0}^{5} 1 = 2 \\times \\frac{5 \\times 6}{2} + 6 = 30 + 6 = 36$ (somme des 6 premiers impairs : $6^2 = 36$)."
+    viz: sommes-recurrence
+
+  - id: ensembles
+    titre: "Ensembles, parties $\\mathcal{P}(E)$, opérations et produit cartésien"
+    intuition: |
+      Les opérations sur les ensembles sont le miroir exact des connecteurs logiques : la réunion correspond au « ou », l'intersection au « et », le complémentaire à la négation. Quant au produit cartésien $\R^n$, c'est simplement l'espace des listes ordonnées de $n$ réels, comme les pondérations d'un portefeuille de $n$ actifs.
+    exemple: |
+      Soit $E = \{1, 2, 3\}$. L'ensemble de ses parties $\mathcal{P}(E)$ contient $2^3 = 8$ éléments :
+      $$\mathcal{P}(E) = \big\{\emptyset,\, \{1\},\, \{2\},\, \{3\},\, \{1,2\},\, \{1,3\},\, \{2,3\},\, \{1,2,3\}\big\}.$$
+      Avec $A = \{1, 2\}$ et $B = \{2, 3\}$ :
+      - $A \cup B = \{1, 2, 3\}$, $A \cap B = \{2\}$, $\overline{A} = \{3\}$, $\overline{B} = \{1\}$ ;
+      - lois de De Morgan : $\overline{A \cup B} = \emptyset = \overline{A} \cap \overline{B}$ et $\overline{A \cap B} = \{1, 3\} = \overline{A} \cup \overline{B}$.
+
+      Le produit cartésien $\{a, b\} \times \{1, 2, 3\}$ contient $2 \times 3 = 6$ couples : $(a,1), (a,2), (a,3), (b,1), (b,2), (b,3)$.
+    enonce: |
+      Soit $E$ un ensemble et $A, B, C$ des parties (sous-ensembles) de $E$.
+
+      - **Appartenance et inclusion** : $x \in E$ signifie que $x$ est un élément de $E$. $A \subset B$ signifie $\forall x \in E,\; (x \in A \implies x \in B)$. Deux ensembles sont égaux ($A = B$) si et seulement si $A \subset B$ et $B \subset A$ (double inclusion).
+      - **Ensemble des parties** : $\mathcal{P}(E)$ est l'ensemble de tous les sous-ensembles de $E$ (il contient toujours $\emptyset$ et $E$). On a $A \in \mathcal{P}(E) \iff A \subset E$. Si $E$ est fini à $n$ éléments, $\mathcal{P}(E)$ possède $2^n$ éléments.
+      - **Opérations** (pour tout $x \in E$) :
+        - réunion : $x \in A \cup B \iff (x \in A \text{ ou } x \in B)$ ;
+        - intersection : $x \in A \cap B \iff (x \in A \text{ et } x \in B)$ ;
+        - complémentaire dans $E$ : $x \in \overline{A} \iff x \notin A$.
+      - **Propriétés** :
+        - distributivité : $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ et $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ ;
+        - **lois de De Morgan** : $\overline{A \cup B} = \overline{A} \cap \overline{B}$ et $\overline{A \cap B} = \overline{A} \cup \overline{B}$.
+      - **Produit cartésien** : $E \times F = \{(x, y) \mid x \in E \text{ et } y \in F\}$. Pour $n \in \N^*$, $\R^n = \{(x_1, \dots, x_n) \mid x_1, \dots, x_n \in \R\}$ est l'ensemble des $n$-uplets de réels (en particulier $\R^2$ est l'ensemble des couples de réels).
+    piege: |
+      Ne confonds jamais $\in$ (appartenance d'un élément) et $\subset$ (inclusion d'un sous-ensemble) : pour $E = \{1, 2, 3\}$, on écrit $1 \in E$ et $\{1\} \subset E$ (ou $\{1\} \in \mathcal{P}(E)$), mais **jamais** $1 \subset E$ ni $\{1\} \in E$. De même, dans un produit cartésien, l'ordre compte : $(1, 2) \neq (2, 1)$, contrairement aux ensembles $\{1, 2\} = \{2, 1\}$.
+    question:
+      id: q-ensembles
+      type: numerique
+      enonce: "Soit $E = \\{1, 2, 3, 4\\}$. Combien d'éléments possède l'ensemble $\\mathcal{P}(E)$ des parties de $E$ ?"
+      reponse: 16
+      tolerance: 0
+      explication: "Chaque élément de $E$ peut être inclus ou non dans une partie : il y a $2^4 = 16$ parties (en comptant $\\emptyset$ et $E$)."
+
+  - id: applications
+    titre: Applications, composition, injection, surjection, bijection
+    intuition: |
+      Une application $f : E \to F$ assigne à chaque élément de $E$ **exactement une** image dans $F$. Elle est *injective* si deux entrées distinctes ne se percutent jamais, *surjective* si toute cible de $F$ est atteinte, et *bijective* si l'on peut remonter sans ambiguïté de chaque cible à son unique origine.
+    exemple: |
+      Considère la fonction carré selon le choix de ses ensembles de départ et d'arrivée :
+
+      - $f_1 : \R \to \R,\; x \mapsto x^2$ n'est **ni injective** ($f_1(-2) = f_1(2) = 4$) **ni surjective** ($-1$ n'a aucun antécédent dans $\R$).
+      - $f_2 : \R \to \R_+,\; x \mapsto x^2$ est **surjective** mais non injective.
+      - $f_3 : \R_+ \to \R_+,\; x \mapsto x^2$ est **bijective**, de réciproque $f_3^{-1} : \R_+ \to \R_+,\; y \mapsto \sqrt{y}$.
+
+      **Composée de bijections** : avec $g : \R \to \R,\; x \mapsto 2x + 3$ (réciproque $g^{-1}(t) = \frac{t - 3}{2}$) et $h : \R \to \R_+^*,\; t \mapsto e^t$ (réciproque $h^{-1}(y) = \ln(y)$), la composée $(h \circ g)(x) = e^{2x+3}$ est bijective de $\R$ dans $\R_+^*$, de réciproque
+      $$(h \circ g)^{-1}(y) = (g^{-1} \circ h^{-1})(y) = \frac{\ln(y) - 3}{2}.$$
+    enonce: |
+      Soient $E, F, G$ des ensembles et $f : E \to F$, $g : F \to G$ deux applications.
+
+      - **Composition** : $g \circ f : E \to G$ est définie pour tout $x \in E$ par $(g \circ f)(x) = g\big(f(x)\big)$. On note $\mathrm{id}_E : E \to E,\; x \mapsto x$ l'application identité.
+      - **Injection** : $f$ est **injective** si tout élément de $F$ possède **au plus un** antécédent dans $E$, c'est-à-dire :
+        $$\forall (x, x') \in E^2,\quad f(x) = f(x') \implies x = x'.$$
+      - **Surjection** : $f$ est **surjective** si tout élément de $F$ possède **au moins un** antécédent dans $E$, c'est-à-dire :
+        $$\forall y \in F,\; \exists x \in E,\quad f(x) = y.$$
+      - **Bijection et réciproque** : $f$ est **bijective** si elle est à la fois injective et surjective, c'est-à-dire :
+        $$\forall y \in F,\; \exists!\, x \in E,\quad f(x) = y.$$
+        Dans ce cas, il existe une unique application $f^{-1} : F \to E$, appelée **application réciproque** de $f$, telle que $f^{-1} \circ f = \mathrm{id}_E$ et $f \circ f^{-1} = \mathrm{id}_F$. Elle est elle-même bijective, avec $(f^{-1})^{-1} = f$.
+      - **Composée de deux bijections** : si $f : E \to F$ et $g : F \to G$ sont bijectives, alors $g \circ f : E \to G$ est bijective et sa réciproque vaut
+        $$(g \circ f)^{-1} = f^{-1} \circ g^{-1}.$$
+    piege: |
+      Deux pièges classiques :
+
+      1. L'ordre s'inverse dans la réciproque d'une composée : $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$ et non $g^{-1} \circ f^{-1}$ (comme pour enlever ses chaussures avant ses chaussettes).
+      2. Ne confonds pas la notation $f^{-1}(y)$ (application réciproque) avec $\dfrac{1}{f(y)}$ (inverse numérique). Par exemple, pour $f(x) = e^x$, $f^{-1}(y) = \ln(y) \neq e^{-y}$.
+    question:
+      id: q-applications
+      type: qcm
+      enonce: "Soient $f : \\R \\to \\R$ définie par $f(x) = 3x - 2$ et $g : \\R \\to \\R_+^*$ définie par $g(x) = e^x$. Pour tout $y \\in \\R_+^*$, que vaut $(g \\circ f)^{-1}(y)$ ?"
+      choix:
+        - "$\\dfrac{\\ln(y) + 2}{3}$"
+        - "$e^{(y + 2)/3}$"
+        - "$3\\ln(y) - 2$"
+        - "$\\ln\\left(\\dfrac{y + 2}{3}\\right)$"
+      reponses: [0]
+      explication: "$f$ est bijective de réciproque $f^{-1}(t) = \\frac{t + 2}{3}$ et $g$ est bijective de réciproque $g^{-1}(y) = \\ln(y)$. Donc $(g \\circ f)^{-1}(y) = (f^{-1} \\circ g^{-1})(y) = \\frac{\\ln(y) + 2}{3}$."
+
+methodes:
+  - id: m-negation
+    si: "On me demande de **nier un énoncé quantifié** ou de **réfuter une proposition universelle**."
+    alors: |
+      1. Je repère tous les quantificateurs (y compris implicites) et je les lis de gauche à droite.
+      2. Je remplace chaque $\forall$ par $\exists$, chaque $\exists$ par $\forall$, sans toucher aux ensembles de définition (ex. $x \in E$ reste $x \in E$).
+      3. Je nie la propriété finale : $<$ devient $\geqslant$, « et » devient « ou », « $P \implies Q$ » devient « $P$ et $(\text{non } Q)$ ».
+      4. Pour réfuter un énoncé commençant par $\forall$, j'exhibe **un seul contre-exemple** explicite et je vérifie numériquement qu'il contredit la conclusion.
+    exemple: |
+      Réfuter « pour tout $x \in \R$, $x^2 \geqslant x$ » : je choisis $x = \frac{1}{2} \in \R$. On a $x^2 = \frac{1}{4} < \frac{1}{2} = x$, ce qui suffit à conclure que l'énoncé est faux.
+  - id: m-implication
+    si: "On me demande de démontrer une **implication** $P \\implies Q$ ou une **équivalence** $P \\iff Q$."
+    alors: |
+      - **Voie directe** : je suppose $P$ vraie et j'en déduis $Q$.
+      - **Contraposée** (idéale quand $\text{non } Q$ est plus simple à manipuler que $P$, par exemple « impair » au lieu de « carré pair ») : je suppose $\text{non } Q$ et je montre $\text{non } P$.
+      - **Absurde** (idéale pour montrer une non-existence, une inégalité stricte ou une valeur interdite) : je suppose $P$ et $\text{non } Q$, et je cherche une contradiction.
+      - **Équivalence** : soit je procède par double implication ($P \implies Q$ puis $Q \implies P$), soit j'enchaîne des équivalences justifiées à chaque ligne.
+  - id: m-recurrence
+    si: "On me demande de montrer une propriété $\\mathcal{P}(n)$ **pour tout entier $n \\geqslant n_0$**."
+    alors: |
+      1. **Énoncé** : j'écris clairement « Pour tout entier $n \geqslant n_0$, notons $\mathcal{P}(n)$ la propriété : « … » ».
+      2. **Initialisation** : je vérifie séparément les deux membres pour $n = n_0$ (attention à ne pas démarrer à $0$ si l'énoncé commence à $1$ ou $2$).
+      3. **Hérédité** : j'écris « Soit $n \geqslant n_0$ fixé. Supposons $\mathcal{P}(n)$ vraie et montrons $\mathcal{P}(n+1)$ ». J'exprime l'objet au rang $n+1$ en faisant apparaître celui au rang $n$ (par exemple $\sum_{k=1}^{n+1} u_k = \sum_{k=1}^{n} u_k + u_{n+1}$), puis j'applique l'hypothèse de récurrence.
+      4. **Conclusion** : « Par principe de récurrence, $\mathcal{P}(n)$ est vraie pour tout entier $n \geqslant n_0$. »
+  - id: m-somme
+    si: "On me demande de **calculer une somme ou un produit fini**."
+    alors: |
+      1. **Linéarité** : je sépare les sommes et je sors les facteurs indépendants de l'indice muet (en comptant bien $n - p + 1$ termes pour une constante).
+      2. **Formules usuelles** : je reconnais $\sum k$, $\sum k^2$ ou $\sum q^k$ (en vérifiant $q \neq 1$).
+      3. **Télescopage** : pour une fraction rationnelle ou un logarithme, j'écris le terme général comme $a_{k+1} - a_k$ (ou $a_{k+1}/a_k$ pour un produit), puis j'effectue un changement d'indice pour simplifier.
+      4. **Somme double** : si le calcul direct bloque, j'inverse l'ordre des sommes en traduisant les inégalités ($1 \leqslant i \leqslant j \leqslant n$).
+      5. **Contrôle rapide** : je vérifie toujours ma formule finale pour $n = 1$ et $n = 2$ !
+  - id: m-bijection
+    si: "On me demande de montrer que $f : E \\to F$ est **injective, surjective ou bijective**."
+    alors: |
+      1. **Injection seule** : je fixe $x, x' \in E$ tels que $f(x) = f(x')$ et je montre que $x = x'$.
+      2. **Bijection (et réciproque)** : je fixe $y \in F$ quelconque et je résous l'équation $f(x) = y$ d'inconnue $x \in E$. Si j'obtiens une **unique** solution $x = g(y)$ appartenant bien à $E$, alors $f$ est bijective et $f^{-1} = g$ (je vérifie systématiquement que la valeur trouvée appartient à $E$ !).
+      3. **Non-injectivité / non-surjectivité** : un seul contre-exemple suffit (deux valeurs $x \neq x'$ de même image pour réfuter l'injectivité ; une cible $y \in F$ sans antécédent pour réfuter la surjectivité).

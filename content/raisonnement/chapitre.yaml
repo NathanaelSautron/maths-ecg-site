@@ -1,0 +1,43 @@
+id: raisonnement
+numero: 1
+titre: Raisonnement, ensembles, sommes, récurrence
+niveau: C
+heures: 1
+ect: vu
+prerequis: []
+programme:
+  annee: 1
+  semestres: [1]
+  rubriques:
+    - "Logique : connecteurs et/ou, quantificateurs ∀ et ∃, négation"
+    - "Implication, réciproque, contraposée, condition nécessaire et condition suffisante"
+    - "Modes de raisonnement : contre-exemple, disjonction des cas, absurde, récurrence"
+    - "Notations ∑ et ∏, formules des sommes des entiers et des carrés, télescopage, sommes doubles finies"
+    - "Ensembles, parties P(E), opérations (∪, ∩, complémentaire), lois de De Morgan, produit cartésien ℝⁿ"
+    - "Applications : composition, injection, surjection, bijection, application réciproque"
+manuel: []
+objectif:
+  savoirFaire:
+    - "Formuler précisément un énoncé quantifié et sa négation, distinguer implication, réciproque, contraposée, condition nécessaire et condition suffisante."
+    - "Choisir et rédiger proprement un mode de démonstration adapté : contre-exemple, disjonction des cas, contraposée, absurde ou récurrence."
+    - "Calculer une somme ou un produit fini par linéarité, formules usuelles, changement d'indice, télescopage ou inversion d'une somme double."
+    - "Manipuler les opérations ensemblistes (réunion, intersection, complémentaire, lois de De Morgan, produit cartésien $\\R^n$) et déterminer si une application est injective, surjective ou bijective."
+finance:
+  titre: Composition des rendements, valeur actuelle et arbitrage
+  probleme: |
+    Un investisseur place $C_0 = 10\,000$ € sur un fonds risqué. Un conseiller lui présente deux affirmations :
+
+    1. « Si un fonds gagne $20\,\%$ la première année puis perd $20\,\%$ la deuxième, on retrouve exactement son capital initial. »
+    2. « Un portefeuille qui verse $1\,000$ € à la fin de chacune des $4$ prochaines années, au taux sans risque annuel de $5\,\%$, vaut aujourd'hui $\displaystyle V_0 = \sum_{k=1}^{4} \frac{1\,000}{1{,}05^k}$. »
+
+    De plus, un gérant observe que deux portefeuilles ayant exactement les mêmes flux futurs dans tous les scénarios s'échangent à deux prix différents aujourd'hui. Que peut-on en déduire par raisonnement rigoureux ?
+  resolution: |
+    - **Contre-exemple et notation produit** : après des rendements annuels $r_1, \dots, r_n$, le capital vaut $C_n = C_0 \displaystyle\prod_{k=1}^{n} (1 + r_k)$. Pour $r_1 = 0{,}20$ et $r_2 = -0{,}20$, on obtient $C_2 = 10\,000 \times 1{,}2 \times 0{,}8 = 9\,600$ €. Ce seul cas suffit comme **contre-exemple** pour réfuter l'affirmation universelle du conseiller : gagner puis perdre un même pourcentage non nul entraîne toujours une perte ($(1+r)(1-r) = 1 - r^2 < 1$).
+    - **Somme géométrique et changement d'indice** : en factorisant par $\frac{1\,000}{1{,}05}$ et en posant $j = k - 1$,
+      $$V_0 = \frac{1\,000}{1{,}05} \sum_{j=0}^{3} \left(\frac{1}{1{,}05}\right)^j = \frac{1\,000}{1{,}05} \cdot \frac{1 - 1{,}05^{-4}}{1 - 1{,}05^{-1}} = 1\,000 \cdot \frac{1 - 1{,}05^{-4}}{0{,}05} \approx 3\,545{,}95 \text{ euros}.$$
+    - **Contraposée et arbitrage** : pour deux portefeuilles ayant les mêmes flux futurs dans tous les scénarios, la loi du prix unique énonce : « absence d'arbitrage $\implies$ même prix aujourd'hui ». Par **contraposée**, si ces deux portefeuilles ont des prix différents aujourd'hui, alors il existe une opportunité d'arbitrage (acheter le moins cher, vendre le plus cher et encaisser la différence sans risque). En pratique, les coûts de transaction et les contraintes de vente à découvert limitent cet arbitrage théorique.
+projetsDebloques: []
+visualisations:
+  - id: sommes-recurrence
+    titre: Sommes usuelles et formules fermées
+    description: "Compare la somme directe des termes et la formule fermée démontrée par récurrence pour $\\sum k$, $\\sum k^2$ et la somme géométrique $\\sum q^k$."
