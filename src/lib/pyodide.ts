@@ -4,7 +4,7 @@
  * Fichier HTML unique : il est chargé depuis le site GitHub Pages, puis depuis le CDN jsDelivr ; il faut donc internet.
  */
 export const PYODIDE_VERSION = '314.0.8';
-export const PAGES_URL = 'https://nathanaelsautron.github.io/maths-ecg/';
+export const PAGES_URL = 'https://nathanaelsautron.github.io/maths-ecg-site/';
 
 type PyProxyLike = { destroy?: () => void };
 type Pyodide = {

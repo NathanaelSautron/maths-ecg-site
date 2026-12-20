@@ -84,6 +84,15 @@ try {
     const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
     attendre(p.diagnostic && p.diagnostic.score === 20, 'diagnostic non enregistré');
   });
+  await etape('semaine 1 : les 4 nouveaux chapitres affichent cours KaTeX et visualisation SVG', async () => {
+    for (const id of ['raisonnement', 'polynomes', 'suites', 'matrices']) {
+      await page.goto(BASE + `#/chapitre/${id}?onglet=cours`);
+      await page.locator('.katex').first().waitFor();
+      await page.getByRole('tab', { name: 'Visualiser' }).click();
+      await page.locator('.viz svg').first().waitFor();
+    }
+    if (SCREENS) await page.screenshot({ path: join(SCREENS, 'matrices-viz.png') });
+  });
   await etape('parcours : 25 chapitres, planning recalculé, le pilote est cliquable', async () => {
     await page.goto(BASE + '#/parcours');
     await page.getByText('Planning recalculé').waitFor();
