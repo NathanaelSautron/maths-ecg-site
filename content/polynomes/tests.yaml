@@ -1,0 +1,135 @@
+entree:
+  - id: e-poly-degre
+    type: numerique
+    enonce: "Quel est le degré du polynôme $(2x^3 - x + 1)(x^2 + 4)$ ?"
+    reponse: 5
+    tolerance: 0
+    explication: "Le degré d'un produit est la somme des degrés : $3 + 2 = 5$."
+    etape: polynomes-degre
+  - id: e-poly-racine
+    type: vraifaux
+    enonce: "Le polynôme $P(x) = x^3 - 2x^2 - 5x + 6$ est divisible par $(x - 3)$."
+    reponse: true
+    explication: "$P(3) = 27 - 18 - 15 + 6 = 0$, donc $3$ est racine de $P$ et $(x - 3)$ divise $P(x)$."
+    etape: racines-factorisation
+  - id: e-poly-div
+    type: numerique
+    enonce: "Quel est le reste de la division euclidienne de $x^3 + 2x - 1$ par $(x - 1)$ ?"
+    reponse: 2
+    tolerance: 0
+    explication: "Le reste de la division de $A(x)$ par $(x - 1)$ vaut $A(1) = 1 + 2 - 1 = 2$."
+    etape: division-euclidienne
+  - id: e-poly-delta
+    type: numerique
+    enonce: "Que vaut le discriminant du trinôme $3x^2 - 4x + 2$ ?"
+    reponse: -8
+    tolerance: 0
+    explication: "$\\Delta = (-4)^2 - 4 \\times 3 \\times 2 = 16 - 24 = -8$."
+    etape: trinome-signe
+  - id: e-poly-somme
+    type: numerique
+    enonce: "Que vaut la somme des deux racines réelles de $2x^2 - 10x + 7 = 0$ ?"
+    reponse: 5
+    tolerance: 0
+    explication: "$\\Delta = 100 - 56 = 44 > 0$, donc les deux racines réelles existent et leur somme vaut $S = -\\frac{-10}{2} = 5$."
+    etape: somme-produit-signe
+
+sortie:
+  - id: s-poly-deg-somme
+    type: numerique
+    enonce: "Soient $P(x) = 4x^3 + x^2 - 1$ et $Q(x) = -4x^3 + 2x + 5$. Quel est le degré de $P + Q$ ?"
+    reponse: 2
+    tolerance: 0
+    explication: "$(P + Q)(x) = x^2 + 2x + 4$ : les termes en $x^3$ s'annulent, donc $\\deg(P + Q) = 2$."
+    etape: polynomes-degre
+  - id: s-poly-deg-prod
+    type: numerique
+    enonce: "Si $\\deg(P) = 3$ et $\\deg(Q) = 4$, quel est le degré du polynôme $P^2 Q$ ?"
+    reponse: 10
+    tolerance: 0
+    explication: "$\\deg(P^2 Q) = \\deg(P) + \\deg(P) + \\deg(Q) = 3 + 3 + 4 = 10$."
+    etape: polynomes-degre
+  - id: s-poly-zero-deg
+    type: vraifaux
+    enonce: "Par convention, le degré du polynôme nul vaut $0$."
+    reponse: false
+    explication: "Faux : par convention, $\\deg(0) = -\\infty$. Ce sont les polynômes constants **non nuls** qui sont de degré $0$."
+    etape: polynomes-degre
+  - id: s-poly-max-racines
+    type: numerique
+    enonce: "Soit $P \\in \\R_3[x]$ tel que $P(0) = P(1) = P(2) = P(3) = 5$. Que vaut $P(10)$ ?"
+    reponse: 5
+    tolerance: 0
+    explication: "$Q(x) = P(x) - 5$ appartient à $\\R_3[x]$ et admet $4$ racines distinctes ($0, 1, 2, 3$). Donc $Q = 0$, d'où $P(x) = 5$ pour tout $x \\in \\R$, et $P(10) = 5$."
+    etape: racines-factorisation
+  - id: s-poly-facto
+    type: numerique
+    enonce: "Le polynôme $P(x) = x^3 - 7x + 6$ admet $1$ et $2$ pour racines. Quelle est sa troisième racine ?"
+    reponse: -3
+    tolerance: 0
+    explication: "$(x - 1)(x - 2) = x^2 - 3x + 2$, et par division ou identification $P(x) = (x - 1)(x - 2)(x + 3)$ : la troisième racine vaut $-3$."
+    etape: racines-factorisation
+  - id: s-poly-reste
+    type: numerique
+    enonce: "Quel est le reste de la division euclidienne de $A(x) = x^4 - 3x^2 + 2x + 1$ par $(x + 1)$ ?"
+    reponse: -3
+    tolerance: 0
+    explication: "Comme $x + 1 = x - (-1)$, le reste vaut $A(-1) = (-1)^4 - 3(-1)^2 + 2(-1) + 1 = 1 - 3 - 2 + 1 = -3$."
+    etape: division-euclidienne
+  - id: s-poly-div-quot
+    type: qcm
+    enonce: "Quel est le quotient de la division euclidienne de $2x^3 - 5x^2 + x + 2$ par $(x - 2)$ ?"
+    choix:
+      - "$2x^2 - x - 1$"
+      - "$2x^2 - 9x + 19$"
+      - "$2x^2 + x - 1$"
+      - "$x^2 - x - 1$"
+    reponses: [0]
+    explication: "$(x - 2)(2x^2 - x - 1) = 2x^3 - x^2 - x - 4x^2 + 2x + 2 = 2x^3 - 5x^2 + x + 2$ (reste nul)."
+    etape: division-euclidienne
+  - id: s-poly-signe-const
+    type: qcm
+    enonce: "Pour quelles valeurs du réel $k$ a-t-on $x^2 + kx + 4 > 0$ pour **tout** $x \\in \\R$ ?"
+    choix:
+      - "$k \\in \\left]-4, 4\\right[$"
+      - "$k \\in \\left[-4, 4\\right]$"
+      - "$k \\in \\left]-\\infty, -4\\right[ \\cup \\left]4, +\\infty\\right[$"
+      - "$k > 0$"
+    reponses: [0]
+    explication: "Le coefficient dominant vaut $1 > 0$, donc le trinôme est strictement positif sur $\\R$ si et seulement si $\\Delta = k^2 - 16 < 0$, soit $-4 < k < 4$. Pour $k = \\pm 4$, il s'annule en $\\mp 2$."
+    etape: trinome-signe
+  - id: s-poly-facto-trinome
+    type: qcm
+    enonce: "Quelle est la forme factorisée de $-2x^2 + 2x + 4$ ?"
+    choix:
+      - "$(x + 1)(x - 2)$"
+      - "$-2(x + 1)(x - 2)$"
+      - "$-2(x - 1)(x + 2)$"
+      - "$2(x + 1)(x - 2)$"
+    reponses: [1]
+    explication: "$-2x^2 + 2x + 4 = -2(x^2 - x - 2) = -2(x + 1)(x - 2)$. Attention au facteur dominant $a = -2$."
+    etape: trinome-signe
+  - id: s-poly-sp-trap
+    type: vraifaux
+    enonce: "La somme des racines réelles du polynôme $x^2 - 4x + 5$ vaut $4$."
+    reponse: false
+    explication: "Piège classique : $\\Delta = (-4)^2 - 4 \\times 1 \\times 5 = 16 - 20 = -4 < 0$. Ce polynôme n'a **aucune racine réelle**, donc on ne peut pas appliquer la formule $S = -\\frac{b}{a}$."
+    etape: somme-produit-signe
+  - id: s-poly-autre-racine
+    type: numerique
+    enonce: "Le trinôme $4x^2 - 17x + 4$ admet $4$ pour racine. Quelle est son autre racine ? (valeur décimale)"
+    reponse: 0.25
+    tolerance: 0
+    explication: "Le produit des racines vaut $P = \\frac{4}{4} = 1$, donc l'autre racine vaut $\\frac14 = 0{,}25$."
+    etape: somme-produit-signe
+  - id: s-poly-signe-racines
+    type: qcm
+    enonce: "Que peut-on affirmer sans calculer les racines de l'équation $5x^2 + 3x - 7 = 0$ ?"
+    choix:
+      - "Elle n'a aucune racine réelle."
+      - "Elle admet deux racines réelles strictement positives."
+      - "Elle admet une racine strictement négative et une racine strictement positive."
+      - "Elle admet deux racines réelles strictement négatives."
+    reponses: [2]
+    explication: "Ici $a = 5 > 0$ et $c = -7 < 0$, donc $ac < 0$ : automatiquement $\\Delta > 0$ et le produit des racines $\\frac{c}{a} = -\\frac75 < 0$, d'où deux racines réelles de signes strictement opposés."
+    etape: somme-produit-signe

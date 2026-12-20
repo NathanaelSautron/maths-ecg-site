@@ -1,0 +1,40 @@
+pont:
+  titre: Taux actuariel, TRI et interpolation
+  sections:
+    - titre: "Du degré 2 au degré N : taux actuariel d'une obligation"
+      contenu: |
+        Une obligation d'échéance $N$ années versant des flux positifs $F_1, \dots, F_N$ et cotant $P_0 > 0$ a pour taux actuariel $r > -1$ la solution de :
+        $$\sum_{k=1}^{N} \frac{F_k}{(1 + r)^k} = P_0.$$
+        En posant $u = 1 + r > 0$, cela revient à chercher une racine positive du polynôme de degré $N$ :
+        $$P(u) = P_0 u^N - F_1 u^{N-1} - \dots - F_{N-1} u - F_N.$$
+        Pour $N = 2$, le discriminant donne la solution exacte. Dès $N \geqslant 3$, il n'existe plus de formule simple : on exploite le fait que $r \mapsto \sum_{k=1}^{N} F_k (1+r)^{-k}$ est strictement décroissante sur $]-1, +\infty[$ (théorème de la bijection, vu au chapitre Fonctions) pour garantir l'existence et l'unicité de $r^*$, puis on l'approche numériquement (dichotomie ou méthode de Newton).
+    - titre: "TRI d'un projet : le piège des TRI multiples"
+      horsProgramme: true
+      contenu: |
+        Pour une obligation classique, le prix payé $-P_0$ est négatif et tous les flux futurs $F_k$ sont positifs : il n'y a qu'**un seul changement de signe**, d'où une unique racine positive.
+
+        En finance d'entreprise, un projet industriel peut avoir un décaissement initial, des recettes intermédiaires, puis un **coût de démantèlement** en fin de vie. Prenons les flux $F_0 = -100$, $F_1 = +230$, $F_2 = -132$. L'équation de valeur actuelle nette nulle s'écrit en $u = 1 + r$ :
+        $$-100 u^2 + 230 u - 132 = 0 \iff -100(u - 1{,}1)(u - 1{,}2) = 0.$$
+        Il y a **deux** TRI positifs : $r_1 = 10\,\%$ et $r_2 = 20\,\%$ ! Un polynôme dont les coefficients changent plusieurs fois de signe peut admettre plusieurs racines positives (ou aucune). C'est pourquoi, en pratique, la règle de décision repose sur la **VAN** au coût du capital plutôt que sur le seul TRI.
+    - titre: "Interpolation de la courbe des taux et phénomène de Runge"
+      horsProgramme: true
+      contenu: |
+        On a vu dans ce chapitre que, par $n + 1$ points d'abscisses distinctes, il passe un **unique** polynôme de $\R_n[x]$ (interpolation de Lagrange). On pourrait être tenté d'interpoler ainsi les taux zéro-coupon observés sur $15$ maturités par un polynôme de degré $14$.
+
+        C'est une mauvaise idée : à haut degré, le polynôme d'interpolation oscille violemment entre les maturités (c'est le **phénomène de Runge**). Les desks obligataires lui préfèrent des polynômes de bas degré raccordés par morceaux (**splines cubiques**) ou des courbes paramétriques (modèle de Nelson-Siegel).
+    - titre: Probabilité historique, probabilité risque-neutre et rendement promis
+      contenu: |
+        Le taux actuariel $r^* \approx 6{,}09\,\%$ calculé à partir du prix de marché $P_0 = 98$ € est un taux **implicite de marché** : il est lu directement dans le prix observé, sans estimer de probabilités sur des données historiques.
+
+        Attention à ne pas confondre ce taux actuariel (rendement **promis** si l'émetteur ne fait pas défaut) avec le rendement **espéré** sous la **probabilité historique** (celle du monde réel) : dès que l'émetteur a une probabilité non nulle de défaut, le rendement moyen effectivement réalisé est inférieur au taux actuariel promis. La valorisation moderne d'obligations risquées sépare le taux sans risque et le risque de défaut via la **probabilité risque-neutre** (vue dans le projet « arbre binomial »).
+    - titre: "Limites du modèle : courbe plate et réinvestissement"
+      contenu: |
+        Résumer une obligation par un unique taux actuariel $r$ repose sur deux hypothèses fortes :
+        1. **Courbe des taux plate** : tous les flux, qu'ils tombent à 1 an ou à 10 ans, sont actualisés au même taux $r$, alors que les taux courts et longs diffèrent presque toujours.
+        2. **Réinvestissement au même taux** : l'investisseur n'obtient effectivement le rendement annualisé $r^*$ que s'il peut réinvestir chaque coupon intermédiaire au taux $r^*$, ce qui est incertain lorsque les taux bougent.
+    - titre: "Pont vers le machine learning : régression polynomiale et surapprentissage"
+      horsProgramme: true
+      contenu: |
+        En *machine learning*, une **régression polynomiale** cherche un polynôme $P \in \R_d[x]$ qui approche un nuage de $m$ points $(x_i, y_i)$ d'abscisses deux à deux distinctes. Si l'on choisit un degré $d = m - 1$, le théorème d'unicité de l'interpolation montre qu'un polynôme passe **exactement** par tous les points d'entraînement : l'erreur d'apprentissage est nulle.
+
+        Mais, comme dans le phénomène de Runge, ce polynôme capte le bruit des données et prédit très mal sur de nouvelles observations : c'est le **surapprentissage** (*overfitting*). Choisir un degré modéré (ou pénaliser la taille des coefficients, régression *ridge*) illustre directement le compromis **biais-variance**.

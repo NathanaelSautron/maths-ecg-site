@@ -1,0 +1,48 @@
+id: polynomes
+numero: 2
+titre: Polynômes
+niveau: C
+heures: 1
+ect: vu
+prerequis: [raisonnement]
+programme:
+  annee: 1
+  semestres: [1]
+  rubriques:
+    - "Fonctions polynômes, ensembles R[x] et Rn[x]"
+    - "Degré (deg 0 = -∞), somme et produit de polynômes"
+    - "Racines, factorisation par (x - a) et nombre maximal de racines"
+    - "Pratique de la division euclidienne sur des exemples"
+    - "Trinômes du second degré : discriminant, factorisation et signe"
+    - "Somme, produit et signe des racines d'un trinôme"
+manuel: []
+objectif:
+  savoirFaire:
+    - "Déterminer le degré d'une somme ou d'un produit de polynômes et manipuler les ensembles $\\R[x]$ et $\\R_n[x]$."
+    - "Factoriser un polynôme par $(x - a)$ à partir d'une racine $a$, par identification des coefficients ou par division euclidienne."
+    - "Utiliser le nombre maximal de racines d'un polynôme non nul de $\\R_n[x]$ pour montrer qu'un polynôme est nul ou identifier deux polynômes."
+    - "Étudier un trinôme du second degré : discriminant, factorisation, signe sur $\\R$, somme, produit et signe des racines."
+    - "Évaluer un polynôme par la méthode de Horner et approcher une racine par dichotomie en Python."
+finance:
+  titre: Quel est le taux actuariel d'une obligation à 2 ans ?
+  probleme: |
+    Une obligation de valeur nominale $100$ € et d'échéance $2$ ans verse un coupon annuel de $5$ € à la fin de l'année 1, puis $5$ € de coupon et $100$ € de remboursement du nominal (soit $105$ €) à la fin de l'année 2. Elle s'échange aujourd'hui sur le marché au prix $P_0 = 98$ €.
+
+    Le **taux actuariel** (ou *yield to maturity*, YTM) est le taux annuel constant $r > -1$ qui égalise la valeur actuelle des flux futurs au prix de marché :
+    $$\frac{5}{1+r} + \frac{105}{(1+r)^2} = 98.$$
+    Pourquoi existe-t-il un **unique** taux actuariel $r > -1$ ? Et quelle est sa valeur ?
+  resolution: |
+    On pose $u = 1 + r$. La condition $r > -1$ équivaut à $u > 0$. En multipliant l'équation par $u^2 > 0$, on obtient une équation polynomiale du second degré :
+    $$98u^2 - 5u - 105 = 0.$$
+
+    - **Existence et unicité de $u > 0$** : le coefficient dominant vaut $a = 98 > 0$ et le terme constant vaut $c = -105 < 0$. Comme $ac < 0$, le discriminant est strictement positif et le produit des racines $P = \frac{c}{a} = -\frac{105}{98} < 0$ : l'équation possède donc deux racines réelles de signes strictement opposés, dont une **unique** racine strictement positive $u^*$.
+    - **Calcul** : $\Delta = (-5)^2 - 4 \times 98 \times (-105) = 25 + 41\,160 = 41\,185 > 0$. La racine positive vaut
+      $$u^* = \frac{5 + \sqrt{41\,185}}{196} \approx 1{,}06092,$$
+      d'où le taux actuariel $r^* = u^* - 1 \approx 0{,}06092$, soit environ **$6{,}09\,\%$**.
+
+    Le taux actuariel ($6{,}09\,\%$) est supérieur au taux de coupon ($5\,\%$) parce que l'obligation est achetée **sous le pair** ($98$ € $< 100$ €) : à l'échéance, l'investisseur encaisse en plus $2$ € de plus-value. Ce calcul suppose que tous les flux sont actualisés au même taux constant $r$ (courbe des taux plate) et ne modélise pas explicitement le risque de défaut.
+projetsDebloques: []
+visualisations:
+  - id: polynome-racines
+    titre: Racines d'un trinôme et taux actuariel
+    description: "Explore les racines, le discriminant, la somme et le produit d'un trinôme $ax^2+bx+c$, ou fais varier le coupon et le prix d'une obligation à 2 ans pour lire son taux actuariel."

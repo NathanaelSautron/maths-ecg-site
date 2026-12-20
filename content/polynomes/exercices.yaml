@@ -1,0 +1,284 @@
+exercices:
+  - id: ex-poly-trinome
+    palier: 1
+    titre: Trinômes, signe et relations coefficients-racines
+    minutes: 10
+    etapes: [trinome-signe, somme-produit-signe]
+    enonce: |
+      1. Résoudre dans $\R$ l'équation $2x^2 - 5x - 3 = 0$, factoriser le trinôme $P(x) = 2x^2 - 5x - 3$, puis donner son signe sur $\R$.
+      2. Montrer que $Q(x) = -3x^2 + 2x - 1$ garde un signe constant sur $\R$ et préciser ce signe.
+      3. Sachant que $3$ est racine de $R(x) = 3x^2 - 10x + 3$, déterminer l'autre racine **sans calculer le discriminant**.
+      4. Existe-t-il deux réels de somme $5$ et de produit $7$ ? Même question pour une somme de $5$ et un produit de $6$.
+    indices:
+      - "Pour les questions 1 et 2, calcule le discriminant $\\Delta = b^2 - 4ac$. N'oublie pas le facteur $a = 2$ dans la factorisation de $P$."
+      - "Question 3 : utilise le produit des racines $x_1 x_2 = \\frac{c}{a}$ (ou la somme $x_1 + x_2 = -\\frac{b}{a}$)."
+      - "Question 4 : deux réels de somme $S$ et produit $P$ sont les racines de $x^2 - Sx + P = 0$ ; teste le signe de $S^2 - 4P$."
+    correction: |
+      **1.** Pour $P(x) = 2x^2 - 5x - 3$ ($a = 2 \neq 0$), le discriminant vaut :
+      $$\Delta = (-5)^2 - 4 \times 2 \times (-3) = 25 + 24 = 49 = 7^2 > 0.$$
+      $P$ admet donc deux racines réelles distinctes :
+      $$x_1 = \frac{5 - 7}{4} = -\frac12, \qquad x_2 = \frac{5 + 7}{4} = 3.$$
+      On obtient la factorisation :
+      $$P(x) = 2\left(x + \frac12\right)(x - 3) = (2x + 1)(x - 3).$$
+      Comme $a = 2 > 0$, $P(x) > 0$ sur $\left]-\infty, -\frac12\right[ \cup \left]3, +\infty\right[$, $P(x) < 0$ sur $\left]-\frac12, 3\right[$, et $P(x) = 0$ pour $x \in \left\{-\frac12, 3\right\}$.
+
+      **2.** Pour $Q(x) = -3x^2 + 2x - 1$ ($a = -3 \neq 0$), le discriminant vaut :
+      $$\Delta = 2^2 - 4 \times (-3) \times (-1) = 4 - 12 = -8 < 0.$$
+      $Q$ n'admet aucune racine réelle ; son signe est donc constant sur $\R$, égal à celui de son coefficient dominant $a = -3 < 0$. Ainsi, pour tout $x \in \R$, $Q(x) < 0$.
+
+      **3.** Comme $3$ est racine réelle de $R(x) = 3x^2 - 10x + 3$, on sait déjà que $\Delta \geqslant 0$ et que les relations coefficients-racines s'appliquent. Le produit des racines vaut $x_1 x_2 = \frac{c}{a} = \frac{3}{3} = 1$. Avec $x_1 = 3$, on en déduit immédiatement $x_2 = \frac13$. (Contrôle avec la somme : $3 + \frac13 = \frac{10}{3} = -\frac{-10}{3}$.)
+
+      **4.** Deux réels $x_1, x_2$ vérifient $x_1 + x_2 = S$ et $x_1 x_2 = P$ si et seulement si ce sont les racines de $x^2 - Sx + P = 0$.
+      - Pour $S = 5$ et $P = 7$ : le discriminant de $x^2 - 5x + 7$ vaut $\Delta = 5^2 - 4 \times 7 = 25 - 28 = -3 < 0$. Il n'existe donc **aucun** couple de réels de somme $5$ et de produit $7$.
+      - Pour $S = 5$ et $P = 6$ : le discriminant de $x^2 - 5x + 6$ vaut $\Delta = 25 - 24 = 1 > 0$. Les racines sont $\frac{5 - 1}{2} = 2$ et $\frac{5 + 1}{2} = 3$. Les deux réels cherchés sont donc $2$ et $3$.
+    bareme:
+      - { critere: "Q1 : $\\Delta = 49$, racines $-\\frac12$ et $3$, factorisation avec le facteur $2$ et signe", points: 3 }
+      - { critere: "Q2 : $\\Delta = -8 < 0$ et conclusion $Q(x) < 0$ pour tout $x \\in \\R$ (signe de $a$)", points: 2 }
+      - { critere: "Q3 : utilisation de $P = \\frac{c}{a} = 1$ (ou $S = \\frac{10}{3}$) donnant $x_2 = \\frac13$", points: 2 }
+      - { critere: "Q4 : équation $x^2 - Sx + P = 0$, pas de solution pour $(5, 7)$ et couple $\\{2, 3\\}$ pour $(5, 6)$", points: 3 }
+
+  - id: ex-poly-division
+    palier: 2
+    titre: Factorisation d'un degré 3 et division euclidienne
+    minutes: 15
+    etapes: [racines-factorisation, division-euclidienne, trinome-signe]
+    enonce: |
+      1. Soit $P(x) = 2x^3 - 3x^2 - 5x + 6$.
+         a) Vérifier que $1$ est racine de $P$, puis déterminer le polynôme $Q \in \R_2[x]$ tel que $P(x) = (x - 1)Q(x)$.
+         b) Factoriser complètement $P(x)$ dans $\R[x]$, puis résoudre l'inéquation $P(x) \geqslant 0$ sur $\R$.
+      2. Effectuer la division euclidienne de $A(x) = x^4 - 2x^3 + 3x + 5$ par $B(x) = x^2 - x + 1$, et vérifier le résultat en développant $BQ + R$.
+    indices:
+      - "Q1a : pose la division euclidienne de $P(x)$ par $(x - 1)$, ou identifie $P(x) = (x - 1)(ax^2 + bx + c)$ en développant."
+      - "Q1b : calcule le discriminant de $Q(x) = 2x^2 - x - 6$, puis dresse un tableau de signe avec les trois facteurs."
+      - "Q2 : écris $A(x) = x^4 - 2x^3 + 0x^2 + 3x + 5$ pour ne pas sauter le terme en $x^2$ ; arrête-toi dès que le degré du reste est strictement inférieur à $2$."
+    correction: |
+      **1. a)** On calcule $P(1) = 2 - 3 - 5 + 6 = 0$, donc $1$ est racine de $P$. D'après le cours, il existe un polynôme $Q \in \R_2[x]$ tel que $P(x) = (x - 1)Q(x)$.
+
+      Par identification, posons $Q(x) = ax^2 + bx + c$ :
+      $$(x - 1)(ax^2 + bx + c) = ax^3 + (b - a)x^2 + (c - b)x - c.$$
+      Par unicité des coefficients d'un polynôme :
+      $$a = 2, \qquad b - a = -3 \implies b = -1, \qquad -c = 6 \implies c = -6,$$
+      et l'on vérifie la dernière équation : $c - b = -6 - (-1) = -5$. Donc $Q(x) = 2x^2 - x - 6$ et $P(x) = (x - 1)(2x^2 - x - 6)$.
+
+      **b)** Pour $Q(x) = 2x^2 - x - 6$, $\Delta = (-1)^2 - 4 \times 2 \times (-6) = 1 + 48 = 49 = 7^2 > 0$. Les racines de $Q$ sont :
+      $$x_1 = \frac{1 - 7}{4} = -\frac32, \qquad x_2 = \frac{1 + 7}{4} = 2.$$
+      Ainsi $Q(x) = 2\left(x + \frac32\right)(x - 2) = (2x + 3)(x - 2)$, d'où la factorisation complète :
+      $$P(x) = (x - 1)(2x + 3)(x - 2).$$
+      Étude du signe à l'aide des trois racines rangées par ordre croissant $-\frac32 < 1 < 2$ :
+
+      | $x$ | $-\infty$ | | $-\frac32$ | | $1$ | | $2$ | | $+\infty$ |
+      |---|---|---|---|---|---|---|---|---|---|
+      | $2x + 3$ | | $-$ | $0$ | $+$ | | $+$ | | $+$ | |
+      | $x - 1$ | | $-$ | | $-$ | $0$ | $+$ | | $+$ | |
+      | $x - 2$ | | $-$ | | $-$ | | $-$ | $0$ | $+$ | |
+      | $P(x)$ | | $-$ | $0$ | $+$ | $0$ | $-$ | $0$ | $+$ | |
+
+      L'ensemble des solutions de $P(x) \geqslant 0$ est donc $\left[-\frac32, 1\right] \cup \left[2, +\infty\right[$.
+
+      **2.** On écrit $A(x) = x^4 - 2x^3 + 0x^2 + 3x + 5$ et on élimine successivement les termes dominants avec $B(x) = x^2 - x + 1$ :
+      - Étape 1 (monôme $x^2$) : $A(x) - x^2 B(x) = (x^4 - 2x^3 + 3x + 5) - (x^4 - x^3 + x^2) = -x^3 - x^2 + 3x + 5$.
+      - Étape 2 (monôme $-x$) : $(-x^3 - x^2 + 3x + 5) - (-x) B(x) = (-x^3 - x^2 + 3x + 5) + (x^3 - x^2 + x) = -2x^2 + 4x + 5$.
+      - Étape 3 (constante $-2$) : $(-2x^2 + 4x + 5) - (-2) B(x) = (-2x^2 + 4x + 5) + (2x^2 - 2x + 2) = 2x + 7$.
+
+      Comme $\deg(2x + 7) = 1 < 2 = \deg(B)$, la division est terminée :
+      $$Q(x) = x^2 - x - 2, \qquad R(x) = 2x + 7.$$
+      **Vérification** :
+      $$(x^2 - x + 1)(x^2 - x - 2) + (2x + 7) = (x^4 - 2x^3 + 0x^2 + x - 2) + (2x + 7) = x^4 - 2x^3 + 3x + 5 = A(x).$$
+    bareme:
+      - { critere: "Q1a : $P(1) = 0$ vérifié et $Q(x) = 2x^2 - x - 6$ obtenu proprement", points: 3 }
+      - { critere: "Q1b : factorisation $P(x) = (x-1)(2x+3)(x-2)$", points: 3 }
+      - { critere: "Q1b : tableau de signe et ensemble solution $[-\\frac32, 1] \\cup [2, +\\infty[$", points: 3 }
+      - { critere: "Q2 : $Q(x) = x^2 - x - 2$ et $R(x) = 2x + 7$ avec $\\deg(R) < \\deg(B)$ précisé", points: 4 }
+      - { critere: "Q2 : vérification explicite de $BQ + R = A$", points: 2 }
+
+  - id: ex-poly-obligation-parametre
+    palier: 2
+    titre: Obligation à 2 ans et trinôme à paramètre
+    minutes: 20
+    etapes: [trinome-signe, somme-produit-signe]
+    enonce: |
+      **Partie A — Taux actuariel d'une obligation à 2 ans.**
+      Une obligation de nominal $100$ € et d'échéance $2$ ans verse un coupon annuel $C > 0$ et s'échange aujourd'hui au prix $P_0 > 0$. Son taux actuariel $r > -1$ est solution de :
+      $$\frac{C}{1 + r} + \frac{100 + C}{(1 + r)^2} = P_0.$$
+
+      1. En posant $u = 1 + r > 0$, montrer que l'équation équivaut à $f(u) = 0$, où $f(u) = P_0 u^2 - Cu - (100 + C)$.
+      2. Montrer, **sans calculer les racines**, que l'équation $f(u) = 0$ admet une unique solution $u^* > 0$.
+      3. À l'aide du signe du trinôme $f$, montrer que :
+         a) $r^* > 0 \iff P_0 < 100 + 2C$ (interpréter financièrement) ;
+         b) $r^* > \dfrac{C}{100} \iff P_0 < 100$ (le taux actuariel dépasse le taux facial dès que l'obligation cote sous le pair).
+      4. Application : pour $C = 5$ € et $P_0 = 98$ €, donner la valeur exacte de $u^*$ et la valeur approchée de $r^*$ en pourcentage à $10^{-2}$ près.
+
+      **Partie B — Trinôme dépendant d'un paramètre.**
+      Pour $m \in \R$, on considère $P_m(x) = (m - 1)x^2 - 2mx + m + 2$.
+      5. Discuter, suivant les valeurs de $m \in \R$, le nombre de racines réelles de $P_m$ et, lorsqu'elles existent, leur signe.
+    indices:
+      - "Q2 : compare les signes du coefficient dominant $a = P_0$ et du terme constant $c = -(100 + C)$."
+      - "Q3 : $f$ est de coefficient dominant $P_0 > 0$ et a deux racines $u_- < 0 < u^*$. Pour tout $v > 0$, $v < u^* \\iff f(v) < 0$. Évalue $f(1)$ puis $f\\left(1 + \\frac{C}{100}\\right)$."
+      - "Q5 : traite d'abord le cas $m = 1$ (degré 1). Pour $m \\neq 1$, calcule $\\Delta_m = 8 - 4m$, puis étudie le signe du produit $P = \\frac{m+2}{m-1}$ et de la somme $S = \\frac{2m}{m-1}$."
+    correction: |
+      **Partie A**
+
+      **1.** Comme $u = 1 + r > 0$, on a $u^2 > 0$. En multipliant les deux membres par $u^2$, l'équation équivaut à $Cu + (100 + C) = P_0 u^2$, c'est-à-dire $P_0 u^2 - Cu - (100 + C) = 0$, soit $f(u) = 0$.
+
+      **2.** $f$ est un trinôme du second degré (car $P_0 > 0$) dont le coefficient dominant est $a = P_0 > 0$ et le terme constant est $c = -(100 + C) < 0$ (puisque $C > 0$). Comme $ac = -P_0(100 + C) < 0$, son discriminant $\Delta = C^2 + 4P_0(100 + C)$ est strictement positif et le produit de ses deux racines réelles distinctes vaut $\frac{c}{a} < 0$. Les deux racines $u_-$ et $u^*$ sont donc de signes strictement opposés ($u_- < 0 < u^*$), ce qui garantit l'existence et l'unicité d'une racine strictement positive $u^*$.
+
+      **3.** Comme $a = P_0 > 0$ et que les racines vérifient $u_- < 0 < u^*$, le signe du trinôme donne, pour tout réel $v > 0$ :
+      $$f(v) < 0 \iff u_- < v < u^* \iff v < u^*.$$
+      - **a)** On a $r^* > 0 \iff u^* > 1 \iff f(1) < 0$. Or $f(1) = P_0 - C - (100 + C) = P_0 - (100 + 2C)$. Donc $r^* > 0 \iff P_0 < 100 + 2C$. Financièrement, $100 + 2C$ est la somme brute des flux encaissés : le rendement est positif si et seulement si l'on paie moins que ce que l'on reçoit au total.
+      - **b)** On a $r^* > \frac{C}{100} \iff u^* > 1 + \frac{C}{100} \iff f\left(1 + \frac{C}{100}\right) < 0$. Or :
+        $$f\left(1 + \frac{C}{100}\right) = P_0\left(1 + \frac{C}{100}\right)^2 - C\left(1 + \frac{C}{100}\right) - (100 + C).$$
+        En remarquant que $100 + C = 100\left(1 + \frac{C}{100}\right)$ :
+        $$f\left(1 + \frac{C}{100}\right) = P_0\left(1 + \frac{C}{100}\right)^2 - (100 + C)\left(1 + \frac{C}{100}\right) = (P_0 - 100)\left(1 + \frac{C}{100}\right)^2.$$
+        Comme $\left(1 + \frac{C}{100}\right)^2 > 0$, on obtient bien $f\left(1 + \frac{C}{100}\right) < 0 \iff P_0 < 100$.
+
+      **4.** Pour $C = 5$ et $P_0 = 98$, l'équation est $98u^2 - 5u - 105 = 0$. On calcule :
+      $$\Delta = (-5)^2 - 4 \times 98 \times (-105) = 25 + 41\,160 = 41\,185.$$
+      La racine positive vaut $u^* = \dfrac{5 + \sqrt{41\,185}}{196} \approx 1{,}06092$, donc $r^* = u^* - 1 \approx 6{,}09\,\%$.
+
+      **Partie B**
+
+      **5.** Isolons d'abord la valeur $m = 1$ qui annule le coefficient de $x^2$ :
+      - **Si $m = 1$** : $P_1(x) = -2x + 3$, polynôme de degré $1$, admettant une unique racine $x = \frac32 > 0$.
+      - **Si $m \neq 1$** : $P_m$ est un trinôme du second degré de discriminant
+        $$\Delta_m = (-2m)^2 - 4(m - 1)(m + 2) = 4m^2 - 4(m^2 + m - 2) = 8 - 4m = 4(2 - m).$$
+        - **Si $m > 2$** : $\Delta_m < 0$, aucune racine réelle.
+        - **Si $m = 2$** : $\Delta_2 = 0$, une unique racine double $x_0 = \frac{2 \times 2}{2(2 - 1)} = 2 > 0$.
+        - **Si $m < 2$ et $m \neq 1$** : $\Delta_m > 0$, deux racines réelles distinctes de produit $P = \frac{m + 2}{m - 1}$ et de somme $S = \frac{2m}{m - 1}$.
+          - Si $m < -2$ : $m + 2 < 0$ et $m - 1 < 0$ donc $P > 0$ ; $2m < 0$ et $m - 1 < 0$ donc $S > 0$. Les deux racines sont **strictement positives**.
+          - Si $m = -2$ : $P = 0$ et $S = \frac{-4}{-3} = \frac43 > 0$. Les racines sont $0$ et $\frac43$ (une nulle, une strictement positive).
+          - Si $-2 < m < 1$ : $m + 2 > 0$ et $m - 1 < 0$ donc $P < 0$. Les deux racines sont de **signes strictement opposés**.
+          - Si $1 < m < 2$ : $m + 2 > 0$, $2m > 0$ et $m - 1 > 0$, donc $P > 0$ et $S > 0$. Les deux racines sont **strictement positives**.
+    bareme:
+      - { critere: "Q1-Q2 : équation en $u$, justification $ac < 0 \\implies \\Delta > 0$ et racines de signes opposés", points: 4 }
+      - { critere: "Q3a : équivalence $r^* > 0 \\iff f(1) < 0 \\iff P_0 < 100 + 2C$ et interprétation", points: 3 }
+      - { critere: "Q3b : factorisation de $f(1 + C/100)$ et équivalence $P_0 < 100$", points: 3 }
+      - { critere: "Q4 : $u^* = \\frac{5 + \\sqrt{41\\,185}}{196}$ et $r^* \\approx 6{,}09\\,\\%$", points: 2 }
+      - { critere: "Q5 : cas $m = 1$ isolé ($x = \\frac32$), puis $\\Delta_m = 8 - 4m$ et cas $m > 2$, $m = 2$", points: 4 }
+      - { critere: "Q5 : discussion complète du signe des racines via $P$ et $S$ sur les 4 zones de $m < 2, m \\neq 1$", points: 4 }
+
+  - id: ex-poly-reste-interpolation
+    palier: 3
+    titre: "Reste d'une division euclidienne et interpolation dans ℝ₂[x]"
+    minutes: 30
+    origine: type concours
+    etapes: [polynomes-degre, racines-factorisation, division-euclidienne]
+    enonce: |
+      1. Soient $a$ et $b$ deux réels distincts, et $P \in \R[x]$. En notant $R(x) = \alpha x + \beta$ le reste de la division euclidienne de $P(x)$ par $(x - a)(x - b)$, exprimer $\alpha$ et $\beta$ (donc $R(x)$) en fonction de $a, b, P(a)$ et $P(b)$.
+      2. Application : pour tout $n \in \N^*$, déterminer le reste de la division euclidienne de $P_n(x) = (x - 1)^n + (x - 2)^n$ par $(x - 1)(x - 2)$. On distinguera selon la parité de $n$.
+      3. Soient $x_0, x_1, x_2$ trois réels deux à deux distincts et $y_0, y_1, y_2 \in \R$.
+         a) Construire un polynôme $L_0 \in \R_2[x]$ vérifiant $L_0(x_0) = 1$ et $L_0(x_1) = L_0(x_2) = 0$. En construisant de même $L_1$ et $L_2$, montrer qu'il existe au moins un polynôme $P \in \R_2[x]$ tel que $P(x_i) = y_i$ pour tout $i \in \{0, 1, 2\}$.
+         b) Montrer que ce polynôme $P$ est **unique** dans $\R_2[x]$.
+         c) Application : déterminer l'unique polynôme $P \in \R_2[x]$ tel que $P(0) = 2$, $P(1) = 3$ et $P(2) = 8$.
+    indices:
+      - "Q1 : écris $P(x) = (x - a)(x - b)Q(x) + (\\alpha x + \\beta)$ puis évalue en $x = a$ et en $x = b$ : le produit $(x-a)(x-b)Q(x)$ disparaît."
+      - "Q2 : applique Q1 avec $a = 1$ et $b = 2$, en calculant $P_n(1) = (-1)^n$ et $P_n(2) = 1$."
+      - "Q3a-b : $L_0$ s'annule en $x_1$ et $x_2$, donc $L_0(x) = c(x - x_1)(x - x_2)$. Pour l'unicité, suppose que $P$ et $\\tilde{P}$ dans $\\R_2[x]$ conviennent et étudie les racines de $D = P - \\tilde{P}$."
+    correction: |
+      **1.** D'après la division euclidienne de $P(x)$ par $B(x) = (x - a)(x - b)$ (de degré $2$), il existe un unique couple $(Q, R)$ tel que :
+      $$P(x) = (x - a)(x - b)Q(x) + R(x), \qquad \deg(R) < 2.$$
+      Comme $\deg(R) \leqslant 1$, $R$ s'écrit $R(x) = \alpha x + \beta$ avec $(\alpha, \beta) \in \R^2$. En évaluant l'égalité en $x = a$ et en $x = b$, le terme $(x - a)(x - b)Q(x)$ s'annule et l'on obtient le système :
+      $$\begin{cases} \alpha a + \beta = P(a), \\ \alpha b + \beta = P(b). \end{cases}$$
+      Par soustraction, $\alpha(b - a) = P(b) - P(a)$. Comme $a \neq b$, on divise par $b - a$ :
+      $$\alpha = \frac{P(b) - P(a)}{b - a}, \qquad \beta = P(a) - a\,\frac{P(b) - P(a)}{b - a} = \frac{b P(a) - a P(b)}{b - a}.$$
+      On peut aussi l'écrire sous la forme symétrique :
+      $$R(x) = P(a)\frac{x - b}{a - b} + P(b)\frac{x - a}{b - a}.$$
+
+      **2.** Appliquons ce résultat à $P_n(x) = (x - 1)^n + (x - 2)^n$ avec $a = 1$ et $b = 2$ ($b - a = 1$). On a :
+      $$P_n(1) = 0^n + (-1)^n = (-1)^n \quad (\text{car } n \geqslant 1), \qquad P_n(2) = 1^n + 0^n = 1.$$
+      D'où :
+      $$\alpha = \frac{1 - (-1)^n}{1} = 1 - (-1)^n, \qquad \beta = 2(-1)^n - 1.$$
+      Ainsi $R_n(x) = \big(1 - (-1)^n\big)x + 2(-1)^n - 1$ :
+      - si $n$ est **pair**, $(-1)^n = 1$, donc $R_n(x) = 1$ ;
+      - si $n$ est **impair**, $(-1)^n = -1$, donc $R_n(x) = 2x - 3$.
+
+      **3. a)** Comme $x_0, x_1, x_2$ sont deux à deux distincts, $(x_0 - x_1)(x_0 - x_2) \neq 0$. Posons :
+      $$L_0(x) = \frac{(x - x_1)(x - x_2)}{(x_0 - x_1)(x_0 - x_2)}.$$
+      $L_0$ est bien un polynôme de $\R_2[x]$ (de degré $2$), et par construction $L_0(x_0) = 1$ et $L_0(x_1) = L_0(x_2) = 0$. On définit de manière analogue :
+      $$L_1(x) = \frac{(x - x_0)(x - x_2)}{(x_1 - x_0)(x_1 - x_2)}, \qquad L_2(x) = \frac{(x - x_0)(x - x_1)}{(x_2 - x_0)(x_2 - x_1)}.$$
+      Alors $P = y_0 L_0 + y_1 L_1 + y_2 L_2$ est combinaison linéaire de polynômes de $\R_2[x]$, donc $P \in \R_2[x]$, et pour chaque $i \in \{0, 1, 2\}$, $P(x_i) = y_i \times 1 + 0 + 0 = y_i$.
+
+      **b)** Supposons que $P$ et $\tilde{P}$ soient deux polynômes de $\R_2[x]$ vérifiant $P(x_i) = \tilde{P}(x_i) = y_i$ pour $i \in \{0, 1, 2\}$. Posons $D = P - \tilde{P}$. Alors $D \in \R_2[x]$ (car $\deg(P - \tilde{P}) \leqslant \max(\deg P, \deg \tilde{P}) \leqslant 2$) et $D$ s'annule aux $3$ points distincts $x_0, x_1, x_2$. Or tout polynôme de $\R_2[x]$ admettant au moins $3$ racines distinctes est le polynôme nul. Donc $D = 0$, c'est-à-dire $P = \tilde{P}$. Le polynôme $P$ est unique.
+
+      **c)** Avec $(x_0, x_1, x_2) = (0, 1, 2)$ et $(y_0, y_1, y_2) = (2, 3, 8)$ :
+      $$L_0(x) = \frac{(x - 1)(x - 2)}{2}, \qquad L_1(x) = -x(x - 2), \qquad L_2(x) = \frac{x(x - 1)}{2}.$$
+      Donc :
+      $$P(x) = 2 \cdot \frac{x^2 - 3x + 2}{2} + 3(-x^2 + 2x) + 8 \cdot \frac{x^2 - x}{2} = (x^2 - 3x + 2) + (-3x^2 + 6x) + (4x^2 - 4x) = 2x^2 - x + 2.$$
+      Vérification : $P(0) = 2$, $P(1) = 2 - 1 + 2 = 3$, $P(2) = 8 - 2 + 2 = 8$.
+    bareme:
+      - { critere: "Q1 : division euclidienne écrite avec $\\deg(R) \\leqslant 1$, évaluation en $a$ et $b$, résolution ($a \\neq b$ cité)", points: 4 }
+      - { critere: "Q2 : $P_n(1) = (-1)^n$, $P_n(2) = 1$, distinction $n$ pair ($R = 1$) et $n$ impair ($R = 2x - 3$)", points: 4 }
+      - { critere: "Q3a : construction de $L_0, L_1, L_2$ (dénominateurs non nuls justifiés) et $P = y_0 L_0 + y_1 L_1 + y_2 L_2 \\in \\R_2[x]$", points: 4 }
+      - { critere: "Q3b : unicité rigoureuse via $D = P - \\tilde{P} \\in \\R_2[x]$ ayant $3$ racines distinctes", points: 4 }
+      - { critere: "Q3c : $P(x) = 2x^2 - x + 2$ et contrôle des trois valeurs", points: 4 }
+
+  - id: ex-poly-tchebychev
+    palier: 4
+    titre: "Défi : une suite récurrente de polynômes"
+    minutes: 35
+    origine: type concours
+    etapes: [polynomes-degre, racines-factorisation, trinome-signe]
+    enonce: |
+      On définit une suite de polynômes $(P_n)_{n \in \N}$ par $P_0(x) = 1$, $P_1(x) = x$, et pour tout $n \in \N$ :
+      $$P_{n+2}(x) = 2x\,P_{n+1}(x) - P_n(x).$$
+
+      1. Calculer $P_2(x)$, $P_3(x)$ et $P_4(x)$.
+      2. Montrer par récurrence double que, pour tout $n \in \N^*$, $\deg(P_n) = n$ et le coefficient dominant de $P_n$ vaut $2^{n-1}$.
+      3. Montrer par récurrence double que, pour tout $n \in \N$ et tout $x \in \R$ :
+         $$P_n(1) = 1, \qquad P_n(-1) = (-1)^n, \qquad P_n(-x) = (-1)^n P_n(x).$$
+      4. Factoriser $P_3$ et $P_4$ dans $\R[x]$, et vérifier que toutes leurs racines sont distinctes et appartiennent à $]-1, 1[$.
+      5. Montrer par récurrence que, pour tout $n \in \N^*$ et tout $x \in \R$ :
+         $$P_n(x)^2 - P_{n-1}(x)\,P_{n+1}(x) = 1 - x^2.$$
+         En déduire que, pour tout $n \in \N$, les polynômes $P_n$ et $P_{n+1}$ n'ont **aucune racine commune**.
+    indices:
+      - "Q2 : à l'hérédité, compare les degrés de $2x\\,P_{n+1}(x)$ (degré $n + 2$) et de $P_n(x)$ (degré $n$) : ils sont distincts, donc le degré et le terme dominant de $P_{n+2}$ viennent uniquement de $2x\\,P_{n+1}(x)$."
+      - "Q4 : pour $P_4(x) = 8x^4 - 8x^2 + 1$, pose $X = x^2$ pour résoudre une équation du second degré en $X$, puis vérifie que les deux solutions $X_1, X_2$ sont dans $]0, 1[$."
+      - "Q5 : pour passer du rang $n$ au rang $n+1$, remplace $P_{n+2}(x)$ par $2x P_{n+1}(x) - P_n(x)$ dans $P_{n+1}^2 - P_n P_{n+2}$, factorise $P_{n+1}$ et réutilise la relation de récurrence. Si $a$ est racine commune à $P_n$ et $P_{n+1}$, évalue l'identité en $a$."
+    correction: |
+      **1.** On applique la relation de récurrence de proche en proche :
+      - $P_2(x) = 2x \cdot x - 1 = 2x^2 - 1$ ;
+      - $P_3(x) = 2x(2x^2 - 1) - x = 4x^3 - 3x$ ;
+      - $P_4(x) = 2x(4x^3 - 3x) - (2x^2 - 1) = 8x^4 - 8x^2 + 1$.
+
+      **2.** Pour tout $n \in \N^*$, notons $\mathcal{H}(n)$ la propriété : « $\deg(P_n) = n$ et le coefficient dominant de $P_n$ est $2^{n-1}$ ».
+      - *Initialisation* : $P_1(x) = x$ est de degré $1$ et de coefficient dominant $1 = 2^0$ ; $P_2(x) = 2x^2 - 1$ est de degré $2$ et de coefficient dominant $2 = 2^1$. Donc $\mathcal{H}(1)$ et $\mathcal{H}(2)$ sont vraies.
+      - *Hérédité* : soit $n \in \N^*$ tel que $\mathcal{H}(n)$ et $\mathcal{H}(n+1)$ soient vraies. Alors $\deg(P_{n+1}) = n + 1$ de coefficient dominant $2^n$, donc $2x\,P_{n+1}(x)$ est de degré $1 + (n + 1) = n + 2$ et de coefficient dominant $2 \times 2^n = 2^{n+1}$. Par ailleurs, $\deg(-P_n) = \deg(P_n) = n < n + 2$. Comme les deux termes de $P_{n+2}(x) = 2x\,P_{n+1}(x) - P_n(x)$ sont de **degrés strictement différents**, on a :
+        $$\deg(P_{n+2}) = \max(n + 2, n) = n + 2,$$
+        et le coefficient dominant de $P_{n+2}$ est celui de $2x\,P_{n+1}(x)$, soit $2^{n+1} = 2^{(n+2)-1}$. Ainsi $\mathcal{H}(n+2)$ est vraie.
+      - *Conclusion* : par récurrence double, $\mathcal{H}(n)$ est vraie pour tout $n \in \N^*$.
+
+      **3.** Pour tout $n \in \N$, notons $\mathcal{P}(n)$ la conjonction des trois identités : $P_n(1) = 1$, $P_n(-1) = (-1)^n$ et $\forall x \in \R,\ P_n(-x) = (-1)^n P_n(x)$.
+      - *Initialisation* : pour $n = 0$, $P_0(x) = 1$ vérifie $P_0(1) = 1$, $P_0(-1) = 1 = (-1)^0$ et $P_0(-x) = 1 = (-1)^0 P_0(x)$. Pour $n = 1$, $P_1(x) = x$ vérifie $P_1(1) = 1$, $P_1(-1) = -1 = (-1)^1$ et $P_1(-x) = -x = (-1)^1 P_1(x)$.
+      - *Hérédité* : soit $n \in \N$ tel que $\mathcal{P}(n)$ et $\mathcal{P}(n+1)$ soient vraies. Alors :
+        - $P_{n+2}(1) = 2 \cdot 1 \cdot P_{n+1}(1) - P_n(1) = 2 - 1 = 1$ ;
+        - $P_{n+2}(-1) = 2(-1)P_{n+1}(-1) - P_n(-1) = -2(-1)^{n+1} - (-1)^n = 2(-1)^n - (-1)^n = (-1)^n = (-1)^{n+2}$ ;
+        - pour tout $x \in \R$,
+          $$P_{n+2}(-x) = 2(-x)P_{n+1}(-x) - P_n(-x) = -2x(-1)^{n+1}P_{n+1}(x) - (-1)^n P_n(x) = (-1)^n\big(2x P_{n+1}(x) - P_n(x)\big) = (-1)^{n+2} P_{n+2}(x).$$
+        Donc $\mathcal{P}(n+2)$ est vraie.
+      - *Conclusion* : par récurrence double, $\mathcal{P}(n)$ est vraie pour tout $n \in \N$.
+
+      **4.**
+      - **Pour $P_3$** : $P_3(x) = 4x^3 - 3x = x(4x^2 - 3) = 4x\left(x - \frac{\sqrt{3}}{2}\right)\left(x + \frac{\sqrt{3}}{2}\right)$. Les trois racines sont $-\frac{\sqrt{3}}{2}$, $0$ et $\frac{\sqrt{3}}{2}$. Elles sont distinctes et, comme $\frac{\sqrt{3}}{2} < \frac{\sqrt{4}}{2} = 1$, elles appartiennent toutes à $]-1, 1[$.
+      - **Pour $P_4$** : posons $X = x^2$ dans $P_4(x) = 8x^4 - 8x^2 + 1 = 8X^2 - 8X + 1$. Le discriminant vaut $\Delta = (-8)^2 - 4 \times 8 \times 1 = 64 - 32 = 32 > 0$, avec $\sqrt{32} = 4\sqrt{2}$. Les racines en $X$ sont :
+        $$X_1 = \frac{8 - 4\sqrt{2}}{16} = \frac{2 - \sqrt{2}}{4}, \qquad X_2 = \frac{8 + 4\sqrt{2}}{16} = \frac{2 + \sqrt{2}}{4}.$$
+        Comme $1 < \sqrt{2} < 2$, on a $0 < X_1 < X_2 < \frac{2 + 2}{4} = 1$. Les racines $r_1 = \sqrt{X_1} = \frac{\sqrt{2 - \sqrt{2}}}{2}$ et $r_2 = \sqrt{X_2} = \frac{\sqrt{2 + \sqrt{2}}}{2}$ vérifient donc $0 < r_1 < r_2 < 1$, et $P_4$ se factorise en :
+        $$P_4(x) = 8(x^2 - X_1)(x^2 - X_2) = 8(x - r_1)(x + r_1)(x - r_2)(x + r_2).$$
+        Les quatre racines $-r_2 < -r_1 < r_1 < r_2$ sont bien distinctes et toutes dans $]-1, 1[$ (numériquement, $r_1 \approx 0{,}383$ et $r_2 \approx 0{,}924$).
+
+      **5.** Pour tout $n \in \N^*$, notons $\mathcal{Q}(n)$ la propriété : « $\forall x \in \R,\ P_n(x)^2 - P_{n-1}(x)P_{n+1}(x) = 1 - x^2$ ».
+      - *Initialisation ($n = 1$)* : $P_1(x)^2 - P_0(x)P_2(x) = x^2 - 1 \cdot (2x^2 - 1) = 1 - x^2$. $\mathcal{Q}(1)$ est vraie.
+      - *Hérédité* : soit $n \in \N^*$ tel que $\mathcal{Q}(n)$ soit vraie. En utilisant $P_{n+2}(x) = 2x P_{n+1}(x) - P_n(x)$, puis $2x P_n(x) - P_{n+1}(x) = P_{n-1}(x)$ (obtenu en réécrivant la récurrence au rang $n - 1$ : $P_{n+1} = 2x P_n - P_{n-1}$) :
+        $$P_{n+1}(x)^2 - P_n(x)P_{n+2}(x) = P_{n+1}(x)^2 - P_n(x)\big(2x P_{n+1}(x) - P_n(x)\big)$$
+        $$= P_n(x)^2 - P_{n+1}(x)\big(2x P_n(x) - P_{n+1}(x)\big) = P_n(x)^2 - P_{n+1}(x)P_{n-1}(x) = 1 - x^2$$
+        par hypothèse de récurrence. Donc $\mathcal{Q}(n+1)$ est vraie.
+      - *Conclusion* : par récurrence simple, $\mathcal{Q}(n)$ est vraie pour tout $n \in \N^*$.
+
+      **Conséquence (pas de racine commune)** : pour $n = 0$, $P_0(x) = 1$ n'a aucune racine, donc $P_0$ et $P_1$ n'ont pas de racine commune. Soit $n \in \N^*$, et supposons par l'absurde qu'il existe $a \in \R$ tel que $P_n(a) = P_{n+1}(a) = 0$. En évaluant l'identité $\mathcal{Q}(n)$ en $a$, on obtient :
+      $$0^2 - P_{n-1}(a) \times 0 = 1 - a^2 \implies a^2 = 1 \implies a = 1 \text{ ou } a = -1.$$
+      Or d'après la question 3, $P_n(1) = 1 \neq 0$ et $P_n(-1) = (-1)^n \neq 0$ : contradiction. Donc $P_n$ et $P_{n+1}$ n'ont aucune racine commune.
+    bareme:
+      - { critere: "Q1 : $P_2 = 2x^2 - 1$, $P_3 = 4x^3 - 3x$, $P_4 = 8x^4 - 8x^2 + 1$", points: 3 }
+      - { critere: "Q2 : récurrence double (2 rangs initialisés) et justification par degrés strictement différents", points: 4 }
+      - { critere: "Q3 : récurrence double propre pour les trois identités", points: 4 }
+      - { critere: "Q4 : factorisation complète de $P_3$ et de $P_4$ (changement $X = x^2$), encadrement dans $]-1, 1[$", points: 4 }
+      - { critere: "Q5 : récurrence de l'identité $P_n^2 - P_{n-1}P_{n+1} = 1 - x^2$", points: 3 }
+      - { critere: "Q5 : déduction par l'absurde (cas $n = 0$ traité + contradiction en $a = \\pm 1$)", points: 2 }

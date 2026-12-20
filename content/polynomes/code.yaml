@@ -1,0 +1,122 @@
+code:
+  - id: py-poly-horner
+    langage: python
+    titre: Évaluer un polynôme par la méthode de Horner
+    consigne: |
+      On représente un polynôme $P(x) = a_0 + a_1 x + \dots + a_n x^n$ par la liste `coeffs = [a_0, a_1, ..., a_n]`. La **méthode de Horner** réécrit le polynôme sous forme emboîtée :
+      $$P(x) = a_0 + x\big(a_1 + x(a_2 + \dots + x\,a_n)\big),$$
+      ce qui n'exige que $n$ multiplications au lieu de recalculer chaque puissance $x^k$.
+
+      Complète `horner(coeffs, x)` en parcourant les coefficients du degré $n$ jusqu'au degré $0$, puis vérifie sur $P(x) = 2x^3 - 3x^2 - 5x + 6$ que $1$, $2$ et $-\frac32$ sont racines et que $P(3) = 18$.
+    code: |
+      def horner(coeffs, x):
+          n = len(coeffs) - 1
+          val = coeffs[n]
+          # À COMPLÉTER : boucle for de k = 1 à n pour mettre à jour val
+          return val
+
+      # P(x) = 2x^3 - 3x^2 - 5x + 6  ->  coeffs = [a_0, a_1, a_2, a_3]
+      P = [6, -5, -3, 2]
+      for r in [-1.5, 1, 2, 3]:
+          print("P(", r, ") =", horner(P, r))
+    solution: |
+      def horner(coeffs, x):
+          n = len(coeffs) - 1
+          val = coeffs[n]
+          for k in range(1, n + 1):
+              val = val * x + coeffs[n - k]
+          return val
+
+      # P(x) = 2x^3 - 3x^2 - 5x + 6  ->  coeffs = [a_0, a_1, a_2, a_3]
+      P = [6, -5, -3, 2]
+      for r in [-1.5, 1, 2, 3]:
+          print("P(", r, ") =", horner(P, r))
+    test: |
+      assert abs(horner(P, 1)) < 1e-12, "1 doit être racine de P"
+      assert abs(horner(P, 2)) < 1e-12, "2 doit être racine de P"
+      assert abs(horner(P, -1.5)) < 1e-12, "-1.5 doit être racine de P"
+      assert abs(horner(P, 3) - 18) < 1e-12, "P(3) vaut 18"
+      assert abs(horner([7], 42) - 7) < 1e-12, "un polynôme constant vaut sa constante"
+
+  - id: py-poly-ytm-dichotomie
+    langage: python
+    titre: Taux actuariel d'une obligation à 3 ans par dichotomie
+    consigne: |
+      Pour une obligation de maturité $3$ ans (nominal $100$ €, coupon annuel $5$ €, prix de marché $P_0 = 96$ €), le taux actuariel $r > -1$ vérifie $\frac{5}{1+r} + \frac{5}{(1+r)^2} + \frac{105}{(1+r)^3} = 96$. En posant $u = 1 + r > 0$, cela revient à chercher l'unique racine positive du polynôme de degré $3$ :
+      $$P(u) = 96u^3 - 5u^2 - 5u - 105.$$
+      Il n'y a plus de discriminant : on utilise la **méthode de Horner** et une **dichotomie** sur $[0{,}5\,;\,2]$ (où $P(0{,}5) < 0$ et $P(2) > 0$). Complète `dichotomie(coeffs, a, b, eps)` pour approcher $u^*$ puis en déduire le taux actuariel $r^* = u^* - 1$ à $10^{-6}$ près.
+    code: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def horner(coeffs, x):
+          n = len(coeffs) - 1
+          val = coeffs[n]
+          for k in range(1, n + 1):
+              val = val * x + coeffs[n - k]
+          return val
+
+      def dichotomie(coeffs, a, b, eps):
+          # On suppose horner(coeffs, a) < 0 et horner(coeffs, b) > 0
+          while b - a > eps:
+              m = (a + b) / 2
+              # À COMPLÉTER : mettre à jour a ou b selon le signe de horner(coeffs, m)
+              pass
+          return (a + b) / 2
+
+      # P(u) = 96 u^3 - 5 u^2 - 5 u - 105
+      coeffs = [-105, -5, -5, 96]
+      u_star = dichotomie(coeffs, 0.5, 2.0, 1e-8)
+      r_star = u_star - 1
+      print("u* =", round(u_star, 6), "  taux actuariel r* =", round(r_star * 100, 4), "%")
+
+      # Courbe de la valeur actuelle nette selon le taux r
+      rs = np.linspace(0.0, 0.12, 100)
+      van = 5 / (1 + rs) + 5 / (1 + rs)**2 + 105 / (1 + rs)**3 - 96
+      plt.plot(rs * 100, van)
+      plt.plot([0, 12], [0, 0])
+      plt.xlabel("taux r (%)")
+      plt.ylabel("VAN (€)")
+      plt.title("Obligation 3 ans (coupon 5 €, prix 96 €)")
+      plt.show()
+    solution: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def horner(coeffs, x):
+          n = len(coeffs) - 1
+          val = coeffs[n]
+          for k in range(1, n + 1):
+              val = val * x + coeffs[n - k]
+          return val
+
+      def dichotomie(coeffs, a, b, eps):
+          # On suppose horner(coeffs, a) < 0 et horner(coeffs, b) > 0
+          while b - a > eps:
+              m = (a + b) / 2
+              if horner(coeffs, m) < 0:
+                  a = m
+              else:
+                  b = m
+          return (a + b) / 2
+
+      # P(u) = 96 u^3 - 5 u^2 - 5 u - 105
+      coeffs = [-105, -5, -5, 96]
+      u_star = dichotomie(coeffs, 0.5, 2.0, 1e-8)
+      r_star = u_star - 1
+      print("u* =", round(u_star, 6), "  taux actuariel r* =", round(r_star * 100, 4), "%")
+
+      # Courbe de la valeur actuelle nette selon le taux r
+      rs = np.linspace(0.0, 0.12, 100)
+      van = 5 / (1 + rs) + 5 / (1 + rs)**2 + 105 / (1 + rs)**3 - 96
+      plt.plot(rs * 100, van)
+      plt.plot([0, 12], [0, 0])
+      plt.xlabel("taux r (%)")
+      plt.ylabel("VAN (€)")
+      plt.title("Obligation 3 ans (coupon 5 €, prix 96 €)")
+      plt.show()
+    test: |
+      assert abs(horner(coeffs, u_star)) < 1e-6, "P(u*) doit être proche de 0"
+      assert abs(r_star - 0.06510597) < 1e-5, "le taux actuariel vaut environ 6,5106 %"
+      van_star = 5 / (1 + r_star) + 5 / (1 + r_star)**2 + 105 / (1 + r_star)**3 - 96
+      assert abs(van_star) < 1e-6, "la VAN au taux actuariel doit s'annuler"

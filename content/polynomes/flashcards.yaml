@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-poly-degre-nul
+    type: definition
+    recto: "Quel est le degré du polynôme nul ? Et celui d'un polynôme constant non nul ? Que désigne $\\R_n[x]$ ?"
+    verso: "Par convention, $\\deg(0) = -\\infty$. Un polynôme constant non nul est de degré $0$. $\\R_n[x]$ est l'ensemble des polynômes de degré **au plus $n$** (il contient donc le polynôme nul)."
+  - id: fc-poly-degre-operations
+    type: formule
+    recto: "Formules de degré pour la somme $P + Q$ et le produit $PQ$."
+    verso: "$\\deg(P + Q) \\leqslant \\max(\\deg P, \\deg Q)$, avec égalité si $\\deg P \\neq \\deg Q$. Et $\\deg(PQ) = \\deg(P) + \\deg(Q)$ (avec $-\\infty + k = -\\infty$)."
+  - id: fc-poly-integrite
+    type: hypotheses
+    recto: "Dans $\\R[x]$, à quelle condition a-t-on $PQ = 0$ ?"
+    verso: "$PQ = 0 \\iff P = 0 \\text{ ou } Q = 0$ (propriété d'intégrité, conséquence directe de $\\deg(PQ) = \\deg P + \\deg Q$)."
+  - id: fc-poly-factorisation
+    type: formule
+    recto: "Caractérisation d'une racine $a$ d'un polynôme $P \\in \\R[x]$."
+    verso: "$P(a) = 0 \\iff$ il existe $Q \\in \\R[x]$ tel que $\\forall x \\in \\R,\\ P(x) = (x - a)Q(x)$. Si $P \\neq 0$, alors $\\deg(Q) = \\deg(P) - 1$."
+  - id: fc-poly-max-racines
+    type: hypotheses
+    recto: "Théorème sur le nombre maximal de racines d'un polynôme de $\\R_n[x]$."
+    verso: "Tout polynôme de $\\R_n[x]$ admettant au moins **$n + 1$ racines distinctes** est le polynôme nul. Conséquence : deux polynômes de $\\R_n[x]$ qui coïncident en $n + 1$ points distincts ont les mêmes coefficients."
+  - id: fc-poly-division
+    type: definition
+    recto: "Énoncé de la division euclidienne de $A$ par $B \\neq 0$ et cas particulier $B(x) = x - a$."
+    verso: "Il existe un unique couple $(Q, R)$ tel que $A = BQ + R$ avec $\\deg(R) < \\deg(B)$ (inégalité stricte). Si $B(x) = x - a$, le reste est la constante $R = A(a)$."
+  - id: fc-poly-discriminant
+    type: formule
+    recto: "Discriminant et factorisation d'un trinôme $ax^2 + bx + c$ ($a \\neq 0$) lorsque $\\Delta \\geqslant 0$."
+    verso: "$\\Delta = b^2 - 4ac$. Si $\\Delta > 0$ : $a(x - x_1)(x - x_2)$ avec $x_{1,2} = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}$. Si $\\Delta = 0$ : $a(x - x_0)^2$ avec $x_0 = -\\frac{b}{2a}$. Ne jamais oublier le facteur $a$."
+  - id: fc-poly-signe-trinome
+    type: hypotheses
+    recto: "Signe d'un trinôme $ax^2 + bx + c$ ($a \\neq 0$) lorsque $\\Delta < 0$."
+    verso: "Aucune racine réelle : le trinôme garde un **signe constant** sur tout $\\R$, égal au signe strict de son coefficient dominant $a$."
+  - id: fc-poly-somme-produit
+    type: formule
+    recto: "Relations somme-produit des racines d'un trinôme $ax^2 + bx + c$ ($a \\neq 0$), et leur hypothèse indispensable."
+    verso: "**Sous l'hypothèse $\\Delta \\geqslant 0$** : $S = x_1 + x_2 = -\\frac{b}{a}$ et $P = x_1 x_2 = \\frac{c}{a}$. Réciproquement, deux réels de somme $S$ et produit $P$ existent ssi $S^2 - 4P \\geqslant 0$, et sont racines de $x^2 - Sx + P$."
+  - id: fc-poly-signe-racines
+    type: methode
+    recto: "Comment déterminer le signe des racines de $ax^2 + bx + c$ ($a \\neq 0$) à partir des coefficients ?"
+    verso: "1) Si $ac < 0$ ($P < 0$) : automatiquement $\\Delta > 0$ et deux racines de **signes opposés**. 2) Si $c = 0$ : racines $0$ et $-\\frac{b}{a}$. 3) Si $ac > 0$ ($P > 0$) et $\\Delta \\geqslant 0$ : deux racines de **même signe**, celui de $S = -\\frac{b}{a}$."

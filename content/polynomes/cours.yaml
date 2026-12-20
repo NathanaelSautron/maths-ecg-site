@@ -1,0 +1,188 @@
+etapes:
+  - id: polynomes-degre
+    titre: "Polynômes, ℝₙ[x], degré, somme et produit"
+    intuition: |
+      Un polynôme est une somme finie de puissances entières de $x$ pondérées par des coefficients réels. En ECG, on ne construit pas de « polynômes formels » : on confond un polynôme avec la fonction $x \mapsto P(x)$ qu'il définit sur $\R$. Son **degré** repère la plus grande puissance de $x$ réellement présente.
+    exemple: |
+      Posons $P(x) = 3x^3 - 2x + 1$ et $Q(x) = -3x^3 + 5x^2 + 4$. Tous deux sont de degré $3$, avec des coefficients dominants opposés ($3$ et $-3$).
+
+      - **Somme** : $(P + Q)(x) = 5x^2 - 2x + 5$, donc $\deg(P + Q) = 2 < \max(3, 3)$ car les termes en $x^3$ s'annulent.
+      - **Produit** : $(PQ)(x) = -9x^6 + 15x^5 + 6x^4 - x^3 + 5x^2 - 8x + 4$, donc $\deg(PQ) = 6 = 3 + 3$ et son coefficient dominant vaut $3 \times (-3) = -9$.
+    enonce: |
+      - Une **fonction polynôme** (ou **polynôme**) à coefficients réels est une fonction $P : \R \to \R$ de la forme
+        $$P(x) = \sum_{k=0}^{n} a_k x^k = a_0 + a_1 x + \dots + a_n x^n, \qquad (a_0, \dots, a_n) \in \R^{n+1}.$$
+        L'ensemble des polynômes à coefficients réels est noté $\R[x]$.
+      - Si $P$ n'est pas le polynôme nul, le plus grand entier $n \in \N$ tel que $a_n \neq 0$ est appelé **degré** de $P$, noté $\deg(P)$, et $a_n$ est son **coefficient dominant**. Par convention, pour le polynôme nul $0$ :
+        $$\deg(0) = -\infty.$$
+        Un polynôme constant non nul est de degré $0$.
+      - Pour tout $n \in \N$, on note $\R_n[x]$ l'ensemble des polynômes de degré **au plus $n$** :
+        $$\R_n[x] = \{P \in \R[x] \,/\, \deg(P) \leqslant n\}.$$
+        En particulier, le polynôme nul appartient à $\R_n[x]$ pour tout $n \in \N$.
+      - **Opérations** (pour $P, Q \in \R[x]$) :
+        - $\deg(P + Q) \leqslant \max\big(\deg(P), \deg(Q)\big)$, avec **égalité** dès que $\deg(P) \neq \deg(Q)$ ;
+        - $\deg(PQ) = \deg(P) + \deg(Q)$ (avec la convention $-\infty + k = -\infty$ et $(-\infty) + (-\infty) = -\infty$).
+      - **Intégrité** : pour tous $P, Q \in \R[x]$, $PQ = 0 \iff P = 0 \text{ ou } Q = 0$.
+    piege: |
+      Ne confonds pas $\deg(0) = -\infty$ avec $\deg(1) = 0$ : un polynôme constant non nul est de degré $0$, seul le polynôme nul a pour degré $-\infty$. Par ailleurs, $\deg(P+Q)$ peut être **strictement inférieur** à $\max(\deg P, \deg Q)$ lorsque les termes dominants s'annulent.
+    question:
+      id: q-poly-degre
+      type: numerique
+      enonce: "Quel est le degré du polynôme $P(x) = (x^2 - 1)^2 - x^4 + 3x$ ?"
+      reponse: 2
+      tolerance: 0
+      explication: "En développant : $P(x) = (x^4 - 2x^2 + 1) - x^4 + 3x = -2x^2 + 3x + 1$. Les termes en $x^4$ s'annulent et le coefficient de $x^2$ vaut $-2 \\neq 0$, donc $\\deg(P) = 2$."
+
+  - id: racines-factorisation
+    titre: "Racines, factorisation par (x − a) et nombre maximal de racines"
+    intuition: |
+      Dire que $a$ est racine de $P$, c'est dire que $P$ s'annule en $a$, ce qui permet de « décrocher » un facteur $(x - a)$ et de faire chuter le degré de $1$. Comme le degré ne peut pas descendre sous $0$ pour un polynôme non nul, un polynôme non nul de degré $n$ ne peut pas avoir plus de $n$ racines distinctes.
+    exemple: |
+      Soit $P(x) = x^3 - 6x^2 + 11x - 6$. On teste une racine simple : $P(1) = 1 - 6 + 11 - 6 = 0$. Donc $P$ se factorise par $(x - 1)$ :
+      $$P(x) = (x - 1)(x^2 - 5x + 6).$$
+      Or $x^2 - 5x + 6 = (x - 2)(x - 3)$, d'où la factorisation complète $P(x) = (x - 1)(x - 2)(x - 3)$. Les racines de $P$ sont $1$, $2$ et $3$.
+    enonce: |
+      Soit $P \in \R[x]$ et $a \in \R$.
+
+      - On dit que $a$ est une **racine** de $P$ si $P(a) = 0$.
+      - **Factorisation par $(x - a)$** (admis) : $a$ est racine de $P$ **si et seulement si** il existe $Q \in \R[x]$ tel que
+        $$\forall x \in \R, \quad P(x) = (x - a)Q(x).$$
+        Lorsque $P \neq 0$, on a alors $\deg(Q) = \deg(P) - 1$.
+      - **Extension à $k$ racines distinctes** : si $a_1, \dots, a_k$ sont $k$ racines **deux à deux distinctes** de $P$, alors il existe $Q \in \R[x]$ tel que $P(x) = (x - a_1)\cdots(x - a_k)Q(x)$.
+      - **Nombre maximal de racines** (application fondamentale) : tout polynôme de $\R_n[x]$ admettant **au moins $n + 1$ racines distinctes** est le polynôme nul.
+        De façon équivalente, un polynôme non nul de degré $n$ possède **au plus $n$ racines réelles distinctes**.
+      - **Conséquence (unicité des coefficients)** : si deux polynômes $P$ et $Q$ de $\R_n[x]$ prennent la même valeur en au moins $n + 1$ points distincts (en particulier s'ils définissent la même fonction sur $\R$), alors $P = Q$ et ils ont les mêmes coefficients.
+    piege: |
+      Le mot **distinctes** est indispensable, et l'appartenance à $\R_n[x]$ n'exclut pas le polynôme nul. En outre, un polynôme nul en $n+1$ points ne peut pas être de degré $n$ : il est nécessairement le polynôme nul (de degré $-\infty$). Enfin, $(x - 1)^2$ est de degré $2$ mais n'a qu'une seule racine réelle distincte : « au plus $n$ », pas « exactement $n$ ».
+    question:
+      id: q-poly-racines
+      type: vraifaux
+      enonce: "Soit $P \\in \\R_2[x]$ tel que $P(0) = P(1) = P(2) = 4$. Alors $P(x) = 4$ pour tout $x \\in \\R$."
+      reponse: true
+      explication: "Posons $Q(x) = P(x) - 4$. Comme $P \\in \\R_2[x]$, on a $Q \\in \\R_2[x]$ et $Q$ admet $3$ racines distinctes ($0$, $1$ et $2$). D'après le théorème sur le nombre maximal de racines, $Q$ est le polynôme nul, donc $P(x) = 4$ pour tout $x \\in \\R$."
+
+  - id: division-euclidienne
+    titre: Pratique de la division euclidienne
+    intuition: |
+      Diviser un polynôme $A$ par un polynôme non nul $B$ suit exactement le même principe que la division posée des entiers : à chaque étape, on choisit le monôme qui annule le terme de plus haut degré du reste, jusqu'à ce que le degré du reste devienne strictement inférieur à celui de $B$.
+    exemple: |
+      Divisons $A(x) = 2x^3 - x^2 + 3x - 4$ par $B(x) = x^2 - x + 1$ :
+
+      1. Pour éliminer $2x^3$ avec $x^2$, on prend $2x$ : $A(x) - 2x\,B(x) = (2x^3 - x^2 + 3x - 4) - (2x^3 - 2x^2 + 2x) = x^2 + x - 4$.
+      2. Pour éliminer $x^2$ avec $x^2$, on ajoute $1$ : $(x^2 + x - 4) - 1 \cdot B(x) = (x^2 + x - 4) - (x^2 - x + 1) = 2x - 5$.
+      3. Comme $\deg(2x - 5) = 1 < 2 = \deg(B)$, on s'arrête.
+
+      Ainsi :
+      $$2x^3 - x^2 + 3x - 4 = (x^2 - x + 1)(2x + 1) + (2x - 5),$$
+      avec quotient $Q(x) = 2x + 1$ et reste $R(x) = 2x - 5$.
+    enonce: |
+      **Division euclidienne** (résultat admis, pratiqué sur des exemples au programme). Soient $A, B \in \R[x]$ avec $B \neq 0$. Il existe un unique couple $(Q, R)$ de polynômes de $\R[x]$ tel que :
+      $$A = BQ + R \qquad \text{et} \qquad \deg(R) < \deg(B).$$
+      $Q$ est appelé le **quotient** et $R$ le **reste** de la division euclidienne de $A$ par $B$.
+
+      - **Cas particulier $B(x) = x - a$** : le reste $R$ est de degré strictement inférieur à $1$, donc c'est une constante $r \in \R$. En évaluant $A(x) = (x - a)Q(x) + r$ en $x = a$, on obtient immédiatement :
+        $$r = A(a).$$
+        On retrouve ainsi que $A$ est divisible par $(x - a)$ ($R = 0$) si et seulement si $A(a) = 0$.
+      - Pour factoriser $A$ par $(x - a)$ lorsqu'on connaît une racine $a$, on peut utiliser soit la **division euclidienne posée**, soit la méthode par **identification des coefficients** (on écrit $A(x) = (x - a)(c_{n-1}x^{n-1} + \dots + c_0)$, on développe et on identifie les coefficients).
+    piege: |
+      N'oublie jamais l'inégalité **stricte** $\deg(R) < \deg(B)$ : écrire $x^2 = (x-1)(x) + x$ n'est pas une division euclidienne car $\deg(x) = 1 = \deg(x-1)$ (il faut pousser une étape de plus : $x^2 = (x-1)(x+1) + 1$). En posant la division, laisse une colonne avec $0x^k$ pour chaque puissance manquante de $A$.
+    question:
+      id: q-poly-division
+      type: numerique
+      enonce: "Quel est le reste de la division euclidienne de $A(x) = 3x^3 - 2x^2 + x - 5$ par $x - 2$ ?"
+      reponse: 13
+      tolerance: 0
+      explication: "Le reste de la division de $A(x)$ par $(x - 2)$ est la constante $A(2) = 3 \\times 8 - 2 \\times 4 + 2 - 5 = 24 - 8 + 2 - 5 = 13$."
+
+  - id: trinome-signe
+    titre: "Trinôme du second degré : discriminant, factorisation et signe"
+    intuition: |
+      La courbe d'un trinôme $ax^2 + bx + c$ ($a \neq 0$) est une parabole. La mettre sous forme canonique revient à repérer son sommet : selon le signe du **discriminant** $\Delta$, la parabole coupe l'axe des abscisses deux fois ($\Delta > 0$), lui est tangente ($\Delta = 0$) ou ne le touche jamais ($\Delta < 0$, donc signe constant sur tout $\R$).
+    exemple: |
+      - Pour $T_1(x) = 2x^2 - 5x + 2$ : $\Delta = (-5)^2 - 4 \times 2 \times 2 = 25 - 16 = 9 = 3^2 > 0$. Les racines sont $x_1 = \frac{5 - 3}{4} = \frac12$ et $x_2 = \frac{5 + 3}{4} = 2$. Donc $T_1(x) = 2\left(x - \frac12\right)(x - 2) = (2x - 1)(x - 2)$, positif sur $]-\infty, \frac12] \cup [2, +\infty[$ et négatif sur $[\frac12, 2]$.
+      - Pour $T_2(x) = -x^2 + 2x - 5$ : $\Delta = 2^2 - 4 \times (-1) \times (-5) = 4 - 20 = -16 < 0$. Aucune racine réelle, et comme $a = -1 < 0$, on a $T_2(x) < 0$ pour **tout** $x \in \R$.
+    enonce: |
+      Soit $P(x) = ax^2 + bx + c$ avec $a \in \R^*$ et $(b, c) \in \R^2$. On pose $\Delta = b^2 - 4ac$ (**discriminant**). La **forme canonique** s'écrit :
+      $$P(x) = a\left[\left(x + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a^2}\right].$$
+
+      - **Si $\Delta > 0$** : $P$ admet deux racines réelles distinctes $x_1 = \dfrac{-b - \sqrt{\Delta}}{2a}$ et $x_2 = \dfrac{-b + \sqrt{\Delta}}{2a}$, et se factorise en
+        $$P(x) = a(x - x_1)(x - x_2).$$
+        $P(x)$ est du signe de $a$ à l'extérieur des racines et du signe de $-a$ entre les racines.
+      - **Si $\Delta = 0$** : $P$ admet une unique racine réelle (dite **double**) $x_0 = -\dfrac{b}{2a}$, et
+        $$P(x) = a(x - x_0)^2.$$
+        $P(x)$ est du signe de $a$ sur $\R \setminus \{x_0\}$ et s'annule en $x_0$.
+      - **Si $\Delta < 0$** : $P$ n'a **aucune racine réelle** et ne se factorise pas en facteurs du premier degré dans $\R[x]$. Son **signe est constant** sur $\R$, égal au signe de $a$ (strictement du signe de $a$ pour tout $x \in \R$).
+    piege: |
+      Deux erreurs classiques en copie :
+      1. Oublier le coefficient $a$ dans la factorisation $a(x - x_1)(x - x_2)$ : écrire $(x - \frac12)(x - 2)$ pour $2x^2 - 5x + 2$ divise le polynôme par $2$ !
+      2. Appliquer le discriminant quand le coefficient de $x^2$ dépend d'un paramètre sans vérifier d'abord le cas $a = 0$.
+    question:
+      id: q-poly-trinome
+      type: qcm
+      enonce: "Soit $P(x) = -2x^2 + 6x - 5$. Quelles affirmations sont vraies ? (plusieurs réponses possibles)"
+      choix:
+        - "Son discriminant vaut $\\Delta = -4$."
+        - "$P$ admet deux racines réelles distinctes."
+        - "Pour tout $x \\in \\R$, $P(x) < 0$."
+        - "Pour tout $x \\in \\R$, $P(x) > 0$."
+      reponses: [0, 2]
+      explication: "$\\Delta = 6^2 - 4 \\times (-2) \\times (-5) = 36 - 40 = -4 < 0$. $P$ n'a donc aucune racine réelle et garde un signe constant sur $\\R$, celui de $a = -2 < 0$ : $P(x) < 0$ pour tout $x \\in \\R$."
+    viz: polynome-racines
+
+  - id: somme-produit-signe
+    titre: "Somme, produit et signe des racines d'un trinôme"
+    intuition: |
+      En développant $a(x - x_1)(x - x_2) = ax^2 - a(x_1 + x_2)x + a x_1 x_2$, on lit directement la somme et le produit des racines dans les coefficients du trinôme. On peut ainsi trouver une seconde racine de tête, ou connaître le **signe des racines** sans calculer $\sqrt{\Delta}$ — exactement ce qui garantit l'unicité du taux actuariel d'une obligation à 2 ans.
+    exemple: |
+      - Pour $2x^2 - 7x + 3 = 0$, on repère la racine évidente $x_1 = 3$ ($2 \times 9 - 21 + 3 = 0$). Comme le produit vaut $P = \frac{c}{a} = \frac32$, la seconde racine vaut immédiatement $x_2 = \frac{3/2}{3} = \frac12$. On vérifie que la somme vaut bien $3 + \frac12 = \frac72 = -\frac{b}{a}$.
+      - Pour l'obligation du chapitre, $98u^2 - 5u - 105 = 0$ a $a = 98 > 0$ et $c = -105 < 0$, donc $ac < 0$. Sans calculer $\Delta$, on sait que $\Delta > 0$ et que le produit $P = \frac{-105}{98} < 0$ : il existe exactement une racine strictement négative et une racine strictement positive.
+    enonce: |
+      Soit $P(x) = ax^2 + bx + c$ avec $a \neq 0$, de discriminant $\Delta = b^2 - 4ac$.
+
+      - **Relations coefficients-racines** : si $\Delta \geqslant 0$, en notant $x_1$ et $x_2$ les racines réelles de $P$ (éventuellement confondues si $\Delta = 0$), alors :
+        $$S = x_1 + x_2 = -\frac{b}{a}, \qquad P = x_1 x_2 = \frac{c}{a}.$$
+      - **Réciproque** : deux réels $x_1, x_2$ ont pour somme $S$ et pour produit $P$ **si et seulement si** ce sont les racines du trinôme $x^2 - Sx + P$. De tels réels existent si et seulement si $S^2 - 4P \geqslant 0$.
+      - **Signe des racines** (en fonction des coefficients) :
+        - Si $ac < 0$ (c'est-à-dire $P = \frac{c}{a} < 0$), alors $\Delta = b^2 - 4ac > 0$ automatiquement : le trinôme admet **deux racines réelles distinctes de signes strictement opposés**.
+        - Si $\Delta \geqslant 0$ et $ac > 0$ ($P > 0$), les racines sont **de même signe**, non nulles :
+          - toutes deux strictement positives si $S = -\frac{b}{a} > 0$ (soit $a$ et $b$ de signes opposés) ;
+          - toutes deux strictement négatives si $S = -\frac{b}{a} < 0$ (soit $a$ et $b$ de même signe).
+        - Si $c = 0$, $0$ est racine et l'autre racine vaut $-\frac{b}{a}$.
+    piege: |
+      Ne jamais affirmer que la somme des racines réelles vaut $-\frac{b}{a}$ **sans avoir vérifié que $\Delta \geqslant 0$** ! Pour $x^2 + x + 1$, on a $-\frac{b}{a} = -1$ et $\frac{c}{a} = 1$, mais $\Delta = -3 < 0$ : il n'y a aucune racine réelle. Seul le cas $ac < 0$ dispense du calcul de $\Delta$, car $b^2 \geqslant 0$ et $-4ac > 0$ entraînent $\Delta > 0$.
+    question:
+      id: q-poly-somme-produit
+      type: vraifaux
+      enonce: "Si $a$ et $c$ sont de signes strictement opposés, alors le trinôme $ax^2 + bx + c$ possède toujours exactement une racine strictement positive et une racine strictement négative."
+      reponse: true
+      explication: "Comme $ac < 0$, on a $\\Delta = b^2 - 4ac \\geqslant -4ac > 0$, donc deux racines réelles distinctes. Leur produit vaut $\\frac{c}{a} < 0$, donc elles sont nécessairement non nulles et de signes opposés."
+    viz: polynome-racines
+
+methodes:
+  - id: m-poly-factoriser
+    si: "Je dois **factoriser** un polynôme de degré $n \\geqslant 3$."
+    alors: |
+      1. Je cherche une **racine évidente** $a$ parmi $0, 1, -1, 2, -2$ (ou j'utilise celle indiquée par l'énoncé).
+      2. Je vérifie explicitement $P(a) = 0$ dans la copie et j'en déduis l'existence d'un polynôme $Q \in \R_{n-1}[x]$ tel que $P(x) = (x - a)Q(x)$.
+      3. Je détermine $Q$ soit par **division euclidienne posée** de $P$ par $(x - a)$, soit par **identification des coefficients**.
+      4. Je factorise ensuite $Q$ (par discriminant si $\deg Q = 2$, ou en recommençant).
+    exemple: |
+      Pour $P(x) = 2x^3 - 3x^2 - 5x + 6$, on note $P(1) = 2 - 3 - 5 + 6 = 0$, puis on trouve $P(x) = (x - 1)(2x^2 - x - 6)$ et enfin $P(x) = (x - 1)(2x + 3)(x - 2)$.
+  - id: m-poly-identite
+    si: "Je dois montrer qu'un **polynôme est nul** ou que **deux polynômes ont les mêmes coefficients**."
+    alors: |
+      1. Pour montrer $P = Q$, je pose $D = P - Q$.
+      2. Je borne le degré de $D$ : je justifie que $D \in \R_n[x]$ pour un entier $n$ convenable.
+      3. J'exhibe au moins **$n + 1$ racines distinctes** de $D$ (ou je constate que $D$ s'annule sur tout un intervalle non réduit à un point).
+      4. Je cite le théorème : « $D \in \R_n[x]$ admet au moins $n + 1$ racines distinctes, donc $D$ est le polynôme nul », d'où $P = Q$.
+  - id: m-poly-parametre
+    si: "Je dois résoudre ou discuter un **trinôme dépendant d'un paramètre $m$**."
+    alors: |
+      1. Je commence **toujours** par isoler les valeurs de $m$ qui annulent le coefficient $a(m)$ de $x^2$ : pour ces valeurs, l'équation n'est plus du second degré (elle devient affine ou constante).
+      2. Pour $a(m) \neq 0$, je calcule le discriminant $\Delta(m)$ et j'étudie son signe suivant $m$ (tableau de signe).
+      3. Je conclus cas par cas en donnant le nombre de racines, leur expression si demandée, et leur signe via $P(m) = \frac{c(m)}{a(m)}$ et $S(m) = -\frac{b(m)}{a(m)}$ dans la zone $\Delta(m) \geqslant 0$.
+  - id: m-poly-signe-racines
+    si: "On me demande le **signe des racines** d'un trinôme sans nécessairement les calculer."
+    alors: |
+      1. Je teste d'abord le signe de $ac$ : si $ac < 0$, alors $\Delta > 0$ et les deux racines sont de signes strictement opposés (inutile de calculer $\Delta$).
+      2. Si $c = 0$, $0$ est racine et l'autre vaut $-\frac{b}{a}$.
+      3. Si $ac > 0$, je vérifie d'abord que $\Delta \geqslant 0$ (sinon aucune racine réelle !). Si $\Delta \geqslant 0$, les deux racines ont le même signe, égal à celui de $S = -\frac{b}{a}$.
