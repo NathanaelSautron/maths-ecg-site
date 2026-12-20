@@ -1,0 +1,38 @@
+id: info-numpy
+titre: Calcul matriciel avec numpy et graphiques matplotlib
+prerequis: [info-python, matrices]
+programme:
+  annee: 1
+  semestres: [1, 2, 3, 4]
+  rubriques:
+    - Tableaux ndarray, indexation 2D, slicing et vectorisation
+    - Produit matriciel, transposée et formes quadratiques
+    - Algèbre linéaire numérique avec numpy.linalg
+    - "Graphiques matplotlib : courbes, nuages de points et lignes de niveau"
+manuel: []
+objectif:
+  savoirFaire:
+    - "Créer, découper et vectoriser des calculs sur des tableaux `numpy.ndarray` sans boucles inutiles (broadcasting, `axis=0/1`)."
+    - "Distinguer le produit terme à terme (`*`) du produit matriciel (`@` / `np.dot`) et calculer $w^\\top \\Sigma w$ en une ligne."
+    - "Résoudre $Ax = b$ avec `np.linalg.solve` et diagonaliser une matrice symétrique avec `np.linalg.eigh`."
+    - "Tracer des courbes, des histogrammes et des lignes de niveau (`plt.contour` + `np.meshgrid`) avec `matplotlib`."
+finance:
+  titre: Rendement espéré et volatilité d'un portefeuille à 3 actifs en une ligne
+  probleme: |
+    Un portefeuille investit les poids $w = (0{,}5,\ 0{,}3,\ 0{,}2)^\top$ sur trois actifs de rendements espérés $\mu = (8\,\%,\ 5\,\%,\ 10\,\%)^\top$ et de matrice de covariance annuelle :
+    $$\Sigma = \begin{pmatrix} 0{,}04 & 0{,}01 & 0{,}02 \\ 0{,}01 & 0{,}02 & 0{,}005 \\ 0{,}02 & 0{,}005 & 0{,}09 \end{pmatrix}.$$
+
+    Comment calculer le rendement espéré $\mu_p = w^\top \mu$ et la volatilité $\sigma_p = \sqrt{w^\top \Sigma w}$ sans aucune boucle, et vérifier numériquement que $\Sigma$ est bien symétrique définie positive ?
+  resolution: |
+    - **Rendement espéré** :
+      $$\mu_p = w^\top \mu = 0{,}5 \times 0{,}08 + 0{,}3 \times 0{,}05 + 0{,}2 \times 0{,}10 = 0{,}04 + 0{,}015 + 0{,}02 = 0{,}075 \quad (7{,}5\,\%).$$
+    - **Produit $\Sigma w$** :
+      $$\Sigma w = \begin{pmatrix} 0{,}5(0{,}04) + 0{,}3(0{,}01) + 0{,}2(0{,}02) \\ 0{,}5(0{,}01) + 0{,}3(0{,}02) + 0{,}2(0{,}005) \\ 0{,}5(0{,}02) + 0{,}3(0{,}005) + 0{,}2(0{,}09) \end{pmatrix} = \begin{pmatrix} 0{,}027 \\ 0{,}012 \\ 0{,}0295 \end{pmatrix}.$$
+    - **Variance et volatilité** :
+      $$\sigma_p^2 = w^\top (\Sigma w) = 0{,}5(0{,}027) + 0{,}3(0{,}012) + 0{,}2(0{,}0295) = 0{,}0135 + 0{,}0036 + 0{,}0059 = 0{,}0230,$$
+      d'où $\sigma_p = \sqrt{0{,}023} \approx 0{,}1517$, soit **$15{,}17\,\%$** (inférieur à la moyenne pondérée des volatilités individuelles $0{,}5 \times 20\,\% + 0{,}3 \times 14{,}14\,\% + 0{,}2 \times 30\,\% \approx 20{,}24\,\%$ grâce à la diversification).
+    - **En NumPy** : `mu_p = w @ mu`, `sigma_p = np.sqrt(w @ Sigma @ w)`, et `np.linalg.eigvalsh(Sigma).min() > 0` vérifie la stricte positivité des valeurs propres (condition de définie positivité pour une matrice symétrique).
+visualisations:
+  - id: lignes-niveau
+    titre: Lignes de niveau de la variance d'un portefeuille à 2 actifs
+    description: "Fais varier $\\sigma_1$, $\\sigma_2$ et la corrélation $\\rho$ : le portefeuille de variance minimale est le point de tangence entre la droite $w_1 + w_2 = 1$ et une ellipse d'iso-volatilité."

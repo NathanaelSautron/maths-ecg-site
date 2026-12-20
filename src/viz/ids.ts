@@ -7,5 +7,6 @@ export const VIZ_IDS = [
   'suites-recurrentes',
   'replication-matrice',
   'courbe-rendements',
+  'lignes-niveau',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

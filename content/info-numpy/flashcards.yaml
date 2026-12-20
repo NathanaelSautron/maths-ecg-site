@@ -1,0 +1,56 @@
+flashcards:
+  - id: fc-np-star-matmul
+    type: definition
+    recto: |
+      Dans NumPy, quelle différence entre `A * B`, `A @ B` et `A ** 2` sur deux matrices carrées ?
+    verso: |
+      - `A * B` : produit terme à terme (Hadamard).
+      - `A @ B` (ou `np.dot(A, B)`) : produit matriciel usuel.
+      - `A ** 2` : carré de chaque coefficient (pour $A^2$, utiliser `A @ A` ou `np.linalg.matrix_power(A, 2)`).
+  - id: fc-np-axis
+    type: methode
+    recto: |
+      Sur une matrice `R` de taille $(T, N)$ ($T$ dates en lignes, $N$ actifs en colonnes), que calcule `R.mean(axis=0)` vs `R.mean(axis=1)` ?
+    verso: |
+      - `R.mean(axis=0)` : moyenne le long des lignes $\to$ vecteur de taille $N$ (un rendement moyen par actif).
+      - `R.mean(axis=1)` : moyenne le long des colonnes $\to$ vecteur de taille $T$ (rendement moyen du portefeuille équipondéré à chaque date).
+  - id: fc-np-vue-copie
+    type: hypotheses
+    recto: |
+      Un slicing NumPy `v = A[:, 0]` crée-t-il une copie indépendante de `A` ?
+    verso: |
+      **Non** : contrairement aux listes Python, un slicing NumPy renvoie une **vue** partageant la même mémoire. Modifier `v` modifie `A`. Pour copier : `v = A[:, 0].copy()`.
+  - id: fc-np-broadcasting
+    type: definition
+    recto: |
+      Quand deux tableaux NumPy sont-ils compatibles pour le *broadcasting* ?
+    verso: |
+      On aligne leurs formes (`shape`) par la droite : pour chaque axe, les dimensions doivent être égales ou l'une des deux doit valoir `1` (exemple : `(T, N)` et `(N,)`).
+  - id: fc-np-solve-inv
+    type: methode
+    recto: |
+      Pour résoudre numériquement $Ax = b$ en NumPy, pourquoi préférer `np.linalg.solve(A, b)` à `np.linalg.inv(A) @ b` ?
+    verso: |
+      `np.linalg.solve` est à la fois plus rapide et numériquement plus stable (factorisation LU sans calculer explicitement l'inverse).
+  - id: fc-np-eigh
+    type: formule
+    recto: |
+      Que renvoie `vals, Q = np.linalg.eigh(S)` pour une matrice symétrique réelle $S$ ?
+    verso: |
+      - `vals` : valeurs propres réelles **triées par ordre croissant**.
+      - `Q` : matrice orthogonale ($Q^\top Q = I_n$) dont les **colonnes** `Q[:, k]` sont des vecteurs propres unitaires associés à `vals[k]`.
+  - id: fc-np-cov-matrice
+    type: formule
+    recto: |
+      Comment écrire la matrice de covariance empirique sans biais $S$ d'une matrice de rendements $R$ de taille $(T, N)$ en deux lignes NumPy ?
+    verso: |
+      ```python
+      Rc = R - R.mean(axis=0)
+      S = (Rc.T @ Rc) / (R.shape[0] - 1)
+      ```
+  - id: fc-np-meshgrid
+    type: methode
+    recto: |
+      Pourquoi faut-il appeler `X, Y = np.meshgrid(x, y)` avant `plt.contour(X, Y, Z)` ?
+    verso: |
+      `plt.contour` attend des tableaux 2D couvrant tout le rectangle $[a, b] \times [c, d]$. `meshgrid` transforme deux vecteurs 1D de tailles $m$ et $p$ en deux grilles 2D de forme `(p, m)` sur lesquelles on évalue `Z = f(X, Y)`.

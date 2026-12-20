@@ -1,0 +1,149 @@
+entree:
+  - id: e-np-shape
+    type: numerique
+    enonce: |
+      Soit `A = np.zeros((4, 3))`. Combien d'éléments contient `A` (`A.size`) ?
+    reponse: 12
+    tolerance: 0
+    explication: |
+      Une matrice de forme `(4, 3)` possède $4 \times 3 = 12$ éléments.
+  - id: e-np-linspace
+    type: numerique
+    enonce: |
+      Quelle est la longueur (`len`) du tableau `np.linspace(0, 10, 5)` ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      Le troisième argument de `np.linspace(a, b, N)` est le nombre exact de points (bornes $a$ et $b$ incluses), ici `5` (`[0., 2.5, 5., 7.5, 10.]`).
+  - id: e-np-hadamard
+    type: numerique
+    enonce: |
+      Soient `u = np.array([2, 3])` et `v = np.array([4, 5])`. Que vaut `(u * v).sum()` ?
+    reponse: 23
+    tolerance: 0
+    explication: |
+      `u * v` vaut `[8, 15]` (produit terme à terme), dont la somme vaut $8 + 15 = 23$ (soit aussi `u @ v`).
+  - id: e-np-vue
+    type: vraifaux
+    enonce: |
+      En NumPy, le slicing `b = a[1:3]` renvoie par défaut une vue partageant la même mémoire que `a`.
+    reponse: true
+    explication: |
+      Vrai : contrairement aux listes Python, un slicing NumPy crée une vue. Il faut `.copy()` pour dupliquer la mémoire.
+  - id: e-np-eye
+    type: numerique
+    enonce: |
+      Que vaut `np.trace(np.eye(5))` ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      La matrice identité $I_5$ a cinq $1$ sur sa diagonale, donc sa trace vaut `5`.
+
+sortie:
+  - id: s-np-axis0
+    etape: ndarray-vectorisation
+    type: numerique
+    enonce: |
+      Soit `A = np.array([[1, 3, 5], [7, 9, 11]])`. Quelle valeur vaut `A.sum(axis=0)[2]` ?
+    reponse: 16
+    tolerance: 0
+    explication: |
+      `axis=0` somme par colonne : `[8, 12, 16]`. L'élément d'indice 2 vaut $5 + 11 = 16$.
+  - id: s-np-axis1
+    etape: ndarray-vectorisation
+    type: numerique
+    enonce: |
+      Avec la même matrice `A = np.array([[1, 3, 5], [7, 9, 11]])`, quelle valeur vaut `A.mean(axis=1)[0]` ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      `axis=1` calcule la moyenne par ligne : ligne 0 a pour moyenne $(1 + 3 + 5)/3 = 3$.
+  - id: s-np-vue-modif
+    etape: ndarray-vectorisation
+    type: numerique
+    enonce: |
+      On exécute :
+      ```python
+      A = np.array([[1, 2], [3, 4]])
+      v = A[0, :]
+      v[1] = 20
+      ```
+      Que vaut `A.sum()` ?
+    reponse: 28
+    tolerance: 0
+    explication: |
+      `v` est une vue de la première ligne de `A`, donc `A` devient `[[1, 20], [3, 4]]`, de somme $1 + 20 + 3 + 4 = 28$.
+  - id: s-np-matmul-pow
+    etape: produit-matriciel
+    type: numerique
+    enonce: |
+      Soit `A = np.array([[1, 3], [0, 1]])`. Que vaut `(A @ A)[0, 1]` ?
+    reponse: 6
+    tolerance: 0
+    explication: |
+      $A^2 = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 6 \\ 0 & 1 \end{pmatrix}$, donc `(A @ A)[0, 1] = 6` (alors que `(A ** 2)[0, 1] = 9`).
+  - id: s-np-quad
+    etape: produit-matriciel
+    type: numerique
+    enonce: |
+      Avec `w = np.array([0.5, 0.5])` et `Sigma = np.array([[0.04, 0.0], [0.0, 0.16]])`, que vaut `w @ Sigma @ w` ?
+    reponse: 0.05
+    tolerance: 1e-6
+    explication: |
+      $w^\top \Sigma w = 0{,}25 \times 0{,}04 + 0{,}25 \times 0{,}16 = 0{,}01 + 0{,}04 = 0{,}05$.
+  - id: s-np-solve
+    etape: numpy-linalg
+    type: qcm
+    enonce: |
+      Pour résoudre $Ax = b$ avec une matrice inversible `A` en NumPy, quelle instruction est recommandée ?
+    choix:
+      - "`np.linalg.solve(A, b)`"
+      - "`b / A`"
+      - "`A @ b`"
+      - "`np.linalg.inv(A) * b`"
+    reponses: [0]
+    explication: |
+      `np.linalg.solve(A, b)` résout $Ax = b$ de façon directe et numériquement stable. `b / A` fait une division terme à terme et `inv(A) * b` utilise `*` au lieu de `@`.
+  - id: s-np-eigh-col
+    etape: numpy-linalg
+    type: vraifaux
+    enonce: |
+      Si `vals, Q = np.linalg.eigh(S)` pour une matrice symétrique réelle $S$, alors le vecteur propre associé à `vals[0]` est la **colonne** `Q[:, 0]`.
+    reponse: true
+    explication: |
+      Vrai : dans `eig` comme dans `eigh`, les vecteurs propres sont stockés en **colonnes** de la matrice de passage `Q`.
+  - id: s-np-sdp
+    etape: numpy-linalg
+    type: qcm
+    enonce: |
+      Soit $S \in \mathcal{M}_3(\R)$ symétrique réelle telle que `np.linalg.eigvalsh(S)` renvoie `array([0.01, 0.04, 0.12])`. Quelles affirmations sont vraies ? (plusieurs réponses)
+    choix:
+      - "$S$ est symétrique définie positive."
+      - "$S$ est inversible."
+      - "La plus petite valeur propre de $S$ vaut $0{,}01$."
+      - "Il existe $x \\neq 0$ tel que $x^\\top S x = 0$."
+    reponses: [0, 1, 2]
+    explication: |
+      Toutes les valeurs propres sont strictement positives ($0{,}01 > 0$), donc $S$ est symétrique définie positive et inversible (0 n'est pas valeur propre), et $x^\top S x > 0$ pour tout $x \neq 0$.
+  - id: s-np-meshgrid
+    etape: matplotlib-niveaux
+    type: numerique
+    enonce: |
+      Si `x = np.linspace(-1, 1, 10)` et `y = np.linspace(-2, 2, 15)`, puis `X, Y = np.meshgrid(x, y)`, combien de **lignes** (`X.shape[0]`) possède `X` ?
+    reponse: 15
+    tolerance: 0
+    explication: |
+      Par défaut (`indexing='xy'`), `np.meshgrid(x, y)` renvoie des grilles de forme `(len(y), len(x)) = (15, 10)`, soit `15` lignes.
+  - id: s-np-hist
+    etape: matplotlib-niveaux
+    type: qcm
+    enonce: |
+      Quelle option de `plt.hist(echantillon, bins=30, ...)` permet de comparer l'histogramme directement à une courbe de densité de probabilité ?
+    choix:
+      - "`density=True`"
+      - "`norm=True`"
+      - "`cumsum=True`"
+      - "`levels=True`"
+    reponses: [0]
+    explication: |
+      `density=True` normalise l'aire totale de l'histogramme à $1$, ce qui permet de superposer la densité théorique $f(x)$.

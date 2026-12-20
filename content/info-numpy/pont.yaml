@@ -1,0 +1,17 @@
+pont:
+  titre: "NumPy en finance quantitative et apprentissage statistique"
+  sections:
+    - titre: Vectorisation et matrices de covariance en gestion d'actifs
+      horsProgramme: true
+      contenu: |
+        Dans un fonds actions de $N = 500$ titres sur $T = 252$ séances (un an), calculer la matrice de covariance empirique par une triple boucle Python prend plusieurs secondes ; en NumPy, `Rc = R - R.mean(axis=0); S = (Rc.T @ Rc) / (T - 1)` s'exécute en quelques millisecondes via BLAS/LAPACK.
+
+        Limite fondamentale : lorsque $N > T$, le rang de $R_c$ est au plus $T - 1 < N$, donc $S$ possède au moins $N - T + 1$ valeurs propres nulles et **n'est plus inversible**. En gestion d'actifs, on corrige ce problème par régularisation (*shrinkage* de Ledoit-Wolf) ou modèles factoriels (Module 7 et Module 8).
+    - titre: Stabilité numérique — solve vs inv et conditionnement
+      horsProgramme: true
+      contenu: |
+        En algèbre linéaire numérique, inverser explicitement une matrice mal conditionnée (`np.linalg.inv(Sigma)`) amplifie les erreurs d'arrondi flottant et coûte plus d'opérations que la résolution directe `np.linalg.solve(Sigma, b)` (ou Cholesky lorsque $\Sigma$ est symétrique définie positive). Le nombre de conditionnement `np.linalg.cond(Sigma)` mesure la sensibilité de la solution aux perturbations des données.
+    - titre: Du calcul matriciel aux lignes de niveau en optimisation
+      horsProgramme: false
+      contenu: |
+        Les outils de ce chapitre (`@`, `np.linalg.eigh`, `np.meshgrid` + `plt.contour`) seront réutilisés directement dans le **Module 2 (Algèbre bilinéaire)** pour le théorème spectral et la projection orthogonale, puis dans le **Module 4 (Optimisation dans $\R^n$)** pour visualiser les extrema et la convexité.

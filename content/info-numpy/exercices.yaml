@@ -1,0 +1,156 @@
+exercices:
+  - id: ex-np-shapes-axis
+    palier: 1
+    titre: Formes, axes, vues et produit matriciel
+    minutes: 10
+    etapes: [ndarray-vectorisation, produit-matriciel]
+    enonce: |
+      On définit en Python :
+      ```python
+      import numpy as np
+      M = np.array([[1.0, 2.0, 3.0],
+                    [4.0, 5.0, 6.0]])
+      v = np.array([10.0, 20.0, 30.0])
+      ```
+      1. Quelles sont les formes (`shape`) de `M`, `M.T`, `M @ v` et `M.sum(axis=1)` ?
+      2. Calculer les valeurs de `M @ v` et `M.sum(axis=1)`.
+      3. Si l'on exécute `s = M[:, 0]; s[1] = 99.0`, quelle est la nouvelle valeur de `M[1, 0]` ? Pourquoi ?
+    indices:
+      - "`M` est de taille $(2, 3)$ et `v` est un vecteur 1D de taille $(3,)$ : `M @ v` est de taille $(2,)$."
+      - "`axis=1` somme le long des colonnes (horizontalement), donc donne une somme par ligne."
+      - "En NumPy, le slicing renvoie une **vue** sur la même zone mémoire, pas une copie."
+    correction: |
+      1. Formes : `M.shape == (2, 3)`, `M.T.shape == (3, 2)`, `(M @ v).shape == (2,)`, `M.sum(axis=1).shape == (2,)`.
+      2. Calculs :
+         - `M @ v` $= [1 \times 10 + 2 \times 20 + 3 \times 30,\ 4 \times 10 + 5 \times 20 + 6 \times 30] = [140{,}0,\ 320{,}0]$.
+         - `M.sum(axis=1)` $= [1 + 2 + 3,\ 4 + 5 + 6] = [6{,}0,\ 15{,}0]$.
+      3. `M[1, 0]` vaut désormais `99.0`, car le slicing `M[:, 0]` renvoie une **vue** partageant la mémoire de `M`. Pour éviter cet effet de bord, il faut écrire `s = M[:, 0].copy()`.
+    bareme:
+      - critere: "Les 4 formes (`shape`) exactes"
+        points: 3
+      - critere: "`M @ v = [140, 320]` et `M.sum(axis=1) = [6, 15]`"
+        points: 4
+      - critere: "Effet de vue identifié (`M[1, 0] = 99.0`) et remède `.copy()`"
+        points: 3
+
+  - id: ex-np-covariance-portefeuille
+    palier: 2
+    titre: Variance et volatilité d'un portefeuille à 2 actifs en écriture matricielle
+    minutes: 15
+    etapes: [produit-matriciel, numpy-linalg]
+    enonce: |
+      On considère deux actifs de volatilités $\sigma_1 = 20\,\%$ et $\sigma_2 = 10\,\%$, de corrélation $\rho = 0{,}5$.
+      1. Écrire la matrice de covariance $\Sigma \in \mathcal{M}_2(\R)$ et vérifier qu'elle est symétrique définie positive en calculant sa trace et son déterminant.
+      2. Pour le portefeuille équipondéré $w = (0{,}5,\ 0{,}5)^\top$, calculer $w^\top \Sigma w$ et la volatilité $\sigma_p$.
+      3. Comparer $\sigma_p$ à la moyenne pondérée $0{,}5\,\sigma_1 + 0{,}5\,\sigma_2$ et expliquer l'écart.
+      4. Donner les 3 lignes NumPy qui construisent `Sigma` et `w` et calculent `sigma_p`.
+    indices:
+      - "La covariance vaut $\\operatorname{Cov}(R_1, R_2) = \\rho\\,\\sigma_1\\,\\sigma_2 = 0{,}5 \\times 0{,}20 \\times 0{,}10 = 0{,}01$."
+      - "Pour une matrice $2 \\times 2$ symétrique, $\\lambda_1 + \\lambda_2 = \\operatorname{tr}(\\Sigma) > 0$ et $\\lambda_1 \\lambda_2 = \\det(\\Sigma) > 0$ assurent $\\lambda_1, \\lambda_2 > 0$."
+      - "$w^\\top \\Sigma w = 0{,}25 \\times 0{,}04 + 0{,}25 \\times 0{,}01 + 2 \\times 0{,}25 \\times 0{,}01 = 0{,}0175$."
+    correction: |
+      1. **Matrice de covariance** : $\sigma_1^2 = 0{,}04$, $\sigma_2^2 = 0{,}01$ et $\sigma_{12} = 0{,}5 \times 0{,}20 \times 0{,}10 = 0{,}01$, donc :
+         $$\Sigma = \begin{pmatrix} 0{,}04 & 0{,}01 \\ 0{,}01 & 0{,}01 \end{pmatrix}.$$
+         $\Sigma$ est symétrique ; $\operatorname{tr}(\Sigma) = 0{,}05 > 0$ et $\det(\Sigma) = 0{,}04 \times 0{,}01 - 0{,}01^2 = 0{,}0003 > 0$, donc ses deux valeurs propres réelles sont strictement positives : $\Sigma$ est symétrique définie positive.
+      2. **Variance et volatilité équipondérées** :
+         $$\Sigma w = \begin{pmatrix} 0{,}025 \\ 0{,}010 \end{pmatrix}, \qquad \sigma_p^2 = w^\top \Sigma w = 0{,}5(0{,}025) + 0{,}5(0{,}010) = 0{,}0175,$$
+         d'où $\sigma_p = \sqrt{0{,}0175} \approx 0{,}13229$, soit **$13{,}23\,\%$**.
+      3. **Effet de diversification** : la moyenne pondérée des volatilités vaut $0{,}5 \times 20\,\% + 0{,}5 \times 10\,\% = 15\,\% > 13{,}23\,\%$. Comme $\rho = 0{,}5 < 1$, la corrélation imparfaite réduit le risque total.
+      4. **Code NumPy** :
+
+      ```python
+      import numpy as np
+      Sigma = np.array([[0.04, 0.01], [0.01, 0.01]])
+      w = np.array([0.5, 0.5])
+      sigma_p = np.sqrt(w @ Sigma @ w)
+      ```
+    bareme:
+      - critere: "Matrice $\\Sigma$ exacte et justification SDP (trace et déterminant $> 0$)"
+        points: 4
+      - critere: "Variance $0{,}0175$ et volatilité $\\approx 13{,}23\\,\\%$"
+        points: 4
+      - critere: "Comparaison avec $15\\,\\%$ et code NumPy vectorisé"
+        points: 4
+
+  - id: ex-np-covariance-empirique
+    palier: 3
+    titre: Matrice de covariance empirique vectorisée par broadcasting
+    minutes: 20
+    etapes: [ndarray-vectorisation, produit-matriciel]
+    origine: type concours
+    enonce: |
+      On dispose d'une matrice $R \in \mathcal{M}_{T, N}(\R)$ contenant les rendements de $N$ actifs sur $T$ dates ($T \geqslant 2$). On note $\bar{r}_j = \frac{1}{T}\sum_{t=1}^T R_{t,j}$ la moyenne de l'actif $j$ et $R_c$ la matrice centrée de terme général $(R_c)_{t,j} = R_{t,j} - \bar{r}_j$.
+
+      1. Montrer que la matrice $S = \frac{1}{T - 1} R_c^\top R_c \in \mathcal{M}_N(\R)$ a pour coefficient $(i, j)$ la covariance empirique non biaisée entre les actifs $i$ et $j$.
+      2. Montrer que pour tout vecteur $x \in \R^N$, $x^\top S x = \frac{1}{T - 1} \|R_c x\|_2^2 \geqslant 0$ (donc $S$ est toujours symétrique positive).
+      3. Appliquer la formule à la main sur $R = \begin{pmatrix} 1 & 2 \\ 3 & 0 \\ 5 & 4 \end{pmatrix}$ ($T = 3, N = 2$) et écrire les 2 lignes NumPy correspondantes.
+    indices:
+      - "Le coefficient $(i, j)$ de $R_c^\\top R_c$ vaut $\\sum_{t=1}^T (R_c)_{t,i} (R_c)_{t,j}$."
+      - "Pour la question 2, remarquer que $x^\\top R_c^\\top R_c x = (R_c x)^\\top (R_c x) = \\|R_c x\\|_2^2$."
+      - "Sur l'exemple : moyennes $(3, 2)$, donc $R_c = \\begin{pmatrix} -2 & 0 \\\\ 0 & -2 \\\\ 2 & 2 \\end{pmatrix}$."
+    correction: |
+      1. **Coefficient $(i, j)$** : par définition du produit matriciel et de la transposée,
+         $$S_{i,j} = \frac{1}{T - 1} (R_c^\top R_c)_{i,j} = \frac{1}{T - 1} \sum_{t=1}^T (R_c^\top)_{i,t} (R_c)_{t,j} = \frac{1}{T - 1} \sum_{t=1}^T (R_{t,i} - \bar{r}_i)(R_{t,j} - \bar{r}_j),$$
+         qui est exactement la covariance empirique sans biais entre les actifs $i$ et $j$.
+      2. **Positivité** : $S^\top = \frac{1}{T-1} (R_c^\top R_c)^\top = \frac{1}{T-1} R_c^\top R_c = S$, donc $S$ est symétrique. Pour tout $x \in \R^N$,
+         $$x^\top S x = \frac{1}{T - 1} x^\top R_c^\top R_c x = \frac{1}{T - 1} (R_c x)^\top (R_c x) = \frac{1}{T - 1} \|R_c x\|_2^2 \geqslant 0.$$
+         (Remarque : si $T \leqslant N$, $\operatorname{rg}(R_c) \leqslant T - 1 < N$, donc $S$ a au moins une valeur propre nulle et n'est pas inversible — un problème réel en gestion d'actifs quand on a trop d'actifs pour peu d'historique !)
+      3. **Application numérique** : moyennes $\bar{r} = (3,\ 2)$, d'où
+         $$R_c = \begin{pmatrix} -2 & 0 \\ 0 & -2 \\ 2 & 2 \end{pmatrix}, \qquad R_c^\top R_c = \begin{pmatrix} 8 & 4 \\ 4 & 8 \end{pmatrix}, \qquad S = \frac{1}{3 - 1} R_c^\top R_c = \begin{pmatrix} 4 & 2 \\ 2 & 4 \end{pmatrix}.$$
+
+      ```python
+      import numpy as np
+      R = np.array([[1.0, 2.0], [3.0, 0.0], [5.0, 4.0]])
+      Rc = R - R.mean(axis=0)
+      S = (Rc.T @ Rc) / (R.shape[0] - 1)
+      ```
+    bareme:
+      - critere: "Démonstration de $S_{i,j}$ par définition du produit matriciel"
+        points: 4
+      - critere: "Symétrie et $x^\\top S x = \\frac{1}{T-1}\\|R_c x\\|_2^2 \\geqslant 0$"
+        points: 4
+      - critere: "Calcul exact $S = \\begin{pmatrix} 4 & 2 \\\\ 2 & 4 \\end{pmatrix}$ et code NumPy"
+        points: 4
+
+  - id: ex-np-gmv-2actifs
+    palier: 4
+    titre: Portefeuille de variance minimale et résolution par système linéaire
+    minutes: 25
+    etapes: [numpy-linalg, matplotlib-niveaux]
+    origine: type concours
+    enonce: |
+      Soit $\Sigma \in \mathcal{M}_n(\R)$ une matrice de covariance symétrique définie positive et $\mathbf{1} = (1, \dots, 1)^\top \in \R^n$. On admet (démontré au chapitre 4.3 par multiplicateurs de Lagrange) que le portefeuille de variance minimale sous la contrainte $\mathbf{1}^\top w = 1$ est l'unique solution $w^*$ du système :
+      $$\Sigma w^* = \lambda \mathbf{1} \quad \text{et} \quad \mathbf{1}^\top w^* = 1 \qquad \Longleftrightarrow \qquad w^* = \frac{\Sigma^{-1}\mathbf{1}}{\mathbf{1}^\top \Sigma^{-1}\mathbf{1}}.$$
+
+      1. Pour $n = 2$ et $\Sigma = \begin{pmatrix} 0{,}04 & 0{,}01 \\ 0{,}01 & 0{,}01 \end{pmatrix}$, résoudre le système linéaire $\Sigma y = \mathbf{1}$ puis normaliser $w^* = \frac{y}{\mathbf{1}^\top y}$.
+      2. Calculer la volatilité minimale $\sigma^*$ et vérifier qu'elle est strictement inférieure à $\sigma_2 = 10\,\%$ (ou expliquer pourquoi $w_1^* = 0$ ici !).
+      3. Expliquer comment calculer $w^*$ en NumPy **sans** appeler `np.linalg.inv(Sigma)`, puis comment visualiser la solution à l'aide de `plt.contour`.
+    indices:
+      - "Résoudre $0{,}04 y_1 + 0{,}01 y_2 = 1$ et $0{,}01 y_1 + 0{,}01 y_2 = 1$ par soustraction des deux lignes."
+      - "On trouve $0{,}03 y_1 = 0$, donc $y_1 = 0$ et $y_2 = 100$ ! Ici $w^* = (0, 1)^\\top$."
+      - "En NumPy : `y = np.linalg.solve(Sigma, np.ones(n))` puis `w_star = y / np.sum(y)`."
+    correction: |
+      1. **Résolution de $\Sigma y = \mathbf{1}$** :
+         $$\begin{cases} 0{,}04 y_1 + 0{,}01 y_2 = 1 \\ 0{,}01 y_1 + 0{,}01 y_2 = 1 \end{cases}$$
+         Par différence $(L_1 - L_2)$ : $0{,}03 y_1 = 0$, d'où $y_1 = 0$, puis $0{,}01 y_2 = 1 \implies y_2 = 100$.
+         En normalisant par $\mathbf{1}^\top y = 100$ : $w^* = (0,\ 1)^\top$.
+      2. **Volatilité minimale** : $\sigma^* = \sqrt{(w^*)^\top \Sigma w^*} = \sqrt{0{,}01} = 0{,}10 = 10\,\% = \sigma_2$.
+         Pourquoi n'y a-t-il pas de gain à ajouter l'actif 1 ? Parce que la covariance $\sigma_{12} = 0{,}01$ est exactement égale à $\sigma_2^2 = 0{,}01$ : la formule $w_1^* = \frac{\sigma_2^2 - \sigma_{12}}{\sigma_1^2 + \sigma_2^2 - 2\sigma_{12}}$ s'annule ! Si $\rho < \sigma_2 / \sigma_1 = 0{,}5$, alors $w_1^* > 0$ et $\sigma^* < \sigma_2$.
+      3. **Implémentation sans `inv`** :
+
+      ```python
+      import numpy as np
+      Sigma = np.array([[0.04, 0.01], [0.01, 0.01]])
+      ones = np.ones(Sigma.shape[0])
+      y = np.linalg.solve(Sigma, ones)
+      w_star = y / np.sum(y)
+      ```
+
+      Pour la visualisation, on trace les ellipses de niveau `plt.contour(W1, W2, Z)` de $Z = 0{,}04 W_1^2 + 0{,}01 W_2^2 + 0{,}02 W_1 W_2$ et la droite $W_2 = 1 - W_1$ : la plus petite ellipse touchant la droite est tangente exactement au point $(0, 1)$.
+    bareme:
+      - critere: "Résolution exacte $y = (0, 100)^\\top$ et $w^* = (0, 1)^\\top$"
+        points: 4
+      - critere: "Volatilité $\\sigma^* = 10\\,\\%$ et interprétation de $\\sigma_{12} = \\sigma_2^2$"
+        points: 4
+      - critere: "Code `np.linalg.solve` + normalisation sans `inv`, et principe `plt.contour`"
+        points: 4

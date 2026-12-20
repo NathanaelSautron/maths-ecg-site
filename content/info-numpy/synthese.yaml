@@ -1,0 +1,26 @@
+resume: |
+  Calcul matriciel vectorisé avec `numpy`, algèbre linéaire numérique (`numpy.linalg`) et tracés 1D/2D (`matplotlib`), appliqués directement à la variance de portefeuille et aux lignes de niveau.
+sections:
+  - titre: Tableaux ndarray, axes et vues
+    statut: admis
+    contenu: |
+      - Sur `A` de forme $(n, p)$ : `axis=0` agrège par colonne (résultat de taille $p$), `axis=1` agrège par ligne (résultat de taille $n$).
+      - **Broadcasting** : dimensions alignées par la droite, compatibles si égales ou égales à $1$ (`(T, N) - (N,)` centre chaque colonne).
+      - Un slicing NumPy (`A[:, j]`) est une **vue** (même mémoire) ; ajouter `.copy()` pour dupliquer.
+  - titre: Produit matriciel et formes quadratiques
+    statut: demontre
+    contenu: |
+      - `A * B` et `A ** 2` opèrent **terme à terme** ; le produit matriciel est `A @ B` (ou `np.dot(A, B)`), la puissance matricielle $A^k$ est `np.linalg.matrix_power(A, k)`.
+      - Pour un portefeuille de poids $w \in \R^n$, rendements espérés $\mu \in \R^n$ et matrice de covariance $\Sigma \in \mathcal{M}_n(\R)$ :
+        $$\mu_p = w^\top \mu \ \leftrightarrow\ \texttt{w @ mu}, \qquad \sigma_p^2 = w^\top \Sigma w \ \leftrightarrow\ \texttt{w @ Sigma @ w}.$$
+      - **Covariance empirique sans biais** sur $R \in \mathcal{M}_{T,N}(\R)$ ($T \geqslant 2$, centrée $R_c = R - \bar{R}$) : $S = \frac{1}{T - 1} R_c^\top R_c$, toujours symétrique positive car $x^\top S x = \frac{1}{T - 1}\|R_c x\|_2^2 \geqslant 0$.
+  - titre: Algèbre linéaire numérique (`numpy.linalg`)
+    statut: admis
+    contenu: |
+      - Résolution de $Ax = b$ : `np.linalg.solve(A, b)` (préférer à `inv(A) @ b`).
+      - Matrice symétrique réelle $S$ : `vals, Q = np.linalg.eigh(S)` renvoie des valeurs propres réelles **croissantes** et des vecteurs propres unitaires en **colonnes** (`Q[:, k]`, $Q^\top Q = I_n$). $S$ est définie positive $\iff$ `vals[0] > 0`.
+  - titre: Graphiques `matplotlib` et lignes de niveau
+    statut: admis
+    contenu: |
+      - 1D : `plt.plot`, `plt.scatter`, `plt.hist(..., density=True)`.
+      - 2D : `X, Y = np.meshgrid(x, y)` (forme `(len(y), len(x))`), `Z = f(X, Y)`, puis `plt.contour(X, Y, Z, levels=...)`.

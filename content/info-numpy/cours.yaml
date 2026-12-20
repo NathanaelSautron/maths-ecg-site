@@ -1,0 +1,158 @@
+etapes:
+  - id: ndarray-vectorisation
+    titre: Rappel ECT (5 min) — Tableaux ndarray, slicing 2D et broadcasting
+    intuition: |
+      Contrairement à une liste Python qui peut mélanger des types différents, un tableau `numpy.ndarray` stocke en mémoire contiguë des nombres de même type (`float64`, `int64`). Les opérations arithmétiques s'appliquent **élément par élément** directement en C : c'est la **vectorisation**, souvent $50$ à $500$ fois plus rapide qu'une boucle `for`.
+    exemple: |
+      ```python
+      import numpy as np
+
+      A = np.array([[1.0, 2.0, 3.0],
+                    [4.0, 5.0, 6.0]])   # shape (2, 3)
+      col1 = A[:, 1]                    # array([2., 5.]) — colonne d'indice 1
+      moy_cols = A.mean(axis=0)         # array([2.5, 3.5, 4.5])
+      A_centree = A - moy_cols          # broadcasting (2, 3) - (3,)
+      ```
+    enonce: |
+      - **Création** : `np.array(...)`, `np.zeros((n, p))`, `np.ones((n, p))`, `np.eye(n)`, `np.linspace(a, b, N)` ($N$ points uniformément espacés de $a$ à $b$ **inclus**), `np.arange(a, b, pas)`.
+      - **Axes (`axis`)** : sur une matrice $(n, p)$ ($n$ lignes / dates, $p$ colonnes / actifs), `axis=0` agrège **verticalement** (un résultat par colonne) et `axis=1` agrège **horizontalement** (un résultat par ligne).
+      - **Broadcasting** (admis) : NumPy aligne les dimensions par la droite ; deux dimensions sont compatibles si elles sont égales ou si l'une vaut `1`. Ainsi `(T, N) - (N,)` soustrait chaque moyenne de colonne à toute sa colonne sans boucle.
+      - **Vue vs copie** : un slicing `v = A[:, 0]` renvoie une **vue** (même mémoire que `A`), pas une copie ! Utiliser `A[:, 0].copy()` si on veut modifier `v` sans toucher à `A`.
+    piege: |
+      Croire que `v = A[0, :]` copie la première ligne : contrairement aux listes Python (`L[:]`), le slicing NumPy crée une **vue** partagée. Modifier `v[0] = 99` modifie `A[0, 0]`.
+    question:
+      id: q-np-axis
+      type: numerique
+      enonce: |
+        Soit `A = np.array([[2, 4, 6], [8, 10, 12]])` (taille $2 \times 3$). Quelle valeur vaut `A.mean(axis=0)[1]` ?
+      reponse: 7
+      tolerance: 0
+      explication: |
+        `axis=0` calcule la moyenne par colonne : `[5.0, 7.0, 9.0]`. L'élément d'indice 1 vaut $(4 + 10)/2 = 7$.
+
+  - id: produit-matriciel
+    titre: Produit terme à terme (*) vs produit matriciel (@ et np.dot)
+    intuition: |
+      L'erreur la plus fréquente en passant de l'algèbre linéaire à NumPy consiste à écrire `A * B` pour multiplier deux matrices. Dans NumPy, `*` est le **produit de Hadamard** (coefficient par coefficient), tandis que le vrai produit matriciel s'écrit `A @ B` ou `np.dot(A, B)`.
+    exemple: |
+      ```python
+      import numpy as np
+
+      A = np.array([[1.0, 2.0], [0.0, 3.0]])
+      B = np.array([[2.0, 1.0], [4.0, 0.0]])
+      print(A * B)       # [[2, 2], [0, 0]]  (terme à terme !)
+      print(A @ B)       # [[10, 1], [12, 0]] (produit matriciel)
+
+      w = np.array([0.5, 0.5])
+      Sigma = np.array([[0.04, 0.01], [0.01, 0.09]])
+      var_p = w @ Sigma @ w   # 0.0375
+      ```
+    enonce: |
+      - **Produit terme à terme** : `A * B` (mêmes dimensions ou broadcastables), `A ** 2` (élève chaque coefficient au carré, **pas** la matrice $A^2$).
+      - **Produit matriciel** : `A @ B` (ou `np.dot(A, B)`, syntaxe historique du programme ECG). Pour $A \in \mathcal{M}_{n,p}(\R)$ et $B \in \mathcal{M}_{p,q}(\R)$, `A @ B` est de taille $(n, q)$.
+      - **Puissance matricielle** : `np.linalg.matrix_power(A, k)` calcule $A^k$ (et non `A ** k`).
+      - **Forme quadratique** : pour un vecteur 1D `w` de taille $n$ et une matrice `Sigma` de taille $(n, n)$, `w @ Sigma @ w` renvoie directement le scalaire $w^\top \Sigma w$.
+    piege: |
+      Écrire `A ** 2` en pensant calculer $A^2 = A \times A$ : `A ** 2` met chaque coefficient au carré ! Pour $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, `A ** 2` donne $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, alors que `A @ A` vaut $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$.
+    question:
+      id: q-np-matmul
+      type: numerique
+      enonce: |
+        Soit `A = np.array([[1, 2], [0, 1]])`. Quelle est la différence `(A @ A)[0, 1] - (A ** 2)[0, 1]` ?
+      reponse: 0
+      tolerance: 0
+      explication: |
+        `A @ A` vaut `[[1, 4], [0, 1]]` (coefficient `[0, 1]` égal à $1\times 2 + 2\times 1 = 4$) et `A ** 2` vaut `[[1, 4], [0, 1]]` (coefficient `[0, 1]` égal à $2^2 = 4$). Ici la différence vaut $4 - 4 = 0$, mais attention : pour $A = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}$, `(A @ A)[0, 1] = 6` alors que `(A ** 2)[0, 1] = 9` !
+
+  - id: numpy-linalg
+    titre: Algèbre linéaire numérique avec numpy.linalg
+    intuition: |
+      Le sous-module `numpy.linalg` regroupe les routines d'algèbre linéaire (LAPACK) qui serviront directement dans les modules 1, 2, 4, 7 et 8 : résoudre un système linéaire, calculer une norme, un rang ou des valeurs propres. Le choix de la bonne fonction compte autant pour la vitesse que pour la stabilité numérique.
+    exemple: |
+      ```python
+      import numpy as np
+
+      A = np.array([[2.0, 1.0], [1.0, 3.0]])
+      b = np.array([5.0, 5.0])
+      x = np.linalg.solve(A, b)      # array([2., 1.]) — préférer à inv(A) @ b
+
+      valeurs, vecteurs = np.linalg.eigh(A)
+      # A est symétrique : valeurs réelles triées, colonnes de vecteurs orthonormées !
+      ```
+    enonce: |
+      - **Résolution de $Ax = b$** : utiliser `np.linalg.solve(A, b)` (factorisation LU) plutôt que `np.linalg.inv(A) @ b` (plus lent et numériquement moins stable).
+      - **Normes et rang** : `np.linalg.norm(v)` (norme euclidienne $\|v\|_2$), `np.linalg.matrix_rank(A)`, `np.linalg.det(A)`.
+      - **Éléments propres** :
+        - `vals, P = np.linalg.eig(A)` pour une matrice carrée quelconque (peut renvoyer des complexes).
+        - `vals, Q = np.linalg.eigh(S)` pour une matrice **symétrique réelle** $S$ : garantit des valeurs propres réelles **triées par ordre croissant** et une matrice de vecteurs propres **orthogonale** ($Q^\top Q = I_n$, colonnes = vecteurs propres unitaires).
+    piege: |
+      Croire que les vecteurs propres de `vals, Q = np.linalg.eigh(S)` sont les **lignes** de `Q` : ce sont les **colonnes** (`Q[:, k]` est associé à `vals[k]`). Vérification systématique : `S @ Q[:, k]` doit égaler `vals[k] * Q[:, k]`.
+    question:
+      id: q-np-eigh
+      type: qcm
+      enonce: |
+        Pour une matrice symétrique réelle $S \in \mathcal{M}_n(\R)$, que garantit `vals, Q = np.linalg.eigh(S)` ? (plusieurs réponses)
+      choix:
+        - "Les valeurs propres dans `vals` sont réelles et triées par ordre croissant."
+        - "Le vecteur propre associé à `vals[k]` est la ligne `Q[k, :]`."
+        - "Le vecteur propre associé à `vals[k]` est la colonne `Q[:, k]`."
+        - "On a `Q.T @ Q` proche de `np.eye(n)`."
+      reponses: [0, 2, 3]
+      explication: |
+        `eigh` exploite la symétrie réelle (théorème spectral) : `vals` est réel et croissant, les vecteurs propres unitaires sont les **colonnes** `Q[:, k]`, et $Q$ est orthogonale ($Q^\top Q = I_n$).
+
+  - id: matplotlib-niveaux
+    titre: "Graphiques matplotlib : courbes, nuages et lignes de niveau"
+    intuition: |
+      Tracer une courbe 1D, un histogramme de rendements ou les lignes de niveau d'une fonction de deux variables (comme la variance de portefeuille $w^\top \Sigma w$) rend immédiatement visibles une asymptote, un minimum ou une contrainte tangente.
+    exemple: |
+      ```python
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      x = np.linspace(-1, 2, 100)
+      y = np.linspace(-1, 2, 100)
+      X, Y = np.meshgrid(x, y)
+      Z = 0.04 * X**2 + 0.02 * Y**2 + 2 * 0.005 * X * Y
+
+      plt.contour(X, Y, Z, levels=10)
+      plt.plot(x, 1 - x, label="w1 + w2 = 1")
+      plt.xlabel("w1"); plt.ylabel("w2"); plt.legend(); plt.grid(True)
+      plt.show()
+      ```
+    enonce: |
+      - **Courbes 1D** : `plt.plot(x, y, label=...)`, `plt.xlabel(...)`, `plt.ylabel(...)`, `plt.title(...)`, `plt.legend()`, `plt.grid(True)`, `plt.show()`.
+      - **Nuages et distributions** : `plt.scatter(x, y)` (ex. rendement vs volatilité de portefeuilles), `plt.hist(echantillon, bins=30, density=True)` (histogramme normalisé en densité).
+      - **Lignes de niveau (2 variables)** : créer deux grilles 2D `X, Y = np.meshgrid(x, y)`, évaluer `Z = f(X, Y)` de façon vectorisée, puis tracer `plt.contour(X, Y, Z, levels=...)` (ou `plt.contourf` pour des zones remplies).
+    piege: |
+      Oublier `np.meshgrid(x, y)` et écrire `Z = f(x, y)` sur deux vecteurs 1D de longueur $N$ : on n'évalue alors $f$ que sur la diagonale (un vecteur 1D de taille $N$) au lieu de la grille $N \times N$, et `plt.contour` lève une erreur de dimension.
+    viz: lignes-niveau
+    question:
+      id: q-np-meshgrid
+      type: numerique
+      enonce: |
+        Si `x = np.linspace(0, 1, 20)` et `y = np.linspace(0, 1, 30)`, puis `X, Y = np.meshgrid(x, y)`, combien d'éléments au total contient le tableau 2D `X` (`X.size`) ?
+      reponse: 600
+      tolerance: 0
+      explication: |
+        `np.meshgrid(x, y)` produit par défaut des grilles de forme `(len(y), len(x)) = (30, 20)`, qui contiennent $30 \times 20 = 600$ éléments.
+
+methodes:
+  - id: m-np-vectoriser
+    si: "tu dois calculer des rendements ou centrer des colonnes sur une matrice de prix $P$ de taille $(T, N)$"
+    alors: |
+      Écrire `(P[1:] - P[:-1]) / P[:-1]` pour la matrice des rendements $(T-1, N)$, puis `R - R.mean(axis=0)` pour centrer chaque actif par broadcasting, sans aucune boucle Python.
+  - id: m-np-solve-vs-inv
+    si: "tu dois résoudre numériquement un système linéaire $Ax = b$"
+    alors: |
+      Appeler `np.linalg.solve(A, b)` et jamais `np.linalg.inv(A) @ b` (sauf si l'inverse $A^{-1}$ elle-même est explicitement demandée). Vérifier le résidu `np.linalg.norm(A @ x - b)`.
+  - id: m-np-sdp
+    si: "tu dois vérifier qu'une matrice de covariance numérique $\\Sigma$ est symétrique définie positive"
+    alors: |
+      Contrôler la symétrie `np.max(np.abs(Sigma - Sigma.T)) < 1e-12`, puis calculer `vals = np.linalg.eigvalsh(Sigma)` et vérifier `vals[0] > 0` (puisque `eigvalsh` trie par ordre croissant).
+  - id: m-np-contour
+    si: "tu dois tracer les lignes de niveau d'une fonction $f(x, y)$ sur $[a, b] \times [c, d]$"
+    alors: |
+      1. Discrétiser `x = np.linspace(a, b, 200)` et `y = np.linspace(c, d, 200)`.
+      2. Construire `X, Y = np.meshgrid(x, y)` et évaluer `Z = f(X, Y)` en vectorisé.
+      3. Tracer `plt.contour(X, Y, Z, levels=...)`, ajouter les axes/contraintes et terminer par `plt.show()`.

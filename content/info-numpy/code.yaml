@@ -1,0 +1,177 @@
+code:
+  - id: np-portefeuille-var
+    langage: python
+    titre: Rendement espéré et volatilité d'un portefeuille à 3 actifs
+    consigne: |
+      Complète `stats_portefeuille(w, mu, Sigma)` pour calculer en vectorisé (avec `@` ou `np.dot`) :
+      1. le rendement espéré `mu_p` $= w^\top \mu$ ;
+      2. la variance `var_p` $= w^\top \Sigma w$ et la volatilité `vol_p` $= \sqrt{\text{var}_p}$.
+    code: |
+      import numpy as np
+
+      def stats_portefeuille(w, mu, Sigma):
+          # À COMPLÉTER : calculer mu_p, var_p et vol_p sans boucle
+          mu_p = 0.0
+          var_p = 0.0
+          vol_p = 0.0
+          return mu_p, var_p, vol_p
+
+      w = np.array([0.5, 0.3, 0.2])
+      mu = np.array([0.08, 0.05, 0.10])
+      Sigma = np.array([
+          [0.04, 0.01, 0.02],
+          [0.01, 0.02, 0.005],
+          [0.02, 0.005, 0.09],
+      ])
+      mu_p, var_p, vol_p = stats_portefeuille(w, mu, Sigma)
+      print(f"Rendement : {mu_p:.4f} | Variance : {var_p:.4f} | Volatilité : {vol_p:.4f}")
+    solution: |
+      import numpy as np
+
+      def stats_portefeuille(w, mu, Sigma):
+          mu_p = float(w @ mu)
+          var_p = float(w @ Sigma @ w)
+          vol_p = float(np.sqrt(var_p))
+          return mu_p, var_p, vol_p
+
+      w = np.array([0.5, 0.3, 0.2])
+      mu = np.array([0.08, 0.05, 0.10])
+      Sigma = np.array([
+          [0.04, 0.01, 0.02],
+          [0.01, 0.02, 0.005],
+          [0.02, 0.005, 0.09],
+      ])
+      mu_p, var_p, vol_p = stats_portefeuille(w, mu, Sigma)
+      print(f"Rendement : {mu_p:.4f} | Variance : {var_p:.4f} | Volatilité : {vol_p:.4f}")
+    test: |
+      assert abs(mu_p - 0.075) < 1e-12, "mu_p doit valoir 0.075"
+      assert abs(var_p - 0.023) < 1e-12, "var_p doit valoir 0.023"
+      assert abs(vol_p - np.sqrt(0.023)) < 1e-12, "vol_p doit valoir sqrt(0.023)"
+
+  - id: np-broadcasting-cov
+    langage: python
+    titre: Rendements et covariance empirique par broadcasting
+    consigne: |
+      Complète `covariance_empirique(R)` qui reçoit une matrice `R` de taille $(T, N)$ ($T \geqslant 2$), centre chaque colonne par broadcasting (`axis=0`) et renvoie la matrice de covariance empirique sans biais $S = \frac{1}{T - 1} R_c^\top R_c$.
+    code: |
+      import numpy as np
+
+      def covariance_empirique(R):
+          # À COMPLÉTER : centrer R par colonne puis calculer (Rc.T @ Rc) / (T - 1)
+          return np.zeros((R.shape[1], R.shape[1]))
+
+      R = np.array([[1.0, 2.0], [3.0, 0.0], [5.0, 4.0]])
+      S = covariance_empirique(R)
+      print("S =\n", S)
+    solution: |
+      import numpy as np
+
+      def covariance_empirique(R):
+          Rc = R - R.mean(axis=0)
+          return (Rc.T @ Rc) / (R.shape[0] - 1)
+
+      R = np.array([[1.0, 2.0], [3.0, 0.0], [5.0, 4.0]])
+      S = covariance_empirique(R)
+      print("S =\n", S)
+    test: |
+      attendu = np.array([[4.0, 2.0], [2.0, 4.0]])
+      assert np.max(np.abs(S - attendu)) < 1e-12, "S doit valoir [[4, 2], [2, 4]]"
+      ref = np.cov(R, rowvar=False, ddof=1)
+      assert np.max(np.abs(S - ref)) < 1e-12, "S doit coïncider avec np.cov(..., ddof=1)"
+
+  - id: np-linalg-gmv
+    langage: python
+    titre: Portefeuille de variance minimale avec np.linalg.solve et eigh
+    consigne: |
+      Complète `portefeuille_var_min(Sigma)` qui :
+      1. vérifie que `Sigma` est symétrique définie positive via `np.linalg.eigvalsh(Sigma)` (lève `ValueError` si la plus petite valeur propre est $\leqslant 0$) ;
+      2. résout $\Sigma y = \mathbf{1}$ avec `np.linalg.solve` ;
+      3. renvoie $w^* = y / \sum y_i$.
+    code: |
+      import numpy as np
+
+      def portefeuille_var_min(Sigma):
+          # À COMPLÉTER : vérifier vals[0] > 0, résoudre Sigma @ y = 1, normaliser
+          n = Sigma.shape[0]
+          return np.ones(n) / n
+
+      Sigma = np.array([
+          [0.04, 0.01, 0.02],
+          [0.01, 0.02, 0.005],
+          [0.02, 0.005, 0.09],
+      ])
+      w_star = portefeuille_var_min(Sigma)
+      vol_star = np.sqrt(w_star @ Sigma @ w_star)
+      print("w*   :", np.round(w_star, 4))
+      print("vol* :", round(float(vol_star) * 100, 2), "%")
+    solution: |
+      import numpy as np
+
+      def portefeuille_var_min(Sigma):
+          vals = np.linalg.eigvalsh(Sigma)
+          if vals[0] <= 0:
+              raise ValueError("La matrice de covariance n'est pas définie positive")
+          ones = np.ones(Sigma.shape[0])
+          y = np.linalg.solve(Sigma, ones)
+          return y / np.sum(y)
+
+      Sigma = np.array([
+          [0.04, 0.01, 0.02],
+          [0.01, 0.02, 0.005],
+          [0.02, 0.005, 0.09],
+      ])
+      w_star = portefeuille_var_min(Sigma)
+      vol_star = np.sqrt(w_star @ Sigma @ w_star)
+      print("w*   :", np.round(w_star, 4))
+      print("vol* :", round(float(vol_star) * 100, 2), "%")
+    test: |
+      assert abs(np.sum(w_star) - 1.0) < 1e-12, "La somme des poids doit valoir 1"
+      # Condition d'optimalité : Sigma @ w* est proportionnel à (1, 1, 1)
+      grad = Sigma @ w_star
+      assert np.max(np.abs(grad - grad[0])) < 1e-12, "Sigma @ w* doit être constant"
+      assert vol_star < np.sqrt(0.02), "vol* doit être inférieure à la plus petite volatilité individuelle"
+
+  - id: np-matplotlib-contour
+    langage: python
+    titre: Tracer les lignes de niveau de la variance (matplotlib)
+    consigne: |
+      Complète le script pour construire la grille `W1, W2 = np.meshgrid(w, w)`, évaluer la variance `Z = 0.04*W1**2 + 0.0225*W2**2 + 2*0.006*W1*W2` (soit $\sigma_1 = 20\,\%$, $\sigma_2 = 15\,\%$, $\rho = 0{,}2$) et tracer ses lignes de niveau avec `plt.contour` ainsi que la droite $w_1 + w_2 = 1$.
+    code: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      w = np.linspace(-0.2, 1.2, 80)
+      # À COMPLÉTER : créer W1, W2 via meshgrid et calculer Z
+      W1, W2 = np.meshgrid(w, w)
+      Z = np.zeros_like(W1)
+
+      plt.figure(figsize=(5, 4))
+      plt.contour(W1, W2, np.sqrt(np.maximum(Z, 0.0)), levels=8)
+      plt.plot(w, 1.0 - w, color="orange", label="w1 + w2 = 1")
+      plt.xlabel("w1")
+      plt.ylabel("w2")
+      plt.title("Iso-volatilité d'un portefeuille 2 actifs")
+      plt.legend()
+      plt.grid(True)
+      plt.show()
+    solution: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      w = np.linspace(-0.2, 1.2, 80)
+      W1, W2 = np.meshgrid(w, w)
+      Z = 0.04 * W1**2 + 0.0225 * W2**2 + 2.0 * 0.006 * W1 * W2
+
+      plt.figure(figsize=(5, 4))
+      plt.contour(W1, W2, np.sqrt(np.maximum(Z, 0.0)), levels=8)
+      plt.plot(w, 1.0 - w, color="orange", label="w1 + w2 = 1")
+      plt.xlabel("w1")
+      plt.ylabel("w2")
+      plt.title("Iso-volatilité d'un portefeuille 2 actifs")
+      plt.legend()
+      plt.grid(True)
+      plt.show()
+    test: |
+      assert W1.shape == (80, 80) and Z.shape == (80, 80), "Grille 80x80 attendue"
+      Z_ref = 0.04 * W1**2 + 0.0225 * W2**2 + 2.0 * 0.006 * W1 * W2
+      assert np.allclose(Z, Z_ref, atol=1e-12), "Z ne correspond pas à la formule de variance attendue"

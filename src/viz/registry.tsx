@@ -7,6 +7,7 @@ import { PolynomeRacines } from './PolynomeRacines';
 import { SuitesRecurrentes } from './SuitesRecurrentes';
 import { ReplicationMatrice } from './ReplicationMatrice';
 import { CourbeRendements } from './CourbeRendements';
+import { LignesNiveau } from './LignesNiveau';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -17,6 +18,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'suites-recurrentes': SuitesRecurrentes,
   'replication-matrice': ReplicationMatrice,
   'courbe-rendements': CourbeRendements,
+  'lignes-niveau': LignesNiveau,
 };
 
 export function Viz({ id }: { id: string }) {
