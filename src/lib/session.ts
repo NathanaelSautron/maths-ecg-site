@@ -1,7 +1,7 @@
 import type { Carte, Chapitre, Diagnostic, Exercice, Flashcard } from '../content/schema';
 import type { CarnetEntree, Progress } from '../store/progress';
 import { calculerPlanning } from './planning';
-import { chapitreValide } from './statut';
+import { chapitreValide, statutChapitre } from './statut';
 
 export type CarteAvecChapitre = {
   chapitreId: string;
@@ -77,11 +77,11 @@ export function construireSessionDuJour(
   const minutesCarnet = carnetDus.slice(0, 2).length * 15;
   const minutesRevisions = minutesFlashcards + minutesCarnet;
 
-  // Chapitre actif : premier chapitre rédigé non validé dans l'ordre du planning recalculé
+  // Chapitre actif : reprend d'abord un chapitre déjà commencé, sinon le premier chapitre rédigé non validé du planning
   const byId = new Map(chapitres.map((c) => [c.meta.id, c]));
   const ordrePlan = [...planning.chapitres].sort((a, b) => a.semaineCalculee - b.semaineCalculee || a.numero - b.numero);
-  const chapitreActif =
-    ordrePlan.map((c) => byId.get(c.id)).find((ch): ch is Chapitre => !!ch && !chapitreValide(p, ch.meta.id)) ?? null;
+  const candidats = ordrePlan.map((c) => byId.get(c.id)).filter((ch): ch is Chapitre => !!ch && !chapitreValide(p, ch.meta.id));
+  const chapitreActif = candidats.find((ch) => statutChapitre(p, ch.meta.id) === 'en-cours') ?? candidats[0] ?? null;
 
   let nouveauContenu: ActionSession | null = null;
   let pratique: ActionSession | null = null;

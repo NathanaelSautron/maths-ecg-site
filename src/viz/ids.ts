@@ -1,3 +1,10 @@
 /** Identifiants des visualisations disponibles (le composant correspondant est dans src/viz/registry.tsx). */
-export const VIZ_IDS = ['lois-discretes', 'pertes-credit'] as const;
+export const VIZ_IDS = [
+  'lois-discretes',
+  'pertes-credit',
+  'sommes-recurrence',
+  'polynome-racines',
+  'suites-recurrentes',
+  'replication-matrice',
+] as const;
 export type VizId = (typeof VIZ_IDS)[number];

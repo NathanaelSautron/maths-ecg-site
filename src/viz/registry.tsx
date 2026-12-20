@@ -2,11 +2,19 @@ import type { ComponentType } from 'react';
 import type { VizId } from './ids';
 import { LoisDiscretes } from './LoisDiscretes';
 import { PertesCredit } from './PertesCredit';
+import { SommesRecurrence } from './SommesRecurrence';
+import { PolynomeRacines } from './PolynomeRacines';
+import { SuitesRecurrentes } from './SuitesRecurrentes';
+import { ReplicationMatrice } from './ReplicationMatrice';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
   'lois-discretes': LoisDiscretes,
   'pertes-credit': PertesCredit,
+  'sommes-recurrence': SommesRecurrence,
+  'polynome-racines': PolynomeRacines,
+  'suites-recurrentes': SuitesRecurrentes,
+  'replication-matrice': ReplicationMatrice,
 };
 
 export function Viz({ id }: { id: string }) {
