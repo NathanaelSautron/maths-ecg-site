@@ -53,7 +53,7 @@ export function CarnetPage() {
       <h1>Carnet d’erreurs</h1>
       <p className="muted">
         Chaque exercice où tu n’obtiens pas tous les points du barème est enregistré ici avec le type d’erreur identifié, puis reprogrammé
-        automatiquement dans ta session du jour trois jours plus tard.
+        automatiquement dans tes révisions dues trois jours plus tard.
       </p>
 
       <div className="stats">
@@ -111,7 +111,7 @@ export function CarnetPage() {
               const plan = planifieById(id);
               return (
                 <option key={id} value={id}>
-                  {plan ? `Ch. ${plan.numero} · ${plan.titre}` : id}
+                  {plan ? `${plan.code} · ${plan.titre}` : id}
                 </option>
               );
             })}
@@ -133,8 +133,8 @@ export function CarnetPage() {
               : 'Aucune entrée ne correspond aux filtres sélectionnés.'}
           </p>
           <div className="btn-row">
-            <Link className="btn primary" to="/parcours">
-              Aller au parcours
+            <Link className="btn primary" to="/programme">
+              Aller au programme
             </Link>
           </div>
         </div>
@@ -152,7 +152,7 @@ export function CarnetPage() {
                 <div className="chap-head">
                   <div>
                     <div className="eyebrow">
-                      {plan ? `Ch. ${plan.numero} · ${plan.titre}` : e.chapitre}
+                      {plan ? `${plan.code} · ${plan.titre}` : e.chapitre}
                       {ex ? ` · Palier ${ex.palier}` : ''}
                     </div>
                     <h3>{ex ? ex.titre : e.exercice}</h3>

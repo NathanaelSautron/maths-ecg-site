@@ -2,7 +2,6 @@ id: matrices
 numero: 5
 titre: Systèmes linéaires et calcul matriciel
 niveau: A
-heures: 2.5
 ect: vu
 prerequis: [raisonnement]
 programme:
@@ -47,7 +46,6 @@ finance:
     $$C_0 = \alpha + \beta S_0 = -\frac{800}{21} + 0{,}5 \times 100 = \frac{250}{21} \approx 11{,}90 \text{ euros}.$$
 
     Point essentiel : ce prix ne dépend **pas** de la probabilité historique de hausse de l'action. Il repose sur un modèle idéalisé (marché complet à deux états, absence de frais de transaction, même taux pour prêter et emprunter).
-projetsDebloques: [p2-binomial]
 visualisations:
   - id: replication-matrice
     titre: Réplication d'un call dans un marché à 2 états

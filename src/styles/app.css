@@ -129,7 +129,7 @@ html[data-theme='dark'] .btn.primary { color: #062018; }
 
 /* ---------- Texte mathématique ---------- */
 .prose { font-size: 1.02rem; }
-.prose table { border-collapse: collapse; margin: 10px 0; font-variant-numeric: tabular-nums; }
+.prose table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; margin: 10px 0; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { border: 1px solid var(--border); padding: 5px 12px; text-align: center; }
 .prose ul, .prose ol { padding-left: 1.4em; margin: 0 0 0.8em; }
 .prose li { margin: 0.2em 0; }
@@ -197,7 +197,8 @@ html[data-theme='dark'] .btn.primary { color: #062018; }
 .tag.diag-a-travailler { background: color-mix(in srgb, var(--error) 14%, transparent); color: var(--error); }
 .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; max-width: 100%; }
 .filters label, .inline-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); min-width: 0; max-width: 100%; }
-.filters select, .inline-form input, .chap-head select { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-size: 14px; max-width: 100%; }
+.filters select, .filters input[type='search'], .inline-form input, .chap-head select { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-size: 14px; max-width: 100%; }
+.filters input[type='search'] { width: 100%; }
 .inline-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); max-width: 100%; }
 .chip-list { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .chip-list .tag { max-width: 100%; white-space: normal; }
@@ -205,4 +206,18 @@ html[data-theme='dark'] .btn.primary { color: #062018; }
 .session-step .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 kbd { font-family: var(--font-mono); font-size: 12px; padding: 1px 5px; border: 1px solid var(--border); border-radius: 5px; background: color-mix(in srgb, var(--fg) 4%, var(--card)); }
 
-@media print { .sidebar, .topbar, .tabs, .btn-row { display: none !important; } .page { padding: 0; } }
+/* ---------- Programme & Formulaire ---------- */
+.programme-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.chap-avenir { border-style: dashed; }
+.sommaire-list { margin: 0; padding-left: 1.2em; color: var(--fg); }
+.sommaire-list li { margin: 2px 0; }
+.synthese-section { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border); }
+button.tag { border: 1px solid transparent; cursor: pointer; }
+button.tag.tag-active { border-color: var(--fg); }
+.tag-ect { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--fg); }
+.tag-app { background: color-mix(in srgb, var(--link) 13%, transparent); color: var(--link); }
+.tag-appro { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.tag-audela { background: color-mix(in srgb, var(--hp) 14%, transparent); color: var(--hp); }
+.tag-fin { background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); }
+
+@media print { .sidebar, .topbar, .tabs, .btn-row, .filters { display: none !important; } .page { padding: 0; } }

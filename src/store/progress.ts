@@ -55,7 +55,7 @@ const CarnetEntreeSchema = z.object({
   exercice: z.string(),
   types: z.array(z.enum(ERREUR_TYPES)),
   date: z.string(),
-  /** Date à partir de laquelle l'exercice revient dans la session du jour. */
+  /** Date à partir de laquelle l'exercice revient dans les révisions dues. */
   retour: z.string(),
   resolu: z.boolean().default(false),
 });
@@ -79,7 +79,7 @@ export const ProgressSchema = z.object({
   /** Minutes travaillées par jour (AAAA-MM-JJ). */
   journal: z.record(z.string(), z.number()).default({}),
   diagnostic: DiagnosticEtatSchema.optional(),
-  /** Budget cible en heures par semaine (10 h par défaut). */
+  /** Conservé uniquement pour la compatibilité d'import des anciennes sauvegardes v1. */
   heuresSemaine: z.number().min(2).max(40).optional(),
   dernierExport: z.string().optional(),
 });
@@ -160,11 +160,6 @@ export function reporterCarnet(chapitre: string, exercice: string, jours = 3, de
 
 export function enregistrerDiagnostic(d: DiagnosticEtat) {
   ecrire({ ...etat, diagnostic: DiagnosticEtatSchema.parse(d) });
-}
-
-export function majHeuresSemaine(h: number) {
-  const val = Math.min(40, Math.max(2, Math.round(h * 2) / 2));
-  ecrire({ ...etat, heuresSemaine: val });
 }
 
 export function ajouterMinutes(minutes: number, jour = new Date().toISOString().slice(0, 10)) {

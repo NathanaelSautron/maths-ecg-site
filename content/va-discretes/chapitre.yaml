@@ -2,7 +2,6 @@ id: va-discretes
 numero: 11
 titre: Variables aléatoires discrètes et lois usuelles
 niveau: A
-heures: 3.5
 ect: partiel
 prerequis: [series, probabilites]
 programme:
@@ -38,7 +37,6 @@ finance:
     - Seuil à 99 % : le plus petit entier $k$ tel que $P(N \leqslant k) \geqslant 0{,}99$. On trouve $P(N \leqslant 5) \approx 0{,}9845$ et $P(N \leqslant 6) \approx 0{,}9959$, donc $k = 6$, soit 6 M€. En finance, ce quantile s'appelle la **VaR à 99 %** (Hors programme ECG).
 
     La limite du modèle est l'indépendance. En récession, les défauts arrivent ensemble, et la loi binomiale sous-estime alors fortement la probabilité de pertes extrêmes.
-projetsDebloques: [p2-binomial]
 visualisations:
   - id: lois-discretes
     titre: Explorer les lois usuelles

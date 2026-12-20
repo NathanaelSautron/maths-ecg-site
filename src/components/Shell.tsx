@@ -5,15 +5,14 @@ import { exportEnRetard, useProgress } from '../store/progress';
 import { chapitres } from '../data';
 import { carnetDuJour, toutesLesCartes } from '../lib/session';
 
-const NAV: { to: string; label: string; phase?: number }[] = [
-  { to: '/', label: 'Aujourd’hui' },
+const NAV: { to: string; label: string }[] = [
+  { to: '/', label: 'Accueil' },
+  { to: '/programme', label: 'Programme' },
+  { to: '/formulaire', label: 'Formulaire' },
   { to: '/diagnostic', label: 'Diagnostic' },
-  { to: '/parcours', label: 'Parcours' },
-  { to: '/ingenierie', label: 'Ingénierie financière' },
   { to: '/flashcards', label: 'Flashcards' },
   { to: '/carnet', label: 'Carnet d’erreurs' },
   { to: '/tableau', label: 'Tableau de bord' },
-  { to: '/concours', label: 'Mode concours', phase: 4 },
   { to: '/sauvegarde', label: 'Sauvegarde' },
 ];
 
@@ -27,7 +26,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const badge = (to: string) => {
     if (to === '/flashcards' && cartesDues > 0) return <span className="soon">{cartesDues}</span>;
     if (to === '/carnet' && carnetDus > 0) return <span className="soon" style={{ color: 'var(--warning)' }}>{carnetDus}</span>;
-    if (to === '/diagnostic' && !p.diagnostic) return <span className="soon">à faire</span>;
+    if (to === '/diagnostic' && !p.diagnostic) return <span className="soon">conseillé</span>;
     if (to === '/sauvegarde' && retard) return <span className="soon" style={{ color: 'var(--warning)' }}>export</span>;
     return null;
   };
@@ -46,14 +45,14 @@ export function Shell({ children }: { children: ReactNode }) {
             <span>
               <span className="brand-title">maths-ecg</span>
               <br />
-              <span className="brand-sub">Maths appliquées · fil rouge finance</span>
+              <span className="brand-sub">Maths approfondies · finance de marché</span>
             </span>
           </Link>
           <nav className="nav">
             {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.to === '/'}>
                 <span>{n.label}</span>
-                {n.phase ? <span className="soon">phase {n.phase}</span> : badge(n.to)}
+                {badge(n.to)}
               </NavLink>
             ))}
           </nav>
@@ -66,7 +65,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <span className="emblem" aria-hidden="true">∑</span>
           </Link>
           <nav aria-label="Navigation mobile">
-            {NAV.filter((n) => !n.phase).map((n) => (
+            {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.to === '/'}>
                 {n.label}
               </NavLink>

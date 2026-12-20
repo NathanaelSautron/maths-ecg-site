@@ -1,0 +1,28 @@
+resume: |
+  Degré, division euclidienne, racines et factorisation dans $\R[X]$ : outils directs pour les polynômes annulateurs et le calcul actuariel.
+sections:
+  - titre: Degré et opérations dans $\R[X]$
+    statut: demontre
+    contenu: |
+      - Convention : $\deg(0) = -\infty$. Pour $P, Q \in \R[X]$ :
+        $$\deg(P + Q) \leqslant \max(\deg P, \deg Q) \quad (\text{égalité si } \deg P \neq \deg Q), \qquad \deg(PQ) = \deg P + \deg Q.$$
+      - **Intégrité** : $PQ = 0 \iff P = 0 \text{ ou } Q = 0$.
+      - Un polynôme de degré au plus $n$ ayant au moins $n+1$ racines distinctes est le polynôme nul.
+  - titre: Division euclidienne
+    statut: demontre
+    contenu: |
+      Pour tous $A, B \in \R[X]$ avec $B \neq 0$, il existe un unique couple $(Q, R) \in \R[X]^2$ tel que :
+      $$A = BQ + R \quad \text{et} \quad \deg R < \deg B.$$
+      Cas particulier : le reste de la division de $P$ par $(X - a)$ vaut $P(a)$.
+  - titre: Racines et multiplicité
+    statut: demontre
+    contenu: |
+      - $a \in \R$ est racine de $P \iff (X - a) \mid P$.
+      - $a$ est racine de multiplicité au moins $m \in \N^*$ si et seulement si $(X - a)^m \mid P$, ce qui équivaut à :
+        $$P(a) = P'(a) = \dots = P^{(m-1)}(a) = 0.$$
+      - **Formule de Taylor pour les polynômes** (degré $\leqslant n$) : $\displaystyle P(X) = \sum_{k=0}^n \frac{P^{(k)}(a)}{k!}(X - a)^k$.
+  - titre: Factorisation dans $\R[X]$
+    statut: admis
+    contenu: |
+      - Tout polynôme non constant de $\R[X]$ se factorise en produit de facteurs de degré $1$ et de trinômes de degré $2$ à discriminant $\Delta < 0$.
+      - Pour un trinôme $ax^2 + bx + c$ ($a \neq 0$) de racines $x_1, x_2$ : $x_1 + x_2 = -\frac{b}{a}$ et $x_1 x_2 = \frac{c}{a}$.

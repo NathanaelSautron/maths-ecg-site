@@ -54,14 +54,16 @@ export const QuestionSchema = z.discriminatedUnion('type', [
 ]);
 export type Question = z.output<typeof QuestionSchema>;
 
+export const TagSchema = z.enum(['rappel-ect', 'appliquees', 'approfondies', 'au-dela', 'finance']);
+export type Tag = z.output<typeof TagSchema>;
+
 // ---------- Fichiers d'un chapitre ----------
 export const ChapitreMetaSchema = z.object({
   id: Id,
-  numero: z.number().int().min(1),
+  numero: z.number().int().min(1).optional(),
   titre: z.string().min(3),
-  niveau: z.enum(['A', 'B', 'C']),
-  heures: z.number().positive(),
-  ect: z.enum(['vu', 'partiel', 'nouveau']),
+  niveau: z.enum(['A', 'B', 'C']).optional(),
+  ect: z.enum(['vu', 'partiel', 'nouveau']).optional(),
   prerequis: z.array(Id),
   programme: z.object({
     annee: z.union([z.literal(1), z.literal(2)]),
@@ -79,7 +81,6 @@ export const ChapitreMetaSchema = z.object({
   ),
   objectif: z.object({ savoirFaire: z.array(MdInline).min(3) }),
   finance: z.object({ titre: z.string(), probleme: Md, resolution: Md }),
-  projetsDebloques: z.array(Id).default([]),
   visualisations: z.array(z.object({ id: Id, titre: z.string(), description: MdInline })).min(1),
 });
 
@@ -138,6 +139,20 @@ export const FlashcardSchema = z.object({
   verso: Md,
 });
 
+export const SyntheseSchema = z.object({
+  resume: Md.optional(),
+  sections: z
+    .array(
+      z.object({
+        titre: z.string().min(2),
+        statut: z.enum(['demontre', 'admis', 'simplifie']).optional(),
+        contenu: Md,
+      }),
+    )
+    .min(1),
+});
+export type Synthese = z.output<typeof SyntheseSchema>;
+
 export const ChapitreSchema = z
   .object({
     meta: ChapitreMetaSchema,
@@ -149,6 +164,7 @@ export const ChapitreSchema = z
     pont: PontSchema,
     flashcards: z.array(FlashcardSchema).min(8),
     sortie: z.array(QuestionSchema).min(10),
+    synthese: SyntheseSchema,
   })
   .superRefine((c, ctx) => {
     const etapes = new Set(c.etapes.map((e) => e.id));
@@ -189,32 +205,30 @@ export type Exercice = Chapitre['exercices'][number];
 export type CodeBloc = Chapitre['code'][number];
 export type Flashcard = Chapitre['flashcards'][number];
 
-/** Chapitre de la carte (planifié, pas encore rédigé). */
+export const ModuleSchema = z.object({
+  id: Id,
+  numero: z.number().int().min(0),
+  titre: z.string().min(3),
+  description: z.string().min(3),
+});
+export type ModuleCarte = z.output<typeof ModuleSchema>;
+
+export const CarteChapitreSchema = z.object({
+  id: Id,
+  code: z.string().regex(/^\d+\.\d+$/, 'code attendu ex. 1.2'),
+  module: Id,
+  titre: z.string().min(3),
+  tags: z.array(TagSchema).min(1),
+  prerequis: z.array(Id),
+  finance: z.string().min(3),
+  sommaire: z.array(z.string().min(3)).min(2),
+});
+export type CarteChapitre = z.output<typeof CarteChapitreSchema>;
+
+/** Carte complète du programme (modules et chapitres, rédigés ou à venir). */
 export const CarteSchema = z.object({
-  chapitres: z.array(
-    z.object({
-      id: Id,
-      numero: z.number().int(),
-      titre: z.string(),
-      niveau: z.enum(['A', 'B', 'C', 'HP']),
-      heures: z.number().positive(),
-      ect: z.enum(['vu', 'partiel', 'nouveau']),
-      prerequis: z.array(Id),
-      semaine: z.number().int().min(1).max(10),
-      finance: z.string(),
-    }),
-  ),
-  projets: z.array(
-    z.object({
-      id: Id,
-      numero: z.number().int(),
-      titre: z.string(),
-      heures: z.number().positive(),
-      prerequis: z.array(Id),
-      semaine: z.number().int().min(1).max(10),
-      resume: z.string(),
-    }),
-  ),
+  modules: z.array(ModuleSchema).min(1),
+  chapitres: z.array(CarteChapitreSchema).min(1),
 });
 export type Carte = z.output<typeof CarteSchema>;
 

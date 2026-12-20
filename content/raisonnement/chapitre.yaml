@@ -2,7 +2,6 @@ id: raisonnement
 numero: 1
 titre: Raisonnement, ensembles, sommes, récurrence
 niveau: C
-heures: 1
 ect: vu
 prerequis: []
 programme:
@@ -36,7 +35,6 @@ finance:
     - **Somme géométrique et changement d'indice** : en factorisant par $\frac{1\,000}{1{,}05}$ et en posant $j = k - 1$,
       $$V_0 = \frac{1\,000}{1{,}05} \sum_{j=0}^{3} \left(\frac{1}{1{,}05}\right)^j = \frac{1\,000}{1{,}05} \cdot \frac{1 - 1{,}05^{-4}}{1 - 1{,}05^{-1}} = 1\,000 \cdot \frac{1 - 1{,}05^{-4}}{0{,}05} \approx 3\,545{,}95 \text{ euros}.$$
     - **Contraposée et arbitrage** : pour deux portefeuilles ayant les mêmes flux futurs dans tous les scénarios, la loi du prix unique énonce : « absence d'arbitrage $\implies$ même prix aujourd'hui ». Par **contraposée**, si ces deux portefeuilles ont des prix différents aujourd'hui, alors il existe une opportunité d'arbitrage (acheter le moins cher, vendre le plus cher et encaisser la différence sans risque). En pratique, les coûts de transaction et les contraintes de vente à découvert limitent cet arbitrage théorique.
-projetsDebloques: []
 visualisations:
   - id: sommes-recurrence
     titre: Sommes usuelles et formules fermées

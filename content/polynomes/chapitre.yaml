@@ -2,7 +2,6 @@ id: polynomes
 numero: 2
 titre: Polynômes
 niveau: C
-heures: 1
 ect: vu
 prerequis: [raisonnement]
 programme:
@@ -41,7 +40,6 @@ finance:
       d'où le taux actuariel $r^* = u^* - 1 \approx 0{,}06092$, soit environ **$6{,}09\,\%$**.
 
     Le taux actuariel ($6{,}09\,\%$) est supérieur au taux de coupon ($5\,\%$) parce que l'obligation est achetée **sous le pair** ($98$ € $< 100$ €) : à l'échéance, l'investisseur encaisse en plus $2$ € de plus-value. Ce calcul suppose que tous les flux sont actualisés au même taux constant $r$ (courbe des taux plate) et ne modélise pas explicitement le risque de défaut.
-projetsDebloques: []
 visualisations:
   - id: polynome-racines
     titre: Racines d'un trinôme et taux actuariel

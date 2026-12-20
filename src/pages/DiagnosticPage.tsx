@@ -4,13 +4,12 @@ import { carte, diagnostic, planifieById } from '../data';
 import { Html } from '../components/Html';
 import { QuestionView } from '../components/QuestionView';
 import { ajouterMinutes, enregistrerDiagnostic, useProgress } from '../store/progress';
-import { bilanDiagnosticBlocs, calculerPlanning, type DiagStatut } from '../lib/planning';
-import { heures } from '../lib/statut';
+import { bilanDiagnosticBlocs, notionsARevoir, type DiagStatut } from '../lib/diagnostic';
 
 const LIB_STATUT: Record<DiagStatut, string> = {
   acquis: 'Acquis',
   partiel: 'À consolider',
-  'a-travailler': 'Prioritaire',
+  'a-travailler': 'À revoir',
 };
 
 function formaterChrono(secondes: number): string {
@@ -38,7 +37,7 @@ export function DiagnosticPage() {
   const repondues = Object.keys(res).length;
   const toutRepondu = repondues === total;
   const bilan = bilanDiagnosticBlocs(p, diagnostic);
-  const planning = calculerPlanning(p, carte, diagnostic);
+  const aRevoir = notionsARevoir(p, carte, diagnostic);
 
   const demarrer = () => {
     setRes({});
@@ -66,15 +65,10 @@ export function DiagnosticPage() {
     window.scrollTo({ top: 0 });
   };
 
-  const priorites = diagnostic.questions
-    .filter((q) => p.diagnostic?.reponses[q.id] === false)
-    .map((q) => planifieById(q.chapitre))
-    .filter((c, idx, arr): c is NonNullable<typeof c> => !!c && arr.findIndex((x) => x?.id === c.id) === idx);
-
   return (
     <div className="page">
       <div className="eyebrow">
-        {total} questions · ~{diagnostic.dureeMinutes} min · calibre le planning sur 10 semaines
+        {total} questions · ~{diagnostic.dureeMinutes} min · repère les notions à revoir
       </div>
       <h1>{diagnostic.titre}</h1>
 
@@ -86,8 +80,8 @@ export function DiagnosticPage() {
               <button type="button" className="btn primary" onClick={demarrer}>
                 {p.diagnostic ? 'Refaire le diagnostic' : 'Commencer le diagnostic (~45 min)'}
               </button>
-              <Link className="btn" to="/parcours">
-                Voir le parcours
+              <Link className="btn" to="/programme">
+                Voir le programme
               </Link>
             </div>
           </div>
@@ -111,13 +105,12 @@ export function DiagnosticPage() {
                   <div className="value">{formaterChrono(p.diagnostic.dureeSecondes)}</div>
                 </div>
                 <div className="stat">
-                  <div className="label">Heures libérées</div>
-                  <div className="value">{heures(planning.heuresEconomisees)}</div>
+                  <div className="label">Notions à revoir</div>
+                  <div className="value">{aRevoir.length}</div>
                 </div>
               </div>
               <p className="small muted">
-                Passé le {new Date(p.diagnostic.date).toLocaleDateString('fr-FR')}. Les chapitres acquis au diagnostic ont un volume horaire allégé
-                pour dégager du temps sur les chapitres de niveau A et les exercices.
+                Passé le {new Date(p.diagnostic.date).toLocaleDateString('fr-FR')}. Ce bilan indique les chapitres à réactiver en priorité, sans verrouiller aucun accès.
               </p>
 
               <div className="grid" style={{ marginTop: 14 }}>
@@ -139,25 +132,23 @@ export function DiagnosticPage() {
                 ))}
               </div>
 
-              {priorites.length > 0 && (
+              {aRevoir.length > 0 && (
                 <div className="card" style={{ marginTop: 18 }}>
-                  <h3>Chapitres à travailler en priorité</h3>
-                  <p className="small muted">Questions ratées au diagnostic, classées dans l’ordre du programme :</p>
+                  <h3>Notions conseillées à revoir</h3>
+                  <p className="small muted">Chapitres liés aux questions ratées au diagnostic :</p>
                   <div className="chip-list">
-                    {priorites
-                      .sort((a, b) => a.numero - b.numero)
-                      .map((c) => (
-                        <span key={c.id} className={`tag ${c.niveau}`}>
-                          ch. {c.numero} · {c.titre}
-                        </span>
-                      ))}
+                    {aRevoir.map(({ chapitre: c, statut }) => (
+                      <Link key={c.id} to={`/chapitre/${c.id}`} className={`tag diag-${statut}`}>
+                        {c.code} · {c.titre}
+                      </Link>
+                    ))}
                   </div>
                   <div className="btn-row">
-                    <Link className="btn primary" to="/parcours">
-                      Voir mon planning recalculé →
+                    <Link className="btn primary" to="/programme">
+                      Explorer le programme →
                     </Link>
                     <Link className="btn" to="/">
-                      Revenir à la session du jour
+                      Revenir à l’accueil
                     </Link>
                   </div>
                 </div>
@@ -197,15 +188,14 @@ export function DiagnosticPage() {
                   Diagnostic enregistré : {p.diagnostic.score}/{p.diagnostic.total} (
                   {Math.round((100 * p.diagnostic.score) / p.diagnostic.total)} %).
                 </strong>{' '}
-                Ton planning sur 10 semaines a été recalculé ({heures(planning.heuresEconomisees)} libérées). Parcours la correction ci-dessous ou
-                consulte le bilan détaillé.
+                Parcours la correction ci-dessous ou consulte le bilan des notions conseillées à revoir.
               </p>
               <div className="btn-row">
                 <button type="button" className="btn primary" onClick={() => setEnCours(false)}>
                   Voir le bilan par thème
                 </button>
-                <Link className="btn" to="/parcours">
-                  Voir le planning recalculé →
+                <Link className="btn" to="/programme">
+                  Explorer le programme →
                 </Link>
               </div>
             </div>
@@ -227,7 +217,7 @@ export function DiagnosticPage() {
                     <div key={q.id} style={{ marginTop: 12 }}>
                       {ch && (
                         <div className="small muted" style={{ marginBottom: 4 }}>
-                          Ch. {ch.numero} · {ch.titre} <span className={`tag ${ch.niveau}`}>{ch.niveau}</span>
+                          {ch.code} · {ch.titre}
                         </div>
                       )}
                       <QuestionView
@@ -246,12 +236,11 @@ export function DiagnosticPage() {
           {!fini && (
             <div className="card" style={{ marginTop: 24 }}>
               <p className="muted">
-                Réponds à toutes les questions pour valider ({repondues}/{total}). La correction complète et ton planning recalculé s’afficheront
-                aussitôt.
+                Réponds à toutes les questions pour valider ({repondues}/{total}). La correction complète et les notions conseillées à revoir s’afficheront aussitôt.
               </p>
               <div className="btn-row">
                 <button type="button" className="btn primary" disabled={!toutRepondu} onClick={terminer}>
-                  Terminer le diagnostic et calculer mon planning
+                  Terminer le diagnostic et voir les conseils
                 </button>
               </div>
             </div>

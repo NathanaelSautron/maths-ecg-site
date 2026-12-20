@@ -1,0 +1,27 @@
+resume: |
+  Loi, espérance, variance et lois discrètes usuelles (finies et infinies), avec les formules de transfert et de Kœnig-Huygens.
+sections:
+  - titre: Loi, espérance et variance
+    statut: demontre
+    contenu: |
+      Pour une variable aléatoire discrète $X$ à valeurs dans $X(\Omega)$ :
+      - $\sum_{x \in X(\Omega)} P(X = x) = 1$.
+      - **Espérance** : $X$ admet une espérance si la série $\sum |x|\,P(X = x)$ converge absolument ; alors $\E(X) = \sum_{x \in X(\Omega)} x\,P(X = x)$ (linéarité : $\E(aX + b) = a\E(X) + b$).
+      - **Théorème de transfert** (admis dans le cas infini) : $\E(g(X)) = \sum_{x \in X(\Omega)} g(x)\,P(X = x)$ sous réserve de convergence absolue.
+      - **Variance et Kœnig-Huygens** : si $\E(X^2)$ existe,
+        $$\V(X) = \E\big((X - \E(X))^2\big) = \E(X^2) - \E(X)^2, \qquad \V(aX + b) = a^2\V(X).$$
+  - titre: Lois discrètes usuelles
+    statut: demontre
+    contenu: |
+      | Loi | Support $X(\Omega)$ | $P(X = k)$ | $\E(X)$ | $\V(X)$ |
+      | :--- | :--- | :--- | :--- | :--- |
+      | Bernoulli $\mathcal{B}(p)$ | $\{0, 1\}$ | $p^k(1-p)^{1-k}$ | $p$ | $p(1-p)$ |
+      | Binomiale $\mathcal{B}(n, p)$ | $\llbracket 0, n \rrbracket$ | $\binom{n}{k} p^k (1-p)^{n-k}$ | $np$ | $np(1-p)$ |
+      | Uniforme $\mathcal{U}(\llbracket 1, n \rrbracket)$ | $\llbracket 1, n \rrbracket$ | $\frac{1}{n}$ | $\frac{n+1}{2}$ | $\frac{n^2 - 1}{12}$ |
+      | Géométrique $\mathcal{G}(p)$ | $\N^*$ | $p(1-p)^{k-1}$ | $\frac{1}{p}$ | $\frac{1-p}{p^2}$ |
+      | Poisson $\mathcal{P}(\lambda)$ | $\N$ | $e^{-\lambda}\frac{\lambda^k}{k!}$ | $\lambda$ | $\lambda$ |
+  - titre: Propriété clé — absence de mémoire et défauts
+    statut: demontre
+    contenu: |
+      - Si $X \hookrightarrow \mathcal{G}(p)$, alors pour tous $n, m \in \N$, $P_{[X > n]}(X > n + m) = P(X > m) = (1-p)^m$.
+      - Pour $n$ prêts indépendants de probabilité de défaut $p$, le nombre de défauts suit $\mathcal{B}(n, p)$ (hypothèse simplificatrice : en récession, les défauts sont corrélés).

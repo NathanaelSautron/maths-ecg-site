@@ -24,7 +24,7 @@ export function Sauvegarde() {
       <div className="card">
         <h2>Exporter</h2>
         <p>Dernier export : {p.dernierExport ? new Date(p.dernierExport).toLocaleString('fr-FR') : 'jamais'}.</p>
-        {exportEnRetard(p) && <div className="callout warn"><p>Rappel hebdomadaire : pense à exporter ta progression.</p></div>}
+        {exportEnRetard(p) && <div className="callout warn"><p>Rappel : pense à exporter ta progression (dernier export de plus de 7 jours).</p></div>}
         <button type="button" className="btn primary" onClick={telecharger}>Télécharger la sauvegarde (.json)</button>
       </div>
       <div className="card">

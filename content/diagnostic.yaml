@@ -1,9 +1,9 @@
-titre: Diagnostic initial ECT → ECG
+titre: Diagnostic initial ECT → Maths approfondies
 dureeMinutes: 45
 introduction: |
-  Vingt-cinq questions couvrant les 24 chapitres du programme officiel de maths appliquées ECG (1re et 2e années).
-  Compte environ 45 minutes, au brouillon, sans calculatrice ni cours. Ce diagnostic n'est pas noté : il sert uniquement
-  à calibrer ton planning sur 10 semaines en repérant ce qui est déjà acquis depuis l'ECT et ce qui mérite la priorité.
+  Vingt-cinq questions rapides pour faire le point sur tes réflexes en analyse, algèbre, probabilités, statistique et informatique.
+  Compte environ 45 minutes, au brouillon, sans calculatrice ni cours. Ce diagnostic n'est pas noté et ne verrouille rien : il sert
+  uniquement à repérer les notions déjà solides depuis l'ECT et celles à réactiver en priorité.
 blocs:
   - id: bases-analyse
     titre: Bases & analyse de 1re année
@@ -207,7 +207,7 @@ questions:
       $$P_{[X > 3]}(X > 5) = P(X > 2) = (1 - 0{,}25)^2 = 0{,}75^2 = \frac{9}{16} = 0{,}5625.$$
   - id: diag-couples
     bloc: probas-discretes
-    chapitre: couples-discrets
+    chapitre: vecteurs-aleatoires
     type: numerique
     enonce: |
       Deux variables aléatoires $X$ et $Y$ admettent un moment d'ordre $2$ avec $\V(X) = 4$, $\V(Y) = 9$ et $\Cov(X, Y) = -1$. Calculer $\V(X - 2Y)$.
@@ -248,7 +248,7 @@ questions:
   # --- Bloc 6 : Statistiques, densités, convergences & estimation ---
   - id: diag-stats
     bloc: densites-stats
-    chapitre: statistiques
+    chapitre: regression-lineaire
     type: numerique
     enonce: |
       Sur une série bivariée (rendement du marché $x$ et rendement d'une action $y$), on mesure une covariance empirique $\mathrm{cov}(x, y) = 0{,}036$ et un écart-type empirique du marché $s_x = 0{,}15$.
@@ -293,7 +293,7 @@ questions:
   # --- Bloc 7 : Deux variables, Python & SQL ---
   - id: diag-deux-var
     bloc: deux-var-info
-    chapitre: deux-variables
+    chapitre: hessienne-extrema
     type: qcm
     enonce: |
       On considère la fonction de classe $\mathcal{C}^2$ sur $\R^2$ définie par $f(x, y) = x^2 + 2y^2 - 4x + 4y + 1$. Quelles affirmations sont vraies ? (plusieurs réponses)
@@ -308,7 +308,7 @@ questions:
       La matrice hessienne vaut $\begin{pmatrix} 2 & 0 \\ 0 & 4 \end{pmatrix}$, dont les valeurs propres $2$ et $4$ sont strictement positives : $f$ présente un minimum local en $(2, -1)$, de valeur $f(2, -1) = 4 + 2 - 8 - 4 + 1 = -5$.
   - id: diag-python
     bloc: deux-var-info
-    chapitre: python
+    chapitre: info-python
     type: numerique
     enonce: |
       Quelle valeur affiche le script Python suivant ?

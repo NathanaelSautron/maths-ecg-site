@@ -1,34 +1,662 @@
-# Carte des chapitres et des projets (voir docs/cadrage-phase0.md). Un chapitre rédigé a son dossier content/<id>/.
+modules:
+  - id: mod-0-ect
+    numero: 0
+    titre: Remise à niveau ECT
+    description: Fiches courtes et chapitres socles pour réactiver vite les réflexes ECT avant les approfondies. (SQL est traité au chapitre 9.6.)
+  - id: mod-1-algebre-lineaire
+    numero: 1
+    titre: Algèbre linéaire
+    description: Espaces vectoriels, applications linéaires, sommes directes, trace et réduction (diagonalisation).
+  - id: mod-2-algebre-bilineaire
+    numero: 2
+    titre: Algèbre bilinéaire
+    description: Espaces euclidiens, projection orthogonale, moindres carrés, théorème spectral et formes quadratiques.
+  - id: mod-3-analyse
+    numero: 3
+    titre: Analyse
+    description: Comparaison, développements limités, séries, intégrales généralisées et équations différentielles linéaires.
+  - id: mod-4-optimisation
+    numero: 4
+    titre: Fonctions de n variables et optimisation
+    description: Calcul différentiel dans R^n, hessienne, convexité, extrema libres et sous contraintes (Lagrange).
+  - id: mod-5-probas
+    numero: 5
+    titre: Probabilités approfondies
+    description: Lois à densité, vecteurs aléatoires, espérance conditionnelle, convolution et chaînes de Markov.
+  - id: mod-6-stats
+    numero: 6
+    titre: Convergences et statistique
+    description: Inégalités, LGN, TLC, estimation ponctuelle et par intervalle, régression linéaire.
+  - id: mod-7-au-dela
+    numero: 7
+    titre: Au-delà du programme ECG
+    description: Outils quantitatifs indispensables en finance de marché et gestion d'actifs (gaussiens, ACP/SVD, KKT, calcul stochastique, séries temporelles).
+  - id: mod-8-finance
+    numero: 8
+    titre: Finance
+    description: "Applications financières chiffrées et modèles complets : obligations, Markowitz, CAPM, VaR/ES, options et couverture."
+  - id: mod-9-info
+    numero: 9
+    titre: Informatique
+    description: Python, algorithmique, numpy/matplotlib, simulation, pandas, SQL, graphes et optimisation numérique.
+
 chapitres:
-  - { id: raisonnement, numero: 1, titre: "Raisonnement, ensembles, sommes, récurrence", niveau: C, heures: 1, ect: vu, prerequis: [], semaine: 1, finance: "—" }
-  - { id: polynomes, numero: 2, titre: "Polynômes", niveau: C, heures: 1, ect: vu, prerequis: [raisonnement], semaine: 1, finance: "Taux actuariel, racine d'un polynôme" }
-  - { id: suites, numero: 3, titre: "Suites réelles, suites récurrentes", niveau: B, heures: 3, ect: partiel, prerequis: [raisonnement], semaine: 1, finance: "Actualisation, rentes, emprunt" }
-  - { id: fonctions, numero: 4, titre: "Fonctions d'une variable : limites, continuité, dérivation, convexité", niveau: B, heures: 2.5, ect: vu, prerequis: [suites], semaine: 2, finance: "Prix d'une obligation selon le taux" }
-  - { id: matrices, numero: 5, titre: "Systèmes linéaires et calcul matriciel", niveau: A, heures: 2.5, ect: vu, prerequis: [raisonnement], semaine: 1, finance: "Réplication d'un actif" }
-  - { id: integration, numero: 6, titre: "Intégration sur un segment", niveau: B, heures: 2, ect: vu, prerequis: [fonctions], semaine: 2, finance: "Capitalisation continue" }
-  - { id: series, numero: 7, titre: "Séries numériques", niveau: B, heures: 2.5, ect: partiel, prerequis: [suites], semaine: 2, finance: "Perpétuité, obligation" }
-  - { id: developpements-limites, numero: 8, titre: "Négligeabilité, équivalents, développements limités", niveau: B, heures: 2.5, ect: nouveau, prerequis: [fonctions, series], semaine: 2, finance: "Duration, convexité, delta, gamma" }
-  - { id: integrales-generalisees, numero: 9, titre: "Intégrales généralisées", niveau: B, heures: 2.5, ect: partiel, prerequis: [integration, developpements-limites], semaine: 3, finance: "Prérequis des densités" }
-  - { id: probabilites, numero: 10, titre: "Espaces probabilisés, conditionnement, indépendance", niveau: A, heures: 2, ect: vu, prerequis: [raisonnement], semaine: 3, finance: "Bayes : défaut sachant un signal" }
-  - { id: va-discretes, numero: 11, titre: "Variables aléatoires discrètes et lois usuelles", niveau: A, heures: 3.5, ect: partiel, prerequis: [series, probabilites], semaine: 3, finance: "Rendement et risque" }
-  - { id: espaces-vectoriels, numero: 12, titre: "ℝⁿ, espaces vectoriels, applications linéaires", niveau: B, heures: 4, ect: nouveau, prerequis: [matrices], semaine: 4, finance: "Facteurs de risque comme base" }
-  - { id: couples-discrets, numero: 13, titre: "Couples discrets, covariance, suites de variables", niveau: A, heures: 4, ect: partiel, prerequis: [va-discretes], semaine: 4, finance: "Portefeuille à deux actifs" }
-  - { id: diagonalisation, numero: 14, titre: "Diagonalisation", niveau: A, heures: 4, ect: partiel, prerequis: [espaces-vectoriels], semaine: 5, finance: "Idée de l'ACP" }
-  - { id: equations-differentielles, numero: 15, titre: "Équations et systèmes différentiels", niveau: B, heures: 3, ect: nouveau, prerequis: [integration, diagonalisation], semaine: 5, finance: "Retour à la moyenne d'un taux" }
-  - { id: statistiques, numero: 16, titre: "Statistiques univariées et bivariées, régression", niveau: B, heures: 2.5, ect: partiel, prerequis: [couples-discrets], semaine: 6, finance: "Bêta d'une action" }
-  - { id: graphes, numero: 17, titre: "Graphes", niveau: B, heures: 2, ect: nouveau, prerequis: [matrices], semaine: 6, finance: "Réseau d'expositions interbancaires" }
-  - { id: markov, numero: 18, titre: "Chaînes de Markov", niveau: A, heures: 3, ect: nouveau, prerequis: [diagonalisation, graphes, va-discretes], semaine: 6, finance: "Migration de notation de crédit" }
-  - { id: python, numero: 19, titre: "Python : bases, numpy, simulation, pandas", niveau: A, heures: 3.5, ect: partiel, prerequis: [], semaine: 6, finance: "Simulation de trajectoires" }
-  - { id: densites, numero: 20, titre: "Variables à densité, lois usuelles, transferts", niveau: A, heures: 5, ect: partiel, prerequis: [integrales-generalisees, va-discretes], semaine: 7, finance: "Loi log-normale, queues épaisses" }
-  - { id: convergences, numero: 21, titre: "Convergences et approximations, théorème limite central", niveau: A, heures: 4, ect: partiel, prerequis: [couples-discrets, densites], semaine: 7, finance: "Monte-Carlo, VaR" }
-  - { id: estimation, numero: 22, titre: "Estimation ponctuelle et par intervalle de confiance", niveau: A, heures: 4, ect: partiel, prerequis: [convergences], semaine: 8, finance: "IC sur un rendement moyen" }
-  - { id: sql, numero: 23, titre: "SQL", niveau: C, heures: 1, ect: vu, prerequis: [], semaine: 8, finance: "Base de transactions" }
-  - { id: deux-variables, numero: 24, titre: "Fonctions de deux variables et optimisation", niveau: A, heures: 5, ect: nouveau, prerequis: [developpements-limites, diagonalisation], semaine: 9, finance: "Allocation entre deux actifs" }
-  - { id: complements, numero: 25, titre: "Compléments hors programme : orthogonalité, ACP, Lagrange, Markowitz", niveau: HP, heures: 3, ect: nouveau, prerequis: [diagonalisation, statistiques, deux-variables], semaine: 9, finance: "ACP des taux, frontière efficiente" }
-projets:
-  - { id: p1-obligation, numero: 1, titre: "Obligation : prix, taux actuariel, duration, convexité", heures: 2, prerequis: [suites, series, fonctions, developpements-limites], semaine: 3, resume: "Valoriser une obligation et mesurer sa sensibilité au taux." }
-  - { id: p2-binomial, numero: 2, titre: "Option sur arbre binomial", heures: 3, prerequis: [va-discretes, matrices], semaine: 4, resume: "Absence d'arbitrage, réplication, probabilité risque-neutre, une puis plusieurs périodes." }
-  - { id: p3-monte-carlo, numero: 3, titre: "Option par Monte-Carlo", heures: 3, prerequis: [densites, convergences, estimation, python], semaine: 8, resume: "Simuler le sous-jacent, intervalle de confiance sur le prix, vitesse de convergence." }
-  - { id: p4-black-scholes, numero: 4, titre: "Black-Scholes", heures: 3, prerequis: [p2-binomial, p3-monte-carlo, developpements-limites], semaine: 9, resume: "La formule comme limite du binomial, lecture des grecques, limites du modèle." }
-  - { id: p5-structure, numero: 5, titre: "Produit structuré à capital protégé", heures: 2, prerequis: [p1-obligation, p4-black-scholes], semaine: 10, resume: "Zéro-coupon + option ; effet des taux et de la volatilité." }
-  - { id: p6-couverture, numero: 6, titre: "Couverture et risque", heures: 2, prerequis: [p4-black-scholes, convergences, estimation], semaine: 10, resume: "Couverture en delta simulée, VaR et Expected Shortfall." }
+  # ---------- Module 0 : Remise à niveau ECT ----------
+  - id: raisonnement
+    code: "0.1"
+    module: mod-0-ect
+    titre: Raisonnement, sommes et récurrence
+    tags: [rappel-ect, approfondies]
+    prerequis: []
+    finance: Actualisation de flux multiples, capitalisation composée et sommes télescopiques de rendements.
+    sommaire:
+      - Logique, quantificateurs, implication, contraposée et raisonnement par l'absurde
+      - Récurrence simple, double et forte
+      - Sommes et produits (linéarité, changement d'indice, sommes télescopiques, sommes doubles)
+      - Coefficients binomiaux et formule du binôme de Newton
+  - id: polynomes
+    code: "0.2"
+    module: mod-0-ect
+    titre: Polynômes
+    tags: [rappel-ect, approfondies]
+    prerequis: [raisonnement]
+    finance: Polynôme d'actualisation d'une obligation et recherche du taux actuariel (YTM).
+    sommaire:
+      - Degré, opérations, division euclidienne dans R[X]
+      - Racines, multiplicité, lien avec les dérivées successives
+      - Factorisation dans R[X] et polynômes irréductibles
+      - Équations polynomiales et lien futur avec les polynômes annulateurs
+  - id: suites
+    code: "0.3"
+    module: mod-0-ect
+    titre: Suites numériques
+    tags: [rappel-ect, approfondies]
+    prerequis: [raisonnement]
+    finance: Valeur future d'un capital, annuités constantes et amortissement d'emprunt.
+    sommaire:
+      - Suites arithmétiques, géométriques, arithmético-géométriques et récurrentes linéaires d'ordre 2
+      - Convergence, théorème de la limite monotone, gendarmes et suites adjacentes
+      - Suites récurrentes u_{n+1} = f(u_n) et étude de points fixes
+      - Comparaison asymptotique et premiers équivalents de suites
+  - id: fonctions
+    code: "0.4"
+    module: mod-0-ect
+    titre: Fonctions d'une variable et dérivation
+    tags: [rappel-ect, approfondies]
+    prerequis: [suites]
+    finance: Rendements continus (ln), élasticité, sensibilité prix/taux et utilité concave (aversion au risque).
+    sommaire:
+      - Borne supérieure, limites, continuité, TVI et théorème de la bijection
+      - Fonctions usuelles (exp, ln, puissances, fonctions trigonométriques et arctan)
+      - Dérivabilité, théorème de Rolle, accroissements finis et prolongement C^1
+      - Convexité sur un intervalle, inégalité de Jensen et étude complète de fonction
+  - id: integration
+    code: "0.5"
+    module: mod-0-ect
+    titre: Intégration sur un segment
+    tags: [rappel-ect, approfondies]
+    prerequis: [fonctions]
+    finance: Actualisation en temps continu, courbe zéro-coupon et valeur moyenne d'un flux.
+    sommaire:
+      - Intégrale d'une fonction continue sur [a, b], linéarité, positivité et relation de Chasles
+      - Théorème fondamental de l'analyse et primitives usuelles
+      - Intégration par parties et changement de variable C^1
+      - Sommes de Riemann et encadrement d'intégrales
+  - id: matrices
+    code: "0.6"
+    module: mod-0-ect
+    titre: Matrices et pivot de Gauss
+    tags: [rappel-ect, approfondies]
+    prerequis: [raisonnement]
+    finance: Allocation d'actifs en écriture matricielle, systèmes de flux et matrices de transition.
+    sommaire:
+      - Opérations matricielles, produit, transposée et matrices particulières (diagonale, triangulaire, symétrique)
+      - Opérations élémentaires, algorithme du pivot de Gauss et résolution de systèmes linéaires
+      - Inversibilité, calcul d'inverse et rang par échelonnement
+      - Puissances de matrices et formule du binôme pour deux matrices qui commutent
+  - id: probabilites
+    code: "0.7"
+    module: mod-0-ect
+    titre: Probabilités discrètes et conditionnement
+    tags: [rappel-ect, approfondies]
+    prerequis: [raisonnement]
+    finance: Probabilité de défaut conditionnelle, révision bayésienne d'une note de crédit et arbres de scénarios.
+    sommaire:
+      - Espaces probabilisés discrets, événements négligeables et théorème de la limite monotone
+      - Probabilités conditionnelles et formule des probabilités composées
+      - Formule des probabilités totales et formule de Bayes
+      - Indépendance d'événements (deux à deux vs mutuelle) et dénombrement utile
+  - id: va-discretes
+    code: "0.8"
+    module: mod-0-ect
+    titre: Variables aléatoires discrètes et lois usuelles
+    tags: [rappel-ect, approfondies]
+    prerequis: [probabilites]
+    finance: Nombre de défauts dans un portefeuille de prêts, perte moyenne et premier quantile de risque (VaR).
+    sommaire:
+      - Loi d'une variable discrète, fonction de répartition et loi de g(X)
+      - Espérance (convergence absolue), théorème de transfert, variance et Kœnig-Huygens
+      - "Lois finies : certaine, Bernoulli, binomiale, uniforme discrète"
+      - "Lois infinies : géométrique, Poisson et simulation en Python"
+
+  # ---------- Module 1 : Algèbre linéaire ----------
+  - id: espaces-vectoriels
+    code: "1.1"
+    module: mod-1-algebre-lineaire
+    titre: Espaces vectoriels, bases et dimension
+    tags: [approfondies]
+    prerequis: [matrices]
+    finance: Espace des payoffs atteignables, réplication de produits financiers et portefeuilles linéaires.
+    sommaire:
+      - Espaces vectoriels généraux (R^n, R_n[X], M_{n,p}(R), fonctions) et sous-espaces vectoriels
+      - Familles libres, génératrices, bases et coordonnées dans une base
+      - Théorème de la base incomplète et dimension finie
+      - Rang d'une famille de vecteurs et sous-espaces engendrés
+  - id: applications-lineaires
+    code: "1.2"
+    module: mod-1-algebre-lineaire
+    titre: Applications linéaires, rang et changement de base
+    tags: [approfondies]
+    prerequis: [espaces-vectoriels]
+    finance: Changement de facteurs de risque, passage base actifs ↔ base facteurs et matrices de sensibilité.
+    sommaire:
+      - Applications linéaires, noyau, image, injectivité, surjectivité et isomorphismes
+      - Théorème du rang et caractérisation des isomorphismes en dimension finie
+      - Matrice d'une application linéaire dans des bases, composition et inversibilité
+      - Formules de changement de base (P^{-1}AP) et matrices semblables
+  - id: sommes-directes-trace
+    code: "1.3"
+    module: mod-1-algebre-lineaire
+    titre: Sommes directes, projecteurs, hyperplans et trace
+    tags: [approfondies]
+    prerequis: [applications-lineaires]
+    finance: Décomposition d'un portefeuille en composante systématique et résiduelle, invariance de la trace.
+    sommaire:
+      - Somme de sous-espaces, somme directe, supplémentaires et formule de Grassmann
+      - Projecteurs (p^2 = p), symétries et hyperplans (noyaux de formes linéaires)
+      - "Trace d'une matrice et d'un endomorphisme : linéarité, tr(AB) = tr(BA) et invariance par similitude"
+      - Sous-espaces stables et matrices par blocs
+  - id: diagonalisation
+    code: "1.4"
+    module: mod-1-algebre-lineaire
+    titre: Valeurs propres, polynômes annulateurs et diagonalisation
+    tags: [approfondies]
+    prerequis: [sommes-directes-trace, polynomes]
+    finance: Régime long terme d'une dynamique matricielle, stabilité de systèmes et puissances de matrices de transition.
+    sommaire:
+      - Valeurs propres, vecteurs propres et sous-espaces propres (sans déterminant, puis lien avec l'inversibilité)
+      - "Critères de diagonalisation : somme des dimensions, valeurs propres distinctes"
+      - Polynômes d'endomorphismes et polynômes annulateurs (racines et valeurs propres)
+      - "Applications : calcul de A^k, suites récurrentes vectorielles et trace/somme des valeurs propres"
+
+  # ---------- Module 2 : Algèbre bilinéaire ----------
+  - id: produit-scalaire
+    code: "2.1"
+    module: mod-2-algebre-bilineaire
+    titre: Produit scalaire, Cauchy-Schwarz et orthogonalité
+    tags: [approfondies]
+    prerequis: [espaces-vectoriels, info-numpy]
+    finance: Corrélation comme cosinus d'un angle, norme de risque et bornes de diversification (Cauchy-Schwarz).
+    sommaire:
+      - Produit scalaire sur un espace euclidien (R^n, intégrales, tr(^tAB) sur M_n(R))
+      - Norme euclidienne, inégalité de Cauchy-Schwarz, cas d'égalité et inégalité triangulaire
+      - Orthogonalité, théorème de Pythagore, orthogonal F^\perp et bases orthonormées
+      - Procédé de Gram-Schmidt (non exigible en approfondies, utile en calcul) et matrices orthogonales (^tP P = I)
+  - id: projection-orthogonale
+    code: "2.2"
+    module: mod-2-algebre-bilineaire
+    titre: Projection orthogonale et moindres carrés
+    tags: [approfondies, finance]
+    prerequis: [produit-scalaire, sommes-directes-trace]
+    finance: Couverture optimale d'un actif par un panier de facteurs et estimation MCO (moindres carrés ordinaires).
+    sommaire:
+      - Projeté orthogonal sur un sous-espace de dimension finie et expression en base orthonormée
+      - Distance d'un vecteur à un sous-espace et meilleure approximation euclidienne
+      - "Problème des moindres carrés : équations normales ^tA A x = ^tA b"
+      - Lien avec la régression linéaire (application non exigible en approfondies)
+  - id: theoreme-spectral
+    code: "2.3"
+    module: mod-2-algebre-bilineaire
+    titre: Matrices symétriques, théorème spectral et formes quadratiques
+    tags: [approfondies, finance]
+    prerequis: [diagonalisation, projection-orthogonale]
+    finance: Variance de portefeuille w^T Σ w, matrice de covariance définie positive et décomposition en composantes principales.
+    sommaire:
+      - "Endomorphismes symétriques et matrices symétriques réelles : orthogonalité des sous-espaces propres"
+      - "Théorème spectral : diagonalisation en base orthonormée (A = P D ^tP)"
+      - Formes quadratiques associées à une matrice symétrique et signe via les valeurs propres
+      - Matrices symétriques positives et définies positives, quotient de Rayleigh
+
+  # ---------- Module 3 : Analyse ----------
+  - id: developpements-limites
+    code: "3.1"
+    module: mod-3-analyse
+    titre: Comparaison, développements limités et formules de Taylor
+    tags: [approfondies, finance]
+    prerequis: [fonctions, suites]
+    finance: Approximation duration-convexité du prix d'une obligation et développement Delta-Gamma d'une option.
+    sommaire:
+      - Négligeabilité (o), domination (O) et équivalence (~) au voisinage d'un point ou de l'infini
+      - Formules de Taylor-Young, Taylor-Lagrange et Taylor avec reste intégral
+      - Développements limités usuels en 0 et opérations (somme, produit, composition, intégration)
+      - "Applications : limites, position par rapport à la tangente et asymptotes"
+  - id: series
+    code: "3.2"
+    module: mod-3-analyse
+    titre: Séries numériques
+    tags: [approfondies, finance]
+    prerequis: [suites, developpements-limites]
+    finance: Perpétuités, modèle de Gordon-Shapiro et valorisation de flux infinis actualisés.
+    sommaire:
+      - Convergence, somme partielle, terme général et séries de référence (géométrique, exponentielle, Riemann)
+      - "Séries à termes positifs : comparaison, équivalents, règle de d'Alembert et comparaison série-intégrale"
+      - Convergence absolue (implique convergence) et séries télescopiques
+      - Premiers calculs de sommes et encadrements de restes
+  - id: integrales-generalisees
+    code: "3.3"
+    module: mod-3-analyse
+    titre: Intégrales généralisées
+    tags: [approfondies, finance]
+    prerequis: [integration, developpements-limites]
+    finance: Espérance et moments de lois continues, fonction Gamma et actualisation continue sur horizon infini.
+    sommaire:
+      - "Intégrales impropres sur [a, +∞[, ]a, b] et ]a, b[ : définition et convergence"
+      - Intégrales de référence (Riemann en 0 et +∞, exponentielle) et critères pour fonctions positives
+      - Convergence absolue, intégration par parties et changement de variable généralisés
+      - Fonction Gamma Γ(x) et lien avec les lois continues
+  - id: equations-differentielles
+    code: "3.4"
+    module: mod-3-analyse
+    titre: Équations différentielles linéaires
+    tags: [appliquees, finance]
+    prerequis: [integration, diagonalisation]
+    finance: Dynamique déterministe de taux ou de capital, modèles de retour à la moyenne (Vasicek déterministe).
+    sommaire:
+      - Équations différentielles linéaires d'ordre 1 (homogène, solution particulière, variation de la constante)
+      - Équations différentielles linéaires d'ordre 2 à coefficients constants (équation caractéristique)
+      - Systèmes différentiels linéaires X' = A X résolus par diagonalisation (lien appliquées)
+      - Problème de Cauchy et stabilité des solutions
+
+  # ---------- Module 4 : Fonctions de n variables et optimisation ----------
+  - id: calcul-diff-rn
+    code: "4.1"
+    module: mod-4-optimisation
+    titre: Topologie de R^n, dérivées partielles et gradient
+    tags: [approfondies]
+    prerequis: [produit-scalaire, developpements-limites]
+    finance: Sensibilités partielles d'un produit financier (grecques), direction de plus forte pente et lignes de niveau d'utilité.
+    sommaire:
+      - Ouverts, fermés, bornés de R^n, continuité et théorème des bornes atteintes (admis)
+      - Dérivées partielles d'ordre 1, fonctions de classe C^1 et vecteur gradient
+      - Développement limité à l'ordre 1, différentielle et règle de la chaîne
+      - Lignes de niveau, orthogonalité du gradient et dérivée directionnelle
+  - id: hessienne-extrema
+    code: "4.2"
+    module: mod-4-optimisation
+    titre: Hessienne, convexité et extrema libres
+    tags: [approfondies, finance]
+    prerequis: [calcul-diff-rn, theoreme-spectral]
+    finance: Maximisation d'utilité moyenne-variance sans contrainte et approximation quadratique du P&L (Delta-Gamma multi-actifs).
+    sommaire:
+      - Fonctions de classe C^2, théorème de Schwarz, matrice hessienne et DL d'ordre 2
+      - Points critiques et condition nécessaire d'extremum local sur un ouvert
+      - Conditions suffisantes du second ordre via les valeurs propres de la hessienne (théorème spectral)
+      - "Fonctions convexes de n variables : caractérisation par la hessienne et extrema globaux"
+  - id: optimisation-contraintes
+    code: "4.3"
+    module: mod-4-optimisation
+    titre: Extrema sous contraintes et multiplicateurs de Lagrange
+    tags: [approfondies, au-dela, finance]
+    prerequis: [hessienne-extrema, projection-orthogonale]
+    finance: Portefeuille de variance minimale sous contrainte budgétaire (∑ w_i = 1) et rendement cible (Markowitz analytique).
+    sommaire:
+      - Extrema sous contraintes d'égalités linéaires (au programme d'approfondies)
+      - "Lagrangien et théorème des multiplicateurs de Lagrange (contraintes C^1 générales : Au-delà)"
+      - Interprétation économique des multiplicateurs (prix dual / coût marginal d'une contrainte)
+      - Justification de l'existence et du caractère global (compacité ou convexité)
+
+  # ---------- Module 5 : Probabilités approfondies ----------
+  - id: densites
+    code: "5.1"
+    module: mod-5-probas
+    titre: Fonctions de répartition et lois à densité
+    tags: [approfondies, finance]
+    prerequis: [integrales-generalisees, va-discretes]
+    finance: Modélisation de rendements continus, temps jusqu'au défaut (loi exponentielle) et quantiles de risque (VaR).
+    sommaire:
+      - "Fonction de répartition F_X : propriétés caractéristiques et passage à la densité"
+      - "Lois usuelles à densité : uniforme, exponentielle (absence de mémoire), normale N(μ, σ^2) et gamma γ(ν)"
+      - "Fonction d'une variable à densité g(X) : méthode de la fonction de répartition et théorème de transfert"
+      - Espérance, variance, moments et quantiles d'une variable à densité
+  - id: vecteurs-aleatoires
+    code: "5.2"
+    module: mod-5-probas
+    titre: Vecteurs aléatoires, covariance et espérance conditionnelle
+    tags: [approfondies, finance]
+    prerequis: [densites, probabilites]
+    finance: Matrice de covariance d'un portefeuille, corrélation entre actifs et prévision conditionnelle d'un rendement.
+    sommaire:
+      - "Couples discrets : loi conjointe, marginales, lois conditionnelles et indépendance"
+      - Lemme des coalitions et vecteurs aléatoires de R^n
+      - Covariance, corrélation linéaire, inégalité de Cauchy-Schwarz et variance d'une somme
+      - Formule de l'espérance totale et espérance conditionnelle (cas discret au programme ; cas continu Au-delà)
+  - id: sommes-convolution
+    code: "5.3"
+    module: mod-5-probas
+    titre: Sommes de variables indépendantes et convolution
+    tags: [approfondies, finance]
+    prerequis: [vecteurs-aleatoires, densites]
+    finance: Rendement agrégé sur plusieurs périodes, stabilité des lois normales et loi du pire/meilleur actif (min/max).
+    sommaire:
+      - Produit de convolution discret et stabilité des lois binomiale et de Poisson
+      - Produit de convolution à densité et stabilité des lois normale et gamma
+      - Lois du minimum et du maximum de variables indépendantes
+      - Fonctions génératrices (cas discret) et applications aux sommes aléatoires
+  - id: markov
+    code: "5.4"
+    module: mod-5-probas
+    titre: Chaînes de Markov
+    tags: [appliquees, finance]
+    prerequis: [diagonalisation, va-discretes, graphes]
+    finance: Matrices de transition de notations de crédit (AAA → défaut) et probabilités de défaut cumulées.
+    sommaire:
+      - Définition d'une chaîne de Markov homogène à espace d'états fini et matrice de transition
+      - "Loi à l'instant n : π_n = π_0 P^n et lien avec les graphes pondérés"
+      - États invariants, distributions stationnaires et calcul via les valeurs propres
+      - Comportement asymptotique et convergence vers la loi stationnaire (cas usuels)
+
+  # ---------- Module 6 : Convergences et statistique ----------
+  - id: convergences
+    code: "6.1"
+    module: mod-6-stats
+    titre: Inégalités, loi des grands nombres et théorème limite central
+    tags: [approfondies, finance]
+    prerequis: [sommes-convolution, developpements-limites]
+    finance: Convergence d'un estimateur Monte-Carlo (erreur en O(1/√n)) et approximation normale de rendements cumulés.
+    sommaire:
+      - Inégalités de Markov et de Bienaymé-Tchebychev
+      - Convergence en probabilité et loi faible des grands nombres
+      - Convergence en loi et théorème limite central (TLC)
+      - Approximations de lois usuelles (binomiale → Poisson / normale) et limites pratiques
+  - id: estimation
+    code: "6.2"
+    module: mod-6-stats
+    titre: Estimation ponctuelle, vraisemblance et intervalles de confiance
+    tags: [approfondies, appliquees, au-dela, finance]
+    prerequis: [convergences]
+    finance: Estimation de la volatilité et de l'espérance de rendement, intervalles de confiance sur un prix Monte-Carlo.
+    sommaire:
+      - Estimateur, biais, estimateur sans biais et convergence en probabilité
+      - Risque quadratique (Au-delà Annexe 2) et compromis biais-variance
+      - Méthode du maximum de vraisemblance (EMV, programme appliquées)
+      - Intervalles de confiance exacts (cas gaussien) et asymptotiques (via TLC ou Bienaymé-Tchebychev)
+  - id: regression-lineaire
+    code: "6.3"
+    module: mod-6-stats
+    titre: Régression linéaire simple
+    tags: [rappel-ect, appliquees, approfondies, finance]
+    prerequis: [projection-orthogonale, vecteurs-aleatoires]
+    finance: Estimation du bêta (β) d'une action contre un indice de marché et décomposition alpha/bêta.
+    sommaire:
+      - "Ajustement affine par moindres carrés ordinaires : formules de la pente et de l'ordonnée à l'origine"
+      - Interprétation géométrique comme projection orthogonale dans R^n
+      - Décomposition de la variance (SCT = SCE + SCR) et coefficient de détermination R^2
+      - Limites de la corrélation linéaire et implémentation Python
+
+  # ---------- Module 7 : Au-delà du programme ECG ----------
+  - id: vecteurs-gaussiens
+    code: "7.1"
+    module: mod-7-au-dela
+    titre: Couples à densité, vecteurs gaussiens et matrices de covariance
+    tags: [au-dela, finance]
+    prerequis: [theoreme-spectral, densites, vecteurs-aleatoires]
+    finance: Modélisation jointe des rendements d'un portefeuille multi-actifs et distribution conditionnelle de facteurs.
+    sommaire:
+      - Couples et vecteurs à densité dans R^n, lois marginales et changement de variable (jacobien)
+      - "Vecteurs gaussiens : définition par combinaisons linéaires, moyenne et matrice de covariance Σ"
+      - Indépendance ↔ covariance nulle dans le cadre gaussien et densité quand Σ est définie positive
+      - Transformations affines, lois conditionnelles gaussiennes et stabilité par combinaison linéaire
+  - id: acp-svd-cholesky
+    code: "7.2"
+    module: mod-7-au-dela
+    titre: ACP, décomposition en valeurs singulières (SVD) et Cholesky
+    tags: [au-dela, finance]
+    prerequis: [theoreme-spectral, vecteurs-gaussiens]
+    finance: Facteurs de déformation de la courbe des taux (niveau, pente, courbure) et simulation de rendements corrélés via Cholesky.
+    sommaire:
+      - "Analyse en composantes principales (ACP) : diagonalisation de Σ, variance expliquée et réduction de dimension"
+      - Décomposition en valeurs singulières (SVD) d'une matrice rectangulaire et approximation de rang k
+      - Décomposition de Cholesky Σ = L L^T d'une matrice symétrique définie positive
+      - Simulation de vecteurs gaussiens corrélés X = μ + L Z en Python
+  - id: kkt-prog-quadratique
+    code: "7.3"
+    module: mod-7-au-dela
+    titre: Conditions KKT et programmation quadratique
+    tags: [au-dela, finance]
+    prerequis: [optimisation-contraintes, theoreme-spectral]
+    finance: Allocation de portefeuille sans vente à découvert (w_i ≥ 0), plafonds par secteur et frontière efficiente contrainte.
+    sommaire:
+      - Optimisation convexe sous contraintes d'inégalités g_j(x) ≤ 0 et d'égalités h_i(x) = 0
+      - "Conditions de Karush-Kuhn-Tucker (KKT) : stationnarité, faisabilité primale/duale et complémentarité"
+      - "Programmation quadratique convexe : min (1/2) x^T Q x + c^T x sous contraintes affines"
+      - Résolution analytique sur petits cas et numérique (lien chapitre 9.8)
+  - id: tests-regression-multiple
+    code: "7.4"
+    module: mod-7-au-dela
+    titre: Tests d'hypothèses et régression linéaire multiple
+    tags: [au-dela, finance]
+    prerequis: [estimation, projection-orthogonale, vecteurs-gaussiens]
+    finance: Test de significativité d'un alpha de gestion, modèles multi-facteurs (Fama-French) et p-valeurs.
+    sommaire:
+      - "Principes d'un test statistique : H_0, H_1, erreurs de 1re et 2e espèces, p-valeur et tests de Student/Fisher"
+      - Modèle linéaire multiple Y = X β + ε et estimateur MCO β̂ = (X^T X)^{-1} X^T Y
+      - Propriétés de β̂ (Gauss-Markov), loi sous hypothèse gaussienne et intervalles de confiance
+      - Diagnostic des résidus, multicolinéarité et R^2 ajusté
+  - id: calcul-stochastique
+    code: "7.5"
+    module: mod-7-au-dela
+    titre: Loi log-normale, martingales, mouvement brownien et lemme d'Itô
+    tags: [au-dela, finance]
+    prerequis: [vecteurs-gaussiens, convergences, developpements-limites]
+    finance: Dynamique du prix d'une action (mouvement brownien géométrique) et base mathématique du modèle de Black-Scholes.
+    sommaire:
+      - "Loi log-normale : espérance, variance, quantiles et lien avec les rendements logarithmiques"
+      - Filtrations et martingales en temps discret (marché équitable, temps d'arrêt intuitif)
+      - "Mouvement brownien standard : accroissements indépendants gaussiens, variation quadratique (dW_t)^2 = dt"
+      - Introduction au lemme d'Itô et résolution du mouvement brownien géométrique dS_t = μ S_t dt + σ S_t dW_t
+  - id: series-temporelles
+    code: "7.6"
+    module: mod-7-au-dela
+    titre: Séries temporelles (AR, GARCH)
+    tags: [au-dela, finance]
+    prerequis: [estimation, tests-regression-multiple, suites]
+    finance: Modélisation du clustering de volatilité sur les marchés actions et prévision de volatilité réalisée.
+    sommaire:
+      - Stationnarité faible, fonction d'autocorrélation (ACF/PACF) et bruit blanc
+      - "Processus autorégressifs AR(1) et AR(p) : condition de stationnarité et estimation"
+      - Faits stylisés des rendements financiers (queues épaisses, asymétrie, grappes de volatilité)
+      - "Modèles ARCH(1) et GARCH(1,1) : volatilité conditionnelle, persistance et estimation en Python"
+
+  # ---------- Module 8 : Finance ----------
+  - id: fin-obligations
+    code: "8.1"
+    module: mod-8-finance
+    titre: "Obligations : taux actuariel, duration et convexité"
+    tags: [finance]
+    prerequis: [suites, series, developpements-limites]
+    finance: Valorisation d'obligations à taux fixe, sensibilité aux mouvements de taux et immunisation d'un portefeuille obligataire.
+    sommaire:
+      - Prix d'une obligation, coupon couru, taux actuariel (YTM) et courbe zéro-coupon
+      - Duration de Macaulay et sensibilité (duration modifiée)
+      - Convexité et développement limité d'ordre 2 du prix en fonction du taux
+      - Immunisation d'un passif et limites d'une déformation parallèle de la courbe
+  - id: fin-markowitz
+    code: "8.2"
+    module: mod-8-finance
+    titre: Théorie du portefeuille de Markowitz à n actifs
+    tags: [finance, au-dela]
+    prerequis: [theoreme-spectral, optimisation-contraintes, kkt-prog-quadratique]
+    finance: Construction de la frontière efficiente, portefeuille de variance minimale et portefeuille tangent.
+    sommaire:
+      - Rendement espéré w^T μ et variance w^T Σ w d'un portefeuille à n actifs
+      - "Résolution analytique sans contrainte de signe (Lagrange) : portefeuille de variance minimale et frontière"
+      - Actif sans risque, droite de marché des capitaux (CML) et portefeuille tangent (ratio de Sharpe maximal)
+      - Contraintes réalistes (w_i ≥ 0, plafonds) et sensibilité aux erreurs d'estimation de μ
+  - id: fin-capm-facteurs
+    code: "8.3"
+    module: mod-8-finance
+    titre: CAPM, modèles factoriels et mesures de performance
+    tags: [finance, au-dela]
+    prerequis: [fin-markowitz, tests-regression-multiple]
+    finance: Évaluation d'un gérant d'actifs (alpha, Sharpe, ratio d'information) et attribution de performance factorielle.
+    sommaire:
+      - "Modèle d'évaluation des actifs financiers (CAPM / MEDAF) : β_i = Cov(R_i, R_M) / Var(R_M) et SML"
+      - Modèles multi-facteurs (Fama-French 3/5 facteurs, APT) et estimation par régression
+      - "Mesures de performance ajustées du risque : Sharpe, Sortino, Treynor, alpha de Jensen, ratio d'information"
+      - Tracking error et maximum drawdown sur séries historiques
+  - id: fin-var-es
+    code: "8.4"
+    module: mod-8-finance
+    titre: "Mesures de risque : VaR et Expected Shortfall"
+    tags: [finance, au-dela]
+    prerequis: [densites, convergences, vecteurs-gaussiens]
+    finance: Calcul réglementaire du capital risque (Bâle III / FRTB) et stress tests de portefeuille.
+    sommaire:
+      - "Définition de la Value-at-Risk (VaR_α) : approches paramétrique (gaussienne), historique et Monte-Carlo"
+      - Défaut de sous-additivité de la VaR et axiomes d'une mesure de risque cohérente
+      - "Expected Shortfall (CVaR) : formule analytique gaussienne et estimation empirique"
+      - Backtesting de la VaR (test de Kupiec) et limites en queues épaisses
+  - id: fin-binomial-mc
+    code: "8.5"
+    module: mod-8-finance
+    titre: Arbre binomial (CRR) et valorisation Monte-Carlo
+    tags: [finance, au-dela]
+    prerequis: [va-discretes, matrices, info-simulation, calcul-stochastique]
+    finance: Pricing d'options européennes, américaines et dépendantes du chemin par arbre et simulation.
+    sommaire:
+      - Absence d'opportunité d'arbitrage (AOA), portefeuille répliquant et probabilité risque-neutre à 1 période
+      - Modèle binomial multi-périodes de Cox-Ross-Rubinstein (CRR) et récurrence rétrograde
+      - Pricing par Monte-Carlo sous probabilité risque-neutre et intervalle de confiance
+      - Techniques simples de réduction de variance (variables antithétiques, variable de contrôle)
+  - id: fin-black-scholes
+    code: "8.6"
+    module: mod-8-finance
+    titre: Modèle de Black-Scholes et grecques
+    tags: [finance, au-dela]
+    prerequis: [fin-binomial-mc, calcul-stochastique, developpements-limites]
+    finance: Pricing d'options européennes, volatilité implicite et gestion dynamique du risque (Delta, Gamma, Vega).
+    sommaire:
+      - Hypothèses de Black-Scholes, portefeuille autofinancé et EDP de Black-Scholes
+      - Formules fermées du Call et du Put européens et parité Call-Put
+      - "Grecques (Delta, Gamma, Vega, Theta, Rho) : formules, signes et interprétation financière"
+      - Volatilité implicite, smile/skew de volatilité et limites du modèle
+  - id: fin-structures-couverture
+    code: "8.7"
+    module: mod-8-finance
+    titre: Produits structurés et couverture dynamique
+    tags: [finance, au-dela]
+    prerequis: [fin-obligations, fin-black-scholes, fin-var-es]
+    finance: Décomposition d'un produit à capital garanti ou d'un autocall et simulation de P&L de delta-hedging.
+    sommaire:
+      - "Anatomie d'un produit structuré : zéro-coupon + combinaison d'options (capital garanti, reverse convertible)"
+      - Options à barrière et mécanisme d'un autocall (principe et valorisation Monte-Carlo)
+      - Couverture en Delta (delta-hedging) en temps discret et erreur de réplication (Gamma P&L)
+      - "Risques pratiques : coût de transaction, sauts, risque de volatilité et risque de corrélation"
+
+  # ---------- Module 9 : Informatique ----------
+  - id: info-python
+    code: "9.1"
+    module: mod-9-info
+    titre: Bases de Python
+    tags: [rappel-ect, approfondies]
+    prerequis: []
+    finance: Calculs de rendements, capitalisation et manipulation de séries de prix en Python pur.
+    sommaire:
+      - Types de base, listes, tuples, dictionnaires et compréhensions
+      - Structures de contrôle (conditions, boucles for/while) et fonctions
+      - "Pièges fréquents : mutabilité des listes, flottants (0.1 + 0.2), effets de bord et copies"
+      - Bonnes pratiques de structuration et d'écriture de tests simples
+  - id: info-algo
+    code: "9.2"
+    module: mod-9-info
+    titre: Algorithmique et méthodes numériques
+    tags: [approfondies, au-dela]
+    prerequis: [info-python, fonctions]
+    finance: Calcul numérique du taux actuariel (YTM) et de la volatilité implicite par dichotomie ou méthode de Newton.
+    sommaire:
+      - Recherche linéaire et dichotomique, algorithmes de tri usuels
+      - "Résolution de f(x) = 0 : méthode de dichotomie et méthode de Newton-Raphson (Au-delà)"
+      - "Récursivité : terminaison, pile d'appels et comparaison avec l'itératif"
+      - "Notion de complexité temporelle et spatiale (notation O : Au-delà)"
+  - id: info-numpy
+    code: "9.3"
+    module: mod-9-info
+    titre: Calcul matriciel avec numpy et graphiques matplotlib
+    tags: [approfondies]
+    prerequis: [info-python, matrices]
+    finance: Vectorisation des rendements d'un portefeuille, calcul de variance w^T Σ w et tracé de frontières ou lignes de niveau.
+    sommaire:
+      - Tableaux ndarray, indexation, slicing, broadcasting et vectorisation
+      - Produit matriciel (@), algèbre linéaire avec numpy.linalg (solve, inv, eig, eigh, norm)
+      - Tracé de courbes, nuages de points et histogrammes avec matplotlib
+      - Lignes de niveau (contour) et surfaces pour les fonctions de deux variables
+  - id: info-simulation
+    code: "9.4"
+    module: mod-9-info
+    titre: Simulation aléatoire et Monte-Carlo
+    tags: [approfondies, finance]
+    prerequis: [info-numpy, densites, convergences]
+    finance: Estimation Monte-Carlo de prix d'options, de VaR et d'Expected Shortfall avec contrôle de l'erreur.
+    sommaire:
+      - Générateur pseudo-aléatoire numpy.random.default_rng et reproductibilité (graine)
+      - Simulation des lois usuelles et méthode d'inversion de la fonction de répartition
+      - Intégration et estimation par Monte-Carlo, erreur standard et intervalle de confiance asymptotique
+      - Visualisation de la convergence empirique (LGN et TLC)
+  - id: info-pandas
+    code: "9.5"
+    module: mod-9-info
+    titre: Données financières avec pandas et statistiques
+    tags: [rappel-ect, appliquees, au-dela, finance]
+    prerequis: [info-numpy, regression-lineaire]
+    finance: Nettoyage de séries de prix, calcul de rendements journaliers/annualisés, volatilité glissante et bêta.
+    sommaire:
+      - "Series et DataFrame : chargement, index temporel, sélection (.loc/.iloc) et valeurs manquantes"
+      - Groupements (groupby), agrégations, jointures et fenêtres glissantes (rolling)
+      - Séries de prix et rendements (arithmétiques et logarithmiques), matrice de corrélation
+      - Régression linéaire empirique et export de statistiques descriptives
+  - id: sql
+    code: "9.6"
+    module: mod-9-info
+    titre: Bases de données et SQL
+    tags: [rappel-ect, appliquees, finance]
+    prerequis: []
+    finance: Requêtes sur une base de transactions financières (ordres, portefeuilles, titres, P&L par desk).
+    sommaire:
+      - Modèle relationnel, clés primaires/étrangères et sélection (SELECT, WHERE, ORDER BY, DISTINCT)
+      - Jointures (INNER JOIN, LEFT JOIN) sur plusieurs tables de transactions
+      - Agrégations (COUNT, SUM, AVG, MIN, MAX), GROUP BY et HAVING
+      - Sous-requêtes et pièges classiques (NULL, doublons après jointure)
+  - id: graphes
+    code: "9.7"
+    module: mod-9-info
+    titre: Graphes, parcours et plus courts chemins
+    tags: [appliquees, au-dela, finance]
+    prerequis: [matrices, info-python]
+    finance: Graphe d'états d'une chaîne de Markov (migrations de crédit) et détection d'arbitrage de change (graphe de taux).
+    sommaire:
+      - "Graphes orientés/non orientés : matrice d'adjacence, listes d'adjacence et puissances de matrices"
+      - Parcours en largeur (BFS) et en profondeur (DFS)
+      - Algorithme de Dijkstra pour les plus courts chemins à poids positifs
+      - Lien direct avec les chaînes de Markov (classes de communication, accessibilité)
+  - id: info-optimisation
+    code: "9.8"
+    module: mod-9-info
+    titre: Optimisation numérique en Python
+    tags: [au-dela, finance]
+    prerequis: [info-numpy, hessienne-extrema, kkt-prog-quadratique]
+    finance: Calcul numérique du portefeuille de variance minimale et de la frontière efficiente avec contraintes (scipy.optimize).
+    sommaire:
+      - Descente de gradient à pas fixe et recherche linéaire simple
+      - Utilisation de scipy.optimize.minimize (SLSQP, L-BFGS-B) avec contraintes d'égalité et d'inégalité
+      - Portefeuille de variance minimale et tracé de la frontière efficiente contrainte (w_i ≥ 0)
+      - Calibration simple de paramètres par moindres carrés non linéaires

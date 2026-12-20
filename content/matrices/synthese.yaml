@@ -1,0 +1,24 @@
+resume: |
+  Calcul matriciel, pivot de Gauss, inversibilité et puissances de matrices : socle indispensable de l'algèbre linéaire et bilinéaire.
+sections:
+  - titre: Produit matriciel et transposée
+    statut: demontre
+    contenu: |
+      - Si $A \in \mathcal{M}_{n,p}(\R)$ et $B \in \mathcal{M}_{p,q}(\R)$, alors $(AB)_{i,j} = \sum_{k=1}^p a_{i,k} b_{k,j}$.
+      - Le produit est associatif et distributif, mais **non commutatif** en général, et $AB = 0$ n'implique pas $A = 0$ ou $B = 0$.
+      - **Transposée** : ${}^t(AB) = {}^t B\,{}^t A$ et $({}^t A)^{-1} = {}^t(A^{-1})$ si $A$ est inversible.
+      - **Binôme de Newton matriciel** : si et seulement si $AB = BA$, $(A + B)^n = \sum_{k=0}^n \binom{n}{k} A^k B^{n-k}$.
+  - titre: Inversibilité et pivot de Gauss
+    statut: demontre
+    contenu: |
+      - $A \in \mathcal{M}_n(\R)$ est inversible s'il existe $B$ telle que $AB = I_n$ (alors automatiquement $BA = I_n$).
+      - Pour une matrice $2 \times 2$, $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ est inversible $\iff ad - bc \neq 0$, et
+        $$A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
+      - **Opérations élémentaires sur les lignes** ($L_i \leftrightarrow L_j$, $L_i \leftarrow \lambda L_i$ avec $\lambda \neq 0$, $L_i \leftarrow L_i + \lambda L_j$ avec $i \neq j$) : elles préservent l'ensemble des solutions de $AX = Y$ et le rang.
+      - Si la réduction de Gauss-Jordan transforme $(A \mid I_n)$ en $(I_n \mid B)$, alors $A$ est inversible et $B = A^{-1}$.
+  - titre: Systèmes linéaires et rang
+    statut: admis
+    contenu: |
+      - Un système $AX = Y$ possède $0$, $1$ ou une infinité de solutions.
+      - Pour $A \in \mathcal{M}_n(\R)$, les propriétés suivantes sont équivalentes : $A$ est inversible $\iff$ $\operatorname{rg}(A) = n$ $\iff$ $AX = 0$ a pour unique solution $X = 0$ $\iff$ $AX = Y$ a une unique solution pour tout $Y$.
+      - Une matrice triangulaire est inversible si et seulement si tous ses coefficients diagonaux sont non nuls.

@@ -11,7 +11,7 @@ import { VIZ_IDS } from '../src/viz/ids';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const CONTENT = join(ROOT, 'content');
-const FILES = ['chapitre', 'cours', 'exercices', 'code', 'pont', 'flashcards', 'tests'] as const;
+const FILES = ['chapitre', 'cours', 'exercices', 'code', 'pont', 'flashcards', 'tests', 'synthese'] as const;
 
 function readYaml(path: string): unknown {
   try {
@@ -28,10 +28,20 @@ function formatIssues(file: string, issues: { path: PropertyKey[]; message: stri
 export function loadCarte(): Carte {
   const r = CarteSchema.safeParse(readYaml(join(CONTENT, 'carte.yaml')));
   if (!r.success) throw new Error('content/carte.yaml invalide\n' + formatIssues('carte.yaml', r.error.issues));
-  const ids = new Set([...r.data.chapitres.map((c) => c.id), ...r.data.projets.map((p) => p.id)]);
+  const modIds = new Set<string>();
+  const chapIds = new Set<string>();
   const errs: string[] = [];
-  for (const x of [...r.data.chapitres, ...r.data.projets])
-    for (const p of x.prerequis) if (!ids.has(p)) errs.push(`  carte.yaml › ${x.id} : prérequis inconnu ${p}`);
+  for (const m of r.data.modules) {
+    if (modIds.has(m.id)) errs.push(`  carte.yaml › module en double : ${m.id}`);
+    modIds.add(m.id);
+  }
+  for (const c of r.data.chapitres) {
+    if (chapIds.has(c.id)) errs.push(`  carte.yaml › chapitre en double : ${c.id}`);
+    chapIds.add(c.id);
+    if (!modIds.has(c.module)) errs.push(`  carte.yaml › ${c.id} : module inconnu ${c.module}`);
+  }
+  for (const c of r.data.chapitres)
+    for (const p of c.prerequis) if (!chapIds.has(p)) errs.push(`  carte.yaml › ${c.id} : prérequis inconnu ${p}`);
   if (errs.length) throw new Error('content/carte.yaml incohérente\n' + errs.join('\n'));
   return r.data;
 }
@@ -58,6 +68,7 @@ export function loadChapitre(dir: string, carte: Carte): Chapitre {
     }
     const data = readYaml(p);
     if (f === 'chapitre') raw.meta = data;
+    else if (f === 'synthese') raw.synthese = data;
     else Object.assign(raw, data as object);
   }
   const r = ChapitreSchema.safeParse(raw);
@@ -69,8 +80,6 @@ export function loadChapitre(dir: string, carte: Carte): Chapitre {
   if (!prevu) errs.push(`  ${id} : absent de carte.yaml`);
   const known = new Set(carte.chapitres.map((x) => x.id));
   for (const p of c.meta.prerequis) if (!known.has(p)) errs.push(`  ${id} › prérequis inconnu ${p}`);
-  const projets = new Set(carte.projets.map((p) => p.id));
-  for (const p of c.meta.projetsDebloques) if (!projets.has(p)) errs.push(`  ${id} › projet inconnu ${p}`);
   for (const v of c.meta.visualisations)
     if (!VIZ_IDS.includes(v.id as (typeof VIZ_IDS)[number])) errs.push(`  ${id} › visualisation non enregistrée dans src/viz/ids.ts : ${v.id}`);
   if (errs.length) throw new Error(`content/${id} incohérent\n` + errs.join('\n'));
@@ -102,13 +111,14 @@ function main() {
     return console.log(`content/${top} valide (schéma + KaTeX)`);
   }
   const diagnostic = loadDiagnostic(carte);
+  const ordre = new Map(carte.chapitres.map((c, i) => [c.id, i]));
   const chapitres = chapterDirs()
     .map((d) => loadChapitre(d, carte))
-    .sort((a, b) => a.meta.numero - b.meta.numero);
+    .sort((a, b) => (ordre.get(a.meta.id) ?? 999) - (ordre.get(b.meta.id) ?? 999));
   const out = join(ROOT, 'src', 'generated');
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, 'content.json'), JSON.stringify({ carte, chapitres, diagnostic }));
-  console.log(`Contenu valide : ${chapitres.length} chapitre(s) rédigé(s) sur ${carte.chapitres.length}, diagnostic (${diagnostic.questions.length} questions).`);
+  console.log(`Contenu valide : ${chapitres.length} chapitre(s) rédigé(s) sur ${carte.chapitres.length} (${carte.modules.length} modules), diagnostic (${diagnostic.questions.length} questions).`);
 }
 
 try {

@@ -1,18 +1,16 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { carte, chapitres, diagnostic } from '../data';
+import { ALL_TAGS, TAG_LABELS, carte, chapitreById, chapitres, modules } from '../data';
 import {
   ajouterMinutes,
   ERREUR_LIBELLES,
   ERREUR_TYPES,
   exportEnRetard,
-  majHeuresSemaine,
   useProgress,
   type ErreurType,
 } from '../store/progress';
-import { calculerPlanning, joursRestants } from '../lib/planning';
 import { carnetDuJour, toutesLesCartes } from '../lib/session';
-import { chapitreValide, heures, projetDebloque, statutChapitre } from '../lib/statut';
+import { chapitreValide, statutChapitre } from '../lib/statut';
 
 function cleJour(d: Date): string {
   return d.toISOString().slice(0, 10);
@@ -21,7 +19,6 @@ function cleJour(d: Date): string {
 export function TableauPage() {
   const p = useProgress();
   const maintenant = new Date();
-  const planning = useMemo(() => calculerPlanning(p, carte, diagnostic, maintenant), [p]);
   const cartes = useMemo(() => toutesLesCartes(p, chapitres, maintenant), [p]);
   const carnetActif = p.carnet.filter((e) => !e.resolu);
   const carnetDus = carnetDuJour(p, maintenant);
@@ -49,12 +46,20 @@ export function TableauPage() {
   const minutes7j = jours14.slice(-7).reduce((a, x) => a + x.minutes, 0);
   const maxMin = Math.max(30, ...jours14.map((j) => j.minutes));
 
-  // Statistiques par niveau
-  const niveaux = (['A', 'B', 'C', 'HP'] as const).map((niv) => {
-    const liste = carte.chapitres.filter((c) => c.niveau === niv);
+  // Avancement par module
+  const statsModules = modules.map((m) => {
+    const liste = carte.chapitres.filter((c) => c.module === m.id);
+    const rediges = liste.filter((c) => !!chapitreById(c.id)).length;
     const valides = liste.filter((c) => chapitreValide(p, c.id)).length;
     const enCours = liste.filter((c) => statutChapitre(p, c.id) === 'en-cours').length;
-    return { niv, total: liste.length, valides, enCours };
+    return { mod: m, total: liste.length, rediges, valides, enCours };
+  });
+
+  // Avancement par étiquette
+  const statsTags = ALL_TAGS.map((tag) => {
+    const liste = carte.chapitres.filter((c) => c.tags.includes(tag));
+    const valides = liste.filter((c) => chapitreValide(p, c.id)).length;
+    return { tag, total: liste.length, valides };
   });
 
   // Taux de réussite exercices et tests
@@ -73,7 +78,6 @@ export function TableauPage() {
   for (const e of carnetActif) for (const t of e.types) erreursParType[t]++;
 
   const validesTotal = carte.chapitres.filter((c) => chapitreValide(p, c.id)).length;
-  const projetsDebloques = carte.projets.filter((pr) => projetDebloque(p, pr.id).ok).length;
   const cartesDues = cartes.filter((c) => c.estDue).length;
 
   const enregistrerTemps = (e: React.FormEvent) => {
@@ -89,16 +93,14 @@ export function TableauPage() {
 
   return (
     <div className="page">
-      <div className="eyebrow">
-        Semaine {planning.semaineActuelle} sur 10 · {joursRestants(maintenant)} jours avant le 28 février
-      </div>
+      <div className="eyebrow">Suivi de progression · sans calendrier</div>
       <h1>Tableau de bord</h1>
-      <p className="muted">Suivi du volume de travail, de la réussite par niveau et de l’écart au planning initial.</p>
+      <p className="muted">Suivi du volume de travail, de l’avancement par module et de la maîtrise des exercices et flashcards.</p>
 
       {exportEnRetard(p) && (
         <div className="callout warn">
           <p>
-            Rappel hebdomadaire : pense à <Link to="/sauvegarde">exporter ta sauvegarde JSON</Link>.
+            Pense à <Link to="/sauvegarde">exporter ta sauvegarde JSON</Link> (dernier export de plus de 7 jours).
           </p>
         </div>
       )}
@@ -112,9 +114,9 @@ export function TableauPage() {
         <div className="stat">
           <div className="label">Chapitres validés</div>
           <div className="value">
-            {validesTotal} / {carte.chapitres.length}
+            {validesTotal} / {chapitres.length}
           </div>
-          <div className="small muted">{projetsDebloques} / {carte.projets.length} projets débloqués</div>
+          <div className="small muted">{carte.chapitres.length} au programme</div>
         </div>
         <div className="stat">
           <div className="label">Révisions dues</div>
@@ -124,55 +126,13 @@ export function TableauPage() {
           </div>
         </div>
         <div className="stat">
-          <div className="label">Rythme requis</div>
-          <div className="value">{heures(planning.rythmeNecessaire)}/sem.</div>
-          <div className="small muted">Objectif réglé : {heures(planning.budgetHebdo)}/sem.</div>
+          <div className="label">Diagnostic</div>
+          <div className="value">{p.diagnostic ? `${p.diagnostic.score}/${p.diagnostic.total}` : '—'}</div>
+          <div className="small muted">
+            <Link to="/diagnostic">{p.diagnostic ? 'Voir le bilan' : 'Passer le diagnostic'}</Link>
+          </div>
         </div>
       </div>
-
-      {/* Planning & budget hebdomadaire */}
-      <section className="card">
-        <div className="chap-head">
-          <div>
-            <h2>Planning recalculé</h2>
-            <p className="small muted">
-              Il reste {heures(planning.heuresRestantes)} de chapitres sur {planning.semainesRestantes} semaine
-              {planning.semainesRestantes > 1 ? 's' : ''}.
-              {planning.heuresEconomisees > 0 && ` ${heures(planning.heuresEconomisees)} libérées par le diagnostic / tests d’entrée.`}
-            </p>
-          </div>
-          <label className="small" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            Budget hebdo :
-            <select
-              aria-label="Heures par semaine"
-              value={planning.budgetHebdo}
-              onChange={(e) => majHeuresSemaine(Number(e.target.value))}
-            >
-              {[6, 8, 10, 12, 15, 20].map((h) => (
-                <option key={h} value={h}>
-                  {h} h / sem.
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        {planning.enRetard && (
-          <div className="callout warn">
-            <p>
-              Pour terminer tout le programme et les projets avant le 28 février, il faudrait environ {heures(planning.rythmeNecessaire)} par semaine
-              (contre {heures(planning.budgetHebdo)} prévues). Priorise les chapitres <span className="tag A">A</span> et les projets P1–P3.
-            </p>
-          </div>
-        )}
-        <div className="btn-row">
-          <Link className="btn primary" to="/parcours">
-            Voir le planning semaine par semaine →
-          </Link>
-          <Link className="btn" to="/diagnostic">
-            {p.diagnostic ? `Diagnostic : ${p.diagnostic.score}/${p.diagnostic.total}` : 'Passer le diagnostic initial'}
-          </Link>
-        </div>
-      </section>
 
       {/* Temps de travail : graphique 14 jours + saisie manuelle */}
       <section className="card" style={{ marginTop: 14 }}>
@@ -245,30 +205,30 @@ export function TableauPage() {
         </form>
       </section>
 
-      {/* Avancement par niveau & Réussite */}
+      {/* Avancement par module & Qualité */}
       <div className="grid" style={{ marginTop: 14 }}>
         <section className="card">
-          <h2>Avancement par niveau</h2>
-          {niveaux.map((n) => (
-            <div key={n.niv} style={{ marginTop: 12 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                <span>
-                  <span className={`tag ${n.niv}`}>{n.niv}</span>{' '}
-                  <span className="small muted">({n.enCours} en cours)</span>
+          <h2>Avancement par module</h2>
+          {statsModules.map((m) => (
+            <div key={m.mod.id} style={{ marginTop: 10 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                <span className="small">
+                  <strong>M{m.mod.numero}</strong> · {m.mod.titre}{' '}
+                  {m.enCours > 0 && <span className="muted">({m.enCours} en cours)</span>}
                 </span>
                 <span className="mono small">
-                  {n.valides} / {n.total}
+                  {m.valides} / {m.total}
                 </span>
               </div>
               <div className="progress">
-                <span style={{ width: `${Math.round((100 * n.valides) / Math.max(1, n.total))}%` }} />
+                <span style={{ width: `${Math.round((100 * m.valides) / Math.max(1, m.total))}%` }} />
               </div>
             </div>
           ))}
         </section>
 
         <section className="card">
-          <h2>Qualité et erreurs</h2>
+          <h2>Qualité, étiquettes et erreurs</h2>
           <ul className="small" style={{ paddingLeft: '1.2em', margin: '8px 0 12px' }}>
             <li>
               <strong>Diagnostic initial :</strong>{' '}
@@ -277,15 +237,25 @@ export function TableauPage() {
                 : 'pas encore passé'}
             </li>
             <li>
-              <strong>Tests de sortie :</strong> {tauxSortie !== null ? `${tauxSortie} % en moyenne (${sorties.length} passage${sorties.length > 1 ? 's' : ''})` : 'aucun passage'}
+              <strong>Tests de sortie :</strong>{' '}
+              {tauxSortie !== null ? `${tauxSortie} % en moyenne (${sorties.length} passage${sorties.length > 1 ? 's' : ''})` : 'aucun passage'}
             </li>
             <li>
-              <strong>Barèmes d’exercices :</strong> {tauxEx !== null ? `${tauxEx} % (${essaisEx.length} exercice${essaisEx.length > 1 ? 's' : ''})` : 'aucun exercice noté'}
+              <strong>Barèmes d’exercices :</strong>{' '}
+              {tauxEx !== null ? `${tauxEx} % (${essaisEx.length} exercice${essaisEx.length > 1 ? 's' : ''})` : 'aucun exercice noté'}
             </li>
             <li>
               <strong>Flashcards FSRS :</strong> {cartes.length - cartesDues} à jour, {cartesDues} dues
             </li>
           </ul>
+          <div className="label-block">Chapitres validés par étiquette</div>
+          <div className="chip-list">
+            {statsTags.map((t) => (
+              <span key={t.tag} className="tag">
+                {TAG_LABELS[t.tag]} : {t.valides}/{t.total}
+              </span>
+            ))}
+          </div>
           <div className="label-block">Erreurs actives dans le carnet</div>
           <div className="chip-list">
             {ERREUR_TYPES.map((t) => (
@@ -300,6 +270,9 @@ export function TableauPage() {
             </Link>
             <Link className="btn" to="/flashcards">
               Réviser les flashcards →
+            </Link>
+            <Link className="btn" to="/programme">
+              Programme →
             </Link>
           </div>
         </section>

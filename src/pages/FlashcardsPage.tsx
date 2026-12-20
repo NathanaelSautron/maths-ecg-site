@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fsrs, Rating, type Grade } from 'ts-fsrs';
-import { chapitres } from '../data';
+import { chapitres, planifieById } from '../data';
 import { Html } from '../components/Html';
 import { versCard, versEtat } from '../components/Flashcards';
 import { ajouterMinutes, majCarte, useProgress } from '../store/progress';
@@ -137,7 +137,7 @@ export function FlashcardsPage() {
             <option value="tous">Tous les chapitres ({toutes.length})</option>
             {chapitres.map((ch) => (
               <option key={ch.meta.id} value={ch.meta.id}>
-                Ch. {ch.meta.numero} · {ch.meta.titre}
+                {planifieById(ch.meta.id)?.code ?? ch.meta.numero} · {ch.meta.titre}
               </option>
             ))}
           </select>
@@ -163,7 +163,7 @@ export function FlashcardsPage() {
             </span>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               <Link className="tag" to={`/chapitre/${courante.chapitreId}?onglet=flashcards`}>
-                Ch. {courante.chapitreNumero} · {courante.chapitreTitre}
+                {courante.chapitreCode} · {courante.chapitreTitre}
               </Link>
               <span className="tag">{TYPES[courante.carte.type]}</span>
             </div>
@@ -209,7 +209,7 @@ export function FlashcardsPage() {
               Actualiser la file
             </button>
             <Link className="btn primary" to="/">
-              Retour à la session du jour
+              Retour à l’accueil
             </Link>
           </div>
           {filtrees.length > 0 && (
@@ -220,7 +220,7 @@ export function FlashcardsPage() {
                   const s = p.cartes[c.carte.id];
                   return (
                     <div key={c.carte.id} style={{ padding: '4px 0', borderBottom: '1px solid var(--border)' }}>
-                      <strong>Ch. {c.chapitreNumero}</strong> · {TYPES[c.carte.type]} ·{' '}
+                      <strong>{c.chapitreCode}</strong> · {TYPES[c.carte.type]} ·{' '}
                       {s ? `prochaine révision le ${new Date(s.due).toLocaleDateString('fr-FR')} (${s.reps} rép.)` : 'nouvelle'}
                     </div>
                   );

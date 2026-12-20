@@ -66,25 +66,28 @@ try {
   page.on('pageerror', (e) => erreursConsole.push(String(e)));
 
   console.log('Site (dist/ via vite preview)');
-  await etape('accueil : session du jour en 3 temps affichée', async () => {
+  await etape('accueil : Reprendre, Révisions dues et Explorer le programme', async () => {
     await page.goto(BASE);
-    await page.getByRole('heading', { level: 1, name: /Session du jour/ }).waitFor();
-    attendre((await page.locator('.session-step').count()) === 3, '3 temps de session');
+    await page.getByRole('heading', { level: 1, name: /^Accueil$/ }).waitFor();
+    attendre((await page.locator('.session-step').count()) === 3, '3 blocs accueil');
+    await page.getByText('Reprendre', { exact: true }).waitFor();
+    await page.getByText('Révisions dues', { exact: true }).waitFor();
+    await page.getByText('Explorer le programme', { exact: true }).waitFor();
     if (SCREENS) await page.screenshot({ path: join(SCREENS, 'accueil.png') });
   });
-  await etape('diagnostic : 25 questions, enregistrement et recalcul du planning', async () => {
+  await etape('diagnostic : 25 questions, enregistrement et conseils de notions à revoir', async () => {
     await page.goto(BASE + '#/diagnostic');
     await page.getByRole('button', { name: /Commencer le diagnostic/ }).click();
     for (const [idx, q] of diagnostic.questions.entries()) await repondre(page, q, idx % 5 !== 0);
     await page.getByRole('button', { name: /Terminer le diagnostic/ }).click();
     await page.getByText(/Diagnostic enregistré : 20\/25/).waitFor();
     await page.getByRole('button', { name: 'Voir le bilan par thème' }).click();
-    await page.getByText('Dernier résultat').waitFor();
+    await page.getByText('Notions conseillées à revoir').waitFor();
     if (SCREENS) await page.screenshot({ path: join(SCREENS, 'diagnostic.png') });
     const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
     attendre(p.diagnostic && p.diagnostic.score === 20, 'diagnostic non enregistré');
   });
-  await etape('semaine 1 : les 4 nouveaux chapitres affichent cours KaTeX et visualisation SVG', async () => {
+  await etape('chapitres socles : les 4 autres chapitres affichent cours KaTeX et visualisation SVG', async () => {
     for (const id of ['raisonnement', 'polynomes', 'suites', 'matrices']) {
       await page.goto(BASE + `#/chapitre/${id}?onglet=cours`);
       await page.locator('.katex').first().waitFor();
@@ -93,20 +96,39 @@ try {
     }
     if (SCREENS) await page.screenshot({ path: join(SCREENS, 'matrices-viz.png') });
   });
-  await etape('parcours : 25 chapitres, planning recalculé, le pilote est cliquable', async () => {
-    await page.goto(BASE + '#/parcours');
-    await page.getByText('Planning recalculé').waitFor();
+  await etape('programme : 50 chapitres, recherche, filtre et chapitre à venir avec sommaire', async () => {
+    await page.goto(BASE + '#/programme');
+    await page.getByRole('heading', { level: 1, name: /Programme complet/ }).waitFor();
     const cartes = page.locator('.chap-card');
-    attendre((await cartes.count()) === 25, `${await cartes.count()} cartes`);
-    if (SCREENS) await page.screenshot({ path: join(SCREENS, 'parcours.png') });
-    await page.locator('a.chap-card[href="#/chapitre/va-discretes"]').click();
+    attendre((await cartes.count()) === 50, `${await cartes.count()} cartes au lieu de 50`);
+    if (SCREENS) await page.screenshot({ path: join(SCREENS, 'programme.png') });
+    await page.locator('input[type="search"]').fill('Markowitz');
+    attendre((await cartes.count()) >= 1 && (await cartes.count()) < 10, 'filtre recherche Markowitz');
+    await page.getByRole('link', { name: /Théorie du portefeuille de Markowitz/ }).click();
+    await page.getByRole('heading', { level: 1, name: /Théorie du portefeuille de Markowitz/ }).waitFor();
+    await page.getByText('À venir', { exact: true }).waitFor();
+    await page.getByText('Sommaire détaillé', { exact: true }).waitFor();
+    await page.goto(BASE + '#/programme');
+    await page.getByLabel('Filtrer par état').selectOption('redige');
+    attendre((await cartes.count()) === 5, `attendu 5 rédigés, trouvé ${await cartes.count()}`);
+    await page.getByRole('link', { name: /Variables aléatoires discrètes/ }).click();
     await page.getByRole('tab', { name: 'Objectif' }).waitFor();
   });
-  await etape('chapitre : 11 onglets, formules KaTeX rendues', async () => {
-    attendre((await page.getByRole('tab').count()) === 11, 'nombre d’onglets');
+  await etape('chapitre : 12 onglets dont Fiche de synthèse, formules KaTeX rendues', async () => {
+    attendre((await page.getByRole('tab').count()) === 12, `nombre d’onglets : ${await page.getByRole('tab').count()}`);
+    await page.getByRole('tab', { name: 'Fiche de synthèse' }).click();
+    await page.getByRole('heading', { name: 'Fiche de synthèse' }).waitFor();
+    attendre((await page.locator('.katex').count()) > 3, 'pas de KaTeX dans la synthèse');
     await page.getByRole('tab', { name: 'Cours' }).click();
     await page.getByRole('heading', { name: ch.etapes[0].titre }).waitFor();
     attendre((await page.locator('.katex').count()) > 5, 'pas de KaTeX');
+  });
+  await etape('formulaire général : regroupe les 5 fiches de synthèse et filtre par recherche', async () => {
+    await page.goto(BASE + '#/formulaire');
+    await page.getByRole('heading', { level: 1, name: /Formulaire général/ }).waitFor();
+    attendre((await page.locator('.synthese-section').count()) >= 15, 'sections de synthèse');
+    if (SCREENS) await page.screenshot({ path: join(SCREENS, 'formulaire.png') });
+    await page.goto(BASE + '#/chapitre/va-discretes');
   });
   await etape('test d’entrée réussi (5/5) : accès direct aux exercices proposé', async () => {
     await page.getByRole('tab', { name: 'Test d’entrée' }).click();
@@ -193,16 +215,16 @@ try {
     const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
     attendre(Object.keys(p.cartes).length === 2, `attendu 2 cartes enregistrées, trouvé ${Object.keys(p.cartes).length}`);
   });
-  await etape('tableau de bord : saisie manuelle de temps et budget hebdo', async () => {
+  await etape('tableau de bord : saisie manuelle de temps et avancement par module', async () => {
     await page.goto(BASE + '#/tableau');
     await page.getByRole('heading', { level: 1, name: 'Tableau de bord' }).waitFor();
+    await page.getByRole('heading', { name: 'Avancement par module' }).waitFor();
     await page.locator('.inline-form input[type="number"]').fill('45');
     await page.getByRole('button', { name: 'Ajouter au journal' }).click();
     await page.getByText(/45 min ajoutées/).waitFor();
-    await page.getByLabel('Heures par semaine').selectOption('12');
     if (SCREENS) await page.screenshot({ path: join(SCREENS, 'tableau.png') });
     const p = await page.evaluate(() => JSON.parse(localStorage.getItem('mecg_progress_v1')));
-    attendre(p.heuresSemaine === 12 && Object.values(p.journal).reduce((a, b) => a + b, 0) >= 45, 'tableau non persisté');
+    attendre(Object.values(p.journal).reduce((a, b) => a + b, 0) >= 45, 'tableau non persisté');
   });
   await etape('test de sortie à 75 % : non validé, renvoi aux étapes ratées', async () => {
     await page.goto(BASE + '#/chapitre/va-discretes?onglet=sortie');
@@ -244,7 +266,7 @@ try {
   });
   await etape('mobile (390 px) : pas de débordement horizontal', async () => {
     const m = await navigateur.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
-    for (const url of ['', '#/diagnostic', '#/parcours', '#/flashcards', '#/carnet', '#/tableau', '#/chapitre/va-discretes?onglet=cours', '#/chapitre/va-discretes?onglet=viz']) {
+    for (const url of ['', '#/programme', '#/formulaire', '#/diagnostic', '#/flashcards', '#/carnet', '#/tableau', '#/chapitre/va-discretes?onglet=cours', '#/chapitre/va-discretes?onglet=viz']) {
       await m.goto(BASE + url);
       await m.waitForTimeout(300);
       const largeur = await m.evaluate(() => document.documentElement.scrollWidth);

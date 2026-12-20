@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { chapitreById, planifieById } from '../data';
-import type { Chapitre, Question } from '../content/schema';
+import { TAG_LABELS, chapitreById, moduleById, planifieById } from '../data';
+import type { Chapitre, Question, Tag } from '../content/schema';
 import { Html } from '../components/Html';
 import { QuestionView } from '../components/QuestionView';
 import { ExerciseView } from '../components/ExerciseView';
@@ -10,7 +10,7 @@ import { Flashcards } from '../components/Flashcards';
 import { Viz } from '../viz/registry';
 import { ajouterMinutes, majChapitre, useProgress } from '../store/progress';
 import { SEUIL_SORTIE } from '../lib/grading';
-import { LIBELLE_ECT, chapitreValide, heures } from '../lib/statut';
+import { chapitreValide } from '../lib/statut';
 
 const ONGLETS = [
   ['objectif', 'Objectif'],
@@ -24,10 +24,19 @@ const ONGLETS = [
   ['pont', 'Finance et ML'],
   ['flashcards', 'Flashcards'],
   ['sortie', 'Test de sortie'],
+  ['synthese', 'Fiche de synthèse'],
 ] as const;
 type Onglet = (typeof ONGLETS)[number][0];
 
 const SOURCES = { 'manuel-1': 'Manuel 1re année', 'manuel-2': 'Manuel 2e année', complements: 'Compléments' } as const;
+const STATUT_SYNTHESE = { demontre: 'Démontré', admis: 'Admis', simplifie: 'Simplifié' } as const;
+const TAG_CLASS: Record<Tag, string> = {
+  'rappel-ect': 'tag-ect',
+  appliquees: 'tag-app',
+  approfondies: 'tag-appro',
+  'au-dela': 'tag-audela',
+  finance: 'tag-fin',
+};
 
 /** Compte le temps passé sur la page (onglet visible seulement), enregistré par tranches d'une minute. */
 function useMinuteur() {
@@ -49,6 +58,7 @@ export function ChapterPage() {
   const { id = '' } = useParams();
   const ch = chapitreById(id);
   const plan = planifieById(id);
+  const mod = plan ? moduleById(plan.module) : undefined;
   const [params, setParams] = useSearchParams();
   const onglet = (ONGLETS.find(([k]) => k === params.get('onglet'))?.[0] ?? 'objectif') as Onglet;
   const exCible = params.get('ex');
@@ -63,11 +73,63 @@ export function ChapterPage() {
   }, [onglet, exCible]);
 
   if (!ch) {
+    if (!plan) {
+      return (
+        <div className="page narrow">
+          <h1>Chapitre introuvable</h1>
+          <p className="muted">Aucun chapitre « {id} ».</p>
+          <Link to="/programme" className="btn">
+            Retour au programme
+          </Link>
+        </div>
+      );
+    }
     return (
       <div className="page narrow">
-        <h1>{plan ? plan.titre : 'Chapitre introuvable'}</h1>
-        <p className="muted">{plan ? 'Ce chapitre n’est pas encore rédigé.' : `Aucun chapitre « ${id} ».`}</p>
-        <Link to="/parcours" className="btn">Retour au parcours</Link>
+        <div className="eyebrow">
+          Chapitre {plan.code} {mod ? `· Module ${mod.numero} — ${mod.titre}` : ''}
+        </div>
+        <div className="chap-head">
+          <h1 style={{ marginBottom: 8 }}>{plan.titre}</h1>
+          <span className="tag C">À venir</span>
+        </div>
+        <div className="chip-list" style={{ marginBottom: 16 }}>
+          {plan.tags.map((t) => (
+            <span key={t} className={`tag ${TAG_CLASS[t]}`}>
+              {TAG_LABELS[t]}
+            </span>
+          ))}
+        </div>
+        <div className="card">
+          <p className="muted">Ce chapitre est planifié dans le programme mais n’est pas encore rédigé. Voici son sommaire détaillé :</p>
+          <div className="label-block">Sommaire détaillé</div>
+          <ul>
+            {plan.sommaire.map((s, i) => (
+              <li key={i}>{s}</li>
+            ))}
+          </ul>
+          <div className="label-block">Lien finance</div>
+          <p>{plan.finance}</p>
+          <div className="label-block">Prérequis conseillés</div>
+          <p>
+            {plan.prerequis.length === 0
+              ? 'Aucun.'
+              : plan.prerequis.map((pr, i) => {
+                  const target = planifieById(pr);
+                  return (
+                    <span key={pr}>
+                      {i > 0 && ' · '}
+                      <Link to={`/chapitre/${pr}`}>{target ? `${target.code} ${target.titre}` : pr}</Link>
+                    </span>
+                  );
+                })}
+          </p>
+          <div className="btn-row">
+            <Link to="/programme" className="btn primary">
+              Retour au programme
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
@@ -91,11 +153,22 @@ export function ChapterPage() {
       <div className="chap-head">
         <div>
           <div className="eyebrow">
-            Chapitre {ch.meta.numero} · {ch.meta.programme.annee === 1 ? '1re' : '2e'} année · {heures(ch.meta.heures)} · {LIBELLE_ECT[ch.meta.ect]}
+            Chapitre {plan?.code ?? ch.meta.numero} {mod ? `· Module ${mod.numero} — ${mod.titre}` : ''}
           </div>
-          <h1 style={{ marginBottom: 6 }}>{ch.meta.titre}</h1>
+          <h1 style={{ marginBottom: 8 }}>{ch.meta.titre}</h1>
+          {plan && (
+            <div className="chip-list">
+              {plan.tags.map((t) => (
+                <span key={t} className={`tag ${TAG_CLASS[t]}`}>
+                  {TAG_LABELS[t]}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
-        <span className={`tag ${ch.meta.niveau}`}>Niveau {ch.meta.niveau}</span>
+        <Link className="btn" to="/programme">
+          ← Programme
+        </Link>
       </div>
 
       <div className="tabs" role="tablist" aria-label="Parties du chapitre">
@@ -179,6 +252,30 @@ export function ChapterPage() {
         )}
         {onglet === 'flashcards' && <Flashcards cartes={ch.flashcards} />}
         {onglet === 'sortie' && <TestSortie ch={ch} aller={aller} />}
+        {onglet === 'synthese' && (
+          <div className="card">
+            <div className="chap-head" style={{ alignItems: 'center', marginBottom: 10 }}>
+              <h2 style={{ marginBottom: 0 }}>Fiche de synthèse</h2>
+              <Link className="btn" to="/formulaire">
+                Formulaire général →
+              </Link>
+            </div>
+            {ch.synthese.resume && (
+              <div className="callout">
+                <Html r={ch.synthese.resume} />
+              </div>
+            )}
+            {ch.synthese.sections.map((s, i) => (
+              <div key={i} className="synthese-section">
+                <div className="top" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                  <h3 style={{ margin: 0 }}>{s.titre}</h3>
+                  {s.statut && <span className="tag">{STATUT_SYNTHESE[s.statut]}</span>}
+                </div>
+                <Html r={s.contenu} />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -198,16 +295,19 @@ function Objectif({ ch, aller }: { ch: Chapitre; aller: Aller }) {
           </li>
         ))}
       </ul>
-      <div className="label-block">Prérequis</div>
+      <div className="label-block">Prérequis conseillés (sans verrou)</div>
       <p>
         {m.prerequis.length === 0
           ? 'Aucun.'
-          : m.prerequis.map((pr, i) => (
-              <span key={pr}>
-                {i > 0 && ' · '}
-                <Link to={`/chapitre/${pr}`}>{planifieById(pr)?.titre ?? pr}</Link>
-              </span>
-            ))}
+          : m.prerequis.map((pr, i) => {
+              const target = planifieById(pr);
+              return (
+                <span key={pr}>
+                  {i > 0 && ' · '}
+                  <Link to={`/chapitre/${pr}`}>{target ? `${target.code} ${target.titre}` : pr}</Link>
+                </span>
+              );
+            })}
       </p>
       <div className="label-block">Programme officiel</div>
       <p>
