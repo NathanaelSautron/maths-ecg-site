@@ -1,0 +1,27 @@
+resume: |
+  Applications linéaires, noyau, image, théorème du rang, représentation matricielle et formules de changement de base ($X = P X'$, $A' = P^{-1} A P$).
+sections:
+  - titre: Noyau, image et bijectivité
+    statut: demontre
+    contenu: |
+      Pour $f \in \mathcal{L}(E, F)$ :
+      - $\ker(f) = \{x \in E \mid f(x) = 0_F\}$ est un sev de $E$ ; $f$ injective $\iff \ker(f) = \{0_E\}$.
+      - $\operatorname{Im}(f) = \{f(x) \mid x \in E\} = \operatorname{Vect}(f(e_1), \dots, f(e_n))$ est un sev de $F$ ; $f$ surjective $\iff \operatorname{Im}(f) = F$.
+  - titre: Théorème du rang et isomorphismes en dimension finie
+    statut: demontre
+    contenu: |
+      - **Théorème du rang** (pour $\dim E < +\infty$) : $\dim(E) = \dim\ker(f) + \operatorname{rg}(f)$, avec $\operatorname{rg}(f) = \dim\operatorname{Im}(f)$.
+      - **Corollaire** : si $\dim(E) = \dim(F) < +\infty$, alors $f$ injective $\iff$ $f$ surjective $\iff$ $f$ bijective.
+  - titre: Matrice d'une application linéaire et composition
+    statut: demontre
+    contenu: |
+      - $A = \operatorname{Mat}_{\mathcal{B}, \mathcal{C}}(f)$ a pour $j$-ième **colonne** les coordonnées de $f(e_j)$ dans $\mathcal{C}$.
+      - $y = f(x) \iff Y = A X$ ; $\operatorname{Mat}(g \circ f) = \operatorname{Mat}(g)\operatorname{Mat}(f)$ ; $\operatorname{rg}(f) = \operatorname{rg}(A)$.
+      - En dimension finie ($\dim E = \dim F$), $f$ isomorphisme $\iff A$ inversible, et $\operatorname{Mat}(f^{-1}) = A^{-1}$.
+  - titre: Changement de base et matrices semblables
+    statut: demontre
+    contenu: |
+      - $P = P_{\mathcal{B} \to \mathcal{B}'}$ a en colonnes les vecteurs de $\mathcal{B}'$ dans $\mathcal{B}$ ; $P_{\mathcal{B}' \to \mathcal{B}} = P^{-1}$.
+      - **Coordonnées** : $X = P X' \iff X' = P^{-1} X$.
+      - **Endomorphisme** : $A' = P^{-1} A P$ (et $A^k = P (A')^k P^{-1}$ pour tout $k \in \N$). Cas général : $A' = Q^{-1} A P$.
+      - Deux matrices semblables ($B = P^{-1} A P$) ont même rang, même trace et même déterminant.

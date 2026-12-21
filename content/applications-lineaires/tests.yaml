@@ -1,0 +1,136 @@
+entree:
+  - id: e-al-lin
+    type: vraifaux
+    enonce: |
+      L'application $f : \R^2 \to \R$ définie par $f(x, y) = 2x - 3y + 1$ est linéaire.
+    reponse: false
+    explication: |
+      Faux : $f(0, 0) = 1 \neq 0$, donc $f$ est affine et non linéaire.
+  - id: e-al-rang-basic
+    type: numerique
+    enonce: |
+      Soit $f \in \mathcal{L}(\R^4, \R^3)$ telle que $\dim\ker(f) = 2$. Quel est le rang de $f$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      Par le théorème du rang : $\operatorname{rg}(f) = \dim(\R^4) - \dim\ker(f) = 4 - 2 = 2$.
+  - id: e-al-inj-surj
+    type: vraifaux
+    enonce: |
+      Un endomorphisme $f \in \mathcal{L}(\R^3)$ tel que $\ker(f) = \{0_{\R^3}\}$ est automatiquement bijectif.
+    reponse: true
+    explication: |
+      Vrai : en dimension finie, un endomorphisme injectif ($\ker(f) = \{0\}$) est bijectif.
+  - id: e-al-mat-size
+    type: numerique
+    enonce: |
+      Combien de **lignes** possède la matrice d'une application linéaire $f \in \mathcal{L}(\R^5, \R^3)$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      La matrice appartient à $\mathcal{M}_{\dim F, \dim E}(\R) = \mathcal{M}_{3, 5}(\R)$ : $3$ lignes et $5$ colonnes.
+  - id: e-al-derivation
+    type: numerique
+    enonce: |
+      Quelle est la dimension du noyau de l'endomorphisme de dérivation $D : P \mapsto P'$ sur $\R_3[X]$ ?
+    reponse: 1
+    tolerance: 0
+    explication: |
+      $\ker(D) = \R_0[X] = \operatorname{Vect}(1)$ (les polynômes constants), donc $\dim\ker(D) = 1$.
+
+sortie:
+  - id: s-al-inj
+    etape: noyau-image
+    type: vraifaux
+    enonce: |
+      Une application linéaire $f \in \mathcal{L}(\R^4, \R^3)$ peut être injective.
+    reponse: false
+    explication: |
+      Faux : $\operatorname{rg}(f) \leqslant \dim(\R^3) = 3$, donc par le théorème du rang $\dim\ker(f) = 4 - \operatorname{rg}(f) \geqslant 1$, et $f$ n'est jamais injective.
+  - id: s-al-surj
+    etape: noyau-image
+    type: vraifaux
+    enonce: |
+      Une application linéaire $f \in \mathcal{L}(\R^2, \R^3)$ peut être surjective.
+    reponse: false
+    explication: |
+      Faux : $\operatorname{rg}(f) \leqslant \dim(\R^2) = 2 < 3 = \dim(\R^3)$, donc $\operatorname{Im}(f)$ ne peut pas égaler $\R^3$.
+  - id: s-al-rang-poly
+    etape: theoreme-rang
+    type: numerique
+    enonce: |
+      Soit $D : \R_5[X] \to \R_5[X]$ l'endomorphisme de dérivation $P \mapsto P'$. Quel est le rang de $D$ ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      $\dim(\R_5[X]) = 6$ et $\ker(D) = \operatorname{Vect}(1)$ de dimension $1$, donc $\operatorname{rg}(D) = 6 - 1 = 5$.
+  - id: s-al-rang-eval
+    etape: theoreme-rang
+    type: numerique
+    enonce: |
+      Soit $\varphi : \R_4[X] \to \R$ la forme linéaire définie par $\varphi(P) = P(2)$. Quelle est la dimension de $\ker(\varphi)$ ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      $\varphi$ est non nulle (par exemple $\varphi(1) = 1$), donc $\operatorname{Im}(\varphi) = \R$ et $\operatorname{rg}(\varphi) = 1$. Par le théorème du rang, $\dim\ker(\varphi) = \dim(\R_4[X]) - 1 = 5 - 1 = 4$.
+  - id: s-al-dim-inf
+    etape: theoreme-rang
+    type: vraifaux
+    enonce: |
+      Dans $\R[X]$ (tous les polynômes, sans borne de degré), l'endomorphisme $P \mapsto X P$ est injectif donc bijectif.
+    reponse: false
+    explication: |
+      Faux : $\R[X]$ est de dimension **infinie** ! $P \mapsto X P$ est injectif ($\ker = \{0\}$), mais non surjectif car $1$ n'a pas d'antécédent.
+  - id: s-al-mat-coeff
+    etape: matrice-al
+    type: numerique
+    enonce: |
+      Soit $f \in \mathcal{L}(\R^2)$ défini par $f(x, y) = (3x - 2y,\ x + 4y)$. Quel est le coefficient $a_{1,2}$ (ligne 1, colonne 2) de sa matrice dans la base canonique ?
+    reponse: -2
+    tolerance: 0
+    explication: |
+      $f(0, 1) = (-2, 4)^\top$ donne la colonne 2, donc $a_{1,2} = -2$.
+  - id: s-al-comp
+    etape: matrice-al
+    type: qcm
+    enonce: |
+      Soient $f \in \mathcal{L}(E, F)$ de matrice $A$ (dans $(\mathcal{B}, \mathcal{C})$) et $g \in \mathcal{L}(F, G)$ de matrice $B$ (dans $(\mathcal{C}, \mathcal{D})$). Quelle est la matrice de $g \circ f$ dans $(\mathcal{B}, \mathcal{D})$ ?
+    choix:
+      - "$A B$"
+      - "$B A$"
+      - "$A + B$"
+      - "$B^{-1} A$"
+    reponses: [1]
+    explication: |
+      La composition respecte l'ordre : $\operatorname{Mat}(g \circ f) = \operatorname{Mat}(g)\operatorname{Mat}(f) = B A$.
+  - id: s-al-passage-sens
+    etape: changement-base
+    type: qcm
+    enonce: |
+      Soit $P = P_{\mathcal{B} \to \mathcal{B}'}$ la matrice de passage de $\mathcal{B}$ vers $\mathcal{B}'$. Quelles relations sont exactes ? (plusieurs réponses)
+    choix:
+      - "Les colonnes de $P$ sont les coordonnées des vecteurs de $\\mathcal{B}'$ dans $\\mathcal{B}$."
+      - "$X = P X'$ (où $X$ sont les coordonnées dans $\\mathcal{B}$ et $X'$ dans $\\mathcal{B}'$)."
+      - "$A' = P^{-1} A P$ pour un endomorphisme."
+      - "$A' = P A P^{-1}$ pour un endomorphisme."
+    reponses: [0, 1, 2]
+    explication: |
+      $P$ exprime la nouvelle base $\mathcal{B}'$ dans l'ancienne $\mathcal{B}$, donc $X = P X'$ et $A' = P^{-1} A P$.
+  - id: s-al-coord-chg
+    etape: changement-base
+    type: numerique
+    enonce: |
+      Avec $P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ et $X = \begin{pmatrix} 10 \\ 4 \end{pmatrix}$, quelle est la première composante de $X' = P^{-1} X$ ?
+    reponse: 7
+    tolerance: 0
+    explication: |
+      $P^{-1} = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, donc $X' = \frac{1}{2}\begin{pmatrix} 14 \\ 6 \end{pmatrix} = \begin{pmatrix} 7 \\ 3 \end{pmatrix}$, de première composante $7$.
+  - id: s-al-semblable-trace
+    etape: changement-base
+    type: numerique
+    enonce: |
+      Si $A \in \mathcal{M}_3(\R)$ est semblable à $D = \operatorname{diag}(2, 5, -1)$, quel est le rang de $A$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      Deux matrices semblables ont le même rang ; $D$ est diagonale à 3 coefficients diagonaux non nuls, donc $\operatorname{rg}(A) = \operatorname{rg}(D) = 3$.

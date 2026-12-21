@@ -1,0 +1,116 @@
+code:
+  - id: py-al-theoreme-rang
+    langage: python
+    titre: Vérifier le théorème du rang et tester un vecteur du noyau
+    consigne: |
+      Complète `rang_et_noyau(A)` qui renvoie le couple `(rang, dim_ker)` d'une matrice $A \in \mathcal{M}_{n, p}(\R)$ à l'aide de `np.linalg.matrix_rank(A)` et du théorème du rang (`dim_ker = p - rang`).
+      Le script teste la fonction sur $A = \begin{pmatrix} 1 & 1 & -1 \\ 2 & -1 & 1 \end{pmatrix}$ et vérifie que le vecteur $(0, 1, 1)^\top$ appartient bien au noyau.
+    code: |
+      import numpy as np
+
+      def rang_et_noyau(A):
+          # À COMPLÉTER : calculer rang et dim_ker = nb_colonnes - rang
+          rang = 0
+          dim_ker = 0
+          return rang, dim_ker
+
+      A = np.array([[1.0, 1.0, -1.0], [2.0, -1.0, 1.0]])
+      rg, dk = rang_et_noyau(A)
+      v_ker = np.array([0.0, 1.0, 1.0])
+      print(f"rg(A) = {rg}, dim ker(A) = {dk}, A @ v_ker = {A @ v_ker}")
+    solution: |
+      import numpy as np
+
+      def rang_et_noyau(A):
+          rang = int(np.linalg.matrix_rank(A))
+          dim_ker = A.shape[1] - rang
+          return rang, dim_ker
+
+      A = np.array([[1.0, 1.0, -1.0], [2.0, -1.0, 1.0]])
+      rg, dk = rang_et_noyau(A)
+      v_ker = np.array([0.0, 1.0, 1.0])
+      print(f"rg(A) = {rg}, dim ker(A) = {dk}, A @ v_ker = {A @ v_ker}")
+    test: |
+      assert rg == 2 and dk == 1, "Attendu rg = 2 et dim ker = 1"
+      assert rg + dk == A.shape[1], "Théorème du rang"
+      assert np.allclose(A @ v_ker, np.zeros(2), atol=1e-12)
+      r2, d2 = rang_et_noyau(np.zeros((3, 5)))
+      assert r2 == 0 and d2 == 5
+
+  - id: py-al-changement-base
+    langage: python
+    titre: Changement de base A' = P^{-1} A P et calcul de A^n
+    consigne: |
+      Complète `changer_base(A, P)` pour calculer $A' = P^{-1} A P$ à l'aide de `np.linalg.solve(P, A @ P)` (sans appeler `inv`), puis vérifie que $A^5 = P (A')^5 P^{-1}$ sur $A = \begin{pmatrix} 5 & 3 \\ 3 & 5 \end{pmatrix}$ et $P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$.
+    code: |
+      import numpy as np
+
+      def changer_base(A, P):
+          # À COMPLÉTER : renvoyer P^{-1} @ A @ P via np.linalg.solve
+          return np.zeros_like(A)
+
+      A = np.array([[5.0, 3.0], [3.0, 5.0]])
+      P = np.array([[1.0, 1.0], [1.0, -1.0]])
+      D = changer_base(A, P)
+      D5 = np.linalg.matrix_power(D, 5)
+      A5_via_D = P @ np.linalg.solve(P.T, D5.T).T  # P @ D^5 @ P^{-1}
+      print("D =\n", D)
+      print("A^5 =\n", A5_via_D)
+    solution: |
+      import numpy as np
+
+      def changer_base(A, P):
+          return np.linalg.solve(P, A @ P)
+
+      A = np.array([[5.0, 3.0], [3.0, 5.0]])
+      P = np.array([[1.0, 1.0], [1.0, -1.0]])
+      D = changer_base(A, P)
+      D5 = np.linalg.matrix_power(D, 5)
+      A5_via_D = P @ np.linalg.solve(P.T, D5.T).T
+      print("D =\n", D)
+      print("A^5 =\n", A5_via_D)
+    test: |
+      assert np.allclose(D, np.diag([8.0, 2.0]), atol=1e-12), "D doit valoir diag(8, 2)"
+      A5_ref = np.linalg.matrix_power(A, 5)
+      assert np.allclose(A5_via_D, A5_ref, atol=1e-9), "A^5 via changement de base doit égaler A^5 direct"
+      # Vérification formule explicite (8^5 + 2^5)/2 = 16400, (8^5 - 2^5)/2 = 16368
+      assert abs(A5_ref[0, 0] - 16400.0) < 1e-9 and abs(A5_ref[0, 1] - 16368.0) < 1e-9
+
+  - id: py-al-endo-poly
+    langage: python
+    titre: Matrice de u(P) = (X - 1)P' - nP dans la base canonique de R_n[X]
+    consigne: |
+      Complète `matrice_u(n)` qui construit la matrice carrée de taille $(n + 1) \times (n + 1)$ de l'endomorphisme $u(P) = (X - 1)P'(X) - n P(X)$ dans la base canonique $(1, X, \dots, X^n)$ :
+      pour $k \in \{0, \dots, n\}$, $u(X^k) = (k - n) X^k - k X^{k-1}$ (le terme en $X^{k-1}$ n'existe que pour $k \geqslant 1$).
+    code: |
+      import numpy as np
+
+      def matrice_u(n):
+          M = np.zeros((n + 1, n + 1))
+          # À COMPLÉTER : remplir la colonne k pour k = 0..n
+          return M
+
+      M4 = matrice_u(4)
+      print("M4 =\n", M4)
+      print("Rang de M4 :", np.linalg.matrix_rank(M4))
+    solution: |
+      import numpy as np
+
+      def matrice_u(n):
+          M = np.zeros((n + 1, n + 1))
+          for k in range(n + 1):
+              M[k, k] = k - n
+              if k >= 1:
+                  M[k - 1, k] = -k
+          return M
+
+      M4 = matrice_u(4)
+      print("M4 =\n", M4)
+      print("Rang de M4 :", np.linalg.matrix_rank(M4))
+    test: |
+      assert np.linalg.matrix_rank(M4) == 4, "Le rang de u sur R_4[X] doit valoir 4"
+      # (X - 1)^4 = 1 - 4X + 6X^2 - 4X^3 + X^4 doit être dans ker(u)
+      v_ker = np.array([1.0, -4.0, 6.0, -4.0, 1.0])
+      assert np.allclose(M4 @ v_ker, np.zeros(5), atol=1e-12), "(X-1)^4 doit être dans ker(u)"
+      # Dernière ligne nulle car Im(u) = R_3[X]
+      assert np.allclose(M4[4, :], np.zeros(5), atol=1e-12), "Im(u) doit être inclus dans R_3[X]"

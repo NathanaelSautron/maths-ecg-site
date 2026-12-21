@@ -1,0 +1,148 @@
+exercices:
+  - id: ex-al-ker-im-r3
+    palier: 1
+    titre: Noyau, image et théorème du rang dans R^3 → R^2
+    minutes: 12
+    etapes: [noyau-image, theoreme-rang, matrice-al]
+    enonce: |
+      Soit $f : \R^3 \to \R^2$ définie par $f(x, y, z) = (x + y - z,\ 2x - y + z)$.
+      1. Vérifier que $f$ est linéaire et écrire sa matrice $A$ dans les bases canoniques.
+      2. Déterminer une base de $\ker(f)$ et donner $\dim\ker(f)$.
+      3. En déduire $\operatorname{rg}(f)$ par le théorème du rang : $f$ est-elle injective ? surjective ?
+    indices:
+      - "Les colonnes de $A$ sont $f(1, 0, 0)$, $f(0, 1, 0)$ et $f(0, 0, 1)$."
+      - "Pour $\\ker(f)$, additionner les deux équations $x + y - z = 0$ et $2x - y + z = 0$ donne $3x = 0 \\implies x = 0$, puis $y = z$."
+      - "$\\operatorname{rg}(f) = 3 - 1 = 2 = \\dim(\\R^2)$."
+    correction: |
+      1. Les composantes de $f(x, y, z)$ sont des combinaisons linéaires de $x, y, z$, donc $f \in \mathcal{L}(\R^3, \R^2)$.
+         Sa matrice dans les bases canoniques est :
+         $$A = \begin{pmatrix} 1 & 1 & -1 \\ 2 & -1 & 1 \end{pmatrix}.$$
+      2. Soit $(x, y, z) \in \R^3$. On a :
+         $$(x, y, z) \in \ker(f) \iff \begin{cases} x + y - z = 0 \\ 2x - y + z = 0 \end{cases} \iff \begin{cases} 3x = 0 \quad (L_1 + L_2) \\ y = z \end{cases} \iff (x, y, z) = z(0, 1, 1).$$
+         Donc $\ker(f) = \operatorname{Vect}((0, 1, 1))$, de base $((0, 1, 1))$ et de dimension $\dim\ker(f) = 1$.
+      3. Par le théorème du rang, $\operatorname{rg}(f) = \dim(\R^3) - \dim\ker(f) = 3 - 1 = 2$.
+         - $\ker(f) \neq \{0_{\R^3}\}$, donc $f$ n'est **pas injective**.
+         - $\operatorname{Im}(f) \subset \R^2$ et $\dim\operatorname{Im}(f) = 2 = \dim(\R^2)$, donc $\operatorname{Im}(f) = \R^2$ : $f$ est **surjective**.
+    bareme:
+      - critere: "Matrice $A$ exacte (dimensions $2 \\times 3$, colonnes correctes)"
+        points: 3
+      - critere: "Résolution exacte de $\\ker(f) = \\operatorname{Vect}((0, 1, 1))$ et $\\dim\\ker(f) = 1$"
+        points: 4
+      - critere: "Théorème du rang $\\operatorname{rg}(f) = 2$, non injective et surjective"
+        points: 3
+
+  - id: ex-al-endo-poly
+    palier: 2
+    titre: Matrice et noyau d'un endomorphisme de R_2[X]
+    minutes: 15
+    etapes: [noyau-image, theoreme-rang, matrice-al]
+    enonce: |
+      On définit $u : \R_2[X] \to \R_2[X]$ par $u(P) = X P'(X) - P(X)$.
+      1. Vérifier que $u$ est un endomorphisme de $\R_2[X]$ et écrire sa matrice $M$ dans la base canonique $\mathcal{B} = (1, X, X^2)$.
+      2. Déterminer une base de $\ker(u)$ et une base de $\operatorname{Im}(u)$, puis vérifier le théorème du rang.
+      3. $u$ est-il un automorphisme de $\R_2[X]$ ?
+    indices:
+      - "Calculer $u(1) = -1$, $u(X) = X \\cdot 1 - X = 0$ et $u(X^2) = X(2X) - X^2 = X^2$."
+      - "La matrice $M$ est diagonale : $\\operatorname{diag}(-1, 0, 1)$."
+      - "$\\ker(u) = \\operatorname{Vect}(X)$ et $\\operatorname{Im}(u) = \\operatorname{Vect}(1, X^2)$."
+    correction: |
+      1. Pour tout $P \in \R_2[X]$, $\deg(X P') \leqslant 2$ et $\deg(P) \leqslant 2$, donc $u(P) \in \R_2[X]$. Par linéarité de la dérivation et de la multiplication par $X$, $u \in \mathcal{L}(\R_2[X])$.
+         Images de la base canonique :
+         - $u(1) = 0 - 1 = -1$,
+         - $u(X) = X \cdot 1 - X = 0$,
+         - $u(X^2) = X(2X) - X^2 = X^2$.
+         D'où la matrice :
+         $$M = \begin{pmatrix} -1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}.$$
+      2. Soit $P(X) = a + bX + cX^2 \in \R_2[X]$. Alors $u(P) = -a + cX^2$.
+         - $P \in \ker(u) \iff a = c = 0 \iff P \in \operatorname{Vect}(X)$, donc $(X)$ est une base de $\ker(u)$ et $\dim\ker(u) = 1$.
+         - $\operatorname{Im}(u) = \operatorname{Vect}(-1, 0, X^2) = \operatorname{Vect}(1, X^2)$, libre de cardinal $2$, donc $(1, X^2)$ est une base de $\operatorname{Im}(u)$ et $\operatorname{rg}(u) = 2$.
+         - Théorème du rang : $\dim\ker(u) + \operatorname{rg}(u) = 1 + 2 = 3 = \dim(\R_2[X])$.
+      3. $\ker(u) \neq \{0\}$, donc $u$ n'est pas injectif : ce n'est **pas** un automorphisme de $\R_2[X]$.
+    bareme:
+      - critere: "Vérification $u(P) \\in \\R_2[X]$ et linéarité, matrice $M = \\operatorname{diag}(-1, 0, 1)$"
+        points: 4
+      - critere: "Bases exactes de $\\ker(u)$ et $\\operatorname{Im}(u)$ et vérification $1 + 2 = 3$"
+        points: 4
+      - critere: "Conclusion justifiée : non automorphisme"
+        points: 2
+
+  - id: ex-al-changement-puissance
+    palier: 3
+    titre: Changement de base et calcul de A^n (facteurs financiers)
+    minutes: 20
+    etapes: [changement-base, matrice-al]
+    origine: type concours
+    enonce: |
+      On reprend la matrice de l'exemple finance $A = \begin{pmatrix} 5 & 3 \\ 3 & 5 \end{pmatrix}$ et la matrice de passage $P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$.
+      1. Vérifier que $P$ est inversible, donner $P^{-1}$ et montrer que $D = P^{-1} A P = \begin{pmatrix} 8 & 0 \\ 0 & 2 \end{pmatrix}$.
+      2. Démontrer par récurrence que pour tout $n \in \N$, $A^n = P D^n P^{-1}$.
+      3. En déduire l'expression explicite de $A^n$ pour tout $n \in \N$, et vérifier la formule pour $n = 0$, $n = 1$ et $n = 2$.
+    indices:
+      - "$P^2 = 2 I_2$, donc $P^{-1} = \\frac{1}{2} P$."
+      - "Hérédité : $A^{n+1} = A^n A = (P D^n P^{-1})(P D P^{-1}) = P D^n (P^{-1} P) D P^{-1} = P D^{n+1} P^{-1}$."
+      - "Calculer $\\frac{1}{2} \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} \\begin{pmatrix} 8^n & 0 \\\\ 0 & 2^n \\end{pmatrix} \\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$."
+    correction: |
+      1. $P^2 = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = 2 I_2$, donc $P$ est inversible d'inverse $P^{-1} = \frac{1}{2} P = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$.
+         De plus :
+         $$D = P^{-1} A P = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 8 & 2 \\ 8 & -2 \end{pmatrix} = \begin{pmatrix} 8 & 0 \\ 0 & 2 \end{pmatrix}.$$
+      2. **Récurrence sur $n \in \N$** pour $\mathcal{P}(n) : A^n = P D^n P^{-1}$ :
+         - *Initialisation ($n = 0$)* : $A^0 = I_2$ et $P D^0 P^{-1} = P I_2 P^{-1} = I_2$.
+         - *Hérédité* : supposons $\mathcal{P}(n)$ vraie. Comme $A = P D P^{-1}$,
+           $$A^{n+1} = A^n A = (P D^n P^{-1})(P D P^{-1}) = P D^n I_2 D P^{-1} = P D^{n+1} P^{-1}.$$
+         - *Conclusion* : $\forall n \in \N,\ A^n = P D^n P^{-1}$.
+      3. **Formule explicite** : $D^n = \begin{pmatrix} 8^n & 0 \\ 0 & 2^n \end{pmatrix}$, donc :
+         $$P D^n = \begin{pmatrix} 8^n & 2^n \\ 8^n & -2^n \end{pmatrix}, \qquad A^n = P D^n P^{-1} = \frac{1}{2}\begin{pmatrix} 8^n + 2^n & 8^n - 2^n \\ 8^n - 2^n & 8^n + 2^n \end{pmatrix}.$$
+         *Vérifications* :
+         - $n = 0$ : $\frac{1}{2}\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = I_2$.
+         - $n = 1$ : $\frac{1}{2}\begin{pmatrix} 10 & 6 \\ 6 & 10 \end{pmatrix} = \begin{pmatrix} 5 & 3 \\ 3 & 5 \end{pmatrix} = A$.
+         - $n = 2$ : $\frac{1}{2}\begin{pmatrix} 68 & 60 \\ 60 & 68 \end{pmatrix} = \begin{pmatrix} 34 & 30 \\ 30 & 34 \end{pmatrix}$, égal à $A^2 = \begin{pmatrix} 25+9 & 15+15 \\ 15+15 & 9+25 \end{pmatrix}$.
+    bareme:
+      - critere: "$P^{-1} = \\frac{1}{2} P$ et calcul exact de $D = \\operatorname{diag}(8, 2)$"
+        points: 3
+      - critere: "Récurrence rigoureuse (initialisation $n = 0$ et hérédité)"
+        points: 4
+      - critere: "Expression finale de $A^n$ et vérifications $n = 0, 1, 2$"
+        points: 5
+
+  - id: ex-al-concours-poly
+    palier: 4
+    titre: Endomorphisme différentiel sur R_n[X] (noyau, rang et image)
+    minutes: 25
+    etapes: [noyau-image, theoreme-rang, matrice-al]
+    origine: type concours
+    enonce: |
+      Soit $n \in \N^*$. On définit l'application $u : \R_n[X] \to \R_n[X]$ par :
+      $$\forall P \in \R_n[X], \quad u(P) = (X - 1) P'(X) - n P(X).$$
+      1. Montrer que $u$ est un endomorphisme de $\R_n[X]$, et plus précisément que $\operatorname{Im}(u) \subset \R_{n-1}[X]$.
+      2. Résoudre l'équation $u(P) = 0$ dans $\R_n[X]$ en décomposant $P$ dans la base de Taylor $(1, X - 1, \dots, (X - 1)^n)$, et en déduire une base de $\ker(u)$ et $\dim\ker(u)$.
+      3. À l'aide du théorème du rang, montrer que $\operatorname{Im}(u) = \R_{n-1}[X]$.
+    indices:
+      - "Pour $P(X) = a_n X^n + \\dots$, le coefficient de $X^n$ dans $u(P)$ vaut $n a_n - n a_n = 0$, donc $\\deg(u(P)) \\leqslant n - 1$."
+      - "Dans la base de Taylor $P(X) = \\sum_{k=0}^n c_k (X - 1)^k$, on a $(X - 1) P'(X) = \\sum_{k=0}^n k c_k (X - 1)^k$, donc $u(P) = \\sum_{k=0}^n (k - n) c_k (X - 1)^k$ !"
+      - "Comme $k - n = 0 \\iff k = n$, $\\ker(u) = \\operatorname{Vect}((X - 1)^n)$ de dimension $1$, donc $\\operatorname{rg}(u) = (n + 1) - 1 = n = \\dim(\\R_{n-1}[X])$."
+    correction: |
+      1. **Endomorphisme et inclusion $\operatorname{Im}(u) \subset \R_{n-1}[X]$** :
+         $u$ est linéaire par linéarité de la dérivation et de la multiplication par $(X - 1)$.
+         Pour tout $P(X) = \sum_{k=0}^n a_k X^k \in \R_n[X]$, $\deg(u(P)) \leqslant n$ et le coefficient de $X^n$ dans $(X - 1)P'(X) - n P(X)$ vaut $n a_n - n a_n = 0$. Donc $u(P) \in \R_{n-1}[X] \subset \R_n[X]$.
+         Ainsi $u \in \mathcal{L}(\R_n[X])$ et $\operatorname{Im}(u) \subset \R_{n-1}[X]$.
+      2. **Noyau dans la base de Taylor** :
+         La famille $\mathcal{T} = (1,\ X - 1,\ \dots,\ (X - 1)^n)$ est libre (degrés échelonnés $0, \dots, n$) de cardinal $n + 1 = \dim(\R_n[X])$, donc c'est une base de $\R_n[X]$.
+         Pour $k = 0$, $u(1) = 0 - n \cdot 1 = -n = (0 - n)(X - 1)^0$. Pour tout $k \in \llbracket 1, n \rrbracket$,
+         $$u\big((X - 1)^k\big) = (X - 1) \cdot k (X - 1)^{k-1} - n (X - 1)^k = (k - n)(X - 1)^k.$$
+         *(La matrice de $u$ dans la base $\mathcal{T}$ est donc diagonale : $\operatorname{diag}(-n, -(n-1), \dots, -1, 0)$ !)*
+         Pour $P = \sum_{k=0}^n c_k (X - 1)^k$, on obtient $u(P) = \sum_{k=0}^n (k - n) c_k (X - 1)^k$. Par liberté de $\mathcal{T}$ :
+         $$P \in \ker(u) \iff \forall k \in \llbracket 0, n \rrbracket,\ (k - n) c_k = 0 \iff c_0 = c_1 = \dots = c_{n-1} = 0.$$
+         Donc $\ker(u) = \operatorname{Vect}\big((X - 1)^n\big)$, de base $\big((X - 1)^n\big)$ et $\dim\ker(u) = 1$.
+      3. **Image par le théorème du rang** :
+         Par le théorème du rang sur $u \in \mathcal{L}(\R_n[X])$ :
+         $$\dim\operatorname{Im}(u) = \operatorname{rg}(u) = \dim(\R_n[X]) - \dim\ker(u) = (n + 1) - 1 = n = \dim(\R_{n-1}[X]).$$
+         Or on a montré à la question 1 que $\operatorname{Im}(u) \subset \R_{n-1}[X]$. Par inclusion et égalité des dimensions finies, on conclut **$\operatorname{Im}(u) = \R_{n-1}[X]$**.
+    bareme:
+      - critere: "Linéarité et annulation du terme de degré $n$ ($\\operatorname{Im}(u) \\subset \\R_{n-1}[X]$)"
+        points: 3
+      - critere: "Calcul $u((X-1)^k) = (k-n)(X-1)^k$ dans la base de Taylor $\\mathcal{T}$"
+        points: 5
+      - critere: "$\\ker(u) = \\operatorname{Vect}((X-1)^n)$ et $\\dim\\ker(u) = 1$"
+        points: 3
+      - critere: "Théorème du rang + inclusion $\\implies \\operatorname{Im}(u) = \\R_{n-1}[X]$"
+        points: 3

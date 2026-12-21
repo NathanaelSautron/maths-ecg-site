@@ -1,0 +1,17 @@
+pont:
+  titre: "Applications linéaires en finance : matrices de sensibilité, facteurs et réplication"
+  sections:
+    - titre: Opérateur de payoff, noyau (portefeuilles d'arbitrage) et théorème du rang
+      horsProgramme: true
+      contenu: |
+        Dans un marché à $p$ actifs et $n$ états du monde, l'application linéaire $M : \R^p \to \R^n$ qui associe à un portefeuille $w \in \R^p$ son vecteur de payoffs $M w \in \R^n$ résume toute la structure du marché :
+        - $\operatorname{Im}(M) \subset \R^n$ est l'espace des payoffs atteignables ; le marché est **complet** $\iff M$ est surjective ($\operatorname{rg}(M) = n$).
+        - $\ker(M) \subset \R^p$ regroupe les **portefeuilles redondants** (payoff final nul dans tous les états). Par le théorème du rang, $\dim\ker(M) = p - \operatorname{rg}(M)$ : s'il existe un portefeuille $w \in \ker(M)$ de prix initial non nul, il y a opportunité d'arbitrage !
+    - titre: Passage de la base actifs à une base de facteurs (changement de base)
+      horsProgramme: true
+      contenu: |
+        En gestion d'actifs multi-actifs, exprimer les expositions dans une base de facteurs (taux, crédit, actions, inflation) revient à appliquer $X' = P^{-1} X$. Lorsque les facteurs sont choisis comme vecteurs propres de la matrice de covariance (Module 2 et ACP au Module 7), le changement de base transforme une matrice pleine en matrice **diagonale**, découplant totalement les sources de risque.
+    - titre: Vers les projecteurs, la trace et la diagonalisation
+      horsProgramme: false
+      contenu: |
+        Le théorème du rang et la formule $A' = P^{-1} A P$ sont les deux piliers des chapitres **1.3 (Sommes directes, projecteurs et trace)** et **1.4 (Diagonalisation)** : diagonaliser un endomorphisme $f$, c'est précisément trouver une base $\mathcal{B}'$ dans laquelle $\operatorname{Mat}_{\mathcal{B}'}(f)$ est diagonale.

@@ -1,0 +1,44 @@
+id: applications-lineaires
+titre: Applications linéaires, rang et changement de base
+prerequis: [espaces-vectoriels]
+programme:
+  annee: 2
+  semestres: [2, 3]
+  rubriques:
+    - Applications linéaires, noyau, image, injectivité, surjectivité, isomorphismes
+    - Théorème du rang et caractérisation des isomorphismes en dimension finie
+    - Matrice d'une application linéaire dans des bases, composition et inversibilité
+    - Formules de changement de base (P^{-1} A P) et matrices semblables
+manuel:
+  - source: manuel-2
+    chapitre: Chapitres 2 et 3
+    pages: 35-106
+    note: Applications linéaires, matrices et changement de base
+objectif:
+  savoirFaire:
+    - "Déterminer le noyau $\\ker(f)$ et l'image $\\operatorname{Im}(f)$ d'une application linéaire et caractériser injectivité, surjectivité et bijectivité."
+    - "Appliquer le théorème du rang ($\\dim E = \\dim \\ker(f) + \\operatorname{rg}(f)$) et l'équivalence injectif $\\iff$ surjectif $\\iff$ bijectif quand $\\dim E = \\dim F < +\\infty$."
+    - "Écrire la matrice d'une application linéaire dans des bases données et traduire $y = f(x)$ par $Y = AX$."
+    - "Appliquer les formules de changement de base ($X = P X'$, $A' = P^{-1} A P$) pour simplifier un opérateur ou passer d'une base d'actifs à une base de facteurs."
+finance:
+  titre: Passer de la base des actifs à une base de facteurs découplés
+  probleme: |
+    Sur un portefeuille de deux actions, la matrice de covariance (en unités de $10^{-2}$) dans la base canonique des actifs $(e_1, e_2)$ vaut :
+    $$A = \begin{pmatrix} 5 & 3 \\ 3 & 5 \end{pmatrix}.$$
+    Les deux actifs sont fortement corrélés. On introduit deux **facteurs** : le facteur marché $f_1 = (1,\ 1)^\top$ et le facteur *long-short* $f_2 = (1,\ -1)^\top$.
+
+    1. Écrire la matrice de passage $P$ de la base canonique vers $\mathcal{B}' = (f_1, f_2)$ et calculer $P^{-1}$.
+    2. Exprimer le portefeuille $w = (0{,}7,\ 0{,}3)^\top$ dans la base des facteurs $\mathcal{B}'$, puis calculer la nouvelle matrice $A' = P^{-1} A P$ de l'endomorphisme dans $\mathcal{B}'$.
+  resolution: |
+    1. **Matrice de passage** : les colonnes de $P$ sont les coordonnées des nouveaux vecteurs $f_1, f_2$ dans l'ancienne base :
+       $$P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \qquad \det(P) = -2 \neq 0, \qquad P^{-1} = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.$$
+    2. **Coordonnées dans la base facteurs** : par $X' = P^{-1} X$,
+       $$w' = P^{-1} w = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 0{,}7 \\ 0{,}3 \end{pmatrix} = \begin{pmatrix} 0{,}5 \\ 0{,}2 \end{pmatrix}.$$
+       En effet $0{,}5(1, 1)^\top + 0{,}2(1, -1)^\top = (0{,}7,\ 0{,}3)^\top$ : le portefeuille porte $0{,}5$ unité du facteur marché et $0{,}2$ unité du facteur *long-short*.
+    3. **Matrice dans la nouvelle base** :
+       $$AP = \begin{pmatrix} 5 & 3 \\ 3 & 5 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \begin{pmatrix} 8 & 2 \\ 8 & -2 \end{pmatrix}, \qquad A' = P^{-1} A P = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 8 & 2 \\ 8 & -2 \end{pmatrix} = \begin{pmatrix} 8 & 0 \\ 0 & 2 \end{pmatrix}.$$
+       Dans la base des facteurs, la matrice est **diagonale** : c'est le principe même de la diagonalisation (chapitre 1.4) et de l'ACP (Module 7). *(Attention : pour la forme quadratique de variance $w^\top A w$, on transforme via $P^\top A P$, qui coïncide avec $P^{-1} A P$ lorsque la base est orthonormée — voir Module 2.)*
+visualisations:
+  - id: application-lineaire
+    titre: Image du carré unité et théorème du rang dans R^2
+    description: "Modifie les colonnes $(a, c)$ et $(b, d)$ de $A$ : observe $\\det(A)$, $\\operatorname{rg}(f)$ et $\\dim\\ker(f)$, qui vérifient toujours $\\operatorname{rg}(f) + \\dim\\ker(f) = 2$."

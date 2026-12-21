@@ -9,5 +9,6 @@ export const VIZ_IDS = [
   'courbe-rendements',
   'lignes-niveau',
   'base-plan',
+  'application-lineaire',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

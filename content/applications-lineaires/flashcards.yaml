@@ -1,0 +1,53 @@
+flashcards:
+  - id: fc-al-inj-surj
+    type: definition
+    recto: |
+      Pour $f \in \mathcal{L}(E, F)$, comment caractériser l'injectivité et la surjectivité via $\ker(f)$ et $\operatorname{Im}(f)$ ?
+    verso: |
+      - $f$ injective $\iff \ker(f) = \{0_E\}$.
+      - $f$ surjective $\iff \operatorname{Im}(f) = F$.
+  - id: fc-al-th-rang
+    type: formule
+    recto: |
+      Énoncer le théorème du rang avec son hypothèse indispensable.
+    verso: |
+      Si **$E$ est de dimension finie** et $f \in \mathcal{L}(E, F)$, alors :
+      $$\dim(E) = \dim\ker(f) + \operatorname{rg}(f).$$
+  - id: fc-al-iso-dim
+    type: hypotheses
+    recto: |
+      À quelle condition a-t-on $f \text{ injective} \iff f \text{ surjective} \iff f \text{ bijective}$ pour $f \in \mathcal{L}(E, F)$ ?
+    verso: |
+      Il faut que $E$ et $F$ soient de **dimensions finies égales** ($\dim E = \dim F < +\infty$). (Faux en dimension infinie ou si $\dim E \neq \dim F$.)
+  - id: fc-al-mat-col
+    type: definition
+    recto: |
+      Que contient la $j$-ième colonne de $A = \operatorname{Mat}_{\mathcal{B}, \mathcal{C}}(f)$ ?
+    verso: |
+      Les coordonnées de **$f(e_j)$** (image du $j$-ième vecteur de la base de départ $\mathcal{B}$) exprimées dans la base d'arrivée $\mathcal{C}$.
+  - id: fc-al-passage
+    type: definition
+    recto: |
+      Que contiennent les colonnes de la matrice de passage $P = P_{\mathcal{B} \to \mathcal{B}'}$ et quelle relation lie les coordonnées $X$ (dans $\mathcal{B}$) et $X'$ (dans $\mathcal{B}'$) ?
+    verso: |
+      Les colonnes de $P$ sont les coordonnées des vecteurs de la **nouvelle** base $\mathcal{B}'$ dans l'**ancienne** base $\mathcal{B}$.
+      Relation : $X = P X' \iff X' = P^{-1} X$.
+  - id: fc-al-chg-base
+    type: formule
+    recto: |
+      Quelle est la formule de changement de base pour un endomorphisme $f \in \mathcal{L}(E)$ (et pour $f \in \mathcal{L}(E, F)$) ?
+    verso: |
+      - Endomorphisme : $A' = P^{-1} A P$ (où $P = P_{\mathcal{B} \to \mathcal{B}'}$).
+      - Cas général $f \in \mathcal{L}(E, F)$ : $A' = Q^{-1} A P$ ($P$ au départ, $Q$ à l'arrivée).
+  - id: fc-al-semblables
+    type: definition
+    recto: |
+      Quand dit-on que deux matrices $A, B \in \mathcal{M}_n(\R)$ sont semblables ? Quels invariants partagent-elles ?
+    verso: |
+      $A$ et $B$ sont semblables s'il existe $P \in \operatorname{GL}_n(\R)$ telle que $B = P^{-1} A P$. Elles représentent le même endomorphisme dans deux bases, et ont même rang, même trace et même déterminant.
+  - id: fc-al-im-base
+    type: methode
+    recto: |
+      Comment déterminer $\operatorname{Im}(f)$ à partir d'une base $(e_1, \dots, e_n)$ de $E$ ?
+    verso: |
+      $\operatorname{Im}(f) = \operatorname{Vect}(f(e_1), \dots, f(e_n))$. Pour obtenir une base de $\operatorname{Im}(f)$, on extrait une sous-famille libre de cardinal $\operatorname{rg}(f)$.

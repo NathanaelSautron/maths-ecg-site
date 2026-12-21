@@ -1,0 +1,140 @@
+etapes:
+  - id: noyau-image
+    titre: Applications linéaires, noyau, image et bijectivité
+    intuition: |
+      Une application linéaire $f : E \to F$ est une transformation qui respecte les combinaisons linéaires (par exemple : passer d'un portefeuille à ses payoffs, ou dériver un polynôme). Deux sous-espaces résument son comportement : son **noyau** $\ker(f)$ (ce qu'elle écrase sur $0$, autrement dit la perte d'information) et son **image** $\operatorname{Im}(f)$ (ce qu'elle sait atteindre).
+    exemple: |
+      Soit $D : \R_2[X] \to \R_2[X]$ définie par $D(P) = P'$.
+      - $D$ est linéaire par linéarité de la dérivation.
+      - $\ker(D) = \{P \in \R_2[X] \mid P' = 0\} = \R_0[X] = \operatorname{Vect}(1)$ (les constantes, dimension $1$).
+      - $\operatorname{Im}(D) = \operatorname{Vect}(D(1), D(X), D(X^2)) = \operatorname{Vect}(0, 1, 2X) = \R_1[X]$ (dimension $2$).
+    enonce: |
+      Soient $E$ et $F$ deux $\R$-espaces vectoriels. $f : E \to F$ est **linéaire** ($f \in \mathcal{L}(E, F)$) si :
+      $$\forall (u, v) \in E^2,\ \forall \lambda \in \R,\quad f(\lambda u + v) = \lambda f(u) + f(v).$$
+      (En particulier, $f(0_E) = 0_F$.)
+      - **Noyau** : $\ker(f) = \{x \in E \mid f(x) = 0_F\}$ est un sev de $E$.
+      - **Image** : $\operatorname{Im}(f) = \{f(x) \mid x \in E\}$ est un sev de $F$. Si $(e_1, \dots, e_n)$ engendre $E$, alors $\operatorname{Im}(f) = \operatorname{Vect}(f(e_1), \dots, f(e_n))$.
+      - **Caractérisations** (démontré) :
+        - $f$ est **injective** $\iff \ker(f) = \{0_E\}$.
+        - $f$ est **surjective** $\iff \operatorname{Im}(f) = F$.
+        - Un **isomorphisme** est une application linéaire bijective (son inverse $f^{-1}$ est alors automatiquement linéaire) ; un **endomorphisme** vérifie $F = E$ ($\mathcal{L}(E)$) ; un **automorphisme** est un endomorphisme bijectif ($\operatorname{GL}(E)$).
+    piege: |
+      Écrire « $\ker(f) = 0$ » ou « $\ker(f) = \emptyset$ » pour l'injectivité ! Le noyau est un **ensemble** qui contient toujours $0_E$ : il ne peut jamais être vide. Écrire impérativement $\ker(f) = \{0_E\}$.
+    question:
+      id: q-al-ker
+      type: qcm
+      enonce: |
+        Soit $f \in \mathcal{L}(E, F)$. Quelles affirmations sont toujours vraies ? (plusieurs réponses)
+      choix:
+        - "$f(0_E) = 0_F$"
+        - "$f$ est injective $\\iff \\ker(f) = \\{0_E\\}$"
+        - "Si $f(u) = f(v)$, alors $u - v \\in \\ker(f)$"
+        - "$\\ker(f)$ est un sous-espace vectoriel de $F$"
+      reponses: [0, 1, 2]
+      explication: |
+        Les trois premières sont exactes. En revanche $\ker(f)$ est un sous-espace vectoriel de l'espace de **départ** $E$, et $\operatorname{Im}(f)$ est un sous-espace de l'espace d'**arrivée** $F$.
+
+  - id: theoreme-rang
+    titre: Théorème du rang et caractérisation des isomorphismes
+    intuition: |
+      En dimension finie, la dimension de départ se conserve exactement : ce que $f$ « perd » dans son noyau plus ce qu'elle « garde » dans son image reconstitue toujours $\dim(E)$. C'est le théorème le plus utilisé de toute l'algèbre linéaire en ECG.
+    exemple: |
+      Pour la dérivation $D : \R_2[X] \to \R_2[X]$ : $\dim(\R_2[X]) = 3$, $\dim\ker(D) = 1$ (constantes) et $\operatorname{rg}(D) = \dim\operatorname{Im}(D) = 2$ ($\R_1[X]$). On a bien $1 + 2 = 3$.
+    enonce: |
+      Soient $E$ de **dimension finie** et $f \in \mathcal{L}(E, F)$.
+      - **Rang** : $\operatorname{rg}(f) = \dim\operatorname{Im}(f) = \operatorname{rg}(f(e_1), \dots, f(e_n))$ pour toute base $(e_1, \dots, e_n)$ de $E$.
+      - **Théorème du rang** (démontré via la base incomplète) :
+        $$\dim(E) = \dim\ker(f) + \operatorname{rg}(f).$$
+      - **Corollaire fondamental** (démontré) : si **$\dim(E) = \dim(F) < +\infty$** (en particulier pour tout endomorphisme $f \in \mathcal{L}(E)$), alors :
+        $$f \text{ injective} \iff f \text{ surjective} \iff f \text{ bijective (isomorphisme)}.$$
+      - **Image d'une base** (démontré) : $f$ est un isomorphisme $\iff$ l'image d'une base de $E$ est une base de $F$ (ce qui impose $\dim E = \dim F$).
+    piege: |
+      Appliquer l'équivalence « injectif $\iff$ bijectif » quand $\dim(E) \neq \dim(F)$ ou en dimension **infinie** ! Par exemple dans $\R[X]$ (dimension infinie), $P \mapsto X P$ est injective mais non surjective (le polynôme $1$ n'a pas d'antécédent). Toujours vérifier $\dim(E) = \dim(F) < +\infty$ avant de conclure.
+    viz: application-lineaire
+    question:
+      id: q-al-rang
+      type: numerique
+      enonce: |
+        Soit $f \in \mathcal{L}(\R^5, \R^3)$ une application linéaire **surjective**. Quelle est la dimension de son noyau $\ker(f)$ ?
+      reponse: 2
+      tolerance: 0
+      explication: |
+        $f$ surjective $\implies \operatorname{Im}(f) = \R^3 \implies \operatorname{rg}(f) = 3$. Par le théorème du rang, $\dim\ker(f) = \dim(\R^5) - \operatorname{rg}(f) = 5 - 3 = 2$.
+
+  - id: matrice-al
+    titre: Matrice d'une application linéaire, composition et inversibilité
+    intuition: |
+      Fixer une base $\mathcal{B}$ au départ et une base $\mathcal{C}$ à l'arrivée transforme toute application linéaire abstraite (sur des polynômes, des matrices…) en un simple produit matriciel $Y = AX$. La composition devient alors le produit matriciel, et la bijectivité devient l'inversibilité de $A$.
+    exemple: |
+      Dans la base canonique $\mathcal{B} = (1, X, X^2)$ de $\R_2[X]$, pour $D(P) = P'$ :
+      $D(1) = 0$, $D(X) = 1$, $D(X^2) = 2X$, donc en mettant chaque image en **colonne** :
+      $$\operatorname{Mat}_{\mathcal{B}}(D) = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}.$$
+    enonce: |
+      Soient $E$ de base $\mathcal{B} = (e_1, \dots, e_p)$, $F$ de base $\mathcal{C} = (c_1, \dots, c_n)$ et $f \in \mathcal{L}(E, F)$.
+      - **Matrice $A = \operatorname{Mat}_{\mathcal{B}, \mathcal{C}}(f) \in \mathcal{M}_{n, p}(\R)$** : la $j$-ième **colonne** de $A$ contient les coordonnées de $f(e_j)$ dans $\mathcal{C}$.
+      - **Calcul d'image** (démontré) : si $X = \operatorname{Mat}_{\mathcal{B}}(x)$ et $Y = \operatorname{Mat}_{\mathcal{C}}(f(x))$, alors $Y = A X$.
+      - **Composition** (démontré) : pour $f \in \mathcal{L}(E, F)$ et $g \in \mathcal{L}(F, G)$,
+        $$\operatorname{Mat}_{\mathcal{B}, \mathcal{D}}(g \circ f) = \operatorname{Mat}_{\mathcal{C}, \mathcal{D}}(g) \times \operatorname{Mat}_{\mathcal{B}, \mathcal{C}}(f).$$
+      - **Isomorphisme & rang** (démontré) : $\operatorname{rg}(f) = \operatorname{rg}(A)$. Lorsque $n = p$, $f$ est un isomorphisme $\iff$ $A$ est inversible, et alors $\operatorname{Mat}_{\mathcal{C}, \mathcal{B}}(f^{-1}) = A^{-1}$.
+    piege: |
+      Mettre les coordonnées de $f(e_j)$ en **lignes** au lieu de **colonnes** (ce qui donne la transposée ${}^t A$ !). Retenir : « $f(e_j)$ va en colonne $j$ », et vérifier sur un vecteur de base $A \cdot e_j = \text{colonne } j$ de $A$.
+    question:
+      id: q-al-mat
+      type: numerique
+      enonce: |
+        Soit $f \in \mathcal{L}(\R^2, \R^3)$ telle que $f(1, 0) = (2, -1, 4)$ et $f(0, 1) = (5, 3, 0)$. Quel est le coefficient en ligne $2$, colonne $1$ ($a_{2,1}$) de la matrice de $f$ dans les bases canoniques ?
+      reponse: -1
+      tolerance: 0
+      explication: |
+        La colonne 1 contient $f(1, 0) = (2, -1, 4)^\top$, donc le coefficient en ligne 2, colonne 1 vaut $-1$.
+
+  - id: changement-base
+    titre: Matrices de passage, changement de base et matrices semblables
+    intuition: |
+      Changer de base, c'est changer de point de vue sur le même endomorphisme $f$ (par exemple passer des actifs bruts aux facteurs propres). Les coordonnées et la matrice changent, mais l'endomorphisme et ses invariants (rang, trace, valeurs propres) restent identiques.
+    exemple: |
+      Avec $P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ (passage de la base canonique $\mathcal{B}$ à $\mathcal{B}' = (f_1, f_2)$) :
+      un vecteur de coordonnées $X' = (0{,}5,\ 0{,}2)^\top$ dans $\mathcal{B}'$ a pour coordonnées dans $\mathcal{B}$ : $X = P X' = (0{,}7,\ 0{,}3)^\top$. Et la matrice de $f$ dans $\mathcal{B}'$ vaut $A' = P^{-1} A P$.
+    enonce: |
+      Soit $E$ de dimension $n$, muni de deux bases $\mathcal{B}$ (ancienne) et $\mathcal{B}'$ (nouvelle).
+      - **Matrice de passage** $P = P_{\mathcal{B} \to \mathcal{B}'} = \operatorname{Mat}_{\mathcal{B}', \mathcal{B}}(\operatorname{id}_E)$ : ses **colonnes** sont les coordonnées des vecteurs de la **nouvelle** base $\mathcal{B}'$ dans l'**ancienne** base $\mathcal{B}$. $P$ est inversible et $P_{\mathcal{B}' \to \mathcal{B}} = P^{-1}$.
+      - **Changement de coordonnées** (démontré) : $X = P X'$, donc $X' = P^{-1} X$.
+      - **Changement de base pour un endomorphisme $f \in \mathcal{L}(E)$** (démontré) : si $A = \operatorname{Mat}_{\mathcal{B}}(f)$ et $A' = \operatorname{Mat}_{\mathcal{B}'}(f)$, alors :
+        $$A' = P^{-1} A P \qquad \Longleftrightarrow \qquad A = P A' P^{-1}.$$
+        *(Cas général $f \in \mathcal{L}(E, F)$ avec matrices de passage $P$ au départ et $Q$ à l'arrivée : $A' = Q^{-1} A P$.)*
+      - **Matrices semblables** : $A$ et $B$ sont semblables s'il existe $P \in \operatorname{GL}_n(\R)$ telle que $B = P^{-1} A P$ (elles représentent le même endomorphisme dans deux bases). Deux matrices semblables ont même rang, même trace, même déterminant et mêmes puissances conjuguées : $A^k = P B^k P^{-1}$.
+    piege: |
+      Inverser $P$ et $P^{-1}$ dans $A' = P^{-1} A P$ ! Moyen mnémotechnique infaillible : on écrit $Y' = P^{-1} Y = P^{-1} A X = P^{-1} A (P X') = (P^{-1} A P) X'$. Retrouver la formule en une ligne évite toute faute de signe ou d'inversion.
+    question:
+      id: q-al-chgbase
+      type: qcm
+      enonce: |
+        Soient $A, B \in \mathcal{M}_n(\R)$ semblables ($B = P^{-1} A P$ avec $P \in \operatorname{GL}_n(\R)$). Quelles relations sont toujours vraies ? (plusieurs réponses)
+      choix:
+        - "$A = P B P^{-1}$"
+        - "$B^k = P^{-1} A^k P$ pour tout $k \\in \\N$"
+        - "$\\operatorname{rg}(A) = \\operatorname{rg}(B)$"
+        - "$A$ et $B$ ont toujours les mêmes coefficients diagonaux"
+      reponses: [0, 1, 2]
+      explication: |
+        $B = P^{-1} A P \iff A = P B P^{-1}$, et par récurrence $B^k = P^{-1} A^k P$. Deux matrices semblables représentent le même endomorphisme donc ont même rang (et même trace), mais pas les mêmes coefficients diagonaux individuels.
+
+methodes:
+  - id: m-al-noyau-image
+    si: "tu dois déterminer $\\ker(f)$ et $\\operatorname{Im}(f)$ d'une application linéaire en dimension finie"
+    alors: |
+      1. Pour $\ker(f)$, résoudre le système homogène $f(x) = 0_F$ (ou $AX = 0$) et exprimer les solutions sous forme $\operatorname{Vect}(\dots)$ en vérifiant la liberté.
+      2. En déduire $\operatorname{rg}(f) = \dim(E) - \dim\ker(f)$ par le théorème du rang.
+      3. Extraire exactement $\operatorname{rg}(f)$ vecteurs libres parmi $(f(e_1), \dots, f(e_n))$ pour obtenir une base de $\operatorname{Im}(f)$.
+  - id: m-al-bijectif
+    si: "tu dois montrer qu'un endomorphisme $f \\in \\mathcal{L}(E)$ (ou $f \\in \\mathcal{L}(E, F)$ avec $\\dim E = \\dim F < +\\infty$) est bijectif"
+    alors: |
+      Ne calcule pas l'inverse ! Montre seulement que $\ker(f) = \{0_E\}$ (injectivité), puis invoque l'égalité des dimensions finies pour conclure directement que $f$ est bijective.
+  - id: m-al-puissances
+    si: "on te donne $B = P^{-1} A P$ avec $B$ diagonale (ou triangulaire simple) et on demande $A^n$"
+    alors: |
+      Écrire $A = P B P^{-1}$, prouver par récurrence que $\forall n \in \N,\ A^n = P B^n P^{-1}$, calculer $B^n$ immédiatement, puis effectuer les deux produits matriciels (et vérifier pour $n = 0$ et $n = 1$ !).
+  - id: m-al-verifier-passage
+    si: "tu hésites sur le sens de $P$ et $P^{-1}$ dans un changement de base"
+    alors: |
+      Partir toujours de $X = P X'$ (car $P$ exprime les nouveaux vecteurs dans l'ancienne base), puis substituer dans $Y = A X$ : $P Y' = A P X' \implies Y' = P^{-1} A P X'$.

@@ -7,9 +7,9 @@ Dernière mise à jour : 20 décembre 2026 — Étape B livrée et déployée su
 |---|---|
 | Étape A. Audit BO 2021 Annexe 2 et carte détaillée (10 modules, 50 chapitres) | ✅ validé (`docs/cadrage-programme.md`) |
 | Étape B. Suppression complète du calendrier, Accueil libre, Programme (50 sommaires), Formulaire général, 5 fiches de synthèse | ✅ livré, testé et déployé |
-| Étape C. Rédaction des chapitres (un commit par chapitre) | 🔄 8 / 50 rédigés et vérifiés |
+| Étape C. Rédaction des chapitres (un commit par chapitre) | 🔄 9 / 50 rédigés et vérifiés |
 
-## Chapitres rédigés (8 / 50) + Diagnostic
+## Chapitres rédigés (9 / 50) + Diagnostic
 | Contenu | Code | Rédigé | Vérifié (`verificateur-maths`) | Code exécuté | Notes |
 |---|---|---|---|---|---|
 | diagnostic initial (25 questions) | — | ✅ | ✅ 25/25 (SymPy, Python 3, SQLite3) | ✅ | 7 blocs, conseille seulement les notions à revoir |
@@ -19,9 +19,10 @@ Dernière mise à jour : 20 décembre 2026 — Étape B livrée et déployée su
 | `matrices` | 0.6 | ✅ | ✅ 63/63 + synthèse SymPy | ✅ CPython | Module 0 · viz `replication-matrice` + fiche synthèse |
 | `va-discretes` | 0.8 | ✅ | ✅ 55/56 puis 12/12 + synthèse SymPy | ✅ CPython + Pyodide | Module 0 · viz `lois-discretes` + `pertes-credit` + fiche synthèse |
 | `espaces-vectoriels` | 1.1 | ✅ | ✅ 38/38 (0 écart) | ✅ CPython (3 blocs) | Module 1 · viz `base-plan` + fiche synthèse |
+| `applications-lineaires` | 1.2 | ✅ | ✅ 36/36 (0 écart) | ✅ CPython (3 blocs) | Module 1 · viz `application-lineaire` + fiche synthèse |
 | `info-python` | 9.1 | ✅ | ✅ 76/76 (0 écart) | ✅ CPython (4 blocs) | Module 9 · viz `courbe-rendements` + fiche synthèse |
 | `info-numpy` | 9.3 | ✅ | ✅ 45/45 (0 écart) | ✅ CPython (4 blocs) | Module 9 · viz `lignes-niveau` + fiche synthèse |
-| 42 autres chapitres | — | À venir | — | — | Sommaires détaillés visibles sur `#/programme` |
+| 41 autres chapitres | — | À venir | — | — | Sommaires détaillés visibles sur `#/programme` |
 
 ## Ce qui marche (exécuté le 20/12/2026)
 - `npm run check` : 5 chapitres + 5 fiches de synthèse + carte 50 chapitres/10 modules + diagnostic validés (Zod + KaTeX), 14 blocs Python exécutés/compilés (CPython), types TypeScript, tests unitaires (y compris import d'une ancienne sauvegarde JSON v1 sous `mecg_progress_v1`), build Pages, build fichier unique, `check:source` (0 fichier suivi dans `source/`, 65 766 suites de 12 mots contrôlées).
