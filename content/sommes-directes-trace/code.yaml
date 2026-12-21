@@ -1,0 +1,121 @@
+code:
+  - id: py-sd-projecteur
+    langage: python
+    titre: Vérifier un projecteur (P^2 = P, tr(P) = rg(P)) et décomposer un rendement
+    consigne: |
+      Complète `est_projecteur(P)` qui teste `P @ P == P` (à $10^{-12}$ près) et renvoie `(ok, rang, trace)`.
+      Le script décompose ensuite le rendement $R = (0{,}08,\ 0{,}02)^\top$ via $P_F = \frac{1}{2}\begin{pmatrix}1&1\\1&1\end{pmatrix}$.
+    code: |
+      import numpy as np
+
+      def est_projecteur(P):
+          # À COMPLÉTER : tester np.allclose(P @ P, P, atol=1e-12), calculer rang et trace
+          ok = False
+          rang = 0
+          trace = 0.0
+          return ok, rang, trace
+
+      PF = 0.5 * np.array([[1.0, 1.0], [1.0, 1.0]])
+      ok, rg, tr = est_projecteur(PF)
+      R = np.array([0.08, 0.02])
+      R_marche = PF @ R
+      R_neutre = R - R_marche
+      print(f"Projecteur : {ok}, rg = {rg}, tr = {tr}")
+      print("Composante marché :", R_marche, "| Neutre :", R_neutre)
+    solution: |
+      import numpy as np
+
+      def est_projecteur(P):
+          ok = bool(np.allclose(P @ P, P, atol=1e-12))
+          rang = int(np.linalg.matrix_rank(P))
+          trace = float(np.trace(P))
+          return ok, rang, trace
+
+      PF = 0.5 * np.array([[1.0, 1.0], [1.0, 1.0]])
+      ok, rg, tr = est_projecteur(PF)
+      R = np.array([0.08, 0.02])
+      R_marche = PF @ R
+      R_neutre = R - R_marche
+      print(f"Projecteur : {ok}, rg = {rg}, tr = {tr}")
+      print("Composante marché :", R_marche, "| Neutre :", R_neutre)
+    test: |
+      assert ok is True and rg == 1 and abs(tr - 1.0) < 1e-12
+      assert np.allclose(R_marche, np.array([0.05, 0.05]), atol=1e-12)
+      assert np.allclose(R_neutre, np.array([0.03, -0.03]), atol=1e-12)
+      ok2, _, _ = est_projecteur(np.array([[2.0, 0.0], [0.0, 1.0]]))
+      assert ok2 is False
+
+  - id: py-sd-sym-antisym
+    langage: python
+    titre: Décomposition M = M_s + M_a (somme directe S_n ⊕ A_n)
+    consigne: |
+      Complète `decomposer_sym_antisym(M)` qui renvoie le couple `(Ms, Ma)` où $M_s = \frac{1}{2}(M + M^\top) \in \mathcal{S}_n(\R)$ et $M_a = \frac{1}{2}(M - M^\top) \in \mathcal{A}_n(\R)$.
+    code: |
+      import numpy as np
+
+      def decomposer_sym_antisym(M):
+          # À COMPLÉTER : calculer Ms et Ma
+          Ms = np.zeros_like(M)
+          Ma = np.zeros_like(M)
+          return Ms, Ma
+
+      M = np.array([[1.0, 4.0, -2.0], [0.0, 3.0, 6.0], [2.0, -2.0, 5.0]])
+      Ms, Ma = decomposer_sym_antisym(M)
+      print("Ms =\n", Ms)
+      print("Ma =\n", Ma)
+    solution: |
+      import numpy as np
+
+      def decomposer_sym_antisym(M):
+          Ms = 0.5 * (M + M.T)
+          Ma = 0.5 * (M - M.T)
+          return Ms, Ma
+
+      M = np.array([[1.0, 4.0, -2.0], [0.0, 3.0, 6.0], [2.0, -2.0, 5.0]])
+      Ms, Ma = decomposer_sym_antisym(M)
+      print("Ms =\n", Ms)
+      print("Ma =\n", Ma)
+    test: |
+      assert np.allclose(Ms + Ma, M, atol=1e-12), "Ms + Ma doit égaler M"
+      assert np.allclose(Ms.T, Ms, atol=1e-12), "Ms doit être symétrique"
+      assert np.allclose(Ma.T, -Ma, atol=1e-12), "Ma doit être antisymétrique"
+
+  - id: py-sd-trace-hyperplan
+    langage: python
+    titre: Invariance de la trace et décomposition dans H ⊕ Vect(I_n)
+    consigne: |
+      Complète `partie_trace_nulle(M)` qui projette $M \in \mathcal{M}_n(\R)$ sur l'hyperplan $\mathcal{H} = \ker(\operatorname{tr})$ parallèlement à $\operatorname{Vect}(I_n)$ :
+      $$M_0 = M - \frac{\operatorname{tr}(M)}{n} I_n.$$
+      Le script vérifie aussi $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ et $\operatorname{tr}(P^{-1}AP) = \operatorname{tr}(A)$.
+    code: |
+      import numpy as np
+
+      def partie_trace_nulle(M):
+          # À COMPLÉTER : renvoyer M - (tr(M) / n) * I_n
+          return np.zeros_like(M)
+
+      A = np.array([[2.0, 1.0, 3.0], [0.0, 5.0, -1.0], [4.0, 2.0, 2.0]])
+      B = np.array([[1.0, -1.0, 0.0], [2.0, 3.0, 1.0], [0.0, 1.0, 4.0]])
+      P = np.array([[1.0, 1.0, 0.0], [0.0, 1.0, 1.0], [1.0, 0.0, 2.0]])
+      A0 = partie_trace_nulle(A)
+      print("tr(A)  :", np.trace(A), "| tr(A0) :", round(float(np.trace(A0)), 12))
+      print("tr(AB) :", np.trace(A @ B), "| tr(BA) :", np.trace(B @ A))
+    solution: |
+      import numpy as np
+
+      def partie_trace_nulle(M):
+          n = M.shape[0]
+          return M - (np.trace(M) / n) * np.eye(n)
+
+      A = np.array([[2.0, 1.0, 3.0], [0.0, 5.0, -1.0], [4.0, 2.0, 2.0]])
+      B = np.array([[1.0, -1.0, 0.0], [2.0, 3.0, 1.0], [0.0, 1.0, 4.0]])
+      P = np.array([[1.0, 1.0, 0.0], [0.0, 1.0, 1.0], [1.0, 0.0, 2.0]])
+      A0 = partie_trace_nulle(A)
+      print("tr(A)  :", np.trace(A), "| tr(A0) :", round(float(np.trace(A0)), 12))
+      print("tr(AB) :", np.trace(A @ B), "| tr(BA) :", np.trace(B @ A))
+    test: |
+      assert abs(np.trace(A0)) < 1e-12, "A0 doit être de trace nulle"
+      assert np.allclose(A0 + (np.trace(A) / 3.0) * np.eye(3), A, atol=1e-12)
+      assert abs(np.trace(A @ B) - np.trace(B @ A)) < 1e-12
+      A_sim = np.linalg.solve(P, A @ P)
+      assert abs(np.trace(A_sim) - np.trace(A)) < 1e-12

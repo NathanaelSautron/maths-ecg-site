@@ -1,0 +1,24 @@
+resume: |
+  Sommes directes, formule de Grassmann, projecteurs, symétries, hyperplans, sous-espaces stables et trace (invariance par similitude).
+sections:
+  - titre: Sommes directes et formule de Grassmann
+    statut: demontre
+    contenu: |
+      - **Grassmann** (dim. finie) : $\dim(F + G) = \dim(F) + \dim(G) - \dim(F \cap G)$.
+      - $E = F \oplus G \iff F \cap G = \{0_E\} \text{ et } F + G = E \iff$ (dim. finie) $F \cap G = \{0_E\}$ et $\dim F + \dim G = \dim E$.
+      - Pour $p \geqslant 3$ sev, $\bigoplus_{i=1}^p F_i \iff \left(\sum x_i = 0 \implies \forall i,\ x_i = 0\right) \iff$ (dim. finie) $\dim(\sum F_i) = \sum \dim F_i$.
+  - titre: Projecteurs et symétries
+    statut: demontre
+    contenu: |
+      - **Projecteur** : $p^2 = p \implies E = \operatorname{Im}(p) \oplus \ker(p)$, $\operatorname{Im}(p) = \ker(p - \operatorname{id}_E)$, $\operatorname{tr}(p) = \operatorname{rg}(p)$, matrice adaptée $\operatorname{diag}(I_r, 0)$.
+      - **Symétrie** : $s^2 = \operatorname{id}_E \iff p = \frac{1}{2}(s + \operatorname{id}_E)$ projecteur ; $E = \ker(s - \operatorname{id}_E) \oplus \ker(s + \operatorname{id}_E)$.
+  - titre: Hyperplans et sous-espaces stables
+    statut: demontre
+    contenu: |
+      - **Hyperplan** (dim $n$) : sev de dimension $n - 1 \iff H = \ker(\varphi)$ ($\varphi \in E^* \setminus \{0\}$). Pour tout $u \notin H$, $E = H \oplus \operatorname{Vect}(u)$.
+      - **Stabilité** : $f(F) \subset F \implies$ matrice triangulaire par blocs dans une base adaptée à $E = F \oplus G$ (diagonale par blocs si $G$ est aussi stable).
+  - titre: Trace
+    statut: demontre
+    contenu: |
+      - Linéaire sur $\mathcal{M}_n(\R)$, $\operatorname{tr}({}^t A) = \operatorname{tr}(A)$, $\operatorname{tr}(AB) = \operatorname{tr}(BA)$, **invariance par similitude** $\operatorname{tr}(P^{-1} A P) = \operatorname{tr}(A)$.
+      - Conséquence : $\operatorname{tr}(AB - BA) = 0$, donc $AB - BA = I_n$ n'a aucune solution dans $\mathcal{M}_n(\R)$ ($n \geqslant 1$).

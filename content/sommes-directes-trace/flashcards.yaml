@@ -1,0 +1,50 @@
+flashcards:
+  - id: fc-sd-grassmann
+    type: formule
+    recto: |
+      Énoncer la formule de Grassmann pour deux sous-espaces $F, G$ en dimension finie.
+    verso: |
+      $$\dim(F + G) = \dim(F) + \dim(G) - \dim(F \cap G).$$
+  - id: fc-sd-p-sev
+    type: hypotheses
+    recto: |
+      Pour $p \geqslant 3$ sous-espaces $F_1, \dots, F_p$, suffit-il que $F_i \cap F_j = \{0_E\}$ pour tous $i \neq j$ pour que la somme soit directe ?
+    verso: |
+      **Non !** Contre-exemple : trois droites distinctes dans $\R^2$. Il faut montrer que $x_1 + \dots + x_p = 0$ ($x_i \in F_i$) implique $x_1 = \dots = x_p = 0$ (ou en dimension finie : $\dim(\sum F_i) = \sum \dim F_i$).
+  - id: fc-sd-proj-caract
+    type: definition
+    recto: |
+      Comment caractériser un projecteur $p \in \mathcal{L}(E)$ et quels sont ses deux sous-espaces supplémentaires ?
+    verso: |
+      $p$ est un projecteur $\iff p^2 = p$. Alors $E = \operatorname{Im}(p) \oplus \ker(p)$, avec $\operatorname{Im}(p) = \ker(p - \operatorname{id}_E)$, et $p$ est le projecteur sur $\operatorname{Im}(p)$ parallèlement à $\ker(p)$.
+  - id: fc-sd-symetrie
+    type: formule
+    recto: |
+      Comment caractériser une symétrie $s \in \mathcal{L}(E)$ et quel est son lien avec un projecteur $p$ ?
+    verso: |
+      $s$ est une symétrie $\iff s^2 = \operatorname{id}_E$. Elle est liée au projecteur $p = \frac{1}{2}(s + \operatorname{id}_E)$ par $s = 2p - \operatorname{id}_E$, et $E = \ker(s - \operatorname{id}_E) \oplus \ker(s + \operatorname{id}_E)$.
+  - id: fc-sd-hyperplan
+    type: definition
+    recto: |
+      Qu'est-ce qu'un hyperplan $H$ d'un espace $E$ de dimension finie $n \geqslant 1$, et comment lui trouver un supplémentaire ?
+    verso: |
+      $H$ est un sev de dimension $n - 1$, ou de façon équivalente le noyau $H = \ker(\varphi)$ d'une forme linéaire non nulle $\varphi \in E^*$. Pour tout vecteur $u \notin H$, $E = H \oplus \operatorname{Vect}(u)$.
+  - id: fc-sd-trace-prod
+    type: formule
+    recto: |
+      Quelles sont les deux propriétés clés de la trace vis-à-vis du produit et de la similitude ?
+    verso: |
+      - $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ (pour $A \in \mathcal{M}_{n,p}(\R)$, $B \in \mathcal{M}_{p,n}(\R)$).
+      - $\operatorname{tr}(P^{-1} A P) = \operatorname{tr}(A)$ (invariance par similitude).
+  - id: fc-sd-trace-proj
+    type: formule
+    recto: |
+      Pour un projecteur $p$ en dimension finie ($p^2 = p$), que vaut $\operatorname{tr}(p)$ ?
+    verso: |
+      $$\operatorname{tr}(p) = \operatorname{rg}(p) = \dim\operatorname{Im}(p).$$
+  - id: fc-sd-stable
+    type: definition
+    recto: |
+      Si $E = F \oplus G$ et si $F$ est stable par $f \in \mathcal{L}(E)$ ($f(F) \subset F$), quelle est la forme de la matrice de $f$ dans une base adaptée ?
+    verso: |
+      Une matrice **triangulaire par blocs** $\begin{pmatrix} A & B \\ 0 & C \end{pmatrix}$ (et **diagonale par blocs** $\begin{pmatrix} A & 0 \\ 0 & C \end{pmatrix}$ si $G$ est aussi stable par $f$).

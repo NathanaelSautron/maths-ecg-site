@@ -1,0 +1,132 @@
+entree:
+  - id: e-sd-grass
+    type: numerique
+    enonce: |
+      Dans $\R^4$, deux sous-espaces $F$ et $G$ vérifient $\dim F = 2$, $\dim G = 3$ et $\dim(F + G) = 4$. Que vaut $\dim(F \cap G)$ ?
+    reponse: 1
+    tolerance: 0
+    explication: |
+      Par Grassmann : $\dim(F \cap G) = 2 + 3 - 4 = 1$.
+  - id: e-sd-proj-def
+    type: vraifaux
+    enonce: |
+      Un endomorphisme $p \in \mathcal{L}(E)$ est un projecteur si et seulement si $p^2 = p$.
+    reponse: true
+    explication: |
+      Vrai : $p \circ p = p$ caractérise exactement les projecteurs.
+  - id: e-sd-trace-id
+    type: numerique
+    enonce: |
+      Que vaut la trace de la matrice $3 I_4$ ?
+    reponse: 12
+    tolerance: 0
+    explication: |
+      $\operatorname{tr}(3 I_4) = 3 \times \operatorname{tr}(I_4) = 3 \times 4 = 12$.
+  - id: e-sd-hyperplan-dim
+    type: numerique
+    enonce: |
+      Quelle est la dimension d'un hyperplan dans $\R^6$ ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      Un hyperplan de $E$ (dim $n$) est de dimension $n - 1 = 6 - 1 = 5$.
+  - id: e-sd-trace-prod
+    type: vraifaux
+    enonce: |
+      Pour toutes matrices $A, B \in \mathcal{M}_n(\R)$, on a $\operatorname{tr}(AB) = \operatorname{tr}(A)\operatorname{tr}(B)$.
+    reponse: false
+    explication: |
+      Faux : la trace n'est pas multiplicative (ex. $\operatorname{tr}(I_2^2) = 2 \neq 2 \times 2 = 4$). En revanche $\operatorname{tr}(AB) = \operatorname{tr}(BA)$.
+
+sortie:
+  - id: s-sd-grass-2
+    etape: sommes-directes
+    type: numerique
+    enonce: |
+      Dans $\R^6$, deux sous-espaces $F$ et $G$ de dimensions $4$ et $3$ vérifient $\dim(F \cap G) = 2$. Que vaut $\dim(F + G)$ ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      $\dim(F + G) = \dim F + \dim G - \dim(F \cap G) = 4 + 3 - 2 = 5$.
+  - id: s-sd-3-sev
+    etape: sommes-directes
+    type: vraifaux
+    enonce: |
+      Dans $\R^2$, trois droites vectorielles distinctes $D_1, D_2, D_3$ sont en somme directe car $D_i \cap D_j = \{0\}$ pour tous $i \neq j$.
+    reponse: false
+    explication: |
+      Faux : $\dim D_1 + \dim D_2 + \dim D_3 = 3 > \dim(\R^2) = 2$, donc la somme ne peut pas être directe.
+  - id: s-sd-supp
+    etape: sommes-directes
+    type: qcm
+    enonce: |
+      Soient $F$ et $G$ deux sev d'un espace $E$ de dimension finie $n$. Quelles conditions assurent que $E = F \oplus G$ ? (plusieurs réponses)
+    choix:
+      - "$F \\cap G = \\{0_E\\}$ et $\\dim F + \\dim G = n$"
+      - "$F + G = E$ et $\\dim F + \\dim G = n$"
+      - "$\\dim F + \\dim G = n$"
+      - "$F \\cap G = \\{0_E\\}$ et $F + G = E$"
+    reponses: [0, 1, 3]
+    explication: |
+      $\dim F + \dim G = n$ seule ne suffit pas (ex. deux fois le même plan dans $\R^4$). Les trois autres conditions sont équivalentes à $E = F \oplus G$.
+  - id: s-sd-proj-mat
+    etape: projecteurs-symetries
+    type: numerique
+    enonce: |
+      Soit $P \in \mathcal{M}_5(\R)$ une matrice de projecteur ($P^2 = P$) de rang $3$. Que vaut $\operatorname{tr}(I_5 - P)$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      $I_5 - P$ est le projecteur complémentaire, de rang $5 - 3 = 2$, ou par linéarité : $\operatorname{tr}(I_5 - P) = \operatorname{tr}(I_5) - \operatorname{tr}(P) = 5 - 3 = 2$.
+  - id: s-sd-sym
+    etape: projecteurs-symetries
+    type: vraifaux
+    enonce: |
+      Si $s \in \mathcal{L}(E)$ est une symétrie ($s^2 = \operatorname{id}_E$), alors $s$ est bijective et $s^{-1} = s$.
+    reponse: true
+    explication: |
+      Vrai : $s \circ s = \operatorname{id}_E$ prouve directement que $s$ est inversible d'inverse $s$.
+  - id: s-sd-hyper-poly
+    etape: hyperplans-stables
+    type: numerique
+    enonce: |
+      Quelle est la dimension de l'hyperplan $H = \{P \in \R_5[X] \mid P(1) = 0\}$ ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      $\dim(\R_5[X]) = 6$ et $P \mapsto P(1)$ est une forme linéaire non nulle, donc $\dim(H) = 6 - 1 = 5$.
+  - id: s-sd-stable-qcm
+    etape: hyperplans-stables
+    type: vraifaux
+    enonce: |
+      Si un sous-espace $F$ est stable par $f \in \mathcal{L}(E)$, alors $f(x) = x$ pour tout $x \in F$.
+    reponse: false
+    explication: |
+      Faux : stable signifie $f(F) \subset F$, pas $f|_F = \operatorname{id}_F$. Par exemple $f(x) = 2x$ laisse toute droite stable sans fixer aucun vecteur non nul.
+  - id: s-sd-trace-comm
+    etape: trace
+    type: numerique
+    enonce: |
+      Pour deux matrices quelconques $A, B \in \mathcal{M}_4(\R)$, que vaut $\operatorname{tr}(AB - BA + 2 I_4)$ ?
+    reponse: 8
+    tolerance: 0
+    explication: |
+      $\operatorname{tr}(AB - BA + 2 I_4) = \operatorname{tr}(AB) - \operatorname{tr}(BA) + 2\operatorname{tr}(I_4) = 0 + 2 \times 4 = 8$.
+  - id: s-sd-trace-sim
+    etape: trace
+    type: numerique
+    enonce: |
+      Soit $A = \begin{pmatrix} 3 & 7 \\ -2 & 5 \end{pmatrix}$ et $P \in \operatorname{GL}_2(\R)$ une matrice inversible quelconque. Que vaut $\operatorname{tr}(P^{-1} A P)$ ?
+    reponse: 8
+    tolerance: 0
+    explication: |
+      La trace est invariante par similitude : $\operatorname{tr}(P^{-1} A P) = \operatorname{tr}(A) = 3 + 5 = 8$.
+  - id: s-sd-trace-transp
+    etape: trace
+    type: numerique
+    enonce: |
+      Soit $s : \mathcal{M}_3(\R) \to \mathcal{M}_3(\R)$ l'endomorphisme de transposition $M \mapsto {}^t M$. Quelle est la trace $\operatorname{tr}(s)$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      $s$ est la symétrie par rapport à $\mathcal{S}_3(\R)$ ($\dim = 6$) parallèlement à $\mathcal{A}_3(\R)$ ($\dim = 3$), donc dans une base adaptée sa matrice a six $1$ et trois $-1$ sur la diagonale : $\operatorname{tr}(s) = 6 - 3 = 3$ (en général $\operatorname{tr}(s) = n$).

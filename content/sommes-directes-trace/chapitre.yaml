@@ -1,0 +1,43 @@
+id: sommes-directes-trace
+titre: Sommes directes, projecteurs, hyperplans et trace
+prerequis: [applications-lineaires]
+programme:
+  annee: 2
+  semestres: [3]
+  rubriques:
+    - Somme de sous-espaces, somme directe, supplémentaires et formule de Grassmann
+    - Projecteurs (p^2 = p), symétries et hyperplans
+    - Sous-espaces stables et matrices par blocs
+    - Trace d'une matrice et d'un endomorphisme, invariance par similitude
+manuel:
+  - source: manuel-2
+    chapitre: Chapitres 1 et 2
+    pages: 1-70
+    note: Sommes directes, projecteurs et trace
+objectif:
+  savoirFaire:
+    - "Montrer que deux ou $p$ sous-espaces sont en somme directe et appliquer la formule de Grassmann ($\\dim(F + G) = \\dim F + \\dim G - \\dim(F \\cap G)$)."
+    - "Reconnaître un projecteur ($p^2 = p$), déterminer ses éléments caractéristiques ($\\operatorname{Im}(p)$ et $\\ker(p)$) et écrire sa matrice dans une base adaptée."
+    - "Identifier un hyperplan (noyau d'une forme linéaire non nulle, de dimension $n - 1$) et exploiter la stabilité d'un sous-espace pour écrire une matrice par blocs."
+    - "Utiliser la trace ($\\operatorname{tr}(AB) = \\operatorname{tr}(BA)$, invariance par similitude et $\\operatorname{tr}(p) = \\operatorname{rg}(p)$ pour un projecteur)."
+finance:
+  titre: Décomposer un portefeuille en composante marché et composante neutre (projecteur)
+  probleme: |
+    Sur un univers de deux actions, on observe le vecteur de rendements $R = (8\,\%,\ 2\,\%)^\top \in \R^2$. On souhaite décomposer $R$ de manière unique comme somme :
+    - d'une composante **systématique** (commune aux deux titres), appartenant à la droite $F = \operatorname{Vect}((1, 1)^\top)$ ;
+    - d'une composante **neutre au marché** (*long-short*), appartenant à l'hyperplan $G = \{(x, y) \in \R^2 \mid x + y = 0\} = \operatorname{Vect}((1, -1)^\top)$.
+
+    Montrer que $\R^2 = F \oplus G$, déterminer la matrice $P_F$ du projecteur $p$ sur $F$ parallèlement à $G$, vérifier $P_F^2 = P_F$ et $\operatorname{tr}(P_F) = \operatorname{rg}(P_F)$, puis calculer les deux composantes de $R$.
+  resolution: |
+    - **Somme directe** : $\dim F = 1$ et $\dim G = 1$. Si $(x, y) \in F \cap G$, alors $x = y$ et $x + y = 0$, d'où $x = y = 0$. Ainsi $F \cap G = \{0_{\R^2}\}$ et $\dim F + \dim G = 2 = \dim(\R^2)$, donc **$\R^2 = F \oplus G$**.
+    - **Expression du projecteur $p$** : pour tout $(x, y) \in \R^2$, on cherche $a(1, 1) + b(1, -1) = (x, y)$, ce qui donne $a = \frac{x + y}{2}$ et $b = \frac{x - y}{2}$.
+      Donc $p(x, y) = \left(\frac{x + y}{2},\ \frac{x + y}{2}\right)$, de matrice :
+      $$P_F = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}.$$
+    - **Propriétés** : $P_F^2 = \frac{1}{4}\begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix} = P_F$ (idempotence), $\operatorname{rg}(P_F) = 1$ et $\operatorname{tr}(P_F) = \frac{1}{2} + \frac{1}{2} = 1 = \operatorname{rg}(P_F)$.
+    - **Décomposition de $R = (8\,\%,\ 2\,\%)^\top$** :
+      $$p(R) = \begin{pmatrix} 5\,\% \\ 5\,\% \end{pmatrix} \in F \quad (\text{rendement moyen marché}), \qquad R - p(R) = \begin{pmatrix} +3\,\% \\ -3\,\% \end{pmatrix} \in G \quad (\text{écart relatif}).$$
+      En gestion *market-neutral*, le gérant annule sa composante dans $F$ pour ne conserver que le résidu dans $G$.
+visualisations:
+  - id: projecteur-plan
+    titre: Décomposition en somme directe et projecteur dans R^2
+    description: "Fais varier les directions de $F = \\operatorname{Im}(p)$ et $G = \\ker(p)$ : observe la décomposition unique $x = p(x) + (x - p(x))$ dès que $F$ et $G$ sont supplémentaires."

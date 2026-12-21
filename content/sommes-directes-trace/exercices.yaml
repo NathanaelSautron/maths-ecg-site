@@ -1,0 +1,131 @@
+exercices:
+  - id: ex-sd-grassmann-r3
+    palier: 1
+    titre: Supplémentaires dans R^3 et formule de Grassmann
+    minutes: 12
+    etapes: [sommes-directes, hyperplans-stables]
+    enonce: |
+      Dans $\R^3$, on considère le plan $H = \{(x, y, z) \in \R^3 \mid x + y + z = 0\}$ et la droite $D = \operatorname{Vect}(u)$ où $u = (1, 1, 1)$.
+      1. Justifier que $H$ est un hyperplan de $\R^3$ et donner sa dimension.
+      2. Montrer que $\R^3 = H \oplus D$.
+      3. Décomposer le vecteur $v = (4, -1, 3)$ en $v = v_H + v_D$ avec $v_H \in H$ et $v_D \in D$.
+    indices:
+      - "$H = \\ker(\\varphi)$ où $\\varphi(x, y, z) = x + y + z$ est une forme linéaire non nulle."
+      - "Comme $u \\notin H$ ($\\varphi(u) = 3 \\neq 0$), $H \\cap D = \\{0\\}$ et $\\dim H + \\dim D = 2 + 1 = 3$."
+      - "Écrire $v = v_H + t(1, 1, 1)$ et appliquer $\\varphi$ : $\\varphi(v) = 0 + 3t \\implies t = \\frac{\\varphi(v)}{3}$."
+    correction: |
+      1. L'application $\varphi : (x, y, z) \mapsto x + y + z$ est une forme linéaire non nulle sur $\R^3$ (car $\varphi(1, 0, 0) = 1 \neq 0$). Son noyau $H = \ker(\varphi)$ est donc un hyperplan de $\R^3$, de dimension $\dim(H) = 3 - 1 = 2$.
+      2. On a $\varphi(u) = 1 + 1 + 1 = 3 \neq 0$, donc $u \notin H$. Si $w = t u \in H \cap D$, alors $0 = \varphi(t u) = 3t \implies t = 0 \implies w = 0$. Ainsi $H \cap D = \{0_{\R^3}\}$ et $\dim H + \dim D = 2 + 1 = 3 = \dim(\R^3)$ : donc **$\R^3 = H \oplus D$**.
+      3. Pour $v = (4, -1, 3)$, écrivons $v = v_H + t u$ avec $v_H \in H$ et $t \in \R$. En appliquant $\varphi$ :
+         $$\varphi(v) = 4 - 1 + 3 = 6 = \varphi(v_H) + t \varphi(u) = 0 + 3t \implies t = 2.$$
+         On en déduit $v_D = 2(1, 1, 1) = (2, 2, 2) \in D$ et $v_H = v - v_D = (2, -3, 1) \in H$ (vérification : $2 - 3 + 1 = 0$ et $(2, -3, 1) + (2, 2, 2) = (4, -1, 3)$).
+    bareme:
+      - critere: "$H = \\ker(\\varphi)$ hyperplan de dimension $2$"
+        points: 2
+      - critere: "Preuve complète de $\\R^3 = H \\oplus D$ ($H \\cap D = \\{0\\}$ et somme des dimensions $= 3$)"
+        points: 4
+      - critere: "Décomposition exacte $v_D = (2, 2, 2)$ et $v_H = (2, -3, 1)$ avec vérification"
+        points: 4
+
+  - id: ex-sd-projecteur-r3
+    palier: 2
+    titre: Caractériser un projecteur de R^3 et sa trace
+    minutes: 15
+    etapes: [projecteurs-symetries, trace]
+    enonce: |
+      On considère la matrice :
+      $$A = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 0 & -1 \\ 0 & 0 & 1 \end{pmatrix} \in \mathcal{M}_3(\R)$$
+      et $p \in \mathcal{L}(\R^3)$ l'endomorphisme canoniquement associé.
+      1. Calculer $A^2$ et en déduire que $p$ est un projecteur.
+      2. Sans résoudre de système, donner le rang de $p$ grâce à sa trace.
+      3. Déterminer une base de $\operatorname{Im}(p)$ et une base de $\ker(p)$, puis écrire la matrice de $p$ dans la base adaptée correspondante.
+    indices:
+      - "Calculer $A^2$ : la deuxième colonne de $A$ étant nulle, on retrouve directement $A^2 = A$."
+      - "Comme $p^2 = p$, $\\operatorname{rg}(p) = \\operatorname{tr}(A) = 1 + 0 + 1 = 2$."
+      - "Les colonnes 1 et 3 de $A$, $(1, 1, 0)$ et $(0, -1, 1)$, sont non colinéaires donc forment une base de $\\operatorname{Im}(p)$ ; la colonne 2 étant nulle, $e_2 = (0, 1, 0)$ engendre $\\ker(p)$."
+    correction: |
+      1. **Calcul de $A^2$** :
+         $$A^2 = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 0 & -1 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 & 0 \\ 1 & 0 & -1 \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 0 & -1 \\ 0 & 0 & 1 \end{pmatrix} = A.$$
+         Donc $p^2 = p$ : $p$ est un **projecteur** de $\R^3$ (sur $\operatorname{Im}(p)$ parallèlement à $\ker(p)$).
+      2. **Rang par la trace** : pour tout projecteur, $\operatorname{rg}(p) = \operatorname{tr}(p) = \operatorname{tr}(A) = 1 + 0 + 1 = 2$.
+      3. **Bases de $\operatorname{Im}(p)$ et $\ker(p)$** :
+         - $\operatorname{Im}(p)$ est engendré par les colonnes de $A$ : $v_1 = (1, 1, 0)$, $0$, $v_2 = (0, -1, 1)$. Comme $v_1$ et $v_2$ ne sont pas colinéaires et $\dim\operatorname{Im}(p) = 2$, $(v_1, v_2)$ est une base de $\operatorname{Im}(p)$.
+         - Par le théorème du rang, $\dim\ker(p) = 3 - 2 = 1$. Or $A e_2 = 0$ avec $e_2 = (0, 1, 0) \neq 0$, donc $(e_2)$ est une base de $\ker(p)$.
+         - Dans la base adaptée $\mathcal{B}' = (v_1, v_2, e_2)$ (base car $\R^3 = \operatorname{Im}(p) \oplus \ker(p)$), comme $p(v_1) = v_1$, $p(v_2) = v_2$ et $p(e_2) = 0$, la matrice de $p$ vaut $\operatorname{diag}(1, 1, 0)$.
+    bareme:
+      - critere: "Calcul exact $A^2 = A$ et conclusion $p$ projecteur"
+        points: 3
+      - critere: "$\\operatorname{rg}(p) = \\operatorname{tr}(A) = 2$"
+        points: 2
+      - critere: "Bases exactes de $\\operatorname{Im}(p)$ et $\\ker(p)$ et matrice $\\operatorname{diag}(1, 1, 0)$"
+        points: 5
+
+  - id: ex-sd-sym-antisym-proj
+    palier: 3
+    titre: Analyse-synthèse pour M_n(R) = S_n(R) ⊕ A_n(R)
+    minutes: 20
+    etapes: [sommes-directes, projecteurs-symetries]
+    origine: type concours
+    enonce: |
+      Dans $E = \mathcal{M}_n(\R)$ ($n \geqslant 1$), on note $\mathcal{S}_n(\R)$ le sev des matrices symétriques et $\mathcal{A}_n(\R)$ celui des matrices antisymétriques.
+      1. Par **analyse-synthèse**, démontrer que $\mathcal{M}_n(\R) = \mathcal{S}_n(\R) \oplus \mathcal{A}_n(\R)$ et donner l'expression unique de $M = M_s + M_a$.
+      2. En déduire le projecteur $p$ sur $\mathcal{S}_n(\R)$ parallèlement à $\mathcal{A}_n(\R)$ et la symétrie $s$ par rapport à $\mathcal{S}_n(\R)$ parallèlement à $\mathcal{A}_n(\R)$.
+      3. Quelle est la trace de l'endomorphisme $p$ ? En déduire la trace de $s$ (en fonction de $n$).
+    indices:
+      - "Analyse : si $M = M_s + M_a$, transposer donne ${}^t M = M_s - M_a$ ; additionner puis soustraire."
+      - "On trouve $p(M) = \\frac{1}{2}(M + {}^t M)$ et $s(M) = 2p(M) - M = {}^t M$ (la transposition !)."
+      - "$\\operatorname{tr}(p) = \\operatorname{rg}(p) = \\dim(\\mathcal{S}_n(\\R)) = \\frac{n(n+1)}{2}$, et $\\operatorname{tr}(s) = 2\\operatorname{tr}(p) - \\operatorname{tr}(\\operatorname{id}_E) = n(n+1) - n^2 = n$ !"
+    correction: |
+      1. **Analyse-synthèse** :
+         - *Analyse (unicité)* : soit $M \in \mathcal{M}_n(\R)$. Supposons $M = M_s + M_a$ avec $M_s \in \mathcal{S}_n(\R)$ et $M_a \in \mathcal{A}_n(\R)$. En transposant, ${}^t M = {}^t M_s + {}^t M_a = M_s - M_a$. Par somme et différence :
+           $$M_s = \frac{1}{2}(M + {}^t M), \qquad M_a = \frac{1}{2}(M - {}^t M).$$
+         - *Synthèse (existence)* : en posant $M_s = \frac{1}{2}(M + {}^t M)$ et $M_a = \frac{1}{2}(M - {}^t M)$, on vérifie immédiatement $M_s + M_a = M$, ${}^t M_s = \frac{1}{2}({}^t M + M) = M_s \in \mathcal{S}_n(\R)$ et ${}^t M_a = \frac{1}{2}({}^t M - M) = -M_a \in \mathcal{A}_n(\R)$.
+         - *Conclusion* : tout $M \in \mathcal{M}_n(\R)$ se décompose de façon unique, donc **$\mathcal{M}_n(\R) = \mathcal{S}_n(\R) \oplus \mathcal{A}_n(\R)$**.
+      2. **Projecteur et symétrie** :
+         - Le projecteur sur $\mathcal{S}_n(\R)$ parallèlement à $\mathcal{A}_n(\R)$ est $p(M) = \frac{1}{2}(M + {}^t M)$.
+         - La symétrie associée est $s(M) = 2p(M) - M = {}^t M$ (l'application transposition !).
+      3. **Traces de $p$ et $s$** :
+         - Comme $p$ est un projecteur sur $\mathcal{S}_n(\R)$, $\operatorname{tr}(p) = \operatorname{rg}(p) = \dim(\mathcal{S}_n(\R)) = \frac{n(n+1)}{2}$.
+         - Par linéarité de la trace sur $\mathcal{L}(\mathcal{M}_n(\R))$ (de dimension $n^2$),
+           $$\operatorname{tr}(s) = \operatorname{tr}(2p - \operatorname{id}) = 2\operatorname{tr}(p) - \operatorname{tr}(\operatorname{id}) = n(n+1) - n^2 = n.$$
+    bareme:
+      - critere: "Analyse-synthèse complète et rigoureuse (unicité + existence)"
+        points: 5
+      - critere: "Identification $p(M) = \\frac{1}{2}(M + {}^t M)$ et $s(M) = {}^t M$"
+        points: 3
+      - critere: "$\\operatorname{tr}(p) = \\frac{n(n+1)}{2}$ et $\\operatorname{tr}(s) = n$"
+        points: 4
+
+  - id: ex-sd-commutateur-hyperplan
+    palier: 4
+    titre: Hyperplan des matrices de trace nulle et commutateurs AB - BA
+    minutes: 25
+    etapes: [hyperplans-stables, trace, sommes-directes]
+    origine: type concours
+    enonce: |
+      Dans $E = \mathcal{M}_n(\R)$ ($n \geqslant 1$), on note $\mathcal{H} = \{M \in \mathcal{M}_n(\R) \mid \operatorname{tr}(M) = 0\}$.
+      1. Montrer qu'il n'existe aucun couple $(A, B) \in \mathcal{M}_n(\R)^2$ tel que $AB - BA = I_n$.
+      2. Montrer que $\mathcal{H}$ est un hyperplan de $\mathcal{M}_n(\R)$ et que $\mathcal{M}_n(\R) = \mathcal{H} \oplus \operatorname{Vect}(I_n)$.
+      3. Expliciter le projecteur $q$ sur $\mathcal{H}$ parallèlement à $\operatorname{Vect}(I_n)$ et calculer $\operatorname{tr}(q)$.
+      4. Montrer que pour tout $A \in \mathcal{M}_n(\R)$, l'endomorphisme $\varphi_A : M \mapsto AM - MA$ laisse $\mathcal{H}$ stable et vérifie $\operatorname{Im}(\varphi_A) \subset \mathcal{H}$.
+    indices:
+      - "Question 1 : prendre la trace des deux membres ; $\\operatorname{tr}(AB - BA) = 0$ alors que $\\operatorname{tr}(I_n) = n \\geqslant 1$."
+      - "Question 2 : $\\mathcal{H} = \\ker(\\operatorname{tr})$ et $\\operatorname{tr}(I_n) = n \\neq 0 \\implies I_n \\notin \\mathcal{H}$."
+      - "Question 3 : écrire $M = M_0 + \\lambda I_n$ avec $\\operatorname{tr}(M_0) = 0$, prendre la trace $\\implies \\lambda = \\frac{\\operatorname{tr}(M)}{n}$."
+    correction: |
+      1. **Impossibilité de $AB - BA = I_n$** : si de telles matrices existaient, on aurait par linéarité de la trace et $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ :
+         $$0 = \operatorname{tr}(AB) - \operatorname{tr}(BA) = \operatorname{tr}(AB - BA) = \operatorname{tr}(I_n) = n,$$
+         ce qui contredit $n \geqslant 1$. Donc aucun couple $(A, B)$ ne convient.
+      2. **Hyperplan et supplémentaire** : $\operatorname{tr} : \mathcal{M}_n(\R) \to \R$ est une forme linéaire non nulle (car $\operatorname{tr}(I_n) = n \neq 0$), donc $\mathcal{H} = \ker(\operatorname{tr})$ est un hyperplan de $\mathcal{M}_n(\R)$, de dimension $n^2 - 1$. Comme $I_n \notin \mathcal{H}$, $\mathcal{H} \cap \operatorname{Vect}(I_n) = \{0\}$ et $\dim\mathcal{H} + \dim\operatorname{Vect}(I_n) = (n^2 - 1) + 1 = n^2$, d'où **$\mathcal{M}_n(\R) = \mathcal{H} \oplus \operatorname{Vect}(I_n)$**.
+      3. **Projecteur $q$ et sa trace** : pour $M \in \mathcal{M}_n(\R)$, écrivons $M = M_0 + \lambda I_n$ avec $M_0 \in \mathcal{H}$. En prenant la trace : $\operatorname{tr}(M) = 0 + n\lambda \implies \lambda = \frac{\operatorname{tr}(M)}{n}$.
+         Donc $q(M) = M - \frac{\operatorname{tr}(M)}{n} I_n$. Comme $q$ est le projecteur sur $\mathcal{H}$, $\operatorname{tr}(q) = \operatorname{rg}(q) = \dim(\mathcal{H}) = n^2 - 1$.
+      4. **Stabilité par $\varphi_A$** : pour tout $M \in \mathcal{M}_n(\R)$, $\operatorname{tr}(\varphi_A(M)) = \operatorname{tr}(AM - MA) = \operatorname{tr}(AM) - \operatorname{tr}(MA) = 0$, donc $\varphi_A(M) \in \mathcal{H}$. Ainsi $\operatorname{Im}(\varphi_A) \subset \mathcal{H}$, et en particulier $\varphi_A(\mathcal{H}) \subset \mathcal{H}$ ($\mathcal{H}$ est stable par $\varphi_A$).
+    bareme:
+      - critere: "Preuve par la trace que $AB - BA = I_n$ est impossible"
+        points: 3
+      - critere: "$\\mathcal{H}$ hyperplan ($\\dim = n^2 - 1$) et $\\mathcal{M}_n(\\R) = \\mathcal{H} \\oplus \\operatorname{Vect}(I_n)$"
+        points: 4
+      - critere: "$q(M) = M - \\frac{\\operatorname{tr}(M)}{n} I_n$ et $\\operatorname{tr}(q) = n^2 - 1$"
+        points: 4
+      - critere: "$\\operatorname{Im}(\\varphi_A) \\subset \\mathcal{H}$ et stabilité de $\\mathcal{H}$"
+        points: 3

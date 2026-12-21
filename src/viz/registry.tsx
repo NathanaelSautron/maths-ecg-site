@@ -10,6 +10,7 @@ import { CourbeRendements } from './CourbeRendements';
 import { LignesNiveau } from './LignesNiveau';
 import { BasePlan } from './BasePlan';
 import { ApplicationLineaire } from './ApplicationLineaire';
+import { ProjecteurPlan } from './ProjecteurPlan';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -23,6 +24,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'lignes-niveau': LignesNiveau,
   'base-plan': BasePlan,
   'application-lineaire': ApplicationLineaire,
+  'projecteur-plan': ProjecteurPlan,
 };
 
 export function Viz({ id }: { id: string }) {

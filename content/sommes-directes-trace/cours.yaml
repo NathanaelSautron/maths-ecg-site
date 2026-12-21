@@ -1,0 +1,131 @@
+etapes:
+  - id: sommes-directes
+    titre: Sommes de sous-espaces, sommes directes et formule de Grassmann
+    intuition: |
+      Additionner deux sous-espaces $F$ et $G$ consiste à former toutes les sommes $u + v$ ($u \in F$, $v \in G$). Lorsque cette décomposition est **unique** pour tout vecteur, la somme est **directe** ($F \oplus G$) : il n'y a aucun recouvrement ($F \cap G = \{0_E\}$). C'est l'outil qui permettra au chapitre suivant de décomposer un espace entier en somme directe de sous-espaces propres.
+    exemple: |
+      Dans $\R^3$, soient le plan $F = \{(x, y, z) \mid x + y + z = 0\}$ ($\dim F = 2$) et la droite $G = \operatorname{Vect}((1, 1, 1))$ ($\dim G = 1$).
+      Si $v = (t, t, t) \in F \cap G$, alors $3t = 0 \implies t = 0$, donc $F \cap G = \{0\}$. De plus $\dim F + \dim G = 2 + 1 = 3 = \dim(\R^3)$ : $F$ et $G$ sont **supplémentaires** dans $\R^3$ ($\R^3 = F \oplus G$).
+    enonce: |
+      Soient $F, G$ deux sev d'un $\R$-espace vectoriel $E$.
+      - **Somme** : $F + G = \{u + v \mid u \in F,\ v \in G\}$ est le plus petit sev contenant $F \cup G$.
+      - **Formule de Grassmann** (en dimension finie, démontré via la base incomplète) :
+        $$\dim(F + G) = \dim(F) + \dim(G) - \dim(F \cap G).$$
+      - **Somme directe de $2$ sev** : $F + G$ est directe ($F \oplus G$) $\iff F \cap G = \{0_E\} \iff \dim(F + G) = \dim F + \dim G$ (en dim. finie).
+      - **Supplémentaires** : $E = F \oplus G$ $\iff$ (en dim. finie) $F \cap G = \{0_E\}$ et $\dim F + \dim G = \dim E$ (ou $F + G = E$ et $\dim F + \dim G = \dim E$).
+      - **Somme directe de $p \geqslant 2$ sev** : $F_1 + \dots + F_p$ est directe ($\bigoplus_{i=1}^p F_i$) $\iff$ ($\sum_{i=1}^p x_i = 0$ avec $x_i \in F_i \implies \forall i,\ x_i = 0$) $\iff$ (en dim. finie) $\dim\left(\sum_{i=1}^p F_i\right) = \sum_{i=1}^p \dim F_i$.
+    piege: |
+      Pour $p \geqslant 3$ sous-espaces, vérifier seulement $F_i \cap F_j = \{0_E\}$ deux à deux ne **suffit pas** ! Dans $\R^2$, trois droites distinctes $D_1, D_2, D_3$ vérifient $D_i \cap D_j = \{0\}$ deux à deux, mais $D_1 + D_2 + D_3$ n'est pas directe (la somme des dimensions vaut $3 > 2$).
+    question:
+      id: q-sd-grassmann
+      type: numerique
+      enonce: |
+        Dans $\R^5$, soient deux sous-espaces $F$ et $G$ de dimensions $\dim(F) = 3$ et $\dim(G) = 4$ tels que $F + G = \R^5$. Quelle est la dimension de $F \cap G$ ?
+      reponse: 2
+      tolerance: 0
+      explication: |
+        Par la formule de Grassmann : $\dim(F \cap G) = \dim F + \dim G - \dim(F + G) = 3 + 4 - 5 = 2$.
+
+  - id: projecteurs-symetries
+    titre: Projecteurs et symétries
+    intuition: |
+      Dès que $E = F \oplus G$, tout vecteur $x \in E$ s'écrit de manière unique $x = x_F + x_G$ ($x_F \in F$, $x_G \in G$). L'application qui ne garde que $x_F$ est le **projecteur** $p$ sur $F$ parallèlement à $G$ : appliquer $p$ une deuxième fois ne change plus rien ($p \circ p = p$). L'application qui renvoie $x_F - x_G$ est la **symétrie** $s$ par rapport à $F$ parallèlement à $G$ ($s \circ s = \operatorname{id}_E$).
+    exemple: |
+      Sur $E = \mathcal{M}_n(\R) = \mathcal{S}_n(\R) \oplus \mathcal{A}_n(\R)$, l'application $p(M) = \frac{1}{2}(M + {}^t M)$ vérifie $p(p(M)) = p(M)$ : c'est le projecteur sur $\mathcal{S}_n(\R)$ parallèlement à $\mathcal{A}_n(\R)$. Et $s(M) = {}^t M = 2 p(M) - M$ est la symétrie par rapport à $\mathcal{S}_n(\R)$ parallèlement à $\mathcal{A}_n(\R)$.
+    enonce: |
+      Soit $p \in \mathcal{L}(E)$.
+      - **Caractérisation d'un projecteur** (démontré) : $p$ est un projecteur $\iff p^2 = p$ (où $p^2 = p \circ p$).
+      - **Éléments caractéristiques** (démontré) : si $p^2 = p$, alors :
+        $$E = \operatorname{Im}(p) \oplus \ker(p) \qquad \text{et} \qquad \operatorname{Im}(p) = \ker(p - \operatorname{id}_E) = \{x \in E \mid p(x) = x\}.$$
+        $p$ est le projecteur sur $F = \operatorname{Im}(p)$ parallèlement à $G = \ker(p)$, et $\operatorname{id}_E - p$ est le projecteur sur $G$ parallèlement à $F$.
+      - **Matrice dans une base adaptée** : en concaténant une base de $F$ ($\dim F = r$) et une base de $G$ ($\dim G = n - r$), $\operatorname{Mat}(p) = \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}$.
+      - **Symétrie** : $s \in \mathcal{L}(E)$ est une symétrie $\iff s^2 = \operatorname{id}_E \iff p = \frac{1}{2}(s + \operatorname{id}_E)$ est un projecteur. Alors $E = \ker(s - \operatorname{id}_E) \oplus \ker(s + \operatorname{id}_E)$.
+    piege: |
+      Oublier que $\operatorname{Im}(p) = \ker(p - \operatorname{id}_E)$ n'est vrai que pour un **projecteur** ($p^2 = p$), pas pour un endomorphisme quelconque ! Et si $p^2 = p$, son rang vaut $\dim\operatorname{Im}(p) = \operatorname{tr}(p)$.
+    viz: projecteur-plan
+    question:
+      id: q-sd-proj
+      type: qcm
+      enonce: |
+        Soit $p \in \mathcal{L}(E)$ un projecteur ($p^2 = p$) en dimension finie $n$. Quelles affirmations sont toujours vraies ? (plusieurs réponses)
+      choix:
+        - "$E = \\operatorname{Im}(p) \\oplus \\ker(p)$"
+        - "$\\operatorname{Im}(p) = \\{x \\in E \\mid p(x) = x\\}$"
+        - "$\\operatorname{id}_E - p$ est aussi un projecteur"
+        - "$p$ est toujours inversible"
+      reponses: [0, 1, 2]
+      explication: |
+        Les trois premières sont des propriétés fondamentales de tout projecteur. Un projecteur n'est inversible que si $\ker(p) = \{0\}$, c'est-à-dire si $p = \operatorname{id}_E$.
+
+  - id: hyperplans-stables
+    titre: Hyperplans, sous-espaces stables et matrices par blocs
+    intuition: |
+      Un **hyperplan** est le plus grand sous-espace propre possible : il ne lui manque qu'une seule dimension (en dimension $n$, c'est un sev de dimension $n - 1$, défini par une unique équation linéaire homogène non triviale). Par ailleurs, quand un endomorphisme $f$ envoie un sous-espace $F$ dans lui-même ($f(F) \subset F$), on dit que $F$ est **stable** par $f$, ce qui fait apparaître des zéros en blocs dans sa matrice.
+    exemple: |
+      - Dans $\mathcal{M}_n(\R)$, la trace $\varphi : M \mapsto \operatorname{tr}(M)$ est une forme linéaire non nulle ($\operatorname{tr}(I_n) = n \neq 0$), donc $\mathcal{H} = \ker(\operatorname{tr}) = \{M \mid \operatorname{tr}(M) = 0\}$ est un **hyperplan** de $\mathcal{M}_n(\R)$, de dimension $n^2 - 1$. Comme $I_n \notin \mathcal{H}$, on a aussitôt $\mathcal{M}_n(\R) = \mathcal{H} \oplus \operatorname{Vect}(I_n)$ !
+      - Pour $u(P) = (X - 1)P' - nP$ sur $\R_n[X]$, $\R_{n-1}[X]$ est stable par $u$ car $u(\R_{n-1}[X]) \subset \R_{n-1}[X]$.
+    enonce: |
+      Soit $E$ de dimension finie $n \geqslant 1$.
+      - **Hyperplan** : $H$ est un hyperplan de $E$ $\iff \dim(H) = n - 1$ $\iff H = \ker(\varphi)$ pour une forme linéaire $\varphi \in \mathcal{L}(E, \R)$ non nulle (démontré par le théorème du rang).
+      - **Supplémentaire d'un hyperplan** (démontré) : pour tout vecteur $u \notin H$, $E = H \oplus \operatorname{Vect}(u)$.
+      - **Sous-espace stable** : $F$ est stable par $f \in \mathcal{L}(E)$ si $f(F) \subset F$. Dans une base adaptée à $E = F \oplus G$ :
+        - si $F$ est stable par $f$, la matrice de $f$ est **triangulaire par blocs** $\begin{pmatrix} A & B \\ 0 & C \end{pmatrix}$ ;
+        - si $F$ et $G$ sont **tous deux stables** par $f$, elle est **diagonale par blocs** $\begin{pmatrix} A & 0 \\ 0 & C \end{pmatrix}$.
+    piege: |
+      Confondre « $F$ stable par $f$ » ($f(F) \subset F$) avec « $F$ fixe point par point » ($\forall x \in F,\ f(x) = x$). Par exemple, une rotation du plan laisse $\R^2$ stable sans fixer aucun vecteur non nul !
+    question:
+      id: q-sd-hyperplan
+      type: numerique
+      enonce: |
+        Quelle est la dimension de l'hyperplan $\mathcal{H} = \{M \in \mathcal{M}_3(\R) \mid \operatorname{tr}(M) = 0\}$ des matrices $3 \times 3$ de trace nulle ?
+      reponse: 8
+      tolerance: 0
+      explication: |
+        $\dim(\mathcal{M}_3(\R)) = 9$ et $\operatorname{tr}$ est une forme linéaire non nulle, donc $\dim\ker(\operatorname{tr}) = 9 - 1 = 8$.
+
+  - id: trace
+    titre: Trace d'une matrice et d'un endomorphisme
+    intuition: |
+      La **trace** (somme des éléments diagonaux) paraît élémentaire, mais sa propriété magique $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ en fait un **invariant de similitude** : elle ne dépend pas de la base choisie ! C'est un outil redoutable pour calculer rapidement le rang d'un projecteur ou prouver qu'une équation matricielle n'a pas de solution.
+    exemple: |
+      - Pour tout $A, B \in \mathcal{M}_n(\R)$, $\operatorname{tr}(AB - BA) = \operatorname{tr}(AB) - \operatorname{tr}(BA) = 0$. Comme $\operatorname{tr}(I_n) = n \neq 0$, il n'existe **aucun** couple $(A, B) \in \mathcal{M}_n(\R)^2$ tel que $AB - BA = I_n$ !
+      - Pour $P_F = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ ($P_F^2 = P_F$), $\operatorname{rg}(P_F) = \operatorname{tr}(P_F) = 1$.
+    enonce: |
+      - **Définition** : pour $A = (a_{i,j}) \in \mathcal{M}_n(\R)$, $\operatorname{tr}(A) = \sum_{i=1}^n a_{i,i}$.
+      - **Propriétés** (démontré) :
+        - $\operatorname{tr}$ est une **forme linéaire** sur $\mathcal{M}_n(\R)$, et $\operatorname{tr}({}^t A) = \operatorname{tr}(A)$.
+        - **Commutativité sous la trace** : pour $A \in \mathcal{M}_{n,p}(\R)$ et $B \in \mathcal{M}_{p,n}(\R)$, $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ (même si $AB \neq BA$ !).
+        - **Invariance par similitude** : si $P \in \operatorname{GL}_n(\R)$, $\operatorname{tr}(P^{-1} A P) = \operatorname{tr}((P^{-1} A) P) = \operatorname{tr}(P (P^{-1} A)) = \operatorname{tr}(A)$.
+      - **Trace d'un endomorphisme** : on définit $\operatorname{tr}(f) = \operatorname{tr}(\operatorname{Mat}_{\mathcal{B}}(f))$, indépendant de la base $\mathcal{B}$.
+      - **Projecteur** (démontré) : si $p^2 = p$, $p$ est semblable à $\operatorname{diag}(I_r, 0_{n-r})$, donc **$\operatorname{tr}(p) = \operatorname{rg}(p)$**.
+    piege: |
+      Croire que $\operatorname{tr}(AB) = \operatorname{tr}(A)\operatorname{tr}(B)$ : c'est **faux** ! Par exemple pour $A = B = I_2$, $\operatorname{tr}(I_2^2) = 2 \neq 2 \times 2 = 4$. De même, $\operatorname{tr}(ABC) = \operatorname{tr}(BCA) = \operatorname{tr}(CAB)$ (permutations cycliques), mais pas $\operatorname{tr}(ACB)$ en général.
+    question:
+      id: q-sd-trace-proj
+      type: numerique
+      enonce: |
+        Soit $A \in \mathcal{M}_4(\R)$ vérifiant $A^2 = A$ et dont la diagonale est $(0{,}5,\ 1,\ 0{,}5,\ 1)$. Quel est le rang de $A$ ?
+      reponse: 3
+      tolerance: 0
+      explication: |
+        Comme $A^2 = A$, $A$ est la matrice d'un projecteur, donc $\operatorname{rg}(A) = \operatorname{tr}(A) = 0{,}5 + 1 + 0{,}5 + 1 = 3$.
+
+methodes:
+  - id: m-sd-supplementaires
+    si: "tu dois montrer que $E = F \\oplus G$ en dimension finie"
+    alors: |
+      Deux méthodes rapides :
+      1. **Dimension + intersection** : vérifier $\dim F + \dim G = \dim E$ et $F \cap G = \{0_E\}$.
+      2. **Analyse-synthèse** : pour tout $x \in E$, supposer $x = u + v$ ($u \in F, v \in G$), exprimer $u$ et $v$ de manière unique en fonction de $x$ (analyse $\implies$ unicité), puis vérifier que les formules trouvées appartiennent bien à $F$ et $G$ et somment à $x$ (synthèse $\implies$ existence).
+  - id: m-sd-projecteur
+    si: "un endomorphisme $p$ vérifie $p^2 = p$ (ou une matrice $A$ vérifie $A^2 = A$)"
+    alors: |
+      Conclure immédiatement que $p$ est le projecteur sur $\operatorname{Im}(p) = \ker(p - \operatorname{id}_E)$ parallèlement à $\ker(p)$, que $E = \operatorname{Im}(p) \oplus \ker(p)$, et que $\operatorname{rg}(p) = \operatorname{tr}(p)$.
+  - id: m-sd-hyperplan
+    si: "un sous-espace $H$ est défini par une seule équation linéaire non nulle $\\varphi(x) = 0$"
+    alors: |
+      Reconnaître $H = \ker(\varphi)$ avec $\varphi \neq 0$, en déduire $\dim(H) = \dim(E) - 1$ par le théorème du rang, et choisir n'importe quel vecteur $u$ tel que $\varphi(u) \neq 0$ pour obtenir un supplémentaire $E = H \oplus \operatorname{Vect}(u)$.
+  - id: m-sd-trace
+    si: "une équation matricielle fait intervenir un commutateur $AB - BA$ ou une conjugaison $P^{-1}AP$"
+    alors: |
+      Prendre la **trace** des deux membres : $\operatorname{tr}(AB - BA) = 0$ et $\operatorname{tr}(P^{-1}AP) = \operatorname{tr}(A)$.

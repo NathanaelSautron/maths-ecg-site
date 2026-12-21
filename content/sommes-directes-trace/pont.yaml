@@ -1,0 +1,17 @@
+pont:
+  titre: "Projecteurs, hyperplans et trace en finance de marché"
+  sections:
+    - titre: Contrainte budgétaire, hyperplan des portefeuilles autofinancés et arbitrage
+      horsProgramme: true
+      contenu: |
+        Dans $\R^n$, l'ensemble des portefeuilles **autofinancés** ($\sum_{i=1}^n w_i = 0$) est l'hyperplan $H = \ker(\varphi)$ où $\varphi(w) = \mathbf{1}^\top w$, de dimension $n - 1$. L'ensemble des portefeuilles investis à $100\,\%$ ($\sum w_i = 1$) est l'hyperplan affine $w_0 + H$ (où $w_0 = \frac{1}{n}\mathbf{1}$).
+
+        Toute stratégie *market-neutral* (zéro exposition nette au marché) consiste à projeter le portefeuille sur $H$ parallèlement à $\operatorname{Vect}(\mathbf{1})$ — exactement la décomposition $\R^n = H \oplus \operatorname{Vect}(\mathbf{1})$ étudiée dans ce chapitre.
+    - titre: Trace de la matrice de covariance et variance totale (ACP)
+      horsProgramme: true
+      contenu: |
+        En gestion d'actifs, la **trace** de la matrice de covariance $\operatorname{tr}(\Sigma) = \sum_{i=1}^n \sigma_i^2$ représente la **variance totale** de l'univers d'actifs. Comme la trace est invariante par changement de base ($\operatorname{tr}(P^{-1}\Sigma P) = \operatorname{tr}(\Sigma)$), passer dans la base des composantes principales (ACP, Module 7) redistribue exactement la même variance totale sur les axes propres : $\sum_{k=1}^n \lambda_k = \operatorname{tr}(\Sigma)$.
+    - titre: Somme directe de sous-espaces propres et diagonalisation
+      horsProgramme: false
+      contenu: |
+        Le chapitre **1.4 (Diagonalisation)** s'appuie directement sur les sommes directes de $p$ sous-espaces : un endomorphisme $f$ est diagonalisable si et seulement si $E$ est la somme directe de ses sous-espaces propres $E = \bigoplus_{\lambda \in \operatorname{Sp}(f)} E_\lambda(f)$.
