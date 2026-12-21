@@ -1,0 +1,136 @@
+etapes:
+  - id: elements-propres
+    titre: Rappel ECT (5 min) & Valeurs propres, vecteurs propres et sous-espaces propres
+    intuition: |
+      En ECT, on te fournissait toujours le polynôme annulateur pour diagonaliser une petite matrice. En maths approfondies, tu sais trouver toi-même les **directions propres** : les vecteurs **non nuls** que l'endomorphisme $f$ ne fait qu'étirer ou retourner ($f(x) = \lambda x$), sans changer leur direction.
+    exemple: |
+      Pour $A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}$ : $\operatorname{tr}(A) = 5$ et $\det(A) = 4 - (-2) = 6$, donc les valeurs propres vérifient $\lambda^2 - 5\lambda + 6 = (\lambda - 2)(\lambda - 3) = 0$, soit $\operatorname{Sp}(A) = \{2, 3\}$.
+      - $E_2(A) = \ker(A - 2I_2) = \operatorname{Vect}((1, 1)^\top)$.
+      - $E_3(A) = \ker(A - 3I_2) = \operatorname{Vect}((2, 1)^\top)$.
+    enonce: |
+      Soient $E$ un $\R$-espace vectoriel, $f \in \mathcal{L}(E)$ et $A \in \mathcal{M}_n(\R)$ sa matrice dans une base.
+      - **Valeur propre & vecteur propre** : $\lambda \in \R$ est valeur propre de $f$ s'il existe **$x \in E \setminus \{0_E\}$** tel que $f(x) = \lambda x$. L'ensemble des valeurs propres réelles est le **spectre** $\operatorname{Sp}(f)$.
+      - **Sous-espace propre** : $E_\lambda(f) = \ker(f - \lambda \operatorname{id}_E)$ est un sev de $E$. Ainsi :
+        $$\lambda \in \operatorname{Sp}(f) \iff E_\lambda(f) \neq \{0_E\} \iff f - \lambda \operatorname{id}_E \text{ non injectif} \iff (\text{dim finie}) \ A - \lambda I_n \text{ non inversible}.$$
+      - **Cas usuels immédiats** (démontré) :
+        - $0 \in \operatorname{Sp}(A) \iff A$ non inversible.
+        - **Matrice triangulaire** (ou diagonale) : ses valeurs propres sont exactement ses **coefficients diagonaux**.
+        - **Matrice $2 \times 2$** : $\lambda \in \operatorname{Sp}(A) \iff \det(A - \lambda I_2) = \lambda^2 - \operatorname{tr}(A)\lambda + \det(A) = 0$.
+        - **Matrices semblables** : si $B = P^{-1} A P$, alors $\operatorname{Sp}(B) = \operatorname{Sp}(A)$ et $\dim E_\lambda(B) = \dim E_\lambda(A)$.
+    piege: |
+      Écrire qu'un vecteur propre peut être nul ! Le vecteur $0_E$ appartient à $E_\lambda(f)$ (car c'est un sev), mais **$0_E$ n'est jamais un vecteur propre**. Toujours vérifier $x \neq 0_E$.
+    viz: directions-propres
+    question:
+      id: q-diag-sp2
+      type: qcm
+      enonce: |
+        Soit $A = \begin{pmatrix} 3 & 2 & -5 \\ 0 & -1 & 4 \\ 0 & 0 & 3 \end{pmatrix}$. Quelles affirmations sont vraies ? (plusieurs réponses)
+      choix:
+        - "$\\operatorname{Sp}(A) = \\{-1, 3\\}$"
+        - "$A$ est inversible"
+        - "$\\dim E_3(A)$ vaut forcément $2$"
+        - "$E_{-1}(A)$ est de dimension au moins $1$"
+      reponses: [0, 1, 3]
+      explication: |
+        $A$ est triangulaire supérieure : ses valeurs propres sont ses coefficients diagonaux $-1$ et $3$. Comme $0 \notin \operatorname{Sp}(A)$, $A$ est inversible. En revanche $\dim E_3(A) = 3 - \operatorname{rg}(A - 3I_3)$ : ici $A - 3I_3$ a deux colonnes non colinéaires (colonnes 2 et 3), donc $\operatorname{rg} = 2$ et $\dim E_3(A) = 1 \neq 2$ !
+
+  - id: somme-directe-sep
+    titre: Somme directe des sous-espaces propres
+    intuition: |
+      Des vecteurs propres associés à des valeurs propres **différentes** ne peuvent jamais interférer linéairement : ils vivent dans des directions indépendantes. C'est ce théorème qui garantit que concaténer des bases des différents sous-espaces propres donne toujours une famille libre.
+    exemple: |
+      Pour $A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}$, $u_1 = (1, 1)^\top \in E_2(A)$ et $u_2 = (2, 1)^\top \in E_3(A)$ sont associés à $2 \neq 3$, donc $(u_1, u_2)$ est automatiquement **libre** sans aucun calcul de déterminant !
+    enonce: |
+      - **Théorème fondamental** (démontré par récurrence sur $p$) : si $\lambda_1, \dots, \lambda_p$ sont des valeurs propres **deux à deux distinctes** de $f \in \mathcal{L}(E)$, alors les sous-espaces propres $E_{\lambda_1}(f), \dots, E_{\lambda_p}(f)$ sont en **somme directe** :
+        $$E_{\lambda_1}(f) \oplus E_{\lambda_2}(f) \oplus \dots \oplus E_{\lambda_p}(f) \subset E.$$
+      - **Conséquences en dimension finie $n = \dim(E)$** (démontré) :
+        1. Toute concaténation de familles libres extraites de sous-espaces propres distincts est une famille **libre**.
+        2. $\displaystyle \sum_{i=1}^p \dim E_{\lambda_i}(f) \leqslant n$.
+        3. Un endomorphisme en dimension $n$ possède **au plus $n$ valeurs propres distinctes**.
+    piege: |
+      Appliquer la liberté automatique à deux vecteurs propres associés à la **même** valeur propre ! Deux vecteurs d'un même $E_\lambda(f)$ peuvent très bien être colinéaires.
+    question:
+      id: q-diag-sommedir
+      type: vraifaux
+      enonce: |
+        Une matrice $A \in \mathcal{M}_3(\R)$ peut posséder $4$ valeurs propres réelles deux à deux distinctes.
+      reponse: false
+      explication: |
+        Faux : la somme des sous-espaces propres associés à des valeurs propres distinctes est directe dans $\R^3$, et chaque sous-espace propre est de dimension $\geqslant 1$, donc il y a au plus $\dim(\R^3) = 3$ valeurs propres distinctes.
+
+  - id: polynomes-annulateurs
+    titre: Polynômes d'endomorphismes et polynômes annulateurs
+    intuition: |
+      Si une matrice $A$ vérifie une équation polynomiale $P(A) = 0$ (par exemple $A^2 - 3A + 2I_n = 0$), alors sur tout vecteur propre $x$ ($Ax = \lambda x$), l'équation devient $P(\lambda) x = 0$, donc $P(\lambda) = 0$ ! Un polynôme annulateur agit comme un **filtre** qui enferme toutes les valeurs propres possibles parmi ses racines.
+    exemple: |
+      - Si $A^2 = A$ (projecteur), $P(X) = X^2 - X = X(X - 1)$ est annulateur, donc $\operatorname{Sp}(A) \subset \{0, 1\}$.
+      - Si $A^2 - 5A + 6I_n = 0$, alors $A(5I_n - A) = 6I_n \implies A$ est inversible d'inverse $A^{-1} = \frac{1}{6}(5I_n - A)$ !
+    enonce: |
+      Soit $P(X) = \sum_{k=0}^d a_k X^k \in \R[X]$ et $A \in \mathcal{M}_n(\R)$. On pose $P(A) = \sum_{k=0}^d a_k A^k$ (avec $A^0 = I_n$).
+      - **Propriétés** : $P(A)$ et $Q(A)$ commutent ; $(PQ)(A) = P(A)Q(A)$ ; si $B = P^{-1} A P$, alors $Q(B) = P^{-1} Q(A) P$.
+      - **Polynôme annulateur** : $P \neq 0$ est annulateur de $A$ si $P(A) = 0$.
+      - **Théorème (filtre du spectre)** (démontré) : si $P$ est un polynôme annulateur de $A$, alors **toute valeur propre de $A$ est racine de $P$** :
+        $$\operatorname{Sp}(A) \subset \{\lambda \in \R \mid P(\lambda) = 0\}.$$
+      - **Calcul de $A^n$ par division euclidienne** : si $P(A) = 0$ et $X^n = P(X) Q_n(X) + R_n(X)$ ($\deg R_n < \deg P$), alors $A^n = R_n(A)$ ! (Fonctionne même si $A$ n'est **pas** diagonalisable.)
+    piege: |
+      Croire que **toute racine** d'un polynôme annulateur est valeur propre ! C'est **faux** : pour $A = I_2$, $P(X) = X^2 - X$ est annulateur ($I_2^2 - I_2 = 0$), ses racines sont $0$ et $1$, mais $\operatorname{Sp}(I_2) = \{1\}$ ($0$ n'est pas valeur propre). Il faut toujours vérifier chaque racine candidate !
+    question:
+      id: q-diag-annul
+      type: qcm
+      enonce: |
+        Soit $A \in \mathcal{M}_3(\R)$ vérifiant $A^2 - 3A + 2 I_3 = 0$. Quelles affirmations sont **nécessairement** vraies ? (plusieurs réponses)
+      choix:
+        - "$\\operatorname{Sp}(A) \\subset \\{1, 2\\}$"
+        - "$1$ et $2$ sont toutes les deux valeurs propres de $A$"
+        - "$A$ est inversible et $A^{-1} = \\frac{1}{2}(3 I_3 - A)$"
+        - "$0 \\notin \\operatorname{Sp}(A)$"
+      reponses: [0, 2, 3]
+      explication: |
+        Les racines de $X^2 - 3X + 2$ sont $1$ et $2$, donc $\operatorname{Sp}(A) \subset \{1, 2\}$ et $0 \notin \operatorname{Sp}(A)$ ($A$ inversible, $A \cdot \frac{1}{2}(3I_3 - A) = I_3$). En revanche $A = I_3$ vérifie l'équation avec $\operatorname{Sp}(A) = \{1\}$ seulement : $2$ n'est pas forcément valeur propre.
+
+  - id: criteres-diag
+    titre: Critères de diagonalisabilité et applications
+    intuition: |
+      Un endomorphisme $f$ en dimension $n$ est **diagonalisable** s'il existe une base entièrement formée de vecteurs propres. Dans cette base, $f$ agit simplement par dilatation indépendante sur chaque axe, ce qui rend immédiat le calcul de $A^n$ et l'étude de la convergence de $X_{n+1} = A X_n$.
+    exemple: |
+      - $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ est triangulaire donc $\operatorname{Sp}(A) = \{1\}$, mais $E_1(A) = \ker\begin{pmatrix}0&1\\0&0\end{pmatrix} = \operatorname{Vect}((1, 0)^\top)$ est de dimension $1 < 2$ : $A$ n'est **pas** diagonalisable !
+      - En revanche, toute matrice symétrique réelle est diagonalisable (théorème spectral, Module 2).
+    enonce: |
+      Soit $E$ de dimension finie $n$, $f \in \mathcal{L}(E)$ de matrice $A \in \mathcal{M}_n(\R)$.
+      - **Définition** : $f$ est diagonalisable $\iff$ il existe une base de $E$ formée de vecteurs propres de $f$ $\iff$ $A$ est semblable à une matrice diagonale $D$ ($A = P D P^{-1}$).
+      - **Critère nécessaire et suffisant** (démontré) :
+        $$f \text{ diagonalisable} \iff E = \bigoplus_{\lambda \in \operatorname{Sp}(f)} E_\lambda(f) \iff \sum_{\lambda \in \operatorname{Sp}(f)} \dim E_\lambda(f) = n.$$
+      - **Condition suffisante (très utilisée)** : si $f$ possède **$n$ valeurs propres réelles deux à deux distinctes**, alors $f$ est diagonalisable (et chaque sous-espace propre est de dimension $1$). *(Réciproque fausse : $I_n$ est diagonalisable avec une seule valeur propre !)*
+      - **Trace d'une matrice diagonalisable** : si $A = P \operatorname{diag}(\lambda_1, \dots, \lambda_n) P^{-1}$, alors $\operatorname{tr}(A) = \sum_{k=1}^n \lambda_k$.
+      - **Cas particuliers** : tout projecteur ($p^2 = p$, $E = \operatorname{Im}(p) \oplus \ker(p)$) et toute symétrie ($s^2 = \operatorname{id}_E$, $E = \ker(s - \operatorname{id}_E) \oplus \ker(s + \operatorname{id}_E)$) sont diagonalisables ; à l'inverse, un endomorphisme nilpotent ($f^k = 0$) n'est diagonalisable que s'il est nul.
+    piege: |
+      Conclure qu'une matrice ayant une valeur propre « double » n'est pas diagonalisable ! Faux : $I_3$ a $1$ de multiplicité $3$ et est diagonale ; la matrice $\begin{pmatrix} 1 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 1 & 1 \end{pmatrix}$ a $\operatorname{Sp} = \{1, 2\}$ et $\dim E_1 = 2$, $\dim E_2 = 1$, $2 + 1 = 3$, donc elle est diagonalisable ! Il faut toujours calculer $\dim E_\lambda = n - \operatorname{rg}(A - \lambda I_n)$.
+    question:
+      id: q-diag-cns
+      type: vraifaux
+      enonce: |
+        La matrice $A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ est diagonalisable dans $\mathcal{M}_2(\R)$.
+      reponse: false
+      explication: |
+        Faux : $A$ est triangulaire supérieure donc $\operatorname{Sp}(A) = \{2\}$. Si $A$ était diagonalisable, elle serait semblable à $2 I_2$, donc égale à $P (2 I_2) P^{-1} = 2 I_2$, contradiction (ou $\dim E_2(A) = 2 - \operatorname{rg}(A - 2I_2) = 2 - 1 = 1 < 2$).
+
+methodes:
+  - id: m-diag-plan
+    si: "tu dois diagonaliser une matrice $A \\in \\mathcal{M}_n(\\R)$"
+    alors: |
+      1. Chercher les valeurs propres : cas $2 \times 2$ ($\lambda^2 - \operatorname{tr}(A)\lambda + \det(A) = 0$), triangulaire (diagonale), matrice de rang $1$ ($0$ de dim $n - 1$ + $\operatorname{tr}(A)$), ou pivot de Gauss / polynôme annulateur.
+      2. Pour chaque $\lambda \in \operatorname{Sp}(A)$, trouver une base de $E_\lambda(A) = \ker(A - \lambda I_n)$ et compter $\dim E_\lambda(A)$.
+      3. Vérifier $\sum \dim E_\lambda(A) = n$. Si oui, former $P$ en mettant les vecteurs propres en **colonnes** et $D$ avec les valeurs propres dans le **même ordre**.
+  - id: m-diag-rang1
+    si: "la matrice $A \\in \\mathcal{M}_n(\\R)$ est de rang $1$ (toutes les colonnes sont colinéaires)"
+    alors: |
+      1. Par le théorème du rang, $\dim E_0(A) = \dim\ker(A) = n - 1$, donc $0$ est valeur propre de multiplicité géométrique $n - 1$.
+      2. Si $\operatorname{tr}(A) \neq 0$, alors $\lambda = \operatorname{tr}(A)$ est valeur propre simple (avec tout vecteur colonne non nul comme vecteur propre), et $A$ est diagonalisable car $(n - 1) + 1 = n$. (Si $\operatorname{tr}(A) = 0$ et $A \neq 0$, $A^2 = 0$ et $A$ n'est pas diagonalisable.)
+  - id: m-diag-non-diag-puissance
+    si: "tu dois calculer $A^n$ alors que $A$ n'est pas diagonalisable (ou qu'un polynôme annulateur $P$ est connu)"
+    alors: |
+      Effectuer la division euclidienne $X^n = P(X) Q_n(X) + R_n(X)$ (en évaluant en les racines de $P$, et en dérivant pour les racines doubles), puis évaluer en $A$ : $A^n = R_n(A)$.
+  - id: m-diag-suite-vect
+    si: "on te donne une suite vectorielle $X_{n+1} = A X_n$ avec $A = P D P^{-1}$"
+    alors: |
+      Poser $Y_n = P^{-1} X_n$ : alors $Y_{n+1} = D Y_n$, donc chaque composante de $Y_n$ est une simple suite géométrique $y_{k, n} = \lambda_k^n y_{k, 0}$, puis revenir à $X_n = P Y_n$.

@@ -1,0 +1,106 @@
+code:
+  - id: py-diag-regime
+    langage: python
+    titre: Diagonalisation d'une matrice de transition de régimes de marché
+    consigne: |
+      Complète `puissance_diag(M, n)` qui diagonalise `M` avec `vals, P = np.linalg.eig(M)` et renvoie $M^n = P \operatorname{diag}(\lambda_1^n, \dots) P^{-1}$ (en partie réelle).
+      Le script vérifie la convergence vers le régime stationnaire $(0{,}6,\ 0{,}4)^\top$.
+    code: |
+      import numpy as np
+
+      def puissance_diag(M, n):
+          # À COMPLÉTER : utiliser np.linalg.eig(M), D^n et P @ D^n @ P^{-1}
+          return np.eye(M.shape[0])
+
+      M = np.array([[0.8, 0.3], [0.2, 0.7]])
+      M20 = puissance_diag(M, 20)
+      X0 = np.array([0.0, 1.0])  # on part en régime stress à 100 %
+      X20 = M20 @ X0
+      print("M^20 @ X0 =", np.round(X20, 6))
+    solution: |
+      import numpy as np
+
+      def puissance_diag(M, n):
+          vals, P = np.linalg.eig(M)
+          Dn = np.diag(vals ** n)
+          Mn = P @ np.linalg.solve(P.T, Dn.T).T
+          return np.real(Mn)
+
+      M = np.array([[0.8, 0.3], [0.2, 0.7]])
+      M20 = puissance_diag(M, 20)
+      X0 = np.array([0.0, 1.0])
+      X20 = M20 @ X0
+      print("M^20 @ X0 =", np.round(X20, 6))
+    test: |
+      assert np.allclose(M20, np.linalg.matrix_power(M, 20), atol=1e-12)
+      assert np.allclose(X20, np.array([0.6, 0.4]), atol=1e-5), "Doit converger vers (0.6, 0.4)"
+      assert np.allclose(puissance_diag(M, 0), np.eye(2), atol=1e-12)
+
+  - id: py-diag-non-diag
+    langage: python
+    titre: Puissance d'une matrice non diagonalisable par polynôme annulateur
+    consigne: |
+      Pour $A = \begin{pmatrix} 2 & 1 \\ -1 & 4 \end{pmatrix}$, on a $(A - 3 I_2)^2 = 0$.
+      Complète `puissance_annul(A, n)` qui calcule $A^n = 3^n I_2 + n\,3^{n-1}(A - 3 I_2)$ pour $n \geqslant 1$ (et $I_2$ pour $n = 0$).
+    code: |
+      import numpy as np
+
+      def puissance_annul(A, n):
+          if n == 0:
+              return np.eye(2)
+          # À COMPLÉTER : renvoyer 3^n I_2 + n * 3^(n-1) * (A - 3 I_2)
+          return np.zeros((2, 2))
+
+      A = np.array([[2.0, 1.0], [-1.0, 4.0]])
+      for k in range(6):
+          print(f"k={k} :", puissance_annul(A, k).tolist())
+    solution: |
+      import numpy as np
+
+      def puissance_annul(A, n):
+          if n == 0:
+              return np.eye(2)
+          N = A - 3.0 * np.eye(2)
+          return (3.0 ** n) * np.eye(2) + n * (3.0 ** (n - 1)) * N
+
+      A = np.array([[2.0, 1.0], [-1.0, 4.0]])
+      for k in range(6):
+          print(f"k={k} :", puissance_annul(A, k).tolist())
+    test: |
+      for k in range(7):
+          ref = np.linalg.matrix_power(A, k)
+          assert np.allclose(puissance_annul(A, k), ref, atol=1e-9), f"Échec pour k={k}"
+
+  - id: py-diag-suite-3x3
+    langage: python
+    titre: Vérifier la diagonalisation 3 × 3 et la suite X_{n+1} = A X_n
+    consigne: |
+      Complète `terme_suite(n)` pour calculer $X_n = A^n X_0$ à l'aide de la formule analytique $(2^n,\ 2^n,\ 2^n - 1)^\top$ et vérifie qu'elle coïncide avec l'itération matricielle $X_{k+1} = A X_k$ pour $A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 1 & 1 \end{pmatrix}$ et $X_0 = (1, 1, 0)^\top$.
+    code: |
+      import numpy as np
+
+      def terme_suite(n):
+          # À COMPLÉTER : renvoyer np.array([2**n, 2**n, 2**n - 1], dtype=float)
+          return np.zeros(3)
+
+      A = np.array([[1.0, 1.0, 0.0], [0.0, 2.0, 0.0], [0.0, 1.0, 1.0]])
+      X = np.array([1.0, 1.0, 0.0])
+      for n in range(6):
+          print(f"n={n} : itéré = {X}, formule = {terme_suite(n)}")
+          X = A @ X
+    solution: |
+      import numpy as np
+
+      def terme_suite(n):
+          return np.array([2.0 ** n, 2.0 ** n, 2.0 ** n - 1.0])
+
+      A = np.array([[1.0, 1.0, 0.0], [0.0, 2.0, 0.0], [0.0, 1.0, 1.0]])
+      X = np.array([1.0, 1.0, 0.0])
+      for n in range(6):
+          print(f"n={n} : itéré = {X}, formule = {terme_suite(n)}")
+          X = A @ X
+    test: |
+      X_it = np.array([1.0, 1.0, 0.0])
+      for n in range(10):
+          assert np.allclose(terme_suite(n), X_it, atol=1e-12), f"Écart pour n={n}"
+          X_it = A @ X_it

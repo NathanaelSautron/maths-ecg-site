@@ -11,5 +11,6 @@ export const VIZ_IDS = [
   'base-plan',
   'application-lineaire',
   'projecteur-plan',
+  'directions-propres',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

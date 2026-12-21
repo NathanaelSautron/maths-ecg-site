@@ -1,0 +1,44 @@
+id: diagonalisation
+titre: Valeurs propres, polynômes annulateurs et diagonalisation
+prerequis: [sommes-directes-trace, polynomes]
+programme:
+  annee: 2
+  semestres: [3]
+  rubriques:
+    - Valeurs propres, vecteurs propres et sous-espaces propres
+    - Somme directe de sous-espaces propres
+    - Polynômes d'endomorphismes et polynômes annulateurs
+    - Critères de diagonalisation, calcul de A^n et suites récurrentes vectorielles
+manuel:
+  - source: manuel-2
+    chapitre: Chapitre 4
+    pages: 107-154
+    note: Éléments propres et diagonalisation
+objectif:
+  savoirFaire:
+    - "Déterminer les valeurs propres et une base de chaque sous-espace propre d'une matrice ou d'un endomorphisme (sans déterminant général en dimension $n \\geqslant 3$)."
+    - "Exploiter un polynôme annulateur pour encadrer le spectre ($\\operatorname{Sp}(A) \\subset \\{\\text{racines de } P\\}$), calculer $A^{-1}$ ou calculer $A^n$ par division euclidienne."
+    - "Appliquer les critères de diagonalisabilité ($\\sum \\dim E_\\lambda = n$, $n$ valeurs propres distinctes) et reconnaître une matrice non diagonalisable."
+    - "Utiliser la diagonalisation ($A = P D P^{-1}$) pour calculer $A^n$ et étudier le comportement long terme d'une suite récurrente vectorielle $X_{n+1} = A X_n$."
+finance:
+  titre: Régime stationnaire d'un marché à deux régimes (calme / stress)
+  probleme: |
+    Un modèle de marché distingue deux régimes mensuels : **calme** et **stress**. La probabilité de rester en régime calme est $0{,}8$ (sinon passage en stress à $0{,}2$) ; la probabilité de revenir en calme depuis un état de stress est $0{,}3$ (sinon maintien en stress à $0{,}7$).
+
+    Si $X_n = (p_n,\ q_n)^\top$ désigne le vecteur de probabilités des deux régimes au mois $n$, alors $X_{n+1} = M X_n$ avec :
+    $$M = \begin{pmatrix} 0{,}8 & 0{,}3 \\ 0{,}2 & 0{,}7 \end{pmatrix}.$$
+    Diagonaliser $M$, calculer $M^n$ pour tout $n \in \N$, et déterminer la répartition stationnaire vers laquelle converge $X_n$ à long terme.
+  resolution: |
+    1. **Valeurs propres (cas $2 \times 2$)** : $\operatorname{tr}(M) = 1{,}5$ et $\det(M) = 0{,}56 - 0{,}06 = 0{,}5$, donc les valeurs propres sont les racines de $\lambda^2 - 1{,}5\lambda + 0{,}5 = (\lambda - 1)(\lambda - 0{,}5) = 0$, soit **$\lambda_1 = 1$** et **$\lambda_2 = 0{,}5$**. Comme $M \in \mathcal{M}_2(\R)$ possède $2$ valeurs propres distinctes, $M$ est diagonalisable.
+    2. **Sous-espaces propres** :
+       - Pour $\lambda_1 = 1$ : $(M - I_2) X = 0 \iff -0{,}2 x + 0{,}3 y = 0 \iff 2x = 3y$, donc $E_1(M) = \operatorname{Vect}((3, 2)^\top)$.
+       - Pour $\lambda_2 = 0{,}5$ : $(M - 0{,}5 I_2) X = 0 \iff 0{,}3 x + 0{,}3 y = 0 \iff x + y = 0$, donc $E_{0{,}5}(M) = \operatorname{Vect}((1, -1)^\top)$.
+    3. **Puissance $M^n$** : avec $P = \begin{pmatrix} 3 & 1 \\ 2 & -1 \end{pmatrix}$ ($\det P = -5$, $P^{-1} = \frac{1}{5}\begin{pmatrix} 1 & 1 \\ 2 & -3 \end{pmatrix}$) et $D = \operatorname{diag}(1, 0{,}5)$ :
+       $$M^n = P D^n P^{-1} = \frac{1}{5}\begin{pmatrix} 3 + 2(0{,}5)^n & 3 - 3(0{,}5)^n \\ 2 - 2(0{,}5)^n & 2 + 3(0{,}5)^n \end{pmatrix}.$$
+    4. **Limite long terme** : comme $|0{,}5| < 1$, $(0{,}5)^n \to 0$ lorsque $n \to +\infty$, donc :
+       $$M^n \xrightarrow[n \to +\infty]{} \begin{pmatrix} 0{,}6 & 0{,}6 \\ 0{,}4 & 0{,}4 \end{pmatrix}.$$
+       Pour toute distribution initiale $X_0 = (p_0, q_0)^\top$ ($p_0 + q_0 = 1$), $X_n = M^n X_0 \to (0{,}6,\ 0{,}4)^\top$ : à long terme, le marché passe **60 %** du temps en régime calme et **40 %** en stress. (Lien direct avec les chaînes de Markov, chapitre 5.4 ; ce modèle suppose des probabilités de transition constantes dans le temps.)
+visualisations:
+  - id: directions-propres
+    titre: Détecter visuellement les directions propres dans R^2
+    description: "Fais tourner le vecteur unitaire $u(\\theta)$ et compare-le à $Au(\\theta)$ : lorsqu'ils sont colinéaires ($\\det(u, Au) = 0$), tu as trouvé un vecteur propre !"

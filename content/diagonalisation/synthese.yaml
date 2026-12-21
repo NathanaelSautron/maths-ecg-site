@@ -1,0 +1,25 @@
+resume: |
+  Valeurs propres, sous-espaces propres en somme directe, polynômes annulateurs et critères de diagonalisation, avec applications aux puissances $A^n$ et aux suites vectorielles.
+sections:
+  - titre: Éléments propres et sous-espaces propres
+    statut: demontre
+    contenu: |
+      - $\lambda \in \operatorname{Sp}(f) \iff E_\lambda(f) = \ker(f - \lambda \operatorname{id}_E) \neq \{0_E\} \iff A - \lambda I_n$ non inversible (dim. finie). Un vecteur propre est toujours **non nul**.
+      - $0 \in \operatorname{Sp}(A) \iff A$ non inversible.
+      - Matrice triangulaire : $\operatorname{Sp}(T) =$ ensemble des coefficients diagonaux. Matrice $2 \times 2$ : $\lambda^2 - \operatorname{tr}(A)\lambda + \det(A) = 0$.
+  - titre: Somme directe et polynômes annulateurs
+    statut: demontre
+    contenu: |
+      - **Somme directe** : pour des valeurs propres deux à deux distinctes $\lambda_1, \dots, \lambda_p$, $\bigoplus_{i=1}^p E_{\lambda_i}(f) \subset E$, donc $\sum \dim E_{\lambda_i}(f) \leqslant n$ et $|\operatorname{Sp}(f)| \leqslant n$.
+      - **Polynôme annulateur** : si $P(A) = 0$ ($P \neq 0$), alors **$\operatorname{Sp}(A) \subset \{\text{racines de } P\}$** (réciproque fausse).
+      - **Division euclidienne** : si $X^n = P(X) Q_n(X) + R_n(X)$ et $P(A) = 0$, alors $A^n = R_n(A)$ (même si $A$ n'est pas diagonalisable).
+  - titre: Critères de diagonalisabilité
+    statut: demontre
+    contenu: |
+      - **CNS** : $f$ diagonalisable $\iff E = \bigoplus_{\lambda \in \operatorname{Sp}(f)} E_\lambda(f) \iff \sum_{\lambda \in \operatorname{Sp}(f)} \dim E_\lambda(f) = n$.
+      - **CS** : $n$ valeurs propres réelles distinctes $\implies$ diagonalisable (réciproque fausse). Tout projecteur et toute symétrie sont diagonalisables.
+      - Si $A = P D P^{-1}$ avec $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$, alors $\operatorname{tr}(A) = \sum_{k=1}^n \lambda_k$ et $A^n = P D^n P^{-1}$.
+  - titre: Régimes stationnaires et suites vectorielles
+    statut: simplifie
+    contenu: |
+      Pour $X_{n+1} = A X_n$ avec $A = P D P^{-1}$, le changement de variable $Y_n = P^{-1} X_n$ découple le système en $y_{k, n} = \lambda_k^n y_{k, 0}$. Pour une matrice stochastique $2 \times 2$ de spectre $\{1, \lambda_2\}$ avec $|\lambda_2| < 1$, $X_n$ converge vers l'unique vecteur propre de $E_1(A)$ de somme $1$.

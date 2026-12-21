@@ -1,0 +1,52 @@
+flashcards:
+  - id: fc-diag-vp-def
+    type: definition
+    recto: |
+      Quand dit-on que $\lambda \in \R$ est valeur propre de $f \in \mathcal{L}(E)$ et $x$ est vecteur propre associé ?
+    verso: |
+      Lorsqu'il existe **$x \in E \setminus \{0_E\}$** (non nul !) tel que $f(x) = \lambda x$. De façon équivalente, $E_\lambda(f) = \ker(f - \lambda \operatorname{id}_E) \neq \{0_E\}$.
+  - id: fc-diag-2x2
+    type: formule
+    recto: |
+      Comment déterminer les valeurs propres d'une matrice $A \in \mathcal{M}_2(\R)$ ?
+    verso: |
+      Ce sont les racines réelles du trinôme :
+      $$\lambda^2 - \operatorname{tr}(A)\lambda + \det(A) = 0.$$
+  - id: fc-diag-sommedir
+    type: hypotheses
+    recto: |
+      Que peut-on dire des sous-espaces propres $E_{\lambda_1}(f), \dots, E_{\lambda_p}(f)$ associés à des valeurs propres deux à deux distinctes ?
+    verso: |
+      Ils sont en **somme directe** : $\bigoplus_{i=1}^p E_{\lambda_i}(f) \subset E$. En dimension $n$, on a donc $\sum \dim E_{\lambda_i}(f) \leqslant n$ et au plus $n$ valeurs propres distinctes.
+  - id: fc-diag-annul
+    type: hypotheses
+    recto: |
+      Si $P \in \R[X] \setminus \{0\}$ est un polynôme annulateur de $A$ ($P(A) = 0$), quel lien existe-t-il entre $\operatorname{Sp}(A)$ et les racines de $P$ ? La réciproque est-elle vraie ?
+    verso: |
+      Toute valeur propre de $A$ est racine de $P$ : $\operatorname{Sp}(A) \subset \{\text{racines de } P\}$.
+      **Réciproque fausse** : ex. $X^2 - X$ annule $I_2$, mais $0 \notin \operatorname{Sp}(I_2) = \{1\}$.
+  - id: fc-diag-cns
+    type: formule
+    recto: |
+      Donner le critère nécessaire et suffisant de diagonalisabilité d'un endomorphisme $f \in \mathcal{L}(E)$ en dimension finie $n$.
+    verso: |
+      $$f \text{ diagonalisable} \iff E = \bigoplus_{\lambda \in \operatorname{Sp}(f)} E_\lambda(f) \iff \sum_{\lambda \in \operatorname{Sp}(f)} \dim E_\lambda(f) = n.$$
+  - id: fc-diag-cs
+    type: hypotheses
+    recto: |
+      Quelle condition suffisante très simple garantit qu'une matrice $A \in \mathcal{M}_n(\R)$ est diagonalisable ? La réciproque est-elle vraie ?
+    verso: |
+      Si $A$ possède **$n$ valeurs propres réelles deux à deux distinctes**, alors $A$ est diagonalisable (chaque $E_\lambda$ est de dimension $1$). Réciproque **fausse** (ex. $I_n$ est diagonale avec une seule valeur propre).
+  - id: fc-diag-contre-ex
+    type: methode
+    recto: |
+      Citer deux exemples classiques de matrices $2 \times 2$ **non diagonalisables** dans $\mathcal{M}_2(\R)$ (pour deux raisons différentes).
+    verso: |
+      1. $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ : $\operatorname{Sp} = \{1\}$, mais $\dim E_1 = 1 < 2$.
+      2. $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ : $\lambda^2 + 1 = 0$ n'a aucune racine réelle ($\operatorname{Sp} = \emptyset$).
+  - id: fc-diag-rang1
+    type: methode
+    recto: |
+      Soit $A \in \mathcal{M}_n(\R)$ de rang $1$ ($n \geqslant 2$). À quelle condition $A$ est-elle diagonalisable et quel est son spectre ?
+    verso: |
+      $0 \in \operatorname{Sp}(A)$ avec $\dim E_0(A) = n - 1$. Si $\operatorname{tr}(A) \neq 0$, alors $\operatorname{Sp}(A) = \{0, \operatorname{tr}(A)\}$ et $A$ est **diagonalisable**. Si $\operatorname{tr}(A) = 0$, $A^2 = 0$ et $A$ n'est **pas** diagonalisable.

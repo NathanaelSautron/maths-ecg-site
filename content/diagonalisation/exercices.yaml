@@ -1,0 +1,141 @@
+exercices:
+  - id: ex-diag-2x2
+    palier: 1
+    titre: Diagonalisation d'une matrice 2 × 2 et calcul de A^n
+    minutes: 12
+    etapes: [elements-propres, criteres-diag]
+    enonce: |
+      Soit $A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix} \in \mathcal{M}_2(\R)$.
+      1. Déterminer les valeurs propres de $A$ et justifier que $A$ est diagonalisable.
+      2. Déterminer une base de chaque sous-espace propre, puis donner $P$ inversible et $D$ diagonale telles que $A = P D P^{-1}$.
+      3. Calculer $P^{-1}$ et en déduire l'expression de $A^n$ pour tout $n \in \N$.
+    indices:
+      - "$\\operatorname{tr}(A) = 5$ et $\\det(A) = 6$, donc $\\lambda^2 - 5\\lambda + 6 = (\\lambda - 2)(\\lambda - 3) = 0$."
+      - "$E_2(A) = \\operatorname{Vect}((1, 1)^\\top)$ et $E_3(A) = \\operatorname{Vect}((2, 1)^\\top)$."
+      - "Avec $P = \\begin{pmatrix} 1 & 2 \\\\ 1 & 1 \\end{pmatrix}$, $\\det(P) = -1$ donc $P^{-1} = \\begin{pmatrix} -1 & 2 \\\\ 1 & -1 \\end{pmatrix}$."
+    correction: |
+      1. **Spectre** : $\lambda \in \operatorname{Sp}(A) \iff \det(A - \lambda I_2) = (4 - \lambda)(1 - \lambda) + 2 = \lambda^2 - 5\lambda + 6 = (\lambda - 2)(\lambda - 3) = 0$.
+         Donc $\operatorname{Sp}(A) = \{2, 3\}$. Comme $A \in \mathcal{M}_2(\R)$ possède $2$ valeurs propres distinctes, $A$ est **diagonalisable**.
+      2. **Sous-espaces propres** :
+         - Pour $\lambda = 2$ : $(A - 2I_2) X = 0 \iff 2x - 2y = 0 \iff x = y$, donc $E_2(A) = \operatorname{Vect}((1, 1)^\top)$.
+         - Pour $\lambda = 3$ : $(A - 3I_2) X = 0 \iff x - 2y = 0 \iff x = 2y$, donc $E_3(A) = \operatorname{Vect}((2, 1)^\top)$.
+         On pose $P = \begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix}$ et $D = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$ ; alors $A = P D P^{-1}$.
+      3. **Puissance $A^n$** : $\det(P) = 1 - 2 = -1$, donc $P^{-1} = \begin{pmatrix} -1 & 2 \\ 1 & -1 \end{pmatrix}$. Pour tout $n \in \N$ :
+         $$A^n = P D^n P^{-1} = \begin{pmatrix} 2^n & 2 \cdot 3^n \\ 2^n & 3^n \end{pmatrix}\begin{pmatrix} -1 & 2 \\ 1 & -1 \end{pmatrix} = \begin{pmatrix} 2 \cdot 3^n - 2^n & 2^{n+1} - 2 \cdot 3^n \\ 3^n - 2^n & 2^{n+1} - 3^n \end{pmatrix}.$$
+         *(Vérification : pour $n = 0$, $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I_2$ ; pour $n = 1$, $\begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix} = A$.)*
+    bareme:
+      - critere: "Valeurs propres $2$ et $3$ et justification de diagonalisabilité"
+        points: 3
+      - critere: "Bases des sous-espaces propres, matrices $P$, $D$ et $P^{-1}$"
+        points: 4
+      - critere: "Calcul exact de $A^n$ et vérification $n = 0, 1$"
+        points: 3
+
+  - id: ex-diag-rang1
+    palier: 2
+    titre: Diagonalisation express d'une matrice 3 × 3 de rang 1
+    minutes: 15
+    etapes: [somme-directe-sep, criteres-diag]
+    enonce: |
+      Soit $J = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix} \in \mathcal{M}_3(\R)$.
+      1. Quel est le rang de $J$ ? En déduire une première valeur propre et la dimension de son sous-espace propre.
+      2. Calculer $J u$ pour $u = (1, 1, 1)^\top$ : en déduire une seconde valeur propre.
+      3. Montrer que $J$ est diagonalisable, déterminer $\operatorname{Sp}(J)$ et une base de vecteurs propres, puis calculer $J^k$ pour tout $k \in \N^*$.
+    indices:
+      - "Toutes les colonnes de $J$ sont égales et non nulles : $\\operatorname{rg}(J) = 1$, donc $\\dim E_0(J) = \\dim\\ker(J) = 3 - 1 = 2$."
+      - "$J u = (3, 3, 3)^\\top = 3 u$, donc $3 \\in \\operatorname{Sp}(J)$ et $\\dim E_3(J) \\geqslant 1$."
+      - "$\\dim E_0(J) + \\dim E_3(J) \\geqslant 2 + 1 = 3 = \\dim(\\R^3)$, donc égalité, aucune autre valeur propre, et $J^2 = 3 J \\implies J^k = 3^{k-1} J$."
+    correction: |
+      1. Les trois colonnes de $J$ sont identiques et non nulles, donc $\operatorname{rg}(J) = 1$. Par le théorème du rang, $\dim\ker(J) = 3 - 1 = 2 \geqslant 1$. Ainsi $0 \in \operatorname{Sp}(J)$ et $\dim E_0(J) = 2$.
+         Plus précisément, $E_0(J) = \{(x, y, z) \in \R^3 \mid x + y + z = 0\} = \operatorname{Vect}((1, -1, 0)^\top, (1, 0, -1)^\top)$.
+      2. $J u = (3, 3, 3)^\top = 3 u$ avec $u = (1, 1, 1)^\top \neq 0$, donc $3 \in \operatorname{Sp}(J)$ et $\dim E_3(J) \geqslant 1$.
+      3. Comme $0 \neq 3$, $E_0(J)$ et $E_3(J)$ sont en somme directe dans $\R^3$, donc :
+         $$3 = 2 + 1 \leqslant \dim E_0(J) + \dim E_3(J) \leqslant \dim(\R^3) = 3.$$
+         Il y a donc égalité : $\dim E_3(J) = 1$, $\operatorname{Sp}(J) = \{0, 3\}$ (aucune autre valeur propre possible), et **$J$ est diagonalisable**.
+         Base de vecteurs propres : $\big((1, -1, 0)^\top,\ (1, 0, -1)^\top,\ (1, 1, 1)^\top\big)$, dans laquelle $\operatorname{Mat}(J) = \operatorname{diag}(0, 0, 3)$.
+         Enfin, $J^2 = 3J$, donc par récurrence immédiate : pour tout $k \in \N^*$, **$J^k = 3^{k-1} J$**.
+    bareme:
+      - critere: "$\\operatorname{rg}(J) = 1 \\implies 0 \\in \\operatorname{Sp}(J)$ et $\\dim E_0(J) = 2$ avec base"
+        points: 4
+      - critere: "$J u = 3 u \\implies 3 \\in \\operatorname{Sp}(J)$"
+        points: 2
+      - critere: "Argument de somme directe $2 + 1 = 3$ (diagonalisabilité + spectre complet) et $J^k = 3^{k-1} J$"
+        points: 4
+
+  - id: ex-diag-polynome-annul
+    palier: 3
+    titre: Matrice non diagonalisable et calcul de A^n par polynôme annulateur
+    minutes: 20
+    etapes: [polynomes-annulateurs, criteres-diag]
+    origine: type concours
+    enonce: |
+      On considère la matrice $A = \begin{pmatrix} 2 & 1 \\ -1 & 4 \end{pmatrix} \in \mathcal{M}_2(\R)$.
+      1. Vérifier que le polynôme $P(X) = (X - 3)^2 = X^2 - 6X + 9$ est annulateur de $A$, et en déduire $A^{-1}$.
+      2. Déterminer $\operatorname{Sp}(A)$ et montrer que $A$ n'est **pas** diagonalisable.
+      3. Pour $n \in \N$, déterminer le reste $R_n(X) = a_n X + b_n$ de la division euclidienne de $X^n$ par $(X - 3)^2$, puis en déduire $A^n$ pour tout $n \in \N$.
+    indices:
+      - "$A - 3I_2 = \\begin{pmatrix} -1 & 1 \\\\ -1 & 1 \\end{pmatrix}$ vérifie $(A - 3I_2)^2 = 0$ !"
+      - "$\\operatorname{Sp}(A) \\subset \\{3\\}$, et $A \\neq 3 I_2$ donc $A$ ne peut pas être diagonalisable."
+      - "Écrire $X^n = (X - 3)^2 Q_n(X) + a_n X + b_n$ : évaluer en $3$ donne $3a_n + b_n = 3^n$ ; dériver puis évaluer en $3$ donne $a_n = n 3^{n-1}$."
+    correction: |
+      1. **Polynôme annulateur et inverse** : posons $N = A - 3I_2 = \begin{pmatrix} -1 & 1 \\ -1 & 1 \end{pmatrix}$. On vérifie :
+         $$N^2 = \begin{pmatrix} -1 & 1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} -1 & 1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix} = 0.$$
+         Donc $P(A) = (A - 3I_2)^2 = A^2 - 6A + 9I_2 = 0$.
+         On en tire $A(6I_2 - A) = 9I_2$, donc $A$ est inversible et $A^{-1} = \frac{1}{9}(6I_2 - A) = \frac{1}{9}\begin{pmatrix} 4 & -1 \\ 1 & 2 \end{pmatrix}$.
+      2. **Spectre et non-diagonalisabilité** : $P(X) = (X - 3)^2$ annule $A$, donc $\operatorname{Sp}(A) \subset \{3\}$. De plus $N = A - 3I_2$ est de rang $1 < 2$, donc $3 \in \operatorname{Sp}(A)$ et $\dim E_3(A) = 2 - 1 = 1 < 2$. Ainsi $\operatorname{Sp}(A) = \{3\}$ et **$A$ n'est pas diagonalisable** (une matrice diagonalisable de spectre $\{3\}$ serait $P(3I_2)P^{-1} = 3I_2 \neq A$).
+      3. **Division euclidienne et $A^n$** : pour $n \in \N$, il existe $Q_n \in \R[X]$ et $a_n, b_n \in \R$ tels que :
+         $$X^n = (X - 3)^2 Q_n(X) + a_n X + b_n.$$
+         - En $X = 3$ : $3^n = 3 a_n + b_n$.
+         - En dérivant : $n X^{n-1} = 2(X - 3) Q_n(X) + (X - 3)^2 Q_n'(X) + a_n$, puis en $X = 3$ : $a_n = n 3^{n-1}$ (valable aussi pour $n = 0$ avec $a_0 = 0$).
+         - D'où $b_n = 3^n - 3 a_n = 3^n - n 3^n = (1 - n) 3^n$, soit $R_n(X) = n 3^{n-1}(X - 3) + 3^n$.
+         En évaluant en $A$ (comme $(A - 3I_2)^2 = 0$) :
+         $$A^n = 3^n I_2 + n 3^{n-1} N = 3^{n-1}\begin{pmatrix} 3 - n & n \\ -n & 3 + n \end{pmatrix} \quad (n \geqslant 1, \text{ et } I_2 \text{ pour } n = 0).$$
+    bareme:
+      - critere: "$(A - 3I_2)^2 = 0$ et calcul de $A^{-1}$ via le polynôme annulateur"
+        points: 3
+      - critere: "$\\operatorname{Sp}(A) = \\{3\\}$ et preuve que $A$ n'est pas diagonalisable"
+        points: 3
+      - critere: "Division euclidienne ($a_n = n 3^{n-1}$, $b_n = (1 - n) 3^n$) et formule explicite de $A^n$"
+        points: 6
+
+  - id: ex-diag-suite-3x3
+    palier: 4
+    titre: Valeur propre double diagonalisable et suite récurrente vectorielle 3 × 3
+    minutes: 25
+    etapes: [elements-propres, somme-directe-sep, criteres-diag]
+    origine: type concours
+    enonce: |
+      On considère la matrice triangulaire supérieure :
+      $$A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 1 & 1 \end{pmatrix} \in \mathcal{M}_3(\R)$$
+      et la suite de vecteurs $X_{n+1} = A X_n$ avec $X_0 = (1, 1, 0)^\top$.
+      1. Donner $\operatorname{Sp}(A)$ sans calcul.
+      2. Déterminer une base de $E_1(A)$ et une base de $E_2(A)$. En déduire que $A$ est diagonalisable bien que $1$ soit valeur propre double.
+      3. Écrire $A = P D P^{-1}$, calculer $P^{-1}$ puis $A^n$ pour tout $n \in \N$.
+      4. En déduire l'expression explicite de $X_n = (x_n, y_n, z_n)^\top$ en fonction de $n$.
+    indices:
+      - "$A$ est triangulaire supérieure : $\\operatorname{Sp}(A) = \\{1, 2\\}$."
+      - "$A - I_3$ a une seule colonne non nulle (la 2e : $(1, 1, 1)^\\top$), donc $\\operatorname{rg}(A - I_3) = 1$ et $\\dim E_1(A) = 2$ !"
+      - "$E_1(A) = \\operatorname{Vect}(e_1, e_3)$ et $E_2(A) = \\operatorname{Vect}((1, 1, 1)^\\top)$."
+    correction: |
+      1. $A$ est triangulaire supérieure, donc ses valeurs propres sont ses coefficients diagonaux : **$\operatorname{Sp}(A) = \{1, 2\}$**.
+      2. **Sous-espaces propres** :
+         - $A - I_3 = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 1 & 0 \end{pmatrix}$ est de rang $1$, donc $\dim E_1(A) = 3 - 1 = 2$. L'équation est simplement $y = 0$, d'où $E_1(A) = \operatorname{Vect}(e_1, e_3)$ avec $e_1 = (1, 0, 0)^\top$ et $e_3 = (0, 0, 1)^\top$.
+         - $A - 2I_3 = \begin{pmatrix} -1 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 1 & -1 \end{pmatrix}$ donne $x = y$ et $z = y$, d'où $E_2(A) = \operatorname{Vect}(v)$ avec $v = (1, 1, 1)^\top$ ($\dim E_2(A) = 1$).
+         - Comme $\dim E_1(A) + \dim E_2(A) = 2 + 1 = 3 = \dim(\R^3)$, **$A$ est diagonalisable**.
+      3. **Diagonalisation et $A^n$** : posons $P = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}$ et $D = \operatorname{diag}(1, 1, 2)$.
+         On résout $P Y = X$ : $y_3 = x_2$, $y_1 = x_1 - x_2$, $y_2 = x_3 - x_2$, donc :
+         $$P^{-1} = \begin{pmatrix} 1 & -1 & 0 \\ 0 & -1 & 1 \\ 0 & 1 & 0 \end{pmatrix}.$$
+         Pour tout $n \in \N$ :
+         $$A^n = P D^n P^{-1} = \begin{pmatrix} 1 & 0 & 2^n \\ 0 & 0 & 2^n \\ 0 & 1 & 2^n \end{pmatrix}\begin{pmatrix} 1 & -1 & 0 \\ 0 & -1 & 1 \\ 0 & 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 2^n - 1 & 0 \\ 0 & 2^n & 0 \\ 0 & 2^n - 1 & 1 \end{pmatrix}.$$
+      4. **Suite $X_n = A^n X_0$** avec $X_0 = (1, 1, 0)^\top$ :
+         $$X_n = \begin{pmatrix} 1 + (2^n - 1) \\ 2^n \\ 2^n - 1 \end{pmatrix} = \begin{pmatrix} 2^n \\ 2^n \\ 2^n - 1 \end{pmatrix}.$$
+         *(Vérification : $X_0 = (1, 1, 0)^\top$, $X_1 = (2, 2, 1)^\top = A X_0$.)*
+    bareme:
+      - critere: "$\\operatorname{Sp}(A) = \\{1, 2\\}$ par triangularité"
+        points: 2
+      - critere: "Bases exactes de $E_1(A)$ ($\\dim = 2$) et $E_2(A)$ ($\\dim = 1$) et conclusion diagonalisable"
+        points: 4
+      - critere: "$P$, $P^{-1}$ et $A^n$ exacts"
+        points: 5
+      - critere: "$X_n = (2^n, 2^n, 2^n - 1)^\\top$ avec vérification $n = 0, 1$"
+        points: 3

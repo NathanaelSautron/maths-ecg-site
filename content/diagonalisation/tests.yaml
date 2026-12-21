@@ -1,0 +1,131 @@
+entree:
+  - id: e-diag-tri
+    type: numerique
+    enonce: |
+      Quelle est la plus grande valeur propre de la matrice triangulaire $T = \begin{pmatrix} 2 & 5 & -1 \\ 0 & 7 & 3 \\ 0 & 0 & -4 \end{pmatrix}$ ?
+    reponse: 7
+    tolerance: 0
+    explication: |
+      Les valeurs propres d'une matrice triangulaire sont ses coefficients diagonaux : $\operatorname{Sp}(T) = \{-4, 2, 7\}$, donc la plus grande vaut $7$.
+  - id: e-diag-inv
+    type: vraifaux
+    enonce: |
+      Une matrice carrée $A \in \mathcal{M}_n(\R)$ est inversible si et seulement si $0 \notin \operatorname{Sp}(A)$.
+    reponse: true
+    explication: |
+      Vrai : $0 \in \operatorname{Sp}(A) \iff \ker(A) \neq \{0\} \iff A$ n'est pas inversible.
+  - id: e-diag-vp-nul
+    type: vraifaux
+    enonce: |
+      Le vecteur nul $0_E$ est un vecteur propre de tout endomorphisme $f \in \mathcal{L}(E)$.
+    reponse: false
+    explication: |
+      Faux : par définition, un vecteur propre est toujours **non nul** (même si $0_E \in E_\lambda(f)$).
+  - id: e-diag-2x2-tr
+    type: numerique
+    enonce: |
+      Une matrice $A \in \mathcal{M}_2(\R)$ possède les deux valeurs propres $2$ et $5$. Quelle est sa trace $\operatorname{tr}(A)$ ?
+    reponse: 7
+    tolerance: 0
+    explication: |
+      $A$ est diagonalisable, donc semblable à $\operatorname{diag}(2, 5)$ : par invariance de la trace, $\operatorname{tr}(A) = 2 + 5 = 7$.
+  - id: e-diag-proj
+    type: vraifaux
+    enonce: |
+      Tout projecteur $p \in \mathcal{L}(E)$ ($p^2 = p$) en dimension finie est diagonalisable.
+    reponse: true
+    explication: |
+      Vrai : $E = \operatorname{Im}(p) \oplus \ker(p) = E_1(p) \oplus E_0(p)$.
+
+sortie:
+  - id: s-diag-2x2-max
+    etape: elements-propres
+    type: numerique
+    enonce: |
+      Quelle est la plus grande valeur propre de $A = \begin{pmatrix} 3 & 2 \\ 2 & 3 \end{pmatrix}$ ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      $\operatorname{tr}(A) = 6$, $\det(A) = 5$, donc $\lambda^2 - 6\lambda + 5 = (\lambda - 1)(\lambda - 5) = 0$ : $\operatorname{Sp}(A) = \{1, 5\}$, max $= 5$.
+  - id: s-diag-rot
+    etape: elements-propres
+    type: numerique
+    enonce: |
+      Combien de valeurs propres **réelles** possède la matrice $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ ?
+    reponse: 0
+    tolerance: 0
+    explication: |
+      $\lambda^2 - 0\cdot \lambda + 1 = \lambda^2 + 1 = 0$ n'a aucune racine réelle, donc $\operatorname{Sp}(R) = \emptyset$ ($0$ valeur propre réelle).
+  - id: s-diag-sommedir
+    etape: somme-directe-sep
+    type: vraifaux
+    enonce: |
+      Si $u \in E_2(A) \setminus \{0\}$ et $v \in E_5(A) \setminus \{0\}$, alors la famille $(u, v)$ est nécessairement libre.
+    reponse: true
+    explication: |
+      Vrai : $2 \neq 5$, donc $E_2(A)$ et $E_5(A)$ sont en somme directe, et deux vecteurs non nuls issus de sous-espaces en somme directe forment une famille libre.
+  - id: s-diag-dim-sep
+    etape: somme-directe-sep
+    type: numerique
+    enonce: |
+      Soit $A \in \mathcal{M}_4(\R)$ de rang $1$ et de trace $6$. Quelle est la dimension du sous-espace propre $E_0(A)$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      Par le théorème du rang : $\dim E_0(A) = \dim\ker(A) = 4 - \operatorname{rg}(A) = 4 - 1 = 3$.
+  - id: s-diag-annul-rec
+    etape: polynomes-annulateurs
+    type: vraifaux
+    enonce: |
+      Si $P(X) = (X - 1)(X - 4)$ est un polynôme annulateur d'une matrice $A \in \mathcal{M}_3(\R)$, alors $4$ est nécessairement valeur propre de $A$.
+    reponse: false
+    explication: |
+      Faux : on a seulement l'inclusion $\operatorname{Sp}(A) \subset \{1, 4\}$. Par exemple $A = I_3$ vérifie $(A - I_3)(A - 4I_3) = 0$ sans que $4$ soit valeur propre.
+  - id: s-diag-annul-inv
+    etape: polynomes-annulateurs
+    type: numerique
+    enonce: |
+      Soit $A \in \mathcal{M}_n(\R)$ telle que $A^2 - 4A + 3 I_n = 0$. Pour quel réel $\alpha$ a-t-on $A^{-1} = \alpha (4 I_n - A)$ ? (Donner la valeur exacte ou à $10^{-3}$ près.)
+    reponse: 0.333333
+    tolerance: 0.001
+    explication: |
+      $A(4 I_n - A) = 3 I_n \implies A \cdot \frac{1}{3}(4 I_n - A) = I_n$, donc $\alpha = \frac{1}{3} \approx 0{,}333$.
+  - id: s-diag-non-diag
+    etape: criteres-diag
+    type: qcm
+    enonce: |
+      Parmi les matrices suivantes de $\mathcal{M}_2(\R)$, lesquelles sont **diagonalisables dans $\mathcal{M}_2(\R)$** ? (plusieurs réponses)
+    choix:
+      - "$\\begin{pmatrix} 3 & 0 \\\\ 0 & 3 \\end{pmatrix}$"
+      - "$\\begin{pmatrix} 3 & 1 \\\\ 0 & 3 \\end{pmatrix}$"
+      - "$\\begin{pmatrix} 1 & 4 \\\\ 0 & -2 \\end{pmatrix}$"
+      - "$\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$"
+    reponses: [0, 2]
+    explication: |
+      La première est déjà diagonale ; la troisième est triangulaire à $2$ valeurs propres distinctes ($1$ et $-2$), donc diagonalisable. La deuxième a $\operatorname{Sp}=\{3\}$ et $\dim E_3 = 1 < 2$ ; la quatrième n'a aucune valeur propre réelle.
+  - id: s-diag-cns-qcm
+    etape: criteres-diag
+    type: vraifaux
+    enonce: |
+      Une matrice $A \in \mathcal{M}_3(\R)$ qui ne possède que $2$ valeurs propres réelles distinctes ne peut jamais être diagonalisable.
+    reponse: false
+    explication: |
+      Faux : il suffit que l'un des deux sous-espaces propres soit de dimension $2$ et l'autre de dimension $1$ (ex. $\operatorname{diag}(1, 1, 2)$ ou $J_3$).
+  - id: s-diag-sym-tr
+    etape: criteres-diag
+    type: numerique
+    enonce: |
+      Soit $A \in \mathcal{M}_3(\R)$ une matrice diagonalisable de valeurs propres $1$ (avec $\dim E_1 = 2$) et $-4$ (avec $\dim E_{-4} = 1$). Quelle est la trace $\operatorname{tr}(A)$ ?
+    reponse: -2
+    tolerance: 0
+    explication: |
+      $A$ est semblable à $\operatorname{diag}(1, 1, -4)$, donc $\operatorname{tr}(A) = 1 + 1 + (-4) = -2$.
+  - id: s-diag-stationnaire
+    etape: criteres-diag
+    type: numerique
+    enonce: |
+      Pour la matrice de transition $M = \begin{pmatrix} 0{,}8 & 0{,}3 \\ 0{,}2 & 0{,}7 \end{pmatrix}$, vers quelle probabilité de régime calme $p_\infty$ converge $M^n X_0$ quand $n \to +\infty$ (pour tout $X_0$ de somme $1$) ?
+    reponse: 0.6
+    tolerance: 0.001
+    explication: |
+      Le vecteur propre associé à $\lambda_1 = 1$ de somme $1$ vérifie $-0{,}2 p + 0{,}3(1 - p) = 0 \implies 0{,}5 p = 0{,}3 \implies p_\infty = 0{,}6$.

@@ -1,0 +1,17 @@
+pont:
+  titre: "Diagonalisation en finance : régimes de marché, migrations de crédit et ACP"
+  sections:
+    - titre: Matrices stochastiques, valeur propre 1 et migrations de crédit
+      horsProgramme: true
+      contenu: |
+        En risque de crédit, une matrice de transition annuelle de notations (AAA, AA, A, BBB, …, Défaut) a ses colonnes (ou lignes selon la convention) de somme $1$ et à coefficients positifs : **$1$ est toujours valeur propre**, et toutes les autres valeurs propres vérifient $|\lambda| \leqslant 1$.
+
+        Lorsque la matrice est diagonalisable et que $|\lambda_k| < 1$ pour $k \geqslant 2$, la vitesse de convergence vers l'état stationnaire est entièrement pilotée par la deuxième plus grande valeur propre en module (le *trou spectral*).
+    - titre: Stabilité des systèmes dynamiques et retour à la moyenne
+      horsProgramme: true
+      contenu: |
+        Dans un modèle vectoriel autorégressif $\text{VAR}(1)$ ($X_{t+1} = A X_t + \varepsilon_{t+1}$, Module 7), le processus est **stationnaire** si et seulement si toutes les valeurs propres de $A$ (y compris complexes) vérifient $|\lambda| < 1$. Si une valeur propre dépasse $1$ en module, le système explose exponentiellement.
+    - titre: Vers le théorème spectral et les matrices symétriques (Module 2)
+      horsProgramme: false
+      contenu: |
+        Une matrice réelle quelconque n'est pas toujours diagonalisable dans $\R$ (ex. $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ou une rotation). En revanche, toute **matrice symétrique réelle** (comme une matrice de covariance $\Sigma$) est **toujours** diagonalisable dans une base **orthonormée** : c'est le théorème spectral, sommet du **Module 2 (Algèbre bilinéaire)**.
