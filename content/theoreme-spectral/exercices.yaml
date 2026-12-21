@@ -1,0 +1,158 @@
+exercices:
+  - id: ex-spec-2x2
+    palier: 1
+    minutes: 10
+    titre: Diagonalisation orthogonale d'une matrice symétrique 2×2
+    enonce: |
+      On considère la matrice symétrique :
+      $$A = \begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix}.$$
+      1. Calculer les valeurs propres de $A$.
+      2. Déterminer une matrice orthogonale $P \in \mathcal{O}_2(\R)$ et une matrice diagonale $D$ telles que $A = P D {}^t P$.
+      3. Écrire la forme quadratique $q_A(x, y) = {}^t X A X$ dans la base canonique puis dans la base propre, et donner son signe.
+    indices:
+      - "En $2 \\times 2$, utilise $\\lambda^2 - \\operatorname{tr}(A)\\lambda + \\det(A) = 0$."
+      - "Pour $E_5(A)$, résous $-2x + 4y = 0$, puis normalise le vecteur propre obtenu."
+      - "Les deux valeurs propres sont de signes contraires : que peut-on en déduire pour $q_A$ ?"
+    correction: |
+      1. **Valeurs propres** : $\operatorname{tr}(A) = 3 - 3 = 0$ et $\det(A) = -9 - 16 = -25$.
+         L'équation $\lambda^2 - 25 = 0$ donne $\operatorname{Sp}(A) = \{5, -5\}$.
+
+      2. **Diagonalisation orthogonale** :
+         - Pour $\lambda_1 = 5$ : $(A - 5 I_2)X = 0 \iff -2x + 4y = 0 \iff x = 2y$, donc $v_1 = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 \\ 1 \end{pmatrix}$ est un vecteur propre unitaire.
+         - Pour $\lambda_2 = -5$ : $(A + 5 I_2)X = 0 \iff 8x + 4y = 0 \iff y = -2x$, donc $v_2 = \frac{1}{\sqrt{5}}\begin{pmatrix} -1 \\ 2 \end{pmatrix}$ est un vecteur propre unitaire.
+         On vérifie $\langle v_1, v_2 \rangle = 0$ (garanti par le théorème spectral). En posant :
+         $$P = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 & -1 \\ 1 & 2 \end{pmatrix} \in \mathcal{O}_2(\R), \qquad D = \begin{pmatrix} 5 & 0 \\ 0 & -5 \end{pmatrix},$$
+         on a bien $A = P D {}^t P$.
+
+      3. **Forme quadratique et signe** :
+         $q_A(x, y) = 3x^2 + 8xy - 3y^2$. Dans les coordonnées propres $Y = {}^t P X$, $q_A(X) = 5 y_1^2 - 5 y_2^2$.
+         Comme $5 > 0$ et $-5 < 0$, la forme quadratique $q_A$ est **indéfinie** (elle prend des valeurs strictement positives et strictement négatives).
+    bareme:
+      - critere: "Calcul exact de $\\operatorname{Sp}(A) = \\{5, -5\\}$"
+        points: 3
+      - critere: "Vecteurs propres unitaires, vérification d'orthogonalité et écriture $A = P D {}^t P$"
+        points: 4
+      - critere: "Expression de $q_A$ dans les deux bases et conclusion (indéfinie)"
+        points: 3
+
+  - id: ex-spec-3x3-equicorr
+    palier: 2
+    minutes: 20
+    titre: Diagonalisation orthogonale 3×3 avec sous-espace propre de dimension 2
+    enonce: |
+      On considère la matrice symétrique (modèle de trois actifs équicorrélés) :
+      $$A = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}.$$
+      1. Écrire $A = I_3 + J$ où $J$ est la matrice remplie de $1$. En déduire sans calcul de déterminant le spectre de $A$ et la dimension de chaque sous-espace propre.
+      2. Déterminer une base orthonormée de chaque sous-espace propre (en veillant à orthogonaliser le sous-espace de dimension $2$) et en déduire $P \in \mathcal{O}_3(\R)$ telle que $A = P D {}^t P$.
+      3. $A$ est-elle symétrique définie positive ?
+    indices:
+      - "$J$ est de rang $1$ : son noyau est de dimension $2$ (donc $0 \\in \\operatorname{Sp}(J)$ avec $\\dim E_0(J) = 2$), et $\\operatorname{tr}(J) = 3$ donne l'autre valeur propre."
+      - "Pour $E_1(A) = \\{(x, y, z) \\mid x + y + z = 0\\}$, pars de $u_1 = (1, -1, 0)$ puis cherche un vecteur de $E_1(A)$ orthogonal à $u_1$ (par exemple $u_2 = (1, 1, -2)$)."
+      - "N'oublie pas de diviser chaque vecteur par sa norme ($\\sqrt{3}$, $\\sqrt{2}$, $\\sqrt{6}$)."
+    correction: |
+      1. **Spectre de $A$** :
+         $A = I_3 + J$ où $J$ a toutes ses colonnes égales à $(1, 1, 1)^\top$, donc $\operatorname{rg}(J) = 1$.
+         Par le théorème du rang, $\dim E_0(J) = \dim \ker(J) = 3 - 1 = 2$. Comme $J$ est symétrique, elle est diagonalisable et la somme de ses valeurs propres (comptées avec multiplicité) vaut $\operatorname{tr}(J) = 3$, donc la troisième valeur propre est $3$ (de multiplicité $1$, associée à $(1, 1, 1)^\top$).
+         Comme $A = I_3 + J$, $\operatorname{Sp}(A) = \{4, 1\}$ avec $\dim E_4(A) = 1$ et $\dim E_1(A) = 2$.
+
+      2. **Bases orthonormées et matrice $P$** :
+         - Pour $E_4(A) = \operatorname{Vect}((1, 1, 1)^\top)$ : on normalise, $e_1 = \frac{1}{\sqrt{3}}\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$.
+         - Pour $E_1(A) = \ker(J) = \{(x, y, z) \in \R^3 \mid x + y + z = 0\}$ : on choisit $u_1 = (1, -1, 0)^\top \in E_1(A)$, de norme $\sqrt{2}$, d'où $e_2 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}$.
+           On cherche $u_2 = (x, y, z)^\top \in E_1(A)$ orthogonal à $e_2$ : $x - y = 0$ et $x + y + z = 0 \implies u_2 = (1, 1, -2)^\top$, de norme $\sqrt{1 + 1 + 4} = \sqrt{6}$, d'où $e_3 = \frac{1}{\sqrt{6}}\begin{pmatrix} 1 \\ 1 \\ -2 \end{pmatrix}$.
+         On vérifie que $(e_1, e_2, e_3)$ est une BON de $\R^3$. Ainsi :
+         $$P = \begin{pmatrix} \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\ \frac{1}{\sqrt{3}} & -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\ \frac{1}{\sqrt{3}} & 0 & -\frac{2}{\sqrt{6}} \end{pmatrix} \in \mathcal{O}_3(\R), \qquad D = \operatorname{diag}(4, 1, 1), \qquad A = P D {}^t P.$$
+
+      3. **Définie positivité** :
+         Toutes les valeurs propres de $A$ ($4$ et $1$) sont strictement positives, donc $A \in \mathcal{S}_3^{++}(\R)$ (symétrique définie positive).
+    bareme:
+      - critere: "Détermination rapide du spectre $\\{4, 1\\}$ et des dimensions via $J$ et la trace"
+        points: 3
+      - critere: "Orthonormalisation correcte de $E_1(A)$ (dimension 2) et matrice $P \\in \\mathcal{O}_3(\\R)$"
+        points: 5
+      - critere: "Conclusion rigoureuse $A \\in \\mathcal{S}_3^{++}(\\R)$"
+        points: 2
+
+  - id: ex-spec-def-pos-ps
+    palier: 3
+    minutes: 20
+    titre: Signe d'une forme quadratique et produit scalaire associé à A ∈ S_n⁺⁺(R)
+    enonce: |
+      1. On considère sur $\R^3$ la forme quadratique $q(x, y, z) = x^2 + 3y^2 + 3z^2 + 2yz$.
+         Écrire sa matrice symétrique $B \in \mathcal{S}_3(\R)$, calculer $\operatorname{Sp}(B)$ et montrer que $B \in \mathcal{S}_3^{++}(\R)$.
+      2. Soit $A \in \mathcal{S}_n^{++}(\R)$ une matrice symétrique définie positive quelconque.
+         - Montrer que $A$ est inversible et que $A^{-1} \in \mathcal{S}_n^{++}(\R)$.
+         - Montrer que l'application $\varphi_A(X, Y) = {}^t X A Y$ définit un produit scalaire sur $\R^n$.
+    indices:
+      - "Pour $B$, le coefficient devant $yz$ est $2$, donc $b_{23} = b_{32} = 1$. La matrice est diagonale par blocs ($1 \\times 1$ et $2 \\times 2$)."
+      - "Pour $A^{-1}$, écris $A = P D {}^t P$ avec $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$ ($\\lambda_k > 0$) et inverse directement cette décomposition."
+      - "Pour la symétrie de $\\varphi_A$, rappelle-toi qu'un scalaire $1 \\times 1$ est égal à sa transposée : ${}^t({}^t X A Y) = {}^t Y {}^t A X$."
+    correction: |
+      1. **Matrice et spectre de $B$** :
+         $$B = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 3 & 1 \\ 0 & 1 & 3 \end{pmatrix}.$$
+         $B$ est diagonale par blocs : le bloc $1 \times 1$ donne la valeur propre $1$, et le bloc $2 \times 2$ $\begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$ a pour trace $6$ et déterminant $8$, soit $\lambda^2 - 6\lambda + 8 = (\lambda - 2)(\lambda - 4) = 0$.
+         Donc $\operatorname{Sp}(B) = \{1, 2, 4\} \subset \R_+^*$, ce qui prouve que $B \in \mathcal{S}_3^{++}(\R)$.
+
+      2. **Propriétés de $A \in \mathcal{S}_n^{++}(\R)$** :
+         - **Inversibilité et $A^{-1} \in \mathcal{S}_n^{++}(\R)$** : par le théorème spectral, $A = P D {}^t P$ avec $P \in \mathcal{O}_n(\R)$ et $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ où chaque $\lambda_k > 0$. En particulier $0 \notin \operatorname{Sp}(A)$, donc $A$ est inversible et :
+           $$A^{-1} = ({}^t P)^{-1} D^{-1} P^{-1} = P \operatorname{diag}\!\left(\frac{1}{\lambda_1}, \dots, \frac{1}{\lambda_n}\right) {}^t P.$$
+           Ainsi ${}^t(A^{-1}) = A^{-1}$ et $\operatorname{Sp}(A^{-1}) = \{1/\lambda_1, \dots, 1/\lambda_n\} \subset \R_+^*$, donc $A^{-1} \in \mathcal{S}_n^{++}(\R)$.
+         - **Produit scalaire $\varphi_A$** :
+           - *Bilinéarité* : immédiate par bilinéarité du produit matriciel.
+           - *Symétrie* : $\varphi_A(X, Y)$ est une matrice $1 \times 1$, donc égale à sa transposée :
+             $$\varphi_A(X, Y) = {}^t({}^t X A Y) = {}^t Y {}^t A X = {}^t Y A X = \varphi_A(Y, X)$$
+             car ${}^t A = A$.
+           - *Positivité et caractère défini* : pour tout $X \in \R^n$, $\varphi_A(X, X) = {}^t X A X = q_A(X) \geqslant 0$, et comme $A \in \mathcal{S}_n^{++}(\R)$, $q_A(X) = 0 \implies X = 0$.
+           Donc $\varphi_A$ est bien un produit scalaire sur $\R^n$.
+    bareme:
+      - critere: "Matrice $B$ exacte (terme croisé divisé par 2) et spectre $\\{1, 2, 4\\}$"
+        points: 3
+      - critere: "Preuve complète de $A^{-1} \\in \\mathcal{S}_n^{++}(\\R)$ via la décomposition spectrale"
+        points: 3
+      - critere: "Vérification rigoureuse des 4 axiomes du produit scalaire pour $\\varphi_A$"
+        points: 4
+
+  - id: ex-spec-racine-gram
+    palier: 4
+    minutes: 25
+    titre: Racine carrée symétrique positive et matrices de covariance (concours)
+    enonce: |
+      1. Soit $A \in \mathcal{S}_n^+(\R)$ (symétrique positive). Démontrer qu'il existe une matrice $S \in \mathcal{S}_n^+(\R)$ telle que $S^2 = A$ (appelée *racine carrée symétrique positive* de $A$).
+      2. Soit $X \in \mathcal{M}_{T, n}(\R)$ une matrice de rendements centrés ($T$ observations, $n$ actifs). On définit la matrice de covariance empirique $\Sigma = \frac{1}{T} {}^t X X \in \mathcal{M}_n(\R)$.
+         - Démontrer que $\Sigma \in \mathcal{S}_n^+(\R)$.
+         - Donner une condition nécessaire et suffisante sur le rang de $X$ pour que $\Sigma \in \mathcal{S}_n^{++}(\R)$.
+      3. **Application au quotient de Rayleigh** : soit $\Sigma \in \mathcal{S}_n^{++}(\R)$ de plus petite valeur propre $\lambda_{\min} > 0$ et de plus grande valeur propre $\lambda_{\max}$. Montrer que pour tout portefeuille $w \in \R^n \setminus \{0\}$ :
+         $$\lambda_{\min} \|w\|_2^2 \leqslant {}^t w \Sigma w \leqslant \lambda_{\max} \|w\|_2^2,$$
+         et en déduire que la norme euclidienne induite $\|w\|_\Sigma = \sqrt{{}^t w \Sigma w}$ vérifie $\sqrt{\lambda_{\min}} \|w\|_2 \leqslant \|w\|_\Sigma \leqslant \sqrt{\lambda_{\max}} \|w\|_2$.
+    indices:
+      - "Pour la question 1, écris $A = P D {}^t P$ avec $\\lambda_k \\geqslant 0$, puis pose $S = P \\operatorname{diag}(\\sqrt{\\lambda_1}, \\dots, \\sqrt{\\lambda_n}) {}^t P$."
+      - "Pour la question 2, calcule ${}^t w \\Sigma w = \\frac{1}{T} \\|X w\\|_2^2$ : quand cela peut-il s'annuler pour $w \\neq 0$ ?"
+      - "Pour la question 3, pose $y = {}^t P w$ et utilise le fait que $P$ conserve la norme euclidienne ($\\|y\\|_2 = \\|w\\|_2$)."
+    correction: |
+      1. **Existence d'une racine carrée $S \in \mathcal{S}_n^+(\R)$** :
+         Comme $A \in \mathcal{S}_n^+(\R)$, le théorème spectral donne $A = P D {}^t P$ avec $P \in \mathcal{O}_n(\R)$ et $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ où $\lambda_k \geqslant 0$ pour tout $k$.
+         On peut donc définir $\Delta = \operatorname{diag}(\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n})$ et $S = P \Delta {}^t P$.
+         - *Symétrie* : ${}^t S = {}^t(P \Delta {}^t P) = P {}^t \Delta {}^t P = P \Delta {}^t P = S$.
+         - *Positivité* : $\operatorname{Sp}(S) = \{\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n}\} \subset \R_+$, donc $S \in \mathcal{S}_n^+(\R)$.
+         - *Carré* : $S^2 = (P \Delta {}^t P)(P \Delta {}^t P) = P \Delta ({}^t P P) \Delta {}^t P = P \Delta^2 {}^t P = P D {}^t P = A$.
+         *(Hors programme mais bon à savoir : cette racine carrée dans $\mathcal{S}_n^+(\R)$ est même unique.)*
+
+      2. **Matrice de covariance $\Sigma = \frac{1}{T} {}^t X X$** :
+         - *Symétrie* : ${}^t \Sigma = \frac{1}{T} {}^t({}^t X X) = \frac{1}{T} {}^t X X = \Sigma$.
+         - *Positivité* : pour tout $w \in \R^n$,
+           $${}^t w \Sigma w = \frac{1}{T} {}^t w {}^t X X w = \frac{1}{T} {}^t(Xw)(Xw) = \frac{1}{T} \|X w\|_2^2 \geqslant 0.$$
+           Donc $\Sigma \in \mathcal{S}_n^+(\R)$.
+         - *Définie positivité* : $\Sigma \in \mathcal{S}_n^{++}(\R) \iff (\forall w \neq 0,\ \|X w\|_2^2 > 0) \iff \ker(X) = \{0\} \iff \operatorname{rg}(X) = n$.
+           *(En finance, si $T < n$ — plus d'actifs que de dates d'observation — on a forcément $\operatorname{rg}(X) \leqslant T < n$, donc $\Sigma$ est singulière et non inversible !)*
+
+      3. **Quotient de Rayleigh et équivalence de normes** :
+         Soit $\Sigma = P D {}^t P$ ($P \in \mathcal{O}_n(\R)$) et $y = {}^t P w$. Comme $P$ est orthogonale, $\|y\|_2^2 = \|w\|_2^2$ et ${}^t w \Sigma w = \sum_{k=1}^n \lambda_k y_k^2$.
+         Pour tout $k$, $\lambda_{\min} \leqslant \lambda_k \leqslant \lambda_{\max}$ et $y_k^2 \geqslant 0$, donc :
+         $$\lambda_{\min} \sum_{k=1}^n y_k^2 \leqslant \sum_{k=1}^n \lambda_k y_k^2 \leqslant \lambda_{\max} \sum_{k=1}^n y_k^2 \implies \lambda_{\min} \|w\|_2^2 \leqslant {}^t w \Sigma w \leqslant \lambda_{\max} \|w\|_2^2.$$
+         En prenant la racine carrée (tout est positif), on obtient $\sqrt{\lambda_{\min}} \|w\|_2 \leqslant \|w\|_\Sigma \leqslant \sqrt{\lambda_{\max}} \|w\|_2$.
+    bareme:
+      - critere: "Construction explicite de $S = P \\sqrt{D} {}^t P$ et vérification des 3 propriétés ($S = {}^t S$, $\\operatorname{Sp}(S) \\subset \\R_+$, $S^2 = A$)"
+        points: 4
+      - critere: "Preuve de $\\Sigma \\in \\mathcal{S}_n^+(\\R)$ via $\\|Xw\\|_2^2$ et CNS $\\operatorname{rg}(X) = n$"
+        points: 3
+      - critere: "Encadrement complet du quotient de Rayleigh et passage à la norme $\\|w\\|_\\Sigma$"
+        points: 3

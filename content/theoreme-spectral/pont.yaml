@@ -1,0 +1,15 @@
+pont:
+  titre: "Théorème spectral en finance : ACP des taux, Markowitz et hessienne"
+  sections:
+    - titre: Analyse en composantes principales (ACP) de la courbe des taux
+      horsProgramme: true
+      contenu: |
+        Appliquer le théorème spectral à la matrice de covariance $\Sigma$ des variations quotidiennes des taux d'intérêt (maturités 1 an, 2 ans, …, 30 ans) révèle un résultat célèbre en finance obligataire : les **trois premiers vecteurs propres orthogonaux** expliquent typiquement plus de $95\,\%$ de la variance totale et correspondent au **niveau** (translation parallèle), à la **pente** (pentification) et à la **courbure** (papillon) de la courbe des taux.
+    - titre: Optimisation de Markowitz et matrices de covariance bruitées
+      horsProgramme: true
+      contenu: |
+        Dans la théorie du portefeuille de Markowitz (Module 8), la variance d'un portefeuille $w$ vaut $q_\Sigma(w) = {}^t w \Sigma w$. Pour minimiser cette variance de façon unique et inverser $\Sigma$, on a besoin que $\Sigma \in \mathcal{S}_n^{++}(\R)$. Or lorsque le nombre d'actifs $n$ approche ou dépasse le nombre de dates $T$, les plus petites valeurs propres de la covariance empirique $\frac{1}{T}{}^t X X$ s'effondrent vers $0$ : on recourt alors à des techniques de régularisation (*shrinkage* de Ledoit-Wolf : $\hat{\Sigma} = (1 - \alpha)\Sigma + \alpha \mu I_n$, qui remonte toutes les valeurs propres).
+    - titre: Vers le calcul différentiel et la hessienne (Module 4)
+      horsProgramme: false
+      contenu: |
+        La matrice **hessienne** $H_f(a)$ d'une fonction $\mathcal{C}^2$ de $n$ variables est symétrique (théorème de Schwarz). Le développement limité à l'ordre 2 au voisinage d'un point critique fait apparaître la forme quadratique $\frac{1}{2} {}^t h H_f(a) h$ : c'est donc directement le **signe des valeurs propres de $H_f(a)$** (ce chapitre !) qui décide si $a$ est un minimum local, un maximum local ou un point-selle (Module 4).

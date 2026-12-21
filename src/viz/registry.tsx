@@ -14,6 +14,7 @@ import { ProjecteurPlan } from './ProjecteurPlan';
 import { DirectionsPropres } from './DirectionsPropres';
 import { CauchySchwarz } from './CauchySchwarz';
 import { ProjectionOrthogonale } from './ProjectionOrthogonale';
+import { TheoremeSpectral } from './TheoremeSpectral';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -31,6 +32,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'directions-propres': DirectionsPropres,
   'cauchy-schwarz': CauchySchwarz,
   'projection-orthogonale': ProjectionOrthogonale,
+  'theoreme-spectral': TheoremeSpectral,
 };
 
 export function Viz({ id }: { id: string }) {

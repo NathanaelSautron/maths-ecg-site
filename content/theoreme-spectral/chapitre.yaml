@@ -1,0 +1,45 @@
+id: theoreme-spectral
+titre: Matrices symétriques, théorème spectral et formes quadratiques
+prerequis: [diagonalisation, projection-orthogonale]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Endomorphismes symétriques, stabilité de $F^\\perp$ et orthogonalité des sous-espaces propres"
+    - "Théorème spectral : diagonalisation en base orthonormée ($A = P D {}^t P$, $P \\in \\mathcal{O}_n(\\R)$)"
+    - "Forme quadratique $q_A(x) = {}^t X A X$ et réduction en somme de carrés $\\sum \\lambda_k y_k^2$"
+    - "Matrices symétriques positives ($\\mathcal{S}_n^+(\\R)$), définies positives ($\\mathcal{S}_n^{++}(\\R)$) et quotient de Rayleigh"
+manuel:
+  - source: complements
+    chapitre: Chapitre 14
+    pages: 229-240
+    note: Endomorphismes et matrices symétriques (approfondies)
+objectif:
+  savoirFaire:
+    - "Reconnaître un endomorphisme symétrique et démontrer l'orthogonalité des sous-espaces propres associés à des valeurs propres distinctes."
+    - "Appliquer le théorème spectral pour diagonaliser une matrice symétrique réelle $A = P D {}^t P$ avec $P$ orthogonale (en orthonormalisant chaque sous-espace propre de dimension $\\geqslant 2$)."
+    - "Passer d'une forme quadratique $q_A(x)$ à sa matrice symétrique $A$ (et inversement) et déterminer son signe grâce au spectre de $A$."
+    - "Encadrer le quotient de Rayleigh par $\\lambda_{\\min}$ et $\\lambda_{\\max}$ et interpréter une matrice de covariance $\\Sigma \\in \\mathcal{S}_n^{++}(\\R)$ en finance."
+finance:
+  titre: Variance de portefeuille wᵀ Σ w, matrice de covariance et axes principaux de risque
+  probleme: |
+    La matrice de covariance (en $(\%)^2$) des rendements de deux actifs risqués est :
+    $$\Sigma = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}.$$
+    1. Diagonaliser $\Sigma$ dans une base orthonormée : trouver une matrice orthogonale $P \in \mathcal{O}_2(\R)$ et $D = \operatorname{diag}(\lambda_1, \lambda_2)$ ($\lambda_1 \geqslant \lambda_2$) telles que $\Sigma = P D {}^t P$.
+    2. Exprimer la variance d'un portefeuille $w = (w_1, w_2)^\top$, donnée par la forme quadratique $q_\Sigma(w) = {}^t w \Sigma w$, dans les coordonnées propres $y = {}^t P w$. En déduire que $\Sigma$ est symétrique **définie positive**.
+    3. Parmi tous les portefeuilles normalisés $\|w\|_2 = 1$, quelle est la variance maximale, la variance minimale, et quelle part de la variance totale ($\operatorname{tr}(\Sigma)$) porte le premier axe principal ?
+  resolution: |
+    1. **Diagonalisation orthogonale** : $\operatorname{tr}(\Sigma) = 7$ et $\det(\Sigma) = 10 - 4 = 6$, donc les valeurs propres sont les racines de $\lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1) = 0$, soit $\lambda_1 = 6$ et $\lambda_2 = 1$.
+       - Pour $\lambda_1 = 6$ : $(\Sigma - 6I_2)v = 0 \iff -v_1 + 2v_2 = 0$, vecteur propre unitaire $v_1 = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
+       - Pour $\lambda_2 = 1$ : $(\Sigma - I_2)v = 0 \iff 4v_1 + 2v_2 = 0$, vecteur propre unitaire $v_2 = \frac{1}{\sqrt{5}}\begin{pmatrix} -1 \\ 2 \end{pmatrix}$.
+       Les deux vecteurs sont orthogonaux ($\langle v_1, v_2 \rangle = 0$), donc $P = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 & -1 \\ 1 & 2 \end{pmatrix} \in \mathcal{O}_2(\R)$ et $\Sigma = P \begin{pmatrix} 6 & 0 \\ 0 & 1 \end{pmatrix} {}^t P$.
+    2. **Forme quadratique et définie positivité** : en posant $y = {}^t P w$,
+       $$q_\Sigma(w) = 5 w_1^2 + 4 w_1 w_2 + 2 w_2^2 = {}^t y D y = 6 y_1^2 + y_2^2.$$
+       Pour tout $w \neq 0$, $y = {}^t P w \neq 0$, donc $q_\Sigma(w) = 6 y_1^2 + y_2^2 > 0$ : $\Sigma \in \mathcal{S}_2^{++}(\R)$ (aucun portefeuille non nul n'a de variance nulle, les deux actifs ne sont pas parfaitement corrélés).
+    3. **Bornes de risque et première composante principale** : comme $P$ est orthogonale, $\|y\|_2 = \|w\|_2 = 1$. Ainsi :
+       $$1 = \lambda_2 (y_1^2 + y_2^2) \leqslant 6 y_1^2 + y_2^2 \leqslant \lambda_1 (y_1^2 + y_2^2) = 6.$$
+       La variance est minimale ($1$) en $w = \pm v_2$ (portefeuille long/short qui annule le facteur commun) et maximale ($6$) en $w = \pm v_1$ (première composante principale de l'ACP), qui concentre $\frac{\lambda_1}{\lambda_1 + \lambda_2} = \frac{6}{7} \approx 85{,}7\,\%$ de la variance totale.
+visualisations:
+  - id: theoreme-spectral
+    titre: Axes propres orthogonaux et ellipse d'iso-risque d'une matrice symétrique 2×2
+    description: "Fais varier $a$, $c$ et la covariance $b$ de $A = \\begin{pmatrix} a & b \\\\ b & c \\end{pmatrix}$ : observe que les axes propres $v_1, v_2$ restent toujours orthogonaux et que $x^\\top A x = 1$ est une ellipse dès que $\\lambda_1, \\lambda_2 > 0$."

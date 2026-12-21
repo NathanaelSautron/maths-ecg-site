@@ -14,5 +14,6 @@ export const VIZ_IDS = [
   'directions-propres',
   'cauchy-schwarz',
   'projection-orthogonale',
+  'theoreme-spectral',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

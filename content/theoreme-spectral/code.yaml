@@ -1,0 +1,113 @@
+code:
+  - id: py-spec-eigh
+    langage: python
+    titre: Diagonalisation orthogonale d'une matrice de covariance avec np.linalg.eigh
+    consigne: |
+      Complète `diag_orthogonale(A)` qui utilise `np.linalg.eigh(A)` (spécialisé pour les matrices symétriques réelles : garantit des valeurs propres réelles triées et une matrice orthogonale `P`) et renvoie `(valeurs_propres, P)` triées par ordre **décroissant**, puis vérifie $P^\top P = I_2$ et $P D P^\top = A$.
+    code: |
+      import numpy as np
+
+      def diag_orthogonale(A):
+          # À COMPLÉTER : utiliser np.linalg.eigh(A) puis trier par ordre décroissant
+          pass
+
+      Sigma = np.array([[5.0, 2.0], [2.0, 2.0]])
+      lambdas, P = diag_orthogonale(Sigma)
+      D = np.diag(lambdas)
+      print("Valeurs propres :", np.round(lambdas, 4))
+      print("P =\n", np.round(P, 4))
+      print("Reconstruction P D P^T =\n", np.round(P @ D @ P.T, 4))
+    solution: |
+      import numpy as np
+
+      def diag_orthogonale(A):
+          vals, vecs = np.linalg.eigh(A)
+          idx = np.argsort(vals)[::-1]
+          return vals[idx], vecs[:, idx]
+
+      Sigma = np.array([[5.0, 2.0], [2.0, 2.0]])
+      lambdas, P = diag_orthogonale(Sigma)
+      D = np.diag(lambdas)
+      print("Valeurs propres :", np.round(lambdas, 4))
+      print("P =\n", np.round(P, 4))
+      print("Reconstruction P D P^T =\n", np.round(P @ D @ P.T, 4))
+    test: |
+      assert np.allclose(lambdas, np.array([6.0, 1.0]), atol=1e-12)
+      assert np.allclose(P.T @ P, np.eye(2), atol=1e-12), "P doit être orthogonale"
+      assert np.allclose(P @ D @ P.T, Sigma, atol=1e-12), "P D P^T doit reconstruire Sigma"
+
+  - id: py-spec-rayleigh
+    langage: python
+    titre: Vérification numérique du quotient de Rayleigh
+    consigne: |
+      Complète `quotient_rayleigh(A, x)` qui renvoie $\frac{x^\top A x}{x^\top x}$ (flottant), puis vérifie sur 500 vecteurs aléatoires que tous les quotients tombent dans $[\lambda_{\min}, \lambda_{\max}]$ et que les bornes sont atteintes sur les vecteurs propres.
+    code: |
+      import numpy as np
+
+      def quotient_rayleigh(A, x):
+          # À COMPLÉTER : renvoyer float((x @ A @ x) / (x @ x))
+          pass
+
+      A = np.array([[2.0, 1.0, 1.0], [1.0, 2.0, 1.0], [1.0, 1.0, 2.0]])
+      vals, vecs = np.linalg.eigh(A)
+      rng = np.random.default_rng(42)
+      X = rng.normal(size=(500, 3))
+      qs = np.array([quotient_rayleigh(A, x) for x in X])
+      q_min_vp = quotient_rayleigh(A, vecs[:, 0])
+      q_max_vp = quotient_rayleigh(A, vecs[:, -1])
+      print("min/max échantillon :", round(float(qs.min()), 4), round(float(qs.max()), 4))
+      print("bornes propres :", round(q_min_vp, 4), round(q_max_vp, 4))
+    solution: |
+      import numpy as np
+
+      def quotient_rayleigh(A, x):
+          return float((x @ A @ x) / (x @ x))
+
+      A = np.array([[2.0, 1.0, 1.0], [1.0, 2.0, 1.0], [1.0, 1.0, 2.0]])
+      vals, vecs = np.linalg.eigh(A)
+      rng = np.random.default_rng(42)
+      X = rng.normal(size=(500, 3))
+      qs = np.array([quotient_rayleigh(A, x) for x in X])
+      q_min_vp = quotient_rayleigh(A, vecs[:, 0])
+      q_max_vp = quotient_rayleigh(A, vecs[:, -1])
+      print("min/max échantillon :", round(float(qs.min()), 4), round(float(qs.max()), 4))
+      print("bornes propres :", round(q_min_vp, 4), round(q_max_vp, 4))
+    test: |
+      assert qs.min() >= vals[0] - 1e-12
+      assert qs.max() <= vals[-1] + 1e-12
+      assert abs(q_min_vp - 1.0) < 1e-12
+      assert abs(q_max_vp - 4.0) < 1e-12
+
+  - id: py-spec-racine
+    langage: python
+    titre: Racine carrée symétrique positive d'une matrice de covariance
+    consigne: |
+      Complète `racine_symetrique(A)` qui, pour $A \in \mathcal{S}_n^+(\R)$, calcule $S = P \operatorname{diag}(\sqrt{\lambda_k}) P^\top$ via `np.linalg.eigh`, puis vérifie $S^\top = S$ et $S^2 = A$.
+    code: |
+      import numpy as np
+
+      def racine_symetrique(A):
+          # À COMPLÉTER : diagonaliser A avec np.linalg.eigh puis renvoyer P @ diag(sqrt(vals)) @ P.T
+          pass
+
+      B = np.array([[1.0, 0.0, 0.0], [0.0, 3.0, 1.0], [0.0, 1.0, 3.0]])
+      S = racine_symetrique(B)
+      print("S =\n", np.round(S, 4))
+      print("S @ S =\n", np.round(S @ S, 4))
+    solution: |
+      import numpy as np
+
+      def racine_symetrique(A):
+          vals, P = np.linalg.eigh(A)
+          if np.any(vals < -1e-12):
+              raise ValueError("La matrice n'est pas symétrique positive")
+          return P @ np.diag(np.sqrt(np.maximum(vals, 0.0))) @ P.T
+
+      B = np.array([[1.0, 0.0, 0.0], [0.0, 3.0, 1.0], [0.0, 1.0, 3.0]])
+      S = racine_symetrique(B)
+      print("S =\n", np.round(S, 4))
+      print("S @ S =\n", np.round(S @ S, 4))
+    test: |
+      assert np.allclose(S, S.T, atol=1e-12), "S doit être symétrique"
+      assert np.allclose(S @ S, B, atol=1e-12), "S^2 doit valoir B"
+      assert np.all(np.linalg.eigvalsh(S) > 0), "S doit être définie positive"

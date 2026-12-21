@@ -1,0 +1,30 @@
+resume: |
+  Endomorphismes symétriques, orthogonalité des sous-espaces propres, théorème spectral ($A = P D {}^t P$), formes quadratiques, matrices positives / définies positives et quotient de Rayleigh.
+sections:
+  - titre: Endomorphismes symétriques
+    statut: demontre
+    contenu: |
+      - $f \in \mathcal{L}(E)$ est **symétrique** ssi $\forall (x, y) \in E^2,\ \langle f(x), y \rangle = \langle x, f(y) \rangle \iff \operatorname{Mat}_{\mathcal{B}}(f) \in \mathcal{S}_n(\R)$ dans une **BON** $\mathcal{B}$ de $E$.
+      - Si $F$ est stable par $f$ symétrique, alors $F^\perp$ est stable par $f$.
+      - Pour $\lambda \neq \mu$, **$E_\lambda(f) \perp E_\mu(f)$** (sous-espaces propres deux à deux orthogonaux).
+      - Un projecteur est orthogonal ssi c'est un endomorphisme symétrique.
+  - titre: Théorème spectral
+    statut: demontre
+    contenu: |
+      - *(Admis)* Toute matrice symétrique réelle $A \in \mathcal{S}_n(\R)$ possède au moins une valeur propre réelle.
+      - **Théorème spectral** *(démontré par récurrence à partir du lemme admis)* : tout endomorphisme symétrique est diagonalisable dans une **BON** de vecteurs propres. Matriciellement, pour tout $A \in \mathcal{S}_n(\R)$, il existe $P \in \mathcal{O}_n(\R)$ ($P^{-1} = {}^t P$) et $D$ diagonale réelle telles que **$A = P D {}^t P$**.
+      - **Piège** : orthonormaliser chaque $E_\lambda(A)$ de dimension $\geqslant 2$ avant de former $P$.
+      - $\operatorname{tr}(A) = \sum_{\lambda \in \operatorname{Sp}(A)} \lambda \dim E_\lambda(A)$.
+  - titre: Formes quadratiques et signe
+    statut: demontre
+    contenu: |
+      - Pour $A \in \mathcal{S}_n(\R)$, $q_A(X) = {}^t X A X = \sum_{i} a_{ii} x_i^2 + 2 \sum_{i < j} a_{ij} x_i x_j$. Avec $Y = {}^t P X$, **$q_A(X) = \sum_{k=1}^n \lambda_k y_k^2$**.
+      - **$A \in \mathcal{S}_n^+(\R)$** ($q_A \geqslant 0$) $\iff \operatorname{Sp}(A) \subset \R_+$ ; **$A \in \mathcal{S}_n^{++}(\R)$** ($q_A > 0$ sur $\R^n \setminus \{0\}$) $\iff \operatorname{Sp}(A) \subset \R_+^*$.
+      - En $2 \times 2$ : $A \in \mathcal{S}_2^{++}(\R) \iff \operatorname{tr}(A) > 0$ et $\det(A) > 0$.
+      - Si $A \in \mathcal{S}_n^{++}(\R)$, alors $A$ est inversible, $A^{-1} \in \mathcal{S}_n^{++}(\R)$ et $(X, Y) \mapsto {}^t X A Y$ est un produit scalaire sur $\R^n$.
+  - titre: Quotient de Rayleigh, racine carrée et finance
+    statut: demontre
+    contenu: |
+      - **Quotient de Rayleigh** : $\forall X \neq 0$, $\lambda_{\min} \leqslant \frac{{}^t X A X}{\|X\|_2^2} \leqslant \lambda_{\max}$, bornes atteintes sur $E_{\lambda_{\min}}(A)$ et $E_{\lambda_{\max}}(A)$.
+      - Toute matrice $A \in \mathcal{S}_n^+(\R)$ admet une racine carrée $S = P \sqrt{D} {}^t P \in \mathcal{S}_n^+(\R)$ ($S^2 = A$).
+      - **Finance** *(simplifié)* : toute matrice de covariance empirique $\Sigma = \frac{1}{T}{}^t X X$ est dans $\mathcal{S}_n^+(\R)$ (et dans $\mathcal{S}_n^{++}(\R)$ ssi $\operatorname{rg}(X) = n$). Ses vecteurs propres orthogonaux sont les axes principaux de risque (ACP).

@@ -1,0 +1,128 @@
+etapes:
+  - id: endo-symetrique
+    titre: Endomorphismes symétriques et orthogonalité des sous-espaces propres
+    intuition: |
+      Dans le Module 1 (`1.4`), une matrice réelle quelconque peut échouer à être diagonalisable (valeurs propres complexes, ou sous-espaces propres trop petits). Les matrices **symétriques réelles** ($A = {}^t A$, omniprésentes en finance : matrices de covariance, de corrélation, hessiennes) ont un comportement idéal : leurs valeurs propres sont toujours réelles et leurs directions propres sont **perpendiculaires**.
+    exemple: |
+      Un projecteur $p \in \mathcal{L}(E)$ est orthogonal si et seulement si il est symétrique : $(\Rightarrow)$ $\langle p_F(x), y \rangle = \langle p_F(x), p_F(y) \rangle = \langle x, p_F(y) \rangle$ ; $(\Leftarrow)$ si $p$ est symétrique et $p^2 = p$, alors $\langle p(x), y - p(y) \rangle = \langle x, p(y) - p^2(y) \rangle = 0$, donc $\operatorname{Im}(p) \perp \ker(p)$.
+    enonce: |
+      Dans un espace euclidien $(E, \langle \cdot, \cdot \rangle)$ de dimension $n \geqslant 1$, un endomorphisme $f \in \mathcal{L}(E)$ est dit **symétrique** si :
+      $$\forall (x, y) \in E^2, \qquad \langle f(x), y \rangle = \langle x, f(y) \rangle.$$
+      - **Caractérisation matricielle en BON** *(démontré)* : si $\mathcal{B}$ est une **base orthonormée** de $E$, alors $f$ est symétrique si et seulement si $\operatorname{Mat}_{\mathcal{B}}(f)$ est symétrique (${}^t A = A$).
+      - **Stabilité de l'orthogonal** *(démontré)* : si $f$ est symétrique et $F$ est stable par $f$ ($f(F) \subset F$), alors **$F^\perp$ est aussi stable par $f$**.
+        *(Preuve : si $x \in F^\perp$ et $y \in F$, alors $\langle f(x), y \rangle = \langle x, f(y) \rangle = 0$ car $f(y) \in F$, donc $f(x) \in F^\perp$.)*
+      - **Orthogonalité des sous-espaces propres** *(démontré)* : si $f$ est symétrique et $\lambda \neq \mu$ sont deux valeurs propres distinctes, alors **$E_\lambda(f) \perp E_\mu(f)$**.
+        *(Preuve : si $f(x) = \lambda x$ et $f(y) = \mu y$, alors $\lambda \langle x, y \rangle = \langle f(x), y \rangle = \langle x, f(y) \rangle = \mu \langle x, y \rangle$, d'où $(\lambda - \mu)\langle x, y \rangle = 0$ et $\langle x, y \rangle = 0$.)*
+    piege: |
+      La caractérisation « $f$ symétrique $\iff \operatorname{Mat}_{\mathcal{B}}(f)$ symétrique » n'est vraie que dans une **base orthonormée** $\mathcal{B}$ ! Dans une base quelconque, un endomorphisme symétrique peut avoir une matrice non symétrique (et réciproquement).
+    question:
+      id: q-spec-orth-sep
+      type: vraifaux
+      enonce: |
+        Si $A \in \mathcal{S}_3(\R)$ admet deux valeurs propres distinctes $\lambda_1 = 2$ et $\lambda_2 = -1$ avec des vecteurs propres associés $u \in E_2(A)$ et $v \in E_{-1}(A)$, alors ${}^t u v = 0$.
+      reponse: true
+      explication: |
+        Vrai : pour toute matrice symétrique réelle, les sous-espaces propres associés à des valeurs propres distinctes sont deux à deux orthogonaux pour le produit scalaire canonique.
+
+  - id: theoreme-spectral
+    titre: Théorème spectral (diagonalisation en base orthonormée)
+    intuition: |
+      Le théorème spectral affirme que toute matrice symétrique réelle agit, après une simple **rotation / symétrie** (matrice orthogonale $P$), comme une simple dilatation le long d'axes perpendiculaires (matrice diagonale $D$). En finance, cela permet de décomposer un portefeuille corrélé en facteurs de risque **indépendants / orthogonaux** (ACP).
+    exemple: |
+      Pour $A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$, $A = P D {}^t P$ avec $D = \operatorname{diag}(6, 1)$ et $P = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 & -1 \\ 1 & 2 \end{pmatrix} \in \mathcal{O}_2(\R)$ (donc $P^{-1} = {}^t P$, aucun calcul d'inverse nécessaire).
+    enonce: |
+      - **Existence d'une valeur propre réelle** *(admis)* : toute matrice symétrique réelle $A \in \mathcal{S}_n(\R)$ (et donc tout endomorphisme symétrique d'un espace euclidien) possède au moins une valeur propre réelle.
+      - **Théorème spectral — version endomorphisme** *(démontré par récurrence à partir du lemme admis)* : tout endomorphisme symétrique $f \in \mathcal{L}(E)$ est diagonalisable, et il existe une **base orthonormée** de $E$ formée de vecteurs propres de $f$.
+        *(Idée de preuve par récurrence sur $n = \dim E$ : on choisit un vecteur propre unitaire $e_1$ ; la droite $D = \operatorname{Vect}(e_1)$ est stable par $f$, donc $D^\perp$ est stable par $f$, et la restriction $f_{|D^\perp}$ est un endomorphisme symétrique en dimension $n - 1$, auquel on applique l'hypothèse de récurrence.)*
+      - **Théorème spectral — version matricielle** *(démontré)* : pour toute matrice symétrique réelle $A \in \mathcal{S}_n(\R)$, il existe une matrice **orthogonale** $P \in \mathcal{O}_n(\R)$ ($P^{-1} = {}^t P$) et une matrice **diagonale réelle** $D \in \mathcal{M}_n(\R)$ telles que :
+        $$A = P D {}^t P.$$
+      - **Trace et spectre** : si $\lambda_1, \dots, \lambda_p$ sont les valeurs propres distinctes de $A \in \mathcal{S}_n(\R)$, alors $\operatorname{tr}(A) = \sum_{i=1}^p \lambda_i \dim E_{\lambda_i}(A)$ (très pratique pour trouver la dernière valeur propre sans calcul !).
+    piege: |
+      Les sous-espaces propres associés à des valeurs propres **distinctes** sont automatiquement orthogonaux entre eux, mais **à l'intérieur d'un même sous-espace propre de dimension $\geqslant 2$**, une base quelconque n'est PAS forcément orthogonale ! Il faut toujours orthonormaliser chaque $E_\lambda$ (par Gram-Schmidt ou à vue) avant de former les colonnes de $P$.
+    question:
+      id: q-spec-trace
+      type: numerique
+      enonce: |
+        Une matrice symétrique $A \in \mathcal{S}_3(\R)$ vérifie $\operatorname{tr}(A) = 7$ et possède la valeur propre $1$ avec $\dim E_1(A) = 2$. Quelle est son autre valeur propre ?
+      reponse: 5
+      tolerance: 0
+      explication: |
+        $A$ étant symétrique réelle, elle est diagonalisable : $\operatorname{tr}(A) = 2 \times 1 + 1 \times \lambda_2 = 7 \implies \lambda_2 = 5$.
+
+  - id: formes-quadratiques
+    titre: Formes quadratiques et réduction en somme de carrés
+    intuition: |
+      En dimension $1$, une fonction purement quadratique s'écrit $a x^2$. En dimension $n$, c'est un polynôme homogène de degré $2$ comme $5w_1^2 + 4w_1w_2 + 2w_2^2$ (la variance d'un portefeuille). Grâce au théorème spectral, un changement de repère orthogonal élimine tous les termes croisés $w_i w_j$ et ramène la forme à une simple somme de carrés $\sum \lambda_k y_k^2$.
+    exemple: |
+      Pour $q(x_1, x_2, x_3) = x_1^2 + 3x_2^2 + 3x_3^2 + 2x_2 x_3$, on divise le coefficient croisé par $2$ pour obtenir la matrice symétrique :
+      $$A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 3 & 1 \\ 0 & 1 & 3 \end{pmatrix}.$$
+    enonce: |
+      À toute matrice symétrique $A = (a_{ij}) \in \mathcal{S}_n(\R)$, on associe la **forme quadratique** $q_A : \R^n \to \R$ définie par :
+      $$q_A(X) = {}^t X A X = \langle X, A X \rangle = \sum_{i=1}^n a_{ii} x_i^2 + 2 \sum_{1 \leqslant i < j \leqslant n} a_{ij} x_i x_j.$$
+      - $q_A$ n'est **pas** linéaire : $q_A(\lambda X) = \lambda^2 q_A(X)$ (homogène de degré $2$).
+      - **Réduction orthogonale** *(démontré)* : si $A = P D {}^t P$ avec $P \in \mathcal{O}_n(\R)$ et $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$, alors en posant $Y = {}^t P X$ (coordonnées de $X$ dans la BON propre) :
+        $$q_A(X) = {}^t X P D {}^t P X = {}^t Y D Y = \sum_{k=1}^n \lambda_k y_k^2.$$
+    piege: |
+      Lorsqu'on extrait la matrice symétrique $A$ d'une forme quadratique développée, **ne pas oublier de diviser par $2$ les coefficients des termes rectangles** $x_i x_j$ ($i \neq j$) ! Par exemple, pour $4 x_1 x_2$, on place $2$ en $(1, 2)$ et $2$ en $(2, 1)$ (et non $4$).
+    question:
+      id: q-spec-fq-mat
+      type: numerique
+      enonce: |
+        Soit la forme quadratique $q(x, y) = 3x^2 - 6xy + 5y^2$ et $A \in \mathcal{S}_2(\R)$ sa matrice symétrique associée. Que vaut le coefficient $a_{1,2}$ ?
+      reponse: -3
+      tolerance: 0
+      explication: |
+        Dans ${}^t X A X = a_{11}x^2 + 2 a_{12} xy + a_{22} y^2$, on identifie $2 a_{12} = -6$, donc $a_{12} = -3$.
+
+  - id: signe-rayleigh
+    titre: Signe d'une forme quadratique, matrices définies positives et quotient de Rayleigh
+    intuition: |
+      En finance, une variance de portefeuille ${}^t w \Sigma w$ doit toujours être $\geqslant 0$ (et $> 0$ si les actifs ne sont pas redondants). En optimisation (`Module 4`), le signe de la forme quadratique associée à la hessienne décide si un point critique est un minimum local, un maximum local ou un point-selle. Tout se lit directement sur le **signe des valeurs propres** de $A$.
+    exemple: |
+      Pour $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, $\operatorname{Sp}(A) = \{1, 3\} \subset \R_+^*$ : $A$ est définie positive, et pour tout $x \neq 0$, $1 \leqslant \frac{{}^t x A x}{\|x\|^2} \leqslant 3$.
+    enonce: |
+      Soit $A \in \mathcal{S}_n(\R)$ de valeurs propres réelles $\lambda_{\min} = \lambda_1 \leqslant \lambda_2 \leqslant \dots \leqslant \lambda_n = \lambda_{\max}$.
+      - **Caractérisation du signe** *(démontré via $q_A(X) = \sum \lambda_k y_k^2$)* :
+        1. $A$ est **positive** ($A \in \mathcal{S}_n^+(\R) \iff \forall X \in \R^n,\ q_A(X) \geqslant 0$) $\iff \operatorname{Sp}(A) \subset \R_+$.
+        2. $A$ est **définie positive** ($A \in \mathcal{S}_n^{++}(\R) \iff \forall X \neq 0,\ q_A(X) > 0$) $\iff \operatorname{Sp}(A) \subset \R_+^*$.
+        3. $A$ est **négative** (resp. **définie négative**) $\iff \operatorname{Sp}(A) \subset \R_-$ (resp. $\R_-^*$).
+        4. Si $A$ a deux valeurs propres non nulles de signes contraires, $q_A$ est **indéfinie** (change de signe).
+      - **Quotient de Rayleigh** *(démontré)* : pour tout $X \in \R^n \setminus \{0\}$,
+        $$\lambda_{\min} \leqslant \frac{{}^t X A X}{\|X\|_2^2} \leqslant \lambda_{\max},$$
+        avec égalité à gauche (resp. à droite) ssi $X \in E_{\lambda_{\min}}(A) \setminus \{0\}$ (resp. $E_{\lambda_{\max}}(A) \setminus \{0\}$).
+        *(Preuve : avec $Y = {}^t P X$, $\|Y\|_2^2 = \|X\|_2^2$ et $\lambda_{\min} \sum y_k^2 \leqslant \sum \lambda_k y_k^2 \leqslant \lambda_{\max} \sum y_k^2$.)*
+      - **Produit scalaire induit** : si $A \in \mathcal{S}_n^{++}(\R)$, alors $A$ est inversible ($0 \notin \operatorname{Sp}(A)$) et $(X, Y) \mapsto {}^t X A Y$ définit un produit scalaire sur $\R^n$.
+    piege: |
+      Des coefficients diagonaux tous strictement positifs **ne suffisent pas** à rendre une matrice symétrique définie positive ! Exemple : $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ a sa diagonale positive, mais $\det(A) = -3 < 0$ et $\operatorname{Sp}(A) = \{3, -1\}$ : elle est indéfinie.
+    question:
+      id: q-spec-signe
+      type: qcm
+      enonce: |
+        Soit $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$. La forme quadratique $q_A(x, y) = x^2 + 4xy + y^2$ est :
+      choix:
+        - "définie positive"
+        - "positive mais non définie positive"
+        - "définie négative"
+        - "indéfinie (elle change de signe)"
+      reponses: [3]
+      explication: |
+        $\operatorname{tr}(A) = 2$ et $\det(A) = 1 - 4 = -3$, donc $\operatorname{Sp}(A) = \{3, -1\}$ : valeurs propres de signes contraires, $q_A$ est indéfinie ($q_A(1, 1) = 6 > 0$ et $q_A(1, -1) = -2 < 0$).
+
+methodes:
+  - id: m-spec-diag-ortho
+    si: "tu dois trouver $P \\in \\mathcal{O}_n(\\R)$ et $D$ diagonale telles que $A = P D {}^t P$ pour $A \\in \\mathcal{S}_n(\\R)$"
+    alors: |
+      1. Détermine les valeurs propres réelles de $A$ (polynôme caractéristique en $2 \times 2$, matrice de rang $1$ + scalaire $I_n$, trace $\operatorname{tr}(A) = \sum \lambda_i \dim E_{\lambda_i}$, ou polynôme annulateur).
+      2. Trouve une base de chaque sous-espace propre $E_\lambda(A)$.
+      3. **Orthonormalise chaque $E_\lambda(A)$ séparément** (normaliser si $\dim = 1$, Gram-Schmidt ou choix orthogonal si $\dim \geqslant 2$).
+      4. Concatène les BON obtenues en colonnes de $P$ : les sous-espaces propres distincts étant automatiquement orthogonaux, $P \in \mathcal{O}_n(\R)$ et $A = P D {}^t P$ (vérifier ${}^t P P = I_n$ et $A P = P D$).
+  - id: m-spec-signe
+    si: "tu dois déterminer le signe d'une forme quadratique $q(x_1, \\dots, x_n)$"
+    alors: |
+      1. Écris la matrice symétrique $A$ (diagonale = coefficients des $x_i^2$ ; hors-diagonale = **moitié** des coefficients des $x_i x_j$).
+      2. Calcule les valeurs propres de $A$ (en $2 \times 2$, il suffit d'étudier le signe de $\det(A) = \lambda_1 \lambda_2$ et $\operatorname{tr}(A) = \lambda_1 + \lambda_2$ : définie positive $\iff \det(A) > 0$ et $\operatorname{tr}(A) > 0$).
+      3. Conclus sur le signe de $q_A$ selon le signe des valeurs propres.
+  - id: m-spec-rayleigh
+    si: "tu dois encadrer ${}^t X A X$ par $\\|X\\|_2^2$ (ou optimiser ${}^t X A X$ sur la sphère $\\|X\\|_2 = 1$)"
+    alors: |
+      Diagonalise $A = P D {}^t P$ avec $P \in \mathcal{O}_n(\R)$ et pose $Y = {}^t P X$ : comme $\|Y\|_2 = \|X\|_2$, tu obtiens immédiatement $\lambda_{\min} \|X\|_2^2 \leqslant {}^t X A X \leqslant \lambda_{\max} \|X\|_2^2$, les bornes étant atteintes sur les vecteurs propres associés.

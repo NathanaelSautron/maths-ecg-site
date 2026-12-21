@@ -1,0 +1,70 @@
+flashcards:
+  - id: fc-spec-endo-sym
+    type: definition
+    recto: |
+      Quand dit-on qu'un endomorphisme $f \in \mathcal{L}(E)$ d'un espace euclidien est symétrique, et comment cela se traduit-il matriciellement ?
+    verso: |
+      $\forall (x, y) \in E^2,\ \langle f(x), y \rangle = \langle x, f(y) \rangle$.
+      Dans une **base orthonormée** $\mathcal{B}$ de $E$ (attention : pas dans une base quelconque !), cela équivaut à $\operatorname{Mat}_{\mathcal{B}}(f) \in \mathcal{S}_n(\R)$ (${}^t A = A$).
+  - id: fc-spec-stab-orth
+    type: hypotheses
+    recto: |
+      Si $f \in \mathcal{L}(E)$ est un endomorphisme symétrique et $F$ est un sous-espace stable par $f$, que peut-on dire de $F^\perp$ ?
+    verso: |
+      $F^\perp$ est **également stable par $f$** ($f(F^\perp) \subset F^\perp$). C'est l'ingrédient clé de la récurrence du théorème spectral.
+  - id: fc-spec-orth-sep
+    type: hypotheses
+    recto: |
+      Que peut-on dire des sous-espaces propres $E_\lambda(f)$ et $E_\mu(f)$ d'un endomorphisme symétrique $f$ pour $\lambda \neq \mu$ ?
+    verso: |
+      Ils sont **orthogonaux** : $E_\lambda(f) \perp E_\mu(f)$.
+      *(Preuve : $\lambda \langle x, y \rangle = \langle f(x), y \rangle = \langle x, f(y) \rangle = \mu \langle x, y \rangle \implies (\lambda - \mu)\langle x, y \rangle = 0$.)*
+  - id: fc-spec-th-spectral
+    type: formule
+    recto: |
+      Énoncer le théorème spectral (version matricielle).
+    verso: |
+      Pour toute matrice symétrique réelle $A \in \mathcal{S}_n(\R)$, il existe une matrice **orthogonale** $P \in \mathcal{O}_n(\R)$ ($P^{-1} = {}^t P$) et une matrice **diagonale réelle** $D$ telles que :
+      $$A = P D {}^t P.$$
+  - id: fc-spec-piege-dim2
+    type: methode
+    recto: |
+      Lorsqu'on diagonalise orthogonalement $A \in \mathcal{S}_n(\R)$ et qu'un sous-espace propre $E_\lambda(A)$ est de dimension $2$, suffit-il de normaliser deux vecteurs propres quelconques de $E_\lambda(A)$ ?
+    verso: |
+      **Non !** Les sous-espaces propres distincts sont automatiquement orthogonaux, mais deux vecteurs d'un **même** $E_\lambda$ ne le sont pas forcément. Il faut **orthonormaliser** chaque $E_\lambda$ de dimension $\geqslant 2$ (Gram-Schmidt ou choix orthogonal).
+  - id: fc-spec-fq-mat
+    type: formule
+    recto: |
+      Comment lit-on la matrice symétrique $A = (a_{ij})$ associée à une forme quadratique $q(x_1, \dots, x_n) = {}^t X A X$ ?
+    verso: |
+      - Sur la diagonale : $a_{ii}$ est le coefficient de $x_i^2$.
+      - Hors diagonale ($i \neq j$) : $a_{ij} = a_{ji}$ est la **moitié** du coefficient de $x_i x_j$.
+  - id: fc-spec-reduction
+    type: formule
+    recto: |
+      Si $A = P D {}^t P$ ($P \in \mathcal{O}_n(\R)$, $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$), comment s'écrit $q_A(X) = {}^t X A X$ en fonction de $Y = {}^t P X$ ?
+    verso: |
+      $$q_A(X) = {}^t Y D Y = \sum_{k=1}^n \lambda_k y_k^2.$$
+      (Somme de carrés pondérés par les valeurs propres, sans aucun terme croisé.)
+  - id: fc-spec-def-pos
+    type: hypotheses
+    recto: |
+      À quelle condition nécessaire et suffisante sur ses valeurs propres une matrice $A \in \mathcal{S}_n(\R)$ est-elle positive ($\mathcal{S}_n^+(\R)$) ? Définie positive ($\mathcal{S}_n^{++}(\R)$) ?
+    verso: |
+      - $A \in \mathcal{S}_n^+(\R) \iff \operatorname{Sp}(A) \subset \R_+$ (toutes les valeurs propres $\geqslant 0$).
+      - $A \in \mathcal{S}_n^{++}(\R) \iff \operatorname{Sp}(A) \subset \R_+^*$ (toutes les valeurs propres $> 0$).
+      En $2 \times 2$ : $A \in \mathcal{S}_2^{++}(\R) \iff \det(A) > 0$ et $\operatorname{tr}(A) > 0$.
+  - id: fc-spec-rayleigh
+    type: formule
+    recto: |
+      Énoncer l'encadrement du quotient de Rayleigh pour $A \in \mathcal{S}_n(\R)$ et préciser les cas d'égalité.
+    verso: |
+      $$\forall X \in \R^n \setminus \{0\}, \qquad \lambda_{\min} \leqslant \frac{{}^t X A X}{\|X\|_2^2} \leqslant \lambda_{\max}.$$
+      L'égalité à gauche (resp. droite) a lieu ssi $X$ est un vecteur propre associé à $\lambda_{\min}$ (resp. $\lambda_{\max}$).
+  - id: fc-spec-gram
+    type: methode
+    recto: |
+      Pourquoi une matrice de covariance empirique $\Sigma = \frac{1}{T} {}^t X X$ est-elle toujours symétrique positive, et quand est-elle définie positive ?
+    verso: |
+      ${}^t \Sigma = \Sigma$, et $\forall w \in \R^n,\ {}^t w \Sigma w = \frac{1}{T}\|X w\|_2^2 \geqslant 0$, donc $\Sigma \in \mathcal{S}_n^+(\R)$.
+      Elle est **définie positive** ssi $\ker(X) = \{0\}$, c'est-à-dire **$\operatorname{rg}(X) = n$** (impossible si $T < n$).

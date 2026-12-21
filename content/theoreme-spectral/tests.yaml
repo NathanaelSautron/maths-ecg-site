@@ -1,0 +1,151 @@
+entree:
+  - id: e-spec-sym-diag
+    type: vraifaux
+    enonce: |
+      Toute matrice symétrique réelle $A \in \mathcal{S}_n(\R)$ est diagonalisable dans $\R$.
+    reponse: true
+    explication: |
+      Vrai : c'est le théorème spectral ($A = P D {}^t P$ avec $P \in \mathcal{O}_n(\R)$ et $D$ diagonale réelle).
+  - id: e-spec-p-inv
+    type: vraifaux
+    enonce: |
+      Si $A = P D {}^t P$ avec $P \in \mathcal{O}_n(\R)$, alors $A^3 = P D^3 {}^t P$.
+    reponse: true
+    explication: |
+      Vrai : puisque ${}^t P = P^{-1}$, on a $A^k = P D^k P^{-1} = P D^k {}^t P$ pour tout $k \in \N$.
+  - id: e-spec-fq-homog
+    type: numerique
+    enonce: |
+      Soit $q_A(X) = {}^t X A X$ une forme quadratique telle que $q_A(X_0) = 5$. Que vaut $q_A(2 X_0)$ ?
+    reponse: 20
+    tolerance: 0
+    explication: |
+      Une forme quadratique est homogène de degré $2$ : $q_A(2 X_0) = 2^2 q_A(X_0) = 4 \times 5 = 20$.
+  - id: e-spec-2x2-dp
+    type: vraifaux
+    enonce: |
+      La matrice diagonale $D = \operatorname{diag}(3, 0, 5)$ est symétrique **définie positive**.
+    reponse: false
+    explication: |
+      Faux : elle est seulement **positive** ($\mathcal{S}_3^+(\R)$), pas définie positive, car $0 \in \operatorname{Sp}(D)$ (pour $X = (0, 1, 0)^\top \neq 0$, ${}^t X D X = 0$).
+  - id: e-spec-diag-pos-piege
+    type: vraifaux
+    enonce: |
+      Si une matrice symétrique $2 \times 2$ a ses deux coefficients diagonaux strictement positifs, alors elle est nécessairement définie positive.
+    reponse: false
+    explication: |
+      Faux : par exemple $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ a $\det = -3 < 0$, donc une valeur propre négative ($-1$).
+
+sortie:
+  - id: s-spec-endo-bon
+    etape: endo-symetrique
+    type: vraifaux
+    enonce: |
+      Un endomorphisme $f$ d'un espace euclidien $E$ est symétrique si et seulement si sa matrice dans **toute** base de $E$ est symétrique.
+    reponse: false
+    explication: |
+      Faux : l'équivalence vaut uniquement dans les **bases orthonormées** de $E$ (pas dans une base quelconque).
+  - id: s-spec-orth-sep
+    etape: endo-symetrique
+    type: numerique
+    enonce: |
+      Soit $A \in \mathcal{S}_3(\R)$ admettant $u = (1, 2, -1)^\top$ comme vecteur propre associé à $\lambda_1 = 3$ et $v = (a, 1, 4)^\top$ comme vecteur propre associé à $\lambda_2 = -2$. Quelle est la valeur de $a$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      Comme $3 \neq -2$ et $A$ est symétrique, $u \perp v$, donc $1 \times a + 2 \times 1 + (-1) \times 4 = 0 \implies a - 2 = 0 \implies a = 2$.
+  - id: s-spec-trace-mult
+    etape: theoreme-spectral
+    type: numerique
+    enonce: |
+      Soit $A \in \mathcal{S}_4(\R)$ telle que $\operatorname{tr}(A) = 10$ et $2 \in \operatorname{Sp}(A)$ avec $\dim E_2(A) = 3$. Quelle est l'autre valeur propre de $A$ ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      $A$ est diagonalisable, donc $\operatorname{tr}(A) = 3 \times 2 + 1 \times \lambda = 10 \implies \lambda = 4$.
+  - id: s-spec-proj-ortho
+    etape: endo-symetrique
+    type: vraifaux
+    enonce: |
+      Un projecteur $p \in \mathcal{L}(E)$ est un projecteur orthogonal si et seulement si $p$ est un endomorphisme symétrique.
+    reponse: true
+    explication: |
+      Vrai : dans une BON, un projecteur est orthogonal ssi sa matrice vérifie ${}^t P = P$, c'est-à-dire ssi $p$ est symétrique.
+  - id: s-spec-dim2-bon
+    etape: theoreme-spectral
+    type: qcm
+    enonce: |
+      Pour construire une matrice orthogonale $P \in \mathcal{O}_3(\R)$ telle que $A = P D {}^t P$ lorsque $\dim E_{\lambda_1}(A) = 1$ et $\dim E_{\lambda_2}(A) = 2$, il faut :
+    choix:
+      - "seulement normaliser les trois vecteurs propres trouvés"
+      - "orthonormaliser $E_{\\lambda_2}(A)$ (dimension 2) et normaliser le vecteur de $E_{\\lambda_1}(A)$"
+      - "appliquer Gram-Schmidt aux trois vecteurs, même si $E_{\\lambda_1}$ et $E_{\\lambda_2}$ ne sont pas orthogonaux"
+      - "calculer $P^{-1}$ par le pivot de Gauss"
+    reponses: [1]
+    explication: |
+      $E_{\lambda_1}(A) \perp E_{\lambda_2}(A)$ automatiquement, donc il suffit de normaliser le vecteur de $E_{\lambda_1}(A)$ et d'orthonormaliser la base de $E_{\lambda_2}(A)$.
+  - id: s-spec-fq-coeff
+    etape: formes-quadratiques
+    type: numerique
+    enonce: |
+      Soit $q(x, y, z) = 2x^2 + 5y^2 + z^2 - 4xy + 6xz$. Que vaut le coefficient $a_{1,3}$ de la matrice symétrique $A$ associée à $q$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      Le terme croisé $6xz$ correspond à $2 a_{1,3} xz$, donc $a_{1,3} = 3$.
+  - id: s-spec-fq-val
+    etape: formes-quadratiques
+    type: numerique
+    enonce: |
+      Pour $A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ et $X = (1, -1)^\top$, que vaut $q_A(X) = {}^t X A X$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      $q_A(1, -1) = 5(1)^2 + 4(1)(-1) + 2(-1)^2 = 5 - 4 + 2 = 3$.
+  - id: s-spec-2x2-cns
+    etape: signe-rayleigh
+    type: qcm
+    enonce: |
+      Une matrice symétrique $A \in \mathcal{S}_2(\R)$ est définie positive ($A \in \mathcal{S}_2^{++}(\R)$) si et seulement si :
+    choix:
+      - "$\\operatorname{tr}(A) > 0$"
+      - "$\\det(A) > 0$"
+      - "$\\operatorname{tr}(A) > 0$ et $\\det(A) > 0$"
+      - "tous ses coefficients sont strictement positifs"
+    reponses: [2]
+    explication: |
+      $\lambda_1, \lambda_2 > 0 \iff \lambda_1 + \lambda_2 = \operatorname{tr}(A) > 0$ et $\lambda_1 \lambda_2 = \det(A) > 0$.
+  - id: s-spec-rayleigh-max
+    etape: signe-rayleigh
+    type: numerique
+    enonce: |
+      Soit $A = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}$ ($\operatorname{Sp}(A) = \{4, 1\}$). Quelle est la valeur maximale de ${}^t X A X$ sur la sphère unité $\|X\|_2 = 1$ ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      Par le quotient de Rayleigh, $\max_{\|X\|_2 = 1} {}^t X A X = \lambda_{\max}(A) = 4$ (atteint en $X = \pm \frac{1}{\sqrt{3}}(1, 1, 1)^\top$).
+  - id: s-spec-rayleigh-min
+    etape: signe-rayleigh
+    type: numerique
+    enonce: |
+      Pour la même matrice $A = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}$, quelle est la valeur minimale de ${}^t X A X$ pour $\|X\|_2 = 2$ ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      Par le quotient de Rayleigh, ${}^t X A X \geqslant \lambda_{\min} \|X\|_2^2 = 1 \times 2^2 = 4$, atteint pour tout $X \in E_1(A)$ de norme $2$.
+  - id: s-spec-inv-dp
+    etape: signe-rayleigh
+    type: vraifaux
+    enonce: |
+      Si $A \in \mathcal{S}_n^{++}(\R)$, alors $A$ est inversible et $A^{-1} \in \mathcal{S}_n^{++}(\R)$.
+    reponse: true
+    explication: |
+      Vrai : si $A = P D {}^t P$ avec $\lambda_k > 0$, alors $A^{-1} = P D^{-1} {}^t P$ est symétrique à valeurs propres $1/\lambda_k > 0$.
+  - id: s-spec-cov-sing
+    etape: signe-rayleigh
+    type: vraifaux
+    enonce: |
+      Si $X \in \mathcal{M}_{T, n}(\R)$ a moins d'observations que d'actifs ($T < n$), alors la matrice de covariance empirique $\Sigma = \frac{1}{T} {}^t X X$ ne peut pas être définie positive.
+    reponse: true
+    explication: |
+      Vrai : $\operatorname{rg}(\Sigma) = \operatorname{rg}(X) \leqslant T < n$, donc $0 \in \operatorname{Sp}(\Sigma)$ et $\Sigma$ est seulement positive ($\mathcal{S}_n^+(\R)$), pas définie positive.
