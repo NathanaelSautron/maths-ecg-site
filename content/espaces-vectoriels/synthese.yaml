@@ -1,0 +1,26 @@
+resume: |
+  Espaces vectoriels généraux ($\R^n$, $\R_n[X]$, $\mathcal{M}_{n,p}(\R)$), sous-espaces, liberté, bases, dimension finie et rang d'une famille.
+sections:
+  - titre: Sous-espaces vectoriels
+    statut: demontre
+    contenu: |
+      - $F \subset E$ est un sev de $E \iff 0_E \in F$ et $\forall (u, v) \in F^2,\ \forall \lambda \in \R,\ \lambda u + v \in F$.
+      - Toute intersection de sev est un sev. $\operatorname{Vect}(v_1, \dots, v_p)$ est le plus petit sev contenant $v_1, \dots, v_p$.
+  - titre: Familles libres, génératrices et polynômes échelonnés
+    statut: demontre
+    contenu: |
+      - **Libre** : $\sum_{k=1}^p \lambda_k v_k = 0_E \implies \lambda_1 = \dots = \lambda_p = 0$.
+      - **Polynômes de degrés échelonnés** : toute famille de polynômes non nuls de degrés deux à deux distincts est libre.
+      - **Base** : famille libre et génératrice $\iff$ écriture unique $x = \sum_{k=1}^n x_k e_k$.
+  - titre: Dimension finie et théorème de la base incomplète
+    statut: admis
+    contenu: |
+      - **Base incomplète** (admis) : toute famille libre $\mathcal{L}$ se complète dans une famille génératrice finie $\mathcal{G}$ en une base, et $\operatorname{card}(\mathcal{L}) \leqslant \dim(E) \leqslant \operatorname{card}(\mathcal{G})$.
+      - **Dimensions de référence** : $\dim(\R^n) = n$, $\dim(\R_n[X]) = n + 1$, $\dim(\mathcal{M}_{n,p}(\R)) = np$, $\dim(\mathcal{S}_n(\R)) = \frac{n(n+1)}{2}$, $\dim(\mathcal{A}_n(\R)) = \frac{n(n-1)}{2}$.
+      - **Caractérisation** (démontré) : si $\operatorname{card}(\mathcal{F}) = \dim(E)$, alors $\mathcal{F}$ libre $\iff$ $\mathcal{F}$ génératrice $\iff$ $\mathcal{F}$ base.
+      - **Égalité de sev** (démontré) : si $F \subset G$ et $\dim(F) = \dim(G) < +\infty$, alors $F = G$.
+  - titre: Rang d'une famille de vecteurs
+    statut: demontre
+    contenu: |
+      - $\operatorname{rg}(v_1, \dots, v_p) = \dim\operatorname{Vect}(v_1, \dots, v_p) \leqslant \min(p, \dim E)$.
+      - Invariant par opérations élémentaires sur les vecteurs (échange, multiplication par $\lambda \neq 0$, ajout d'une combinaison linéaire des autres).

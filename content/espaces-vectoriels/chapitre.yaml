@@ -1,0 +1,44 @@
+id: espaces-vectoriels
+titre: Espaces vectoriels, bases et dimension
+prerequis: [matrices]
+programme:
+  annee: 1
+  semestres: [2, 3]
+  rubriques:
+    - "Espaces vectoriels réels usuels : R^n, R_n[X], M_{n,p}(R), fonctions"
+    - Sous-espaces vectoriels et sous-espace engendré Vect(...)
+    - Familles libres, génératrices, bases et coordonnées
+    - Théorème de la base incomplète, dimension finie et rang d'une famille
+manuel:
+  - source: manuel-2
+    chapitre: Chapitre 1
+    pages: 1-34
+    note: Rappels et compléments sur les espaces vectoriels
+objectif:
+  savoirFaire:
+    - "Montrer qu'une partie est un sous-espace vectoriel (ou prouver qu'elle n'en est pas un par contre-exemple)."
+    - "Démontrer qu'une famille est libre, génératrice ou une base dans $\\R^n$, $\\R_n[X]$ et $\\mathcal{M}_{n,p}(\\R)$."
+    - "Exploiter la dimension finie (cardinal = dimension) et le théorème de la base incomplète pour prouver qu'une famille est une base ou que deux sous-espaces sont égaux."
+    - "Calculer le rang d'une famille de vecteurs et interpréter la complétude d'un marché financier comme une propriété de base."
+finance:
+  titre: Marché complet à 3 états et parité Call-Put par changement de coordonnées
+  probleme: |
+    Dans un marché à une période et $3$ états du monde (hausse, stable, baisse), tout payoff final est un vecteur de $\R^3$. On dispose de trois actifs négociables :
+    - une obligation sans risque (payoff $1$ € dans chaque état) : $a_1 = (1,\ 1,\ 1)^\top$,
+    - une action : $a_2 = (120,\ 100,\ 80)^\top$,
+    - un call européen de strike $K = 100$ : $a_3 = (20,\ 0,\ 0)^\top$.
+
+    1. Tout payoff $y \in \R^3$ peut-il être répliqué de manière unique par un portefeuille $(\alpha, \beta, \gamma)$ investi dans $(a_1, a_2, a_3)$ ?
+    2. En déduire le portefeuille réplicant un **put** de strike $K = 100$, de payoff $y = (0,\ 0,\ 20)^\top$.
+  resolution: |
+    1. **Complétude du marché = base de $\R^3$** : la famille $(a_1, a_2, a_3)$ comporte $3 = \dim(\R^3)$ vecteurs. Vérifions qu'elle est libre : si $\alpha a_1 + \beta a_2 + \gamma a_3 = 0$, alors
+       $$\begin{cases} \alpha + 120\beta + 20\gamma = 0 \\ \alpha + 100\beta = 0 \\ \alpha + 80\beta = 0 \end{cases}$$
+       En soustrayant $(L_2 - L_3)$, on obtient $20\beta = 0 \implies \beta = 0$, puis $\alpha = 0$ par $(L_2)$, puis $20\gamma = 0 \implies \gamma = 0$ par $(L_1)$. La famille est libre de cardinal $3 = \dim(\R^3)$, donc c'est une **base de $\R^3$**. Tout payoff est réplicable de manière unique : le marché est **complet**.
+    2. **Réplication du put $y = (0,\ 0,\ 20)^\top$** : on résout $\alpha a_1 + \beta a_2 + \gamma a_3 = y$ :
+       $$\begin{cases} \alpha + 120\beta + 20\gamma = 0 \\ \alpha + 100\beta = 0 \\ \alpha + 80\beta = 20 \end{cases}$$
+       $(L_2 - L_3)$ donne $20\beta = -20 \implies \beta = -1$, puis $(L_2)$ donne $\alpha = 100$, et $(L_1)$ donne $100 - 120 + 20\gamma = 0 \implies \gamma = 1$.
+       Ainsi $y = 100\,a_1 - a_2 + a_3$ : on retrouve exactement la **parité Call-Put** ($P_T = K \cdot \mathbf{1} - S_T + C_T$ avec $K = 100$). Ce modèle suppose l'absence de frais de transaction et la possibilité de vendre l'action à découvert ($\beta = -1$).
+visualisations:
+  - id: base-plan
+    titre: Liberté, base et coordonnées dans R^2
+    description: "Fais varier les composantes de $u_1$ et $u_2$ : dès que $\\det(u_1, u_2) \\neq 0$, la famille est libre donc forme une base de $\\R^2$, et le vecteur $y = (4, 5)$ se décompose de manière unique."

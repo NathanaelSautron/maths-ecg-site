@@ -1,0 +1,130 @@
+etapes:
+  - id: ev-sev
+    titre: Rappel ECT (5 min) & Espaces vectoriels abstraits et sous-espaces
+    intuition: |
+      En ECT, tu as calculé dans $\R^n$ et $\mathcal{M}_{n,p}(\R)$ sans jamais formaliser la notion abstraite d'espace vectoriel. L'idée est simple : partout où l'on sait **additionner** deux objets et les **multiplier par un réel** avec les règles usuelles (vecteurs colonnes, polynômes, matrices, fonctions), on travaille dans un $\R$-espace vectoriel $E$, et tous les théorèmes d'algèbre linéaire s'appliquent d'un seul coup.
+    exemple: |
+      - $F = \{(x, y, z) \in \R^3 \mid x - 2y + z = 0\}$ est un sev de $\R^3$ : $(0, 0, 0) \in F$ et si $u, v \in F$, $\lambda \in \R$, alors $(\lambda x + x') - 2(\lambda y + y') + (\lambda z + z') = \lambda \cdot 0 + 0 = 0$.
+      - $G = \{(x, y) \in \R^2 \mid x + y = 1\}$ n'est **pas** un sev de $\R^2$ car $(0, 0) \notin G$.
+      - $\mathcal{S}_n(\R) = \{M \in \mathcal{M}_n(\R) \mid {}^t M = M\}$ (matrices symétriques) est un sev de $\mathcal{M}_n(\R)$.
+    enonce: |
+      - **Espaces vectoriels de référence** (admis) : $\R^n$, $\R[X]$, $\R_n[X]$ (polynômes de degré $\leqslant n$), $\mathcal{M}_{n,p}(\R)$, $\mathcal{F}(I, \R)$ (fonctions $I \to \R$) et $\R^\N$ (suites réelles).
+      - **Caractérisation d'un sous-espace vectoriel (sev)** (démontré) : une partie $F \subset E$ est un sev de $E$ si et seulement si :
+        1. $0_E \in F$ (ou $F \neq \emptyset$) ;
+        2. $\forall (u, v) \in F^2,\ \forall \lambda \in \R,\ \lambda u + v \in F$ (stabilité par combinaison linéaire).
+      - **Intersection** : toute intersection de sev de $E$ est un sev de $E$. En revanche, la **réunion** $F \cup G$ n'est un sev que si $F \subset G$ ou $G \subset F$.
+    piege: |
+      Oublier de vérifier que $F$ est non vide ($0_E \in F$) ! En particulier, l'ensemble des portefeuilles de poids sommant à $1$ ($\sum w_i = 1$) est un sous-espace **affine**, pas un sev (le vecteur nul a une somme égale à $0 \neq 1$). En revanche, les portefeuilles autofinancés ($\sum w_i = 0$) forment bien un sev.
+    question:
+      id: q-ev-sev
+      type: qcm
+      enonce: |
+        Parmi les parties suivantes, lesquelles sont des sous-espaces vectoriels de l'espace indiqué ? (plusieurs réponses)
+      choix:
+        - "$F_1 = \\{(x, y, z) \\in \\R^3 \\mid 2x - y + 3z = 0\\}$ dans $\\R^3$"
+        - "$F_2 = \\{(x, y) \\in \\R^2 \\mid xy = 0\\}$ dans $\\R^2$"
+        - "$F_3 = \\{P \\in \\R_3[X] \\mid P(1) = 0\\}$ dans $\\R_3[X]$"
+        - "$F_4 = \\{P \\in \\R_3[X] \\mid \\deg(P) = 2\\}$ dans $\\R_3[X]$"
+      reponses: [0, 2]
+      explication: |
+        $F_1$ et $F_3$ contiennent le vecteur nul et sont stables par combinaison linéaire. $F_2$ n'est pas stable par addition : $(1, 0) \in F_2$ et $(0, 1) \in F_2$ mais $(1, 1) \notin F_2$. $F_4$ ne contient pas le polynôme nul (de degré $-\infty$).
+
+  - id: liberte-generatrice
+    titre: Sous-espace engendré, familles libres et familles génératrices
+    intuition: |
+      Dans un marché financier, chaque actif est un vecteur de payoffs. L'ensemble des payoffs accessibles par portefeuille est le sous-espace engendré $\operatorname{Vect}(a_1, \dots, a_p)$. La famille est **libre** s'il n'y a aucun actif redondant (aucun actif ne peut être répliqué par les autres), et **génératrice** si tous les payoffs de l'espace sont atteignables.
+    exemple: |
+      - Dans $\R_2[X]$, la famille $(1,\ X - 1,\ (X - 1)^2)$ est **échelonnée en degrés** ($0 < 1 < 2$) : elle est immédiatement **libre** !
+      - Dans $\R^3$, si $u_1 = (1, 1, 0)$, $u_2 = (0, 1, 1)$ et $u_3 = (1, 2, 1)$, alors $u_3 = u_1 + u_2$, donc $(u_1, u_2, u_3)$ est **liée** et $\operatorname{Vect}(u_1, u_2, u_3) = \operatorname{Vect}(u_1, u_2)$.
+    enonce: |
+      Soit $\mathcal{F} = (v_1, \dots, v_p)$ une famille de vecteurs d'un $\R$-espace vectoriel $E$.
+      - **Sous-espace engendré** : $\operatorname{Vect}(v_1, \dots, v_p) = \left\{\sum_{k=1}^p \lambda_k v_k \mid (\lambda_1, \dots, \lambda_p) \in \R^p\right\}$ est le plus petit sev de $E$ contenant $v_1, \dots, v_p$.
+      - **Famille libre** : $\forall (\lambda_1, \dots, \lambda_p) \in \R^p,\ \sum_{k=1}^p \lambda_k v_k = 0_E \implies \lambda_1 = \dots = \lambda_p = 0$. Sinon elle est **liée** (au moins un vecteur est combinaison linéaire des autres).
+      - **Famille génératrice de $E$** : $\operatorname{Vect}(v_1, \dots, v_p) = E$ (tout $x \in E$ s'écrit comme combinaison linéaire des $v_k$).
+      - **Polynômes de degrés échelonnés** (démontré) : toute famille $(P_1, \dots, P_p)$ de polynômes **non nuls** de degrés **deux à deux distincts** est libre.
+    piege: |
+      Confondre « deux à deux non colinéaires » et « libre » dès qu'il y a au moins $3$ vecteurs ! Dans $\R^3$, $u_1 = (1, 0, 0)$, $u_2 = (0, 1, 0)$ et $u_3 = (1, 1, 0)$ sont deux à deux non colinéaires, mais $u_1 + u_2 - u_3 = 0$, donc la famille est **liée**.
+    question:
+      id: q-ev-libre
+      type: vraifaux
+      enonce: |
+        Dans $\R_3[X]$, la famille $(P_1, P_2, P_3)$ définie par $P_1(X) = 1$, $P_2(X) = X^2 - 1$ et $P_3(X) = X^3 + 2X$ est libre.
+      reponse: true
+      explication: |
+        Vrai : les trois polynômes sont non nuls et leurs degrés respectifs sont $0, 2, 3$, deux à deux distincts. Une famille échelonnée en degrés est toujours libre.
+
+  - id: bases-dimension
+    titre: Bases, théorème de la base incomplète et dimension finie
+    intuition: |
+      Une **base** est le compromis parfait : assez de vecteurs pour tout engendrer (génératrice), mais aucun en trop (libre). Le théorème fondamental de la dimension affirme que toutes les bases d'un même espace ont exactement le **même nombre de vecteurs** : c'est sa dimension $\dim(E)$, qui devient l'arme la plus rapide aux concours.
+    exemple: |
+      - $\dim(\R^n) = n$ (base canonique $(e_1, \dots, e_n)$).
+      - $\dim(\R_n[X]) = n + 1$ (base canonique $(1, X, \dots, X^n)$ — attention au $+1$ !).
+      - $\dim(\mathcal{M}_{n,p}(\R)) = np$ (base des matrices élémentaires $E_{i,j}$).
+      - La famille $(1, X-1, (X-1)^2)$ est libre (degrés échelonnés) de cardinal $3 = \dim(\R_2[X])$ : c'est donc une **base de $\R_2[X]$** sans même avoir à prouver qu'elle est génératrice !
+    enonce: |
+      - **Base et coordonnées** (démontré) : $\mathcal{B} = (e_1, \dots, e_n)$ est une base de $E$ $\iff$ elle est libre et génératrice $\iff$ tout $x \in E$ s'écrit de manière **unique** $x = \sum_{k=1}^n x_k e_k$.
+      - **Théorème de la base incomplète** (admis) : si $E$ est engendré par une famille finie $\mathcal{G}$ et contient une famille libre $\mathcal{L}$, on peut compléter $\mathcal{L}$ avec des vecteurs de $\mathcal{G}$ pour obtenir une base de $E$. En particulier, $\operatorname{card}(\mathcal{L}) \leqslant \dim(E) \leqslant \operatorname{card}(\mathcal{G})$.
+      - **Caractérisation en dimension $n = \dim(E)$** (démontré) : pour une famille $\mathcal{F}$ de **exactement $n$ vecteurs** de $E$,
+        $$\mathcal{F} \text{ libre} \iff \mathcal{F} \text{ génératrice de } E \iff \mathcal{F} \text{ base de } E.$$
+      - **Égalité de sev** (démontré) : si $F$ est un sev d'un espace $E$ de dimension finie, alors $\dim(F) \leqslant \dim(E)$, et $F = E \iff \dim(F) = \dim(E)$.
+    piege: |
+      Écrire $\dim(\R_n[X]) = n$ au lieu de **$n + 1$** ! Le polynôme constant $1 = X^0$ compte comme un vecteur de la base canonique $(1, X, \dots, X^n)$.
+    viz: base-plan
+    question:
+      id: q-ev-dim
+      type: numerique
+      enonce: |
+        Quelle est la dimension de l'espace vectoriel $\R_4[X]$ des polynômes réels de degré au plus $4$ ?
+      reponse: 5
+      tolerance: 0
+      explication: |
+        La base canonique de $\R_4[X]$ est $(1, X, X^2, X^3, X^4)$, qui comporte $4 + 1 = 5$ vecteurs.
+
+  - id: rang-famille
+    titre: Rang d'une famille de vecteurs et calcul par pivot de Gauss
+    intuition: |
+      Quand on reçoit $p$ vecteurs dans $\R^n$ (par exemple $p$ facteurs de risque ou $p$ colonnes d'une matrice), combien sont réellement indépendants ? Ce nombre maximal de vecteurs indépendants est le **rang** de la famille, c'est-à-dire la dimension de l'espace qu'ils engendrent.
+    exemple: |
+      Pour $u_1 = (1, 2, 1)^\top$, $u_2 = (2, 4, 2)^\top$ et $u_3 = (1, 0, 3)^\top$ :
+      $u_2 = 2 u_1$, et $(u_1, u_3)$ n'est pas colinéaire, donc $\operatorname{Vect}(u_1, u_2, u_3) = \operatorname{Vect}(u_1, u_3)$ et $\operatorname{rg}(u_1, u_2, u_3) = 2$.
+    enonce: |
+      - **Définition** : le rang d'une famille finie $(v_1, \dots, v_p)$ de $E$ est $\operatorname{rg}(v_1, \dots, v_p) = \dim\operatorname{Vect}(v_1, \dots, v_p)$.
+      - **Propriétés** (démontré) :
+        - $\operatorname{rg}(v_1, \dots, v_p) \leqslant \min(p, \dim E)$.
+        - $\operatorname{rg}(v_1, \dots, v_p) = p \iff (v_1, \dots, v_p)$ est libre.
+        - $\operatorname{rg}(v_1, \dots, v_p) = \dim E \iff (v_1, \dots, v_p)$ est génératrice de $E$.
+      - **Invariance par opérations élémentaires** (démontré) : échanger deux vecteurs, multiplier un vecteur par $\lambda \neq 0$, ou ajouter à $v_i$ une combinaison linéaire des autres vecteurs ne change ni $\operatorname{Vect}(v_1, \dots, v_p)$ ni son rang.
+      - **Lien avec une matrice** : le rang de $A \in \mathcal{M}_{n,p}(\R)$ est le rang de la famille de ses colonnes dans $\R^n$ (égal au rang de ses lignes, et égal au nombre de pivots non nuls après échelonnement).
+    piege: |
+      Modifier un vecteur par $v_i \leftarrow 0 \cdot v_i + v_j$ (qui détruit $v_i$) ou croire que le rang d'une matrice $3 \times 5$ peut dépasser $3$ : on a toujours $\operatorname{rg}(A) \leqslant \min(n, p)$.
+    question:
+      id: q-ev-rang
+      type: numerique
+      enonce: |
+        Quel est le rang de la famille de vecteurs de $\R^3$ constituée de $u_1 = (1, 1, 1)$, $u_2 = (1, 2, 3)$ et $u_3 = (2, 3, 4)$ ?
+      reponse: 2
+      tolerance: 0
+      explication: |
+        On remarque que $u_3 = u_1 + u_2$, donc $\operatorname{Vect}(u_1, u_2, u_3) = \operatorname{Vect}(u_1, u_2)$. Comme $u_1$ et $u_2$ ne sont pas colinéaires, la famille $(u_1, u_2)$ est libre, d'où $\operatorname{rg}(u_1, u_2, u_3) = 2$.
+
+methodes:
+  - id: m-ev-montrer-sev
+    si: "tu dois montrer qu'une partie $F \\subset E$ est un sous-espace vectoriel"
+    alors: |
+      1. Vérifier $F \subset E$ et $0_E \in F$.
+      2. Soient $u, v \in F$ et $\lambda \in \R$ : montrer que $\lambda u + v \in F$.
+      *Astuce plus rapide* : si l'on reconnaît $F = \operatorname{Vect}(v_1, \dots, v_p)$ ou $F = \ker(f)$ (chapitre 1.2), on conclut en une ligne !
+  - id: m-ev-montrer-base
+    si: "tu dois montrer qu'une famille $\\mathcal{F}$ est une base d'un espace $E$ de dimension connue $n$"
+    alors: |
+      Compter d'abord le cardinal de $\mathcal{F}$. S'il vaut exactement $n = \dim(E)$, il suffit de prouver **soit** que $\mathcal{F}$ est libre (le plus souvent le plus court), **soit** qu'elle est génératrice.
+  - id: m-ev-liberte-polynomes
+    si: "tu dois montrer qu'une famille de polynômes $(P_0, \\dots, P_n)$ est libre"
+    alors: |
+      1. Vérifier d'abord s'ils sont **non nuls et de degrés deux à deux distincts** (conclusion immédiate).
+      2. Sinon, partir de $\sum \lambda_k P_k = 0$ et évaluer en des **racines bien choisies** (ou dériver successivement, ou identifier les coefficients de plus haut/plus bas degré).
+  - id: m-ev-egalite-sev
+    si: "tu dois prouver l'égalité de deux sous-espaces $F = G$ en dimension finie"
+    alors: |
+      Montrer une seule inclusion ($F \subset G$) puis prouver que $\dim(F) = \dim(G)$ : cela évite la double inclusion souvent plus longue.

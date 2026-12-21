@@ -8,6 +8,7 @@ import { SuitesRecurrentes } from './SuitesRecurrentes';
 import { ReplicationMatrice } from './ReplicationMatrice';
 import { CourbeRendements } from './CourbeRendements';
 import { LignesNiveau } from './LignesNiveau';
+import { BasePlan } from './BasePlan';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -19,6 +20,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'replication-matrice': ReplicationMatrice,
   'courbe-rendements': CourbeRendements,
   'lignes-niveau': LignesNiveau,
+  'base-plan': BasePlan,
 };
 
 export function Viz({ id }: { id: string }) {

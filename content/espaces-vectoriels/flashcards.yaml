@@ -1,0 +1,56 @@
+flashcards:
+  - id: fc-ev-caract-sev
+    type: definition
+    recto: |
+      Comment caractériser qu'une partie $F \subset E$ est un sous-espace vectoriel de $E$ ?
+    verso: |
+      Deux conditions :
+      1. $0_E \in F$ (ou $F \neq \emptyset$) ;
+      2. $\forall (u, v) \in F^2,\ \forall \lambda \in \R,\ \lambda u + v \in F$.
+  - id: fc-ev-dims-usuelles
+    type: formule
+    recto: |
+      Quelles sont les dimensions de $\R^n$, $\R_n[X]$, $\mathcal{M}_{n,p}(\R)$, $\mathcal{S}_n(\R)$ et $\mathcal{A}_n(\R)$ ?
+    verso: |
+      - $\dim(\R^n) = n$
+      - $\dim(\R_n[X]) = n + 1$
+      - $\dim(\mathcal{M}_{n,p}(\R)) = np$
+      - $\dim(\mathcal{S}_n(\R)) = \frac{n(n+1)}{2}$
+      - $\dim(\mathcal{A}_n(\R)) = \frac{n(n-1)}{2}$
+  - id: fc-ev-echelonne
+    type: hypotheses
+    recto: |
+      À quelle condition une famille de polynômes $(P_1, \dots, P_p)$ est-elle immédiatement libre par l'argument des degrés ?
+    verso: |
+      Il faut que tous les polynômes soient **non nuls** et que leurs degrés soient **deux à deux distincts** (famille échelonnée en degrés).
+  - id: fc-ev-card-dim
+    type: formule
+    recto: |
+      Si $\dim(E) = n$ et $\mathcal{F}$ est une famille de **exactement $n$ vecteurs** de $E$, quelle équivalence simplifie les preuves ?
+    verso: |
+      $$\mathcal{F} \text{ libre} \iff \mathcal{F} \text{ génératrice de } E \iff \mathcal{F} \text{ base de } E.$$
+  - id: fc-ev-base-incomplete
+    type: hypotheses
+    recto: |
+      Qu'énonce le théorème de la base incomplète (et l'inégalité sur les cardinaux) ?
+    verso: |
+      Si $E$ est engendré par une famille finie $\mathcal{G}$ et contient une famille libre $\mathcal{L}$, on peut compléter $\mathcal{L}$ avec des vecteurs de $\mathcal{G}$ en une base de $E$. En particulier : $\operatorname{card}(\mathcal{L}) \leqslant \dim(E) \leqslant \operatorname{card}(\mathcal{G})$.
+  - id: fc-ev-egalite-sev
+    type: methode
+    recto: |
+      Comment montrer que deux sous-espaces vectoriels $F$ et $G$ en dimension finie sont égaux ?
+    verso: |
+      Montrer une seule inclusion ($F \subset G$) **et** l'égalité des dimensions ($\dim F = \dim G$).
+  - id: fc-ev-rang-famille
+    type: definition
+    recto: |
+      Quelle est la définition du rang d'une famille $(v_1, \dots, v_p)$ et quand vaut-il $p$ ?
+    verso: |
+      $\operatorname{rg}(v_1, \dots, v_p) = \dim\operatorname{Vect}(v_1, \dots, v_p)$. Il vaut $p$ si et seulement si la famille est **libre**.
+  - id: fc-ev-reunion-inter
+    type: hypotheses
+    recto: |
+      L'intersection et la réunion de deux sev $F$ et $G$ de $E$ sont-elles des sev de $E$ ?
+    verso: |
+      - $F \cap G$ est **toujours** un sev de $E$.
+      - $F \cup G$ n'est un sev que si $F \subset G$ ou $G \subset F$.

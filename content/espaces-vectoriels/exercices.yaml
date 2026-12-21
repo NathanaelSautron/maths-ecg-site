@@ -1,0 +1,140 @@
+exercices:
+  - id: ex-ev-sev-base
+    palier: 1
+    titre: Sous-espaces vectoriels de R^3 et base d'un plan
+    minutes: 12
+    etapes: [ev-sev, bases-dimension]
+    enonce: |
+      Dans $\R^3$, on considère les deux parties :
+      $$F = \{(x, y, z) \in \R^3 \mid x + 2y - z = 0\}, \qquad G = \{(x, y, z) \in \R^3 \mid x + 2y - z = 1\}.$$
+      1. Montrer que $G$ n'est pas un sous-espace vectoriel de $\R^3$.
+      2. Écrire $F$ sous la forme $\operatorname{Vect}(u_1, u_2)$ pour deux vecteurs $u_1, u_2 \in \R^3$ à préciser.
+      3. En déduire que $F$ est un sev de $\R^3$, déterminer une base de $F$ et donner $\dim(F)$.
+    indices:
+      - "Pour $G$, tester si le vecteur nul $(0, 0, 0)$ appartient à $G$."
+      - "Dans $F$, exprimer $z = x + 2y$ en fonction des paramètres libres $x$ et $y$."
+      - "On trouve $(x, y, x + 2y) = x(1, 0, 1) + y(0, 1, 2)$ : vérifier que ces deux vecteurs ne sont pas colinéaires."
+    correction: |
+      1. Pour $(0, 0, 0)$, on a $0 + 2(0) - 0 = 0 \neq 1$, donc $0_{\R^3} \notin G$ : $G$ n'est pas un sous-espace vectoriel de $\R^3$.
+      2. Soit $(x, y, z) \in \R^3$. On a :
+         $$(x, y, z) \in F \iff z = x + 2y \iff (x, y, z) = (x, y, x + 2y) = x(1, 0, 1) + y(0, 1, 2).$$
+         En posant $u_1 = (1, 0, 1)$ et $u_2 = (0, 1, 2)$, on obtient $F = \operatorname{Vect}(u_1, u_2)$.
+      3. Comme $F = \operatorname{Vect}(u_1, u_2)$, $F$ est automatiquement un sev de $\R^3$ engendré par $(u_1, u_2)$. De plus, $u_1$ et $u_2$ ne sont pas colinéaires (la 1re composante de $u_2$ est nulle mais pas celle de $u_1$, et $u_2 \neq 0$), donc $(u_1, u_2)$ est libre.
+         Ainsi $(u_1, u_2)$ est une **base de $F$**, et $\dim(F) = 2$.
+    bareme:
+      - critere: "$0_{\\R^3} \\notin G$ donc $G$ n'est pas un sev"
+        points: 2
+      - critere: "Paramétrage exact $F = \\operatorname{Vect}((1, 0, 1), (0, 1, 2))$ (ou toute base équivalente)"
+        points: 4
+      - critere: "Justification que $F$ est un sev, liberté de $(u_1, u_2)$ et conclusion $\\dim(F) = 2$"
+        points: 4
+
+  - id: ex-ev-base-taylor
+    palier: 2
+    titre: Base de Taylor de R_2[X] et changement de coordonnées
+    minutes: 15
+    etapes: [liberte-generatrice, bases-dimension]
+    enonce: |
+      Dans $E = \R_2[X]$, on considère la famille $\mathcal{B} = (P_0, P_1, P_2)$ définie par :
+      $$P_0(X) = 1, \qquad P_1(X) = X - 2, \qquad P_2(X) = (X - 2)^2.$$
+      1. Montrer en deux lignes que $\mathcal{B}$ est une base de $\R_2[X]$.
+      2. Déterminer les coordonnées du polynôme $Q(X) = 3X^2 - 5X + 1$ dans la base $\mathcal{B}$ (deux méthodes possibles : poser $X = (X - 2) + 2$ ou utiliser la formule de Taylor en $2$).
+      3. Vérifier le résultat en développant la combinaison linéaire obtenue.
+    indices:
+      - "Les polynômes $P_0, P_1, P_2$ sont non nuls de degrés $0, 1, 2$, et $\\dim(\\R_2[X]) = 3$."
+      - "Par Taylor en $2$ : $Q(X) = Q(2) + Q'(2)(X - 2) + \\frac{Q''(2)}{2}(X - 2)^2$."
+      - "Calculer $Q(2) = 12 - 10 + 1 = 3$, $Q'(X) = 6X - 5 \\implies Q'(2) = 7$, $Q''(2) = 6 \\implies \\frac{Q''(2)}{2} = 3$."
+    correction: |
+      1. Les polynômes $P_0, P_1, P_2$ sont non nuls et de degrés respectifs $0, 1, 2$, deux à deux distincts : la famille $\mathcal{B}$ est donc **libre**. Comme $\operatorname{card}(\mathcal{B}) = 3 = \dim(\R_2[X])$, $\mathcal{B}$ est une **base de $\R_2[X]$**.
+      2. Par la formule de Taylor pour les polynômes en $a = 2$ :
+         - $Q(2) = 3(4) - 5(2) + 1 = 12 - 10 + 1 = 3$,
+         - $Q'(X) = 6X - 5$, donc $Q'(2) = 12 - 5 = 7$,
+         - $Q''(X) = 6$, donc $\frac{Q''(2)}{2!} = 3$.
+         On en déduit $Q(X) = 3 P_0(X) + 7 P_1(X) + 3 P_2(X)$ : les coordonnées de $Q$ dans $\mathcal{B}$ sont **$(3,\ 7,\ 3)$**.
+      3. Vérification :
+         $$3 + 7(X - 2) + 3(X - 2)^2 = 3 + 7X - 14 + 3(X^2 - 4X + 4) = 3X^2 + (7 - 12)X + (3 - 14 + 12) = 3X^2 - 5X + 1 = Q(X).$$
+    bareme:
+      - critere: "Liberté par degrés échelonnés + argument de dimension $\\dim(\\R_2[X]) = 3$"
+        points: 3
+      - critere: "Coordonnées exactes $(3, 7, 3)$ justifiées"
+        points: 5
+      - critere: "Vérification par développement"
+        points: 2
+
+  - id: ex-ev-sym-antisym
+    palier: 3
+    titre: Dimensions des matrices symétriques et antisymétriques
+    minutes: 20
+    etapes: [ev-sev, bases-dimension]
+    origine: type concours
+    enonce: |
+      Dans $E = \mathcal{M}_n(\R)$ ($n \geqslant 2$), on note $\mathcal{S}_n(\R) = \{M \in \mathcal{M}_n(\R) \mid {}^t M = M\}$ l'ensemble des matrices symétriques et $\mathcal{A}_n(\R) = \{M \in \mathcal{M}_n(\R) \mid {}^t M = -M\}$ celui des matrices antisymétriques.
+      1. Montrer que $\mathcal{S}_n(\R)$ et $\mathcal{A}_n(\R)$ sont des sous-espaces vectoriels de $\mathcal{M}_n(\R)$.
+      2. En utilisant les matrices élémentaires $E_{i,j}$ ($1$ en position $(i, j)$ et $0$ ailleurs), exhiber une base de $\mathcal{S}_n(\R)$ et en déduire $\dim(\mathcal{S}_n(\R)) = \frac{n(n+1)}{2}$.
+      3. Faire de même pour $\mathcal{A}_n(\R)$ et montrer que $\dim(\mathcal{A}_n(\R)) = \frac{n(n-1)}{2}$.
+      4. Application : combien de paramètres indépendants faut-il estimer pour construire une matrice de covariance de $n = 50$ actifs ?
+    indices:
+      - "Pour $\\mathcal{S}_n(\\R)$, prendre les $n$ matrices diagonales $E_{i,i}$ ($1 \\leqslant i \\leqslant n$) et les matrices $S_{i,j} = E_{i,j} + E_{j,i}$ pour $1 \\leqslant i < j \\leqslant n$."
+      - "Pour $\\mathcal{A}_n(\\R)$, la diagonale est forcément nulle ($a_{i,i} = -a_{i,i} \\implies a_{i,i} = 0$) ; prendre $A_{i,j} = E_{i,j} - E_{j,i}$ pour $1 \\leqslant i < j \\leqslant n$."
+      - "Le nombre de couples $(i, j)$ avec $1 \\leqslant i < j \\leqslant n$ vaut $\\binom{n}{2} = \\frac{n(n-1)}{2}$."
+    correction: |
+      1. **Sous-espaces vectoriels** : ${}^t 0 = 0 = -0$, donc $0 \in \mathcal{S}_n(\R)$ et $0 \in \mathcal{A}_n(\R)$. Par linéarité de la transposition, pour $M, N \in \mathcal{S}_n(\R)$ et $\lambda \in \R$, ${}^t(\lambda M + N) = \lambda {}^t M + {}^t N = \lambda M + N \in \mathcal{S}_n(\R)$ (et même calcul avec signe $-$ pour $\mathcal{A}_n(\R)$).
+      2. **Base et dimension de $\mathcal{S}_n(\R)$** : posons $S_{i,i} = E_{i,i}$ ($1 \leqslant i \leqslant n$) et $S_{i,j} = E_{i,j} + E_{j,i}$ ($1 \leqslant i < j \leqslant n$).
+         - Chaque $S_{i,j}$ est symétrique.
+         - Pour tout $M = (m_{i,j}) \in \mathcal{S}_n(\R)$, comme $m_{j,i} = m_{i,j}$, on a :
+           $$M = \sum_{i=1}^n m_{i,i} E_{i,i} + \sum_{1 \leqslant i < j \leqslant n} m_{i,j} (E_{i,j} + E_{j,i}),$$
+           donc la famille est génératrice de $\mathcal{S}_n(\R)$.
+         - Elle est libre : si $\sum_{i=1}^n \alpha_{i,i} E_{i,i} + \sum_{i<j} \alpha_{i,j}(E_{i,j} + E_{j,i}) = 0$, la lecture du coefficient $(i, j)$ pour $i \leqslant j$ donne directement $\alpha_{i,j} = 0$.
+         - Cardinal : $n + \frac{n(n-1)}{2} = \frac{n(n+1)}{2}$, d'où $\dim(\mathcal{S}_n(\R)) = \frac{n(n+1)}{2}$.
+      3. **Base et dimension de $\mathcal{A}_n(\R)$** : si $M \in \mathcal{A}_n(\R)$, alors $m_{i,i} = -m_{i,i} \implies m_{i,i} = 0$ et $m_{j,i} = -m_{i,j}$. La famille $(E_{i,j} - E_{j,i})_{1 \leqslant i < j \leqslant n}$ est libre (lecture du coefficient $(i, j)$ avec $i < j$) et génératrice de $\mathcal{A}_n(\R)$, donc c'est une base de cardinal $\frac{n(n-1)}{2}$.
+         (Remarque : $\dim(\mathcal{S}_n) + \dim(\mathcal{A}_n) = n^2 = \dim(\mathcal{M}_n(\R))$, lien direct avec les sommes directes du chapitre 1.3.)
+      4. **Finance ($n = 50$)** : une matrice de covariance est symétrique, donc elle compte $\frac{50 \times 51}{2} = \mathbf{1\,275}$ paramètres indépendants (50 variances et 1 225 covariances) — d'où la difficulté statistique d'estimer $\Sigma$ dès que $n$ grandit.
+    bareme:
+      - critere: "Preuve propre que $\\mathcal{S}_n(\\R)$ et $\\mathcal{A}_n(\\R)$ sont des sev"
+        points: 2
+      - critere: "Base explicite de $\\mathcal{S}_n(\\R)$ (liberté + génératrice) et $\\dim = \\frac{n(n+1)}{2}$"
+        points: 4
+      - critere: "Base explicite de $\\mathcal{A}_n(\\R)$ (diagonale nulle) et $\\dim = \\frac{n(n-1)}{2}$"
+        points: 4
+      - critere: "Application $n = 50 \\implies 1\\,275$ paramètres"
+        points: 2
+
+  - id: ex-ev-bernstein
+    palier: 4
+    titre: Base des polynômes de Bernstein de R_n[X]
+    minutes: 25
+    etapes: [liberte-generatrice, bases-dimension]
+    origine: type concours
+    enonce: |
+      Soit $n \in \N^*$. Pour tout $k \in \llbracket 0, n \rrbracket$, on définit le polynôme :
+      $$P_k(X) = X^k (1 - X)^{n-k} \in \R_n[X].$$
+      1. Quel est le degré de chaque $P_k$ ? Peut-on utiliser le critère des degrés échelonnés ?
+      2. Montrer que la famille $\mathcal{B} = (P_0, P_1, \dots, P_n)$ est **libre** dans $\R_n[X]$.
+      3. En déduire que $\mathcal{B}$ est une **base** de $\R_n[X]$.
+      4. À l'aide de la formule du binôme de Newton, déterminer les coordonnées du polynôme constant $1$ dans la base $\mathcal{B}$.
+    indices:
+      - "Pour tout $k$, $\\deg(P_k) = k + (n - k) = n$ : tous ont le même degré $n$, donc le critère des degrés échelonnés ne s'applique pas !"
+      - "Pour la liberté : supposer $\\sum_{k=0}^n \\lambda_k X^k(1-X)^{n-k} = 0$. Pour $x \\neq 1$, diviser par $(1-x)^n$ et poser $t = \\frac{x}{1-x}$ (ou procéder par récurrence en évaluant en $0$ puis en simplifiant par $X$)."
+      - "Pour la question 4 : écrire $1 = (X + (1 - X))^n$ et développer par le binôme de Newton."
+    correction: |
+      1. Pour tout $k \in \llbracket 0, n \rrbracket$, $\deg(X^k) = k$ et $\deg((1 - X)^{n-k}) = n - k$, donc $\deg(P_k) = n$. Les degrés sont tous égaux à $n$ : le critère des degrés échelonnés ne s'applique pas.
+      2. **Liberté de $\mathcal{B}$** : soient $\lambda_0, \dots, \lambda_n \in \R$ tels que :
+         $$\sum_{k=0}^n \lambda_k X^k (1 - X)^{n-k} = 0.$$
+         *Méthode 1 (par changement de variable)* : pour tout $x \in \R \setminus \{1\}$, on divise l'égalité par $(1 - x)^n \neq 0$ :
+         $$\sum_{k=0}^n \lambda_k \left(\frac{x}{1 - x}\right)^k = 0.$$
+         Lorsque $x$ parcourt $\R \setminus \{1\}$, la quantité $t = \frac{x}{1 - x}$ parcourt $\R \setminus \{-1\}$ (une infinité de valeurs ; on a $x = \frac{t}{1+t}$). Le polynôme $Q(T) = \sum_{k=0}^n \lambda_k T^k$ admet donc une infinité de racines : c'est le polynôme nul, d'où $\lambda_0 = \lambda_1 = \dots = \lambda_n = 0$.
+
+         *(Méthode 2 par valuation en $0$ : évaluer en $0$ donne $\lambda_0 = 0$ ; on factorise par $X$ et on simplifie par intégrité de $\R[X]$, puis on réitère par récurrence finie jusqu'à $\lambda_n = 0$.)*
+      3. **Base de $\R_n[X]$** : $\mathcal{B}$ est une famille libre de $n + 1 = \dim(\R_n[X])$ vecteurs de $\R_n[X]$, donc $\mathcal{B}$ est une **base de $\R_n[X]$**.
+      4. **Coordonnées de $1$** : par la formule du binôme de Newton,
+         $$1 = \big(X + (1 - X)\big)^n = \sum_{k=0}^n \binom{n}{k} X^k (1 - X)^{n-k} = \sum_{k=0}^n \binom{n}{k} P_k(X).$$
+         Les coordonnées de $1$ dans $\mathcal{B}$ sont donc les coefficients binomiaux $\left(\binom{n}{0}, \binom{n}{1}, \dots, \binom{n}{n}\right)$.
+    bareme:
+      - critere: "$\\deg(P_k) = n$ pour tout $k$ et impossibilité du critère des degrés échelonnés"
+        points: 2
+      - critere: "Démonstration rigoureuse de la liberté (changement de variable ou valuation en $0$)"
+        points: 6
+      - critere: "Argument de dimension $\\operatorname{card}(\\mathcal{B}) = n + 1 = \\dim(\\R_n[X])$"
+        points: 2
+      - critere: "Coordonnées $\\binom{n}{k}$ via $(X + (1-X))^n$"
+        points: 4

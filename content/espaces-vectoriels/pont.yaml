@@ -1,0 +1,17 @@
+pont:
+  titre: "Espaces vectoriels en finance de marché : actifs d'Arrow-Debreu et facteurs de risque"
+  sections:
+    - titre: Actifs d'Arrow-Debreu et base canonique d'un marché financier
+      horsProgramme: true
+      contenu: |
+        Dans un marché à $n$ états du monde $\Omega = \{\omega_1, \dots, \omega_n\}$, un **actif d'Arrow-Debreu** $e_k$ paie $1$ € si l'état $\omega_k$ se réalise et $0$ € sinon : les actifs d'Arrow-Debreu forment la **base canonique** de $\R^n$.
+
+        Si les payoffs des actifs négociés $(a_1, \dots, a_p)$ forment une famille génératrice de $\R^n$ ($\operatorname{rg}(a_1, \dots, a_p) = n$), le marché est **complet** : on peut répliquer chaque actif d'Arrow-Debreu, donc tout produit dérivé. S'il y a des actifs redondants ($p > n$, famille liée), plusieurs portefeuilles donnent le même payoff et l'absence d'opportunité d'arbitrage impose qu'ils aient le même prix aujourd'hui.
+    - titre: Modèles factoriels et réduction de dimension
+      horsProgramme: true
+      contenu: |
+        En gestion d'actifs, un univers de $500$ actions vit dans $\R^{500}$, mais la majorité des mouvements s'explique par un sous-espace de petite dimension engendré par quelques facteurs (marché, taille, *value*, momentum, taux). Estimer une matrice de covariance de $\mathcal{S}_{500}(\R)$ exige $\frac{500 \times 501}{2} = 125\,250$ paramètres, d'où l'intérêt majeur de travailler dans un sous-espace de dimension $k \ll 500$ (ACP, Module 7).
+    - titre: Espace des polynômes et interpolation de la courbe des taux
+      horsProgramme: false
+      contenu: |
+        Le passage d'une base de $\R_n[X]$ à une autre (base canonique, base de Taylor, base de Lagrange ou de Bernstein) sert directement en analyse numérique pour interpoler une courbe zéro-coupon ou une nappe de volatilité implicite.

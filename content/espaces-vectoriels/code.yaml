@@ -1,0 +1,123 @@
+code:
+  - id: py-ev-marche-complet
+    langage: python
+    titre: Complétude d'un marché à 3 états et parité Call-Put
+    consigne: |
+      On représente les payoffs des trois actifs en colonnes d'une matrice $A \in \mathcal{M}_3(\R)$ :
+      - $a_1 = (1, 1, 1)^\top$ (obligation sans risque),
+      - $a_2 = (120, 100, 80)^\top$ (action),
+      - $a_3 = (20, 0, 0)^\top$ (call de strike $100$).
+
+      Complète `repliquer(A, y)` pour vérifier que les colonnes de `A` forment une base de $\R^3$ (`np.linalg.matrix_rank(A) == 3`), puis renvoyer les coordonnées uniques $x$ telles que $Ax = y$ via `np.linalg.solve(A, y)`.
+    code: |
+      import numpy as np
+
+      def repliquer(A, y):
+          # À COMPLÉTER : vérifier que rg(A) == A.shape[0] (sinon lever ValueError) et résoudre A x = y
+          return np.zeros(A.shape[1])
+
+      A = np.array([
+          [1.0, 120.0, 20.0],
+          [1.0, 100.0, 0.0],
+          [1.0, 80.0, 0.0],
+      ])
+      y_put = np.array([0.0, 0.0, 20.0])
+      coords = repliquer(A, y_put)
+      print("Portefeuille (obligation, action, call) :", coords)
+    solution: |
+      import numpy as np
+
+      def repliquer(A, y):
+          if np.linalg.matrix_rank(A) < A.shape[0]:
+              raise ValueError("Marché incomplet : les colonnes ne forment pas une base")
+          return np.linalg.solve(A, y)
+
+      A = np.array([
+          [1.0, 120.0, 20.0],
+          [1.0, 100.0, 0.0],
+          [1.0, 80.0, 0.0],
+      ])
+      y_put = np.array([0.0, 0.0, 20.0])
+      coords = repliquer(A, y_put)
+      print("Portefeuille (obligation, action, call) :", coords)
+    test: |
+      assert np.allclose(coords, np.array([100.0, -1.0, 1.0]), atol=1e-12), "Attendu (100, -1, 1) : parité Call-Put"
+      assert np.allclose(A @ coords, y_put, atol=1e-12), "A @ coords doit égaler y_put"
+      A_inc = np.array([[1.0, 100.0, 2.0], [1.0, 100.0, 2.0], [1.0, 80.0, 2.0]])
+      try:
+          repliquer(A_inc, y_put)
+          assert False, "Un marché incomplet doit lever ValueError"
+      except ValueError:
+          pass
+
+  - id: py-ev-rang-famille
+    langage: python
+    titre: Calculer le rang d'une famille de vecteurs et détecter une liaison
+    consigne: |
+      Complète `est_libre(vecteurs)` qui reçoit une liste de vecteurs de $\R^n$ (de même taille), construit la matrice dont ils sont les colonnes et renvoie `True` si la famille est libre (`rang == len(vecteurs)`), `False` sinon.
+    code: |
+      import numpy as np
+
+      def est_libre(vecteurs):
+          # À COMPLÉTER : construire la matrice des colonnes et comparer matrix_rank à len(vecteurs)
+          return False
+
+      f1 = [[1, 1, 1], [1, 2, 3], [2, 3, 4]]
+      f2 = [[1, 0, 1], [0, 1, 2], [0, 0, 1]]
+      print("f1 libre ?", est_libre(f1))
+      print("f2 libre ?", est_libre(f2))
+    solution: |
+      import numpy as np
+
+      def est_libre(vecteurs):
+          M = np.column_stack(vecteurs)
+          return int(np.linalg.matrix_rank(M)) == len(vecteurs)
+
+      f1 = [[1, 1, 1], [1, 2, 3], [2, 3, 4]]
+      f2 = [[1, 0, 1], [0, 1, 2], [0, 0, 1]]
+      print("f1 libre ?", est_libre(f1))
+      print("f2 libre ?", est_libre(f2))
+    test: |
+      assert est_libre(f1) is False, "f1 est liée (u3 = u1 + u2)"
+      assert est_libre(f2) is True, "f2 est libre (base de R^3)"
+      assert est_libre([[1, 0], [0, 1], [1, 1]]) is False, "3 vecteurs dans R^2 ne peuvent pas être libres"
+
+  - id: py-ev-bernstein
+    langage: python
+    titre: Vérifier la base de Bernstein de R_3[X] dans la base canonique
+    consigne: |
+      Pour $n = 3$, les polynômes de Bernstein sont $P_k(X) = X^k(1 - X)^{3-k}$ ($k = 0, 1, 2, 3$).
+      Complète la matrice `B` de taille $4 \times 4$ dont la colonne $k$ contient les coordonnées de $P_k$ dans la base canonique $(1, X, X^2, X^3)$, puis vérifie que `rg(B) == 4` et retrouve les coordonnées de $1 = (1, 0, 0, 0)^\top$ dans la base de Bernstein.
+    code: |
+      import numpy as np
+
+      # Colonne k = coordonnées de X^k (1 - X)^(3-k) dans (1, X, X^2, X^3)
+      # P0 = (1-X)^3 = 1 - 3X + 3X^2 - X^3
+      # P1 = X(1-X)^2 = X - 2X^2 + X^3
+      # P2 = X^2(1-X) = X^2 - X^3
+      # P3 = X^3
+      # À COMPLÉTER : remplir la matrice B (4x4)
+      B = np.eye(4)
+
+      rang = np.linalg.matrix_rank(B)
+      coords_un = np.linalg.solve(B, np.array([1.0, 0.0, 0.0, 0.0]))
+      print("Rang de la famille de Bernstein :", rang)
+      print("Coordonnées de 1                :", np.round(coords_un, 6))
+    solution: |
+      import numpy as np
+
+      B = np.array([
+          [1.0,  0.0,  0.0, 0.0],
+          [-3.0, 1.0,  0.0, 0.0],
+          [3.0, -2.0,  1.0, 0.0],
+          [-1.0, 1.0, -1.0, 1.0],
+      ])
+
+      rang = np.linalg.matrix_rank(B)
+      coords_un = np.linalg.solve(B, np.array([1.0, 0.0, 0.0, 0.0]))
+      print("Rang de la famille de Bernstein :", rang)
+      print("Coordonnées de 1                :", np.round(coords_un, 6))
+    test: |
+      assert rang == 4, "La famille de Bernstein doit être de rang 4 (base de R_3[X])"
+      assert np.allclose(coords_un, np.array([1.0, 3.0, 3.0, 1.0]), atol=1e-12), "Les coordonnées de 1 sont les binomiaux (1, 3, 3, 1)"
+      assert np.allclose(B @ coords_un, np.array([1.0, 0.0, 0.0, 0.0]), atol=1e-12)
