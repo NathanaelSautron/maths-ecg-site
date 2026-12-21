@@ -1,0 +1,138 @@
+code:
+  - id: py-proj-bon
+    langage: python
+    titre: Matrice d'un projecteur orthogonal et théorème de Pythagore
+    consigne: |
+      Complète `matrice_proj_ortho(U)` qui, étant donné une matrice `U` de taille $(n, p)$ dont les colonnes forment une BON d'un sous-espace $F \subset \R^n$, renvoie la matrice $P = U U^\top$ du projecteur orthogonal $p_F$, puis vérifie $P^2 = P$, $P^\top = P$ et Pythagore sur un vecteur $x$.
+    code: |
+      import numpy as np
+
+      def matrice_proj_ortho(U):
+          # À COMPLÉTER : renvoyer U @ U.T
+          pass
+
+      # Plan F = {x + 2y - 2z = 0} : on construit une BON explicite de F par produit vectoriel
+      n_vec = np.array([1.0, 2.0, -2.0]) / 3.0
+      u1 = np.array([2.0, -1.0, 0.0]) / np.sqrt(5.0)
+      u2 = np.cross(n_vec, u1)
+      U = np.column_stack([u1, u2])
+      P = matrice_proj_ortho(U)
+      x = np.array([4.0, 1.0, -2.0])
+      px = P @ x
+      r = x - px
+      print("P =\n", np.round(P, 4))
+      print("p_F(x) =", np.round(px, 4), "dist =", round(float(np.linalg.norm(r)), 4))
+    solution: |
+      import numpy as np
+
+      def matrice_proj_ortho(U):
+          return U @ U.T
+
+      n_vec = np.array([1.0, 2.0, -2.0]) / 3.0
+      u1 = np.array([2.0, -1.0, 0.0]) / np.sqrt(5.0)
+      u2 = np.cross(n_vec, u1)
+      U = np.column_stack([u1, u2])
+      P = matrice_proj_ortho(U)
+      x = np.array([4.0, 1.0, -2.0])
+      px = P @ x
+      r = x - px
+      print("P =\n", np.round(P, 4))
+      print("p_F(x) =", np.round(px, 4), "dist =", round(float(np.linalg.norm(r)), 4))
+    test: |
+      assert P.shape == (3, 3)
+      assert np.allclose(P @ P, P, atol=1e-12), "P^2 doit valoir P"
+      assert np.allclose(P.T, P, atol=1e-12), "P doit être symétrique"
+      assert abs(np.dot(px, r)) < 1e-12, "p_F(x) et le résidu doivent être orthogonaux"
+      assert abs(np.linalg.norm(r) - 10.0 / 3.0) < 1e-12
+
+  - id: py-proj-mco
+    langage: python
+    titre: Résolution des équations normales (moindres carrés)
+    consigne: |
+      Complète `moindres_carres(A, b)` qui résout les équations normales $(A^\top A) \hat{x} = A^\top b$ avec `np.linalg.solve` (sans inverser explicitement $A^\top A$), et compare le résultat avec `np.linalg.lstsq`.
+    code: |
+      import numpy as np
+
+      def moindres_carres(A, b):
+          # À COMPLÉTER : résoudre (A.T @ A) x = A.T @ b avec np.linalg.solve
+          pass
+
+      A = np.array([
+          [1.0, -2.0],
+          [1.0,  0.0],
+          [1.0,  1.0],
+          [1.0,  1.0],
+      ])
+      b = np.array([-3.0, 1.0, 2.0, 4.0])
+      theta = moindres_carres(A, b)
+      residu = b - A @ theta
+      print("theta (alpha, beta) =", np.round(theta, 4))
+      print("A.T @ residu =", np.round(A.T @ residu, 12))
+    solution: |
+      import numpy as np
+
+      def moindres_carres(A, b):
+          return np.linalg.solve(A.T @ A, A.T @ b)
+
+      A = np.array([
+          [1.0, -2.0],
+          [1.0,  0.0],
+          [1.0,  1.0],
+          [1.0,  1.0],
+      ])
+      b = np.array([-3.0, 1.0, 2.0, 4.0])
+      theta = moindres_carres(A, b)
+      residu = b - A @ theta
+      print("theta (alpha, beta) =", np.round(theta, 4))
+      print("A.T @ residu =", np.round(A.T @ residu, 12))
+    test: |
+      assert np.allclose(theta, np.array([1.0, 2.0]), atol=1e-12)
+      assert np.allclose(A.T @ residu, np.zeros(2), atol=1e-12), "Le résidu doit être orthogonal à Im(A)"
+      theta_ref, _, _, _ = np.linalg.lstsq(A, b, rcond=None)
+      assert np.allclose(theta, theta_ref, atol=1e-12)
+
+  - id: py-proj-couverture
+    langage: python
+    titre: Couverture optimale d'un fonds par deux facteurs (finance)
+    consigne: |
+      Complète `couverture_optimale(A, b)` qui renvoie le triplet `(beta, residu, r2)` où `beta` résout les moindres carrés, `residu = b - A @ beta` et `r2 = ||A @ beta||² / ||b||²` (part d'énergie expliquée, comme dans l'exemple finance du chapitre).
+    code: |
+      import numpy as np
+
+      def couverture_optimale(A, b):
+          # À COMPLÉTER : calculer beta, residu et r2
+          pass
+
+      A = np.array([
+          [1.0,  0.0],
+          [1.0,  1.0],
+          [1.0, -1.0],
+          [1.0,  0.0],
+      ])
+      b = np.array([2.0, 5.0, 1.0, 0.0])
+      beta, residu, r2 = couverture_optimale(A, b)
+      print("beta =", beta, "||e|| =", round(float(np.linalg.norm(residu)), 4), "R^2 =", round(r2, 4))
+    solution: |
+      import numpy as np
+
+      def couverture_optimale(A, b):
+          beta = np.linalg.solve(A.T @ A, A.T @ b)
+          b_hat = A @ beta
+          residu = b - b_hat
+          r2 = float(np.dot(b_hat, b_hat) / np.dot(b, b))
+          return beta, residu, r2
+
+      A = np.array([
+          [1.0,  0.0],
+          [1.0,  1.0],
+          [1.0, -1.0],
+          [1.0,  0.0],
+      ])
+      b = np.array([2.0, 5.0, 1.0, 0.0])
+      beta, residu, r2 = couverture_optimale(A, b)
+      print("beta =", beta, "||e|| =", round(float(np.linalg.norm(residu)), 4), "R^2 =", round(r2, 4))
+    test: |
+      assert np.allclose(beta, np.array([2.0, 2.0]), atol=1e-12)
+      assert np.allclose(residu, np.array([0.0, 1.0, 1.0, -2.0]), atol=1e-12)
+      assert abs(r2 - 0.8) < 1e-12
+      assert abs(np.dot(A @ beta, residu)) < 1e-12

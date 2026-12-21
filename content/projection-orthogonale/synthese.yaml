@@ -1,0 +1,27 @@
+resume: |
+  Supplémentaire orthogonal $F^\perp$, projecteur orthogonal $p_F$, distance d'un vecteur à un sous-espace et problème des moindres carrés (${}^t A A X = {}^t A B$).
+sections:
+  - titre: Supplémentaire orthogonal
+    statut: demontre
+    contenu: |
+      - $F^\perp = \{x \in E \mid \forall y \in F,\ \langle x, y \rangle = 0\}$ est un sous-espace vectoriel de $E$. Si $(u_1, \dots, u_p)$ engendre $F$, $x \in F^\perp \iff \forall i,\ \langle x, u_i \rangle = 0$.
+      - En dimension finie $n$ : **$E = F \oplus F^\perp$**, $\dim(F^\perp) = n - \dim(F)$ et $(F^\perp)^\perp = F$.
+      - *(Admis)* Toute BON de $F$ se complète en une BON de $E$ ; la concaténation d'une BON de $F$ et d'une BON de $F^\perp$ est une BON de $E$.
+  - titre: Projecteur orthogonal et matrice en BON
+    statut: demontre
+    contenu: |
+      - $p_F$ est la projection sur $F$ parallèlement à $F^\perp$ ($\ker(p_F) = F^\perp$, $p_F + p_{F^\perp} = \operatorname{id}_E$).
+      - **Dans une BON $(e_1, \dots, e_p)$ de $F$** : $p_F(x) = \sum_{k=1}^p \langle x, e_k \rangle e_k$. Pour une droite $F = \operatorname{Vect}(u)$ ($u \neq 0$) : $p_F(x) = \frac{\langle x, u \rangle}{\|u\|^2} u$.
+      - **Matrice en BON $\mathcal{B}$ de $E$** : $\operatorname{Mat}_{\mathcal{B}}(p_F) = \sum_{k=1}^p U_k {}^t U_k = U {}^t U$, caractérisée par **$P^2 = P$ et ${}^t P = P$** ($\operatorname{tr}(P) = \dim F$).
+      - Par Pythagore, $\|x\|^2 = \|p_F(x)\|^2 + \|x - p_F(x)\|^2$, d'où $\|p_F(x)\| \leqslant \|x\|$.
+  - titre: Distance à un sous-espace
+    statut: demontre
+    contenu: |
+      - $d(x, F) = \min_{y \in F} \|x - y\| = \|x - p_F(x)\| = \|p_{F^\perp}(x)\| = \sqrt{\|x\|^2 - \|p_F(x)\|^2}$, atteint en l'**unique** point $y = p_F(x)$.
+      - **Hyperplan** $H = \{y \in E \mid \langle y, n \rangle = 0\}$ ($n \neq 0$) : $d(x, H) = \frac{|\langle x, n \rangle|}{\|n\|}$ et $p_H(x) = x - \frac{\langle x, n \rangle}{\|n\|^2} n$.
+  - titre: Moindres carrés et application finance
+    statut: demontre
+    contenu: |
+      - Pour $A \in \mathcal{M}_{n, p}(\R)$, $\ker({}^t A A) = \ker(A)$ et $\operatorname{rg}({}^t A A) = \operatorname{rg}(A)$.
+      - **Théorème des pseudo-solutions** : si $\operatorname{rg}(A) = p$, $\min_{X \in \R^p} \|A X - B\|_2^2$ admet une **unique** solution $X_0$, caractérisée par les **équations normales** ${}^t A A X_0 = {}^t A B$, soit $X_0 = ({}^t A A)^{-1} {}^t A B$ *(formule explicite et lien MCO non exigibles en approfondies)*.
+      - **Finance** *(simplifié)* : la couverture optimale d'un actif $b$ par des facteurs (colonnes de $A$) projette $b$ sur $\operatorname{Im}(A)$ ; le résidu $e = b - A \hat{\beta}$ est orthogonal aux facteurs (${}^t A e = 0$) et $\|e\|$ mesure l'erreur de réplication.

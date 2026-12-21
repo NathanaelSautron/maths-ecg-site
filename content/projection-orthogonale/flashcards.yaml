@@ -1,0 +1,69 @@
+flashcards:
+  - id: fc-proj-orth-def
+    type: definition
+    recto: |
+      Quelle est la définition de $F^\perp$ et comment vérifier $x \in F^\perp$ à l'aide d'une base $(u_1, \dots, u_p)$ de $F$ ?
+    verso: |
+      $F^\perp = \{x \in E \mid \forall y \in F,\ \langle x, y \rangle = 0\}$.
+      Il suffit de vérifier l'orthogonalité sur une famille génératrice (ou base) de $F$ :
+      $$x \in F^\perp \iff \forall i \in \llbracket 1, p \rrbracket,\ \langle x, u_i \rangle = 0.$$
+  - id: fc-proj-sommedir
+    type: formule
+    recto: |
+      Dans un espace euclidien $E$ de dimension $n$, quelles relations relient $F$ et $F^\perp$ ?
+    verso: |
+      $$E = F \oplus F^\perp, \qquad \dim(F^\perp) = n - \dim(F), \qquad (F^\perp)^\perp = F.$$
+  - id: fc-proj-bon
+    type: formule
+    recto: |
+      Si $(e_1, \dots, e_p)$ est une **base orthonormée** de $F$, quelle est l'expression du projeté orthogonal $p_F(x)$ ?
+    verso: |
+      $$p_F(x) = \sum_{k=1}^p \langle x, e_k \rangle e_k.$$
+      *(Attention : formule fausse si la base n'est pas orthonormée !)*
+  - id: fc-proj-droite
+    type: formule
+    recto: |
+      Quelle est la formule du projeté orthogonal d'un vecteur $x$ sur une droite $F = \operatorname{Vect}(u)$ ($u \neq 0_E$) ?
+    verso: |
+      $$p_F(x) = \frac{\langle x, u \rangle}{\|u\|^2}\,u.$$
+  - id: fc-proj-matrice
+    type: formule
+    recto: |
+      Dans une BON $\mathcal{B}$ de $E$, quelle est la matrice de $p_F$ si $U_1, \dots, U_p$ sont les colonnes de coordonnées d'une BON de $F$ ?
+    verso: |
+      $$\operatorname{Mat}_{\mathcal{B}}(p_F) = \sum_{k=1}^p U_k {}^t U_k = U {}^t U.$$
+      Elle vérifie $P^2 = P$, ${}^t P = P$ et $\operatorname{tr}(P) = \dim(F)$.
+  - id: fc-proj-caract
+    type: hypotheses
+    recto: |
+      À quelle condition nécessaire et suffisante une matrice $P \in \mathcal{M}_n(\R)$ est-elle la matrice d'un projecteur orthogonal (dans une BON) ?
+    verso: |
+      $$P^2 = P \quad \text{et} \quad {}^t P = P.$$
+      ($P^2 = P$ seul ne garantit qu'un projecteur quelconque, pas orthogonal.)
+  - id: fc-proj-distance
+    type: formule
+    recto: |
+      Comment est définie et atteinte la distance d'un vecteur $x \in E$ à un sous-espace $F$ ?
+    verso: |
+      $$d(x, F) = \min_{y \in F} \|x - y\| = \|x - p_F(x)\| = \|p_{F^\perp}(x)\| = \sqrt{\|x\|^2 - \|p_F(x)\|^2}.$$
+      Le minimum est atteint en un **unique** point : $y = p_F(x)$.
+  - id: fc-proj-hyperplan
+    type: formule
+    recto: |
+      Quelle est la distance d'un vecteur $x \in E$ à un hyperplan $H = \{y \in E \mid \langle y, n \rangle = 0\}$ ($n \neq 0_E$) ?
+    verso: |
+      $$d(x, H) = \frac{|\langle x, n \rangle|}{\|n\|}, \qquad \text{et} \qquad p_H(x) = x - \frac{\langle x, n \rangle}{\|n\|^2}\,n.$$
+  - id: fc-proj-mco
+    type: hypotheses
+    recto: |
+      Sous quelle hypothèse sur $A \in \mathcal{M}_{n, p}(\R)$ le problème des moindres carrés $\min_{X \in \R^p} \|A X - B\|_2^2$ admet-il une **unique** solution $X_0$, et quelle équation vérifie-t-elle ?
+    verso: |
+      Si **$\operatorname{rg}(A) = p$** (colonnes libres), alors ${}^t A A$ est inversible et l'unique pseudo-solution $X_0$ est donnée par les **équations normales** :
+      $${}^t A A X_0 = {}^t A B \iff X_0 = ({}^t A A)^{-1} {}^t A B.$$
+  - id: fc-proj-ker-ata
+    type: methode
+    recto: |
+      Comment démontre-t-on rapidement que $\ker({}^t A A) = \ker(A)$ pour toute matrice $A \in \mathcal{M}_{n, p}(\R)$ ?
+    verso: |
+      L'inclusion $\ker(A) \subset \ker({}^t A A)$ est immédiate. Réciproquement, si ${}^t A A X = 0$, on multiplie à gauche par ${}^t X$ :
+      $$0 = {}^t X ({}^t A A X) = \|A X\|_2^2 \implies A X = 0 \implies X \in \ker(A).$$

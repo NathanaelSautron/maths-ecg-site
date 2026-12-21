@@ -1,0 +1,153 @@
+entree:
+  - id: e-proj-dim-orth
+    type: numerique
+    enonce: |
+      Dans $\R^4$ euclidien, soit $F$ un sous-espace de dimension $1$. Quelle est la dimension de $F^\perp$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      $E = F \oplus F^\perp$, donc $\dim(F^\perp) = 4 - 1 = 3$.
+  - id: e-proj-p2
+    type: vraifaux
+    enonce: |
+      Tout projecteur orthogonal $p_F$ vérifie $p_F \circ p_F = p_F$.
+    reponse: true
+    explication: |
+      Vrai : un projecteur orthogonal est en particulier un projecteur, donc idempotent ($p_F^2 = p_F$).
+  - id: e-proj-norme-le
+    type: vraifaux
+    enonce: |
+      Pour tout vecteur $x$ d'un espace euclidien $E$ et tout sous-espace $F$, on a $\|p_F(x)\| \leqslant \|x\|$.
+    reponse: true
+    explication: |
+      Vrai : par Pythagore, $\|x\|^2 = \|p_F(x)\|^2 + \|x - p_F(x)\|^2 \geqslant \|p_F(x)\|^2$.
+  - id: e-proj-droite-axe
+    type: numerique
+    enonce: |
+      Dans $\R^3$ canonique, quelle est la distance du point $x = (2, -3, 4)$ au plan $z = 0$ ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      Le projeté orthogonal sur le plan $z = 0$ est $(2, -3, 0)$, donc la distance vaut $\|(0, 0, 4)\| = 4$.
+  - id: e-proj-sym
+    type: vraifaux
+    enonce: |
+      La matrice $P = \begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix}$ est la matrice d'un projecteur orthogonal dans la base canonique de $\R^2$.
+    reponse: false
+    explication: |
+      Faux : on a bien $P^2 = P$, mais ${}^t P \neq P$ (elle n'est pas symétrique). C'est un projecteur oblique, pas orthogonal.
+
+sortie:
+  - id: s-proj-orth-caract
+    etape: supp-orthogonal
+    type: vraifaux
+    enonce: |
+      Dans un espace euclidien $E$, si $F$ est un sous-espace vectoriel, alors $F \cap F^\perp = \{0_E\}$ et $(F^\perp)^\perp = F$.
+    reponse: true
+    explication: |
+      Vrai : si $x \in F \cap F^\perp$, $\langle x, x \rangle = 0$ donc $x = 0_E$. En dimension finie, $E = F \oplus F^\perp$ entraîne $\dim((F^\perp)^\perp) = \dim(F)$ avec $F \subset (F^\perp)^\perp$, d'où l'égalité.
+  - id: s-proj-orth-hyperplan
+    etape: supp-orthogonal
+    type: numerique
+    enonce: |
+      Dans $\R^3$ canonique, soit $F = \{(x, y, z) \mid 2x - y + 2z = 0\}$. Quelle est la norme euclidienne du vecteur normal $n = (2, -1, 2)$ engendrant $F^\perp$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      $\|n\| = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{4 + 1 + 4} = 3$.
+  - id: s-proj-droite-val
+    etape: proj-orthogonal
+    type: numerique
+    enonce: |
+      Dans $\R^3$ canonique, soit $F = \operatorname{Vect}((1, 1, 1))$ et $x = (1, 2, 6)$. Quelle est la somme des trois coordonnées de $p_F(x)$ ?
+    reponse: 9
+    tolerance: 0
+    explication: |
+      $u = (1, 1, 1)$ vérifie $\|u\|^2 = 3$ et $\langle x, u \rangle = 1 + 2 + 6 = 9$, donc $p_F(x) = \frac{9}{3}(1, 1, 1) = (3, 3, 3)$, dont la somme des coordonnées vaut $9$.
+  - id: s-proj-mat-trace
+    etape: proj-orthogonal
+    type: numerique
+    enonce: |
+      Soit $P \in \mathcal{M}_5(\R)$ la matrice (en BON) d'un projecteur orthogonal sur un sous-espace $F$ de dimension $3$. Que vaut $\operatorname{tr}(P)$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      La trace d'un projecteur vaut son rang (Chapitre 1.3), ici $\dim(F) = 3$.
+  - id: s-proj-non-bon
+    etape: proj-orthogonal
+    type: qcm
+    enonce: |
+      Soit $(u_1, u_2)$ une base **orthogonale** (mais non normée) d'un sous-espace $F \subset E$. Pour tout $x \in E$, $p_F(x)$ vaut :
+    choix:
+      - "$\\langle x, u_1 \\rangle u_1 + \\langle x, u_2 \\rangle u_2$"
+      - "$\\frac{\\langle x, u_1 \\rangle}{\\|u_1\\|} u_1 + \\frac{\\langle x, u_2 \\rangle}{\\|u_2\\|} u_2$"
+      - "$\\frac{\\langle x, u_1 \\rangle}{\\|u_1\\|^2} u_1 + \\frac{\\langle x, u_2 \\rangle}{\\|u_2\\|^2} u_2$"
+      - "$\\frac{\\langle x, u_1 + u_2 \\rangle}{\\|u_1 + u_2\\|^2}(u_1 + u_2)$"
+    reponses: [2]
+    explication: |
+      En normalisant $e_k = u_k / \|u_k\|$, la formule en BON donne $\sum \langle x, e_k \rangle e_k = \sum \frac{\langle x, u_k \rangle}{\|u_k\|^2} u_k$.
+  - id: s-proj-mat-caract
+    etape: proj-orthogonal
+    type: qcm
+    enonce: |
+      Une matrice $P \in \mathcal{M}_n(\R)$ est la matrice d'un projecteur orthogonal dans une BON si et seulement si :
+    choix:
+      - "$P^2 = I_n$"
+      - "$P^2 = P$"
+      - "$P^2 = P$ et ${}^t P = P$"
+      - "${}^t P P = I_n$"
+    reponses: [2]
+    explication: |
+      $P^2 = P$ caractérise un projecteur ; l'orthogonalité ($\ker(p) = \operatorname{Im}(p)^\perp$) équivaut en BON à la symétrie ${}^t P = P$.
+  - id: s-proj-dist-plan
+    etape: distance-sev
+    type: numerique
+    enonce: |
+      Dans $\R^3$ canonique, quelle est la distance du vecteur $x = (1, 1, 1)$ au plan $H = \{(x_1, x_2, x_3) \mid 2x_1 - x_2 + 2x_3 = 0\}$ ?
+    reponse: 1
+    tolerance: 0
+    explication: |
+      $n = (2, -1, 2)$, $\|n\| = 3$, $\langle x, n \rangle = 2 - 1 + 2 = 3$, donc $d(x, H) = \frac{|3|}{3} = 1$.
+  - id: s-proj-dist-pythagore
+    etape: distance-sev
+    type: numerique
+    enonce: |
+      Dans un espace euclidien, un vecteur $x$ vérifie $\|x\| = 5$ et $\|p_F(x)\| = 4$. Que vaut la distance $d(x, F)$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      Par Pythagore, $d(x, F)^2 = \|x\|^2 - \|p_F(x)\|^2 = 25 - 16 = 9$, donc $d(x, F) = 3$.
+  - id: s-proj-dist-frob
+    etape: distance-sev
+    type: numerique
+    enonce: |
+      Dans $\mathcal{M}_2(\R)$ muni du produit scalaire de Frobenius, quelle est la distance au carré $d(M, \mathcal{S}_2(\R))^2$ pour $M = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}$ ?
+    reponse: 8
+    tolerance: 0
+    explication: |
+      La partie antisymétrique vaut $M_a = \frac{M - {}^t M}{2} = \begin{pmatrix} 0 & 2 \\ -2 & 0 \end{pmatrix}$, donc $d(M, \mathcal{S}_2(\R))^2 = \|M_a\|_F^2 = 2^2 + (-2)^2 = 8$.
+  - id: s-proj-mco-rang
+    etape: moindres-carres
+    type: vraifaux
+    enonce: |
+      Pour toute matrice $A \in \mathcal{M}_{n, p}(\R)$, on a $\operatorname{rg}({}^t A A) = \operatorname{rg}(A)$.
+    reponse: true
+    explication: |
+      Vrai : $\ker({}^t A A) = \ker(A)$ (via ${}^t X {}^t A A X = \|A X\|_2^2$), donc par le théorème du rang $\operatorname{rg}({}^t A A) = p - \dim\ker(A) = \operatorname{rg}(A)$.
+  - id: s-proj-mco-calcul
+    etape: moindres-carres
+    type: numerique
+    enonce: |
+      Soit $A = \begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \end{pmatrix}$ et $B = \begin{pmatrix} 2 \\ 4 \\ 6 \\ 8 \end{pmatrix}$. Quelle est l'unique pseudo-solution $x_0 \in \R$ qui minimise $\|A x - B\|_2^2$ ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      ${}^t A A = 4$ et ${}^t A B = 20$, donc $x_0 = \frac{20}{4} = 5$ (la moyenne empirique minimise la somme des écarts au carré !).
+  - id: s-proj-mco-residu
+    etape: moindres-carres
+    type: vraifaux
+    enonce: |
+      Si $X_0$ est une pseudo-solution de $\min_X \|A X - B\|_2^2$, alors le résidu $e = B - A X_0$ vérifie ${}^t A e = 0$.
+    reponse: true
+    explication: |
+      Vrai : ${}^t A A X_0 = {}^t A B \iff {}^t A (B - A X_0) = 0$, ce qui traduit l'orthogonalité du résidu à toutes les colonnes de $A$.

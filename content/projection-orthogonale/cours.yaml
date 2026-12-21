@@ -1,0 +1,126 @@
+etapes:
+  - id: supp-orthogonal
+    titre: Supplémentaire orthogonal F⊥ et décomposition E = F ⊕ F⊥
+    intuition: |
+      Dans le Module 1 (`1.3`), un sous-espace $F$ possédait une infinité de supplémentaires $G$. Dès que l'espace est muni d'un produit scalaire, la géométrie sélectionne un supplémentaire **unique et canonique** : l'ensemble $F^\perp$ de tous les vecteurs perpendiculaires à $F$. En finance, si $F$ est l'espace des facteurs de risque, $F^\perp$ est exactement l'espace des rendements **idiosyncratiques** (décorrélés de tous les facteurs).
+    exemple: |
+      Dans $\R^3$ muni du produit scalaire canonique, soit le plan $F = \{(x, y, z) \in \R^3 \mid x + y - z = 0\}$.
+      Comme $x + y - z = \langle (x, y, z), (1, 1, -1) \rangle$, on a $F = \operatorname{Vect}(n)^\perp$ avec $n = (1, 1, -1)$, d'où $F^\perp = \operatorname{Vect}((1, 1, -1))$ (dimension $1 = 3 - 2$).
+    enonce: |
+      Dans un espace euclidien $(E, \langle \cdot, \cdot \rangle)$ de dimension finie $n \geqslant 1$, l'**orthogonal** d'un sous-espace vectoriel $F$ est le sous-espace :
+      $$F^\perp = \{x \in E \mid \forall y \in F,\ \langle x, y \rangle = 0\}.$$
+      - Si $(u_1, \dots, u_p)$ est une famille génératrice (ou base) de $F$, alors $x \in F^\perp \iff \forall i \in \llbracket 1, p \rrbracket,\ \langle x, u_i \rangle = 0$.
+      - **Complétion en BON** *(admis)* : toute base orthonormée $(e_1, \dots, e_p)$ de $F$ se complète en une BON $(e_1, \dots, e_n)$ de $E$.
+      - **Théorème du supplémentaire orthogonal** *(démontré)* :
+        $$E = F \oplus F^\perp, \qquad \dim(F^\perp) = \dim(E) - \dim(F), \qquad (F^\perp)^\perp = F.$$
+        *Idée de démonstration* : $x \in F \cap F^\perp \implies \langle x, x \rangle = 0 \implies x = 0_E$. En complétant une BON de $F$ en BON de $E$, tout $x \in E$ s'écrit $\sum_{k=1}^p \langle x, e_k \rangle e_k + \sum_{k=p+1}^n \langle x, e_k \rangle e_k \in F + F^\perp$. Enfin, $F \subset (F^\perp)^\perp$ et $\dim((F^\perp)^\perp) = n - (n - \dim F) = \dim F$.
+    piege: |
+      $F^\perp$ dépend **du produit scalaire choisi** ! Si l'on change de produit scalaire sur $\R^n$ (par exemple pondéré par une matrice de covariance), l'orthogonal d'un même sous-espace $F$ change.
+    question:
+      id: q-proj-orth-dim
+      type: numerique
+      enonce: |
+        Dans $\R^5$ euclidien, soit $F = \operatorname{Vect}(u, v)$ avec $(u, v)$ libre. Quelle est la dimension de $F^\perp$ ?
+      reponse: 3
+      tolerance: 0
+      explication: |
+        $(u, v)$ étant libre, $\dim(F) = 2$, donc $\dim(F^\perp) = \dim(\R^5) - \dim(F) = 5 - 2 = 3$.
+
+  - id: proj-orthogonal
+    titre: Projecteur orthogonal p_F, formules en BON et matrice
+    intuition: |
+      Projeter orthogonalement un vecteur $x$ sur $F$, c'est le décomposer en sa part dans $F$ et son ombre perpendiculaire dans $F^\perp$ : $x = p_F(x) + (x - p_F(x))$. C'est la seule projection qui **raccourcit** toujours les longueurs ($\|p_F(x)\| \leqslant \|x\|$).
+    exemple: |
+      Dans $\R^2$ canonique, sur la droite $F = \operatorname{Vect}((3, 4))$, le vecteur unitaire est $e_1 = \frac{1}{5}(3, 4)$. Pour $x = (5, 0)$, on obtient $p_F(x) = \langle x, e_1 \rangle e_1 = 3 \cdot \frac{1}{5}(3, 4) = (1{,}8,\ 2{,}4)$, et la matrice de $p_F$ dans la base canonique est $U_1 {}^t U_1 = \frac{1}{25}\begin{pmatrix} 9 & 12 \\ 12 & 16 \end{pmatrix}$.
+    enonce: |
+      La **projection orthogonale** sur $F$, notée $p_F$, est la projection sur $F$ parallèlement à $F^\perp$. Un projecteur $p \in \mathcal{L}(E)$ ($p^2 = p$) est orthogonal ssi $\ker(p) = (\operatorname{Im}(p))^\perp$.
+      - **Expression dans une BON $(e_1, \dots, e_p)$ de $F$** *(démontré)* :
+        $$p_F(x) = \sum_{k=1}^p \langle x, e_k \rangle e_k.$$
+        Pour une droite $F = \operatorname{Vect}(u)$ ($u \neq 0_E$) : $p_F(x) = \frac{\langle x, u \rangle}{\|u\|^2}\,u$.
+      - **Matrice dans une BON $\mathcal{B}$ de $E$** *(démontré)* : si $U_1, \dots, U_p$ sont les colonnes de coordonnées d'une BON de $F$ dans $\mathcal{B}$ et $U = (U_1 \mid \dots \mid U_p) \in \mathcal{M}_{n, p}(\R)$, alors :
+        $$\operatorname{Mat}_{\mathcal{B}}(p_F) = \sum_{k=1}^p U_k {}^t U_k = U {}^t U.$$
+      - **Caractérisation matricielle en BON** *(démontré)* : $P \in \mathcal{M}_n(\R)$ est la matrice d'un projecteur orthogonal ssi **$P^2 = P$ et ${}^t P = P$** (et $\operatorname{tr}(P) = \dim F$).
+      - **Contraction et passage par $F^\perp$** : $\|x\|^2 = \|p_F(x)\|^2 + \|x - p_F(x)\|^2 \implies \|p_F(x)\| \leqslant \|x\|$, et $p_F(x) = x - p_{F^\perp}(x)$.
+    piege: |
+      Ne **jamais** écrire $p_F(x) = \sum \langle x, u_k \rangle u_k$ si $(u_1, \dots, u_p)$ n'est pas **orthonormée** ! Si la base est seulement orthogonale, diviser par $\|u_k\|^2$ ; si elle est quelconque, poser $p_F(x) = \sum \lambda_k u_k$ et résoudre $\langle x - p_F(x), u_i \rangle = 0$. De même, $P^2 = P$ seul ne garantit qu'un projecteur oblique : il faut aussi ${}^t P = P$ (en BON).
+    question:
+      id: q-proj-droite
+      type: numerique
+      enonce: |
+        Dans $\R^2$ canonique, soit $F = \operatorname{Vect}((4, 3))$ et $x = (0, 5)$. Quelle est la première coordonnée de $p_F(x)$ ?
+      reponse: 2.4
+      tolerance: 0.01
+      explication: |
+        $\|u\|^2 = 4^2 + 3^2 = 25$ et $\langle x, u \rangle = 15$, donc $p_F(x) = \frac{15}{25}(4, 3) = \frac{3}{5}(4, 3) = (2{,}4,\ 1{,}8)$.
+
+  - id: distance-sev
+    titre: Distance à un sous-espace et meilleure approximation euclidienne
+    intuition: |
+      Chercher le point d'un plan le plus proche d'un point extérieur $x$, ou la meilleure approximation affine d'une courbe $t^2$, ou le portefeuille de facteurs répliquant au mieux un fonds : c'est toujours le **même théorème**. Par Pythagore, tout écart dans $F$ ajoute un carré positif à la distance orthogonale.
+    exemple: |
+      Dans $\R^3$ canonique, la distance de $x = (2, -1, 2)$ au plan $H = \{x_1 + 2x_2 - 2x_3 = 0\}$ de normale $n = (1, 2, -2)$ ($\|n\| = 3$) vaut $d(x, H) = \frac{|\langle x, n \rangle|}{\|n\|} = \frac{|2 - 2 - 4|}{3} = \frac{4}{3}$.
+    enonce: |
+      **Théorème de la meilleure approximation** *(démontré)* : pour tout sous-espace vectoriel $F$ d'un espace euclidien $E$ et tout $x \in E$, la fonction $y \mapsto \|x - y\|$ admet sur $F$ un **minimum global**, atteint en un **unique** point $y = p_F(x)$ :
+      $$d(x, F) = \min_{y \in F} \|x - y\| = \|x - p_F(x)\| = \|p_{F^\perp}(x)\| = \sqrt{\|x\|^2 - \|p_F(x)\|^2}.$$
+      *Démonstration.* Pour tout $y \in F$, $x - y = \underbrace{(x - p_F(x))}_{\in F^\perp} + \underbrace{(p_F(x) - y)}_{\in F}$. Par le théorème de Pythagore :
+      $$\|x - y\|^2 = \|x - p_F(x)\|^2 + \|p_F(x) - y\|^2 \geqslant \|x - p_F(x)\|^2,$$
+      avec égalité si et seulement si $y = p_F(x)$. $\blacksquare$
+      - **Distance à un hyperplan** $H = \{y \in E \mid \langle y, n \rangle = 0\}$ ($n \neq 0_E$) : $d(x, H) = \frac{|\langle x, n \rangle|}{\|n\|}$.
+    piege: |
+      Attention à ne pas confondre $d(x, F)$ et $d(x, F)^2$ dans les exercices d'optimisation : la formule $\min \sum (L_i - b_i)^2$ donne le **carré** de la distance euclidienne !
+    question:
+      id: q-proj-hyperplan
+      type: numerique
+      enonce: |
+        Dans $\R^3$ canonique, quelle est la distance du vecteur $x = (3, 0, -3)$ au plan $H = \{(x_1, x_2, x_3) \mid 2x_1 - x_2 + 2x_3 = 0\}$ ?
+      reponse: 0
+      tolerance: 0
+      explication: |
+        Pour $n = (2, -1, 2)$, on a $\langle x, n \rangle = 6 + 0 - 6 = 0$, donc $x \in H$ et $d(x, H) = 0$.
+
+  - id: moindres-carres
+    titre: Problème des moindres carrés, équations normales et lien MCO
+    intuition: |
+      Lorsqu'un système linéaire $A X = B$ a plus d'équations que d'inconnues (comme estimer 2 facteurs sur 250 séances de bourse), il n'a pas de solution exacte. La meilleure solution possible consiste à projeter $B$ orthogonalement sur $\operatorname{Im}(A)$ : c'est la méthode des **moindres carrés**.
+    exemple: |
+      Pour $A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & -1 \\ 1 & 0 \end{pmatrix}$ ($\operatorname{rg}(A) = 2$) et $B = (2, 5, 1, 0)^\top$, les équations normales ${}^t A A X_0 = {}^t A B$ donnent $\begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix} X_0 = \begin{pmatrix} 8 \\ 4 \end{pmatrix}$, soit $X_0 = (2, 2)^\top$.
+    enonce: |
+      **Théorème des pseudo-solutions** *(démontré)* : soit $A \in \mathcal{M}_{n, p}(\R)$ de **rang $p$** (colonnes libres) et $B \in \mathcal{M}_{n, 1}(\R)$. Alors :
+      1. Il existe un **unique** vecteur $X_0 \in \mathcal{M}_{p, 1}(\R)$ minimisant $\|A X - B\|_2$ (et $\|A X - B\|_2^2$).
+      2. $X_0$ vérifie $A X_0 = p_{\operatorname{Im}(A)}(B)$, ce qui équivaut aux **équations normales** :
+         $${}^t A A X_0 = {}^t A B.$$
+      3. Comme $\ker({}^t A A) = \ker(A) = \{0\}$, la matrice carrée ${}^t A A \in \mathcal{M}_p(\R)$ est **inversible**, et l'unique pseudo-solution vaut *(formule explicite et lien MCO non exigibles au programme approfondies)* :
+         $$X_0 = ({}^t A A)^{-1} {}^t A B.$$
+      - **Lien avec la régression linéaire (MCO)** : avec $A = \begin{pmatrix} x_1 & 1 \\ \vdots & \vdots \\ x_n & 1 \end{pmatrix}$ ($x_i$ non tous égaux) et $B = (y_1, \dots, y_n)^\top$, résoudre ${}^t A A \begin{pmatrix} \hat{a} \\ \hat{b} \end{pmatrix} = {}^t A B$ redonne $\hat{a} = \frac{\operatorname{Cov}(x, y)}{\operatorname{Var}(x)}$ et $\hat{b} = \bar{y} - \hat{a}\,\bar{x}$.
+    piege: |
+      Si $\operatorname{rg}(A) < p$ (colonnes liées, ou **multicolinéarité** entre facteurs en finance), le projeté $p_{\operatorname{Im}(A)}(B)$ existe et reste unique, mais ${}^t A A$ n'est **pas inversible** et il existe une infinité de vecteurs $X_0$ réalisant le minimum.
+    question:
+      id: q-proj-eq-normales
+      type: numerique
+      enonce: |
+        Soit $A = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$ et $B = \begin{pmatrix} 1 \\ 4 \\ 4 \end{pmatrix}$. Quelle est l'unique pseudo-solution $x_0 \in \R$ qui minimise $\|A x - B\|_2^2$ ?
+      reponse: 1.8889
+      tolerance: 0.01
+      explication: |
+        ${}^t A A = 1^2 + 2^2 + 2^2 = 9$ et ${}^t A B = 1 + 8 + 8 = 17$, donc $x_0 = \frac{17}{9} \approx 1{,}889$.
+
+methodes:
+  - id: m-proj-calcul
+    si: "tu dois calculer un projeté orthogonal $p_F(x)$"
+    alors: |
+      Choisis la stratégie la plus rapide selon la dimension :
+      1. **Si tu as une BON $(e_1, \dots, e_p)$ de $F$** : applique directement $p_F(x) = \sum_{k=1}^p \langle x, e_k \rangle e_k$.
+      2. **Si tu as une base quelconque $(u_1, \dots, u_p)$ de $F$** : pose $p_F(x) = \sum_{k=1}^p \lambda_k u_k$ et résous le système linéaire $\langle p_F(x), u_i \rangle = \langle x, u_i \rangle$ ($1 \leqslant i \leqslant p$), sans orthonormaliser.
+      3. **Si $\dim(F^\perp)$ est petit** (hyperplan) : calcule $p_{F^\perp}(x)$, puis $p_F(x) = x - p_{F^\perp}(x)$.
+  - id: m-proj-distance
+    si: "tu dois calculer une distance $d(x, F)$ ou minimiser une somme de carrés / une intégrale de carré"
+    alors: |
+      1. Identifie l'espace euclidien $(E, \langle \cdot, \cdot \rangle)$, le vecteur $x$ et le sous-espace $F$ tels que la quantité à minimiser s'écrive $\|x - y\|^2$ avec $y \in F$.
+      2. Justifie existence et unicité par le théorème de projection orthogonale ($y^* = p_F(x)$).
+      3. Calcule $d(x, F)^2 = \|x - p_F(x)\|^2 = \|x\|^2 - \|p_F(x)\|^2 = \|p_{F^\perp}(x)\|^2$.
+  - id: m-proj-mco
+    si: "tu dois résoudre un problème de moindres carrés $\\min_X \\|A X - B\\|_2^2$"
+    alors: |
+      1. Vérifie $\operatorname{rg}(A) = p$ (colonnes libres) pour garantir l'inversibilité de ${}^t A A$ et l'unicité de $X_0$.
+      2. Forme ${}^t A A$ (symétrique $p \times p$) et ${}^t A B$, puis résous ${}^t A A X_0 = {}^t A B$.
+      3. Contrôle que le résidu $e = B - A X_0$ vérifie ${}^t A e = 0$ et $\|B\|^2 = \|A X_0\|^2 + \|e\|^2$.

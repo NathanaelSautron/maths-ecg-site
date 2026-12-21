@@ -13,5 +13,6 @@ export const VIZ_IDS = [
   'projecteur-plan',
   'directions-propres',
   'cauchy-schwarz',
+  'projection-orthogonale',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

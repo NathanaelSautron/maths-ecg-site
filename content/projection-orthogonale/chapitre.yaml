@@ -1,0 +1,41 @@
+id: projection-orthogonale
+titre: Projection orthogonale et moindres carrés
+prerequis: [produit-scalaire, sommes-directes-trace]
+programme:
+  annee: 2
+  semestres: [3]
+  rubriques:
+    - "Supplémentaire orthogonal $F^\\perp$, somme directe $E = F \\oplus F^\\perp$ et complétion d'une BON"
+    - "Projecteur orthogonal $p_F$ : expression en BON et matrice $\\sum U_k {}^t U_k$"
+    - "Distance d'un vecteur à un sous-espace : $d(x, F) = \\|x - p_F(x)\\|$"
+    - "Théorème des pseudo-solutions (moindres carrés), équations normales ${}^t A A X = {}^t A B$ et lien MCO"
+manuel:
+  - source: complements
+    chapitre: Chapitre 11
+    pages: 193-204
+    note: Supplémentaire orthogonal et projecteurs orthogonaux (approfondies)
+objectif:
+  savoirFaire:
+    - "Déterminer le supplémentaire orthogonal $F^\\perp$ d'un sous-espace et utiliser la décomposition $E = F \\oplus F^\\perp$."
+    - "Calculer le projeté orthogonal $p_F(x)$ par une base orthonormée de $F$, par un système linéaire ($x - p_F(x) \\in F^\\perp$) ou via $F^\\perp$."
+    - "Calculer la distance $d(x, F) = \\inf_{y \\in F} \\|x - y\\| = \\|x - p_F(x)\\|$ et résoudre des problèmes de meilleure approximation."
+    - "Résoudre un problème de moindres carrés $\\min_X \\|A X - B\\|^2$ par les équations normales ${}^t A A X = {}^t A B$ et l'interpréter en finance (couverture, régression MCO)."
+finance:
+  titre: Couverture optimale d'un actif par un panier de facteurs (MCO)
+  probleme: |
+    Sur quatre séances, un gérant cherche à répliquer au mieux les rendements (en %) d'un fonds $b = (2,\, 5,\, 1,\, 0)^\top$ par une combinaison linéaire $A \beta = \beta_1 f_1 + \beta_2 f_2$ de deux facteurs dont les colonnes forment la matrice :
+    $$A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & -1 \\ 1 & 0 \end{pmatrix}.$$
+    1. Vérifier que les deux facteurs sont orthogonaux et résoudre les équations normales ${}^t A A \hat{\beta} = {}^t A b$ pour trouver la couverture optimale $\hat{\beta}$.
+    2. Calculer le portefeuille répliqué $\hat{b} = A \hat{\beta}$, le résidu $e = b - \hat{b}$ et vérifier $e \perp \operatorname{Im}(A)$.
+    3. Déterminer la distance euclidienne (erreur de réplication) $\|e\|$ et la part d'énergie expliquée $R^2 = \frac{\|\hat{b}\|^2}{\|b\|^2}$.
+  resolution: |
+    1. **Orthogonalité et équations normales** : $\langle f_1, f_2 \rangle = 0 + 1 - 1 + 0 = 0$. On calcule :
+       $${}^t A A = \begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}, \qquad {}^t A b = \begin{pmatrix} 2 + 5 + 1 + 0 \\ 0 + 5 - 1 + 0 \end{pmatrix} = \begin{pmatrix} 8 \\ 4 \end{pmatrix}.$$
+       Comme ${}^t A A$ est diagonale inversible, l'unique solution est $\hat{\beta} = (2,\, 2)^\top$.
+    2. **Projeté et résidu** : $\hat{b} = A \hat{\beta} = (2,\, 4,\, 0,\, 2)^\top$ et $e = b - \hat{b} = (0,\, 1,\, 1,\, -2)^\top$.
+       On vérifie ${}^t A e = \begin{pmatrix} 0 + 1 + 1 - 2 \\ 0 + 1 - 1 + 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$ : le résidu est orthogonal à $\operatorname{Im}(A)$ (c'est la partie idiosyncratique non couverte).
+    3. **Erreur de réplication et $R^2$** : $\|b\|^2 = 4 + 25 + 1 + 0 = 30$, $\|\hat{b}\|^2 = 4 + 16 + 0 + 4 = 24$ et $\|e\|^2 = 0 + 1 + 1 + 4 = 6$. Par Pythagore, $24 + 6 = 30$. L'erreur minimale vaut $\|e\| = \sqrt{6} \approx 2{,}449\,\%$ et la part d'énergie expliquée ($R^2$ non centré) vaut $\frac{24}{30} = 0{,}80$ ($80\,\%$). *(Note : en statistique, le $R^2$ centré usuel porte sur $b - \bar{b}\,\mathbf{1}$ : la présence de $\mathbf{1} = f_1 \in \operatorname{Im}(A)$ assure la décomposition de Pythagore centrée $\text{SCT} = \text{SCE} + \text{SCR}$, mais donne ici $R^2_{\text{centré}} = \frac{8}{14} = \frac{4}{7} \approx 57{,}1\,\%$, différent du $R^2$ non centré car $\bar{b} = 2 \neq 0$.)*
+visualisations:
+  - id: projection-orthogonale
+    titre: Projeté orthogonal, distance à une droite et théorème de Pythagore
+    description: "Fais tourner la droite $F$ et déplace $x$ : observe $p_F(x) \\in F$, l'orthogonalité du résidu $x - p_F(x) \\in F^\\perp$, la distance minimale $d(x, F)$ et Pythagore."

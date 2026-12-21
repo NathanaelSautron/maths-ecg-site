@@ -1,0 +1,16 @@
+pont:
+  titre: "Projection orthogonale en finance : régression factorielle, réplication et tracking error"
+  sections:
+    - titre: Moindres carrés ordinaires (MCO) et modèles factoriels
+      horsProgramme: true
+      contenu: |
+        Dans le modèle de marché (CAPM) ou les modèles multifactoriels (Fama-French), estimer les sensibilités $\beta$ d'un fonds par rapport à des facteurs de risque consiste à projeter orthogonalement le vecteur des rendements observés $r \in \R^T$ sur l'espace engendré par les facteurs $\operatorname{Im}(F)$.
+        La décomposition $r = \hat{r} + e$ sépare le rendement en **part systématique** ($\hat{r} \in \operatorname{Im}(F)$, réplicable) et **risque idiosyncratique** ($e \in \operatorname{Im}(F)^\perp$, non réplicable et orthogonal aux facteurs).
+    - titre: Tracking error et réplication d'indice (ETF)
+      horsProgramme: true
+      contenu: |
+        Un gérant d'ETF ou de fonds indiciel qui réplique un indice $b$ à l'aide d'un sous-ensemble restreint de titres (colonnes de $A$) cherche à minimiser la **tracking error** empirique, proportionnelle à la distance euclidienne $\|A w - b\|_2$. Lorsque l'on ajoute des contraintes (poids positifs, somme égale à $1$), on bascule vers la programmation quadratique (Module 7).
+    - titre: Stabilité numérique et factorisation QR
+      horsProgramme: true
+      contenu: |
+        En pratique, former explicitement ${}^t A A$ élève au carré le conditionnement de $A$ : si deux facteurs sont très corrélés (multicolinéarité), résoudre ${}^t A A x = {}^t A b$ perd en précision. Les bibliothèques numériques (`np.linalg.lstsq`) utilisent la **factorisation QR** ($A = Q R$ avec $Q$ à colonnes orthonormées) ou la **SVD** (Module 7) pour résoudre $R x = {}^t Q b$ sans former ${}^t A A$.
