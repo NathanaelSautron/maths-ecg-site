@@ -1,0 +1,137 @@
+exercices:
+  - id: ex-ps-bon-r3
+    palier: 1
+    titre: Vérifier une base orthonormée de R^3 et calculer des coordonnées
+    minutes: 12
+    etapes: [ortho-bon, matrices-orthogonales]
+    enonce: |
+      Dans $\R^3$ muni du produit scalaire canonique, on pose :
+      $$e_1 = \frac{1}{3}\begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}, \qquad e_2 = \frac{1}{3}\begin{pmatrix} 2 \\ 1 \\ -2 \end{pmatrix}, \qquad e_3 = \frac{1}{3}\begin{pmatrix} 2 \\ -2 \\ 1 \end{pmatrix}.$$
+      1. Vérifier que $\mathcal{B} = (e_1, e_2, e_3)$ est une base orthonormée de $\R^3$.
+      2. Sans résoudre de système linéaire, déterminer les coordonnées de $x = (3, 0, 3)^\top$ dans $\mathcal{B}$ et vérifier $\|x\|^2 = x_1^2 + x_2^2 + x_3^2$.
+      3. Soit $P$ la matrice dont les colonnes sont $e_1, e_2, e_3$. Que vaut $P^{-1}$ ?
+    indices:
+      - "Calculer $\\|e_k\\|^2 = \\frac{1 + 4 + 4}{9} = 1$ et les trois produits scalaires croisés $\\langle e_i, e_j \\rangle = 0$."
+      - "En BON, la $k$-ième coordonnée vaut simplement $x_k = \\langle x, e_k \\rangle$."
+      - "Comme $P$ est orthogonale (et ici même symétrique !), $P^{-1} = {}^t P = P$."
+    correction: |
+      1. **Normes et orthogonalité** :
+         - $\|e_1\|^2 = \frac{1 + 4 + 4}{9} = 1$, $\|e_2\|^2 = \frac{4 + 1 + 4}{9} = 1$, $\|e_3\|^2 = \frac{4 + 4 + 1}{9} = 1$.
+         - $\langle e_1, e_2 \rangle = \frac{2 + 2 - 4}{9} = 0$, $\langle e_1, e_3 \rangle = \frac{2 - 4 + 2}{9} = 0$, $\langle e_2, e_3 \rangle = \frac{4 - 2 - 2}{9} = 0$.
+         La famille $(e_1, e_2, e_3)$ est orthogonale de vecteurs unitaires (donc non nuls), donc libre ; comme son cardinal vaut $3 = \dim(\R^3)$, c'est une **BON de $\R^3$**.
+      2. **Coordonnées de $x = (3, 0, 3)^\top$** :
+         - $x_1 = \langle x, e_1 \rangle = \frac{3 + 0 + 6}{3} = 3$,
+         - $x_2 = \langle x, e_2 \rangle = \frac{6 + 0 - 6}{3} = 0$,
+         - $x_3 = \langle x, e_3 \rangle = \frac{6 + 0 + 3}{3} = 3$.
+         Vérification : $3 e_1 + 0 e_2 + 3 e_3 = (1, 2, 2)^\top + (2, -2, 1)^\top = (3, 0, 3)^\top$, et $\|x\|^2 = 9 + 0 + 9 = 18 = 3^2 + 0^2 + 3^2$.
+      3. **Inverse de $P$** : les colonnes de $P$ forment une BON de $\R^3$, donc $P \in \mathcal{O}_3(\R)$ et $P^{-1} = {}^t P$ (ici $P$ est en plus symétrique, donc $P^{-1} = P$).
+    bareme:
+      - critere: "Vérification des 3 normes $= 1$, des 3 produits scalaires $= 0$ et argument de dimension"
+        points: 4
+      - critere: "Coordonnées $(3, 0, 3)$ par produit scalaire et vérification de la norme"
+        points: 4
+      - critere: "$P$ orthogonale donc $P^{-1} = {}^t P$ ($= P$)"
+        points: 2
+
+  - id: ex-ps-legendre
+    palier: 2
+    titre: Polynômes orthogonaux sur [-1, 1] (Legendre)
+    minutes: 15
+    etapes: [ps-def-exemples, ortho-bon]
+    enonce: |
+      On munit $E = \R_2[X]$ de l'application $\langle P, Q \rangle = \int_{-1}^1 P(t) Q(t)\,\mathrm{d}t$.
+      1. Montrer que $\langle \cdot, \cdot \rangle$ est un produit scalaire sur $\R_2[X]$.
+      2. Vérifier que $P_0(X) = 1$ et $P_1(X) = X$ sont orthogonaux, et calculer leurs normes $\|P_0\|$ et $\|P_1\|$.
+      3. Déterminer le réel $a$ tel que $P_2(X) = X^2 - a$ soit orthogonal à la fois à $P_0$ et à $P_1$. En déduire une base orthogonale de $\R_2[X]$.
+    indices:
+      - "Pour le caractère défini : $t \\mapsto P(t)^2$ est **continue** et positive sur $[-1, 1]$ ; son intégrale nulle entraîne $P(t) = 0$ pour tout $t \\in [-1, 1]$, donc $P = 0$."
+      - "Par parité, toute intégrale sur $[-1, 1]$ d'une fonction impaire ($t, t^3$) est nulle !"
+      - "$\\int_{-1}^1 (t^2 - a)\\,\\mathrm{d}t = \\frac{2}{3} - 2a = 0 \\implies a = \\frac{1}{3}$."
+    correction: |
+      1. **Produit scalaire** : par linéarité de l'intégrale et commutativité du produit dans $\R$, $\langle \cdot, \cdot \rangle$ est bilinéaire symétrique. Pour tout $P \in \R_2[X]$, $\langle P, P \rangle = \int_{-1}^1 P(t)^2\,\mathrm{d}t \geqslant 0$ par positivité de l'intégrale ($-1 < 1$). Enfin, si $\int_{-1}^1 P(t)^2\,\mathrm{d}t = 0$, comme $t \mapsto P(t)^2$ est **continue** et positive sur $[-1, 1]$, elle est identiquement nulle sur $[-1, 1]$ : $P$ a une infinité de racines, donc $P = 0$.
+      2. **Orthogonalité et normes de $P_0, P_1$** :
+         - $\langle P_0, P_1 \rangle = \int_{-1}^1 t\,\mathrm{d}t = 0$ (fonction impaire sur $[-1, 1]$).
+         - $\|P_0\|^2 = \int_{-1}^1 1\,\mathrm{d}t = 2 \implies \|P_0\| = \sqrt{2}$.
+         - $\|P_1\|^2 = \int_{-1}^1 t^2\,\mathrm{d}t = \frac{2}{3} \implies \|P_1\| = \sqrt{\frac{2}{3}}$.
+      3. **Détermination de $P_2$** :
+         - $\langle P_2, P_1 \rangle = \int_{-1}^1 (t^3 - a t)\,\mathrm{d}t = 0$ pour tout $a \in \R$ (fonction impaire).
+         - $\langle P_2, P_0 \rangle = \int_{-1}^1 (t^2 - a)\,\mathrm{d}t = \frac{2}{3} - 2a = 0 \iff a = \frac{1}{3}$.
+         Ainsi $(1,\ X,\ X^2 - \frac{1}{3})$ est une famille orthogonale de $3$ polynômes non nuls dans $\R_2[X]$ ($\dim = 3$), donc une **base orthogonale** de $\R_2[X]$.
+    bareme:
+      - critere: "Preuve du produit scalaire avec mention explicite de la continuité sur $[-1, 1]$"
+        points: 4
+      - critere: "$\\langle 1, X \\rangle = 0$, $\\|1\\| = \\sqrt{2}$ et $\\|X\\| = \\sqrt{2/3}$"
+        points: 3
+      - critere: "$a = 1/3$ et conclusion base orthogonale de $\\R_2[X]$"
+        points: 3
+
+  - id: ex-ps-frobenius
+    palier: 3
+    titre: Produit scalaire de Frobenius sur M_n(R) et orthogonalité S_n ⊥ A_n
+    minutes: 20
+    etapes: [ps-def-exemples, ortho-bon]
+    origine: type concours
+    enonce: |
+      Sur $E = \mathcal{M}_n(\R)$ ($n \geqslant 1$), on définit $\langle A, B \rangle = \operatorname{tr}({}^t A B)$.
+      1. Exprimer $\langle A, B \rangle$ à l'aide des coefficients $a_{i,j}$ et $b_{i,j}$, et en déduire que $\langle \cdot, \cdot \rangle$ est un produit scalaire sur $\mathcal{M}_n(\R)$ (norme associée : norme de Frobenius $\|A\|_F$).
+      2. Montrer que pour toute matrice symétrique $S \in \mathcal{S}_n(\R)$ et toute matrice antisymétrique $A \in \mathcal{A}_n(\R)$, $\langle S, A \rangle = 0$.
+      3. En déduire que pour toute matrice $M \in \mathcal{M}_n(\R)$, $\|M\|_F^2 = \|M_s\|_F^2 + \|M_a\|_F^2$, où $M_s = \frac{1}{2}(M + {}^t M)$ et $M_a = \frac{1}{2}(M - {}^t M)$.
+    indices:
+      - "$({}^t A B)_{i,i} = \\sum_{j=1}^n ({}^t A)_{i,j} b_{j,i} = \\sum_{j=1}^n a_{j,i} b_{j,i}$."
+      - "Pour la question 2 : utiliser $\\operatorname{tr}(X) = \\operatorname{tr}({}^t X)$ et $\\operatorname{tr}(SA) = \\operatorname{tr}(AS)$."
+      - "Question 3 : appliquer directement le théorème de Pythagore à $M = M_s + M_a$."
+    correction: |
+      1. **Expression et produit scalaire** :
+         $$\langle A, B \rangle = \operatorname{tr}({}^t A B) = \sum_{j=1}^n ({}^t A B)_{j,j} = \sum_{j=1}^n \sum_{i=1}^n ({}^t A)_{j,i} b_{i,j} = \sum_{i=1}^n \sum_{j=1}^n a_{i,j} b_{i,j}.$$
+         C'est le produit scalaire canonique sur $\R^{n^2}$ : bilinéaire, symétrique, positif ($\langle A, A \rangle = \sum_{i,j} a_{i,j}^2 \geqslant 0$) et défini ($\sum a_{i,j}^2 = 0 \implies \forall i, j,\ a_{i,j} = 0 \implies A = 0$).
+      2. **Orthogonalité $\mathcal{S}_n(\R) \perp \mathcal{A}_n(\R)$** : soient $S \in \mathcal{S}_n(\R)$ (${}^t S = S$) et $A \in \mathcal{A}_n(\R)$ (${}^t A = -A$). Par invariance de la trace par transposition et $\operatorname{tr}(XY) = \operatorname{tr}(YX)$ :
+         $$\langle S, A \rangle = \operatorname{tr}({}^t S A) = \operatorname{tr}(SA) = \operatorname{tr}({}^t(SA)) = \operatorname{tr}({}^t A {}^t S) = \operatorname{tr}(-A S) = -\operatorname{tr}(SA) = -\langle S, A \rangle,$$
+         d'où $2\langle S, A \rangle = 0 \implies \langle S, A \rangle = 0$.
+      3. **Pythagore** : comme $M = M_s + M_a$ avec $M_s \in \mathcal{S}_n(\R)$ et $M_a \in \mathcal{A}_n(\R)$, on a $M_s \perp M_a$ d'après la question 2, donc par le théorème de Pythagore :
+         $$\|M\|_F^2 = \|M_s + M_a\|_F^2 = \|M_s\|_F^2 + \|M_a\|_F^2.$$
+    bareme:
+      - critere: "Formule $\\sum_{i,j} a_{i,j} b_{i,j}$ et preuve complète du produit scalaire"
+        points: 4
+      - critere: "Preuve rigoureuse que $\\langle S, A \\rangle = 0$ via les propriétés de la trace"
+        points: 4
+      - critere: "Application du théorème de Pythagore à $M = M_s + M_a$"
+        points: 4
+
+  - id: ex-ps-cs-inegalite
+    palier: 4
+    titre: Inégalité de Cauchy-Schwarz et borne sur le ratio de Sharpe
+    minutes: 25
+    etapes: [norme-cs]
+    origine: type concours
+    enonce: |
+      1. Soient $n \in \N^*$ et $a_1, \dots, a_n > 0$. En appliquant l'inégalité de Cauchy-Schwarz à deux vecteurs bien choisis de $\R^n$, démontrer :
+         $$\left(\sum_{k=1}^n a_k\right)\left(\sum_{k=1}^n \frac{1}{a_k}\right) \geqslant n^2,$$
+         et déterminer précisément le cas d'égalité.
+      2. **Application finance (portefeuille décorrélé)** : on considère $n$ actifs indépendants de rendements espérés en excès $\mu_k > 0$ et de volatilités $\sigma_k > 0$. Pour un portefeuille de poids $w \in \R^n \setminus \{0\}$, son excès de rendement vaut $\sum_{k=1}^n w_k \mu_k$ et sa variance vaut $\sum_{k=1}^n w_k^2 \sigma_k^2$.
+         Montrer par Cauchy-Schwarz que le ratio de Sharpe $S(w) = \frac{\sum_{k=1}^n w_k \mu_k}{\sqrt{\sum_{k=1}^n w_k^2 \sigma_k^2}}$ vérifie :
+         $$S(w) \leqslant \sqrt{\sum_{k=1}^n \left(\frac{\mu_k}{\sigma_k}\right)^2},$$
+         et donner les poids optimaux $w_k^*$ (à une constante positive près) qui atteignent cette borne !
+    indices:
+      - "Question 1 : poser $u = (\\sqrt{a_1}, \\dots, \\sqrt{a_n})$ et $v = (1/\\sqrt{a_1}, \\dots, 1/\\sqrt{a_n})$, alors $\\langle u, v \\rangle = n$."
+      - "Question 2 : réécrire $\\sum w_k \\mu_k = \\sum (w_k \\sigma_k) \\cdot \\left(\\frac{\\mu_k}{\\sigma_k}\\right)$ et appliquer Cauchy-Schwarz !"
+      - "Cas d'égalité (avec $S(w) > 0$) : il existe $\\lambda > 0$ tel que $w_k \\sigma_k = \\lambda \\frac{\\mu_k}{\\sigma_k} \\iff w_k^* = \\lambda \\frac{\\mu_k}{\\sigma_k^2}$."
+    correction: |
+      1. **Inégalité algébrique** : les $a_k$ étant strictement positifs, posons $u = (\sqrt{a_1}, \dots, \sqrt{a_n}) \in \R^n$ et $v = \left(\frac{1}{\sqrt{a_1}}, \dots, \frac{1}{\sqrt{a_n}}\right) \in \R^n$.
+         On a $\langle u, v \rangle = \sum_{k=1}^n \sqrt{a_k} \frac{1}{\sqrt{a_k}} = n$, $\|u\|^2 = \sum_{k=1}^n a_k$ et $\|v\|^2 = \sum_{k=1}^n \frac{1}{a_k}$.
+         Par Cauchy-Schwarz ($\langle u, v \rangle^2 \leqslant \|u\|^2 \|v\|^2$) :
+         $$n^2 \leqslant \left(\sum_{k=1}^n a_k\right)\left(\sum_{k=1}^n \frac{1}{a_k}\right).$$
+         *Cas d'égalité* : $(u, v)$ est liée $\iff \exists \lambda \in \R,\ \forall k,\ \sqrt{a_k} = \frac{\lambda}{\sqrt{a_k}} \iff \forall k,\ a_k = \lambda$, c'est-à-dire $a_1 = a_2 = \dots = a_n$.
+      2. **Borne sur le ratio de Sharpe** : posons $x = (w_1 \sigma_1, \dots, w_n \sigma_n)$ et $y = \left(\frac{\mu_1}{\sigma_1}, \dots, \frac{\mu_n}{\sigma_n}\right)$.
+         Alors $\sum_{k=1}^n w_k \mu_k = \langle x, y \rangle$, $\|x\| = \sqrt{\sum_{k=1}^n w_k^2 \sigma_k^2} > 0$ (car $w \neq 0$ et $\sigma_k > 0$) et $\|y\| = \sqrt{\sum_{k=1}^n (\mu_k / \sigma_k)^2}$.
+         Par Cauchy-Schwarz :
+         $$S(w) = \frac{\langle x, y \rangle}{\|x\|} \leqslant \frac{\|x\|\,\|y\|}{\|x\|} = \|y\| = \sqrt{\sum_{k=1}^n \left(\frac{\mu_k}{\sigma_k}\right)^2}.$$
+         *Maximum atteint* : égalité dans $\langle x, y \rangle = +\|x\|\|y\|$ ssi $x = \lambda y$ avec $\lambda > 0$, soit $w_k \sigma_k = \lambda \frac{\mu_k}{\sigma_k} \iff$ **$w_k^* = \lambda \frac{\mu_k}{\sigma_k^2}$** (les poids optimaux sont proportionnels au rapport rendement / variance ! En ajoutant $\sum w_k = 1$, on obtient exactement le portefeuille tangent de Markowitz dans le cas décorrélé).
+    bareme:
+      - critere: "Choix des vecteurs $u, v$ et preuve de l'inégalité $\\geqslant n^2$"
+        points: 4
+      - critere: "Cas d'égalité $a_1 = \\dots = a_n$ démontré proprement"
+        points: 2
+      - critere: "Application de Cauchy-Schwarz au ratio de Sharpe ($x_k = w_k \\sigma_k$, $y_k = \\mu_k / \\sigma_k$)"
+        points: 5
+      - critere: "Poids optimaux $w_k^* \\propto \\mu_k / \\sigma_k^2$ (avec $\\lambda > 0$)"
+        points: 3

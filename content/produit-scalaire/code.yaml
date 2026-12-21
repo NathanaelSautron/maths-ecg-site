@@ -1,0 +1,126 @@
+code:
+  - id: py-ps-gram-schmidt
+    langage: python
+    titre: Procédé de Gram-Schmidt (construction d'une BON)
+    consigne: |
+      Complète `gram_schmidt(A)` qui reçoit une matrice `A` de taille $(n, p)$ dont les colonnes sont linéairement indépendantes, et renvoie une matrice `Q` de taille $(n, p)$ dont les colonnes forment une famille **orthonormée** ($Q^\top Q = I_p$) engendrant le même sous-espace.
+    code: |
+      import numpy as np
+
+      def gram_schmidt(A):
+          n, p = A.shape
+          Q = np.zeros((n, p))
+          # À COMPLÉTER : pour chaque colonne k, retirer les projections sur Q[:, 0..k-1] puis normaliser
+          return Q
+
+      A = np.array([
+          [1.0, 1.0, 0.0],
+          [1.0, 0.0, 1.0],
+          [0.0, 1.0, 1.0],
+      ])
+      Q = gram_schmidt(A)
+      print("Q =\n", np.round(Q, 4))
+      print("Q.T @ Q =\n", np.round(Q.T @ Q, 10))
+    solution: |
+      import numpy as np
+
+      def gram_schmidt(A):
+          n, p = A.shape
+          Q = np.zeros((n, p))
+          for k in range(p):
+              v = A[:, k].astype(float).copy()
+              for j in range(k):
+                  v = v - np.dot(v, Q[:, j]) * Q[:, j]
+              Q[:, k] = v / np.linalg.norm(v)
+          return Q
+
+      A = np.array([
+          [1.0, 1.0, 0.0],
+          [1.0, 0.0, 1.0],
+          [0.0, 1.0, 1.0],
+      ])
+      Q = gram_schmidt(A)
+      print("Q =\n", np.round(Q, 4))
+      print("Q.T @ Q =\n", np.round(Q.T @ Q, 10))
+    test: |
+      assert Q.shape == (3, 3)
+      assert np.allclose(Q.T @ Q, np.eye(3), atol=1e-12), "Q doit être orthogonale (Q.T @ Q = I)"
+      # Vérifie que Q[:, 0] est colinéaire à A[:, 0] et que Q^T A est triangulaire supérieure (conservation des drapeaux)
+      assert abs(abs(np.dot(Q[:, 0], A[:, 0]) / np.linalg.norm(A[:, 0])) - 1.0) < 1e-12
+      assert np.allclose(np.tril(Q.T @ A, -1), 0.0, atol=1e-12), "Q^T A doit être triangulaire supérieure"
+
+  - id: py-ps-frobenius
+    langage: python
+    titre: Produit scalaire de Frobenius et théorème de Pythagore sur M_n(R)
+    consigne: |
+      Complète `ps_frobenius(A, B)` qui calcule $\operatorname{tr}(A^\top B)$, puis vérifie l'orthogonalité entre la partie symétrique $M_s$ et la partie antisymétrique $M_a$ ainsi que $\|M\|_F^2 = \|M_s\|_F^2 + \|M_a\|_F^2$.
+    code: |
+      import numpy as np
+
+      def ps_frobenius(A, B):
+          # À COMPLÉTER : renvoyer float(np.trace(A.T @ B))
+          return 0.0
+
+      M = np.array([[2.0, 5.0, -1.0], [1.0, 3.0, 4.0], [3.0, -2.0, 0.0]])
+      Ms = 0.5 * (M + M.T)
+      Ma = 0.5 * (M - M.T)
+      print("<Ms, Ma> =", ps_frobenius(Ms, Ma))
+      print("||M||^2  =", ps_frobenius(M, M), "| ||Ms||^2 + ||Ma||^2 =", ps_frobenius(Ms, Ms) + ps_frobenius(Ma, Ma))
+    solution: |
+      import numpy as np
+
+      def ps_frobenius(A, B):
+          return float(np.trace(A.T @ B))
+
+      M = np.array([[2.0, 5.0, -1.0], [1.0, 3.0, 4.0], [3.0, -2.0, 0.0]])
+      Ms = 0.5 * (M + M.T)
+      Ma = 0.5 * (M - M.T)
+      print("<Ms, Ma> =", ps_frobenius(Ms, Ma))
+      print("||M||^2  =", ps_frobenius(M, M), "| ||Ms||^2 + ||Ma||^2 =", ps_frobenius(Ms, Ms) + ps_frobenius(Ma, Ma))
+    test: |
+      assert abs(ps_frobenius(Ms, Ma)) < 1e-12, "Ms et Ma doivent être orthogonales"
+      assert abs(ps_frobenius(M, M) - (ps_frobenius(Ms, Ms) + ps_frobenius(Ma, Ma))) < 1e-12
+      assert abs(ps_frobenius(M, M) - float(np.sum(M ** 2))) < 1e-12
+
+  - id: py-ps-sharpe-cs
+    langage: python
+    titre: Ratio de Sharpe optimal par Cauchy-Schwarz (actifs décorrélés)
+    consigne: |
+      Pour $n$ actifs décorrélés d'excès de rendements `mu` et volatilités `sigma`, complète `sharpe_max(mu, sigma)` qui renvoie les poids normalisés $w^*$ ($\sum w_k^* = 1$, proportionnels à $\mu_k / \sigma_k^2$) et le ratio de Sharpe maximal $\sqrt{\sum (\mu_k / \sigma_k)^2}$.
+    code: |
+      import numpy as np
+
+      def sharpe_max(mu, sigma):
+          # À COMPLÉTER : poids proportionnels à mu / sigma**2, normalisés à somme 1
+          w = np.ones_like(mu) / len(mu)
+          s_max = 0.0
+          return w, s_max
+
+      mu = np.array([0.06, 0.08, 0.05])
+      sigma = np.array([0.15, 0.20, 0.10])
+      w_star, s_max = sharpe_max(mu, sigma)
+      s_verif = float(w_star @ mu) / float(np.sqrt(np.sum((w_star * sigma) ** 2)))
+      print("w*    :", np.round(w_star, 4))
+      print("Sharpe:", round(s_verif, 4), "vs borne CS :", round(s_max, 4))
+    solution: |
+      import numpy as np
+
+      def sharpe_max(mu, sigma):
+          brut = mu / (sigma ** 2)
+          w = brut / np.sum(brut)
+          s_max = float(np.sqrt(np.sum((mu / sigma) ** 2)))
+          return w, s_max
+
+      mu = np.array([0.06, 0.08, 0.05])
+      sigma = np.array([0.15, 0.20, 0.10])
+      w_star, s_max = sharpe_max(mu, sigma)
+      s_verif = float(w_star @ mu) / float(np.sqrt(np.sum((w_star * sigma) ** 2)))
+      print("w*    :", np.round(w_star, 4))
+      print("Sharpe:", round(s_verif, 4), "vs borne CS :", round(s_max, 4))
+    test: |
+      assert abs(np.sum(w_star) - 1.0) < 1e-12
+      assert abs(s_verif - s_max) < 1e-12, "Le portefeuille w* doit atteindre la borne de Cauchy-Schwarz"
+      # Un portefeuille équipondéré doit avoir un Sharpe strictement inférieur (ici mu/sigma^2 non constants)
+      w_eq = np.ones(3) / 3.0
+      s_eq = float(w_eq @ mu) / float(np.sqrt(np.sum((w_eq * sigma) ** 2)))
+      assert s_eq < s_max

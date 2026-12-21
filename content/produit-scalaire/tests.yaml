@@ -1,0 +1,151 @@
+entree:
+  - id: e-ps-canon
+    type: numerique
+    enonce: |
+      Dans $\R^3$ muni du produit scalaire canonique, que vaut $\langle (1, -2, 3),\ (4, 1, -1) \rangle$ ?
+    reponse: -1
+    tolerance: 0
+    explication: |
+      $\langle u, v \rangle = 1 \times 4 + (-2) \times 1 + 3 \times (-1) = 4 - 2 - 3 = -1$.
+  - id: e-ps-norme
+    type: numerique
+    enonce: |
+      Dans $\R^2$ muni du produit scalaire canonique, quelle est la norme euclidienne du vecteur $u = (3, -4)$ ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      $\|u\| = \sqrt{3^2 + (-4)^2} = \sqrt{9 + 16} = \sqrt{25} = 5$.
+  - id: e-ps-ortho-2d
+    type: vraifaux
+    enonce: |
+      Dans $\R^2$, les vecteurs $u = (2, 3)$ et $v = (-6, 4)$ sont orthogonaux pour le produit scalaire canonique.
+    reponse: true
+    explication: |
+      Vrai : $\langle u, v \rangle = 2 \times (-6) + 3 \times 4 = -12 + 12 = 0$.
+  - id: e-ps-cs-signe
+    type: vraifaux
+    enonce: |
+      Si deux vecteurs non nuls $x$ et $y$ vérifient $\|x\| = 2$, $\|y\| = 3$, alors leur produit scalaire $\langle x, y \rangle$ peut valoir $-7$.
+    reponse: false
+    explication: |
+      Faux : par Cauchy-Schwarz, $|\langle x, y \rangle| \leqslant \|x\|\|y\| = 6$, donc $\langle x, y \rangle \in [-6, 6]$.
+  - id: e-ps-mat-ortho-det
+    type: vraifaux
+    enonce: |
+      Toute matrice orthogonale $P \in \mathcal{O}_n(\R)$ est inversible, d'inverse ${}^t P$.
+    reponse: true
+    explication: |
+      Vrai : par définition, ${}^t P P = I_n$, ce qui assure immédiatement que $P$ est inversible d'inverse ${}^t P$.
+
+sortie:
+  - id: s-ps-def-pos
+    etape: ps-def-exemples
+    type: vraifaux
+    enonce: |
+      L'application $\varphi((x_1, x_2), (y_1, y_2)) = x_1 y_1 + 2 x_2 y_2$ définit un produit scalaire sur $\R^2$.
+    reponse: true
+    explication: |
+      Vrai : $\varphi$ est bilinéaire, symétrique, et $\varphi(x, x) = x_1^2 + 2x_2^2 \geqslant 0$, nul si et seulement si $x_1 = x_2 = 0$.
+  - id: s-ps-contre-ex
+    etape: ps-def-exemples
+    type: vraifaux
+    enonce: |
+      L'application $\psi(P, Q) = \int_{-1}^{1} t\, P(t) Q(t)\, \mathrm{d}t$ définit un produit scalaire sur $\R_2[X]$.
+    reponse: false
+    explication: |
+      Faux : $\psi$ n'est pas positive ; pour $P(t) = t - 1$, $t(t - 1)^2$ change de signe et $\int_{-1}^1 t(t-1)^2\,\mathrm{d}t = \int_{-1}^1 (t^3 - 2t^2 + t)\,\mathrm{d}t = -\frac{4}{3} < 0$.
+  - id: s-ps-frobenius
+    etape: ps-def-exemples
+    type: numerique
+    enonce: |
+      Dans $\mathcal{M}_2(\R)$ muni du produit scalaire canonique $\langle A, B \rangle = \operatorname{tr}({}^t A B)$, que vaut $\|I_2\|_F^2$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      $\|I_2\|_F^2 = \operatorname{tr}({}^t I_2 I_2) = \operatorname{tr}(I_2) = 2$. Plus généralement, $\|I_n\|_F = \sqrt{n}$.
+  - id: s-ps-cs-somme
+    etape: norme-cs
+    type: numerique
+    enonce: |
+      Pour $a, b, c > 0$ tels que $a + b + c = 1$, quelle est la valeur minimale de $a^2 + b^2 + c^2$ (donner une valeur approchée à $0{,}01$ près) ?
+    reponse: 0.3333
+    tolerance: 0.01
+    explication: |
+      Par Cauchy-Schwarz sur $(a, b, c)$ et $(1, 1, 1)$ : $1 = (a + b + c)^2 \leqslant (a^2 + b^2 + c^2)(1^2 + 1^2 + 1^2)$, donc $a^2 + b^2 + c^2 \geqslant \frac{1}{3} \approx 0{,}333$, atteint pour $a = b = c = \frac{1}{3}$.
+  - id: s-ps-triang-egalite
+    etape: norme-cs
+    type: qcm
+    enonce: |
+      Dans un espace euclidien $E$, l'égalité $\|x + y\| = \|x\| + \|y\|$ a lieu si et seulement si :
+    choix:
+      - "$x$ et $y$ sont orthogonaux"
+      - "$x$ et $y$ sont liés (colinéaires)"
+      - "$x$ et $y$ sont positivement liés (l'un est un multiple $\\geqslant 0$ de l'autre)"
+      - "$\\|x\\| = \\|y\\|$"
+    reponses: [2]
+    explication: |
+      $\|x + y\|^2 = (\|x\| + \|y\|)^2 \iff \langle x, y \rangle = \|x\|\|y\|$, ce qui exige la colinéarité **de même sens** (positivement liés). Si $y = -x \neq 0$, ils sont liés mais $\|x + y\| = 0 < 2\|x\|$.
+  - id: s-ps-polaris
+    etape: norme-cs
+    type: numerique
+    enonce: |
+      Dans un espace euclidien, on donne $\|x\| = 3$, $\|y\| = 4$ et $\|x + y\| = 6$. Que vaut $\langle x, y \rangle$ ?
+    reponse: 5.5
+    tolerance: 0.01
+    explication: |
+      Par l'identité de polarisation : $\langle x, y \rangle = \frac{1}{2}(\|x + y\|^2 - \|x\|^2 - \|y\|^2) = \frac{1}{2}(36 - 9 - 16) = \frac{11}{2} = 5{,}5$.
+  - id: s-ps-ortho-libre
+    etape: ortho-bon
+    type: vraifaux
+    enonce: |
+      Dans un espace euclidien, toute famille orthogonale de vecteurs est libre.
+    reponse: false
+    explication: |
+      Faux : il faut que les vecteurs soient **tous non nuls**. La famille $(0_E, e_1)$ est orthogonale mais liée.
+  - id: s-ps-bon-norme
+    etape: ortho-bon
+    type: numerique
+    enonce: |
+      Dans une base orthonormée $(e_1, e_2, e_3)$, un vecteur $x$ vérifie $\langle x, e_1 \rangle = 2$, $\langle x, e_2 \rangle = -1$ et $\langle x, e_3 \rangle = 2$. Que vaut $\|x\|$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      Dans une BON, $\|x\| = \sqrt{\sum_{k=1}^3 \langle x, e_k \rangle^2} = \sqrt{4 + 1 + 4} = \sqrt{9} = 3$.
+  - id: s-ps-pythagore-rec
+    etape: ortho-bon
+    type: vraifaux
+    enonce: |
+      Si trois vecteurs $x, y, z$ d'un espace euclidien vérifient $\|x + y + z\|^2 = \|x\|^2 + \|y\|^2 + \|z\|^2$, alors ils sont nécessairement deux à deux orthogonaux.
+    reponse: false
+    explication: |
+      Faux pour $p \geqslant 3$ : l'égalité équivaut seulement à $\langle x, y \rangle + \langle y, z \rangle + \langle z, x \rangle = 0$. Par exemple, dans $\R^2$, $x = (1, 0)$, $y = (1, 1)$ et $z = (0, -1)$ vérifient $\langle x, y \rangle + \langle y, z \rangle + \langle z, x \rangle = 1 - 1 + 0 = 0$ (donc $\|x+y+z\|^2 = 4 = 1 + 2 + 1$), alors que $x$ et $y$ ne sont pas orthogonaux.
+  - id: s-ps-mat-ortho-norme
+    etape: matrices-orthogonales
+    type: numerique
+    enonce: |
+      Soit $P \in \mathcal{O}_3(\R)$ une matrice orthogonale et $X = (1, 2, -2)^\top$. Que vaut $\|P X\|_2$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      Une matrice orthogonale conserve la norme euclidienne : $\|PX\|_2 = \|X\|_2 = \sqrt{1 + 4 + 4} = 3$.
+  - id: s-ps-mat-ortho-check
+    etape: matrices-orthogonales
+    type: qcm
+    enonce: |
+      Pour quelle valeur réelle $a > 0$ la matrice $P = a \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ appartient-elle à $\mathcal{O}_2(\R)$ ?
+    choix:
+      - "$a = 1$"
+      - "$a = \\frac{1}{2}$"
+      - "$a = \\frac{1}{\\sqrt{2}}$"
+      - "Aucune valeur de $a$"
+    reponses: [2]
+    explication: |
+      Les colonnes de $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ sont orthogonales et de norme $\sqrt{2}$. En divisant par $\sqrt{2}$, soit $a = \frac{1}{\sqrt{2}}$, on obtient ${}^t P P = I_2$.
+  - id: s-ps-sym-antisym
+    etape: ps-def-exemples
+    type: vraifaux
+    enonce: |
+      Pour le produit scalaire de Frobenius $\langle A, B \rangle = \operatorname{tr}({}^t A B)$ sur $\mathcal{M}_n(\R)$, toute matrice symétrique est orthogonale à toute matrice antisymétrique.
+    reponse: true
+    explication: |
+      Vrai : si ${}^t S = S$ et ${}^t A = -A$, alors $\langle S, A \rangle = \operatorname{tr}(SA) = \operatorname{tr}({}^t(SA)) = \operatorname{tr}({}^t A {}^t S) = -\operatorname{tr}(AS) = -\operatorname{tr}(SA) = -\langle S, A \rangle$, donc $\langle S, A \rangle = 0$.

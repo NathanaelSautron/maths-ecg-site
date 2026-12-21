@@ -1,0 +1,17 @@
+pont:
+  titre: "Produit scalaire en finance : corrélation, orthogonalisation de facteurs et ratio de Sharpe"
+  sections:
+    - titre: Corrélation comme cosinus et diversification
+      horsProgramme: true
+      contenu: |
+        Sur un échantillon de $T$ dates, les vecteurs de rendements centrés $r_i \in \R^T$ de deux actifs vivent dans l'espace euclidien $\R^T$ muni du produit scalaire empirique $\langle x, y \rangle = \frac{1}{T}\sum_{t=1}^T x_t y_t$.
+        La norme $\|r_i\|$ est l'écart-type empirique $\sigma_i$, le produit scalaire $\langle r_i, r_j \rangle$ est la covariance $\operatorname{Cov}(r_i, r_j)$, et l'inégalité de Cauchy-Schwarz s'écrit $|\rho_{ij}| = \frac{|\langle r_i, r_j \rangle|}{\|r_i\|\|r_j\|} \leqslant 1$.
+        Deux actifs décorrélés sont **orthogonaux** : par Pythagore, le risque d'un portefeuille diversifié croît en $\sqrt{w_1^2 \sigma_1^2 + w_2^2 \sigma_2^2}$ et non en $w_1 \sigma_1 + w_2 \sigma_2$.
+    - titre: Orthogonalisation de facteurs et décomposition QR
+      horsProgramme: true
+      contenu: |
+        En gestion quantitative multifactorielle (Fama-French : marché, taille, valeur, momentum), les facteurs bruts sont corrélés entre eux. Appliquer Gram-Schmidt (ou la factorisation QR en calcul numérique) construit une base orthonormée de **facteurs purs** sans redondance, ce qui stabilise l'estimation des expositions (bêtas).
+    - titre: Vers la projection orthogonale et les moindres carrés (Chapitre 2.2)
+      horsProgramme: false
+      contenu: |
+        Disposer d'un produit scalaire et de bases orthonormées permet de définir la **projection orthogonale** sur un sous-espace $F$ : c'est le meilleur approximant au sens de la norme euclidienne. En finance, répliquer un actif par un panier de facteurs ou calibrer une régression linéaire revient exactement à projeter orthogonalement sur $\operatorname{Im}(A)$ (Chapitre 2.2).

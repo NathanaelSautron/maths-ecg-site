@@ -12,6 +12,7 @@ import { BasePlan } from './BasePlan';
 import { ApplicationLineaire } from './ApplicationLineaire';
 import { ProjecteurPlan } from './ProjecteurPlan';
 import { DirectionsPropres } from './DirectionsPropres';
+import { CauchySchwarz } from './CauchySchwarz';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -27,6 +28,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'application-lineaire': ApplicationLineaire,
   'projecteur-plan': ProjecteurPlan,
   'directions-propres': DirectionsPropres,
+  'cauchy-schwarz': CauchySchwarz,
 };
 
 export function Viz({ id }: { id: string }) {

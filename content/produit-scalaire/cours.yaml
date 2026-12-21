@@ -1,0 +1,140 @@
+etapes:
+  - id: ps-def-exemples
+    titre: Produit scalaire sur un espace vectoriel réel et trois exemples clés
+    intuition: |
+      Jusqu'ici, nos espaces vectoriels ne connaissaient ni **longueur** ni **angle**. Un **produit scalaire** est exactement l'outil qui ajoute une géométrie euclidienne à n'importe quel espace vectoriel réel ($\R^n$, polynômes, matrices), en généralisant le produit scalaire usuel $\sum x_i y_i$.
+    exemple: |
+      - Dans $\R^n$ : $\langle x, y \rangle = {}^t x y = \sum_{i=1}^n x_i y_i$.
+      - Dans $\R_n[X]$ (ou $\mathcal{C}([a, b], \R)$ avec $a < b$) : $\langle P, Q \rangle = \int_a^b P(t)Q(t)\,\mathrm{d}t$.
+      - Dans $\mathcal{M}_n(\R)$ : $\langle A, B \rangle = \operatorname{tr}({}^t A B) = \sum_{i=1}^n \sum_{j=1}^n a_{i,j} b_{i,j}$ (produit scalaire de Frobenius).
+    enonce: |
+      Un **produit scalaire** sur un $\R$-espace vectoriel $E$ est une application $\langle \cdot, \cdot \rangle : E \times E \to \R$ :
+      1. **bilinéaire** (linéaire par rapport à chaque variable séparément),
+      2. **symétrique** ($\forall x, y \in E,\ \langle x, y \rangle = \langle y, x \rangle$),
+      3. **positive** ($\forall x \in E,\ \langle x, x \rangle \geqslant 0$) et **définie** ($\langle x, x \rangle = 0 \implies x = 0_E$).
+      Un **espace euclidien** est un $\R$-espace vectoriel de **dimension finie** muni d'un produit scalaire.
+      - **Identité de polarisation** (démontré) : $\langle x, y \rangle = \frac{1}{2}\big(\|x + y\|^2 - \|x\|^2 - \|y\|^2\big) = \frac{1}{4}\big(\|x + y\|^2 - \|x - y\|^2\big)$.
+    piege: |
+      Oublier le caractère **défini** ! Par exemple $\varphi(P, Q) = P(0)Q(0)$ sur $\R_1[X]$ est bilinéaire, symétrique et positive ($\varphi(P, P) = P(0)^2 \geqslant 0$), mais **pas définie** car $\varphi(X, X) = 0$ alors que $X \neq 0$. De même, pour $\int_a^b f(t)g(t)\,\mathrm{d}t$, la **continuité** de $f$ est indispensable pour conclure $\int_a^b f^2 = 0 \implies f = 0$.
+    question:
+      id: q-ps-def
+      type: qcm
+      enonce: |
+        Parmi les applications suivantes, lesquelles définissent un **produit scalaire** ? (plusieurs réponses)
+      choix:
+        - "Sur $\\R^2$ : $\\langle (x_1, x_2), (y_1, y_2) \\rangle = 2 x_1 y_1 + 3 x_2 y_2$"
+        - "Sur $\\R^2$ : $\\langle (x_1, x_2), (y_1, y_2) \\rangle = x_1 y_1 - x_2 y_2$"
+        - "Sur $\\mathcal{M}_n(\\R)$ : $\\langle A, B \\rangle = \\operatorname{tr}({}^t A B)$"
+        - "Sur $\\R_2[X]$ : $\\langle P, Q \\rangle = P(0)Q(0) + P(1)Q(1)$"
+      reponses: [0, 2]
+      explication: |
+        La première et la troisième sont bilinéaires, symétriques et définies positives. La deuxième n'est pas positive ($\langle (0,1), (0,1) \rangle = -1 < 0$). La quatrième n'est pas définie : pour $P(X) = X(X-1) \neq 0$, $\langle P, P \rangle = 0$.
+
+  - id: norme-cs
+    titre: Norme euclidienne, Cauchy-Schwarz et inégalité triangulaire
+    intuition: |
+      La norme $\|x\| = \sqrt{\langle x, x \rangle}$ mesure la longueur (ou le risque $\sigma$ en finance). L'inégalité de Cauchy-Schwarz dit simplement que la corrélation $|\rho| = \frac{|\langle x, y \rangle|}{\|x\|\|y\|}$ ne peut jamais dépasser $1$, et n'atteint $1$ que si les deux vecteurs sont parfaitement alignés (colinéaires).
+    exemple: |
+      Pour $u = (1, 2, 2)$ ($\|u\| = 3$) et $v = (2, -1, 2)$ ($\|v\| = 3$) :
+      $\langle u, v \rangle = 2 - 2 + 4 = 4 \leqslant 3 \times 3 = 9$, et $\|u + v\| = \|(3, 1, 4)\| = \sqrt{26} \approx 5{,}10 \leqslant 3 + 3 = 6$.
+    enonce: |
+      Pour tout $x, y \in E$ et $\lambda \in \R$, la norme euclidienne $\|x\| = \sqrt{\langle x, x \rangle}$ vérifie $\|x\| \geqslant 0$, $\|x\| = 0 \iff x = 0_E$ et $\|\lambda x\| = |\lambda|\,\|x\|$.
+      - **Inégalité de Cauchy-Schwarz** (démontré) :
+        $$\forall (x, y) \in E^2, \qquad |\langle x, y \rangle| \leqslant \|x\|\,\|y\|,$$
+        avec **égalité si et seulement si $(x, y)$ est liée** (vecteurs colinéaires).
+        *Idée de démonstration* : si $y = 0$, c'est $0 \leqslant 0$. Sinon, pour tout $t \in \R$, $P(t) = \|x + t y\|^2 = \|y\|^2 t^2 + 2\langle x, y \rangle t + \|x\|^2 \geqslant 0$. Ce trinôme de degré $2$ étant toujours positif ou nul, son discriminant réduit vérifie $\Delta' = \langle x, y \rangle^2 - \|x\|^2\|y\|^2 \leqslant 0$, avec égalité $\iff P$ a une racine réelle $t_0 \iff x + t_0 y = 0$.
+      - **Inégalité triangulaire** (démontré via Cauchy-Schwarz) :
+        $$\big|\|x\| - \|y\|\big| \leqslant \|x + y\| \leqslant \|x\| + \|y\|.$$
+    piege: |
+      Oublier le cas $y = 0$ dans la démonstration de Cauchy-Schwarz ! Si $y = 0$, $P(t) = \|x\|^2$ n'est plus de degré $2$ : il faut donc toujours traiter $y = 0$ en une ligne avant d'écrire le discriminant.
+    viz: cauchy-schwarz
+    question:
+      id: q-ps-cs
+      type: numerique
+      enonce: |
+        Soient $x, y \in E$ tels que $\|x\| = 3$, $\|y\| = 4$ et $\langle x, y \rangle = 6$. Que vaut $\|x + y\|^2$ ?
+      reponse: 37
+      tolerance: 0
+      explication: |
+        $\|x + y\|^2 = \|x\|^2 + 2\langle x, y \rangle + \|y\|^2 = 9 + 12 + 16 = 37$.
+
+  - id: ortho-bon
+    titre: Orthogonalité, Pythagore, bases orthonormées et Gram-Schmidt
+    intuition: |
+      Dans une base quelconque, calculer des coordonnées exige de résoudre un système linéaire. Dans une **base orthonormée** (BON), chaque coordonnée tombe en un seul produit scalaire : $x_k = \langle x, e_k \rangle$ ! C'est pourquoi toute l'algèbre bilinéaire cherche à travailler en BON.
+    exemple: |
+      Dans $\R^2$, $e_1 = \frac{1}{\sqrt{2}}(1, 1)$ et $e_2 = \frac{1}{\sqrt{2}}(1, -1)$ forment une BON : $\|e_1\| = \|e_2\| = 1$ et $\langle e_1, e_2 \rangle = 0$. Pour $x = (5, 1)$, $\langle x, e_1 \rangle = \frac{6}{\sqrt{2}} = 3\sqrt{2}$ et $\langle x, e_2 \rangle = \frac{4}{\sqrt{2}} = 2\sqrt{2}$, et $\|x\|^2 = 26 = 18 + 8$.
+    enonce: |
+      - **Orthogonalité** : $x \perp y \iff \langle x, y \rangle = 0$.
+      - **Théorème de Pythagore** (démontré) : $x \perp y \iff \|x + y\|^2 = \|x\|^2 + \|y\|^2$. Plus généralement, si $(x_1, \dots, x_p)$ est orthogonale deux à deux, $\left\|\sum_{k=1}^p x_k\right\|^2 = \sum_{k=1}^p \|x_k\|^2$.
+      - **Liberté** (démontré) : toute famille orthogonale de vecteurs **non nuls** est **libre**.
+      - **Calculs en BON** $\mathcal{B} = (e_1, \dots, e_n)$ (démontré) : pour tous $x, y \in E$ :
+        $$x = \sum_{k=1}^n \langle x, e_k \rangle e_k, \qquad \langle x, y \rangle = \sum_{k=1}^n x_k y_k, \qquad \|x\|^2 = \sum_{k=1}^n x_k^2.$$
+      - **Existence d'une BON et procédé de Gram-Schmidt** (*algorithme non exigible au programme approfondies, utile en calcul*) : tout espace euclidien non nul admet une BON. À partir d'une famille libre $(u_1, \dots, u_p)$, on construit récursivement $e_1 = \frac{u_1}{\|u_1\|}$, puis $v_k = u_k - \sum_{j=1}^{k-1} \langle u_k, e_j \rangle e_j$ et $e_k = \frac{v_k}{\|v_k\|}$.
+    piege: |
+      Oublier « **non nuls** » dans le théorème : une famille orthogonale contenant le vecteur nul est **liée** ! De plus, ne jamais oublier de **normaliser** les vecteurs ($e_k = v_k / \|v_k\|$) pour obtenir une base orthonormée et pas seulement orthogonale.
+    question:
+      id: q-ps-bon
+      type: vraifaux
+      enonce: |
+        Dans un espace euclidien $E$, si $(e_1, e_2, e_3)$ est une famille orthogonale de vecteurs unitaires ($\|e_k\| = 1$) et $\dim(E) = 3$, alors $(e_1, e_2, e_3)$ est une base orthonormée de $E$.
+      reponse: true
+      explication: |
+        Vrai : les vecteurs sont unitaires donc non nuls ; une famille orthogonale de vecteurs non nuls est libre, et son cardinal vaut $3 = \dim(E)$, donc c'est une base orthonormée de $E$.
+
+  - id: matrices-orthogonales
+    titre: Matrices orthogonales (P^{-1} = ^t P)
+    intuition: |
+      Quand on passe d'une base orthonormée à une autre base orthonormée, la matrice de passage $P$ a une propriété spectaculaire : son inverse est simplement sa **transposée** ($P^{-1} = {}^t P$) ! Aucun pivot de Gauss à faire pour inverser $P$, et la transformation $x \mapsto P x$ conserve exactement toutes les longueurs et tous les angles.
+    exemple: |
+      La matrice de rotation $R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$ vérifie ${}^t R(\theta) R(\theta) = I_2$ : elle est orthogonale, et $R(\theta)^{-1} = {}^t R(\theta) = R(-\theta)$.
+    enonce: |
+      Une matrice $P \in \mathcal{M}_n(\R)$ est **orthogonale** ($P \in \mathcal{O}_n(\R)$) si ${}^t P P = I_n$.
+      - **Caractérisations équivalentes** (démontré) :
+        1. ${}^t P P = I_n$ ;
+        2. $P$ est inversible et **$P^{-1} = {}^t P$** (d'où aussi $P {}^t P = I_n$) ;
+        3. Les **colonnes** de $P$ forment une BON de $\R^n$ (muni du produit scalaire canonique) ;
+        4. Les **lignes** de $P$ forment une BON de $\R^n$.
+      - **Conservation des normes et produits scalaires** (démontré) : pour $P \in \mathcal{O}_n(\R)$ et $x, y \in \R^n$,
+        $$\langle P x, P y \rangle = {}^t(Px)(Py) = {}^t x ({}^t P P) y = {}^t x y = \langle x, y \rangle, \qquad \|P x\| = \|x\|.$$
+      - **Changement de BON** : la matrice de passage entre deux BON d'un espace euclidien est orthogonale.
+    piege: |
+      Écrire « une matrice dont les colonnes sont orthogonales est orthogonale » : **faux** ! Il faut que les colonnes soient orthogonales **et unitaires** (norme $1$). Par exemple $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ a des colonnes orthogonales mais de norme $\sqrt{2} \neq 1$ : il faut diviser par $\sqrt{2}$ pour obtenir une matrice orthogonale !
+    question:
+      id: q-ps-ortho-mat
+      type: qcm
+      enonce: |
+        Parmi les matrices suivantes, lesquelles sont **orthogonales** ? (plusieurs réponses)
+      choix:
+        - "$\\frac{1}{5}\\begin{pmatrix} 3 & -4 \\\\ 4 & 3 \\end{pmatrix}$"
+        - "$\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$"
+        - "$\\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 1 & 0 & 0 \\end{pmatrix}$"
+        - "$\\frac{1}{2}\\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}$"
+      reponses: [0, 2]
+      explication: |
+        La première a des colonnes orthogonales de norme $\frac{\sqrt{9+16}}{5} = 1$ ; la troisième est une matrice de permutation (colonnes = base canonique permutée). La deuxième a des colonnes de norme $\sqrt{2} \neq 1$, et la quatrième n'est même pas inversible.
+
+methodes:
+  - id: m-ps-verifier
+    si: "tu dois montrer qu'une application $\\varphi(x, y)$ est un produit scalaire sur $E$"
+    alors: |
+      Vérifier dans l'ordre :
+      1. **Symétrie** : $\varphi(y, x) = \varphi(x, y)$ (grâce à la symétrie, il suffit de prouver la linéarité par rapport à la **première** variable !).
+      2. **Linéarité à gauche** : $\varphi(\lambda x + x', y) = \lambda \varphi(x, y) + \varphi(x', y)$.
+      3. **Positivité** : $\varphi(x, x) \geqslant 0$ (souvent somme de carrés ou intégrale d'un carré).
+      4. **Caractère défini** : $\varphi(x, x) = 0 \implies x = 0_E$ (citer la continuité si c'est une intégrale !).
+  - id: m-ps-cs
+    si: "tu dois démontrer une inégalité faisant apparaître un produit de deux sommes (ou deux intégrales)"
+    alors: |
+      Identifier deux vecteurs $u, v$ dans un espace euclidien adapté (ex. $u_k = \sqrt{a_k}$, $v_k = 1/\sqrt{a_k}$) et appliquer $|\langle u, v \rangle|^2 \leqslant \|u\|^2 \|v\|^2$, en précisant le cas d'égalité (colinéarité).
+  - id: m-ps-mat-ortho
+    si: "tu dois inverser une matrice $P$ dont les colonnes forment une BON"
+    alors: |
+      Ne fais aucun pivot : vérifie ${}^t P P = I_n$ et conclus directement $P^{-1} = {}^t P$.
+  - id: m-ps-gram-schmidt
+    si: "tu veux orthogonaliser $(u_1, u_2, u_3)$ à la main (calcul pratique)"
+    alors: |
+      1. $e_1 = u_1 / \|u_1\|$.
+      2. $v_2 = u_2 - \langle u_2, e_1 \rangle e_1$, puis $e_2 = v_2 / \|v_2\|$.
+      3. $v_3 = u_3 - \langle u_3, e_1 \rangle e_1 - \langle u_3, e_2 \rangle e_2$, puis $e_3 = v_3 / \|v_3\|$.
+      Vérifier à la fin que tous les produits scalaires croisés sont nuls et toutes les normes valent $1$.

@@ -1,0 +1,30 @@
+resume: |
+  Produit scalaire, norme euclidienne, inégalités de Cauchy-Schwarz et triangulaire, orthogonalité, bases orthonormées et matrices orthogonales.
+sections:
+  - titre: Produit scalaire et espaces euclidiens usuels
+    statut: demontre
+    contenu: |
+      - Un **produit scalaire** sur un $\R$-ev $E$ est une forme bilinéaire, symétrique, positive ($\langle x, x \rangle \geqslant 0$) et définie ($\langle x, x \rangle = 0 \implies x = 0_E$). Un **espace euclidien** est un $\R$-ev de dimension finie muni d'un produit scalaire.
+      - **Produits scalaires canoniques** :
+        - Sur $\R^n$ : $\langle X, Y \rangle = {}^t X Y = \sum_{i=1}^n x_i y_i$.
+        - Sur $\mathcal{M}_n(\R)$ (Frobenius) : $\langle A, B \rangle = \operatorname{tr}({}^t A B) = \sum_{i,j} a_{ij} b_{ij}$.
+        - Sur $\mathcal{C}^0([a, b], \R)$ ou $\R_n[X]$ (avec $a < b$) : $\langle f, g \rangle = \int_a^b f(t) g(t)\,\mathrm{d}t$ (ou avec poids $w > 0$ continu).
+  - titre: Norme, Cauchy-Schwarz et inégalité triangulaire
+    statut: demontre
+    contenu: |
+      - **Norme euclidienne** : $\|x\| = \sqrt{\langle x, x \rangle}$. **Polarisation** : $\langle x, y \rangle = \frac{1}{2}(\|x+y\|^2 - \|x\|^2 - \|y\|^2)$. **Parallélogramme** : $\|x+y\|^2 + \|x-y\|^2 = 2(\|x\|^2 + \|y\|^2)$.
+      - **Cauchy-Schwarz** : $|\langle x, y \rangle| \leqslant \|x\|\,\|y\|$, avec égalité $\iff (x, y)$ liée.
+      - **Inégalité triangulaire** : $\|x + y\| \leqslant \|x\| + \|y\|$, avec égalité $\iff (x, y)$ positivement liée.
+  - titre: Orthogonalité, Pythagore et bases orthonormées
+    statut: demontre
+    contenu: |
+      - **Pythagore** : si $x_1, \dots, x_p$ sont deux à deux orthogonaux, $\left\|\sum x_i\right\|^2 = \sum \|x_i\|^2$ (réciproque vraie seulement pour $p = 2$).
+      - Toute famille orthogonale de vecteurs **non nuls** est libre.
+      - **Coordonnées dans une BON** $(e_1, \dots, e_n)$ : $x = \sum_{k=1}^n \langle x, e_k \rangle e_k$, $\langle x, y \rangle = \sum_{k=1}^n \langle x, e_k \rangle \langle y, e_k \rangle$, $\|x\|^2 = \sum_{k=1}^n \langle x, e_k \rangle^2$.
+      - *(Admis dans ce chapitre)* Tout espace euclidien non réduit à $\{0\}$ admet une BON (construite par **Gram-Schmidt**, procédé non exigible au programme approfondies mais très utile).
+  - titre: Matrices orthogonales et application finance
+    statut: demontre
+    contenu: |
+      - $P \in \mathcal{O}_n(\R) \iff {}^t P P = I_n \iff P {}^t P = I_n \iff$ les colonnes (resp. lignes) de $P$ forment une BON de $\R^n$.
+      - Toute matrice orthogonale est inversible ($P^{-1} = {}^t P$) et conserve le produit scalaire et la norme : $\langle PX, PY \rangle = \langle X, Y \rangle$, $\|PX\| = \|X\|$.
+      - **Finance** *(simplifié)* : sur un échantillon de rendements centrés, $\rho = \frac{\langle x, y \rangle}{\|x\|\|y\|} \in [-1, 1]$ par Cauchy-Schwarz, et la diversification de deux actifs décorrélés suit Pythagore.

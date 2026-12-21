@@ -12,5 +12,6 @@ export const VIZ_IDS = [
   'application-lineaire',
   'projecteur-plan',
   'directions-propres',
+  'cauchy-schwarz',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

@@ -1,0 +1,68 @@
+flashcards:
+  - id: fc-ps-def
+    type: definition
+    recto: |
+      Quelles sont les propriétés qui définissent un produit scalaire $\langle \cdot, \cdot \rangle$ sur un $\R$-espace vectoriel $E$ ?
+    verso: |
+      Une forme **bilinéaire**, **symétrique** ($\langle x, y \rangle = \langle y, x \rangle$), **positive** ($\langle x, x \rangle \geqslant 0$) et **définie** ($\langle x, x \rangle = 0 \implies x = 0_E$).
+  - id: fc-ps-frobenius
+    type: formule
+    recto: |
+      Quelle est l'expression du produit scalaire canonique (de Frobenius) sur $\mathcal{M}_n(\R)$ et de sa norme associée ?
+    verso: |
+      $$\langle A, B \rangle = \operatorname{tr}({}^t A B) = \sum_{i=1}^n \sum_{j=1}^n a_{ij} b_{ij}, \qquad \|A\|_F = \sqrt{\operatorname{tr}({}^t A A)} = \sqrt{\sum_{i,j} a_{ij}^2}.$$
+  - id: fc-ps-cs
+    type: formule
+    recto: |
+      Énoncer l'inégalité de Cauchy-Schwarz et son cas d'égalité.
+    verso: |
+      $$\forall (x, y) \in E^2, \quad |\langle x, y \rangle| \leqslant \|x\|\,\|y\|.$$
+      Il y a égalité **si et seulement si** la famille $(x, y)$ est **liée** (colinéaire).
+  - id: fc-ps-triang
+    type: formule
+    recto: |
+      Énoncer l'inégalité triangulaire et préciser son cas d'égalité.
+    verso: |
+      $$\|x + y\| \leqslant \|x\| + \|y\|.$$
+      Il y a égalité **si et seulement si** $x$ et $y$ sont **positivement liés** (l'un est un multiple $\geqslant 0$ de l'autre : $\langle x, y \rangle = \|x\|\|y\|$, et non simplement liés !).
+  - id: fc-ps-polaris
+    type: formule
+    recto: |
+      Donner l'identité de polarisation et l'identité du parallélogramme dans un espace euclidien.
+    verso: |
+      - **Polarisation** : $\langle x, y \rangle = \frac{1}{2}\big(\|x+y\|^2 - \|x\|^2 - \|y\|^2\big) = \frac{1}{4}\big(\|x+y\|^2 - \|x-y\|^2\big)$.
+      - **Parallélogramme** : $\|x+y\|^2 + \|x-y\|^2 = 2\big(\|x\|^2 + \|y\|^2\big)$.
+  - id: fc-ps-pythagore
+    type: hypotheses
+    recto: |
+      Que dit le théorème de Pythagore pour $p$ vecteurs $x_1, \dots, x_p$ deux à deux orthogonaux ? La réciproque est-elle vraie pour $p \geqslant 3$ ?
+    verso: |
+      Si $\langle x_i, x_j \rangle = 0$ pour tout $i \neq j$, alors $\left\|\sum_{i=1}^p x_i\right\|^2 = \sum_{i=1}^p \|x_i\|^2$.
+      La réciproque est vraie pour $p = 2$, mais **fausse pour $p \geqslant 3$** (des produits croisés non nuls peuvent se compenser).
+  - id: fc-ps-bon-coord
+    type: formule
+    recto: |
+      Dans une base orthonormée $(e_1, \dots, e_n)$ d'un espace euclidien $E$, comment s'expriment un vecteur $x$, le produit scalaire $\langle x, y \rangle$ et $\|x\|^2$ ?
+    verso: |
+      $$x = \sum_{k=1}^n \langle x, e_k \rangle e_k, \qquad \langle x, y \rangle = \sum_{k=1}^n \langle x, e_k \rangle \langle y, e_k \rangle, \qquad \|x\|^2 = \sum_{k=1}^n \langle x, e_k \rangle^2.$$
+  - id: fc-ps-ortho-libre
+    type: hypotheses
+    recto: |
+      Une famille orthogonale est-elle toujours libre ?
+    verso: |
+      **Non** : seulement si elle est composée de vecteurs **tous non nuls** (une famille contenant $0_E$ est orthogonale mais liée). En particulier, toute famille orthonormée est libre.
+  - id: fc-ps-mat-ortho
+    type: definition
+    recto: |
+      Donner trois caractérisations équivalentes d'une matrice orthogonale $P \in \mathcal{O}_n(\R)$.
+    verso: |
+      1. $P$ est inversible et $P^{-1} = {}^t P$ (soit ${}^t P P = I_n$, ou $P {}^t P = I_n$).
+      2. Les **colonnes** de $P$ forment une BON de $\R^n$ (pour le produit scalaire canonique).
+      3. Les **lignes** de $P$ forment une BON de $\R^n$.
+      De plus, $\|P X\| = \|X\|$ et $\langle P X, P Y \rangle = \langle X, Y \rangle$ pour tous $X, Y \in \R^n$.
+  - id: fc-ps-mat-ortho-piege
+    type: hypotheses
+    recto: |
+      Pour une matrice $A \in \mathcal{M}_{n, p}(\R)$ rectangulaire ($n > p$) dont les colonnes sont orthonormées, a-t-on à la fois ${}^t A A = I_p$ et $A {}^t A = I_n$ ?
+    verso: |
+      **Non !** On a ${}^t A A = I_p$, mais $A {}^t A \in \mathcal{M}_n(\R)$ est de rang $p < n$ donc **ne peut pas** être égale à $I_n$ (c'est la matrice du projecteur orthogonal sur $\operatorname{Im}(A)$).

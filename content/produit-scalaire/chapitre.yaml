@@ -1,0 +1,41 @@
+id: produit-scalaire
+titre: Produit scalaire, Cauchy-Schwarz et orthogonalité
+prerequis: [espaces-vectoriels, info-numpy]
+programme:
+  annee: 2
+  semestres: [3]
+  rubriques:
+    - "Produit scalaire sur un espace euclidien (R^n, intégrales, tr(^t A B) sur M_n(R))"
+    - Norme euclidienne, inégalité de Cauchy-Schwarz et inégalité triangulaire
+    - Orthogonalité, théorème de Pythagore, orthogonal et bases orthonormées
+    - "Matrices orthogonales (^t P P = I_n) et procédé de Gram-Schmidt (non exigible)"
+manuel:
+  - source: complements
+    chapitre: Chapitre 8
+    pages: 157-171
+    note: Espaces euclidiens (approfondies)
+objectif:
+  savoirFaire:
+    - "Vérifier qu'une application définit un produit scalaire (bilinéaire, symétrique, définie positive) sur $\\R^n$, $\\R_n[X]$ ou $\\mathcal{M}_n(\\R)$."
+    - "Démontrer et appliquer l'inégalité de Cauchy-Schwarz ($|\\langle x, y \\rangle| \\leqslant \\|x\\|\\|y\\|$), son cas d'égalité et l'inégalité triangulaire."
+    - "Calculer coordonnées, normes et produits scalaires dans une base orthonormée (BON) et utiliser le théorème de Pythagore."
+    - "Reconnaître une matrice orthogonale ($P^{-1} = {}^t P$) et orthogonaliser une famille par Gram-Schmidt (non exigible au programme approfondies, utile en calcul)."
+finance:
+  titre: Corrélation comme cosinus d'un angle et borne de diversification
+  probleme: |
+    Sur quatre séances, les écarts de rendement à leur moyenne (rendements centrés, en %) de deux actifs sont :
+    $$x = (2,\ -2,\ 4,\ -4)^\top, \qquad y = (1,\ 1,\ -1,\ -1)^\top.$$
+    1. Calculer le produit scalaire $\langle x, y \rangle$, les normes $\|x\|, \|y\|$ et la corrélation empirique $\rho = \frac{\langle x, y \rangle}{\|x\|\|y\|}$.
+    2. Pour le portefeuille équipondéré $z = \frac{1}{2}x + \frac{1}{2}y$, comparer sa dispersion $\|z\|$ à la moyenne pondérée $\frac{1}{2}\|x\| + \frac{1}{2}\|y\|$ grâce au théorème de Pythagore et à l'inégalité triangulaire.
+  resolution: |
+    1. **Produit scalaire et corrélation** :
+       $$\langle x, y \rangle = 2(1) + (-2)(1) + 4(-1) + (-4)(-1) = 2 - 2 - 4 + 4 = 0.$$
+       Les deux vecteurs sont **orthogonaux** : la corrélation empirique vaut $\rho = \frac{0}{\|x\|\|y\|} = 0$ (actifs décorrélés sur cet échantillon).
+       Leurs normes valent $\|x\| = \sqrt{4 + 4 + 16 + 16} = \sqrt{40} = 2\sqrt{10} \approx 6{,}325$ et $\|y\| = \sqrt{1 + 1 + 1 + 1} = 2$.
+    2. **Diversification par Pythagore** : comme $\frac{1}{2}x \perp \frac{1}{2}y$, le théorème de Pythagore donne :
+       $$\|z\|^2 = \left\|\frac{1}{2}x\right\|^2 + \left\|\frac{1}{2}y\right\|^2 = \frac{1}{4}(40) + \frac{1}{4}(4) = 10 + 1 = 11 \implies \|z\| = \sqrt{11} \approx 3{,}317.$$
+       Sans diversification (inégalité triangulaire, cas d'égalité $\rho = +1$), la borne supérieure serait $\frac{1}{2}\|x\| + \frac{1}{2}\|y\| = \sqrt{10} + 1 \approx 4{,}162$. L'orthogonalité réduit donc le risque de plus de $20\,\%$. *(Ce calcul porte sur un petit échantillon de 4 dates : en pratique, les corrélations peuvent augmenter brutalement en période de crise.)*
+visualisations:
+  - id: cauchy-schwarz
+    titre: Produit scalaire, corrélation (cos θ) et inégalité triangulaire
+    description: "Fais varier $\\|u\\|$, $\\|v\\|$ et l'angle $\\theta$ : observe $\\langle u, v \\rangle$, la borne de Cauchy-Schwarz et la réduction de $\\|u + v\\|$ lorsque $\\theta$ augmente."
