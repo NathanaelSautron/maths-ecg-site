@@ -1,0 +1,123 @@
+code:
+  - id: py-dens-inversion
+    langage: python
+    titre: Simulation de la loi exponentielle par inversion et absence de mémoire
+    consigne: |
+      Complète `simuler_exp(lam, n, seed=42)` qui simule $n$ tirages de $\mathcal{E}(\lambda)$ par la méthode d'inversion $X = -\frac{1}{\lambda}\ln(U)$ (avec $U \sim \mathcal{U}(]0, 1[)$), puis vérifie empiriquement $\E(X) \approx 1/\lambda$, $\V(X) \approx 1/\lambda^2$ et l'absence de mémoire $\P(X > 8 \mid X > 3) \approx \P(X > 5)$.
+    code: |
+      import numpy as np
+
+      def simuler_exp(lam, n, seed=42):
+          rng = np.random.default_rng(seed)
+          U = rng.uniform(0.0, 1.0, size=n)
+          # À COMPLÉTER : renvoyer -np.log(1.0 - U) / lam
+          pass
+
+      X = simuler_exp(lam=0.5, n=100_000)
+      p_cond = float(np.mean(X[X > 3.0] > 8.0))
+      p_marg = float(np.mean(X > 5.0))
+      print("moyenne =", round(float(X.mean()), 3), "var =", round(float(X.var()), 3))
+      print("P(X>8 | X>3) =", round(p_cond, 4), "vs P(X>5) =", round(p_marg, 4))
+    solution: |
+      import numpy as np
+
+      def simuler_exp(lam, n, seed=42):
+          rng = np.random.default_rng(seed)
+          U = rng.uniform(0.0, 1.0, size=n)
+          return -np.log(1.0 - U) / lam
+
+      X = simuler_exp(lam=0.5, n=100_000)
+      p_cond = float(np.mean(X[X > 3.0] > 8.0))
+      p_marg = float(np.mean(X > 5.0))
+      print("moyenne =", round(float(X.mean()), 3), "var =", round(float(X.var()), 3))
+      print("P(X>8 | X>3) =", round(p_cond, 4), "vs P(X>5) =", round(p_marg, 4))
+    test: |
+      assert abs(float(X.mean()) - 2.0) < 0.03
+      assert abs(float(X.var()) - 4.0) < 0.1
+      assert abs(p_cond - np.exp(-2.5)) < 0.015
+      assert abs(p_marg - np.exp(-2.5)) < 0.01
+
+  - id: py-dens-normale-var
+    langage: python
+    titre: VaR gaussienne et espérance d'un prix log-normal
+    consigne: |
+      Complète `var_gaussienne(mu, sigma, z_alpha)` qui renvoie la VaR $= -(\mu - z_\alpha \sigma)$ et `esperance_lognormale(mu, sigma)` qui renvoie $\E(e^{\mu + \sigma Z}) = e^{\mu + \sigma^2 / 2}$, puis compare cette dernière à une simulation Monte-Carlo.
+    code: |
+      import numpy as np
+
+      def var_gaussienne(mu, sigma, z_alpha=1.6448536):
+          # À COMPLÉTER : renvoyer -(mu - z_alpha * sigma)
+          pass
+
+      def esperance_lognormale(mu, sigma):
+          # À COMPLÉTER : renvoyer float(np.exp(mu + 0.5 * sigma**2))
+          pass
+
+      var95 = var_gaussienne(mu=0.8, sigma=4.0)
+      esp_th = esperance_lognormale(mu=0.05, sigma=0.2)
+      rng = np.random.default_rng(0)
+      Z = rng.normal(size=200_000)
+      esp_mc = float(np.mean(np.exp(0.05 + 0.2 * Z)))
+      print("VaR 95% =", round(var95, 3), "% · E[e^{0.05+0.2Z}] th =", round(esp_th, 5), "MC =", round(esp_mc, 5))
+    solution: |
+      import numpy as np
+
+      def var_gaussienne(mu, sigma, z_alpha=1.6448536):
+          return float(-(mu - z_alpha * sigma))
+
+      def esperance_lognormale(mu, sigma):
+          return float(np.exp(mu + 0.5 * sigma**2))
+
+      var95 = var_gaussienne(mu=0.8, sigma=4.0)
+      esp_th = esperance_lognormale(mu=0.05, sigma=0.2)
+      rng = np.random.default_rng(0)
+      Z = rng.normal(size=200_000)
+      esp_mc = float(np.mean(np.exp(0.05 + 0.2 * Z)))
+      print("VaR 95% =", round(var95, 3), "% · E[e^{0.05+0.2Z}] th =", round(esp_th, 5), "MC =", round(esp_mc, 5))
+    test: |
+      assert abs(var95 - 5.7794144) < 1e-4
+      assert abs(esp_th - np.exp(0.07)) < 1e-12
+      assert abs(esp_mc - esp_th) < 0.003
+
+  - id: py-dens-pareto-es
+    langage: python
+    titre: Simulation de Pareto(α = 3), quantile et Expected Shortfall (finance)
+    consigne: |
+      Complète `simuler_pareto(alpha, n, seed=7)` par inversion $X = (1 - U)^{-1/\alpha}$, puis vérifie que le quantile empirique à $95\,\%$ et l'Expected Shortfall empirique approchent $q_{0{,}95} = 0{,}05^{-1/3}$ et $\text{ES}_{0{,}95} = \frac{\alpha}{\alpha - 1} q_{0{,}95} = 1{,}5\,q_{0{,}95}$.
+    code: |
+      import numpy as np
+
+      def simuler_pareto(alpha, n, seed=7):
+          rng = np.random.default_rng(seed)
+          U = rng.uniform(0.0, 1.0, size=n)
+          # À COMPLÉTER : renvoyer (1.0 - U) ** (-1.0 / alpha)
+          pass
+
+      alpha = 3.0
+      X = simuler_pareto(alpha, n=200_000)
+      q_emp = float(np.quantile(X, 0.95))
+      es_emp = float(np.mean(X[X >= q_emp]))
+      q_th = 0.05 ** (-1.0 / alpha)
+      es_th = (alpha / (alpha - 1.0)) * q_th
+      print("q95 emp/th =", round(q_emp, 4), "/", round(q_th, 4))
+      print("ES95 emp/th =", round(es_emp, 4), "/", round(es_th, 4))
+    solution: |
+      import numpy as np
+
+      def simuler_pareto(alpha, n, seed=7):
+          rng = np.random.default_rng(seed)
+          U = rng.uniform(0.0, 1.0, size=n)
+          return (1.0 - U) ** (-1.0 / alpha)
+
+      alpha = 3.0
+      X = simuler_pareto(alpha, n=200_000)
+      q_emp = float(np.quantile(X, 0.95))
+      es_emp = float(np.mean(X[X >= q_emp]))
+      q_th = 0.05 ** (-1.0 / alpha)
+      es_th = (alpha / (alpha - 1.0)) * q_th
+      print("q95 emp/th =", round(q_emp, 4), "/", round(q_th, 4))
+      print("ES95 emp/th =", round(es_emp, 4), "/", round(es_th, 4))
+    test: |
+      assert abs(q_emp - q_th) < 0.03
+      assert abs(es_emp - es_th) < 0.08
+      assert abs((es_th / q_th) - 1.5) < 1e-12

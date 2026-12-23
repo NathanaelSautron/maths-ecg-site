@@ -1,0 +1,15 @@
+pont:
+  titre: "Lois à densité en finance : crédit exponentiel, prix log-normaux et queues lourdes"
+  sections:
+    - titre: Risque de crédit et intensité de défaut (modèles à intensité)
+      horsProgramme: true
+      contenu: |
+        Dans les modèles réduits de risque de crédit (pricing de CDS, Module 8), le temps de défaut $\tau$ d'un émetteur est modélisé en première approximation par une loi exponentielle $\mathcal{E}(\lambda)$ où $\lambda > 0$ est l'**intensité de défaut** (ou *hazard rate*). La probabilité de survie à l'horizon $T$ est $e^{-\lambda T}$, et le spread de crédit d'un CDS vaut approximativement $(1 - R)\lambda$ (où $R$ est le taux de recouvrement).
+    - titre: Loi log-normale et modèle de Black-Scholes
+      horsProgramme: true
+      contenu: |
+        Un prix d'action ne peut pas être négatif : dans le modèle de Black-Scholes (Modules 7 et 8), c'est le **log-rendement** $\ln(S_T / S_0)$ qui suit une loi normale $\mathcal{N}(m, s^2)$, de sorte que le prix $S_T = S_0 e^{\ln(S_T/S_0)}$ suit une **loi log-normale**. L'identité $\E(e^{\mu + \sigma Z}) = e^{\mu + \sigma^2/2}$ (vue en exercice 2 et en code Python) explique le fameux terme de convexité $-\frac{1}{2}\sigma^2 T$ dans le drift risque-neutre !
+    - titre: Value-at-Risk, Expected Shortfall et queues lourdes (Pareto)
+      horsProgramme: true
+      contenu: |
+        Les rendements financiers réels présentent des événements extrêmes (krachs) bien plus fréquents que ne le prédit une loi normale. La théorie des valeurs extrêmes (Pickands-Balkema-de Haan) montre que les dépassements au-delà d'un seuil élevé suivent une loi de **Pareto généralisée** : l'exercice 4 illustre pourquoi les régulateurs (Bâle III / FRTB) complètent la VaR par l'**Expected Shortfall** $\text{ES}_p = \E(L \mid L > \text{VaR}_p)$.

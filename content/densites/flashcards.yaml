@@ -1,0 +1,68 @@
+flashcards:
+  - id: fc-dens-caract
+    type: hypotheses
+    recto: |
+      Quelles sont les trois conditions pour qu'une fonction $f : \R \to \R$ soit une **densité de probabilité** ?
+    verso: |
+      1. $f$ est **continue** sur $\R$ sauf éventuellement en un nombre fini de points ;
+      2. $\forall t \in \R,\ f(t) \geqslant 0$ ;
+      3. $\int_{-\infty}^{+\infty} f(t)\,\mathrm{d}t$ converge et vaut **$1$**.
+  - id: fc-dens-point
+    type: hypotheses
+    recto: |
+      Pour une variable à densité $X$, que vaut $\P(X = a)$ ? Quelle conséquence pour les intervalles ?
+    verso: |
+      $\forall a \in \R,\ \P(X = a) = 0$. Les inégalités larges et strictes donnent donc la **même** probabilité :
+      $$\P(a \leqslant X \leqslant b) = \P(a < X < b) = F_X(b) - F_X(a) = \int_a^b f_X(t)\,\mathrm{d}t.$$
+  - id: fc-dens-unif
+    type: formule
+    recto: |
+      Donner la densité, l'espérance et la variance de la loi uniforme $\mathcal{U}([a, b])$ ($a < b$).
+    verso: |
+      $$f(t) = \frac{1}{b - a}\mathbf{1}_{[a, b]}(t), \qquad \E(X) = \frac{a + b}{2}, \qquad \V(X) = \frac{(b - a)^2}{12}.$$
+  - id: fc-dens-exp
+    type: formule
+    recto: |
+      Donner la densité, la fonction de répartition, $\E(X)$, $\V(X)$ et la propriété d'absence de mémoire de $\mathcal{E}(\lambda)$ ($\lambda > 0$).
+    verso: |
+      $f(t) = \lambda e^{-\lambda t}\mathbf{1}_{[0, +\infty[}(t)$, $F(x) = (1 - e^{-\lambda x})\mathbf{1}_{[0, +\infty[}(x)$, $\E(X) = \frac{1}{\lambda}$, $\V(X) = \frac{1}{\lambda^2}$.
+      **Absence de mémoire** : $\forall s, t \geqslant 0,\ \P_{[X > s]}(X > s + t) = \P(X > t) = e^{-\lambda t}$.
+  - id: fc-dens-normale
+    type: formule
+    recto: |
+      Comment standardise-t-on $X \sim \mathcal{N}(\mu, \sigma^2)$ ($\sigma > 0$), et quelle relation vérifie $\Phi$ par symétrie ?
+    verso: |
+      $$Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1), \qquad \Phi(-x) = 1 - \Phi(x), \qquad \forall x \geqslant 0,\ \P(-x \leqslant Z \leqslant x) = 2\Phi(x) - 1.$$
+  - id: fc-dens-gamma
+    type: formule
+    recto: |
+      Donner la densité, $\E(X)$ et $\V(X)$ de la loi Gamma $\gamma(\nu)$ ($\nu > 0$), ainsi que les valeurs clés de la fonction $\Gamma$.
+    verso: |
+      $$f(t) = \frac{1}{\Gamma(\nu)} t^{\nu - 1} e^{-t}\mathbf{1}_{]0, +\infty[}(t), \qquad \E(X) = \nu, \qquad \V(X) = \nu.$$
+      $\Gamma(\nu + 1) = \nu \Gamma(\nu)$, $\Gamma(n) = (n - 1)!$ ($n \in \N^*$), $\Gamma(1/2) = \sqrt{\pi}$.
+  - id: fc-dens-affine
+    type: formule
+    recto: |
+      Si $X$ a pour densité $f_X$ et $a \neq 0$, quelle est une densité de $Y = a X + b$ ?
+    verso: |
+      $$f_Y(y) = \frac{1}{|a|}\,f_X\!\left(\frac{y - b}{a}\right).$$
+  - id: fc-dens-transfert
+    type: hypotheses
+    recto: |
+      Énoncer le théorème de transfert pour une variable à densité $X$ et une fonction continue $g$.
+    verso: |
+      $g(X)$ admet une espérance ssi $\int_{-\infty}^{+\infty} |g(t)| f_X(t)\,\mathrm{d}t$ **converge**, et dans ce cas :
+      $$\E(g(X)) = \int_{-\infty}^{+\infty} g(t) f_X(t)\,\mathrm{d}t.$$
+  - id: fc-dens-inversion
+    type: methode
+    recto: |
+      Si $U \sim \mathcal{U}(]0, 1[)$, quelle transformation simule une loi exponentielle $\mathcal{E}(\lambda)$ ?
+    verso: |
+      $X = -\frac{1}{\lambda}\ln(U)$ (ou $-\frac{1}{\lambda}\ln(1 - U)$), car $\P(-\frac{1}{\lambda}\ln(U) \leqslant x) = \P(U \geqslant e^{-\lambda x}) = 1 - e^{-\lambda x}$ pour $x \geqslant 0$.
+  - id: fc-dens-lognorm-esp
+    type: formule
+    recto: |
+      Si $Z \sim \mathcal{N}(0, 1)$, que vaut $\E(e^{\mu + \sigma Z})$ ?
+    verso: |
+      $$\E(e^{\mu + \sigma Z}) = e^{\mu + \sigma^2 / 2}$$
+      *(obtenu par transfert en complétant le carré $\sigma t - \frac{t^2}{2} = \frac{\sigma^2}{2} - \frac{(t - \sigma)^2}{2}$)*.

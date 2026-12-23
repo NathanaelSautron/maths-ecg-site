@@ -111,7 +111,7 @@ try {
     await page.goto(BASE + '#/programme');
     await page.getByLabel('Filtrer par état').selectOption('redige');
     attendre((await cartes.count()) === chapitres.length, `attendu ${chapitres.length} rédigés, trouvé ${await cartes.count()}`);
-    await page.getByRole('link', { name: /Variables aléatoires discrètes/ }).click();
+    await page.getByRole('link', { name: 'Variables aléatoires discrètes et lois usuelles', exact: true }).click();
     await page.getByRole('tab', { name: 'Objectif' }).waitFor();
   });
   await etape('chapitre : 12 onglets dont Fiche de synthèse, formules KaTeX rendues', async () => {

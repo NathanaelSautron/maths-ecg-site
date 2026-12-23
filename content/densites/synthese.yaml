@@ -1,0 +1,27 @@
+resume: |
+  Fonction de répartition et densité, lois usuelles ($\mathcal{U}$, $\mathcal{E}$, $\mathcal{N}$, $\gamma$), méthode de la fonction de répartition, théorème de transfert, moments et quantiles (VaR).
+sections:
+  - titre: Fonction de répartition et densité
+    statut: admis
+    contenu: |
+      - $X$ est **à densité** ssi $F_X(x) = \P(X \leqslant x)$ est continue sur $\R$ et $\mathcal{C}^1$ sauf en un nombre fini de points.
+      - $f : \R \to \R$ est une **densité** ssi $f$ est continue sauf en un nombre fini de points, $f \geqslant 0$, et $\int_{-\infty}^{+\infty} f(t)\,\mathrm{d}t = 1$. Alors $F_X(x) = \int_{-\infty}^x f_X(t)\,\mathrm{d}t$.
+      - *(Démontré)* $\forall a \in \R,\ \P(X = a) = 0$, donc $\P(a \leqslant X \leqslant b) = \P(a < X < b) = F_X(b) - F_X(a) = \int_a^b f_X(t)\,\mathrm{d}t$.
+  - titre: Lois usuelles à densité
+    statut: demontre
+    contenu: |
+      - **Uniforme $\mathcal{U}([a, b])$** ($a < b$) : $f = \frac{1}{b-a}\mathbf{1}_{[a,b]}$, $\E = \frac{a+b}{2}$, $\V = \frac{(b-a)^2}{12}$.
+      - **Exponentielle $\mathcal{E}(\lambda)$** ($\lambda > 0$) : $f(t) = \lambda e^{-\lambda t}\mathbf{1}_{[0,+\infty[}$, $F(x) = (1 - e^{-\lambda x})\mathbf{1}_{[0,+\infty[}$, $\E = \frac{1}{\lambda}$, $\V = \frac{1}{\lambda^2}$, **absence de mémoire** $\P_{[X > s]}(X > s + t) = \P(X > t)$.
+      - **Normale $\mathcal{N}(\mu, \sigma^2)$** ($\sigma > 0$) : $Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)$, $\varphi(t) = \frac{1}{\sqrt{2\pi}}e^{-t^2/2}$ *(normalisation $\sqrt{2\pi}$ admise)*, $\Phi(-x) = 1 - \Phi(x)$, $\E = \mu$, $\V = \sigma^2$.
+      - **Gamma $\gamma(\nu)$** ($\nu > 0$) : $f(t) = \frac{1}{\Gamma(\nu)} t^{\nu - 1} e^{-t}\mathbf{1}_{]0,+\infty[}$, $\E = \V = \nu$, $\Gamma(\nu+1) = \nu\Gamma(\nu)$, $\Gamma(n) = (n-1)!$, $\Gamma(1/2) = \sqrt{\pi}$.
+  - titre: Transformation g(X), transfert et moments
+    statut: admis
+    contenu: |
+      - **Loi de $Y = g(X)$** : toujours passer par $F_Y(y) = \P(g(X) \leqslant y)$ puis dériver. Pour $Y = aX + b$ ($a \neq 0$) : $f_Y(y) = \frac{1}{|a|}f_X(\frac{y - b}{a})$.
+      - **Théorème de transfert** *(admis)* : $\E(g(X)) = \int_I g(t) f_X(t)\,\mathrm{d}t$ sous réserve de convergence absolue.
+      - **Espérance et variance** : vérifier d'abord la convergence absolue (contre-exemple : Cauchy). $\V(X) = \E(X^2) - \E(X)^2$.
+  - titre: Quantiles et application finance
+    statut: simplifie
+    contenu: |
+      - Pour $F_X$ continue strictement croissante, le quantile $q_\alpha = F_X^{-1}(\alpha)$ vérifie $\P(X \leqslant q_\alpha) = \alpha$.
+      - En finance : $\text{VaR}_{1-\alpha} = -q_\alpha$ (pour $R \sim \mathcal{N}(\mu, \sigma^2)$, $\text{VaR}_{95\%} \approx -\mu + 1{,}645\,\sigma$) ; pour une loi de Pareto($\alpha > 1$), $\text{ES}_p = \frac{\alpha}{\alpha - 1} q_p$.

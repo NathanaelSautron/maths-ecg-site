@@ -1,0 +1,41 @@
+id: densites
+titre: Fonctions de répartition et lois à densité
+prerequis: [integrales-generalisees, va-discretes]
+programme:
+  annee: 2
+  semestres: [3]
+  rubriques:
+    - "Fonction de répartition $F_X$ : propriétés caractéristiques et passage à la densité $f_X$"
+    - "Lois usuelles à densité : uniforme $\\mathcal{U}([a, b])$, exponentielle $\\mathcal{E}(\\lambda)$, normale $\\mathcal{N}(\\mu, \\sigma^2)$ et gamma $\\gamma(\\nu)$"
+    - "Fonction d'une variable à densité $g(X)$ : méthode de la fonction de répartition et théorème de transfert"
+    - "Espérance, variance, moments et quantiles d'une variable à densité"
+manuel:
+  - source: complements
+    chapitre: Chapitre 9
+    pages: 173-194
+    note: Variables aléatoires à densité (approfondies)
+objectif:
+  savoirFaire:
+    - "Vérifier qu'une fonction $F$ est une fonction de répartition de variable à densité et qu'une fonction $f$ est une densité de probabilité."
+    - "Connaître et manipuler les lois $\\mathcal{U}([a, b])$, $\\mathcal{E}(\\lambda)$ (absence de mémoire), $\\mathcal{N}(\\mu, \\sigma^2)$ (standardisation) et $\\gamma(\\nu)$."
+    - "Déterminer la loi de $Y = g(X)$ par la méthode de la fonction de répartition et calculer $\\E(g(X))$ par le théorème de transfert."
+    - "Calculer l'espérance, la variance, les moments et les quantiles (VaR) d'une variable à densité en justifiant la convergence des intégrales."
+finance:
+  titre: Temps jusqu'au défaut (loi exponentielle) et Value-at-Risk gaussienne
+  probleme: |
+    1. On modélise le temps $T$ (en années) jusqu'au défaut d'une entreprise par une loi exponentielle $T \sim \mathcal{E}(\lambda)$ d'intensité $\lambda = 0{,}05\,\text{an}^{-1}$. Calculer l'espérance $\E(T)$, la probabilité de défaut avant $5$ ans $\P(T \leqslant 5)$, et la probabilité de survie sur $5$ années supplémentaires sachant que l'entreprise a déjà survécu $3$ ans, $\P_{[T > 3]}(T > 8)$.
+    2. Le rendement mensuel $R$ (en %) d'un portefeuille suit une loi normale $\mathcal{N}(\mu, \sigma^2)$ avec $\mu = 0{,}8\,\%$ et $\sigma = 4\,\%$. En utilisant $\Phi(-1{,}645) \approx 0{,}05$, calculer le quantile $q_{0{,}05}$ et la **Value-at-Risk** à $95\,\%$ ($\text{VaR}_{95\%} = -q_{0{,}05}$).
+  resolution: |
+    1. **Temps de défaut ($T \sim \mathcal{E}(0{,}05)$)** :
+       - Espérance : $\E(T) = \frac{1}{\lambda} = \frac{1}{0{,}05} = 20$ ans.
+       - Probabilité de défaut avant $5$ ans : $F_T(5) = \P(T \leqslant 5) = 1 - e^{-0{,}05 \times 5} = 1 - e^{-0{,}25} \approx 22{,}12\,\%$.
+       - Survie conditionnelle : par la propriété d'**absence de mémoire** de la loi exponentielle,
+         $$\P_{[T > 3]}(T > 8) = \P_{[T > 3]}(T > 3 + 5) = \P(T > 5) = e^{-0{,}25} \approx 77{,}88\,\%.$$
+    2. **Value-at-Risk gaussienne ($R \sim \mathcal{N}(0{,}8,\ 4^2)$)** :
+       En posant $Z = \frac{R - 0{,}8}{4} \sim \mathcal{N}(0, 1)$, on cherche $q_{0{,}05}$ tel que $\P(R \leqslant q_{0{,}05}) = 0{,}05$, soit :
+       $$\Phi\!\left(\frac{q_{0{,}05} - 0{,}8}{4}\right) = 0{,}05 \implies \frac{q_{0{,}05} - 0{,}8}{4} \approx -1{,}645 \implies q_{0{,}05} \approx 0{,}8 - 1{,}645 \times 4 = -5{,}78\,\%.$$
+       La $\text{VaR}_{95\%}$ mensuelle vaut donc **$5{,}78\,\%$** : sous ce modèle gaussien, la perte mensuelle dépasse $5{,}78\,\%$ dans $5\,\%$ des cas *(en pratique, les queues des rendements financiers sont plus épaisses que la loi normale, ce qui motive les lois à queues lourdes comme Pareto en exercice 4)*.
+visualisations:
+  - id: densite-quantile
+    titre: Densité f_X, fonction de répartition F_X(x₀) et quantiles
+    description: "Choisis une loi (Normale, Exponentielle, Gamma) et déplace le seuil $x_0$ : observe l'aire sous la courbe $F_X(x_0) = \\P(X \\leqslant x_0)$ et la probabilité de queue $\\P(X > x_0)$."

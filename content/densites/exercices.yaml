@@ -1,0 +1,158 @@
+exercices:
+  - id: ex-dens-beta22
+    palier: 1
+    minutes: 15
+    titre: Densité polynomiale sur [0, 1], fonction de répartition et moments
+    enonce: |
+      On considère la fonction définie sur $\R$ par $f(t) = c\,t(1 - t)$ si $t \in [0, 1]$, et $f(t) = 0$ sinon.
+      1. Déterminer la constante $c \in \R$ pour que $f$ soit une densité de probabilité d'une variable aléatoire $X$.
+      2. Calculer la fonction de répartition $F_X(x)$ pour tout $x \in \R$.
+      3. Calculer l'espérance $\E(X)$ et la variance $\V(X)$.
+    indices:
+      - "Calcule $\\int_0^1 (t - t^2)\\,\\mathrm{d}t = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$."
+      - "N'oublie pas les trois zones pour $F_X(x)$ : $x < 0$, $x \\in [0, 1]$ et $x > 1$."
+      - "Utilise la symétrie $f(1 - t) = f(t)$ pour anticiper $\\E(X) = 1/2$, puis calcule $\\E(X^2) = 6 \\int_0^1 (t^3 - t^4)\\,\\mathrm{d}t$."
+    correction: |
+      1. **Constante $c$** :
+         $f$ est continue sur $\R$ (car $f(0) = f(1) = 0$). Sur $[0, 1]$, $t(1 - t) \geqslant 0$, donc $f \geqslant 0 \iff c \geqslant 0$.
+         $$\int_{-\infty}^{+\infty} f(t)\,\mathrm{d}t = c \int_0^1 (t - t^2)\,\mathrm{d}t = c\left[\frac{t^2}{2} - \frac{t^3}{3}\right]_0^1 = \frac{c}{6}.$$
+         L'intégrale vaut $1$ ssi $c = 6$ (qui est bien $\geqslant 0$).
+
+      2. **Fonction de répartition** :
+         - Si $x < 0$ : $F_X(x) = 0$.
+         - Si $x \in [0, 1]$ : $F_X(x) = \int_0^x 6(t - t^2)\,\mathrm{d}t = 3x^2 - 2x^3$.
+         - Si $x > 1$ : $F_X(x) = 1$.
+
+      3. **Espérance et variance** :
+         Comme $f$ est nulle hors du segment $[0, 1]$ et continue sur $[0, 1]$, $X$ admet des moments de tout ordre :
+         $$\E(X) = \int_0^1 6(t^2 - t^3)\,\mathrm{d}t = 6\left(\frac{1}{3} - \frac{1}{4}\right) = \frac{1}{2},$$
+         $$\E(X^2) = \int_0^1 6(t^3 - t^4)\,\mathrm{d}t = 6\left(\frac{1}{4} - \frac{1}{5}\right) = \frac{3}{10}.$$
+         Par Koenig-Huygens : $\V(X) = \frac{3}{10} - \left(\frac{1}{2}\right)^2 = \frac{3}{10} - \frac{1}{4} = \frac{1}{20} = 0{,}05$.
+    bareme:
+      - critere: "Vérification des 3 critères d'une densité et obtention de $c = 6$"
+        points: 3
+      - critere: "Expression complète de $F_X(x)$ sur les 3 intervalles"
+        points: 3
+      - critere: "Calcul exact de $\\E(X) = 1/2$, $\\E(X^2) = 3/10$ et $\\V(X) = 1/20$"
+        points: 4
+
+  - id: ex-dens-inversion-lognorm
+    palier: 2
+    minutes: 15
+    titre: Méthode d'inversion (exponentielle) et loi log-normale
+    enonce: |
+      1. Soit $U \sim \mathcal{U}(]0, 1[)$ et $\lambda > 0$. On pose $X = -\frac{1}{\lambda}\ln(U)$. Déterminer la fonction de répartition $F_X$ et reconnaître la loi de $X$.
+      2. Soit $Z \sim \mathcal{N}(0, 1)$ et $Y = e^Z$ (modèle élémentaire de prix d'actif log-normal).
+         - Déterminer la fonction de répartition et une densité $f_Y$ de $Y$.
+         - Calculer $\E(Y) = \E(e^Z)$ par le théorème de transfert (en complétant le carré dans l'exponentielle).
+    indices:
+      - "Pour $x \\geqslant 0$ : $-\\frac{1}{\\lambda}\\ln(U) \\leqslant x \\iff \\ln(U) \\geqslant -\\lambda x \\iff U \\geqslant e^{-\\lambda x}$ (attention au signe moins !)."
+      - "Pour $Y = e^Z$, $Y > 0$ presque sûrement ; pour $y > 0$, $F_Y(y) = \\Phi(\\ln y)$."
+      - "Dans $\\frac{1}{\\sqrt{2\\pi}}\\int_{-\\infty}^{+\\infty} e^t e^{-t^2/2}\\,\\mathrm{d}t$, écris $t - \\frac{t^2}{2} = \\frac{1}{2} - \\frac{(t - 1)^2}{2}$."
+    correction: |
+      1. **Inversion pour la loi exponentielle** :
+         $U \in ]0, 1[$ p.s., donc $\ln(U) < 0$ et $X > 0$ p.s. Ainsi $F_X(x) = 0$ pour $x < 0$.
+         Pour tout $x \geqslant 0$ :
+         $$F_X(x) = \P\!\left(-\frac{1}{\lambda}\ln(U) \leqslant x\right) = \P\big(\ln(U) \geqslant -\lambda x\big) = \P\big(U \geqslant e^{-\lambda x}\big) = 1 - e^{-\lambda x}$$
+         car $e^{-\lambda x} \in ]0, 1]$. On reconnaît exactement la fonction de répartition de la loi **exponentielle $\mathcal{E}(\lambda)$**.
+
+      2. **Loi log-normale $Y = e^Z$** :
+         - *Densité* : $Y > 0$ p.s., donc $F_Y(y) = 0$ pour $y \leqslant 0$. Pour $y > 0$ :
+           $$F_Y(y) = \P(e^Z \leqslant y) = \P(Z \leqslant \ln y) = \Phi(\ln y).$$
+           $F_Y$ est continue sur $\R$ (car $\lim_{y \to 0^+} \Phi(\ln y) = \lim_{u \to -\infty} \Phi(u) = 0$) et $\mathcal{C}^1$ sur $\R \setminus \{0\}$. En dérivant pour $y > 0$ :
+           $$f_Y(y) = \frac{1}{y}\,\varphi(\ln y) = \frac{1}{y\sqrt{2\pi}}\exp\!\left(-\frac{(\ln y)^2}{2}\right)\mathbf{1}_{]0, +\infty[}(y).$$
+         - *Espérance par transfert* : comme $e^t \varphi(t) > 0$, il suffit de calculer l'intégrale :
+           $$\E(e^Z) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{t - t^2/2}\,\mathrm{d}t = \frac{e^{1/2}}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-(t - 1)^2 / 2}\,\mathrm{d}t = e^{1/2} \cdot 1 = \sqrt{e},$$
+           car $t \mapsto \frac{1}{\sqrt{2\pi}} e^{-(t - 1)^2 / 2}$ est la densité de $\mathcal{N}(1, 1)$ (d'intégrale $1$).
+    bareme:
+      - critere: "Calcul exact de $F_X(x) = 1 - e^{-\\lambda x}$ ($x \\geqslant 0$) avec inversion correcte des inégalités"
+        points: 3
+      - critere: "Calcul de $F_Y(y) = \\Phi(\\ln y)$, justification de continuité en $0$ et densité $f_Y$"
+        points: 4
+      - critere: "Calcul rigoureux de $\\E(e^Z) = \\sqrt{e}$ par complétion du carré"
+        points: 3
+
+  - id: ex-dens-chi2-gamma
+    palier: 3
+    minutes: 20
+    titre: Carré d'une normale centrée réduite, loi Gamma(1/2) et Γ(1/2) = √π
+    enonce: |
+      Soit $Z \sim \mathcal{N}(0, 1)$. On pose $Y = Z^2$ et $W = \frac{1}{2} Z^2$.
+      1. Déterminer la fonction de répartition $F_Y$ puis une densité $f_Y$ de $Y$ (loi du $\chi^2(1)$).
+      2. En déduire une densité $f_W$ de $W = \frac{1}{2} Y$.
+      3. En identifiant $f_W$ à la densité de la loi $\gamma(1/2)$, démontrer que $\Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}$ et en déduire $\E(W)$ et $\V(W)$, puis $\E(Z^4)$.
+    indices:
+      - "Pour $y > 0$, $F_Y(y) = \\P(-\\sqrt{y} \\leqslant Z \\leqslant \\sqrt{y}) = 2\\Phi(\\sqrt{y}) - 1$ par parité de $\\varphi$."
+      - "Dérive $2\\Phi(\\sqrt{y}) - 1$ : tu obtiens $f_Y(y) = \\frac{1}{\\sqrt{2\\pi y}} e^{-y/2}$ sur $]0, +\\infty[$."
+      - "Utilise $f_W(w) = 2 f_Y(2w)$ et compare avec $\\frac{1}{\\Gamma(1/2)} w^{-1/2} e^{-w}$."
+    correction: |
+      1. **Loi de $Y = Z^2$** :
+         $Y \geqslant 0$, donc $F_Y(y) = 0$ pour $y \leqslant 0$. Pour tout $y > 0$ :
+         $$F_Y(y) = \P(Z^2 \leqslant y) = \P(-\sqrt{y} \leqslant Z \leqslant \sqrt{y}) = \Phi(\sqrt{y}) - \Phi(-\sqrt{y}) = 2\Phi(\sqrt{y}) - 1.$$
+         $F_Y$ est continue sur $\R$ (en $0^+$, $2\Phi(0) - 1 = 0$) et $\mathcal{C}^1$ sur $\R \setminus \{0\}$. En dérivant pour $y > 0$ :
+         $$f_Y(y) = 2 \cdot \frac{1}{2\sqrt{y}}\,\varphi(\sqrt{y}) = \frac{1}{\sqrt{2\pi y}}\,e^{-y/2}\mathbf{1}_{]0, +\infty[}(y).$$
+
+      2. **Densité de $W = \frac{1}{2} Y$** :
+         Par transformation linéaire ($a = 1/2 > 0$), pour tout $w > 0$ :
+         $$f_W(w) = 2 f_Y(2w) = \frac{2}{\sqrt{4\pi w}}\,e^{-w} = \frac{1}{\sqrt{\pi}}\,w^{-1/2} e^{-w}\mathbf{1}_{]0, +\infty[}(w).$$
+
+      3. **Identification à $\gamma(1/2)$, $\Gamma(1/2)$ et $\E(Z^4)$** :
+         $f_W$ étant une densité de probabilité, $\int_0^{+\infty} \frac{1}{\sqrt{\pi}} w^{-1/2} e^{-w}\,\mathrm{d}w = 1$, donc :
+         $$\Gamma\!\left(\frac{1}{2}\right) = \int_0^{+\infty} w^{\frac{1}{2} - 1} e^{-w}\,\mathrm{d}w = \sqrt{\pi},$$
+         et $W \sim \gamma(1/2)$. On en déduit $\E(W) = \frac{1}{2}$ et $\V(W) = \frac{1}{2}$.
+         Comme $Z^2 = 2 W$, on a $\V(Z^2) = 4\V(W) = 2$ et $\E(Z^2) = 1$, d'où par Koenig-Huygens :
+         $$\E(Z^4) = \V(Z^2) + \E(Z^2)^2 = 2 + 1^2 = 3.$$
+    bareme:
+      - critere: "Calcul de $F_Y(y) = 2\\Phi(\\sqrt{y}) - 1$, continuité en $0$ et densité $f_Y$"
+        points: 4
+      - critere: "Passage exact à $f_W(w) = \\frac{1}{\\sqrt{\\pi}} w^{-1/2} e^{-w}$"
+        points: 3
+      - critere: "Déduction de $\\Gamma(1/2) = \\sqrt{\\pi}$, loi $\\gamma(1/2)$ et $\\E(Z^4) = 3$"
+        points: 3
+
+  - id: ex-dens-pareto-concours
+    palier: 4
+    minutes: 25
+    titre: Loi de Pareto, queues lourdes et Expected Shortfall (concours & finance)
+    enonce: |
+      Pour modéliser des pertes financières extrêmes, on considère la densité de **Pareto** de paramètre $\alpha > 0$ :
+      $$f(t) = \frac{\alpha}{t^{\alpha + 1}}\,\mathbf{1}_{[1, +\infty[}(t).$$
+      1. Vérifier que $f$ est une densité de probabilité et calculer $F_X(x)$ pour tout $x \in \R$.
+      2. Pour quelles valeurs de $\alpha > 0$ la variable $X$ admet-elle une espérance ? Une variance ? Calculer $\E(X)$ (pour $\alpha > 1$) et $\V(X)$ (pour $\alpha > 2$).
+      3. Pour $p \in ]0, 1[$, calculer le quantile $q_p = F_X^{-1}(p)$.
+      4. On suppose $\alpha > 1$. Calculer la perte moyenne au-delà du quantile $q_p$ (**Expected Shortfall**), définie par :
+         $$\text{ES}_p = \frac{1}{1 - p}\int_{q_p}^{+\infty} t\,f(t)\,\mathrm{d}t,$$
+         et montrer que le rapport $\text{ES}_p / q_p$ ne dépend pas de $p$ !
+    indices:
+      - "Une intégrale de Riemann $\\int_1^{+\\infty} \\frac{\\mathrm{d}t}{t^\\beta}$ converge si et seulement si $\\beta > 1$."
+      - "Pour $x \\geqslant 1$, $F_X(x) = 1 - x^{-\\alpha}$, donc $1 - q_p^{-\\alpha} = p \\implies q_p = (1 - p)^{-1/\\alpha}$."
+      - "Calcule $\\int_{q_p}^{+\\infty} \\frac{\\alpha}{t^\\alpha}\\,\\mathrm{d}t = \\frac{\\alpha}{\\alpha - 1} q_p^{1 - \\alpha}$, puis utilise $q_p^{-\\alpha} = 1 - p$."
+    correction: |
+      1. **Densité et fonction de répartition** :
+         $f$ est continue sur $\R \setminus \{1\}$, positive (car $\alpha > 0$), et :
+         $$\int_1^{+\infty} \frac{\alpha}{t^{\alpha + 1}}\,\mathrm{d}t = \left[-t^{-\alpha}\right]_1^{+\infty} = 0 - (-1) = 1.$$
+         Ainsi $F_X(x) = 0$ si $x < 1$, et $F_X(x) = 1 - x^{-\alpha}$ si $x \geqslant 1$.
+
+      2. **Existence et calcul de $\E(X)$ et $\V(X)$** :
+         - $t f(t) = \frac{\alpha}{t^\alpha}$ pour $t \geqslant 1$ : l'intégrale de Riemann $\int_1^{+\infty} \frac{\mathrm{d}t}{t^\alpha}$ converge **ssi $\alpha > 1$**. Dans ce cas :
+           $$\E(X) = \alpha \left[\frac{t^{1 - \alpha}}{1 - \alpha}\right]_1^{+\infty} = \frac{\alpha}{\alpha - 1}.$$
+         - $t^2 f(t) = \frac{\alpha}{t^{\alpha - 1}}$ : l'intégrale $\int_1^{+\infty} \frac{\mathrm{d}t}{t^{\alpha - 1}}$ converge **ssi $\alpha - 1 > 1 \iff \alpha > 2$**. Dans ce cas $\E(X^2) = \frac{\alpha}{\alpha - 2}$, et par Koenig-Huygens :
+           $$\V(X) = \frac{\alpha}{\alpha - 2} - \left(\frac{\alpha}{\alpha - 1}\right)^2 = \frac{\alpha(\alpha - 1)^2 - \alpha^2(\alpha - 2)}{(\alpha - 2)(\alpha - 1)^2} = \frac{\alpha}{(\alpha - 1)^2(\alpha - 2)}.$$
+
+      3. **Quantile $q_p$** :
+         $F_X$ réalise une bijection continue strictement croissante de $[1, +\infty[$ sur $[0, 1[$ :
+         $$1 - q_p^{-\alpha} = p \iff q_p^{-\alpha} = 1 - p \iff q_p = (1 - p)^{-1/\alpha}.$$
+
+      4. **Expected Shortfall** :
+         Pour $\alpha > 1$, en utilisant $q_p^{-\alpha} = 1 - p$ :
+         $$\text{ES}_p = \frac{1}{1 - p}\int_{q_p}^{+\infty} \frac{\alpha}{t^\alpha}\,\mathrm{d}t = \frac{1}{1 - p} \cdot \frac{\alpha}{\alpha - 1}\,q_p^{1 - \alpha} = \frac{\alpha}{\alpha - 1} \cdot \frac{q_p^{-\alpha}}{1 - p}\,q_p = \frac{\alpha}{\alpha - 1}\,q_p.$$
+         Le ratio $\frac{\text{ES}_p}{q_p} = \frac{\alpha}{\alpha - 1}$ est **indépendant du niveau de confiance $p$** : plus la queue est lourde ($\alpha \to 1^+$), plus la perte moyenne en cas de dépassement de la VaR explose par rapport à la VaR elle-même !
+    bareme:
+      - critere: "Vérification de la densité et expression de $F_X(x)$"
+        points: 2
+      - critere: "Conditions exactes $\\alpha > 1$ et $\\alpha > 2$, calcul de $\\E(X)$ et $\\V(X)$"
+        points: 4
+      - critere: "Calcul du quantile $q_p = (1 - p)^{-1/\\alpha}$"
+        points: 2
+      - critere: "Calcul de $\\text{ES}_p = \\frac{\\alpha}{\\alpha - 1} q_p$ et interprétation du ratio constant"
+        points: 2

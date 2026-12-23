@@ -18,5 +18,6 @@ export const VIZ_IDS = [
   'gradient-niveau',
   'hessienne-extrema',
   'lagrange-contrainte',
+  'densite-quantile',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

@@ -1,0 +1,159 @@
+entree:
+  - id: e-dens-point-nul
+    type: vraifaux
+    enonce: |
+      Si $X$ est une variable aléatoire à densité, alors $\P(X = 3) = 0$.
+    reponse: true
+    explication: |
+      Vrai : pour toute variable à densité $X$ et tout réel $a$, $\P(X = a) = 0$.
+  - id: e-dens-gt1
+    type: vraifaux
+    enonce: |
+      Une densité de probabilité $f_X$ vérifie nécessairement $0 \leqslant f_X(t) \leqslant 1$ pour tout $t \in \R$.
+    reponse: false
+    explication: |
+      Faux : $f_X(t)$ peut dépasser $1$ (ex. $f_X(t) = 2$ sur $[0,\ 0{,}5]$ pour $\mathcal{U}([0,\ 0{,}5])$) ; seule l'intégrale totale vaut $1$.
+  - id: e-dens-unif-esp
+    type: numerique
+    enonce: |
+      Soit $X \sim \mathcal{U}([2, 8])$. Que vaut $\E(X)$ ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      $\E(X) = \frac{a + b}{2} = \frac{2 + 8}{2} = 5$.
+  - id: e-dens-exp-esp
+    type: numerique
+    enonce: |
+      Soit $X \sim \mathcal{E}(0{,}25)$. Que vaut $\E(X)$ ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      $\E(X) = \frac{1}{\lambda} = \frac{1}{0{,}25} = 4$.
+  - id: e-dens-normale-sym
+    type: vraifaux
+    enonce: |
+      Si $Z \sim \mathcal{N}(0, 1)$, alors $\P(Z \leqslant -2) = 1 - \Phi(2)$.
+    reponse: true
+    explication: |
+      Vrai : par parité de la densité $\varphi$, $\Phi(-x) = 1 - \Phi(x)$ pour tout $x \in \R$.
+
+sortie:
+  - id: s-dens-c
+    etape: fdr-densite
+    type: numerique
+    enonce: |
+      Pour quelle valeur de $c \in \R$ la fonction $f(t) = c e^{-2t}\mathbf{1}_{[0, +\infty[}(t)$ est-elle une densité de probabilité ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      $\int_0^{+\infty} c e^{-2t}\,\mathrm{d}t = \frac{c}{2} = 1 \implies c = 2$ (c'est la loi $\mathcal{E}(2)$).
+  - id: s-dens-fdr-prob
+    etape: fdr-densite
+    type: numerique
+    enonce: |
+      Soit $X$ à densité de fonction de répartition $F_X(x) = 3x^2 - 2x^3$ sur $[0, 1]$ ($0$ avant, $1$ après). Que vaut $\P(X > 0{,}5)$ ?
+    reponse: 0.5
+    tolerance: 0.01
+    explication: |
+      $\P(X > 0{,}5) = 1 - F_X(0{,}5) = 1 - (3 \times 0{,}25 - 2 \times 0{,}125) = 1 - (0{,}75 - 0{,}25) = 0{,}5$.
+  - id: s-dens-unif-var
+    etape: lois-usuelles
+    type: numerique
+    enonce: |
+      Soit $X \sim \mathcal{U}([1, 7])$. Que vaut la variance $\V(X)$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      $\V(X) = \frac{(b - a)^2}{12} = \frac{6^2}{12} = \frac{36}{12} = 3$.
+  - id: s-dens-exp-memoire
+    etape: lois-usuelles
+    type: qcm
+    enonce: |
+      Soit $T \sim \mathcal{E}(\lambda)$ ($\lambda > 0$). Que vaut $\P_{[T > 4]}(T > 10)$ ?
+    choix:
+      - "$e^{-10\\lambda}$"
+      - "$e^{-6\\lambda}$"
+      - "$1 - e^{-6\\lambda}$"
+      - "$e^{-4\\lambda}$"
+    reponses: [1]
+    explication: |
+      Par absence de mémoire : $\P_{[T > 4]}(T > 4 + 6) = \P(T > 6) = e^{-6\lambda}$.
+  - id: s-dens-gamma-val
+    etape: lois-usuelles
+    type: numerique
+    enonce: |
+      Que vaut $\Gamma(5) = \int_0^{+\infty} t^4 e^{-t}\,\mathrm{d}t$ ?
+    reponse: 24
+    tolerance: 0
+    explication: |
+      Pour $n \in \N^*$, $\Gamma(n) = (n - 1)!$, donc $\Gamma(5) = 4! = 24$.
+  - id: s-dens-gamma-var
+    etape: lois-usuelles
+    type: numerique
+    enonce: |
+      Soit $X \sim \gamma(3{,}5)$. Que vaut la variance $\V(X)$ ?
+    reponse: 3.5
+    tolerance: 0
+    explication: |
+      Pour $X \sim \gamma(\nu)$, on a $\E(X) = \V(X) = \nu = 3{,}5$.
+  - id: s-dens-normale-std
+    etape: lois-usuelles
+    type: numerique
+    enonce: |
+      Soit $X \sim \mathcal{N}(10, 16)$ et $Z = \frac{X - 10}{\sigma} \sim \mathcal{N}(0, 1)$. Quelle est la valeur de $\sigma$ ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      Dans $\mathcal{N}(\mu, \sigma^2)$, le second paramètre est la variance $\sigma^2 = 16$, donc l'écart-type vaut $\sigma = 4$.
+  - id: s-dens-transfert-e2
+    etape: transfert-fonction
+    type: numerique
+    enonce: |
+      Soit $Z \sim \mathcal{N}(0, 1)$. Que vaut $\E(Z^2)$ ?
+    reponse: 1
+    tolerance: 0
+    explication: |
+      $\E(Z^2) = \V(Z) + \E(Z)^2 = 1 + 0^2 = 1$.
+  - id: s-dens-transfert-z4
+    etape: transfert-fonction
+    type: numerique
+    enonce: |
+      Soit $Z \sim \mathcal{N}(0, 1)$. Que vaut $\E(Z^4)$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      Comme $\frac{1}{2} Z^2 \sim \gamma(1/2)$, on a $\V(Z^2) = 2$, d'où $\E(Z^4) = \V(Z^2) + \E(Z^2)^2 = 2 + 1 = 3$ (exercice 3).
+  - id: s-dens-inversion-qcm
+    etape: transfert-fonction
+    type: qcm
+    enonce: |
+      Soit $U \sim \mathcal{U}(]0, 1[)$. Quelle loi suit la variable $X = -\frac{1}{3}\ln(U)$ ?
+    choix:
+      - "$\\mathcal{U}([0, 3])$"
+      - "$\\mathcal{E}(1/3)$"
+      - "$\\mathcal{E}(3)$"
+      - "$\\mathcal{N}(0, 1/9)$"
+    reponses: [2]
+    explication: |
+      Pour $x \geqslant 0$, $\P(-\frac{1}{3}\ln(U) \leqslant x) = \P(U \geqslant e^{-3x}) = 1 - e^{-3x}$, donc $X \sim \mathcal{E}(3)$.
+  - id: s-dens-cauchy-esp
+    etape: moments-quantiles
+    type: vraifaux
+    enonce: |
+      Si une densité $f_X$ est une fonction paire sur $\R$ ($f_X(-t) = f_X(t)$), alors $X$ admet nécessairement une espérance qui vaut $0$.
+    reponse: false
+    explication: |
+      Faux : il faut d'abord que $\int_{-\infty}^{+\infty} |t| f_X(t)\,\mathrm{d}t$ converge ! Contre-exemple : la loi de Cauchy $f(t) = \frac{1}{\pi(1 + t^2)}$ est paire mais n'admet pas d'espérance.
+  - id: s-dens-pareto-alpha
+    etape: moments-quantiles
+    type: qcm
+    enonce: |
+      Pour une loi de Pareto de densité $f(t) = \frac{\alpha}{t^{\alpha + 1}}\mathbf{1}_{[1, +\infty[}(t)$ ($\alpha > 0$), $X$ admet une **variance** si et seulement si :
+    choix:
+      - "$\\alpha > 0$"
+      - "$\\alpha > 1$"
+      - "$\\alpha > 2$"
+      - "$\\alpha \\geqslant 2$"
+    reponses: [2]
+    explication: |
+      $t^2 f(t) = \frac{\alpha}{t^{\alpha - 1}}$ est intégrable sur $[1, +\infty[$ ssi $\alpha - 1 > 1 \iff \alpha > 2$.

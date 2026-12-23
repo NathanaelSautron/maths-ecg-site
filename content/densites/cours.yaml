@@ -1,0 +1,127 @@
+etapes:
+  - id: fdr-densite
+    titre: Fonction de répartition F_X et passage à la densité f_X
+    intuition: |
+      Pour une variable discrète, la probabilité est concentrée sur des points isolés ($\P(X = k) > 0$). Pour une variable **continue à densité** (un rendement boursier, un temps jusqu'au défaut), la probabilité de tomber sur une valeur *exacte* vaut toujours $0$ : seule la probabilité de tomber dans un **intervalle** compte, et elle se mesure par l'**aire sous la courbe** d'une densité $f_X$.
+    exemple: |
+      La fonction $F(x) = 0$ si $x < 0$ et $F(x) = 1 - e^{-x}$ si $x \geqslant 0$ est croissante, continue sur $\R$, tend vers $0$ en $-\infty$ et $1$ en $+\infty$, et est $\mathcal{C}^1$ sur $\R \setminus \{0\}$. C'est la fonction de répartition d'une variable à densité, de densité $f(t) = e^{-t}\mathbf{1}_{[0, +\infty[}(t)$.
+    enonce: |
+      Une variable aléatoire réelle $X$ est dite **à densité** si sa fonction de répartition $F_X(x) = \P(X \leqslant x)$ est :
+      1. **continue** sur $\R$,
+      2. de classe **$\mathcal{C}^1$** sur $\R$ privé éventuellement d'un nombre fini de points.
+      - **Caractérisation de $F_X$** *(admis)* : $F : \R \to \R$ est la fonction de répartition d'une variable à densité ssi $F$ est croissante, continue sur $\R$, $\mathcal{C}^1$ sauf en un nombre fini de points, avec $\lim_{-\infty} F = 0$ et $\lim_{+\infty} F = 1$.
+      - **Densité** : $f_X : \R \to \R$ est une **densité** de $X$ si $f_X \geqslant 0$ sur $\R$ et $f_X(t) = F_X'(t)$ partout où $F_X$ est $\mathcal{C}^1$ (aux points exceptionnels, la valeur de $f_X$ est arbitraire). Réciproquement, toute fonction $f : \R \to \R_+$ continue sauf en un nombre fini de points telle que $\int_{-\infty}^{+\infty} f(t)\,\mathrm{d}t = 1$ est la densité d'une variable à densité $X$, avec :
+        $$\forall x \in \R, \qquad F_X(x) = \int_{-\infty}^x f_X(t)\,\mathrm{d}t.$$
+      - **Conséquences fondamentales** *(démontré)* : pour une variable à densité $X$, $\forall a \in \R,\ \P(X = a) = 0$, donc pour $a \leqslant b$ :
+        $$\P(a \leqslant X \leqslant b) = \P(a < X < b) = \P(a \leqslant X < b) = F_X(b) - F_X(a) = \int_a^b f_X(t)\,\mathrm{d}t.$$
+    piege: |
+      Une densité $f_X(t)$ n'est **pas** une probabilité : elle peut parfaitement dépasser $1$ ! Par exemple, pour $X \sim \mathcal{U}([0,\ 0{,}5])$, on a $f_X(t) = 2 > 1$ sur $[0,\ 0{,}5]$, et c'est l'**intégrale** $\int_0^{0{,}5} 2\,\mathrm{d}t = 1$ qui vaut $1$.
+    question:
+      id: q-dens-constante
+      type: numerique
+      enonce: |
+        Pour quelle valeur de $c \in \R$ la fonction $f(t) = c t^2 \mathbf{1}_{[0, 2]}(t)$ est-elle une densité de probabilité ?
+      reponse: 0.375
+      tolerance: 0.005
+      explication: |
+        $f \geqslant 0 \iff c \geqslant 0$, et $\int_0^2 c t^2\,\mathrm{d}t = c \left[\frac{t^3}{3}\right]_0^2 = \frac{8c}{3} = 1 \implies c = \frac{3}{8} = 0{,}375$.
+
+  - id: lois-usuelles
+    titre: "Lois usuelles à densité : uniforme, exponentielle, normale et gamma"
+    intuition: |
+      Quatre lois couvrent l'essentiel de la modélisation continue : l'**uniforme** (hasard pur sur un segment, générateur de toutes les autres par inversion), l'**exponentielle** (temps d'attente sans vieillissement, risque de défaut), la **normale** (sommes d'aléas indépendants, rendements) et la **gamma** (sommes de temps d'attente exponentiels, loi du $\chi^2$).
+    exemple: |
+      Si $X \sim \mathcal{N}(10, 4)$ (attention : $\sigma^2 = 4$, donc $\sigma = 2$ !), alors $Z = \frac{X - 10}{2} \sim \mathcal{N}(0, 1)$ et $\P(X \leqslant 12) = \Phi(1) \approx 0{,}8413$.
+    enonce: |
+      - **Loi uniforme $\mathcal{U}([a, b])$** ($a < b$) : $f(t) = \frac{1}{b - a}\mathbf{1}_{[a, b]}(t)$, $F(x) = \frac{x - a}{b - a}$ sur $[a, b]$, $\E(X) = \frac{a + b}{2}$, $\V(X) = \frac{(b - a)^2}{12}$.
+      - **Loi exponentielle $\mathcal{E}(\lambda)$** ($\lambda > 0$) : $f(t) = \lambda e^{-\lambda t}\mathbf{1}_{[0, +\infty[}(t)$, $F(x) = (1 - e^{-\lambda x})\mathbf{1}_{[0, +\infty[}(x)$, $\E(X) = \frac{1}{\lambda}$, $\V(X) = \frac{1}{\lambda^2}$.
+        - **Absence de mémoire** *(démontré)* : $\forall s, t \geqslant 0,\ \P_{[X > s]}(X > s + t) = \frac{e^{-\lambda(s+t)}}{e^{-\lambda s}} = e^{-\lambda t} = \P(X > t)$.
+      - **Loi normale $\mathcal{N}(\mu, \sigma^2)$** ($\mu \in \R$, $\sigma > 0$) :
+        - Centrée réduite $\mathcal{N}(0, 1)$ : $\varphi(t) = \frac{1}{\sqrt{2\pi}} e^{-t^2/2}$, $\E(Z) = 0$, $\V(Z) = 1$, et par parité de $\varphi$, $\Phi(-x) = 1 - \Phi(x)$.
+        - Cas général : $X \sim \mathcal{N}(\mu, \sigma^2) \iff \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)$, densité $\frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(t-\mu)^2}{2\sigma^2}\right)$, $\E(X) = \mu$, $\V(X) = \sigma^2$.
+      - **Loi Gamma $\gamma(\nu)$** ($\nu > 0$) : fonction $\Gamma(\nu) = \int_0^{+\infty} t^{\nu - 1} e^{-t}\,\mathrm{d}t$, vérifiant $\Gamma(\nu + 1) = \nu \Gamma(\nu)$ (par IPP), $\Gamma(n) = (n - 1)!$ pour $n \in \N^*$ et $\Gamma(1/2) = \sqrt{\pi}$.
+        Densité : $f(t) = \frac{1}{\Gamma(\nu)} t^{\nu - 1} e^{-t}\mathbf{1}_{]0, +\infty[}(t)$, $\E(X) = \nu$, $\V(X) = \nu$. *(Note : $\gamma(1) = \mathcal{E}(1)$.)*
+    piege: |
+      Dans la notation $\mathcal{N}(\mu, \sigma^2)$, le second paramètre est la **variance** $\sigma^2$ (et non l'écart-type $\sigma$) ! En Python (`np.random.normal(loc, scale)` ou `scipy.stats.norm`), c'est l'**écart-type** $\sigma$ qui est demandé. Toujours vérifier la convention !
+    question:
+      id: q-dens-normale-param
+      type: numerique
+      enonce: |
+        Soit $X \sim \mathcal{N}(5, 9)$. Que vaut $\P(X \leqslant 5)$ ?
+      reponse: 0.5
+      tolerance: 0
+      explication: |
+        Par symétrie de la loi normale autour de sa moyenne $\mu = 5$, $\P(X \leqslant 5) = \Phi(0) = 0{,}5$.
+
+  - id: transfert-fonction
+    titre: Loi de g(X) par la fonction de répartition et théorème de transfert
+    intuition: |
+      En finance, on transforme constamment des variables aléatoires : si le log-rendement $Z$ est gaussien, le prix de l'action est $S = S_0 e^Z$ ; si $U \sim \mathcal{U}(]0, 1[)$ est un nombre pseudo-aléatoire, $X = -\frac{1}{\lambda}\ln(U)$ simule un temps de défaut exponentiel. Pour trouver la loi de $Y = g(X)$, on passe **toujours** par sa fonction de répartition $F_Y(y) = \P(g(X) \leqslant y)$ !
+    exemple: |
+      Si $X \sim \mathcal{E}(1)$ et $Y = \frac{X}{\lambda}$ ($\lambda > 0$), alors pour $y \geqslant 0$ :
+      $F_Y(y) = \P(X \leqslant \lambda y) = 1 - e^{-\lambda y}$, et $0$ si $y < 0$ : donc $Y \sim \mathcal{E}(\lambda)$.
+    enonce: |
+      - **Méthode de la fonction de répartition** : pour déterminer la loi de $Y = g(X)$ :
+        1. Identifier le support de $Y$ (image du support de $X$ par $g$).
+        2. Pour tout $y \in \R$, exprimer $F_Y(y) = \P(g(X) \leqslant y)$ en fonction de $F_X$ (en résolvant l'inéquation $g(x) \leqslant y$ selon la monotonie de $g$).
+        3. Vérifier que $F_Y$ est continue sur $\R$ et $\mathcal{C}^1$ sauf en un nombre fini de points, puis dériver pour obtenir une densité $f_Y = F_Y'$.
+      - **Transformation affine** *(démontré)* : si $X$ a pour densité $f_X$ et $a \neq 0$, alors $Y = a X + b$ est à densité, de densité :
+        $$f_Y(y) = \frac{1}{|a|}\,f_X\!\left(\frac{y - b}{a}\right).$$
+      - **Théorème de transfert** *(admis)* : si $X$ a pour densité $f_X$ et $g : I \to \R$ est continue sur un intervalle $I$ tel que $\P(X \in I) = 1$, alors $g(X)$ admet une espérance ssi $\int_I |g(t)| f_X(t)\,\mathrm{d}t$ converge, et dans ce cas :
+        $$\E(g(X)) = \int_I g(t) f_X(t)\,\mathrm{d}t.$$
+    piege: |
+      Lorsqu'on résout $g(X) \leqslant y$ pour une fonction **décroissante** (comme $g(x) = -\frac{1}{\lambda}\ln x$ ou $a < 0$), **ne pas oublier d'inverser le sens de l'inégalité** ! Et si $g$ n'est pas monotone (ex. $Y = X^2$), bien écrire $\P(X^2 \leqslant y) = \P(-\sqrt{y} \leqslant X \leqslant \sqrt{y}) = F_X(\sqrt{y}) - F_X(-\sqrt{y})$ pour $y \geqslant 0$.
+    question:
+      id: q-dens-affine
+      type: numerique
+      enonce: |
+        Soit $X \sim \mathcal{U}([0, 2])$ et $Y = 3 X + 1$. Que vaut la densité $f_Y(4)$ ?
+      reponse: 0.1667
+      tolerance: 0.005
+      explication: |
+        $Y \sim \mathcal{U}([1, 7])$, donc sur $[1, 7]$ la densité est constante égale à $\frac{1}{7 - 1} = \frac{1}{6} \approx 0{,}1667$ (soit $\frac{1}{3} f_X(1) = \frac{1}{3} \cdot \frac{1}{2} = \frac{1}{6}$).
+
+  - id: moments-quantiles
+    titre: Espérance, variance, moments et quantiles (VaR)
+    intuition: |
+      Contrairement au cas fini où toute variable aléatoire a une espérance et une variance, une variable à densité à **queue lourde** peut très bien ne pas avoir de variance — voire pas d'espérance du tout ! Il faut donc toujours justifier la **convergence absolue** de l'intégrale avant d'écrire $\E(X)$ ou $\V(X)$.
+    exemple: |
+      Pour la densité de Cauchy $f(t) = \frac{1}{\pi(1 + t^2)}$ sur $\R$, $|t| f(t) \sim \frac{1}{\pi |t|}$ en $\pm\infty$, dont l'intégrale diverge : $X$ n'admet **pas d'espérance** (même si la densité est paire !).
+    enonce: |
+      Soit $X$ une variable à densité $f_X$.
+      - **Espérance** : $X$ admet une espérance ssi $\int_{-\infty}^{+\infty} |t| f_X(t)\,\mathrm{d}t < +\infty$, et alors $\E(X) = \int_{-\infty}^{+\infty} t f_X(t)\,\mathrm{d}t$.
+      - **Moment d'ordre $r \in \N^*$** : $X$ admet un moment d'ordre $r$ ssi $\int_{-\infty}^{+\infty} |t|^r f_X(t)\,\mathrm{d}t < +\infty$, et alors $\E(X^r) = \int_{-\infty}^{+\infty} t^r f_X(t)\,\mathrm{d}t$.
+      - **Variance (Koenig-Huygens)** : $X$ admet une variance ssi $X$ admet un moment d'ordre $2$ (ce qui entraîne l'existence de $\E(X)$ car $|t| \leqslant 1 + t^2$), et :
+        $$\V(X) = \E\big((X - \E(X))^2\big) = \E(X^2) - \E(X)^2, \qquad \V(a X + b) = a^2 \V(X).$$
+      - **Quantile d'ordre $\alpha \in ]0, 1[$** : si $F_X$ est continue et strictement croissante sur son support, le quantile $q_\alpha$ est l'unique réel tel que $F_X(q_\alpha) = \P(X \leqslant q_\alpha) = \alpha$, soit $q_\alpha = F_X^{-1}(\alpha)$. En finance, pour un rendement $R$, la **Value-at-Risk** au niveau $1 - \alpha$ (ex. $95\,\%$, $\alpha = 5\,\%$) est $\text{VaR}_{1-\alpha} = -q_\alpha$.
+    piege: |
+      Ne jamais dire « par parité de $f_X$, $\E(X) = 0$ » sans avoir d'abord prouvé que $\int_{-\infty}^{+\infty} |t| f_X(t)\,\mathrm{d}t$ **converge** ! (Contre-exemple : la loi de Cauchy.)
+    question:
+      id: q-dens-exp-var
+      type: numerique
+      enonce: |
+        Soit $X \sim \mathcal{E}(2)$. Que vaut la variance $\V(4 X + 3)$ ?
+      reponse: 4
+      tolerance: 0
+      explication: |
+        $\V(X) = \frac{1}{\lambda^2} = \frac{1}{4}$, donc $\V(4X + 3) = 4^2 \V(X) = 16 \times \frac{1}{4} = 4$.
+
+methodes:
+  - id: m-dens-verifier
+    si: "tu dois montrer qu'une fonction $f$ est une densité de probabilité"
+    alors: |
+      Vérifie systématiquement les **3 points** :
+      1. $f$ est **continue** sur $\R$ sauf éventuellement en un nombre fini de points ;
+      2. $f(t) \geqslant 0$ pour tout $t \in \R$ ;
+      3. $\int_{-\infty}^{+\infty} f(t)\,\mathrm{d}t$ **converge** et vaut **$1$**.
+  - id: m-dens-loi-gx
+    si: "tu dois trouver la loi (densité) de $Y = g(X)$"
+    alors: |
+      1. Détermine les valeurs possibles de $Y$ (support).
+      2. Calcule $F_Y(y) = \P(g(X) \leqslant y)$ pour tout $y \in \R$ en l'exprimant avec $F_X$ (attention au sens des inégalités si $g$ est décroissante ou non monotone).
+      3. Justifie que $F_Y$ est continue sur $\R$ et $\mathcal{C}^1$ sauf en un nombre fini de points, puis dérive $F_Y$ pour obtenir $f_Y$.
+  - id: m-dens-moments
+    si: "tu dois calculer $\\E(X)$ et $\\V(X)$ (ou $\\E(g(X))$) d'une variable à densité"
+    alors: |
+      1. **Toujours** justifier d'abord la convergence absolue de l'intégrale (comparaison, équivalent en $\pm\infty$, Riemann, croissances comparées).
+      2. Calculer $\E(X)$ puis $\E(X^2)$ (souvent par IPP ou reconnaissance d'une intégrale Gamma $\Gamma(\nu)$), et conclure par Koenig-Huygens $\V(X) = \E(X^2) - \E(X)^2$.
