@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-conv-markov
+    type: formule
+    recto: "Énoncé et hypothèses de l'inégalité de Markov ?"
+    verso: "Si $X \\geqslant 0$ admet une espérance, alors $\\forall a > 0,\\ \\P(X \\geqslant a) \\leqslant \\frac{\\E(X)}{a}$. (Hypothèse cruciale : $X \\geqslant 0$.)"
+  - id: fc-conv-bt
+    type: formule
+    recto: "Énoncé et hypothèses de l'inégalité de Bienaymé-Tchebychev ?"
+    verso: "Si $X$ admet une variance finie, alors $\\forall \\varepsilon > 0,\\ \\P(|X - \\E(X)| \\geqslant \\varepsilon) \\leqslant \\frac{\\V(X)}{\\varepsilon^2}$."
+  - id: fc-conv-def-proba
+    type: definition
+    recto: "Définition de la convergence en probabilité $X_n \\xrightarrow{\\P} X$ ?"
+    verso: "$\\forall \\varepsilon > 0,\\ \\lim_{n\\to+\\infty} \\P(|X_n - X| \\geqslant \\varepsilon) = 0$."
+  - id: fc-conv-critere-l2
+    type: methode
+    recto: "Critère pratique en $L^2$ pour montrer $X_n \\xrightarrow{\\P} c$ ?"
+    verso: "Si $\\E(X_n) \\to c$ et $\\V(X_n) \\to 0$, alors $\\E((X_n - c)^2) = \\V(X_n) + (\\E(X_n) - c)^2 \\to 0$, donc $X_n \\xrightarrow{\\P} c$."
+  - id: fc-conv-lfgn
+    type: hypotheses
+    recto: "Hypothèses et conclusion de la loi faible des grands nombres (ECG) ?"
+    verso: "$(X_n)$ i.i.d. de moyenne $m$ et variance finie $\\sigma^2 \\implies \\bar{X}_n = \\frac{1}{n}\\sum_{k=1}^n X_k \\xrightarrow{\\P} m$."
+  - id: fc-conv-def-loi
+    type: definition
+    recto: "Définition de la convergence en loi $X_n \\xrightarrow{\\mathcal{L}} X$ ?"
+    verso: "Pour tout $x \\in \\R$ où $F_X$ est **continue**, $\\lim_{n\\to+\\infty} F_{X_n}(x) = F_X(x)$."
+  - id: fc-conv-lien-modes
+    type: hypotheses
+    recto: "Lien entre convergence en probabilité et convergence en loi ?"
+    verso: "$X_n \\xrightarrow{\\P} X \\implies X_n \\xrightarrow{\\mathcal{L}} X$. Réciproque fausse en général, mais vraie si la limite $X = c$ est constante."
+  - id: fc-conv-tlc
+    type: formule
+    recto: "Énoncé du théorème limite central (TLC) ?"
+    verso: "Pour $(X_n)$ i.i.d. de moyenne $m$ et variance $\\sigma^2 \\in ]0, +\\infty[$, $\\frac{S_n - n m}{\\sigma\\sqrt{n}} = \\frac{\\bar{X}_n - m}{\\sigma/\\sqrt{n}} \\xrightarrow{\\mathcal{L}} \\mathcal{N}(0, 1)$."
+  - id: fc-conv-binom-poisson
+    type: hypotheses
+    recto: "Conditions d'approximation d'une loi binomiale $\\mathcal{B}(n, p)$ par Poisson vs Normale ?"
+    verso: "Événements rares ($n \\geqslant 30$, $p \\leqslant 0{,}1$, $np \\leqslant 15$) $\\to \\mathcal{P}(np)$. Événements fréquents ($n \\geqslant 30$, $np \\geqslant 5$, $n(1-p) \\geqslant 5$) $\\to \\mathcal{N}(np, np(1-p))$."
+  - id: fc-conv-vitesse-mc
+    type: methode
+    recto: "Comment évolue l'erreur d'un estimateur Monte-Carlo $\\bar{X}_n$ avec le nombre de simulations $n$ ?"
+    verso: "L'écart-type vaut $\\sigma/\\sqrt{n}$ : pour diviser l'erreur par $10$, il faut multiplier $n$ par $100$."

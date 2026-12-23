@@ -1,0 +1,26 @@
+resume: "Markov et Bienaymé-Tchebychev contrôlent les écarts sans connaître la loi ; la LFGN assure la convergence en probabilité de la moyenne empirique vers l'espérance ; le TLC montre que les fluctuations en √n convergent en loi vers N(0, 1)."
+sections:
+  - titre: Inégalités de concentration
+    statut: demontre
+    contenu: |
+      - **Markov** ($X \geqslant 0$, $\E(X) < \infty$, $a > 0$) : $\P(X \geqslant a) \leqslant \frac{\E(X)}{a}$.
+      - **Bienaymé-Tchebychev** ($\V(X) < \infty$, $\varepsilon > 0$) : $\P(|X - \E(X)| \geqslant \varepsilon) \leqslant \frac{\V(X)}{\varepsilon^2}$.
+      - Les deux restent vraies avec $>$ au lieu de $\geqslant$.
+  - titre: Convergence en probabilité et LFGN
+    statut: demontre
+    contenu: |
+      - $X_n \xrightarrow{\P} X \iff \forall \varepsilon > 0,\ \P(|X_n - X| \geqslant \varepsilon) \to 0$.
+      - **Critère $L^2$** : $\E((X_n - X)^2) \to 0 \implies X_n \xrightarrow{\P} X$.
+      - **Loi faible des grands nombres** : si $(X_n)$ i.i.d. de moyenne $m$ et variance $\sigma^2 < \infty$, alors $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k \xrightarrow{\P} m$ (vitesse d'erreur en $O(1/\sqrt{n})$).
+  - titre: Convergence en loi et théorème limite central
+    statut: admis
+    contenu: |
+      - $X_n \xrightarrow{\mathcal{L}} X \iff F_{X_n}(x) \to F_X(x)$ en tout point de continuité de $F_X$.
+      - $X_n \xrightarrow{\P} X \implies X_n \xrightarrow{\mathcal{L}} X$ (réciproque vraie si la limite est constante).
+      - **TLC** *(admis)* : si $(X_n)$ i.i.d. de moyenne $m$ et variance $\sigma^2 \in ]0, +\infty[$, alors $\frac{S_n - nm}{\sigma\sqrt{n}} = \frac{\bar{X}_n - m}{\sigma/\sqrt{n}} \xrightarrow{\mathcal{L}} \mathcal{N}(0, 1)$.
+  - titre: Approximations de lois usuelles et usage Monte-Carlo
+    statut: simplifie
+    contenu: |
+      - **Binomiale → Poisson** *(admis)* : si $np_n \to \lambda > 0$, $\mathcal{B}(n, p_n) \xrightarrow{\mathcal{L}} \mathcal{P}(\lambda)$ (événements rares : $n \geqslant 30$, $p \leqslant 0{,}1$, $np \leqslant 15$).
+      - **Binomiale → Normale (Moivre-Laplace)** : $n \geqslant 30$, $np \geqslant 5$, $n(1-p) \geqslant 5$ (correction de continuité $\pm 0{,}5$).
+      - **Finance** : l'erreur d'un pricing Monte-Carlo décroît en $\sigma/\sqrt{n}$ ; attention aux queues épaisses où le TLC converge lentement.

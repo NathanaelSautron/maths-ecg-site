@@ -1,0 +1,90 @@
+code:
+  - id: py-conv-taille-mc
+    langage: python
+    titre: Dimensionner une simulation Monte-Carlo (Bienaymé-Tchebychev vs TLC)
+    consigne: |
+      Écris deux fonctions `n_min_bt(sigma, eps, alpha)` et `n_min_tlc(sigma, eps, u)` qui retournent l'entier minimal $n$ (`math.ceil`) garantissant $\P(|\bar{X}_n - \mu| \geqslant \varepsilon) \leqslant \alpha$ par Bienaymé-Tchebychev ($n \geqslant \frac{\sigma^2}{\alpha \varepsilon^2}$) et par le TLC ($n \geqslant \left(\frac{u\,\sigma}{\varepsilon}\right)^2$, avec $u = 1{,}96$ pour $\alpha = 5\,\%$).
+    code: |
+      import math
+
+      def n_min_bt(sigma, eps, alpha):
+          # TODO : retourner math.ceil(sigma**2 / (alpha * eps**2))
+          pass
+
+      def n_min_tlc(sigma, eps, u=1.96):
+          # TODO : retourner math.ceil((u * sigma / eps)**2)
+          pass
+    solution: |
+      import math
+
+      def n_min_bt(sigma, eps, alpha):
+          return math.ceil((sigma ** 2) / (alpha * (eps ** 2)))
+
+      def n_min_tlc(sigma, eps, u=1.96):
+          return math.ceil((u * sigma / eps) ** 2)
+    test: |
+      assert n_min_bt(20.0, 0.5, 0.05) == 32000
+      assert n_min_tlc(20.0, 0.5, 1.96) == 6147
+      assert n_min_bt(0.5, 0.01, 0.05) == 50000
+      assert n_min_tlc(0.5, 0.01, 1.96) == 9604
+      print("OK : BT = 32000 vs TLC = 6147 (facteur > 5x)")
+
+  - id: py-conv-tlc-empirique
+    langage: python
+    titre: Vérifier la loi des grands nombres et le TLC sur des lois exponentielles
+    consigne: |
+      On simule $M = 4\,000$ moyennes empiriques de $n = 36$ variables i.i.d. de loi $\mathcal{E}(1)$ ($\mu = 1$, $\sigma = 1$).
+      Complète `standardiser(echantillons, mu, sigma)` qui prend un tableau 2D `(M, n)` et renvoie le vecteur 1D `Z` de taille `M` des variables standardisées $Z_n = \frac{\bar{X}_n - \mu}{\sigma/\sqrt{n}}$.
+    code: |
+      import numpy as np
+
+      def standardiser(echantillons, mu, sigma):
+          # TODO : moyenne sur axis=1, puis (moy - mu) / (sigma / sqrt(n))
+          pass
+    solution: |
+      import numpy as np
+
+      def standardiser(echantillons, mu, sigma):
+          n = echantillons.shape[1]
+          moy = np.mean(echantillons, axis=1)
+          return (moy - mu) / (sigma / np.sqrt(n))
+    test: |
+      rng = np.random.default_rng(42)
+      X = rng.exponential(scale=1.0, size=(4000, 36))
+      Z = standardiser(X, mu=1.0, sigma=1.0)
+      assert Z.shape == (4000,)
+      assert abs(np.mean(Z)) < 0.05
+      assert abs(np.std(Z) - 1.0) < 0.05
+      prop_196 = np.mean(np.abs(Z) <= 1.96)
+      assert 0.935 < prop_196 < 0.965
+      print(f"OK : moyenne={np.mean(Z):.3f}, std={np.std(Z):.3f}, P(|Z|<=1.96)={prop_196:.3f}")
+
+  - id: py-conv-poisson-vs-binom
+    langage: python
+    titre: Comparer l'approximation binomiale → Poisson avec la loi exacte
+    consigne: |
+      Écris `proba_poisson_cum(lam, k_max)` qui calcule $\P(N \leqslant k_{\max}) = \sum_{k=0}^{k_{\max}} e^{-\lambda} \frac{\lambda^k}{k!}$ pour $N \sim \mathcal{P}(\lambda)$, et `proba_binom_cum(n, p, k_max)` qui calcule la valeur exacte pour $\mathcal{B}(n, p)$.
+    code: |
+      import math
+
+      def proba_poisson_cum(lam, k_max):
+          # TODO
+          pass
+
+      def proba_binom_cum(n, p, k_max):
+          # TODO
+          pass
+    solution: |
+      import math
+
+      def proba_poisson_cum(lam, k_max):
+          return sum(math.exp(-lam) * (lam ** k) / math.factorial(k) for k in range(k_max + 1))
+
+      def proba_binom_cum(n, p, k_max):
+          return sum(math.comb(n, k) * (p ** k) * ((1 - p) ** (n - k)) for k in range(k_max + 1))
+    test: |
+      p_pois = proba_poisson_cum(2.0, 2)
+      p_bin = proba_binom_cum(1000, 0.002, 2)
+      assert abs(p_pois - 5 * math.exp(-2)) < 1e-12
+      assert abs(p_pois - p_bin) < 5e-4
+      print(f"OK : Poisson={p_pois:.6f}, Binomiale={p_bin:.6f}, ecart={abs(p_pois-p_bin):.2e}")

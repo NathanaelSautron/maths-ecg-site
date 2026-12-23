@@ -1,0 +1,41 @@
+id: convergences
+titre: Inégalités, loi des grands nombres et théorème limite central
+prerequis: [sommes-convolution, developpements-limites]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Inégalités de Markov et de Bienaymé-Tchebychev"
+    - "Convergence en probabilité et loi faible des grands nombres"
+    - "Convergence en loi et théorème limite central (TLC)"
+    - "Approximations de lois usuelles (binomiale → Poisson / normale) et limites pratiques"
+manuel:
+  - source: manuel-2
+    chapitre: Chapitre 13 — Convergences et approximations en probabilités
+    pages: 1-14
+    note: Inégalités de concentration, LFGN, convergence en loi, TLC et approximations
+objectif:
+  savoirFaire:
+    - "Majorer une probabilité de dépassement sans connaître la loi exacte (Markov pour $X \\geqslant 0$, Bienaymé-Tchebychev pour $\\V(X) < \\infty$)."
+    - "Démontrer la convergence en probabilité d'une suite de variables aléatoires (critère $L^2$ ou loi faible des grands nombres)."
+    - "Démontrer une convergence en loi par étude de la fonction de répartition $F_{X_n}(x)$ et appliquer le théorème limite central."
+    - "Choisir et appliquer la bonne approximation d'une loi binomiale (Poisson vs Normale avec correction de continuité) et dimensionner une simulation Monte-Carlo."
+finance:
+  titre: Dimensionner une simulation Monte-Carlo pour pricer une option exotique
+  probleme: |
+    Une banque évalue un payoff actualisé $X$ de moyenne théorique $\mu = 10$ € et d'écart-type $\sigma = 20$ € en simulant $n$ trajectoires indépendantes $(X_1, \dots, X_n)$ et en calculant la moyenne empirique $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$.
+    1. Exprimer l'écart-type de $\bar{X}_n$ en fonction de $n$ et le calculer pour $n = 10\,000$.
+    2. Par Bienaymé-Tchebychev, déterminer $n$ pour garantir $\P(|\bar{X}_n - \mu| \geqslant 0{,}5) \leqslant 5\,\%$.
+    3. Par le théorème limite central ($u_{0{,}975} \approx 1{,}96$), déterminer le nombre minimal de simulations $n$ pour atteindre la même précision à $95\,\%$.
+  resolution: |
+    1. **Erreur-type de Monte-Carlo** : $\E(\bar{X}_n) = \mu$ et $\V(\bar{X}_n) = \frac{\sigma^2}{n} = \frac{400}{n}$, soit un écart-type $\frac{20}{\sqrt{n}}$. Pour $n = 10\,000$, l'erreur-type vaut $0{,}20$ € ; pour diviser l'erreur par $10$, il faut multiplier $n$ par $100$.
+    2. **Garantie universelle (Bienaymé-Tchebychev)** : sans hypothèse sur la forme de la loi de $X$,
+       $$\P(|\bar{X}_n - \mu| \geqslant 0{,}5) \leqslant \frac{\V(\bar{X}_n)}{0{,}5^2} = \frac{400}{0{,}25\,n} = \frac{1\,600}{n}.$$
+       Imposer $\frac{1\,600}{n} \leqslant 0{,}05$ donne $n \geqslant \mathbf{32\,000}$ simulations : borne exacte mais très conservatrice.
+    3. **Approximation fine (TLC)** : pour $n$ grand, $\frac{\bar{X}_n - \mu}{20/\sqrt{n}} \approx \mathcal{N}(0, 1)$, donc au niveau $95\,\%$ :
+       $$1{,}96 \times \frac{20}{\sqrt{n}} \leqslant 0{,}5 \iff \sqrt{n} \geqslant 78{,}4 \iff n \geqslant \mathbf{6\,147}.$$
+       Le TLC divise par plus de $5$ l'effort de calcul, mais la vitesse reste en $O(1/\sqrt{n})$ (d'où les techniques de réduction de variance en pratique).
+visualisations:
+  - id: tlc-convergence
+    titre: Convergence de la moyenne standardisée vers N(0, 1) (TLC)
+    description: "Choisis une loi initiale asymétrique (Exponentielle $\\mathcal{E}(1)$ ou Bernoulli $\\mathcal{B}(0{,}3)$) et fais croître $n$ : observe la loi exacte de $Z_n = \\frac{\\bar{X}_n - \\mu}{\\sigma/\\sqrt{n}}$ épouser la cloche $\\mathcal{N}(0, 1)$."

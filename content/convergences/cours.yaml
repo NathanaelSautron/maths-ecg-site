@@ -1,0 +1,135 @@
+etapes:
+  - id: inegalites-concentration
+    titre: Inégalités de Markov et de Bienaymé-Tchebychev
+    intuition: |
+      **Rappel ECT (2 min)** : on sait déjà calculer $\E(X)$ et $\V(X)$ pour les lois usuelles. Que peut-on dire de $\P(X \geqslant a)$ ou de $\P(|X - \E(X)| \geqslant \varepsilon)$ quand on **ne connaît pas la loi exacte** de $X$, mais seulement sa moyenne et sa variance ? Les inégalités de Markov et de Bienaymé-Tchebychev donnent des bornes **universelles**, valables pour toute variable (discrète ou à densité), au prix d'être souvent assez larges.
+    exemple: |
+      Si une perte journalière $X \geqslant 0$ a pour espérance $\E(X) = 50$ k€, alors par Markov :
+      $$\P(X \geqslant 200) \leqslant \frac{50}{200} = 25\,\%,$$
+      quelle que soit la forme de la distribution de $X$ !
+    enonce: |
+      - **Inégalité de Markov** *(démontrée)* : soit $X$ une variable aléatoire **positive ou nulle** ($X \geqslant 0$) admettant une espérance. Alors pour tout $a > 0$ :
+        $$\P(X \geqslant a) \leqslant \frac{\E(X)}{a}.$$
+        *Preuve* : on remarque que $a\,\mathbf{1}_{[X \geqslant a]} \leqslant X$ partout (si $X \geqslant a$, $a \leqslant X$ ; si $X < a$, $0 \leqslant X$). Par croissance et linéarité de l'espérance, $a\,\P(X \geqslant a) \leqslant \E(X)$, d'où le résultat en divisant par $a > 0$.
+      - **Inégalité de Bienaymé-Tchebychev** *(démontrée)* : soit $X$ une variable aléatoire admettant une variance finie. Alors pour tout $\varepsilon > 0$ :
+        $$\P(|X - \E(X)| \geqslant \varepsilon) \leqslant \frac{\V(X)}{\varepsilon^2}.$$
+        *Preuve* : appliquer Markov à la variable positive $Y = (X - \E(X))^2$ (d'espérance $\V(X)$) au seuil $a = \varepsilon^2 > 0$.
+      - **Variante stricte** : comme $[X > a] \subset [X \geqslant a]$, les deux inégalités restent vraies avec $>$ au lieu de $\geqslant$.
+    piege: |
+      Ne **jamais** appliquer l'inégalité de Markov à une variable qui peut prendre des valeurs négatives (ex. un rendement $R$ qui peut être $< 0$) ! Il faut d'abord passer à $|R|$ ou à une variable positive $(R - \mu)^2$.
+    question:
+      id: q-conv-bt
+      type: numerique
+      enonce: |
+        Une variable $X$ vérifie $\E(X) = 10$ et $\V(X) = 4$. Quel majorant donne l'inégalité de Bienaymé-Tchebychev pour $\P(|X - 10| \geqslant 4)$ ? (Nombre décimal exact.)
+      reponse: 0.25
+      tolerance: 0.001
+      explication: |
+        $\P(|X - 10| \geqslant 4) \leqslant \frac{\V(X)}{4^2} = \frac{4}{16} = 0{,}25$.
+
+  - id: conv-proba-lfgn
+    titre: Convergence en probabilité et loi faible des grands nombres
+    intuition: |
+      Dire qu'une suite de variables aléatoires $(X_n)$ **converge en probabilité** vers $X$ signifie que la probabilité de s'écarter de $X$ de plus de $\varepsilon$ tend vers $0$, si petit que soit $\varepsilon > 0$. C'est le mode de convergence naturel de la moyenne empirique $\bar{X}_n$ : plus on accumule d'observations indépendantes de même loi, plus $\bar{X}_n$ se concentre autour de $\mu = \E(X_1)$.
+    exemple: |
+      Si $X_1, \dots, X_n$ sont i.i.d. de loi de Bernoulli $\mathcal{B}(p)$, alors la fréquence empirique $F_n = \frac{1}{n}\sum_{k=1}^n X_k$ a pour espérance $p$ et pour variance $\frac{p(1-p)}{n} \leqslant \frac{1}{4n}$. Par Bienaymé-Tchebychev, $\P(|F_n - p| \geqslant \varepsilon) \leqslant \frac{1}{4 n \varepsilon^2} \xrightarrow[n\to\infty]{} 0$ : la fréquence converge en probabilité vers $p$.
+    enonce: |
+      - **Convergence en probabilité** : on dit que $(X_n)$ converge en probabilité vers $X$ (noté $X_n \xrightarrow{\P} X$) si :
+        $$\forall \varepsilon > 0,\qquad \lim_{n \to +\infty} \P(|X_n - X| \geqslant \varepsilon) = 0.$$
+      - **Critère pratique en $L^2$** *(démontré par Markov sur $(X_n - X)^2$)* : si $\E((X_n - X)^2) \xrightarrow[n\to\infty]{} 0$, alors $X_n \xrightarrow{\P} X$. En particulier, si $\E(X_n) \to c$ et $\V(X_n) \to 0$, alors $X_n \xrightarrow{\P} c$.
+      - **Loi faible des grands nombres (LFGN)** *(démontrée sous hypothèse de variance finie)* : soit $(X_n)_{n \geqslant 1}$ une suite de variables aléatoires **indépendantes et de même loi** (i.i.d.) admettant une espérance $m$ et une variance finie $\sigma^2$. Alors la moyenne empirique $\bar{X}_n = \frac{1}{n}\sum_{k=1}^n X_k$ converge en probabilité vers $m$ :
+        $$\forall \varepsilon > 0,\qquad \P(|\bar{X}_n - m| \geqslant \varepsilon) \leqslant \frac{\sigma^2}{n\varepsilon^2} \xrightarrow[n\to+\infty]{} 0.$$
+      - **Stabilité** *(admise en ECG)* : si $X_n \xrightarrow{\P} a$ ($a \in \R$) et $g$ est continue en $a$, alors $g(X_n) \xrightarrow{\P} g(a)$. De même, les combinaisons linéaires et produits préservent la convergence en probabilité.
+    piege: |
+      La LFGN requiert l'**indépendance** (ou au moins la non-corrélation) et une **variance finie** (en fait $\E(|X_1|) < +\infty$ suffit hors programme, mais pour une loi de Cauchy sans espérance, $\bar{X}_n$ a la **même loi** que $X_1$ et ne converge pas !). En finance, avec des actifs fortement corrélés entre eux ($\rho > 0$ constant), $\V(\bar{X}_n) \to \rho \sigma^2 \neq 0$ : la diversification ne tue pas le risque systématique !
+    question:
+      id: q-conv-lfgn
+      type: vraifaux
+      enonce: |
+        Si $\E(X_n) = 5 + \frac{1}{n}$ et $\V(X_n) = \frac{3}{n}$, alors la suite $(X_n)$ converge en probabilité vers $5$.
+      reponse: true
+      explication: |
+        Vrai : $\E((X_n - 5)^2) = \V(X_n) + (\E(X_n) - 5)^2 = \frac{3}{n} + \frac{1}{n^2} \to 0$, donc par Markov $X_n \xrightarrow{\P} 5$.
+
+  - id: conv-loi-tlc
+    titre: Convergence en loi et théorème limite central (TLC)
+    intuition: |
+      La LFGN dit que $\bar{X}_n - m \to 0$, mais elle ne dit pas **comment** fluctue l'erreur autour de $0$. Si on zoome d'un facteur $\sqrt{n}$, les fluctuations $\sqrt{n}(\bar{X}_n - m)/\sigma$ ne s'écrasent plus et n'explosent pas : quelle que soit la loi de départ (discrète, asymétrique, bornée ou non, pourvu que $\sigma^2 \in ]0, +\infty[$), leur distribution tend vers la **loi normale centrée réduite** $\mathcal{N}(0, 1)$ !
+    exemple: |
+      Somme $S_{100} = \sum_{k=1}^{100} R_k$ de $100$ rendements journaliers i.i.d. de moyenne $0{,}05\,\%$ ($5\ \text{bps}$) et d'écart-type $1\,\%$. On a $\E(S_{100}) = 5\,\%$ et $\sigma(S_{100}) = 1\,\% \times \sqrt{100} = 10\,\%$. Par le TLC :
+      $$\P(S_{100} < 0) = \P\!\left(\frac{S_{100} - 0{,}05}{0{,}10} < -0{,}5\right) \approx \Phi(-0{,}5) \approx 30{,}85\,\%.$$
+    enonce: |
+      - **Convergence en loi** : on dit que $(X_n)$ converge en loi vers $X$ (noté $X_n \xrightarrow{\mathcal{L}} X$) si en **tout point $x \in \R$ de continuité** de la fonction de répartition $F_X$ :
+        $$\lim_{n \to +\infty} F_{X_n}(x) = F_X(x).$$
+        Si $X$ est une variable à densité, $F_X$ est continue sur $\R$ tout entier, donc la convergence a lieu pour tout $x \in \R$.
+      - **Lien entre modes de convergence** *(admis)* : $X_n \xrightarrow{\P} X \implies X_n \xrightarrow{\mathcal{L}} X$. La réciproque est **fausse** en général, sauf lorsque la limite est une **constante** $c \in \R$ ($X_n \xrightarrow{\mathcal{L}} c \iff X_n \xrightarrow{\P} c$).
+      - **Théorème limite central (TLC)** *(admis)* : soit $(X_n)_{n \geqslant 1}$ une suite de variables aléatoires i.i.d. admettant une espérance $m$ et une variance finie **strictement positive** $\sigma^2 > 0$. En posant $S_n = \sum_{k=1}^n X_k$ et $\bar{X}_n = \frac{S_n}{n}$, la variable centrée réduite :
+        $$Z_n = \frac{S_n - n m}{\sigma\sqrt{n}} = \frac{\bar{X}_n - m}{\sigma / \sqrt{n}} \xrightarrow[n\to+\infty]{\mathcal{L}} Z \sim \mathcal{N}(0, 1).$$
+        Autrement dit, pour tous réels $a < b$ :
+        $$\lim_{n \to +\infty} \P(a \leqslant Z_n \leqslant b) = \Phi(b) - \Phi(a).$$
+      - **Théorème de Slutsky** *(hors programme strict mais utile en statistique)* : si $X_n \xrightarrow{\mathcal{L}} X$ et $Y_n \xrightarrow{\P} c$ ($c \in \R$), alors $X_n + Y_n \xrightarrow{\mathcal{L}} X + c$ et $X_n Y_n \xrightarrow{\mathcal{L}} c X$.
+    piege: |
+      Ne jamais confondre l'écart-type de la **somme** $S_n$ ($\sigma\sqrt{n}$) avec l'écart-type de la **moyenne** $\bar{X}_n$ ($\sigma / \sqrt{n}$), ni oublier la racine carrée sur $n$ ! Autre piège : la convergence en loi porte sur les **fonctions de répartition**, pas sur les variables elles-mêmes (si $Z \sim \mathcal{N}(0, 1)$, la suite constante $X_n = Z$ converge en loi vers $-Z$, mais $X_n - (-Z) = 2Z$ ne tend pas vers $0$).
+    question:
+      id: q-conv-tlc-facteur
+      type: qcm
+      enonce: |
+        Soit $(X_n)$ i.i.d. de moyenne $m$ et d'écart-type $\sigma = 4$. Par quel facteur faut-il multiplier $(\bar{X}_n - m)$ pour obtenir une suite qui converge en loi vers $\mathcal{N}(0, 1)$ ?
+      choix:
+        - "$\\frac{n}{4}$"
+        - "$\\frac{\\sqrt{n}}{4}$"
+        - "$\\frac{4}{\\sqrt{n}}$"
+        - "$\\frac{\\sqrt{n}}{16}$"
+      reponses: [1]
+      explication: |
+        $Z_n = \frac{\bar{X}_n - m}{\sigma / \sqrt{n}} = \frac{\sqrt{n}}{\sigma}(\bar{X}_n - m) = \frac{\sqrt{n}}{4}(\bar{X}_n - m)$.
+
+  - id: approximations-usuelles
+    titre: Approximations de lois usuelles et limites pratiques
+    intuition: |
+      Le TLC et la convergence vers la loi de Poisson permettent de remplacer une loi binomiale $\mathcal{B}(n, p)$ lourde à calculer par une loi beaucoup plus maniable — selon que les événements sont **rares** ($p$ petit, $np$ modéré → Poisson) ou **fréquents** ($np$ et $n(1-p)$ grands → Normale).
+    exemple: |
+      Un portefeuille contient $n = 1\,000$ obligations indépendantes ayant chacune une probabilité de défaut $p = 0{,}2\,\%$ sur l'année. Le nombre moyen de défauts est $\lambda = n p = 2$. La loi binomiale $\mathcal{B}(1\,000,\, 0{,}002)$ s'approxime très finement par $\mathcal{P}(2)$ :
+      $$\P(N = 0) \approx e^{-2} \approx 13{,}53\,\% \quad (\text{exact : } 0{,}998^{1000} \approx 13{,}51\,\%).$$
+    enonce: |
+      - **Approximation binomiale → Poisson (théorème de Poisson)** *(admis)* : si $(p_n)$ est une suite dans $]0, 1[$ telle que $\lim_{n \to \infty} n p_n = \lambda > 0$, et $X_n \sim \mathcal{B}(n, p_n)$, alors pour tout $k \in \N$ :
+        $$\lim_{n \to +\infty} \P(X_n = k) = e^{-\lambda}\frac{\lambda^k}{k!},$$
+        donc $X_n \xrightarrow{\mathcal{L}} \mathcal{P}(\lambda)$. En pratique, on l'utilise dès que $n \geqslant 30$, $p \leqslant 0{,}1$ et $np \leqslant 15$.
+      - **Approximation binomiale → Normale (Moivre-Laplace)** : c'est un cas particulier du TLC (somme de $n$ Bernoulli $\mathcal{B}(p)$ indépendantes) :
+        $$\frac{S_n - n p}{\sqrt{n p (1-p)}} \xrightarrow[n\to+\infty]{\mathcal{L}} \mathcal{N}(0, 1).$$
+        En pratique, fiable dès que $n \geqslant 30$, $np \geqslant 5$ et $n(1-p) \geqslant 5$ (pour améliorer la précision sur des entiers, on applique la **correction de continuité** : $\P(a \leqslant S_n \leqslant b) \approx \P(a - 0{,}5 \leqslant Y \leqslant b + 0{,}5)$ avec $Y \sim \mathcal{N}(np, np(1-p))$).
+      - **Approximation Poisson → Normale** : si $N_\lambda \sim \mathcal{P}(\lambda)$ (somme de $\lambda$ variables $\mathcal{P}(1)$ indépendantes pour $\lambda \in \N^*$), alors $\frac{N_\lambda - \lambda}{\sqrt{\lambda}} \xrightarrow[\lambda \to +\infty]{\mathcal{L}} \mathcal{N}(0, 1)$ (en pratique dès $\lambda \geqslant 15$).
+    piege: |
+      Attention aux **queues épaisses** en finance : le TLC garantit une convergence *en chaque point* $x$, mais la convergence est beaucoup plus lente dans les **queues de distribution** ($|z| > 3$) lorsque la loi initiale est fortement asymétrique ou leptokurtique (excès de kurtosis). Approximer une VaR à $99{,}9\,\%$ par le TLC sur un petit échantillon sous-estime massivement le risque extrême !
+    question:
+      id: q-conv-approx-choix
+      type: qcm
+      enonce: |
+        Pour $X \sim \mathcal{B}(500,\, 0{,}004)$, quelle approximation est la plus pertinente ?
+      choix:
+        - "Loi normale $\\mathcal{N}(2, 2)$"
+        - "Loi de Poisson $\\mathcal{P}(2)$"
+        - "Loi exponentielle $\\mathcal{E}(2)$"
+        - "Loi uniforme $\\mathcal{U}([0, 4])$"
+      reponses: [1]
+      explication: |
+        Ici $n = 500$ est grand, $p = 0{,}004$ est très petit et $np = 2 < 5$ : c'est le régime des événements rares, donc l'approximation par $\mathcal{P}(2)$ est la bonne (et non la loi normale, car $np = 2$ est trop petit et la distribution reste très asymétrique).
+
+methodes:
+  - id: m-conv-taille-echantillon
+    si: "On cherche une taille d'échantillon $n$ garantissant $\\P(|\\bar{X}_n - m| \\geqslant \\varepsilon) \\leqslant \\alpha$."
+    alors: |
+      1. **Borne exacte (sans approximation)** : applique Bienaymé-Tchebychev $\frac{\sigma^2}{n \varepsilon^2} \leqslant \alpha \implies n \geqslant \frac{\sigma^2}{\alpha \varepsilon^2}$ (si $\sigma^2$ est inconnu pour une Bernoulli, majore $p(1-p) \leqslant \frac{1}{4}$).
+      2. **Borne asymptotique (TLC)** : écris $\P(|Z_n| \geqslant \frac{\varepsilon\sqrt{n}}{\sigma}) \approx 2(1 - \Phi(\frac{\varepsilon\sqrt{n}}{\sigma})) \leqslant \alpha$, soit $\frac{\varepsilon\sqrt{n}}{\sigma} \geqslant u_{1-\alpha/2}$ (ex. $1{,}96$ pour $\alpha = 5\,\%$), d'où $n \geqslant \left(\frac{u_{1-\alpha/2}\,\sigma}{\varepsilon}\right)^2$.
+  - id: m-conv-prouver-loi
+    si: "On demande de prouver qu'une suite $(X_n)$ converge en loi vers une variable $X$."
+    alors: |
+      1. Exprime la fonction de répartition $F_{X_n}(x) = \P(X_n \leqslant x)$ pour tout $x \in \R$ (en isolant les cas triviaux $x < 0$, etc.).
+      2. Calcule $\lim_{n \to +\infty} F_{X_n}(x)$ en utilisant les équivalents / développements limités classiques (ex. $(1 - \frac{x}{n})^n = \exp(n \ln(1 - \frac{x}{n})) \to e^{-x}$).
+      3. Reconnais la fonction de répartition $F_X(x)$ d'une loi usuelle (exponentielle, uniforme, normale, etc.) et conclus en vérifiant la continuité de $F_X$.
+  - id: m-conv-choix-approx
+    si: "On doit approcher une loi binomiale $\\mathcal{B}(n, p)$ pour $n$ grand."
+    alors: |
+      1. Calcule $\lambda = np$ et $n(1 - p)$.
+      2. Si $n \geqslant 30$, $p \leqslant 0{,}1$ et $np \leqslant 15$ (événements rares) : utilise la loi de Poisson $\mathcal{P}(np)$.
+      3. Si $n \geqslant 30$, $np \geqslant 5$ et $n(1-p) \geqslant 5$ : utilise la loi normale $\mathcal{N}(np,\, np(1-p))$ (avec correction de continuité $\pm 0{,}5$ pour les probabilités sur des intervalles d'entiers).

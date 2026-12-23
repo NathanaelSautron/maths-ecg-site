@@ -1,0 +1,130 @@
+entree:
+  - id: e-conv-var-moy
+    type: numerique
+    enonce: "Si $X_1, \\dots, X_{100}$ sont i.i.d. de variance $\\sigma^2 = 9$, quelle est la variance de la moyenne $\\bar{X}_{100}$ ?"
+    reponse: 0.09
+    tolerance: 0.001
+    explication: "$\\V(\\bar{X}_{100}) = \\frac{\\sigma^2}{100} = \\frac{9}{100} = 0{,}09$."
+  - id: e-conv-markov-hyp
+    type: vraifaux
+    enonce: "L'inégalité de Markov $\\P(X \\geqslant a) \\leqslant \\frac{\\E(X)}{a}$ est valable pour toute variable aléatoire $X$ réelle, même si $X$ prend des valeurs négatives."
+    reponse: false
+    explication: "Faux : l'inégalité de Markov exige impérativement $X \\geqslant 0$ (sinon $\\E(X)$ peut même être négatif)."
+  - id: e-conv-sym-phi
+    type: numerique
+    enonce: "Sachant $\\Phi(1) \\approx 0{,}8413$, que vaut $\\Phi(-1)$ ? (Arrondir à $10^{-4}$ près.)"
+    reponse: 0.1587
+    tolerance: 0.0002
+    explication: "Par symétrie de $\\mathcal{N}(0, 1)$, $\\Phi(-1) = 1 - \\Phi(1) \\approx 0{,}1587$."
+  - id: e-conv-lim-exp
+    type: qcm
+    enonce: "Quelle est la limite de $\\left(1 - \\frac{x}{n}\\right)^n$ lorsque $n \\to +\\infty$ ?"
+    choix:
+      - "$0$"
+      - "$1$"
+      - "$e^{-x}$"
+      - "$e^{x}$"
+    reponses: [2]
+    explication: "$\\left(1 - \\frac{x}{n}\\right)^n = \\exp(n \\ln(1 - x/n)) = \\exp(-x + o(1)) \\to e^{-x}$."
+  - id: e-conv-std-somme
+    type: numerique
+    enonce: "Si $X_1, \\dots, X_{25}$ sont i.i.d. d'écart-type $\\sigma = 2$, quel est l'écart-type de la somme $S_{25} = \\sum_{k=1}^{25} X_k$ ?"
+    reponse: 10
+    tolerance: 0.01
+    explication: "$\\sigma(S_{25}) = \\sigma\\sqrt{25} = 2 \\times 5 = 10$."
+
+sortie:
+  - id: s-conv-markov-val
+    etape: inegalites-concentration
+    type: numerique
+    enonce: "Soit $X \\geqslant 0$ telle que $\\E(X) = 12$. Quel majorant donne Markov pour $\\P(X \\geqslant 48)$ ?"
+    reponse: 0.25
+    tolerance: 0.001
+    explication: "$\\P(X \\geqslant 48) \\leqslant \\frac{12}{48} = 0{,}25$."
+  - id: s-conv-bt-val
+    etape: inegalites-concentration
+    type: numerique
+    enonce: "Soit $Y$ de moyenne $5$ et d'écart-type $2$. Quel majorant donne Bienaymé-Tchebychev pour $\\P(|Y - 5| \\geqslant 10)$ ?"
+    reponse: 0.04
+    tolerance: 0.001
+    explication: "$\\V(Y) = 4$, donc $\\P(|Y - 5| \\geqslant 10) \\leqslant \\frac{4}{100} = 0{,}04$."
+  - id: s-conv-bt-n
+    etape: inegalites-concentration
+    type: numerique
+    enonce: "Pour $(X_k)$ i.i.d. de variance $\\sigma^2 = 1$, quelle taille minimale $n$ garantit $\\P(|\\bar{X}_n - m| \\geqslant 0{,}1) \\leqslant 0{,}05$ par Bienaymé-Tchebychev ?"
+    reponse: 2000
+    tolerance: 0.5
+    explication: "$\\frac{1}{n \\times 0{,}01} \\leqslant 0{,}05 \\iff n \\geqslant \\frac{100}{0{,}05} = 2\\,000$."
+  - id: s-conv-l2
+    etape: conv-proba-lfgn
+    type: vraifaux
+    enonce: "Si $\\E(X_n) = 3 - \\frac{2}{n}$ et $\\V(X_n) = \\frac{5}{n}$, alors $X_n \\xrightarrow{\\P} 3$."
+    reponse: true
+    explication: "Vrai : $\\E((X_n - 3)^2) = \\frac{5}{n} + \\frac{4}{n^2} \\to 0$, donc par Markov $X_n \\xrightarrow{\\P} 3$."
+  - id: s-conv-lfgn-hyp
+    etape: conv-proba-lfgn
+    type: vraifaux
+    enonce: "La loi faible des grands nombres s'applique encore si les $X_k$ ont tous la même loi mais une corrélation constante $\\rho = 0{,}5$ deux à deux."
+    reponse: false
+    explication: "Faux : alors $\\V(\\bar{X}_n) = \\frac{\\sigma^2}{n} + \\frac{n-1}{n}\\rho\\sigma^2 \\to 0{,}5\\sigma^2 > 0$, la moyenne ne se concentre pas autour de $m$."
+  - id: s-conv-vitesse-mc
+    etape: conv-proba-lfgn
+    type: numerique
+    enonce: "Pour diviser par $4$ l'écart-type d'un estimateur Monte-Carlo $\\bar{X}_n$, par quel facteur faut-il multiplier le nombre de simulations $n$ ?"
+    reponse: 16
+    tolerance: 0.01
+    explication: "L'écart-type est en $\\sigma/\\sqrt{n}$ : diviser par $4$ impose de multiplier $n$ par $4^2 = 16$."
+  - id: s-conv-proba-vs-loi
+    etape: conv-loi-tlc
+    type: qcm
+    enonce: "Quelle affirmation sur les modes de convergence est exacte ?"
+    choix:
+      - "La convergence en loi implique toujours la convergence en probabilité."
+      - "La convergence en probabilité implique la convergence en loi, et la réciproque est vraie si la limite est constante."
+      - "Les deux modes sont indépendants."
+      - "La convergence en loi exige que les densités convergent partout."
+    reponses: [1]
+    explication: "$X_n \\xrightarrow{\\P} X \\implies X_n \\xrightarrow{\\mathcal{L}} X$, et si $X = c$ constante, les deux sont équivalentes."
+  - id: s-conv-tlc-calc
+    etape: conv-loi-tlc
+    type: numerique
+    enonce: "Soit $S_{64} = \\sum_{k=1}^{64} X_k$ avec $X_k$ i.i.d. de moyenne $2$ et d'écart-type $3$. Quelle est la valeur centrée réduite correspondant à $S_{64} = 152$ ?"
+    reponse: 1
+    tolerance: 0.01
+    explication: "$\\E(S_{64}) = 128$, $\\sigma(S_{64}) = 3\\sqrt{64} = 24$, donc $\\frac{152 - 128}{24} = \\frac{24}{24} = 1$."
+  - id: s-conv-tlc-n
+    etape: conv-loi-tlc
+    type: numerique
+    enonce: "Avec $\\sigma = 10$, $\\varepsilon = 1$ et $u_{0{,}975} = 1{,}96$, quelle taille minimale entière $n$ donne le TLC pour un intervalle à $95\\,\\%$ ?"
+    reponse: 385
+    tolerance: 0.5
+    explication: "$n \\geqslant (1{,}96 \\times 10 / 1)^2 = 384{,}16$, soit $n = 385$."
+  - id: s-conv-approx-poisson
+    etape: approximations-usuelles
+    type: numerique
+    enonce: "On approxime $N \\sim \\mathcal{B}(500,\\, 0{,}006)$ par une loi de Poisson $\\mathcal{P}(\\lambda)$. Que vaut $\\lambda$ ?"
+    reponse: 3
+    tolerance: 0.01
+    explication: "$\\lambda = n p = 500 \\times 0{,}006 = 3$."
+  - id: s-conv-approx-normale
+    etape: approximations-usuelles
+    type: qcm
+    enonce: "Pour $S \\sim \\mathcal{B}(100,\\, 0{,}5)$, quelle est l'approximation de $\\P(45 \\leqslant S \\leqslant 55)$ **avec** correction de continuité ?"
+    choix:
+      - "$2\\Phi(1) - 1$"
+      - "$2\\Phi(1{,}1) - 1$"
+      - "$2\\Phi(0{,}9) - 1$"
+      - "$\\Phi(1{,}1)$"
+    reponses: [1]
+    explication: "$\\E(S) = 50$, $\\sigma(S) = 5$. Avec correction de continuité, on intègre sur $[44{,}5,\\, 55{,}5]$, soit $\\frac{55{,}5 - 50}{5} = 1{,}1$, d'où $2\\Phi(1{,}1) - 1$."
+  - id: s-conv-max-loi
+    etape: conv-loi-tlc
+    type: qcm
+    enonce: "Soit $(U_n)$ i.i.d. de loi $\\mathcal{U}([0, 1])$ et $M_n = \\max(U_1, \\dots, U_n)$. Vers quelle loi converge $Y_n = n(1 - M_n)$ ?"
+    choix:
+      - "Loi normale $\\mathcal{N}(0, 1)$"
+      - "Loi uniforme $\\mathcal{U}([0, 1])$"
+      - "Loi exponentielle $\\mathcal{E}(1)$"
+      - "Loi de Poisson $\\mathcal{P}(1)$"
+    reponses: [2]
+    explication: "Pour $x \\geqslant 0$, $F_{Y_n}(x) = 1 - (1 - x/n)^n \\to 1 - e^{-x}$, fonction de répartition de $\\mathcal{E}(1)$."

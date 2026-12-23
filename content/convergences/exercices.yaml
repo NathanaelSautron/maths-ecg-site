@@ -1,0 +1,131 @@
+exercices:
+  - id: ex-conv-inegalites
+    palier: 1
+    minutes: 10
+    titre: Majorations de Markov et Bienaymé-Tchebychev
+    enonce: |
+      1. Une perte opérationnelle $X \geqslant 0$ a pour espérance $\E(X) = 50$ k€. Majorer $\P(X \geqslant 200)$ sans connaître la loi de $X$.
+      2. Une variable $Y$ vérifie $\E(Y) = 100$ et $\sigma(Y) = 10$. Majorer $\P(|Y - 100| \geqslant 30)$ par Bienaymé-Tchebychev.
+      3. Comparer cette borne avec la probabilité exacte si $Y \sim \mathcal{N}(100,\, 10^2)$ (on donne $\Phi(3) \approx 0{,}99865$).
+    indices:
+      - "Pour la question 1, vérifie d'abord que $X \\geqslant 0$ puis applique Markov avec $a = 200$."
+      - "Pour la question 2, attention à bien utiliser la **variance** $\\V(Y) = \\sigma(Y)^2 = 100$, pas l'écart-type !"
+      - "Pour la question 3, centre et réduis : $Z = (Y - 100)/10 \\sim \\mathcal{N}(0, 1)$, donc $\\P(|Z| \\geqslant 3) = 2(1 - \\Phi(3))$."
+    correction: |
+      1. Comme $X \geqslant 0$ et $200 > 0$, l'inégalité de Markov donne :
+         $$\P(X \geqslant 200) \leqslant \frac{\E(X)}{200} = \frac{50}{200} = \frac{1}{4} = 25\,\%.$$
+      2. On a $\V(Y) = \sigma(Y)^2 = 100$. Par Bienaymé-Tchebychev avec $\varepsilon = 30$ :
+         $$\P(|Y - 100| \geqslant 30) \leqslant \frac{\V(Y)}{30^2} = \frac{100}{900} = \frac{1}{9} \approx 11{,}11\,\%.$$
+      3. Si $Y \sim \mathcal{N}(100, 10^2)$, alors $Z = \frac{Y - 100}{10} \sim \mathcal{N}(0, 1)$ et :
+         $$\P(|Y - 100| \geqslant 30) = \P(|Z| \geqslant 3) = 2(1 - \Phi(3)) \approx 2 \times 0{,}00135 = 0{,}0027 = 0{,}27\,\%.$$
+         La borne universelle ($11{,}11\,\%$) est plus de $40$ fois plus large que la valeur gaussienne ($0{,}27\,\%$) : c'est le prix de la généralité absolue.
+    bareme:
+      - critere: Application correcte de Markov (hypothèse $X \geqslant 0$ citée)
+        points: 3
+      - critere: Application correcte de Bienaymé-Tchebychev avec $\V(Y) = 100$
+        points: 4
+      - critere: Calcul exact dans le cas gaussien et interprétation
+        points: 3
+
+  - id: ex-conv-tlc-rendements
+    palier: 2
+    minutes: 15
+    titre: Somme de rendements journaliers par le TLC
+    enonce: |
+      Un actif a des rendements journaliers $R_1, \dots, R_{100}$ supposés i.i.d., de moyenne $m = 0{,}0005$ ($5\ \text{bps}$) et d'écart-type $\sigma = 0{,}01$ ($1\,\%$). On pose $S_{100} = \sum_{k=1}^{100} R_k$.
+      On donne $\Phi(0{,}5) \approx 0{,}6915$ et $\Phi(1{,}5) \approx 0{,}9332$.
+      1. Calculer l'espérance et l'écart-type de $S_{100}$.
+      2. À l'aide du théorème limite central, donner une valeur approchée de la probabilité de perte $\P(S_{100} < 0)$.
+      3. Donner de même une valeur approchée de $\P(S_{100} \geqslant 0{,}20)$.
+    indices:
+      - "Par linéarité et indépendance, $\\E(S_{100}) = 100 m$ et $\\V(S_{100}) = 100 \\sigma^2$, donc $\\sigma(S_{100}) = \\sigma\\sqrt{100} = 10\\sigma$."
+      - "Standardise : $Z_{100} = \\frac{S_{100} - 0{,}05}{0{,}10} \\approx \\mathcal{N}(0, 1)$, puis utilise $\\Phi(-x) = 1 - \\Phi(x)$."
+      - "Pour $0{,}20$, la valeur centrée réduite vaut $(0{,}20 - 0{,}05)/0{,}10 = 1{,}5$."
+    correction: |
+      1. Par linéarité de l'espérance et indépendance des $R_k$ :
+         $$\E(S_{100}) = 100 \times 0{,}0005 = 0{,}05 \ (5\,\%), \qquad \V(S_{100}) = 100 \times (0{,}01)^2 = 0{,}01, \qquad \sigma(S_{100}) = 0{,}10 \ (10\,\%).$$
+      2. Par le TLC, $Z_{100} = \frac{S_{100} - 0{,}05}{0{,}10}$ suit approximativement $\mathcal{N}(0, 1)$ :
+         $$\P(S_{100} < 0) = \P\!\left(Z_{100} < \frac{0 - 0{,}05}{0{,}10}\right) = \P(Z_{100} < -0{,}5) \approx \Phi(-0{,}5) = 1 - \Phi(0{,}5) \approx 0{,}3085 \ (30{,}85\,\%).$$
+      3. De même :
+         $$\P(S_{100} \geqslant 0{,}20) = \P\!\left(Z_{100} \geqslant \frac{0{,}20 - 0{,}05}{0{,}10}\right) = \P(Z_{100} \geqslant 1{,}5) \approx 1 - \Phi(1{,}5) \approx 0{,}0668 \ (6{,}68\,\%).$$
+    bareme:
+      - critere: Espérance et écart-type de $S_{100}$
+        points: 3
+      - critere: Standardisation et calcul de $\P(S_{100} < 0)$
+        points: 4
+      - critere: Calcul de $\P(S_{100} \geqslant 0{,}20)$
+        points: 3
+
+  - id: ex-conv-approximations
+    palier: 3
+    minutes: 20
+    titre: Approximations binomiale → Poisson et binomiale → Normale
+    enonce: |
+      1. Un portefeuille de crédit contient $n = 1\,000$ obligations indépendantes ayant chacune une probabilité de défaut $p = 0{,}002$ sur l'année. Soit $N \sim \mathcal{B}(1\,000,\, 0{,}002)$ le nombre de défauts.
+         a. Justifier le choix de l'approximation par une loi de Poisson et préciser son paramètre $\lambda$.
+         b. Donner une valeur approchée de $\P(N = 0)$ et $\P(N \leqslant 2)$ (on donne $e^{-2} \approx 0{,}1353$).
+      2. On lance $n = 400$ fois une pièce équilibrée ; soit $S \sim \mathcal{B}(400,\, 0{,}5)$ le nombre de « Pile ».
+         a. Donner une approximation de $\P(185 \leqslant S \leqslant 215)$ par le TLC sans correction de continuité (on donne $\Phi(1{,}5) \approx 0{,}9332$).
+         b. Même question avec la correction de continuité ($\Phi(1{,}55) \approx 0{,}9394$).
+    indices:
+      - "Question 1 : $n = 1\\,000$ grand, $p = 0{,}002$ petit, $\\lambda = np = 2$ modéré $\\implies \\mathcal{P}(2)$."
+      - "Pour $\\mathcal{P}(2)$, $\\P(N \\leqslant 2) = e^{-2}(1 + 2 + 2^2/2!) = 5 e^{-2}$."
+      - "Question 2 : $\\E(S) = 200$, $\\sigma(S) = \\sqrt{400 \\times 0{,}25} = 10$. Avec correction de continuité, on remplace $[185, 215]$ par $[184{,}5,\\, 215{,}5]$."
+    correction: |
+      1. a. Ici $n = 1\,000 \geqslant 30$, $p = 0{,}002 \leqslant 0{,}1$ et $\lambda = np = 2 \leqslant 15$ : on approxime $\mathcal{B}(1\,000,\, 0{,}002)$ par $\mathcal{P}(2)$.
+         b. $\P(N = 0) \approx e^{-2} \approx 0{,}1353$ ($13{,}53\,\%$), et :
+            $$\P(N \leqslant 2) \approx e^{-2}\left(1 + 2 + \frac{2^2}{2}\right) = 5 e^{-2} \approx 0{,}6767 \ (67{,}67\,\%,\ \text{ou } 0{,}6765 \text{ avec } e^{-2} \approx 0{,}1353).$$
+            *(À titre de comparaison, les valeurs binomiales exactes sont $0{,}1351$ et $0{,}6767$.)*
+      2. a. $\E(S) = 200$ et $\sigma(S) = \sqrt{400 \times 0{,}5 \times 0{,}5} = 10$. Sans correction de continuité :
+            $$\P(185 \leqslant S \leqslant 215) = \P\!\left(-1{,}5 \leqslant \frac{S - 200}{10} \leqslant 1{,}5\right) \approx 2\Phi(1{,}5) - 1 \approx 0{,}8664.$$
+         b. Avec correction de continuité, $\P(184{,}5 \leqslant S \leqslant 215{,}5) \approx \P(-1{,}55 \leqslant Z \leqslant 1{,}55) = 2\Phi(1{,}55) - 1 \approx 0{,}8789$ (ou $0{,}8788$ avec $\Phi(1{,}55) \approx 0{,}9394$ ; valeur binomiale exacte : $0{,}8790$ !).
+    bareme:
+      - critere: Justification et calculs Poisson ($\lambda = 2$, $e^{-2}$, $5e^{-2}$)
+        points: 5
+      - critere: Paramètres de $\mathcal{B}(400, 0{,}5)$ et approximation sans correction
+        points: 3
+      - critere: Approximation avec correction de continuité
+        points: 2
+
+  - id: ex-conv-max-concours
+    palier: 4
+    minutes: 25
+    titre: Convergence en probabilité et en loi du maximum d'uniformes (concours)
+    enonce: |
+      Soit $(U_n)_{n \geqslant 1}$ une suite de variables aléatoires i.i.d. de loi uniforme sur $[0, 1]$. Pour tout $n \geqslant 1$, on pose :
+      $$M_n = \max(U_1, \dots, U_n) \qquad \text{et} \qquad Y_n = n(1 - M_n).$$
+      1. Déterminer la fonction de répartition $F_{M_n}$ de $M_n$ sur $\R$.
+      2. Démontrer que $M_n \xrightarrow[n\to+\infty]{\P} 1$.
+      3. Déterminer la fonction de répartition $F_{Y_n}$ de $Y_n$ sur $\R$, puis démontrer que $(Y_n)$ converge en loi vers une loi usuelle à préciser.
+      4. Calculer $\E(M_n)$ et $\V(M_n)$ et retrouver le résultat de la question 2 par le critère $L^2$.
+    indices:
+      - "Pour $t \\in [0, 1]$, $[M_n \\leqslant t] = \\bigcap_{k=1}^n [U_k \\leqslant t]$, d'où $F_{M_n}(t) = t^n$ par indépendance."
+      - "Pour la question 2, comme $M_n \\leqslant 1$, $|M_n - 1| = 1 - M_n$, donc pour $\\varepsilon \\in ]0, 1[$, $\\P(|M_n - 1| \\geqslant \\varepsilon) = \\P(M_n \\leqslant 1 - \\varepsilon) = (1 - \\varepsilon)^n$."
+      - "Pour la question 3, si $x > 0$ et $n > x$, $F_{Y_n}(x) = 1 - \\P(M_n < 1 - x/n) = 1 - (1 - x/n)^n$, dont la limite est $1 - e^{-x}$."
+    correction: |
+      1. Par indépendance des $U_k$ :
+         - Si $t < 0$, $F_{M_n}(t) = 0$.
+         - Si $t \in [0, 1]$, $F_{M_n}(t) = \P(U_1 \leqslant t, \dots, U_n \leqslant t) = t^n$.
+         - Si $t > 1$, $F_{M_n}(t) = 1$.
+      2. Soit $\varepsilon > 0$. Comme $0 \leqslant M_n \leqslant 1$, on a $|M_n - 1| = 1 - M_n$.
+         - Si $\varepsilon > 1$, $\P(1 - M_n \geqslant \varepsilon) = 0$.
+         - Si $\varepsilon \in ]0, 1]$, $\P(1 - M_n \geqslant \varepsilon) = \P(M_n \leqslant 1 - \varepsilon) = (1 - \varepsilon)^n \xrightarrow[n\to+\infty]{} 0$ car $0 \leqslant 1 - \varepsilon < 1$.
+         Donc $M_n \xrightarrow{\P} 1$.
+      3. Comme $Y_n = n(1 - M_n) \in [0, n]$, on a $F_{Y_n}(x) = 0$ pour $x < 0$ et $F_{Y_n}(x) = 1$ pour $x \geqslant n$.
+         Pour $x \in [0, n[$ (de sorte que $1 - \frac{x}{n} \in ]0, 1]$) :
+         $$F_{Y_n}(x) = \P\!\left(M_n \geqslant 1 - \frac{x}{n}\right) = 1 - F_{M_n}\!\left(1 - \frac{x}{n}\right) = 1 - \left(1 - \frac{x}{n}\right)^n$$
+         (car $M_n$ est à densité, donc $\P(M_n = 1 - x/n) = 0$). Pour tout $x \geqslant 0$ fixé, dès que $n > x$ :
+         $$\left(1 - \frac{x}{n}\right)^n = \exp\!\left(n \ln\!\left(1 - \frac{x}{n}\right)\right) = \exp\!\left(-x + o(1)\right) \xrightarrow[n\to+\infty]{} e^{-x}.$$
+         Ainsi, pour tout $x \in \R$, $F_{Y_n}(x) \to F_Y(x) = (1 - e^{-x})\mathbf{1}_{x \geqslant 0}$, qui est continue sur $\R$ : $Y_n \xrightarrow{\mathcal{L}} \mathcal{E}(1)$.
+      4. $M_n$ admet pour densité $f_{M_n}(t) = n t^{n-1} \mathbf{1}_{[0, 1]}(t)$. Donc :
+         $$\E(M_n) = \int_0^1 n t^n\,dt = \frac{n}{n+1}, \qquad \E(M_n^2) = \int_0^1 n t^{n+1}\,dt = \frac{n}{n+2}.$$
+         D'où $\V(M_n) = \frac{n}{n+2} - \frac{n^2}{(n+1)^2} = \frac{n}{(n+1)^2(n+2)} \to 0$. Comme $\E(M_n) \to 1$ et $\V(M_n) \to 0$, $\E((M_n - 1)^2) \to 0$, ce qui redémontre $M_n \xrightarrow{\P} 1$.
+    bareme:
+      - critere: Fonction de répartition de $M_n$ sur tout $\R$
+        points: 2
+      - critere: Preuve de $M_n \xrightarrow{\P} 1$ (cas $\varepsilon > 1$ et $\varepsilon \in ]0, 1]$)
+        points: 2
+      - critere: Convergence en loi de $Y_n$ vers $\mathcal{E}(1)$ avec justification de la limite
+        points: 4
+      - critere: Calculs de $\E(M_n)$, $\V(M_n)$ et critère $L^2$
+        points: 2

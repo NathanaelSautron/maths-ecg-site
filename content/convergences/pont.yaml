@@ -1,0 +1,15 @@
+pont:
+  titre: "Loi des grands nombres et TLC en finance : Monte-Carlo, diversification et limites des queues épaisses"
+  sections:
+    - titre: Pricing Monte-Carlo et réduction de variance
+      horsProgramme: true
+      contenu: |
+        Pour évaluer un produit dérivé complexe sans formule fermée (option asiatique, barrière, panier multi-actifs), on simule $n$ trajectoires indépendantes sous la probabilité risque-neutre et on calcule la moyenne empirique des payoffs actualisés. La LFGN garantit la convergence vers le prix théorique et le TLC donne l'intervalle de confiance asymptotique $\bar{X}_n \pm 1{,}96\,\frac{\hat{\sigma}_n}{\sqrt{n}}$. Comme le coût croît en $1/\varepsilon^2$, les quants réduisent $\sigma$ (variables antithétiques, variables de contrôle, quasi-Monte-Carlo) plutôt que de multiplier $n$ à l'infini.
+    - titre: Diversification d'un portefeuille et limite de la LFGN
+      horsProgramme: true
+      contenu: |
+        Si $n$ actifs avaient des rendements indépendants de même variance $\sigma^2$, la variance du portefeuille équipondéré serait $\frac{\sigma^2}{n} \to 0$ (risque éliminé par la LFGN). En réalité, les actions partagent un **facteur de marché commun** (corrélation moyenne $\bar{\rho} > 0$) : $\V(\bar{R}_n) \to \bar{\rho}\sigma^2 > 0$. La LFGN diversifie uniquement le risque **idiosyncratique**, jamais le risque **systématique**.
+    - titre: "Quand le TLC échoue : queues épaisses et théorie des valeurs extrêmes"
+      horsProgramme: true
+      contenu: |
+        Le TLC suppose une **variance finie** ($\sigma^2 < \infty$) et ne garantit une bonne approximation au centre de la distribution qu'asymptotiquement. Pour des rendements financiers à queues épaisses (lois de Student à faible degré de liberté, sauts de marché, lois stables de Lévy à variance infinie), les événements à $5\sigma$ ou $10\sigma$ surviennent bien plus souvent que ne le prédit $\mathcal{N}(0, 1)$, ce qui justifie l'usage de la théorie des valeurs extrêmes (EVT) pour la gestion du risque extrême.

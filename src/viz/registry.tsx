@@ -22,6 +22,7 @@ import { DensiteQuantile } from './DensiteQuantile';
 import { CovarianceCorrelation } from './CovarianceCorrelation';
 import { ConvolutionSomme } from './ConvolutionSomme';
 import { ChaineMarkov } from './ChaineMarkov';
+import { TlcConvergence } from './TlcConvergence';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -47,6 +48,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'covariance-correlation': CovarianceCorrelation,
   'convolution-somme': ConvolutionSomme,
   'chaine-markov': ChaineMarkov,
+  'tlc-convergence': TlcConvergence,
 };
 
 export function Viz({ id }: { id: string }) {
