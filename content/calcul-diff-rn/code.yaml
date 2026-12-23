@@ -1,0 +1,132 @@
+code:
+  - id: py-diff-grad-num
+    langage: python
+    titre: Gradient numérique par différences finies centrées
+    consigne: |
+      Complète `gradient_numerique(f, x, h=1e-6)` qui approche $\nabla f(x)$ par différences finies centrées $\frac{f(x + h e_i) - f(x - h e_i)}{2h}$, puis compare avec le gradient analytique de $f(x, y) = x^2 y + e^{xy}$ en $(1, 2)$.
+    code: |
+      import numpy as np
+
+      def gradient_numerique(f, x, h=1e-6):
+          x = np.asarray(x, dtype=float)
+          grad = np.zeros_like(x)
+          # À COMPLÉTER : pour chaque coordonnée i, calculer (f(x + h e_i) - f(x - h e_i)) / (2 * h)
+          return grad
+
+      def f(v):
+          x, y = v
+          return x**2 * y + np.exp(x * y)
+
+      def grad_exact(v):
+          x, y = v
+          return np.array([2 * x * y + y * np.exp(x * y), x**2 + x * np.exp(x * y)])
+
+      a = np.array([1.0, 2.0])
+      g_num = gradient_numerique(f, a)
+      g_ex = grad_exact(a)
+      print("g_num =", np.round(g_num, 6))
+      print("g_ex  =", np.round(g_ex, 6))
+    solution: |
+      import numpy as np
+
+      def gradient_numerique(f, x, h=1e-6):
+          x = np.asarray(x, dtype=float)
+          grad = np.zeros_like(x)
+          for i in range(len(x)):
+              e = np.zeros_like(x)
+              e[i] = 1.0
+              grad[i] = (f(x + h * e) - f(x - h * e)) / (2.0 * h)
+          return grad
+
+      def f(v):
+          x, y = v
+          return x**2 * y + np.exp(x * y)
+
+      def grad_exact(v):
+          x, y = v
+          return np.array([2 * x * y + y * np.exp(x * y), x**2 + x * np.exp(x * y)])
+
+      a = np.array([1.0, 2.0])
+      g_num = gradient_numerique(f, a)
+      g_ex = grad_exact(a)
+      print("g_num =", np.round(g_num, 6))
+      print("g_ex  =", np.round(g_ex, 6))
+    test: |
+      assert g_num.shape == (2,)
+      assert np.allclose(g_num, g_ex, atol=1e-8), "Le gradient numérique doit coïncider avec le gradient exact"
+
+  - id: py-diff-chaine
+    langage: python
+    titre: Règle de la chaîne et orthogonalité du gradient à une ligne de niveau
+    consigne: |
+      Complète `derivee_composee(grad_f, gamma, gamma_prime, t)` qui renvoie $\langle \nabla f(\gamma(t)), \gamma'(t) \rangle$, puis vérifie qu'elle s'annule sur la ligne de niveau elliptique $\gamma(t) = (\sqrt{8}\cos t,\ \sqrt{2}\sin t)$ de $f(x, y) = x^2 + 4y^2$.
+    code: |
+      import numpy as np
+
+      def derivee_composee(grad_f, gamma, gamma_prime, t):
+          # À COMPLÉTER : renvoyer float(np.dot(grad_f(gamma(t)), gamma_prime(t)))
+          pass
+
+      grad_f = lambda v: np.array([2.0 * v[0], 8.0 * v[1]])
+      gamma = lambda t: np.array([np.sqrt(8.0) * np.cos(t), np.sqrt(2.0) * np.sin(t)])
+      gamma_prime = lambda t: np.array([-np.sqrt(8.0) * np.sin(t), np.sqrt(2.0) * np.cos(t)])
+
+      valeurs = np.array([derivee_composee(grad_f, gamma, gamma_prime, t) for t in np.linspace(0, np.pi, 10)])
+      print("max |d/dt f(gamma(t))| =", float(np.max(np.abs(valeurs))))
+    solution: |
+      import numpy as np
+
+      def derivee_composee(grad_f, gamma, gamma_prime, t):
+          return float(np.dot(grad_f(gamma(t)), gamma_prime(t)))
+
+      grad_f = lambda v: np.array([2.0 * v[0], 8.0 * v[1]])
+      gamma = lambda t: np.array([np.sqrt(8.0) * np.cos(t), np.sqrt(2.0) * np.sin(t)])
+      gamma_prime = lambda t: np.array([-np.sqrt(8.0) * np.sin(t), np.sqrt(2.0) * np.cos(t)])
+
+      valeurs = np.array([derivee_composee(grad_f, gamma, gamma_prime, t) for t in np.linspace(0, np.pi, 10)])
+      print("max |d/dt f(gamma(t))| =", float(np.max(np.abs(valeurs))))
+    test: |
+      assert np.allclose(valeurs, 0.0, atol=1e-12), "Le gradient doit être orthogonal à la tangente de la ligne de niveau"
+
+  - id: py-diff-grecques
+    langage: python
+    titre: Approximation Delta-Vega d'ordre 1 d'une option (finance)
+    consigne: |
+      Complète `pnl_ordre1(grad_v, dS, dsigma)` qui calcule l'approximation linéaire $\Delta \cdot \Delta S + \mathcal{V} \cdot \Delta \sigma$, puis compare-la à la variation exacte sur le modèle $V(S, \sigma)$ de l'exemple finance.
+    code: |
+      import numpy as np
+
+      def V(S, sigma):
+          dS = S - 100.0
+          ds = sigma - 0.20
+          return 10.0 + 0.55 * dS + 40.0 * ds + 0.01 * dS**2 + 5.0 * dS * ds
+
+      def pnl_ordre1(grad_v, dS, dsigma):
+          # À COMPLÉTER : renvoyer float(np.dot(grad_v, np.array([dS, dsigma])))
+          pass
+
+      grad_v = np.array([0.55, 40.0])
+      approx = pnl_ordre1(grad_v, 2.0, 0.01)
+      exact = V(102.0, 0.21) - V(100.0, 0.20)
+      erreur = exact - approx
+      print("P&L ordre 1 =", round(approx, 4), "exact =", round(exact, 4), "erreur =", round(erreur, 4))
+    solution: |
+      import numpy as np
+
+      def V(S, sigma):
+          dS = S - 100.0
+          ds = sigma - 0.20
+          return 10.0 + 0.55 * dS + 40.0 * ds + 0.01 * dS**2 + 5.0 * dS * ds
+
+      def pnl_ordre1(grad_v, dS, dsigma):
+          return float(np.dot(grad_v, np.array([dS, dsigma])))
+
+      grad_v = np.array([0.55, 40.0])
+      approx = pnl_ordre1(grad_v, 2.0, 0.01)
+      exact = V(102.0, 0.21) - V(100.0, 0.20)
+      erreur = exact - approx
+      print("P&L ordre 1 =", round(approx, 4), "exact =", round(exact, 4), "erreur =", round(erreur, 4))
+    test: |
+      assert abs(approx - 1.50) < 1e-12
+      assert abs(exact - 1.64) < 1e-12
+      assert abs(erreur - 0.14) < 1e-12

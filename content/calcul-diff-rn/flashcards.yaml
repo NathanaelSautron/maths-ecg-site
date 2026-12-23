@@ -1,0 +1,64 @@
+flashcards:
+  - id: fc-diff-ouvert
+    type: definition
+    recto: |
+      Quand dit-on qu'une partie $A \subset \R^n$ est **ouverte** ? **Fermée** ? **Bornée** ?
+    verso: |
+      - **Ouverte** : $\forall x \in A,\ \exists r > 0,\ B_o(x, r) \subset A$.
+      - **Fermée** : son complémentaire $\R^n \setminus A$ est ouvert.
+      - **Bornée** : $\exists M > 0,\ \forall x \in A,\ \|x\|_2 \leqslant M$.
+  - id: fc-diff-bornes
+    type: hypotheses
+    recto: |
+      Quelles sont les hypothèses du **théorème des bornes atteintes** dans $\R^n$ ?
+    verso: |
+      Si $K \subset \R^n$ est **fermé, borné et non vide**, et $f : K \to \R$ est **continue** sur $K$, alors $f$ est bornée et atteint son minimum global et son maximum global sur $K$.
+  - id: fc-diff-c1
+    type: definition
+    recto: |
+      Quand dit-on que $f : \Omega \to \R$ est de **classe $\mathcal{C}^1$** sur $\Omega$ ?
+    verso: |
+      $\Omega$ doit être un **ouvert** de $\R^n$, et toutes les dérivées partielles $\partial_1 f, \dots, \partial_n f$ doivent exister et être **continues** sur $\Omega$.
+  - id: fc-diff-dl1
+    type: formule
+    recto: |
+      Écrire le développement limité d'ordre 1 d'une fonction $f \in \mathcal{C}^1(\Omega, \R)$ au voisinage de $a \in \Omega$.
+    verso: |
+      $$f(a + h) = f(a) + \langle \nabla f(a), h \rangle + \|h\|_2\,\varepsilon(h), \qquad \lim_{h \to 0} \varepsilon(h) = 0.$$
+  - id: fc-diff-chaine
+    type: formule
+    recto: |
+      Si $f \in \mathcal{C}^1(\Omega, \R)$ et $\gamma : I \to \Omega$ est de classe $\mathcal{C}^1$, que vaut $(f \circ \gamma)'(t)$ ?
+    verso: |
+      $$(f \circ \gamma)'(t) = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle = \sum_{i=1}^n \partial_i f(\gamma(t))\,\gamma_i'(t).$$
+  - id: fc-diff-dir
+    type: formule
+    recto: |
+      Quelle est l'expression de la dérivée directionnelle $D_v f(a) = \left.\frac{\mathrm{d}}{\mathrm{d}t} f(a + tv)\right|_{t=0}$ pour $f \in \mathcal{C}^1(\Omega, \R)$ ?
+    verso: |
+      $$D_v f(a) = \langle \nabla f(a), v \rangle.$$
+  - id: fc-diff-pente
+    type: formule
+    recto: |
+      Si $\nabla f(a) \neq 0$, dans quelle direction unitaire $u$ ($\|u\|_2 = 1$) la dérivée directionnelle $D_u f(a)$ est-elle maximale ? Minimale ?
+    verso: |
+      - Maximale (plus forte croissance) pour $u = +\frac{\nabla f(a)}{\|\nabla f(a)\|_2}$, valeur $+\|\nabla f(a)\|_2$.
+      - Minimale (plus forte décroissance) pour $u = -\frac{\nabla f(a)}{\|\nabla f(a)\|_2}$, valeur $-\|\nabla f(a)\|_2$.
+  - id: fc-diff-niveau
+    type: methode
+    recto: |
+      Quel lien géométrique existe-t-il entre $\nabla f(a)$ et la ligne de niveau $\{x \mid f(x) = f(a)\}$ ?
+    verso: |
+      $\nabla f(a)$ est **orthogonal au vecteur tangent** à toute courbe $\mathcal{C}^1$ tracée sur la ligne de niveau passant par $a$. En dimension $2$, si $\nabla f(a) \neq 0$, la tangente a pour équation $\langle \nabla f(a), x - a \rangle = 0$.
+  - id: fc-diff-euler
+    type: formule
+    recto: |
+      Énoncer l'identité d'Euler pour une fonction $f \in \mathcal{C}^1((\R_+^*)^n, \R)$ positivement homogène de degré $k$ ($f(tx) = t^k f(x)$ pour tout $t > 0$).
+    verso: |
+      $$\forall x \in (\R_+^*)^n, \qquad \langle \nabla f(x), x \rangle = \sum_{i=1}^n x_i\,\partial_i f(x) = k f(x).$$
+  - id: fc-diff-piege-topo
+    type: hypotheses
+    recto: |
+      Une partie non ouverte de $\R^n$ est-elle nécessairement fermée ?
+    verso: |
+      **Non !** Une partie peut n'être ni ouverte ni fermée (par exemple $[0, 1[ \times [0, 1]$ dans $\R^2$). Inversement, $\emptyset$ et $\R^n$ sont à la fois ouverts et fermés.

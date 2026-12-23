@@ -1,0 +1,26 @@
+resume: |
+  Topologie de $\R^n$ (ouverts, fermés, bornés, bornes atteintes), dérivées partielles d'ordre 1, gradient, DL1, règle de la chaîne, dérivée directionnelle et lignes de niveau.
+sections:
+  - titre: Topologie de R^n et continuité
+    statut: admis
+    contenu: |
+      - **Ouvert** : $\forall x \in A,\ \exists r > 0,\ B_o(x, r) \subset A$. **Fermé** : complémentaire ouvert. **Borné** : $\exists M > 0,\ \forall x \in A,\ \|x\|_2 \leqslant M$.
+      - En pratique : inégalités strictes sur fonctions continues $\implies$ ouvert ; égalités / inégalités larges $\implies$ fermé. Attention : une partie peut n'être ni ouverte ni fermée.
+      - **Théorème des bornes atteintes** *(admis)* : toute fonction continue sur un **fermé borné non vide** $K \subset \R^n$ est bornée et atteint son min et son max globaux sur $K$.
+  - titre: Dérivées partielles, classe C^1 et DL1
+    statut: admis
+    contenu: |
+      - Sur un **ouvert** $\Omega$, $\nabla f(a) = (\partial_1 f(a), \dots, \partial_n f(a))^\top$. $f \in \mathcal{C}^1(\Omega)$ ssi toutes les $\partial_i f$ existent et sont continues sur $\Omega$ (alors $f$ est continue sur $\Omega$).
+      - **DL1** *(admis)* : $f(a + h) = f(a) + \langle \nabla f(a), h \rangle + \|h\|_2\,\varepsilon(h)$ avec $\varepsilon(h) \xrightarrow[h \to 0]{} 0$.
+  - titre: Règle de la chaîne et dérivée directionnelle
+    statut: demontre
+    contenu: |
+      - **Règle de la chaîne** : si $f \in \mathcal{C}^1(\Omega)$ et $\gamma \in \mathcal{C}^1(I, \Omega)$, alors $(f \circ \gamma)'(t) = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle$.
+      - **Dérivée directionnelle** : $D_v f(a) = \langle \nabla f(a), v \rangle$.
+      - **Plus forte pente** (Cauchy-Schwarz) : pour $\|u\|_2 = 1$, $-\|\nabla f(a)\|_2 \leqslant D_u f(a) \leqslant \|\nabla f(a)\|_2$ ; si $\nabla f(a) \neq 0$, maximum atteint en $+\frac{\nabla f(a)}{\|\nabla f(a)\|_2}$ et minimum en $-\frac{\nabla f(a)}{\|\nabla f(a)\|_2}$.
+      - **Lignes de niveau** : $\nabla f(a)$ est orthogonal au vecteur tangent à toute courbe $\mathcal{C}^1$ tracée sur $\{x \mid f(x) = f(a)\}$.
+  - titre: Identité d'Euler et application finance
+    statut: demontre
+    contenu: |
+      - **Identité d'Euler** : $f \in \mathcal{C}^1((\R_+^*)^n, \R)$ est homogène de degré $k$ ($f(tx) = t^k f(x)$) $\iff \langle \nabla f(x), x \rangle = k f(x)$.
+      - **Finance** *(simplifié)* : le gradient du prix d'une option rassemble ses grecques d'ordre 1 ($\Delta = \partial_S V$, $\mathcal{V} = \partial_\sigma V$), et le DL1 donne l'approximation linéaire du P&L : $\widehat{\Delta V}_1 = \Delta\,\Delta S + \mathcal{V}\,\Delta \sigma$.

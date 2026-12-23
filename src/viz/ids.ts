@@ -15,5 +15,6 @@ export const VIZ_IDS = [
   'cauchy-schwarz',
   'projection-orthogonale',
   'theoreme-spectral',
+  'gradient-niveau',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

@@ -1,0 +1,16 @@
+pont:
+  titre: "Gradient et dérivées partielles en finance : grecques, couverture Delta-Vega et descente de gradient"
+  sections:
+    - titre: Les grecques d'ordre 1 (Delta, Vega, Rho, Thêta)
+      horsProgramme: true
+      contenu: |
+        Le prix $V(S, \sigma, r, t)$ d'un produit dérivé dépend de plusieurs facteurs de marché. Les **grecques d'ordre 1** ne sont rien d'autre que les coordonnées du vecteur gradient $\nabla V$ : $\Delta = \partial_S V$ (sensibilité au spot), $\mathcal{V} = \partial_\sigma V$ (volatilité), $\rho = \partial_r V$ (taux) et $\Theta = \partial_t V$ (écoulement du temps).
+        Un portefeuille **Delta-neutre et Vega-neutre** annule les composantes correspondantes du gradient : au premier ordre, sa valeur est immunisée contre de petits chocs de spot et de volatilité.
+    - titre: Descente de gradient en calibration de modèles et gestion de portefeuille
+      horsProgramme: true
+      contenu: |
+        Parce que $-\nabla f(x)$ est la direction de plus forte décroissance, l'algorithme de **descente de gradient** $x_{k+1} = x_k - \eta_k \nabla f(x_k)$ (Module 9.8) permet de minimiser numériquement une erreur de calibration (ex. ajuster les paramètres d'un modèle de volatilité stochastique sur les prix de marché) ou une fonction de perte en apprentissage statistique.
+    - titre: Courbes d'indifférence et taux marginal de substitution
+      horsProgramme: true
+      contenu: |
+        En microéconomie et en théorie du choix de portefeuille, les courbes d'indifférence sont les **lignes de niveau** d'une fonction d'utilité $U(x_1, x_2) = c$. Leur pente en un point vaut $-\frac{\partial_1 U}{\partial_2 U}$ (opposé du taux marginal de substitution), ce qui découle directement de l'orthogonalité du gradient $\nabla U$ à la tangente.

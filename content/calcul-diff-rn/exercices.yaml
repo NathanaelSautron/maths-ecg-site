@@ -1,0 +1,161 @@
+exercices:
+  - id: ex-diff-topo-grad
+    palier: 1
+    minutes: 10
+    titre: Topologie dans R² et calcul de gradients
+    enonce: |
+      1. Pour chacune des parties suivantes de $\R^2$, dire si elle est ouverte, fermée et/ou bornée (en justifiant brièvement) :
+         - $A = \{(x, y) \in \R^2 \mid x > 0 \text{ et } y > 0\}$ ;
+         - $B = \{(x, y) \in \R^2 \mid 1 \leqslant x^2 + y^2 \leqslant 4\}$ ;
+         - $C = \{(x, y) \in \R^2 \mid x \geqslant 0 \text{ et } y \geqslant 0 \text{ et } x + y = 1\}$.
+      2. Calculer le gradient des fonctions suivantes sur leur ouvert de définition :
+         - $f(x, y) = x^2 y + e^{xy}$ sur $\R^2$ ;
+         - $g(x, y) = \ln(x^2 + y^2)$ sur $\Omega = \R^2 \setminus \{(0, 0)\}$.
+    indices:
+      - "Pour $C$, remarque que $x \\geqslant 0$, $y \\geqslant 0$ et $x + y = 1$ imposent $0 \\leqslant x \\leqslant 1$ et $0 \\leqslant y \\leqslant 1$ (c'est un simplexe budgétaire !)."
+      - "Pour $f$, traite $y$ comme une constante pour $\\partial_1 f$, puis $x$ comme une constante pour $\\partial_2 f$."
+      - "Pour $g$, utilise $(\\ln u)' = u' / u$."
+    correction: |
+      1. **Topologie** :
+         - $A = ]0, +\infty[ \times ]0, +\infty[$ : produit de deux ouverts, donc **ouvert** ; non fermé (le point $(0, 1)$ est limite de $(1/n, 1) \in A$ mais $(0, 1) \notin A$) ; **non borné** (ex. $(n, 1) \in A$ de norme $\to +\infty$).
+         - $B$ : défini par des inégalités larges sur la fonction continue $(x, y) \mapsto x^2 + y^2$, donc **fermé** ; **borné** car $\|(x, y)\|_2 \leqslant 2$ sur $B$ ; non ouvert (ex. $(1, 0) \in B$, aucune boule ouverte autour de $(1, 0)$ n'est incluse dans $B$).
+         - $C$ : défini par des inégalités larges et une égalité sur des fonctions continues, donc **fermé** ; de plus $x \in [0, 1]$ et $y \in [0, 1]$ donc $\|(x, y)\|_2 \leqslant 1$, il est **borné** (c'est le segment reliant $(1, 0)$ à $(0, 1)$, non ouvert dans $\R^2$). Toute fonction continue y atteint son minimum et son maximum (ex. allocation de portefeuille long-only !).
+
+      2. **Gradients** :
+         - $f$ est de classe $\mathcal{C}^1$ sur $\R^2$ :
+           $$\nabla f(x, y) = \begin{pmatrix} 2xy + y e^{xy} \\ x^2 + x e^{xy} \end{pmatrix}.$$
+         - $\Omega = \R^2 \setminus \{(0, 0)\}$ est ouvert (complémentaire du fermé $\{(0, 0)\}$), $x^2 + y^2 > 0$ sur $\Omega$, donc $g \in \mathcal{C}^1(\Omega)$ :
+           $$\nabla g(x, y) = \begin{pmatrix} \frac{2x}{x^2 + y^2} \\ \frac{2y}{x^2 + y^2} \end{pmatrix} = \frac{2}{x^2 + y^2}\begin{pmatrix} x \\ y \end{pmatrix}.$$
+    bareme:
+      - critere: "Qualification exacte et justifiée de $A$, $B$ et $C$ (ouvert/fermé/borné)"
+        points: 5
+      - critere: "Calcul exact de $\\nabla f(x, y)$ et $\\nabla g(x, y)$"
+        points: 5
+
+  - id: ex-diff-dl1-polaires
+    palier: 2
+    minutes: 15
+    titre: DL1, plan tangent et changement de variables en polaires
+    enonce: |
+      1. Soit $f(x, y) = \sqrt{1 + x^2 + 2y^2}$ sur $\R^2$. Écrire le développement limité d'ordre 1 de $f$ au voisinage de $a = (1, 1)$ et en déduire une valeur approchée de $f(1{,}02,\ 0{,}99)$.
+      2. Soit $F \in \mathcal{C}^1(\R^2, \R)$. On pose, pour $(r, \theta) \in \R^2$, $G(r, \theta) = F(r \cos\theta, r \sin\theta)$.
+         - Exprimer $\partial_r G(r, \theta)$ et $\partial_\theta G(r, \theta)$ en fonction de $\partial_1 F$ et $\partial_2 F$ (évaluées en $(r\cos\theta, r\sin\theta)$).
+         - Montrer que pour tout $r > 0$ et tout $\theta \in \R$ :
+           $$\big(\partial_r G(r, \theta)\big)^2 + \frac{1}{r^2}\big(\partial_\theta G(r, \theta)\big)^2 = \big\|\nabla F(r\cos\theta, r\sin\theta)\big\|_2^2.$$
+    indices:
+      - "Pour $f$, $f(1, 1) = \\sqrt{4} = 2$ et $(\\sqrt{u})' = u' / (2\\sqrt{u})$."
+      - "Applique la règle de la chaîne avec $x(r, \\theta) = r\\cos\\theta$ et $y(r, \\theta) = r\\sin\\theta$."
+      - "Développe les carrés et utilise $\\cos^2\\theta + \\sin^2\\theta = 1$ : les doubles produits s'annulent !"
+    correction: |
+      1. **DL1 en $a = (1, 1)$** :
+         $1 + x^2 + 2y^2 \geqslant 1 > 0$ sur $\R^2$, donc $f \in \mathcal{C}^1(\R^2)$ et :
+         $$\partial_1 f(x, y) = \frac{x}{\sqrt{1 + x^2 + 2y^2}}, \qquad \partial_2 f(x, y) = \frac{2y}{\sqrt{1 + x^2 + 2y^2}}.$$
+         En $a = (1, 1)$ : $f(1, 1) = \sqrt{4} = 2$, $\partial_1 f(1, 1) = \frac{1}{2}$ et $\partial_2 f(1, 1) = 1$.
+         Le DL1 s'écrit donc, pour $h = (h_1, h_2) \to (0, 0)$ :
+         $$f(1 + h_1, 1 + h_2) = 2 + \frac{1}{2} h_1 + h_2 + \|h\|_2\,\varepsilon(h).$$
+         Pour $h = (0{,}02,\ -0{,}01)$ : $f(1{,}02,\ 0{,}99) \approx 2 + \frac{1}{2}(0{,}02) - 0{,}01 = 2{,}00$ *(valeur exacte $\sqrt{4{,}0006} \approx 2{,}00015$)*.
+
+      2. **Coordonnées polaires** :
+         Par la règle de la chaîne (en notant $p_1 = \partial_1 F(r\cos\theta, r\sin\theta)$ et $p_2 = \partial_2 F(r\cos\theta, r\sin\theta)$) :
+         $$\partial_r G(r, \theta) = \cos\theta\, p_1 + \sin\theta\, p_2, \qquad \partial_\theta G(r, \theta) = -r \sin\theta\, p_1 + r \cos\theta\, p_2.$$
+         Pour $r > 0$, on divise la seconde égalité par $r$ et on somme les carrés :
+         $$\begin{aligned}
+         (\partial_r G)^2 + \frac{1}{r^2}(\partial_\theta G)^2 &= (\cos\theta\, p_1 + \sin\theta\, p_2)^2 + (-\sin\theta\, p_1 + \cos\theta\, p_2)^2 \\
+         &= (\cos^2\theta + \sin^2\theta) p_1^2 + (\sin^2\theta + \cos^2\theta) p_2^2 + (2\cos\theta\sin\theta - 2\sin\theta\cos\theta) p_1 p_2 \\
+         &= p_1^2 + p_2^2 = \|\nabla F(r\cos\theta, r\sin\theta)\|_2^2.
+         \end{aligned}$$
+         *(Interprétation euclidienne : $(e_r, e_\theta) = ((\cos\theta, \sin\theta), (-\sin\theta, \cos\theta))$ est une BON de $\R^2$, donc la somme des carrés des coordonnées de $\nabla F$ dans cette BON vaut $\|\nabla F\|_2^2$ !)*
+    bareme:
+      - critere: "Calcul exact de $f(1,1) = 2$, $\\nabla f(1,1) = (1/2, 1)^\\top$, DL1 et approximation $2{,}00$"
+        points: 4
+      - critere: "Expression exacte de $\\partial_r G$ et $\\partial_\\theta G$ par la règle de la chaîne"
+        points: 3
+      - critere: "Démonstration propre de l'identité de la norme du gradient"
+        points: 3
+
+  - id: ex-diff-pente-niveau
+    palier: 3
+    minutes: 15
+    titre: Dérivée directionnelle, plus forte pente et tangente à une ligne de niveau
+    enonce: |
+      On considère la fonction $f(x, y) = x^2 + 4y^2$ sur $\R^2$ et le point $a = (2, 1)$.
+      1. Calculer $f(a)$ et $\nabla f(a)$.
+      2. Calculer la dérivée directionnelle $D_u f(a)$ dans la direction unitaire $u = \frac{1}{5}(3, -4)^\top$. La fonction croît-elle ou décroît-elle localement dans cette direction ?
+      3. Quelle est la direction unitaire $u^*$ de plus forte **décroissance** de $f$ en $a$, et quelle est la pente correspondante ?
+      4. Déterminer une équation cartésienne de la tangente à la ligne de niveau $\mathcal{C} = \{(x, y) \in \R^2 \mid f(x, y) = 8\}$ au point $a = (2, 1)$.
+    indices:
+      - "Utilise $D_u f(a) = \\langle \\nabla f(a), u \\rangle$."
+      - "La plus forte **décroissance** correspond au vecteur unitaire opposé au gradient : $u^* = -\\nabla f(a) / \\|\\nabla f(a)\\|_2$."
+      - "La tangente à la ligne de niveau en $a$ est orthogonale à $\\nabla f(a)$ : $\\langle \\nabla f(a), (x - 2, y - 1) \\rangle = 0$."
+    correction: |
+      1. **Valeur et gradient** :
+         $f(2, 1) = 4 + 4 = 8$, et $\nabla f(x, y) = (2x, 8y)^\top$, donc $\nabla f(2, 1) = (4, 8)^\top$.
+
+      2. **Dérivée directionnelle** :
+         $$D_u f(a) = \langle (4, 8),\ \tfrac{1}{5}(3, -4) \rangle = \frac{12 - 32}{5} = \frac{-20}{5} = -4 < 0.$$
+         La dérivée directionnelle étant strictement négative, $f$ **décroît** localement dans la direction $u$.
+
+      3. **Plus forte décroissance** :
+         $\|\nabla f(2, 1)\|_2 = \sqrt{16 + 64} = \sqrt{80} = 4\sqrt{5}$.
+         La direction unitaire de plus forte décroissance est :
+         $$u^* = -\frac{\nabla f(2, 1)}{\|\nabla f(2, 1)\|_2} = -\frac{1}{\sqrt{5}}\begin{pmatrix} 1 \\ 2 \end{pmatrix},$$
+         et la dérivée directionnelle minimale vaut $D_{u^*} f(a) = -\|\nabla f(2, 1)\|_2 = -4\sqrt{5} \approx -8{,}944$.
+
+      4. **Tangente à la ligne de niveau $x^2 + 4y^2 = 8$ en $(2, 1)$** :
+         Elle est orthogonale à $\nabla f(2, 1) = (4, 8)^\top$ :
+         $$4(x - 2) + 8(y - 1) = 0 \iff x + 2y = 4.$$
+    bareme:
+      - critere: "Calcul exact de $f(2,1) = 8$ et $\\nabla f(2,1) = (4, 8)^\\top$"
+        points: 2
+      - critere: "Dérivée directionnelle $D_u f(a) = -4$ et interprétation (décroissance)"
+        points: 3
+      - critere: "Direction de plus forte décroissance $u^* = -\\frac{1}{\\sqrt{5}}(1, 2)^\\top$ et pente $-4\\sqrt{5}$"
+        points: 3
+      - critere: "Équation de la tangente $x + 2y = 4$"
+        points: 2
+
+  - id: ex-diff-euler-concours
+    palier: 4
+    minutes: 25
+    titre: Identité d'Euler pour les fonctions homogènes (concours & finance)
+    enonce: |
+      On dit qu'une fonction $f : \Omega \to \R$ définie sur l'ouvert $\Omega = (\R_+^*)^n$ est **positivement homogène de degré $k \in \R$** si :
+      $$\forall t > 0, \quad \forall x \in \Omega, \qquad f(t x) = t^k f(x).$$
+      1. **Identité d'Euler** : on suppose $f \in \mathcal{C}^1(\Omega, \R)$ homogène de degré $k$. En dérivant par rapport à $t > 0$ la fonction $\varphi(t) = f(t x)$ grâce à la règle de la chaîne, démontrer que :
+         $$\forall x \in \Omega, \qquad \langle \nabla f(x), x \rangle = \sum_{i=1}^n x_i\,\partial_i f(x) = k f(x).$$
+      2. **Réciproque** : on suppose inversement que $f \in \mathcal{C}^1(\Omega, \R)$ vérifie $\langle \nabla f(x), x \rangle = k f(x)$ pour tout $x \in \Omega$. Fixons $x \in \Omega$ et posons $\psi(t) = t^{-k} f(t x)$ pour $t > 0$. Calculer $\psi'(t)$ et en déduire que $f$ est homogène de degré $k$.
+      3. **Application finance & économie** :
+         - Vérifier directement l'identité d'Euler sur la fonction de production Cobb-Douglas $Y(K, L) = K^\alpha L^{1 - \alpha}$ ($\alpha \in ]0, 1[$, degré $k = 1$).
+         - Dans le modèle de Black-Scholes, le prix d'un call $C(S, K)$ (à maturité, taux et volatilité fixés) est homogène de degré $1$ en $(S, K)$ (changer l'unité monétaire multiplie $S$, $K$ et $C$ par $t$). Quelle relation exacte relie alors $C$, le Delta $\partial_S C$ et la sensibilité au strike $\partial_K C$ ?
+    indices:
+      - "Pour la question 1, calcule $\\varphi'(t)$ de deux manières (règle de la chaîne sur $f(tx)$ et dérivée de $t^k f(x)$), puis évalue en $t = 1$."
+      - "Pour la question 2, $\\psi'(t) = -k t^{-k-1} f(tx) + t^{-k} \\langle \\nabla f(tx), x \\rangle = t^{-k-1}\\big(\\langle \\nabla f(tx), tx \\rangle - k f(tx)\\big)$."
+      - "Pour le call homogène de degré $1$ : $S\\,\\partial_S C + K\\,\\partial_K C = C$."
+    correction: |
+      1. **Sens direct (identité d'Euler)** :
+         Fixons $x \in \Omega$ et posons $\varphi(t) = f(t x)$ pour $t > 0$. Par la règle de la chaîne appliquée à $\gamma(t) = t x$ ($\gamma'(t) = x$) :
+         $$\varphi'(t) = \langle \nabla f(t x), x \rangle.$$
+         D'autre part, $\varphi(t) = t^k f(x)$, donc $\varphi'(t) = k t^{k - 1} f(x)$.
+         En évaluant l'égalité $\langle \nabla f(t x), x \rangle = k t^{k - 1} f(x)$ en $t = 1$, on obtient exactement :
+         $$\langle \nabla f(x), x \rangle = k f(x).$$
+
+      2. **Réciproque** :
+         Pour $x \in \Omega$ fixé et $t > 0$, $\psi(t) = t^{-k} f(t x)$ est dérivable sur $]0, +\infty[$ et :
+         $$\psi'(t) = -k t^{-k - 1} f(t x) + t^{-k} \langle \nabla f(t x), x \rangle = t^{-k - 1}\Big(\langle \nabla f(t x), t x \rangle - k f(t x)\Big) = 0$$
+         d'après l'hypothèse appliquée au point $t x \in \Omega$.
+         L'intervalle $]0, +\infty[$ étant connexe, $\psi$ est constante : $\forall t > 0,\ \psi(t) = \psi(1) = f(x)$, c'est-à-dire $f(t x) = t^k f(x)$.
+
+      3. **Applications** :
+         - **Cobb-Douglas** : $\partial_K Y = \alpha K^{\alpha - 1} L^{1 - \alpha}$ et $\partial_L Y = (1 - \alpha) K^\alpha L^{-\alpha}$, d'où :
+           $$K\,\partial_K Y + L\,\partial_L Y = \alpha K^\alpha L^{1 - \alpha} + (1 - \alpha) K^\alpha L^{1 - \alpha} = Y(K, L)$$
+           *(en économie : à rendements d'échelle constants, la rémunération des facteurs à leur productivité marginale épuise exactement la production).*
+         - **Call Black-Scholes** : l'homogénéité de degré $1$ en $(S, K)$ donne :
+           $$C(S, K) = S\,\partial_S C(S, K) + K\,\partial_K C(S, K),$$
+           qui correspond à la décomposition exacte du call en position sur le sous-jacent ($S\,\Delta$) et position cash actualisée ($K\,\partial_K C < 0$).
+    bareme:
+      - critere: "Preuve rigoureuse du sens direct (règle de la chaîne + évaluation en $t = 1$)"
+        points: 3
+      - critere: "Preuve complète de la réciproque via $\\psi(t) = t^{-k} f(tx)$ et constance sur $]0, +\\infty[$"
+        points: 4
+      - critere: "Vérification Cobb-Douglas et relation exacte $C = S\\,\\partial_S C + K\\,\\partial_K C$"
+        points: 3

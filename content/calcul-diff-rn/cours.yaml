@@ -1,0 +1,130 @@
+etapes:
+  - id: topologie-rn
+    titre: Topologie de R^n (ouverts, fermés, bornés) et continuité
+    intuition: |
+      Sur $\R$, on sait distinguer un intervalle ouvert $]a, b[$ (où l'on peut toujours bouger un peu dans chaque direction pour dériver) d'un segment fermé borné $[a, b]$ (où toute fonction continue atteint son minimum et son maximum). La topologie de $\R^n$ généralise exactement ces deux notions à $n$ variables grâce à la norme euclidienne $\|x - a\|_2$.
+    exemple: |
+      - Dans $\R^2$, le disque ouvert $B_o(0, 1) = \{x^2 + y^2 < 1\}$ et $]0, +\infty[^2$ sont **ouverts**.
+      - Le disque fermé $B_f(0, 1) = \{x^2 + y^2 \leqslant 1\}$ et le carré $[0, 1]^2$ sont **fermés et bornés**.
+      - La droite $\{x + y = 1\}$ est **fermée** mais **non bornée**.
+    enonce: |
+      On munit $\R^n$ de sa norme euclidienne $\|\cdot\|_2$. Pour $a \in \R^n$ et $r > 0$, la **boule ouverte** est $B_o(a, r) = \{x \in \R^n \mid \|x - a\|_2 < r\}$ et la **boule fermée** est $B_f(a, r) = \{x \in \R^n \mid \|x - a\|_2 \leqslant r\}$.
+      - **Ouvert** : $A \subset \R^n$ est **ouvert** si $\forall x \in A,\ \exists r > 0,\ B_o(x, r) \subset A$. ($\emptyset$, $\R^n$, toute réunion d'ouverts, toute intersection finie d'ouverts et tout produit fini d'ouverts sont ouverts.)
+      - **Fermé** : $A \subset \R^n$ est **fermé** si son complémentaire $\R^n \setminus A$ est ouvert. (En pratique : un ensemble défini par des inégalités **strictes** sur des fonctions continues sur $\R^n$ est ouvert ; défini par des égalités ou inégalités **larges** sur des fonctions continues sur $\R^n$, il est fermé.)
+      - **Borné** : $A \subset \R^n$ est **borné** s'il existe $M > 0$ tel que $\forall x \in A,\ \|x\|_2 \leqslant M$ (équivalent à : chaque coordonnée $|x_i|$ est bornée sur $A$).
+      - **Continuité** : $f : \Omega \to \R$ est continue en $a \in \Omega$ si $\forall \varepsilon > 0,\ \exists \eta > 0,\ \forall x \in \Omega,\ \|x - a\|_2 \leqslant \eta \implies |f(x) - f(a)| \leqslant \varepsilon$. Les polynômes, sommes, produits, quotients (dénominateur non nul) et composées de fonctions continues sont continus.
+      - **Théorème des bornes atteintes** *(admis)* : toute fonction continue sur une partie **fermée et bornée** (non vide) $K \subset \R^n$ est bornée et atteint son minimum global et son maximum global sur $K$.
+    piege: |
+      Une partie de $\R^n$ peut n'être **ni ouverte ni fermée** (ex. $[0, 1[ \times [0, 1]$), ou être **à la fois ouverte et fermée** ($\emptyset$ et $\R^n$). Ne jamais déduire « non ouvert $\implies$ fermé » ! Et pour appliquer le théorème des bornes atteintes, il faut vérifier les **trois** hypothèses : continuité de $f$, ensemble **fermé** et ensemble **borné** (non vide).
+    question:
+      id: q-diff-topo
+      type: qcm
+      enonce: |
+        Parmi les parties suivantes de $\R^2$, lesquelles sont **fermées et bornées** ? (plusieurs réponses)
+      choix:
+        - "$A = \\{(x, y) \\in \\R^2 \\mid x^2 + y^2 \\leqslant 4\\}$"
+        - "$B = \\{(x, y) \\in \\R^2 \\mid x^2 + y^2 < 4\\}$"
+        - "$C = \\{(x, y) \\in \\R^2 \\mid x + y = 1\\}$"
+        - "$D = [0, 1] \\times [-2, 3]$"
+      reponses: [0, 3]
+      explication: |
+        $A$ (boule fermée) et $D$ (produit de segments) sont fermés et bornés. $B$ est borné mais ouvert (non fermé). $C$ est fermé mais non borné ($(t, 1 - t) \in C$ pour tout $t \in \R$).
+
+  - id: derivees-partielles
+    titre: Dérivées partielles d'ordre 1, classe C^1 et vecteur gradient
+    intuition: |
+      Une fonction de plusieurs variables comme le prix d'une option $V(S, \sigma, T, r)$ dépend de nombreux paramètres. La **dérivée partielle** $\partial_i f(a)$ mesure la sensibilité de $f$ lorsqu'on ne fait bouger que la $i$-ème variable en figeant toutes les autres. Le **gradient** $\nabla f(a)$ rassemble toutes ces sensibilités en un seul vecteur.
+    exemple: |
+      Pour $f(x, y) = x^2 y + e^{xy}$ (de classe $\mathcal{C}^1$ sur $\R^2$), en fixant $y$ on dérive par rapport à $x$ : $\partial_1 f(x, y) = 2xy + y e^{xy}$ ; en fixant $x$ on dérive par rapport à $y$ : $\partial_2 f(x, y) = x^2 + x e^{xy}$. En $(1, 0)$, $\nabla f(1, 0) = (0,\, 2)^\top$.
+    enonce: |
+      Soit $\Omega$ un **ouvert** de $\R^n$, $f : \Omega \to \R$ et $a = (a_1, \dots, a_n) \in \Omega$.
+      - **Dérivée partielle** : si $t \mapsto f(a_1, \dots, a_{i-1}, t, a_{i+1}, \dots, a_n)$ est dérivable en $a_i$, sa dérivée est notée $\partial_i f(a)$ (ou $\frac{\partial f}{\partial x_i}(a)$).
+      - **Gradient** : lorsque toutes les dérivées partielles existent en $a$, le **gradient** de $f$ en $a$ est le vecteur de $\R^n$ :
+        $$\nabla f(a) = \begin{pmatrix} \partial_1 f(a) \\ \vdots \\ \partial_n f(a) \end{pmatrix}.$$
+      - **Classe $\mathcal{C}^1$** : $f$ est dite de **classe $\mathcal{C}^1$ sur l'ouvert $\Omega$** si toutes ses dérivées partielles $\partial_1 f, \dots, \partial_n f$ existent et sont **continues** sur $\Omega$.
+      - **Opérations** *(admises)* : sommes, produits, quotients (dénominateur non nul), fonctions polynomiales et composées de fonctions $\mathcal{C}^1$ sont de classe $\mathcal{C}^1$. Toute fonction $\mathcal{C}^1$ sur $\Omega$ est continue sur $\Omega$.
+    piege: |
+      On ne parle de dérivées partielles et de classe $\mathcal{C}^1$ que sur un **ouvert** $\Omega$ (pour pouvoir faire varier chaque coordonnée $a_i + t$ dans un petit voisinage autour de $a$). De plus, l'existence des dérivées partielles en un point $a$ **ne suffit pas** à garantir la continuité en $a$ : c'est la continuité des dérivées partielles (classe $\mathcal{C}^1$) qui assure continuité et DL1.
+    question:
+      id: q-diff-grad
+      type: numerique
+      enonce: |
+        Soit $f(x, y) = x^3 y - 2 y^2$. Que vaut la dérivée partielle $\partial_2 f(2, 1)$ ?
+      reponse: 4
+      tolerance: 0
+      explication: |
+        $\partial_2 f(x, y) = x^3 - 4y$, donc en $(2, 1)$ on obtient $2^3 - 4(1) = 8 - 4 = 4$.
+
+  - id: dl1-chaine
+    titre: Développement limité d'ordre 1 et règle de la chaîne
+    intuition: |
+      Près d'un point $a$, une fonction $\mathcal{C}^1$ ressemble à un plan (une fonction affine) : $f(a + h) \approx f(a) + \langle \nabla f(a), h \rangle$. C'est cette approximation linéaire qui justifie à la fois l'approximation Delta-Vega d'un portefeuille et la **règle de la chaîne** pour dériver une fonction composée.
+    exemple: |
+      Si $f(x, y) = x^2 + y^2$ et $\gamma(t) = (t, t^2)$, alors $\nabla f(x, y) = (2x, 2y)^\top$, $\gamma'(t) = (1, 2t)^\top$, et la règle de la chaîne donne :
+      $$\frac{\mathrm{d}}{\mathrm{d}t}\big[f(\gamma(t))\big] = \langle (2t, 2t^2), (1, 2t) \rangle = 2t + 4t^3,$$
+      ce qui coïncide bien avec $(t^2 + t^4)' = 2t + 4t^3$.
+    enonce: |
+      - **Développement limité d'ordre 1 (DL1)** *(admis)* : si $f : \Omega \to \R$ est de classe $\mathcal{C}^1$ sur un ouvert $\Omega$ et $a \in \Omega$, il existe une fonction $\varepsilon$ définie au voisinage de $0$, continue en $0$ avec $\varepsilon(0) = 0$, telle que :
+        $$f(a + h) = f(a) + \langle \nabla f(a), h \rangle + \|h\|_2\,\varepsilon(h).$$
+        Ce développement est unique. La partie affine $h \mapsto f(a) + \langle \nabla f(a), h \rangle$ définit l'hyperplan tangent (plan tangent en dimension $2$).
+      - **Règle de la chaîne le long d'une courbe** *(démontré à partir du DL1)* : si $f \in \mathcal{C}^1(\Omega, \R)$ et $\gamma : I \to \Omega$ a ses composantes $\gamma_1, \dots, \gamma_n$ de classe $\mathcal{C}^1$ sur l'intervalle $I$, alors $g = f \circ \gamma$ est de classe $\mathcal{C}^1$ sur $I$ et :
+        $$\forall t \in I, \qquad g'(t) = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle = \sum_{i=1}^n \partial_i f(\gamma(t))\,\gamma_i'(t).$$
+        *(Preuve : en posant $h = \gamma(t + \delta) - \gamma(t) = \delta \gamma'(t) + o(\delta)$, le DL1 de $f$ en $\gamma(t)$ donne $\frac{g(t+\delta) - g(t)}{\delta} = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle + o(1)$.)*
+      - **Changement de variables** : en posant $\Phi(u, v) = (x(u, v), y(u, v))$ et $h(u, v) = f(\Phi(u, v))$ avec $f, x, y$ de classe $\mathcal{C}^1$, on a :
+        $$\partial_u h = (\partial_1 f \circ \Phi)\,\partial_u x + (\partial_2 f \circ \Phi)\,\partial_u y, \qquad \partial_v h = (\partial_1 f \circ \Phi)\,\partial_v x + (\partial_2 f \circ \Phi)\,\partial_v y.$$
+    piege: |
+      Ne pas oublier les **termes croisés** dans la règle de la chaîne ! Si $g(t) = f(t, t^2)$, la dérivée n'est pas $\partial_1 f(t, t^2)$ mais $\partial_1 f(t, t^2) \cdot 1 + \partial_2 f(t, t^2) \cdot 2t$. Attention aussi à bien évaluer $\partial_i f$ **au point $\gamma(t)$** !
+    question:
+      id: q-diff-chaine
+      type: numerique
+      enonce: |
+        Soit $f \in \mathcal{C}^1(\R^2, \R)$ telle que $\nabla f(1, 2) = (3, -1)^\top$, et $\gamma(t) = (t, 2t^2)$. Que vaut $(f \circ \gamma)'(1)$ ?
+      reponse: -1
+      tolerance: 0
+      explication: |
+        $\gamma(1) = (1, 2)$ et $\gamma'(t) = (1, 4t) \implies \gamma'(1) = (1, 4)$. Par la règle de la chaîne : $(f \circ \gamma)'(1) = \langle (3, -1), (1, 4) \rangle = 3 \times 1 + (-1) \times 4 = -1$.
+
+  - id: gradient-niveau
+    titre: Dérivée directionnelle, plus forte pente et lignes de niveau
+    intuition: |
+      Sur une carte topographique, les courbes d'altitude constante sont les **lignes de niveau** $f(x, y) = c$. Pour monter le plus vite possible depuis un point $a$, il faut marcher **perpendiculairement** à la ligne de niveau, dans la direction exacte du gradient $\nabla f(a)$. Pour descendre le plus vite (descente de gradient en optimisation !), on marche dans la direction $-\nabla f(a)$.
+    exemple: |
+      Pour $f(x, y) = x^2 + 4y^2$ au point $a = (2, 1)$, $\nabla f(2, 1) = (4, 8)^\top$. La direction unitaire de plus forte croissance est $u^* = \frac{1}{\sqrt{5}}(1, 2)^\top$, avec une pente maximale $\|\nabla f(2, 1)\|_2 = 4\sqrt{5}$. La tangente à l'ellipse $x^2 + 4y^2 = 8$ en $(2, 1)$ est dirigée par $(-2, 1)^\top$, orthogonal à $\nabla f(2, 1)$.
+    enonce: |
+      Soit $f \in \mathcal{C}^1(\Omega, \R)$ et $a \in \Omega$.
+      - **Dérivée directionnelle** *(démontré par la règle de la chaîne)* : pour tout vecteur $v \in \R^n$, la fonction $\varphi(t) = f(a + t v)$ est dérivable en $0$ et :
+        $$D_v f(a) = \varphi'(0) = \langle \nabla f(a), v \rangle.$$
+      - **Direction de plus forte pente** *(démontré par Cauchy-Schwarz)* : pour tout vecteur **unitaire** $u$ ($\|u\|_2 = 1$),
+        $$-\|\nabla f(a)\|_2 \leqslant D_u f(a) = \langle \nabla f(a), u \rangle \leqslant \|\nabla f(a)\|_2.$$
+        Si $\nabla f(a) \neq 0$, le maximum $\|\nabla f(a)\|_2$ est atteint uniquement pour $u = \frac{\nabla f(a)}{\|\nabla f(a)\|_2}$ (plus forte croissance) et le minimum $-\|\nabla f(a)\|_2$ pour $u = -\frac{\nabla f(a)}{\|\nabla f(a)\|_2}$ (plus forte décroissance).
+      - **Orthogonalité aux lignes de niveau** *(démontré)* : si $\gamma : I \to \Omega$ est une courbe $\mathcal{C}^1$ tracée sur la ligne de niveau $\{x \mid f(x) = c\}$ avec $\gamma(0) = a$, alors $f(\gamma(t)) = c$ est constante, donc sa dérivée en $0$ est nulle :
+        $$\langle \nabla f(a), \gamma'(0) \rangle = 0.$$
+        Le gradient $\nabla f(a)$ est donc **orthogonal au vecteur tangent** $\gamma'(0)$ à la ligne de niveau en $a$.
+    piege: |
+      Pour parler de « taux d'accroissement dans la direction $v$ » et appliquer l'encadrement par $\|\nabla f(a)\|_2$, il faut impérativement **normaliser** la direction ($u = v / \|v\|_2$) ! Sinon $\langle \nabla f(a), v \rangle$ grandit proportionnellement à $\|v\|_2$.
+    question:
+      id: q-diff-pente
+      type: numerique
+      enonce: |
+        En un point $a \in \R^2$, on sait que $\nabla f(a) = (3, -4)^\top$. Quelle est la valeur maximale de la dérivée directionnelle $D_u f(a)$ parmi tous les vecteurs unitaires $u \in \R^2$ ($\|u\|_2 = 1$) ?
+      reponse: 5
+      tolerance: 0
+      explication: |
+        Par Cauchy-Schwarz, $\max_{\|u\|_2 = 1} \langle \nabla f(a), u \rangle = \|\nabla f(a)\|_2 = \sqrt{3^2 + (-4)^2} = 5$.
+
+methodes:
+  - id: m-diff-topo
+    si: "tu dois déterminer si une partie $A \\subset \\R^n$ est ouverte, fermée ou bornée"
+    alors: |
+      1. **Ouvert / Fermé** : écris $A$ à l'aide de fonctions continues $g_k(x)$ : des inégalités **strictes** ($g_k(x) < c$) donnent un ouvert ; des égalités ou inégalités **larges** ($g_k(x) \leqslant c$) donnent un fermé. Pour montrer qu'un ensemble n'est pas ouvert, exhibe un point de son bord dont aucune boule ouverte n'est incluse dans $A$.
+      2. **Borné** : teste si chaque $|x_i|$ (ou $\|x\|_2$) est majoré par une constante $M$ ; pour montrer « non borné », exhibe une famille de points de $A$ dont la norme tend vers $+\infty$.
+  - id: m-diff-chaine
+    si: "tu dois dériver $g(t) = f(x(t), y(t))$ ou changer de variables $h(u, v) = f(x(u, v), y(u, v))$"
+    alors: |
+      1. Vérifie que $f$ et les fonctions coordonnées sont de classe $\mathcal{C}^1$ sur les ouverts appropriés.
+      2. Applique la règle de la chaîne : $\partial_u h(u, v) = \partial_1 f(x, y)\,\partial_u x + \partial_2 f(x, y)\,\partial_u y$ (en gardant toujours les arguments $(x(u,v), y(u,v))$ dans $\partial_i f$).
+  - id: m-diff-niveau
+    si: "tu dois trouver la tangente à une ligne de niveau $f(x, y) = c$ en $a = (x_0, y_0)$"
+    alors: |
+      Calcule $\nabla f(a) = (\partial_1 f(a), \partial_2 f(a))^\top$. Si $\nabla f(a) \neq 0$, la tangente en $a$ est la droite orthogonale à $\nabla f(a)$, d'équation :
+      $$\partial_1 f(a)\,(x - x_0) + \partial_2 f(a)\,(y - y_0) = 0.$$

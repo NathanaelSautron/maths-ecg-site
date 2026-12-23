@@ -1,0 +1,153 @@
+entree:
+  - id: e-diff-ouvert-r2
+    type: vraifaux
+    enonce: |
+      L'ensemble $]0, 1[ \times ]0, 1[$ est un ouvert de $\R^2$.
+    reponse: true
+    explication: |
+      Vrai : un produit cartésien fini d'ouverts de $\R$ est un ouvert de $\R^2$.
+  - id: e-diff-dp1
+    type: numerique
+    enonce: |
+      Soit $f(x, y) = 3x^2 y + 5y$. Que vaut $\partial_1 f(2, 1)$ ?
+    reponse: 12
+    tolerance: 0
+    explication: |
+      $\partial_1 f(x, y) = 6xy$, donc $\partial_1 f(2, 1) = 6 \times 2 \times 1 = 12$.
+  - id: e-diff-dp2
+    type: numerique
+    enonce: |
+      Pour la même fonction $f(x, y) = 3x^2 y + 5y$, que vaut $\partial_2 f(2, 1)$ ?
+    reponse: 17
+    tolerance: 0
+    explication: |
+      $\partial_2 f(x, y) = 3x^2 + 5$, donc $\partial_2 f(2, 1) = 3 \times 4 + 5 = 17$.
+  - id: e-diff-borne
+    type: vraifaux
+    enonce: |
+      La droite $\{(x, y) \in \R^2 \mid x - y = 0\}$ est une partie bornée de $\R^2$.
+    reponse: false
+    explication: |
+      Faux : $(t, t)$ appartient à la droite pour tout $t \in \R$ et sa norme $|t|\sqrt{2}$ n'est pas majorée.
+  - id: e-diff-grad-dir
+    type: vraifaux
+    enonce: |
+      Soit $f \in \mathcal{C}^1(\Omega, \R)$ sur un ouvert $\Omega$. Si $\nabla f(a) \neq 0$, le vecteur $-\nabla f(a)$ indique la direction de plus forte **décroissance** locale de $f$ en $a$.
+    reponse: true
+    explication: |
+      Vrai : par Cauchy-Schwarz, $\langle \nabla f(a), u \rangle$ est minimal sur la sphère unité pour $u = -\nabla f(a)/\|\nabla f(a)\|_2$.
+
+sortie:
+  - id: s-diff-ferme-borne
+    etape: topologie-rn
+    type: qcm
+    enonce: |
+      Quelle partie de $\R^2$ garantit l'existence d'un minimum global pour toute fonction continue $f : K \to \R$ ?
+    choix:
+      - "$K = \\{(x, y) \\in \\R^2 \\mid x^2 + y^2 < 1\\}$"
+      - "$K = \\{(x, y) \\in \\R^2 \\mid x \\geqslant 0,\\ y \\geqslant 0\\}$"
+      - "$K = \\{(x, y) \\in \\R^2 \\mid x \\geqslant 0,\\ y \\geqslant 0,\\ x + y \\leqslant 1\\}$"
+      - "$K = [0, 1[ \\times [0, 1]$"
+    reponses: [2]
+    explication: |
+      Seul le triangle plein $\{x \geqslant 0,\ y \geqslant 0,\ x + y \leqslant 1\}$ est à la fois **fermé et borné** (non vide), condition du théorème des bornes atteintes.
+  - id: s-diff-ni-of
+    etape: topologie-rn
+    type: vraifaux
+    enonce: |
+      Toute partie de $\R^n$ qui n'est pas ouverte est nécessairement fermée.
+    reponse: false
+    explication: |
+      Faux : par exemple $[0, 1[ \times [0, 1]$ dans $\R^2$ n'est ni ouvert ni fermé.
+  - id: s-diff-grad-exp
+    etape: derivees-partielles
+    type: numerique
+    enonce: |
+      Soit $f(x, y) = e^{2x - y} + x y^2$. Que vaut $\partial_1 f(0, 0)$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      $\partial_1 f(x, y) = 2 e^{2x - y} + y^2$, donc en $(0, 0)$ : $2 e^0 + 0 = 2$.
+  - id: s-diff-grad-ln
+    etape: derivees-partielles
+    type: numerique
+    enonce: |
+      Soit $g(x, y) = \ln(x^2 + y^2)$ sur $\R^2 \setminus \{(0, 0)\}$. Que vaut $\|\nabla g(3, 4)\|_2$ ?
+    reponse: 0.4
+    tolerance: 0.01
+    explication: |
+      $\nabla g(x, y) = \frac{2}{x^2 + y^2}(x, y)^\top$, donc $\|\nabla g(x, y)\|_2 = \frac{2}{\sqrt{x^2 + y^2}}$. En $(3, 4)$, $\sqrt{3^2 + 4^2} = 5$, d'où $\|\nabla g(3, 4)\|_2 = \frac{2}{5} = 0{,}4$.
+  - id: s-diff-dl1-approx
+    etape: dl1-chaine
+    type: numerique
+    enonce: |
+      Une fonction $f \in \mathcal{C}^1(\R^2, \R)$ vérifie $f(1, 2) = 5$ et $\nabla f(1, 2) = (4, -3)^\top$. Quelle valeur donne le DL1 pour approcher $f(1{,}1,\ 2{,}2)$ ?
+    reponse: 4.8
+    tolerance: 0.01
+    explication: |
+      Avec $h = (0{,}1,\ 0{,}2)^\top$ : $f(1{,}1,\ 2{,}2) \approx 5 + 4(0{,}1) - 3(0{,}2) = 5 + 0{,}4 - 0{,}6 = 4{,}8$.
+  - id: s-diff-chaine-val
+    etape: dl1-chaine
+    type: numerique
+    enonce: |
+      Soit $f \in \mathcal{C}^1(\R^2, \R)$ telle que $\nabla f(0, 1) = (2, 5)^\top$, et $\gamma(t) = (\sin t,\ \cos t)$. Que vaut $(f \circ \gamma)'(0)$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      $\gamma(0) = (0, 1)$ et $\gamma'(t) = (\cos t, -\sin t) \implies \gamma'(0) = (1, 0)$. Donc $(f \circ \gamma)'(0) = \langle (2, 5), (1, 0) \rangle = 2$.
+  - id: s-diff-chaine-euler
+    etape: dl1-chaine
+    type: numerique
+    enonce: |
+      Soit $f \in \mathcal{C}^1((\R_+^*)^2, \R)$ positivement homogène de degré $3$ telle que $f(1, 2) = 7$. Que vaut $1 \cdot \partial_1 f(1, 2) + 2 \cdot \partial_2 f(1, 2)$ ?
+    reponse: 21
+    tolerance: 0
+    explication: |
+      Par l'identité d'Euler, $\langle \nabla f(x), x \rangle = k f(x) = 3 \times 7 = 21$.
+  - id: s-diff-dir-calc
+    etape: gradient-niveau
+    type: numerique
+    enonce: |
+      Soit $f(x, y) = x^2 + 3y^2$. Que vaut la dérivée directionnelle $D_u f(1, 1)$ dans la direction unitaire $u = \frac{1}{5}(3, 4)^\top$ ?
+    reponse: 6
+    tolerance: 0.01
+    explication: |
+      $\nabla f(1, 1) = (2, 6)^\top$, donc $D_u f(1, 1) = \langle (2, 6), \frac{1}{5}(3, 4) \rangle = \frac{6 + 24}{5} = \frac{30}{5} = 6$.
+  - id: s-diff-pente-max
+    etape: gradient-niveau
+    type: numerique
+    enonce: |
+      En un point $a \in \R^3$, on a $\nabla f(a) = (1, -2, 2)^\top$. Quelle est la valeur **minimale** de la dérivée directionnelle $D_u f(a)$ pour $\|u\|_2 = 1$ ?
+    reponse: -3
+    tolerance: 0
+    explication: |
+      Le minimum vaut $-\|\nabla f(a)\|_2 = -\sqrt{1 + 4 + 4} = -3$.
+  - id: s-diff-orth-niveau
+    etape: gradient-niveau
+    type: vraifaux
+    enonce: |
+      Soit $f \in \mathcal{C}^1(\Omega, \R)$ sur un ouvert $\Omega$. Si $\gamma$ est une courbe $\mathcal{C}^1$ tracée sur la ligne de niveau $\{x \in \Omega \mid f(x) = c\}$ passant par $a = \gamma(0)$, alors $\langle \nabla f(a), \gamma'(0) \rangle = 0$.
+    reponse: true
+    explication: |
+      Vrai : la fonction $t \mapsto f(\gamma(t)) = c$ est constante, donc sa dérivée en $0$, qui vaut $\langle \nabla f(a), \gamma'(0) \rangle$ par la règle de la chaîne, est nulle.
+  - id: s-diff-tangente-qcm
+    etape: gradient-niveau
+    type: qcm
+    enonce: |
+      Quelle est l'équation de la tangente au cercle $x^2 + y^2 = 5$ (ligne de niveau de $f(x, y) = x^2 + y^2$) au point $a = (1, 2)$ ?
+    choix:
+      - "$2x - y = 0$"
+      - "$x + 2y = 5$"
+      - "$2x + y = 4$"
+      - "$x - 2y = -3$"
+    reponses: [1]
+    explication: |
+      $\nabla f(1, 2) = (2, 4)^\top$, donc la tangente vérifie $2(x - 1) + 4(y - 2) = 0 \iff x + 2y = 5$.
+  - id: s-diff-c1-ouvert
+    etape: derivees-partielles
+    type: vraifaux
+    enonce: |
+      Toute fonction $f : \Omega \to \R$ de classe $\mathcal{C}^1$ sur un ouvert $\Omega$ est continue sur $\Omega$.
+    reponse: true
+    explication: |
+      Vrai : l'existence du DL1 en tout point $a \in \Omega$ ($f(a+h) = f(a) + \langle \nabla f(a), h \rangle + \|h\|\varepsilon(h)$) implique immédiatement $\lim_{h \to 0} f(a+h) = f(a)$.

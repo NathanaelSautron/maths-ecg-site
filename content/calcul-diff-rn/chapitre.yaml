@@ -1,0 +1,47 @@
+id: calcul-diff-rn
+titre: Topologie de R^n, dérivées partielles et gradient
+prerequis: [produit-scalaire, developpements-limites]
+programme:
+  annee: 2
+  semestres: [3]
+  rubriques:
+    - "Topologie de $\\R^n$ : boules, ouverts, fermés, bornés, continuité et théorème des bornes atteintes (admis)"
+    - "Dérivées partielles d'ordre 1, fonctions de classe $\\mathcal{C}^1$ sur un ouvert et vecteur gradient $\\nabla f(a)$"
+    - "Développement limité à l'ordre 1 : $f(a + h) = f(a) + \\langle \\nabla f(a), h \\rangle + \\|h\\|\\varepsilon(h)$ et règle de la chaîne"
+    - "Dérivée directionnelle, direction de plus forte pente et orthogonalité du gradient aux lignes de niveau"
+manuel:
+  - source: complements
+    chapitre: Chapitre 10
+    pages: 173-192
+    note: Fonctions de plusieurs variables (approfondies)
+  - source: complements
+    chapitre: Chapitre 12
+    pages: 205-220
+    note: Calcul différentiel (approfondies)
+objectif:
+  savoirFaire:
+    - "Reconnaître un ouvert, un fermé ou un borné de $\\R^n$ et savoir quand le théorème des bornes atteintes s'applique."
+    - "Calculer les dérivées partielles d'ordre 1 et le vecteur gradient $\\nabla f(a)$ d'une fonction de classe $\\mathcal{C}^1$."
+    - "Écrire le développement limité d'ordre 1 (approximation linéaire) et appliquer la règle de la chaîne à une composée $f(\\gamma(t))$ ou un changement de variables."
+    - "Calculer une dérivée directionnelle $\\langle \\nabla f(a), u \\rangle$, déterminer la direction de plus forte pente et la tangente à une ligne de niveau."
+finance:
+  titre: Sensibilités partielles d'une option (Delta, Vega) et approximation d'ordre 1 du P&L
+  probleme: |
+    Au voisinage d'un sous-jacent $S_0 = 100$ et d'une volatilité implicite $\sigma_0 = 0{,}20$, on modélise le prix d'un call européen par la fonction $\mathcal{C}^1$ sur $\R^2$ :
+    $$V(S, \sigma) = 10 + 0{,}55(S - 100) + 40(\sigma - 0{,}20) + 0{,}01(S - 100)^2 + 5(S - 100)(\sigma - 0{,}20).$$
+    1. Calculer le gradient $\nabla V(100, 0{,}20) = (\Delta, \mathcal{V})^\top$, composé du **Delta** ($\partial_S V$) et du **Vega** ($\partial_\sigma V$).
+    2. Pour un choc de marché $h = (\Delta S, \Delta \sigma) = (+2,\, +0{,}01)$, calculer l'approximation d'ordre 1 $\widehat{\Delta V}_1 = \langle \nabla V(100, 0{,}20), h \rangle$ et la comparer à la variation exacte $V(102, 0{,}21) - V(100, 0{,}20)$.
+    3. Quelle variation $\Delta \sigma$ compense au premier ordre une baisse $\Delta S = -2$ afin de rester sur la même ligne de niveau $V = 10$ ?
+  resolution: |
+    1. **Gradient (Delta et Vega)** :
+       $$\partial_S V(S, \sigma) = 0{,}55 + 0{,}02(S - 100) + 5(\sigma - 0{,}20), \qquad \partial_\sigma V(S, \sigma) = 40 + 5(S - 100).$$
+       En $(100, 0{,}20)$, on obtient $\Delta = 0{,}55$ et $\mathcal{V} = 40$, soit $\nabla V(100, 0{,}20) = (0{,}55,\, 40)^\top$.
+    2. **Approximation d'ordre 1 vs variation exacte** :
+       $$\widehat{\Delta V}_1 = \langle \nabla V(100, 0{,}20), h \rangle = 0{,}55 \times 2 + 40 \times 0{,}01 = 1{,}10 + 0{,}40 = 1{,}50.$$
+       La valeur exacte vaut $V(102, 0{,}21) = 10 + 1{,}50 + 0{,}01(2^2) + 5(2)(0{,}01) = 10 + 1{,}50 + 0{,}04 + 0{,}10 = 11{,}64$, soit une variation exacte de $1{,}64$. L'écart de $0{,}14$ provient des termes quadratiques (Gamma et Vanna), qui seront étudiés via la matrice hessienne au chapitre `4.2`.
+    3. **Déplacement tangent à la ligne de niveau $V = 10$** :
+       Au premier ordre, $\langle \nabla V(100, 0{,}20), (-2, \Delta \sigma) \rangle = 0 \iff 0{,}55(-2) + 40 \Delta \sigma = 0 \iff \Delta \sigma = \frac{1{,}10}{40} = +0{,}0275$ (soit $+2{,}75$ points de volatilité pour compenser une baisse de $2$ du sous-jacent).
+visualisations:
+  - id: gradient-niveau
+    titre: Lignes de niveau, tangente et direction du gradient ∇f
+    description: "Fais varier la courbure $(a, b)$ de $f(x, y) = \\frac{1}{2}(a x^2 + b y^2)$ et déplace le point $(x_0, y_0)$ : observe que $\\nabla f$ reste orthogonal à la ligne de niveau et pointe vers la plus forte croissance."
