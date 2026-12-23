@@ -1,0 +1,17 @@
+pont:
+  titre: "Hessienne et convexité en finance : Delta-Gamma multi-actifs, Markowitz et méthode de Newton"
+  sections:
+    - titre: Approximation quadratique du P&L (Delta-Gamma-Vanna-Volga)
+      horsProgramme: true
+      contenu: |
+        Pour un portefeuille de dérivés dont la valeur $V(S, \sigma)$ est $\mathcal{C}^2$, le DL2 s'écrit :
+        $$\Delta V \approx \Delta\,\Delta S + \mathcal{V}\,\Delta \sigma + \frac{1}{2}\Gamma\,(\Delta S)^2 + \text{Vanna}\,\Delta S\,\Delta \sigma + \frac{1}{2}\text{Volga}\,(\Delta \sigma)^2.$$
+        La matrice hessienne regroupe les **grecques d'ordre 2** : $\Gamma = \partial_{SS}^2 V$ (convexité en spot), $\text{Vanna} = \partial_{S\sigma}^2 V = \partial_{\sigma S}^2 V$ (symétrie de Schwarz !) et $\text{Volga} = \partial_{\sigma\sigma}^2 V$. Si un portefeuille **Delta-neutre et Vega-neutre** ($\nabla V = 0$) a une hessienne définie positive, il gagne localement sur tout petit mouvement de $(S, \sigma)$ (position *long gamma / long volga*).
+    - titre: Convexité et unicité de l'allocation optimale
+      horsProgramme: true
+      contenu: |
+        En gestion d'actifs, le fait que la matrice de covariance $\Sigma$ soit symétrique définie positive garantit que la variance $w \mapsto {}^t w \Sigma w$ est **strictement convexe** (et l'utilité moyenne-variance strictement concave). Tout point critique est donc automatiquement l'optimum global unique — pas de risque de rester bloqué dans un mauvais minimum local !
+    - titre: Vers l'optimisation sous contraintes (Chapitre 4.3)
+      horsProgramme: false
+      contenu: |
+        Dans l'exemple finance de ce chapitre, la somme des poids $w_1^* + w_2^* = 1{,}25$ n'était pas contrainte à valoir $1$ (il fallait emprunter $25\,\%$ au taux sans risque). Imposer la contrainte budgétaire $\sum w_i = 1$ ou un rendement cible ${}^t \mu w = \mu_0$ conduit directement aux **multiplicateurs de Lagrange** (Chapitre 4.3).

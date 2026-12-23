@@ -1,0 +1,47 @@
+id: hessienne-extrema
+titre: Hessienne, convexité et extrema libres
+prerequis: [calcul-diff-rn, theoreme-spectral]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Fonctions de classe $\\mathcal{C}^2$, théorème de Schwarz, matrice hessienne $\\nabla^2 f(a)$ et DL d'ordre 2"
+    - "Condition nécessaire d'extremum local sur un ouvert ($\\nabla f(a) = 0$)"
+    - "Conditions suffisantes du second ordre via le spectre de la hessienne (théorème spectral)"
+    - "Convexité sur un ouvert convexe : caractérisation par la hessienne et extrema globaux"
+manuel:
+  - source: complements
+    chapitre: Chapitre 12
+    pages: 215-225
+    note: Fonctions de classe C^2 et théorème de Schwarz (approfondies)
+  - source: complements
+    chapitre: Chapitre 15
+    pages: 241-252
+    note: Optimisation libre et convexité (approfondies)
+objectif:
+  savoirFaire:
+    - "Calculer la matrice hessienne $\\nabla^2 f(a)$ d'une fonction $\\mathcal{C}^2$, utiliser le théorème de Schwarz et écrire le DL2."
+    - "Déterminer tous les points critiques sur un ouvert $\\Omega$ ($\\nabla f(a) = 0$) et les classer (min local, max local, point-selle ou cas douteux) par les valeurs propres de $\\nabla^2 f(a)$."
+    - "Traiter un cas douteux ($0 \\in \\operatorname{Sp}(\\nabla^2 f(a))$) en étudiant directement le signe de $f(a + h) - f(a)$."
+    - "Prouver qu'un point critique est un extremum **global** grâce à la convexité (ou concavité) sur un ouvert convexe, ou par compacité sur un fermé borné."
+finance:
+  titre: Maximisation d'utilité moyenne-variance sans contrainte (Markowitz libre)
+  probleme: |
+    Un investisseur d'aversion au risque $\gamma = 2$ choisit un vecteur d'allocations $w = (w_1, w_2)^\top \in \R^2$ sur deux actifs risqués (avec possibilité de vendre à découvert et d'investir le solde au taux sans risque nul) afin de maximiser son utilité moyenne-variance :
+    $$U(w) = {}^t \mu w - \frac{\gamma}{2} {}^t w \Sigma w = {}^t \mu w - {}^t w \Sigma w,$$
+    où $\mu = \begin{pmatrix} 8 \\ 5 \end{pmatrix}$ (rendements espérés en %) et $\Sigma = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ (matrice de covariance en $(\%)^2$).
+    1. Calculer le gradient $\nabla U(w)$ et l'unique point critique $w^* \in \R^2$.
+    2. Calculer la matrice hessienne $\nabla^2 U(w)$ en tout $w \in \R^2$ et son spectre.
+    3. Conclure que $w^*$ réalise le **maximum global** de $U$ sur $\R^2$ et calculer $U(w^*)$.
+  resolution: |
+    1. **Gradient et point critique** : en développant $U(w_1, w_2) = 8 w_1 + 5 w_2 - (5 w_1^2 + 4 w_1 w_2 + 2 w_2^2)$, $U$ est polynomiale donc de classe $\mathcal{C}^2$ sur l'ouvert convexe $\R^2$, et :
+       $$\nabla U(w) = \mu - 2 \Sigma w = \begin{pmatrix} 8 - 10 w_1 - 4 w_2 \\ 5 - 4 w_1 - 4 w_2 \end{pmatrix}.$$
+       $\nabla U(w^*) = 0 \iff \begin{cases} 10 w_1^* + 4 w_2^* = 8 \\ 4 w_1^* + 4 w_2^* = 5 \end{cases}$. Par différence, $6 w_1^* = 3 \implies w_1^* = 0{,}5$, puis $4 w_2^* = 5 - 2 = 3 \implies w_2^* = 0{,}75$. L'unique point critique est $w^* = (0{,}5,\, 0{,}75)^\top$ ($= \frac{1}{\gamma}\Sigma^{-1}\mu$).
+    2. **Hessienne et spectre** : la hessienne est constante sur $\R^2$ :
+       $$\nabla^2 U(w) = -2 \Sigma = \begin{pmatrix} -10 & -4 \\ -4 & -4 \end{pmatrix}.$$
+       Comme $\operatorname{Sp}(\Sigma) = \{6, 1\}$ (vu au chapitre `2.3`), on a $\operatorname{Sp}(\nabla^2 U(w)) = \{-12, -2\} \subset \R_-^*$ pour tout $w \in \R^2$.
+    3. **Maximum global** : $\R^2$ étant un ouvert convexe et toutes les valeurs propres de $\nabla^2 U(w)$ étant négatives partout sur $\R^2$, $U$ est concave sur $\R^2$. Le point critique $w^* = (0{,}5,\, 0{,}75)^\top$ est donc l'**unique maximum global** de $U$ sur $\R^2$, de valeur $U(w^*) = 8(0{,}5) + 5(0{,}75) - (5(0{,}25) + 4(0{,}375) + 2(0{,}5625)) = 7{,}75 - 3{,}875 = 3{,}875$.
+visualisations:
+  - id: hessienne-extrema
+    titre: Classification d'un point critique par les valeurs propres de la hessienne
+    description: "Fais varier $r = \\partial_{11}^2 f$, $t = \\partial_{22}^2 f$ et $s = \\partial_{12}^2 f$ : observe les lignes de niveau locales (ellipses pour min/max, hyperboles pour point-selle) et le signe des valeurs propres."

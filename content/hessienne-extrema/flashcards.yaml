@@ -1,0 +1,76 @@
+flashcards:
+  - id: fc-hess-schwarz
+    type: hypotheses
+    recto: |
+      Que dit le théorème de Schwarz et quelle conséquence immédiate a-t-il sur la matrice hessienne $\nabla^2 f(a)$ ?
+    verso: |
+      Si $f \in \mathcal{C}^2(\Omega)$ sur un ouvert $\Omega$, alors $\partial_{i,j}^2 f = \partial_{j,i}^2 f$ pour tous $i, j$.
+      Conséquence : $\nabla^2 f(a)$ est **symétrique réelle** ($\in \mathcal{S}_n(\R)$), donc diagonalisable en BON par le théorème spectral.
+  - id: fc-hess-dl2
+    type: formule
+    recto: |
+      Écrire le développement limité d'ordre 2 d'une fonction $f \in \mathcal{C}^2(\Omega)$ en $a \in \Omega$.
+    verso: |
+      $$f(a + h) = f(a) + \langle \nabla f(a), h \rangle + \frac{1}{2}\,{}^t h\,\nabla^2 f(a)\,h + \|h\|_2^2\,\varepsilon(h), \qquad \lim_{h \to 0} \varepsilon(h) = 0.$$
+  - id: fc-hess-cn1
+    type: hypotheses
+    recto: |
+      Quelle est la condition nécessaire d'ordre 1 pour un extremum local en $a$, et quelle hypothèse topologique sur le domaine est indispensable ?
+    verso: |
+      Si $f \in \mathcal{C}^1(\Omega)$ sur un **ouvert** $\Omega$ et $f$ admet un extremum local en $a \in \Omega$, alors $\nabla f(a) = 0$.
+      *(Indispensable : $\Omega$ ouvert ! Sur un fermé borné, un extremum peut être atteint sur le bord avec $\nabla f \neq 0$.)*
+  - id: fc-hess-cs2
+    type: hypotheses
+    recto: |
+      En un point critique $a$ de $f \in \mathcal{C}^2(\Omega)$, que conclut-on selon le spectre de $H = \nabla^2 f(a)$ ?
+    verso: |
+      - $\operatorname{Sp}(H) \subset \R_+^* \implies$ **minimum local strict**.
+      - $\operatorname{Sp}(H) \subset \R_-^* \implies$ **maximum local strict**.
+      - Au moins une vp $> 0$ et une vp $< 0 \implies$ **point-selle**.
+      - $0 \in \operatorname{Sp}(H)$ (sans changement de signe) $\implies$ **cas douteux** (étudier $f(a+h)-f(a)$ à la main).
+  - id: fc-hess-monge
+    type: formule
+    recto: |
+      En dimension $2$, avec $r = \partial_{11}^2 f(a)$, $s = \partial_{12}^2 f(a)$, $t = \partial_{22}^2 f(a)$, comment classe-t-on un point critique à l'aide de $rt - s^2$ ?
+    verso: |
+      - $rt - s^2 > 0$ et $r > 0 \implies$ min local strict.
+      - $rt - s^2 > 0$ et $r < 0 \implies$ max local strict.
+      - $rt - s^2 < 0 \implies$ point-selle.
+      - $rt - s^2 = 0 \implies$ cas douteux.
+  - id: fc-hess-quad-facteur2
+    type: formule
+    recto: |
+      Pour $f(x) = {}^t x A x + {}^t b x + c$ avec $A \in \mathcal{S}_n(\R)$, que valent $\nabla f(x)$ et $\nabla^2 f(x)$ ?
+    verso: |
+      $$\nabla f(x) = 2 A x + b, \qquad \nabla^2 f(x) = 2 A.$$
+      *(Attention au facteur $2$, qui disparaît si l'on écrit $f(x) = \frac{1}{2}\,{}^t x A x + {}^t b x + c$.)*
+  - id: fc-hess-convexe-def
+    type: definition
+    recto: |
+      Quand dit-on qu'une partie $\Omega \subset \R^n$ est **convexe**, et qu'une fonction $f : \Omega \to \R$ est **convexe** ?
+    verso: |
+      - $\Omega$ convexe : $\forall (x, y) \in \Omega^2,\ \forall \lambda \in [0, 1],\ \lambda x + (1 - \lambda)y \in \Omega$.
+      - $f$ convexe : $\forall (x, y) \in \Omega^2,\ \forall \lambda \in [0, 1],\ f(\lambda x + (1-\lambda)y) \leqslant \lambda f(x) + (1-\lambda)f(y)$.
+  - id: fc-hess-convexe-global
+    type: hypotheses
+    recto: |
+      Comment prouver qu'un point critique $a$ de $f \in \mathcal{C}^2(\Omega)$ est un **minimum global** sur $\Omega$ par convexité ?
+    verso: |
+      Vérifier que :
+      1. $\Omega$ est un **ouvert convexe** ;
+      2. Pour **tout** $x \in \Omega$ (pas seulement en $a$ !), $\operatorname{Sp}(\nabla^2 f(x)) \subset \R_+$.
+      Alors $f$ est convexe sur $\Omega$ et tout point critique est minimum global.
+  - id: fc-hess-douteux-ex
+    type: methode
+    recto: |
+      Donner deux fonctions $\mathcal{C}^2$ sur $\R^2$ ayant toutes deux $(0, 0)$ comme point critique avec $\nabla^2 f(0, 0) = 0$, l'une admettant un min global et l'autre un point-selle.
+    verso: |
+      - $f_1(x, y) = x^4 + y^4 \geqslant 0 = f_1(0, 0)$ : minimum global strict en $(0, 0)$.
+      - $f_2(x, y) = x^3 + y^3$ : $f_2(t, 0) = t^3$ change de signe près de $0$, donc point-selle.
+  - id: fc-hess-utilite
+    type: formule
+    recto: |
+      Pour l'utilité moyenne-variance $U(w) = {}^t \mu w - \frac{\gamma}{2} {}^t w \Sigma w$ ($\gamma > 0$, $\Sigma \in \mathcal{S}_n^{++}(\R)$), quel est l'unique maximum global libre sur $\R^n$ ?
+    verso: |
+      $$w^* = \frac{1}{\gamma} \Sigma^{-1} \mu,$$
+      car $\nabla U(w) = \mu - \gamma \Sigma w = 0$ et $\nabla^2 U(w) = -\gamma \Sigma \in \mathcal{S}_n^{--}(\R)$ partout sur $\R^n$ (concave).

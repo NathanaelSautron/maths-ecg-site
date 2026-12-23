@@ -1,0 +1,139 @@
+etapes:
+  - id: hessienne-schwarz-dl2
+    titre: Classe C^2, théorème de Schwarz, matrice hessienne et DL2
+    intuition: |
+      En dimension $1$, la dérivée seconde $f''(a)$ mesure la courbure (convexe si $f'' > 0$, concave si $f'' < 0$). En dimension $n$, la courbure dépend de la direction dans laquelle on se déplace : elle est entièrement encodée par la **matrice hessienne** $\nabla^2 f(a)$, qui est **symétrique** grâce au théorème de Schwarz — et donc diagonalisable en base orthonormée (`2.3`) !
+    exemple: |
+      Pour $f(x, y) = x^3 - 3x + y^2 - 2y + 2xy$ ($\mathcal{C}^2$ sur $\R^2$) :
+      $\partial_1 f = 3x^2 - 3 + 2y$, $\partial_2 f = 2y - 2 + 2x$, d'où :
+      $$\nabla^2 f(x, y) = \begin{pmatrix} 6x & 2 \\ 2 & 2 \end{pmatrix}.$$
+      On retrouve bien $\partial_{1,2}^2 f = \partial_{2,1}^2 f = 2$.
+    enonce: |
+      Soit $\Omega$ un ouvert de $\R^n$ et $f : \Omega \to \R$.
+      - **Classe $\mathcal{C}^2$** : $f$ est de classe $\mathcal{C}^2$ sur $\Omega$ si $f \in \mathcal{C}^1(\Omega)$ et si toutes les dérivées partielles secondes $\partial_{i,j}^2 f = \partial_i(\partial_j f)$ existent et sont continues sur $\Omega$.
+      - **Théorème de Schwarz** *(admis)* : si $f \in \mathcal{C}^2(\Omega)$, alors pour tous $i, j \in \llbracket 1, n \rrbracket$, $\partial_{i,j}^2 f = \partial_{j,i}^2 f$. La **matrice hessienne** $\nabla^2 f(a) = \big(\partial_{i,j}^2 f(a)\big)_{1 \leqslant i,j \leqslant n}$ est donc **symétrique réelle** ($\nabla^2 f(a) \in \mathcal{S}_n(\R)$).
+      - **Développement limité d'ordre 2 (DL2)** *(admis)* : si $f \in \mathcal{C}^2(\Omega)$ et $a \in \Omega$, il existe $\varepsilon$ définie au voisinage de $0$, continue en $0$ avec $\varepsilon(0) = 0$, telle que :
+        $$f(a + h) = f(a) + \langle \nabla f(a), h \rangle + \frac{1}{2}\,{}^t h\,\nabla^2 f(a)\,h + \|h\|_2^2\,\varepsilon(h).$$
+        Ce développement est unique.
+    piege: |
+      Ne pas oublier le facteur **$\frac{1}{2}$** devant la forme quadratique $\frac{1}{2}\,{}^t h\,\nabla^2 f(a)\,h$ dans le DL2 ! Et pour une forme quadratique $f(x) = {}^t x A x$ ($A \in \mathcal{S}_n(\R)$), attention : $\nabla f(x) = 2 A x$ et $\nabla^2 f(x) = 2 A$ (avec le facteur $2$ !).
+    question:
+      id: q-hess-quad
+      type: numerique
+      enonce: |
+        Soit $f(x, y) = 3x^2 + 4xy - y^2$. Que vaut le coefficient $(1, 2)$ de la matrice hessienne $\nabla^2 f(x, y)$ ?
+      reponse: 4
+      tolerance: 0
+      explication: |
+        $\partial_1 f = 6x + 4y$, donc $\partial_{2,1}^2 f = 4$. (Dans $\frac{1}{2} {}^t h H h$, $H = 2 A$ où $A = \begin{pmatrix} 3 & 2 \\ 2 & -1 \end{pmatrix}$, donc $H_{12} = 2 \times 2 = 4$.)
+
+  - id: points-critiques
+    titre: Extrema locaux et condition nécessaire d'ordre 1
+    intuition: |
+      Au sommet d'une colline ou au fond d'une cuvette située à l'intérieur d'un domaine ouvert, le plan tangent est horizontal : aucune direction ne monte ni ne descend au premier ordre, donc toutes les dérivées partielles s'annulent ($\nabla f(a) = 0$). Mais un col de montagne (point-selle) a aussi un plan tangent horizontal !
+    exemple: |
+      Pour $f(x, y) = x^2 - y^2$ sur $\R^2$, l'unique point critique est $(0, 0)$ car $\nabla f(x, y) = (2x, -2y)^\top = 0 \iff x = y = 0$. Pourtant $f(t, 0) = t^2 > 0$ et $f(0, t) = -t^2 < 0$ : $(0, 0)$ n'est ni un minimum ni un maximum, c'est un **point-selle**.
+    enonce: |
+      Soit $f : \Omega \to \R$ définie sur une partie $\Omega \subset \R^n$.
+      - $f$ admet un **minimum local** en $a \in \Omega$ s'il existe $r > 0$ tel que $\forall x \in B_o(a, r) \cap \Omega,\ f(x) \geqslant f(a)$ (symétriquement pour maximum local).
+      - **Condition nécessaire d'ordre 1** *(démontré)* : si $\Omega$ est un **ouvert**, $f \in \mathcal{C}^1(\Omega)$ et $f$ admet un extremum local en $a \in \Omega$, alors :
+        $$\nabla f(a) = 0_{\R^n} \qquad \text{(on dit que $a$ est un point critique de $f$)}.$$
+        *(Preuve : pour chaque $i$, la fonction d'une variable $t \mapsto f(a + t e_i)$ admet un extremum local en $0$ dans un intervalle ouvert autour de $0$, donc sa dérivée $\partial_i f(a)$ est nulle.)*
+      - La réciproque est **fausse** : un point critique qui n'est ni minimum local ni maximum local est appelé **point-selle** (ou point col).
+    piege: |
+      La condition $\nabla f(a) = 0$ n'est nécessaire que sur un **ouvert** ! Sur un fermé borné $K$ (comme un carré $[0, 1]^2$), un extremum global peut être atteint **sur le bord** de $K$ en un point où $\nabla f(a) \neq 0$ (ex. $f(x, y) = x + y$ sur $[0, 1]^2$ atteint son min en $(0, 0)$ et son max en $(1, 1)$ alors que $\nabla f = (1, 1) \neq 0$ partout).
+    question:
+      id: q-hess-pc
+      type: numerique
+      enonce: |
+        Combien de points critiques la fonction $f(x, y) = x^3 - 3x + y^2$ possède-t-elle sur $\R^2$ ?
+      reponse: 2
+      tolerance: 0
+      explication: |
+        $\nabla f(x, y) = (3x^2 - 3,\ 2y)^\top = (0, 0) \iff x \in \{-1, 1\}$ et $y = 0$, soit $2$ points critiques : $(-1, 0)$ et $(1, 0)$.
+
+  - id: cs-ordre2
+    titre: Conditions suffisantes du second ordre via le théorème spectral
+    intuition: |
+      En un point critique $a$, le terme d'ordre $1$ du DL2 disparaît : $f(a + h) - f(a) = \frac{1}{2} {}^t h \nabla^2 f(a) h + \|h\|_2^2 \varepsilon(h)$. Si toutes les valeurs propres de la hessienne sont strictement positives, le terme quadratique domine $\varepsilon(h)$ au voisinage de $0$ grâce au quotient de Rayleigh (`2.3`) et garantit $f(a + h) > f(a)$ : c'est un minimum local strict !
+    exemple: |
+      Pour $f(x, y) = x^3 - 3x + y^2 - 2y$ : $\nabla^2 f(x, y) = \begin{pmatrix} 6x & 0 \\ 0 & 2 \end{pmatrix}$.
+      - En $(1, 1)$ : $\operatorname{Sp} = \{6, 2\} \subset \R_+^* \implies$ **minimum local strict**.
+      - En $(-1, 1)$ : $\operatorname{Sp} = \{-6, 2\}$ (signes contraires) $\implies$ **point-selle**.
+    enonce: |
+      **Théorème des conditions suffisantes d'ordre 2** *(démontré via DL2 + Rayleigh)* : soit $f \in \mathcal{C}^2(\Omega)$ sur un ouvert $\Omega$ et $a \in \Omega$ un **point critique** ($\nabla f(a) = 0$). On note $H = \nabla^2 f(a) \in \mathcal{S}_n(\R)$.
+      1. Si $\operatorname{Sp}(H) \subset \R_+^*$ ($H \in \mathcal{S}_n^{++}(\R)$), alors $f$ admet un **minimum local strict** en $a$.
+      2. Si $\operatorname{Sp}(H) \subset \R_-^*$, alors $f$ admet un **maximum local strict** en $a$.
+      3. Si $H$ possède au moins une valeur propre $> 0$ et une valeur propre $< 0$, alors $a$ est un **point-selle** de $f$.
+      4. Si $0 \in \operatorname{Sp}(H)$ (sans changement de signe des autres valeurs propres), le théorème **ne permet pas de conclure** (*cas douteux*) : il faut étudier directement le signe de $f(a + h) - f(a)$ près de $0$.
+
+      *Preuve du (1).* Soit $\lambda_{\min} > 0$ la plus petite valeur propre de $H$. Par le quotient de Rayleigh, ${}^t h H h \geqslant \lambda_{\min} \|h\|_2^2$, donc :
+      $$f(a + h) - f(a) \geqslant \|h\|_2^2 \left(\frac{\lambda_{\min}}{2} + \varepsilon(h)\right).$$
+      Comme $\varepsilon(h) \to 0$, pour $\|h\|_2$ assez petit ($h \neq 0$), $\frac{\lambda_{\min}}{2} + \varepsilon(h) > 0$, d'où $f(a + h) > f(a)$. $\blacksquare$
+
+      - **Règle rapide en dimension $2$** (notation de Monge $r = \partial_{11}^2 f(a)$, $s = \partial_{12}^2 f(a)$, $t = \partial_{22}^2 f(a)$, $\det H = rt - s^2$) :
+        - $rt - s^2 > 0$ et $r > 0 \implies$ min local strict ;
+        - $rt - s^2 > 0$ et $r < 0 \implies$ max local strict ;
+        - $rt - s^2 < 0 \implies$ point-selle ;
+        - $rt - s^2 = 0 \implies$ cas douteux.
+    piege: |
+      Dans le cas douteux ($rt - s^2 = 0$), ne jamais conclure trop vite ! Par exemple en $(0, 0)$, $f_1(x, y) = x^4 + y^4$ (min global), $f_2(x, y) = -x^4 - y^4$ (max global) et $f_3(x, y) = x^3 + y^3$ (point-selle) ont toutes la **même** hessienne nulle $H = 0$ !
+    question:
+      id: q-hess-monge
+      type: qcm
+      enonce: |
+        En un point critique $a \in \R^2$ d'une fonction $f \in \mathcal{C}^2(\R^2)$, la hessienne vaut $H = \begin{pmatrix} -4 & 2 \\ 2 & -2 \end{pmatrix}$. Quelle est la nature de $a$ ?
+      choix:
+        - "Minimum local strict"
+        - "Maximum local strict"
+        - "Point-selle"
+        - "Cas douteux"
+      reponses: [1]
+      explication: |
+        $\det(H) = (-4)(-2) - 2^2 = 4 > 0$ et $\operatorname{tr}(H) = -6 < 0$ (ou $r = -4 < 0$) : les deux valeurs propres sont strictement négatives, donc $a$ est un **maximum local strict**.
+
+  - id: convexite-globaux
+    titre: Convexité sur un ouvert convexe et extrema globaux
+    intuition: |
+      La condition du second ordre en un seul point ne donne jamais qu'un extremum **local**. Pour passer à un extremum **global** (crucial en finance pour être sûr d'avoir le meilleur portefeuille de tous !), l'outil roi est la **convexité** : sur un bol convexe, tout point où la tangente est horizontale est forcément le fond absolu du bol.
+    exemple: |
+      Dans l'exemple finance $U(w) = {}^t \mu w - {}^t w \Sigma w$ sur $\R^2$ (ouvert convexe), $\nabla^2 U(w) = -2\Sigma$ a ses valeurs propres $\{-12, -2\} \subset \R_-$ **en tout point** $w \in \R^2$ : $U$ est concave sur $\R^2$, donc son point critique $w^*$ est automatiquement un **maximum global**.
+    enonce: |
+      - **Ouvert convexe** : $\Omega \subset \R^n$ est **convexe** si $\forall (x, y) \in \Omega^2,\ \forall \lambda \in [0, 1],\ \lambda x + (1 - \lambda)y \in \Omega$ (ex. $\R^n$, boules ouvertes, $]0, +\infty[^n$, produits d'intervalles).
+      - **Fonction convexe** : $f : \Omega \to \R$ est **convexe** sur un convexe $\Omega$ si $\forall (x, y) \in \Omega^2,\ \forall \lambda \in [0, 1],\ f(\lambda x + (1-\lambda)y) \leqslant \lambda f(x) + (1-\lambda)f(y)$ (et **concave** si $-f$ est convexe).
+      - **Théorème de convexité et extrema globaux** *(admis)* : soit $f \in \mathcal{C}^2(\Omega)$ sur un **ouvert convexe** $\Omega \subset \R^n$ :
+        1. $f$ est convexe sur $\Omega \iff \forall x \in \Omega,\ \operatorname{Sp}(\nabla^2 f(x)) \subset \R_+$ (hessienne positive partout).
+        2. Si $f$ est **convexe** sur $\Omega$ (en particulier si $\forall x \in \Omega,\ \operatorname{Sp}(\nabla^2 f(x)) \subset \R_+$), alors **tout point critique $a \in \Omega$ est un minimum global** de $f$ sur $\Omega$.
+        3. Symétriquement, si $\forall x \in \Omega,\ \operatorname{Sp}(\nabla^2 f(x)) \subset \R_-$ ($f$ concave), alors tout point critique $a \in \Omega$ est un **maximum global** de $f$ sur $\Omega$.
+    piege: |
+      Pour conclure à un extremum **global** par convexité, il faut vérifier que $\operatorname{Sp}(\nabla^2 f(x)) \subset \R_+$ en **tout point $x \in \Omega$** (et que $\Omega$ est convexe), pas seulement au point critique $a$ ! De plus, un minimum local unique sur un ouvert **non convexe** (ou pour une fonction non convexe) n'est pas forcément global.
+    question:
+      id: q-hess-convexe
+      type: vraifaux
+      enonce: |
+        Si $f \in \mathcal{C}^2(\R^2)$ possède un point critique $a$ tel que $\operatorname{Sp}(\nabla^2 f(a)) \subset \R_+^*$, alors $a$ est nécessairement un minimum **global** de $f$ sur $\R^2$.
+      reponse: false
+      explication: |
+        Faux : $\operatorname{Sp}(\nabla^2 f(a)) \subset \R_+^*$ en un seul point $a$ n'assure qu'un minimum **local** strict. Pour un minimum global, il faut $\operatorname{Sp}(\nabla^2 f(x)) \subset \R_+$ pour **tout** $x \in \R^2$ (ou un autre argument global).
+
+methodes:
+  - id: m-hess-etude
+    si: "tu dois déterminer les extrema locaux et globaux de $f \\in \\mathcal{C}^2(\\Omega)$ sur un ouvert $\\Omega$"
+    alors: |
+      1. Vérifie que $\Omega$ est ouvert et que $f \in \mathcal{C}^2(\Omega)$.
+      2. Calcule $\nabla f(x)$ et résous $\nabla f(x) = 0$ pour trouver tous les points critiques.
+      3. Calcule la matrice hessienne $\nabla^2 f(x)$ (en contrôlant sa symétrie par Schwarz).
+      4. En chaque point critique $a$, détermine le signe des valeurs propres de $\nabla^2 f(a)$ (min local, max local, point-selle, ou étude directe si $0 \in \operatorname{Sp}$).
+      5. **Extrema globaux** : teste la convexité/concavité globale sur $\Omega$ (si $\Omega$ est convexe), ou examine les limites de $f$ à l'infini / au bord de $\Omega$ pour montrer l'absence d'extremum global.
+  - id: m-hess-douteux
+    si: "tu tombes sur un cas douteux ($0 \\in \\operatorname{Sp}(\\nabla^2 f(a))$ sans changement de signe, soit $\\det \\nabla^2 f(a) = 0$ en dim. $2$) en un point critique $a$"
+    alors: |
+      1. Pose $g(h) = f(a + h) - f(a)$ et cherche à factoriser ou reconnaître une somme de carrés (si $g(h) \geqslant 0$ pour tout $h$ proche de $0$, c'est un min local).
+      2. Si tu soupçonnes un point-selle, teste deux courbes simples passant par $0$ (ex. $h = (t, 0)$, $h = (0, t)$, $h = (t, t)$ ou $h = (t, t^2)$) donnant des signes opposés arbitrairement près de $0$.
+  - id: m-hess-ferme-borne
+    si: "tu dois trouver les extrema globaux d'une fonction continue sur un fermé borné $K$ (ex. $[0, 1]^2$)"
+    alors: |
+      1. Invoque le théorème des bornes atteintes (existence garantie du min et du max globaux).
+      2. Cherche les points critiques à l'**intérieur** ouvert $\Omega$ de $K$.
+      3. Étudie séparément $f$ sur le **bord** de $K$ (en paramétrant chaque arête ou courbe frontière).
+      4. Compare les valeurs de $f$ sur tous les candidats (intérieur + bord) : le plus petit est le min global, le plus grand est le max global.

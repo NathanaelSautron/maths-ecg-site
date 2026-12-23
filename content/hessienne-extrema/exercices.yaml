@@ -1,0 +1,145 @@
+exercices:
+  - id: ex-hess-classif
+    palier: 1
+    minutes: 10
+    titre: Points critiques, hessienne et extrema d'un polynôme sur R²
+    enonce: |
+      On considère sur $\R^2$ la fonction :
+      $$f(x, y) = x^3 - 3x + y^2 - 2y.$$
+      1. Déterminer les points critiques de $f$ sur $\R^2$.
+      2. Calculer la matrice hessienne $\nabla^2 f(x, y)$ et classer chaque point critique.
+      3. $f$ admet-elle un minimum global ou un maximum global sur $\R^2$ ?
+    indices:
+      - "Résous $\\partial_1 f(x, y) = 3x^2 - 3 = 0$ et $\\partial_2 f(x, y) = 2y - 2 = 0$."
+      - "La hessienne est diagonale : ses valeurs propres se lisent directement sur la diagonale !"
+      - "Pour les extrema globaux, regarde la limite de $f(x, 1)$ quand $x \\to +\\infty$ et $x \\to -\\infty$."
+    correction: |
+      1. **Points critiques** : $f$ est polynomiale donc $\mathcal{C}^2$ sur l'ouvert $\R^2$.
+         $$\nabla f(x, y) = \begin{pmatrix} 3x^2 - 3 \\ 2y - 2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \iff \begin{cases} x^2 = 1 \\ y = 1 \end{cases}$$
+         Les deux points critiques sont $A = (1, 1)$ et $B = (-1, 1)$.
+
+      2. **Hessienne et classification** :
+         $$\nabla^2 f(x, y) = \begin{pmatrix} 6x & 0 \\ 0 & 2 \end{pmatrix}.$$
+         - En $A = (1, 1)$ : $\nabla^2 f(1, 1) = \operatorname{diag}(6, 2)$, de spectre $\{6, 2\} \subset \R_+^*$. Donc $f$ admet un **minimum local strict** en $(1, 1)$, de valeur $f(1, 1) = 1 - 3 + 1 - 2 = -3$.
+         - En $B = (-1, 1)$ : $\nabla^2 f(-1, 1) = \operatorname{diag}(-6, 2)$, valeurs propres de signes contraires. Donc $(-1, 1)$ est un **point-selle**.
+
+      3. **Extrema globaux** :
+         Pour $y = 1$, $f(x, 1) = x^3 - 3x - 1$, qui tend vers $+\infty$ quand $x \to +\infty$ et vers $-\infty$ quand $x \to -\infty$.
+         Donc $f$ n'est ni majorée ni minorée sur $\R^2$ : elle n'admet **aucun extremum global** sur $\R^2$.
+    bareme:
+      - critere: "Détermination exacte des deux points critiques $(1, 1)$ et $(-1, 1)$"
+        points: 3
+      - critere: "Matrice hessienne exacte et classification rigoureuse (min local strict en $(1, 1)$, point-selle en $(-1, 1)$)"
+        points: 4
+      - critere: "Preuve propre de l'absence d'extremum global par limites en $\\pm\\infty$"
+        points: 3
+
+  - id: ex-hess-douteux
+    palier: 2
+    minutes: 15
+    titre: Étude de trois cas douteux en (0, 0)
+    enonce: |
+      On considère sur $\R^2$ les trois fonctions $\mathcal{C}^2$ suivantes :
+      $$f_1(x, y) = x^4 + y^4, \qquad f_2(x, y) = x^2 - y^3, \qquad f_3(x, y) = (x - y)^2 + x^4 + y^4.$$
+      1. Vérifier que $(0, 0)$ est point critique pour chacune des trois fonctions et calculer leur matrice hessienne en $(0, 0)$. Expliquer pourquoi le critère du second ordre ne conclut pas.
+      2. Déterminer directement (à la main) la nature exacte de $(0, 0)$ pour $f_1$, $f_2$ et $f_3$.
+    indices:
+      - "Calcule $\\det(\\nabla^2 f_k(0, 0))$ pour $k = 1, 2, 3$ : il vaut $0$ dans les trois cas."
+      - "Pour $f_1$ et $f_3$, compare directement $f_k(x, y)$ à $f_k(0, 0) = 0$ (sommes de quantités $\\geqslant 0$)."
+      - "Pour $f_2$, évalue sur la droite $x = 0$ : $f_2(0, y) = -y^3$ change de signe au voisinage de $0$."
+    correction: |
+      1. **Points critiques et hessiennes en $(0, 0)$** :
+         - $\nabla f_1(x, y) = (4x^3, 4y^3)^\top \implies \nabla f_1(0, 0) = 0$ et $\nabla^2 f_1(0, 0) = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$ ($\operatorname{Sp} = \{0\}$).
+         - $\nabla f_2(x, y) = (2x, -3y^2)^\top \implies \nabla f_2(0, 0) = 0$ et $\nabla^2 f_2(0, 0) = \begin{pmatrix} 2 & 0 \\ 0 & 0 \end{pmatrix}$ ($\operatorname{Sp} = \{2, 0\}$).
+         - $\nabla f_3(x, y) = (2(x-y) + 4x^3,\ -2(x-y) + 4y^3)^\top \implies \nabla f_3(0, 0) = 0$ et $\nabla^2 f_3(0, 0) = \begin{pmatrix} 2 & -2 \\ -2 & 2 \end{pmatrix}$ ($\operatorname{Sp} = \{4, 0\}$).
+         Dans les trois cas, $0$ est valeur propre de la hessienne (sans valeurs propres de signes contraires) : le théorème du second ordre est muet.
+
+      2. **Étude directe en $(0, 0)$** :
+         - **$f_1$** : $f_1(0, 0) = 0$ et $\forall (x, y) \neq (0, 0),\ x^4 + y^4 > 0$, donc $(0, 0)$ est un **minimum global strict**.
+         - **$f_2$** : $f_2(0, 0) = 0$. Pour tout $t > 0$, $f_2(0, t) = -t^3 < 0$ et $f_2(0, -t) = t^3 > 0$. Toute boule ouverte centrée en $(0, 0)$ contient des points où $f_2 > 0$ et des points où $f_2 < 0$ : $(0, 0)$ est un **point-selle**.
+         - **$f_3$** : $f_3(0, 0) = 0$ et pour tout $(x, y) \in \R^2$, $f_3(x, y) = (x - y)^2 + x^4 + y^4 \geqslant 0$, nul ssi $x = y = 0$. Donc $(0, 0)$ est un **minimum global strict** (bien que $\det H = 0$).
+    bareme:
+      - critere: "Calcul exact des trois gradients et des trois hessiennes en $(0, 0)$, justification du cas douteux"
+        points: 4
+      - critere: "Preuve directe rigoureuse pour $f_1$, $f_2$ (changement de signe près de $0$) et $f_3$"
+        points: 6
+
+  - id: ex-hess-rn-convexe
+    palier: 3
+    minutes: 20
+    titre: Convexité globale et minimum unique dans R^n
+    enonce: |
+      Soit $n \geqslant 1$ et $f : \R^n \to \R$ définie par :
+      $$f(x_1, \dots, x_n) = \sum_{k=1}^n x_k^2 + \left(\sum_{k=1}^n x_k\right)^2 - 2 \sum_{k=1}^n x_k.$$
+      1. Calculer $\nabla f(x)$ et montrer que $f$ possède un unique point critique $x^* \in \R^n$ que l'on déterminera.
+      2. Calculer la matrice hessienne $\nabla^2 f(x)$ en tout $x \in \R^n$ et déterminer son spectre (utiliser la matrice $J_n$ remplie de $1$ vue au chapitre `2.3`).
+      3. En déduire que $f$ est convexe sur $\R^n$ et calculer $\min_{x \in \R^n} f(x)$.
+    indices:
+      - "Pour $i \\in \\llbracket 1, n \\rrbracket$, $\\partial_i f(x) = 2 x_i + 2 S - 2$ où $S = \\sum_{k=1}^n x_k$."
+      - "Somme les $n$ équations $x_i + S = 1$ pour trouver $S = \\frac{n}{n+1}$, puis chaque $x_i$."
+      - "$\\nabla^2 f(x) = 2(I_n + J_n)$, où $\\operatorname{Sp}(J_n) = \\{n, 0\\}$ (pour $n \\geqslant 2$)."
+    correction: |
+      1. **Gradient et unique point critique** :
+         $f$ est polynomiale donc de classe $\mathcal{C}^2$ sur l'ouvert convexe $\R^n$. En notant $S = \sum_{k=1}^n x_k$ :
+         $$\forall i \in \llbracket 1, n \rrbracket, \qquad \partial_i f(x) = 2 x_i + 2 S - 2.$$
+         $\nabla f(x) = 0 \iff \forall i,\ x_i = 1 - S$. En sommant ces $n$ égalités : $S = n(1 - S) \implies (n + 1)S = n \implies S = \frac{n}{n + 1}$, d'où $x_i^* = 1 - \frac{n}{n + 1} = \frac{1}{n + 1}$ pour tout $i$.
+         Réciproquement, $x^* = \left(\frac{1}{n+1}, \dots, \frac{1}{n+1}\right)^\top$ vérifie bien $\partial_i f(x^*) = \frac{2}{n+1} + \frac{2n}{n+1} - 2 = 0$.
+
+      2. **Hessienne et spectre** :
+         Pour tout $x \in \R^n$, $\partial_{i,i}^2 f(x) = 4$ et pour $i \neq j$, $\partial_{i,j}^2 f(x) = 2$.
+         Donc $\nabla^2 f(x) = 2(I_n + J_n)$, où $J_n \in \mathcal{S}_n(\R)$ est la matrice remplie de $1$.
+         - Si $n = 1$ : $\nabla^2 f(x) = (4)$, spectre $\{4\}$.
+         - Si $n \geqslant 2$ : $\operatorname{rg}(J_n) = 1$ et $\operatorname{tr}(J_n) = n$, donc $\operatorname{Sp}(J_n) = \{n, 0\}$ et $\operatorname{Sp}(\nabla^2 f(x)) = \{2(n + 1),\ 2\} \subset \R_+^*$.
+
+      3. **Convexité et minimum global** :
+         $\R^n$ est un ouvert convexe et $\operatorname{Sp}(\nabla^2 f(x)) \subset \R_+$ pour tout $x \in \R^n$ : $f$ est donc convexe sur $\R^n$, et son unique point critique $x^*$ est le **minimum global** de $f$ sur $\R^n$. Sa valeur vaut :
+         $$f(x^*) = n \cdot \frac{1}{(n+1)^2} + \frac{n^2}{(n+1)^2} - \frac{2n}{n+1} = \frac{n(n+1)}{(n+1)^2} - \frac{2n}{n+1} = -\frac{n}{n + 1}.$$
+    bareme:
+      - critere: "Calcul exact de $\\nabla f(x)$ et résolution de $x^* = (1/(n+1), \\dots, 1/(n+1))^\\top$"
+        points: 4
+      - critere: "Matrice hessienne $2(I_n + J_n)$ et spectre $\\{2(n+1), 2\\}$ (cas $n = 1$ mentionné)"
+        points: 3
+      - critere: "Argument de convexité globale sur $\\R^n$ et calcul du minimum $-n/(n+1)$"
+        points: 3
+
+  - id: ex-hess-ouvert-convexe-concours
+    palier: 4
+    minutes: 25
+    titre: Optimisation globale sur ]0, +∞[² (concours)
+    enonce: |
+      On considère l'ouvert $\Omega = ]0, +\infty[^2$ et la fonction $f : \Omega \to \R$ définie par :
+      $$f(x, y) = x + y + \frac{1}{xy}.$$
+      1. Justifier que $\Omega$ est un ouvert convexe et que $f \in \mathcal{C}^2(\Omega)$.
+      2. Déterminer l'unique point critique $a \in \Omega$ de $f$.
+      3. Calculer la matrice hessienne $\nabla^2 f(x, y)$ en **tout** point $(x, y) \in \Omega$, puis son déterminant et sa trace.
+      4. En déduire que $f$ est convexe sur $\Omega$ et que $a$ est le **minimum global** de $f$ sur $\Omega$. Retrouver ce résultat en deux lignes par l'inégalité arithmético-géométrique.
+    indices:
+      - "Pour le point critique : $1 - \\frac{1}{x^2 y} = 0$ et $1 - \\frac{1}{x y^2} = 0$ impliquent $x^2 y = x y^2 = 1$."
+      - "Calcule $\\det(\\nabla^2 f(x, y)) = \\frac{4}{x^4 y^4} - \\frac{1}{x^4 y^4} = \\frac{3}{x^4 y^4} > 0$ sur tout $\\Omega$ !"
+      - "Pour l'inégalité arithmético-géométrique sur trois réels $> 0$ : $\\frac{x + y + 1/(xy)}{3} \\geqslant \\sqrt[3]{x \\cdot y \\cdot \\frac{1}{xy}} = 1$."
+    correction: |
+      1. **Domaine et régularité** :
+         $\Omega = ]0, +\infty[ \times ]0, +\infty[$ est produit de deux intervalles ouverts, donc est un **ouvert convexe** de $\R^2$. Comme $(x, y) \mapsto xy$ ne s'annule pas sur $\Omega$, $f$ est de classe $\mathcal{C}^2$ sur $\Omega$.
+
+      2. **Unique point critique** :
+         $$\nabla f(x, y) = \begin{pmatrix} 1 - \frac{1}{x^2 y} \\ 1 - \frac{1}{x y^2} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \iff \begin{cases} x^2 y = 1 \\ x y^2 = 1 \end{cases}$$
+         Sur $\Omega$ ($x, y > 0$), en divisant les deux égalités on obtient $\frac{x}{y} = 1 \implies x = y$, puis $x^3 = 1 \implies x = y = 1$. L'unique point critique est $a = (1, 1)$.
+
+      3. **Hessienne en tout point de $\Omega$** :
+         $$\nabla^2 f(x, y) = \begin{pmatrix} \frac{2}{x^3 y} & \frac{1}{x^2 y^2} \\ \frac{1}{x^2 y^2} & \frac{2}{x y^3} \end{pmatrix}.$$
+         Pour tout $(x, y) \in \Omega$ :
+         $$\operatorname{tr}(\nabla^2 f(x, y)) = \frac{2}{x^3 y} + \frac{2}{x y^3} > 0, \qquad \det(\nabla^2 f(x, y)) = \frac{4}{x^4 y^4} - \frac{1}{x^4 y^4} = \frac{3}{x^4 y^4} > 0.$$
+
+      4. **Convexité et minimum global** :
+         En tout point $(x, y) \in \Omega$, la hessienne $2 \times 2$ a une trace $> 0$ et un déterminant $> 0$, donc ses deux valeurs propres sont strictement positives ($\operatorname{Sp}(\nabla^2 f(x, y)) \subset \R_+^*$).
+         $\Omega$ étant un ouvert convexe, $f$ est **convexe** sur $\Omega$ et son unique point critique $a = (1, 1)$ est son **minimum global**, de valeur $f(1, 1) = 3$.
+         *Vérification éclair (AM-GM)* : pour $x, y > 0$, $x$, $y$ et $\frac{1}{xy}$ sont strictement positifs de produit $1$, donc $x + y + \frac{1}{xy} \geqslant 3\sqrt[3]{x \cdot y \cdot \frac{1}{xy}} = 3 = f(1, 1)$.
+    bareme:
+      - critere: "Justification que $\\Omega$ est ouvert convexe et $f \\in \\mathcal{C}^2(\\Omega)$"
+        points: 2
+      - critere: "Détermination rigoureuse de l'unique point critique $(1, 1)$"
+        points: 2
+      - critere: "Calcul exact de $\\nabla^2 f(x, y)$, trace $> 0$ et déterminant $3/(x^4 y^4) > 0$ sur tout $\\Omega$"
+        points: 4
+      - critere: "Conclusion de convexité globale, valeur $f(1,1) = 3$ et vérification AM-GM"
+        points: 2

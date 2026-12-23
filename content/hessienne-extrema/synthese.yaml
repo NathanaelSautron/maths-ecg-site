@@ -1,0 +1,29 @@
+resume: |
+  Fonctions de classe $\mathcal{C}^2$, théorème de Schwarz, matrice hessienne, DL2, condition nécessaire d'ordre 1, conditions suffisantes d'ordre 2 par le spectre de la hessienne, convexité et extrema globaux.
+sections:
+  - titre: Classe C^2, Schwarz et DL d'ordre 2
+    statut: admis
+    contenu: |
+      - **Théorème de Schwarz** *(admis)* : pour $f \in \mathcal{C}^2(\Omega)$ ($\Omega$ ouvert), $\partial_{i,j}^2 f = \partial_{j,i}^2 f$, donc la matrice hessienne $\nabla^2 f(a) \in \mathcal{S}_n(\R)$ est **symétrique réelle**.
+      - **DL2** *(admis)* : $f(a + h) = f(a) + \langle \nabla f(a), h \rangle + \frac{1}{2}\,{}^t h\,\nabla^2 f(a)\,h + \|h\|_2^2\,\varepsilon(h)$ avec $\varepsilon(h) \xrightarrow[h \to 0]{} 0$.
+      - Pour $f(x) = \frac{1}{2}\,{}^t x A x + {}^t b x + c$ ($A \in \mathcal{S}_n(\R)$) : $\nabla f(x) = A x + b$ et $\nabla^2 f(x) = A$.
+  - titre: Condition nécessaire et conditions suffisantes d'ordre 2
+    statut: demontre
+    contenu: |
+      - **CN d'ordre 1** : si $\Omega$ est **ouvert**, $f \in \mathcal{C}^1(\Omega)$ et extremum local en $a \in \Omega$, alors $\nabla f(a) = 0$ (point critique). Réciproque fausse (point-selle).
+      - **CS d'ordre 2** en un point critique $a$ de $f \in \mathcal{C}^2(\Omega)$, $H = \nabla^2 f(a)$ :
+        - $\operatorname{Sp}(H) \subset \R_+^* \implies$ minimum local strict ;
+        - $\operatorname{Sp}(H) \subset \R_-^* \implies$ maximum local strict ;
+        - valeurs propres de signes contraires $\implies$ point-selle ;
+        - $0 \in \operatorname{Sp}(H)$ (sans changement de signe) $\implies$ cas douteux (étude directe de $f(a+h) - f(a)$).
+      - En dimension $2$ ($r = \partial_{11}^2 f$, $s = \partial_{12}^2 f$, $t = \partial_{22}^2 f$) : $rt - s^2 > 0$ et $r > 0 \implies$ min ; $rt - s^2 > 0$ et $r < 0 \implies$ max ; $rt - s^2 < 0 \implies$ selle ; $rt - s^2 = 0 \implies$ douteux.
+  - titre: Convexité et extrema globaux
+    statut: admis
+    contenu: |
+      - Sur un **ouvert convexe** $\Omega$, $f \in \mathcal{C}^2(\Omega)$ est convexe $\iff \forall x \in \Omega,\ \operatorname{Sp}(\nabla^2 f(x)) \subset \R_+$.
+      - Si $f$ est convexe sur un ouvert convexe $\Omega$, **tout point critique est un minimum global** (symétriquement pour concave / maximum global).
+      - Sur un **fermé borné** $K$, l'existence du min/max globaux est garantie (bornes atteintes) : étudier l'intérieur ouvert **et** le bord.
+  - titre: Application finance (utilité moyenne-variance)
+    statut: simplifie
+    contenu: |
+      Pour $U(w) = {}^t \mu w - \frac{\gamma}{2}\,{}^t w \Sigma w$ ($\gamma > 0$, $\Sigma \in \mathcal{S}_n^{++}(\R)$), $\nabla^2 U(w) = -\gamma \Sigma \in \mathcal{S}_n^{--}(\R)$ partout sur $\R^n$ : $U$ est strictement concave et son unique maximum global libre est $w^* = \frac{1}{\gamma} \Sigma^{-1} \mu$.

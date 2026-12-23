@@ -1,0 +1,127 @@
+code:
+  - id: py-hess-num
+    langage: python
+    titre: Matrice hessienne numérique et vérification du théorème de Schwarz
+    consigne: |
+      Complète `hessienne_numerique(f, x, h=1e-5)` qui approche chaque dérivée partielle seconde par différences finies centrées, puis vérifie sa symétrie (Schwarz) et sa précision sur $f(x, y) = x^3 - 3x + y^2 - 2y + 2xy$ en $(1, 1)$.
+    code: |
+      import numpy as np
+
+      def hessienne_numerique(f, x, h=1e-5):
+          x = np.asarray(x, dtype=float)
+          n = len(x)
+          H = np.zeros((n, n))
+          # À COMPLÉTER : remplir H[i, j] par différences finies centrées d'ordre 2
+          return H
+
+      def f(v):
+          x, y = v
+          return x**3 - 3*x + y**2 - 2*y + 2*x*y
+
+      H_num = hessienne_numerique(f, [1.0, 1.0])
+      H_exact = np.array([[6.0, 2.0], [2.0, 2.0]])
+      print("H_num =\n", np.round(H_num, 5))
+    solution: |
+      import numpy as np
+
+      def hessienne_numerique(f, x, h=1e-5):
+          x = np.asarray(x, dtype=float)
+          n = len(x)
+          H = np.zeros((n, n))
+          for i in range(n):
+              ei = np.zeros(n); ei[i] = 1.0
+              H[i, i] = (f(x + h * ei) - 2.0 * f(x) + f(x - h * ei)) / (h ** 2)
+              for j in range(i + 1, n):
+                  ej = np.zeros(n); ej[j] = 1.0
+                  val = (f(x + h * ei + h * ej) - f(x + h * ei - h * ej)
+                         - f(x - h * ei + h * ej) + f(x - h * ei - h * ej)) / (4.0 * h ** 2)
+                  H[i, j] = H[j, i] = val
+          return H
+
+      def f(v):
+          x, y = v
+          return x**3 - 3*x + y**2 - 2*y + 2*x*y
+
+      H_num = hessienne_numerique(f, [1.0, 1.0])
+      H_exact = np.array([[6.0, 2.0], [2.0, 2.0]])
+      print("H_num =\n", np.round(H_num, 5))
+    test: |
+      assert np.allclose(H_num, H_num.T, atol=1e-12), "La hessienne doit être symétrique"
+      assert np.allclose(H_num, H_exact, atol=1e-4), "H_num doit approcher H_exact"
+
+  - id: py-hess-classif
+    langage: python
+    titre: Classification automatique d'un point critique via np.linalg.eigvalsh
+    consigne: |
+      Complète `classer_point_critique(H, tol=1e-10)` qui renvoie `"min_local"`, `"max_local"`, `"point_selle"` ou `"douteux"` à partir des valeurs propres réelles de la hessienne symétrique `H`.
+    code: |
+      import numpy as np
+
+      def classer_point_critique(H, tol=1e-10):
+          vals = np.linalg.eigvalsh(H)
+          # À COMPLÉTER : tester le signe de vals
+          pass
+
+      c1 = classer_point_critique(np.array([[6.0, 0.0], [0.0, 2.0]]))
+      c2 = classer_point_critique(np.array([[-4.0, 2.0], [2.0, -2.0]]))
+      c3 = classer_point_critique(np.array([[-6.0, 0.0], [0.0, 2.0]]))
+      c4 = classer_point_critique(np.array([[2.0, -2.0], [-2.0, 2.0]]))
+      print(c1, c2, c3, c4)
+    solution: |
+      import numpy as np
+
+      def classer_point_critique(H, tol=1e-10):
+          vals = np.linalg.eigvalsh(H)
+          if np.all(vals > tol):
+              return "min_local"
+          if np.all(vals < -tol):
+              return "max_local"
+          if np.any(vals > tol) and np.any(vals < -tol):
+              return "point_selle"
+          return "douteux"
+
+      c1 = classer_point_critique(np.array([[6.0, 0.0], [0.0, 2.0]]))
+      c2 = classer_point_critique(np.array([[-4.0, 2.0], [2.0, -2.0]]))
+      c3 = classer_point_critique(np.array([[-6.0, 0.0], [0.0, 2.0]]))
+      c4 = classer_point_critique(np.array([[2.0, -2.0], [-2.0, 2.0]]))
+      print(c1, c2, c3, c4)
+    test: |
+      assert c1 == "min_local"
+      assert c2 == "max_local"
+      assert c3 == "point_selle"
+      assert c4 == "douteux"
+
+  - id: py-hess-utilite
+    langage: python
+    titre: Utilité moyenne-variance libre (Markowitz sans contrainte)
+    consigne: |
+      Complète `portefeuille_utilite_max(mu, Sigma, gamma)` qui résout $\gamma \Sigma w^* = \mu$, calcule $U(w^*) = \mu^\top w^* - \frac{\gamma}{2} (w^*)^\top \Sigma w^*$ et vérifie la concavité globale ($\nabla^2 U = -\gamma \Sigma \in \mathcal{S}_n^{--}$).
+    code: |
+      import numpy as np
+
+      def portefeuille_utilite_max(mu, Sigma, gamma):
+          # À COMPLÉTER : résoudre (gamma * Sigma) w = mu et renvoyer (w_star, u_max)
+          pass
+
+      mu = np.array([8.0, 5.0])
+      Sigma = np.array([[5.0, 2.0], [2.0, 2.0]])
+      w_star, u_max = portefeuille_utilite_max(mu, Sigma, gamma=2.0)
+      print("w* =", np.round(w_star, 4), "U(w*) =", round(u_max, 4))
+    solution: |
+      import numpy as np
+
+      def portefeuille_utilite_max(mu, Sigma, gamma):
+          H = -gamma * Sigma
+          if not np.all(np.linalg.eigvalsh(H) < 0):
+              raise ValueError("La fonction d'utilité n'est pas strictement concave")
+          w_star = np.linalg.solve(gamma * Sigma, mu)
+          u_max = float(mu @ w_star - 0.5 * gamma * (w_star @ Sigma @ w_star))
+          return w_star, u_max
+
+      mu = np.array([8.0, 5.0])
+      Sigma = np.array([[5.0, 2.0], [2.0, 2.0]])
+      w_star, u_max = portefeuille_utilite_max(mu, Sigma, gamma=2.0)
+      print("w* =", np.round(w_star, 4), "U(w*) =", round(u_max, 4))
+    test: |
+      assert np.allclose(w_star, np.array([0.5, 0.75]), atol=1e-12)
+      assert abs(u_max - 3.875) < 1e-12
