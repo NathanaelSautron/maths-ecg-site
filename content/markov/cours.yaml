@@ -1,0 +1,119 @@
+etapes:
+  - id: def-transition
+    titre: Chaîne de Markov homogène, matrice stochastique et graphe pondéré
+    intuition: |
+      Dans un modèle markovien (changement de régime de marché Calme/Crise, migration de notation AAA → AA → … → Défaut), l'avenir ne dépend du passé **que par l'état présent** : savoir comment on est arrivé en notation BBB aujourd'hui n'apporte aucune information supplémentaire pour prévoir la notation de l'an prochain.
+    exemple: |
+      Un marché alterne entre Calme ($1$) et Crise ($2$) : depuis Calme, il passe en Crise avec probabilité $a = 0{,}1$ (et reste Calme avec $0{,}9$) ; depuis Crise, il revient en Calme avec probabilité $b = 0{,}4$ (et reste en Crise avec $0{,}6$). La matrice de transition est :
+      $$P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}4 & 0{,}6 \end{pmatrix}.$$
+    enonce: |
+      Soit $E = \{1, \dots, N\}$ un espace d'états fini et $(X_n)_{n \in \N}$ une suite de variables aléatoires à valeurs dans $E$.
+      - **Chaîne de Markov homogène** : $(X_n)_{n \in \N}$ est une chaîne de Markov homogène de matrice de transition $P = (p_{i,j})_{1 \leqslant i, j \leqslant N}$ si pour tout $n \in \N$ et tous $i_0, \dots, i_{n-1}, i, j \in E$ (tels que l'événement conditionnant soit de probabilité $> 0$) :
+        $$\P\big(X_{n+1} = j \mid X_n = i,\ X_{n-1} = i_{n-1},\ \dots,\ X_0 = i_0\big) = \P(X_{n+1} = j \mid X_n = i) = p_{i, j}.$$
+      - **Matrice stochastique (par lignes)** : $P \in \mathcal{M}_N(\R)$ vérifie $\forall i, j,\ p_{i,j} \geqslant 0$ et $\forall i \in E,\ \sum_{j=1}^N p_{i, j} = 1$ (ce qui s'écrit matriciellement $P \mathbf{1} = \mathbf{1}$).
+      - **Graphe pondéré associé** : chaque état $i \in E$ est un sommet, et chaque transition $p_{i,j} > 0$ est une arête orientée $i \to j$ de poids $p_{i,j}$ (la somme des poids sortants de chaque sommet vaut $1$).
+    piege: |
+      Bien vérifier la **convention** (lignes vs colonnes) ! En probabilités et dans les agences de notation (S&P, Moody's), $p_{i,j} = \P(i \to j)$ est la probabilité de passer de la **ligne $i$** vers la **colonne $j$**, donc chaque **ligne** somme à $1$ et on multiplie à **gauche** par un vecteur ligne ($\pi_{n+1} = \pi_n P$). En algèbre linéaire pure, certains énoncés utilisent la transposée ${}^t P$ (colonnes de somme $1$ et vecteur colonne $U_{n+1} = ({}^t P) U_n$).
+    question:
+      id: q-mkv-stoch
+      type: numerique
+      enonce: |
+        Pour quelle valeur de $x$ la matrice $P = \begin{pmatrix} 0{,}7 & x & 0{,}1 \\ 0{,}2 & 0{,}5 & 0{,}3 \\ 0 & 0{,}4 & 0{,}6 \end{pmatrix}$ est-elle une matrice de transition (stochastique par lignes) ?
+      reponse: 0.2
+      tolerance: 0.001
+      explication: |
+        La première ligne doit sommer à $1$ : $0{,}7 + x + 0{,}1 = 1 \implies x = 0{,}2$ (bien $\geqslant 0$).
+
+  - id: loi-instant-n
+    titre: Loi à l'instant n (π_n = π_0 P^n) et équation de Chapman-Kolmogorov
+    intuition: |
+      Passer de la distribution des états à la date $n$ à celle de la date $n + 1$ consiste simplement à appliquer la formule des probabilités totales — ce qui s'écrit exactement comme un produit matrice-vecteur $\pi_{n+1} = \pi_n P$. Calculer la loi à horizon $10$ ans revient donc à calculer la puissance matricielle $P^{10}$ !
+    exemple: |
+      Pour $P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}4 & 0{,}6 \end{pmatrix}$ et $\pi_0 = (1, 0)$, on a $\pi_1 = (0{,}9,\ 0{,}1)$ puis $\pi_2 = (0{,}9 \times 0{,}9 + 0{,}1 \times 0{,}4,\ 0{,}9 \times 0{,}1 + 0{,}1 \times 0{,}6) = (0{,}85,\ 0{,}15)$.
+    enonce: |
+      On note $\pi_n = \big(\P(X_n = 1), \dots, \P(X_n = N)\big) \in \mathcal{M}_{1, N}(\R)$ le **vecteur ligne** représentant la loi de $X_n$.
+      - **Relation de récurrence** *(démontré par la formule des probabilités totales)* :
+        $$\forall j \in E, \quad \P(X_{n+1} = j) = \sum_{i=1}^N \P(X_n = i)\,\P(X_{n+1} = j \mid X_n = i) = \sum_{i=1}^N (\pi_n)_i\,p_{i,j},$$
+        ce qui s'écrit matriciellement $\pi_{n+1} = \pi_n P$, et par récurrence immédiate :
+        $$\forall n \in \N, \qquad \pi_n = \pi_0 P^n.$$
+      - **Interprétation de $P^n$** *(démontré)* : pour tous $i, j \in E$ et $n \in \N$, le coefficient $(i, j)$ de $P^n$ vaut :
+        $$(P^n)_{i, j} = \P(X_n = j \mid X_0 = i)$$
+        (probabilité de transition en $n$ étapes de $i$ vers $j$). En particulier, toute puissance $P^n$ d'une matrice stochastique est encore stochastique, et $P^{m + n} = P^m P^n$ (**équation de Chapman-Kolmogorov**).
+    piege: |
+      Ne pas inverser l'ordre du produit : avec la convention stochastique par lignes, c'est **$\pi_0 P^n$** (vecteur ligne à gauche), et **non** $P^n \pi_0$ ! Si l'on travaille avec des vecteurs colonnes $u_n = {}^t \pi_n$, alors $u_n = ({}^t P)^n u_0$.
+    question:
+      id: q-mkv-p2
+      type: numerique
+      enonce: |
+        Soit $P = \begin{pmatrix} 0{,}8 & 0{,}2 \\ 0{,}3 & 0{,}7 \end{pmatrix}$. Quelle est la probabilité $\P(X_2 = 1 \mid X_0 = 1)$ (coefficient $(1, 1)$ de $P^2$) ?
+      reponse: 0.7
+      tolerance: 0.001
+      explication: |
+        $(P^2)_{1,1} = 0{,}8 \times 0{,}8 + 0{,}2 \times 0{,}3 = 0{,}64 + 0{,}06 = 0{,}70$.
+
+  - id: loi-stationnaire
+    titre: Distributions stationnaires (π P = π) et valeurs propres
+    intuition: |
+      Une **distribution stationnaire** $\pi$ est un état d'équilibre probabiliste : si le marché démarre selon la loi $\pi$, il reste exactement dans la même loi $\pi$ à tous les instants futurs ($\pi_n = \pi$ pour tout $n$). Algébriquement, c'est un vecteur propre à gauche de $P$ pour la valeur propre $1$ !
+    exemple: |
+      Pour $P = \begin{pmatrix} 1 - a & a \\ b & 1 - b \end{pmatrix}$ avec $a + b > 0$, $\pi P = \pi$ équivaut à $(1 - a)\pi_1 + b\pi_2 = \pi_1 \iff a\pi_1 = b\pi_2$. Avec $\pi_1 + \pi_2 = 1$, on obtient l'unique distribution stationnaire :
+      $$\pi = \left(\frac{b}{a + b},\ \frac{a}{a + b}\right).$$
+    enonce: |
+      - **Définition** : un vecteur ligne $\pi = (\pi_1, \dots, \pi_N)$ est une **distribution stationnaire** (ou **invariante**) pour $P$ si :
+        1. $\forall i \in E,\ \pi_i \geqslant 0$ et $\sum_{i=1}^N \pi_i = 1$ (c'est une loi de probabilité sur $E$) ;
+        2. $\pi P = \pi$ (équivalent à ${}^t P\,{}^t \pi = {}^t \pi$).
+      - **Propriétés spectrales des matrices stochastiques** *(démontré)* :
+        1. Comme $P \mathbf{1} = \mathbf{1}$ ($\mathbf{1} \neq 0$), **$1$ est toujours valeur propre de $P$** (et donc de ${}^t P$).
+        2. Toute valeur propre réelle $\lambda$ de $P$ vérifie **$|\lambda| \leqslant 1$**.
+        *(Preuve : si $P v = \lambda v$ ($v \neq 0$), choisissons $i_0$ tel que $|v_{i_0}| = \max_k |v_k| > 0$. Alors $|\lambda|\,|v_{i_0}| = |\sum_j p_{i_0, j} v_j| \leqslant \sum_j p_{i_0, j} |v_{i_0}| = |v_{i_0}|$, d'où $|\lambda| \leqslant 1$.)*
+      - **Existence** *(admis en général, démontré en dim. 2)* : toute chaîne de Markov finie possède au moins une distribution stationnaire (elle peut ne pas être unique s'il existe plusieurs classes fermées, ex. $P = I_2$).
+    piege: |
+      Résoudre uniquement $\pi P = \pi$ laisse un système **lié** (car $1 \in \operatorname{Sp}(P)$, donc $\operatorname{rg}(P - I_N) \leqslant N - 1$) : il faut **toujours** ajouter l'équation de normalisation $\sum_{i=1}^N \pi_i = 1$ (et vérifier $\pi_i \geqslant 0$ !).
+    question:
+      id: q-mkv-stat-2
+      type: numerique
+      enonce: |
+        Pour la matrice $P = \begin{pmatrix} 0{,}8 & 0{,}2 \\ 0{,}3 & 0{,}7 \end{pmatrix}$, que vaut la probabilité stationnaire $\pi_1$ de l'état $1$ ?
+      reponse: 0.6
+      tolerance: 0.01
+      explication: |
+        Ici $a = 0{,}2$ et $b = 0{,}3$, donc $\pi_1 = \frac{b}{a + b} = \frac{0{,}3}{0{,}2 + 0{,}3} = 0{,}6$ (et $\pi_2 = 0{,}4$).
+
+  - id: asymptotique-ergodique
+    titre: Comportement asymptotique, convergence et états absorbants
+    intuition: |
+      Que devient $\pi_n = \pi_0 P^n$ à long terme ($n \to +\infty$) ? Si la chaîne est « bien mélangée » (par exemple tous les $p_{i,j} > 0$), elle **oublie** son état initial et converge exponentiellement vite vers l'unique loi stationnaire $\pi$. En présence d'un état absorbant (Défaut), elle converge vers cet état absorbant — et la question financière clé devient le **temps moyen avant absorption**.
+    exemple: |
+      Si $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ (chaîne **périodique**), l'unique loi stationnaire est $\pi = (0{,}5,\ 0{,}5)$, mais $\operatorname{Sp}(P) = \{1, -1\}$ : $P^{2k} = I_2$ et $P^{2k+1} = P$, donc $\pi_n$ oscille sans converger si $\pi_0 \neq \pi$ !
+    enonce: |
+      - **Étude par diagonalisation** : si $P = Q D Q^{-1}$ avec $D = \operatorname{diag}(1, \lambda_2, \dots, \lambda_N)$ et $1 > |\lambda_2| \geqslant \dots \geqslant |\lambda_N|$ (toutes les autres valeurs propres de module $< 1$), alors $D^n \to \operatorname{diag}(1, 0, \dots, 0)$, donc $P^n$ converge vers une matrice de rang $1$ dont toutes les lignes sont égales à l'unique loi stationnaire $\pi$, et $\pi_n = \pi_0 P^n \to \pi$ à la vitesse $O(|\lambda_2|^n)$.
+      - **Théorème de convergence (matrices strictement positives / primitives)** *(admis)* : s'il existe un entier $k \geqslant 1$ tel que tous les coefficients de $P^k$ soient **strictement positifs** (en particulier si tous les $p_{i,j} > 0$), alors $P$ admet une **unique** distribution stationnaire $\pi$ (à composantes $> 0$) et pour toute loi initiale $\pi_0$, $\lim_{n \to +\infty} \pi_0 P^n = \pi$.
+      - **États absorbants et temps d'absorption** : un état $i$ est **absorbant** si $p_{i, i} = 1$. Si tout état $i \notin A$ peut atteindre l'ensemble absorbant $A$ avec probabilité strictement positive (de sorte que $I - Q$ est inversible et les espérances $m_i = \E(T \mid X_0 = i)$ sont finies), on conditionne au premier pas :
+        $$m_i = 1 + \sum_{j \notin A} p_{i, j}\,m_j \qquad \text{(système linéaire } (I - Q) m = \mathbf{1}\text{)}.$$
+    piege: |
+      L'unicité de la distribution stationnaire **ne garantit pas** la convergence de $\pi_n$ : une chaîne périodique comme $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ a une unique loi stationnaire $(1/2, 1/2)$ mais $-1 \in \operatorname{Sp}(P)$ empêche la convergence !
+    question:
+      id: q-mkv-conv-vp
+      type: vraifaux
+      enonce: |
+        Si une matrice de transition $P \in \mathcal{M}_2(\R)$ vérifie $p_{i,j} > 0$ pour tous $i, j$, alors pour toute loi initiale $\pi_0$, la suite $\pi_n = \pi_0 P^n$ converge vers l'unique distribution stationnaire $\pi$.
+      reponse: true
+      explication: |
+        Vrai : $P > 0$ assure $a, b \in ]0, 1[$, donc $|\lambda_2| = |1 - a - b| < 1$ et $\pi_n \to \pi = (\frac{b}{a+b}, \frac{a}{a+b})$.
+
+methodes:
+  - id: m-mkv-stationnaire
+    si: "tu dois trouver la (ou les) distribution(s) stationnaire(s) d'une chaîne de Markov de matrice $P$"
+    alors: |
+      1. Écris le système $\pi P = \pi$ (en multipliant $\pi$ par chaque **colonne** de $P$) ; une équation est redondante (car $P \mathbf{1} = \mathbf{1}$).
+      2. Remplace l'équation redondante par la condition de normalisation $\sum_{i=1}^N \pi_i = 1$.
+      3. Résous et vérifie que chaque $\pi_i \geqslant 0$ et que $\pi P = \pi$.
+  - id: m-mkv-puissance
+    si: "tu dois calculer $\\pi_n = \\pi_0 P^n$ et sa limite quand $n \\to +\\infty$"
+    alors: |
+      - **En dimension $2$** : écris la suite arithmético-géométrique $p_{n+1} = (1 - a - b) p_n + b$, de point fixe $\pi_1 = \frac{b}{a + b}$, d'où $p_n = \pi_1 + (p_0 - \pi_1)(1 - a - b)^n$.
+      - **En dimension $N \geqslant 3$** : diagonalise $P = Q D Q^{-1}$ (en sachant déjà que $1 \in \operatorname{Sp}(P)$ !), puis $P^n = Q D^n Q^{-1}$, et passe à la limite si toutes les valeurs propres $\neq 1$ vérifient $|\lambda| < 1$.
+  - id: m-mkv-absorption
+    si: "tu dois calculer le temps moyen d'absorption $m_i$ avant d'atteindre un état absorbant (ex. défaut)"
+    alors: |
+      Pose $m_i = 0$ pour l'état absorbant, écris pour chaque état transitoire $i$ l'équation au premier pas $m_i = 1 + \sum_{j \notin A} p_{i,j} m_j$, puis résous le système linéaire $(I - Q) m = \mathbf{1}$.

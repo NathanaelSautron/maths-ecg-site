@@ -1,0 +1,151 @@
+entree:
+  - id: e-mkv-stoch-ligne
+    type: vraifaux
+    enonce: |
+      Dans une matrice de transition stochastique par lignes $P$, la somme des coefficients de chaque **ligne** vaut $1$.
+    reponse: true
+    explication: |
+      Vrai : depuis tout état $i$, la chaîne doit aller vers un état $j \in E$, donc $\sum_j \P(X_{n+1} = j \mid X_n = i) = 1$.
+  - id: e-mkv-vp1
+    type: vraifaux
+    enonce: |
+      Le réel $1$ est toujours valeur propre d'une matrice stochastique $P \in \mathcal{M}_N(\R)$.
+    reponse: true
+    explication: |
+      Vrai : $P \mathbf{1} = \mathbf{1}$ avec $\mathbf{1} = (1, \dots, 1)^\top \neq 0$.
+  - id: e-mkv-absorb
+    type: vraifaux
+    enonce: |
+      Si la ligne $i$ de $P$ vérifie $p_{i, i} = 1$, alors l'état $i$ est absorbant : une fois atteint, la chaîne ne le quitte plus.
+    reponse: true
+    explication: |
+      Vrai : comme $\sum_j p_{i,j} = 1$ et $p_{i,j} \geqslant 0$, $p_{i,i} = 1$ implique $p_{i,j} = 0$ pour tout $j \neq i$.
+  - id: e-mkv-2etats-stat
+    type: numerique
+    enonce: |
+      Soit $P = \begin{pmatrix} 0{,}7 & 0{,}3 \\ 0{,}7 & 0{,}3 \end{pmatrix}$. Quelle est la probabilité stationnaire $\pi_1$ de l'état $1$ ?
+    reponse: 0.7
+    tolerance: 0.01
+    explication: |
+      Les deux lignes sont identiques égales à $(0{,}7,\ 0{,}3)$ : dès $n = 1$, $\pi_n = (0{,}7,\ 0{,}3)$, donc $\pi_1 = 0{,}7$.
+  - id: e-mkv-vp2
+    type: vraifaux
+    enonce: |
+      Une matrice stochastique $P \in \mathcal{M}_N(\R)$ peut posséder la valeur propre $2$.
+    reponse: false
+    explication: |
+      Faux : toute valeur propre réelle $\lambda$ d'une matrice stochastique vérifie $|\lambda| \leqslant 1$.
+
+sortie:
+  - id: s-mkv-stoch-prod
+    etape: def-transition
+    type: vraifaux
+    enonce: |
+      Le produit $P Q$ de deux matrices stochastiques par lignes de même taille est toujours une matrice stochastique par lignes.
+    reponse: true
+    explication: |
+      Vrai : $PQ$ est à coefficients $\geqslant 0$ et $(PQ)\mathbf{1} = P(Q\mathbf{1}) = P\mathbf{1} = \mathbf{1}$.
+  - id: s-mkv-p2-calc
+    etape: loi-instant-n
+    type: numerique
+    enonce: |
+      Soit $P = \begin{pmatrix} 0{,}6 & 0{,}4 \\ 0{,}5 & 0{,}5 \end{pmatrix}$ et $\pi_0 = (1, 0)$. Que vaut $\P(X_2 = 1)$ ?
+    reponse: 0.56
+    tolerance: 0.005
+    explication: |
+      $\pi_1 = (0{,}6,\ 0{,}4)$, donc $\P(X_2 = 1) = 0{,}6 \times 0{,}6 + 0{,}4 \times 0{,}5 = 0{,}36 + 0{,}20 = 0{,}56$.
+  - id: s-mkv-ordre-prod
+    etape: loi-instant-n
+    type: qcm
+    enonce: |
+      Avec une matrice $P$ stochastique par lignes et un vecteur ligne $\pi_0$, la loi $\pi_n$ à l'instant $n$ vaut :
+    choix:
+      - "$P^n \\pi_0$"
+      - "$\\pi_0 P^n$"
+      - "$n \\pi_0 P$"
+      - "$\\pi_0 ({}^t P)^n$"
+    reponses: [1]
+    explication: |
+      $\pi_{n+1} = \pi_n P$ donne par récurrence $\pi_n = \pi_0 P^n$.
+  - id: s-mkv-stat-2x2
+    etape: loi-stationnaire
+    type: numerique
+    enonce: |
+      Pour $P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}3 & 0{,}7 \end{pmatrix}$, que vaut la probabilité stationnaire $\pi_1$ de l'état $1$ ?
+    reponse: 0.75
+    tolerance: 0.01
+    explication: |
+      $a = 0{,}1$, $b = 0{,}3$, donc $\pi_1 = \frac{b}{a + b} = \frac{0{,}3}{0{,}4} = 0{,}75$.
+  - id: s-mkv-stat-unicite
+    etape: loi-stationnaire
+    type: vraifaux
+    enonce: |
+      Toute matrice stochastique $P \in \mathcal{M}_N(\R)$ admet une **unique** distribution stationnaire.
+    reponse: false
+    explication: |
+      Faux : par exemple $P = I_2$ est stochastique et **toute** loi $(\alpha, 1 - \alpha)$ ($\alpha \in [0, 1]$) est stationnaire !
+  - id: s-mkv-vp2-val
+    etape: loi-stationnaire
+    type: numerique
+    enonce: |
+      Quelle est la seconde valeur propre $\lambda_2 \neq 1$ de la matrice $P = \begin{pmatrix} 0{,}85 & 0{,}15 \\ 0{,}25 & 0{,}75 \end{pmatrix}$ ?
+    reponse: 0.6
+    tolerance: 0.01
+    explication: |
+      $\operatorname{tr}(P) = 0{,}85 + 0{,}75 = 1{,}60 = 1 + \lambda_2 \implies \lambda_2 = 0{,}60$ ($= 1 - a - b = 1 - 0{,}15 - 0{,}25$).
+  - id: s-mkv-periodique
+    etape: asymptotique-ergodique
+    type: vraifaux
+    enonce: |
+      Si une chaîne de Markov finie possède une unique distribution stationnaire $\pi$, alors $\pi_0 P^n$ converge nécessairement vers $\pi$ pour toute loi initiale $\pi_0$.
+    reponse: false
+    explication: |
+      Faux : la chaîne périodique $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ a pour unique loi stationnaire $(0{,}5,\ 0{,}5)$ mais oscille sans converger pour $\pi_0 = (1, 0)$.
+  - id: s-mkv-pos-vp
+    etape: asymptotique-ergodique
+    type: vraifaux
+    enonce: |
+      Si tous les coefficients de $P \in \mathcal{M}_N(\R)$ stochastique sont strictement positifs ($P > 0$), alors $-1$ ne peut pas être valeur propre de $P$.
+    reponse: true
+    explication: |
+      Vrai : démontré dans l'exercice 4 (si $Pv = -v$ avec $v_{i_0} = \max|v_k| > 0$, alors $\sum p_{i_0,j}(v_j + v_{i_0}) = 0 \implies v_{i_0} = -v_{i_0} = 0$, absurde).
+  - id: s-mkv-defaut-2ans
+    etape: asymptotique-ergodique
+    type: numerique
+    enonce: |
+      Pour la matrice de crédit $P = \begin{pmatrix} 0{,}90 & 0{,}08 & 0{,}02 \\ 0{,}10 & 0{,}80 & 0{,}10 \\ 0 & 0 & 1 \end{pmatrix}$, quelle est la probabilité de défaut cumulée à $2$ ans d'un émetteur initialement noté **HY** (en décimal, à $0{,}001$ près) ?
+    reponse: 0.182
+    tolerance: 0.002
+    explication: |
+      À 1 an depuis HY : $\pi_1 = (0{,}10,\ 0{,}80,\ 0{,}10)$. À 2 ans : $\P(X_2 = \text{D}) = 0{,}10 \times 0{,}02 + 0{,}80 \times 0{,}10 + 0{,}10 \times 1 = 0{,}002 + 0{,}080 + 0{,}100 = 0{,}182$ ($18{,}2\,\%$).
+  - id: s-mkv-duree-crise
+    etape: asymptotique-ergodique
+    type: numerique
+    enonce: |
+      Dans une chaîne à 2 régimes où $b = \P(\text{Crise} \to \text{Calme}) = 0{,}25$ par mois, quelle est la durée moyenne (en mois) d'un épisode de crise ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      La durée de séjour suit une loi géométrique $\mathcal{G}(0{,}25)$, d'espérance $\frac{1}{0{,}25} = 4$ mois.
+  - id: s-mkv-lim-mat
+    etape: asymptotique-ergodique
+    type: qcm
+    enonce: |
+      Si $P > 0$ admet pour unique distribution stationnaire $\pi = (0{,}2,\ 0{,}8)$, quelle est la matrice limite $\lim_{n \to +\infty} P^n$ ?
+    choix:
+      - "$I_2$"
+      - "$\\begin{pmatrix} 0{,}2 & 0 \\\\ 0 & 0{,}8 \\end{pmatrix}$"
+      - "$\\begin{pmatrix} 0{,}2 & 0{,}8 \\\\ 0{,}2 & 0{,}8 \\end{pmatrix}$"
+      - "$\\begin{pmatrix} 0{,}2 & 0{,}2 \\\\ 0{,}8 & 0{,}8 \\end{pmatrix}$"
+    reponses: [2]
+    explication: |
+      Chaque ligne de $P^n$ (loi partant de l'état $i$) converge vers la loi stationnaire $\pi = (0{,}2,\ 0{,}8)$.
+  - id: s-mkv-absorb-1etat
+    etape: asymptotique-ergodique
+    type: numerique
+    enonce: |
+      Un émetteur noté B fait défaut chaque année avec probabilité $0{,}05$ (sinon reste B). Quel est son temps moyen avant défaut (en années) ?
+    reponse: 20
+    tolerance: 0
+    explication: |
+      $m = 1 + 0{,}95 m \implies 0{,}05 m = 1 \implies m = 20$ ans (loi géométrique $\mathcal{G}(0{,}05)$).

@@ -1,0 +1,66 @@
+flashcards:
+  - id: fc-mkv-prop
+    type: definition
+    recto: |
+      Quelle propriété définit une chaîne de Markov homogène $(X_n)_{n \in \N}$ de matrice de transition $P = (p_{i,j})$ ?
+    verso: |
+      Le futur ne dépend du passé que par le présent :
+      $$\P(X_{n+1} = j \mid X_n = i, X_{n-1} = i_{n-1}, \dots, X_0 = i_0) = \P(X_{n+1} = j \mid X_n = i) = p_{i,j}.$$
+  - id: fc-mkv-stoch
+    type: definition
+    recto: |
+      Quelles sont les deux conditions pour qu'une matrice $P \in \mathcal{M}_N(\R)$ soit **stochastique (par lignes)** ?
+    verso: |
+      1. $\forall i, j,\ p_{i,j} \geqslant 0$ ;
+      2. $\forall i,\ \sum_{j=1}^N p_{i,j} = 1$ (ce qui s'écrit $P \mathbf{1} = \mathbf{1}$).
+  - id: fc-mkv-loi-n
+    type: formule
+    recto: |
+      Avec la convention stochastique par lignes, comment s'exprime la loi $\pi_n$ (vecteur ligne) à l'instant $n$ en fonction de $\pi_0$ et $P$ ? Que représente $(P^n)_{i,j}$ ?
+    verso: |
+      $$\pi_n = \pi_0 P^n, \qquad (P^n)_{i, j} = \P(X_n = j \mid X_0 = i).$$
+      *(Attention : vecteur ligne à **gauche** de $P^n$ !)*
+  - id: fc-mkv-stat-def
+    type: definition
+    recto: |
+      Quand dit-on qu'un vecteur ligne $\pi = (\pi_1, \dots, \pi_N)$ est une **distribution stationnaire** pour $P$ ?
+    verso: |
+      Lorsque $\pi_i \geqslant 0$ pour tout $i$, $\sum_{i=1}^N \pi_i = 1$, et **$\pi P = \pi$** (vecteur propre à gauche associé à $\lambda = 1$).
+  - id: fc-mkv-2etats
+    type: formule
+    recto: |
+      Pour $P = \begin{pmatrix} 1 - a & a \\ b & 1 - b \end{pmatrix}$ ($a, b \in [0, 1]$, $a + b > 0$), quelles sont ses valeurs propres et son unique distribution stationnaire ?
+    verso: |
+      $\operatorname{Sp}(P) = \{1,\ 1 - a - b\}$ et $\pi = \left(\frac{b}{a + b},\ \frac{a}{a + b}\right)$.
+      De plus, $p_n = \pi_1 + (p_0 - \pi_1)(1 - a - b)^n$.
+  - id: fc-mkv-vp-bornes
+    type: hypotheses
+    recto: |
+      Que sait-on toujours du spectre réel d'une matrice stochastique $P \in \mathcal{M}_N(\R)$ ?
+    verso: |
+      **$1$ est toujours valeur propre** ($P \mathbf{1} = \mathbf{1}$), et toute valeur propre réelle $\lambda$ de $P$ vérifie **$|\lambda| \leqslant 1$**.
+  - id: fc-mkv-conv
+    type: hypotheses
+    recto: |
+      Quelle condition simple sur $P$ garantit l'unicité de la distribution stationnaire $\pi$ **et** la convergence $\pi_0 P^n \to \pi$ pour toute loi initiale $\pi_0$ ?
+    verso: |
+      S'il existe $k \geqslant 1$ tel que tous les coefficients de $P^k$ soient **strictement positifs** ($P^k > 0$, en particulier si $P > 0$). Alors $P^n$ converge vers la matrice dont toutes les lignes valent $\pi$.
+  - id: fc-mkv-periodique
+    type: hypotheses
+    recto: |
+      L'unicité de la distribution stationnaire $\pi$ garantit-elle que $\pi_0 P^n$ converge vers $\pi$ ?
+    verso: |
+      **Non !** Contre-exemple : $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ a pour unique loi stationnaire $(0{,}5,\ 0{,}5)$, mais $-1 \in \operatorname{Sp}(P)$ et $P^n$ oscille sans converger.
+  - id: fc-mkv-absorbant
+    type: methode
+    recto: |
+      Comment calcule-t-on le vecteur $m$ des temps moyens avant absorption depuis les états transitoires (sous-matrice $Q$) ?
+    verso: |
+      Par conditionnement au premier pas : $m_i = 1 + \sum_{j \notin A} p_{i,j} m_j$, soit le système linéaire :
+      $$(I - Q)\,m = \mathbf{1}.$$
+  - id: fc-mkv-duree-regime
+    type: formule
+    recto: |
+      Dans une chaîne à deux régimes où la probabilité de rester en crise d'un mois à l'autre vaut $1 - b$ ($b > 0$), quelle est la durée moyenne d'un épisode de crise ?
+    verso: |
+      Le temps de séjour suit une loi géométrique $\mathcal{G}(b)$, donc la durée moyenne vaut **$\frac{1}{b}$** mois.

@@ -1,0 +1,25 @@
+resume: |
+  Chaînes de Markov homogènes finies, matrices stochastiques par lignes, loi à l'instant $n$ ($\pi_n = \pi_0 P^n$), distributions stationnaires ($\pi P = \pi$), convergence asymptotique et temps d'absorption.
+sections:
+  - titre: Chaîne de Markov et loi à l'instant n
+    statut: demontre
+    contenu: |
+      - **Propriété de Markov** : $\P(X_{n+1} = j \mid X_n = i, \dots, X_0 = i_0) = p_{i,j}$.
+      - **Matrice stochastique par lignes** : $p_{i,j} \geqslant 0$ et $P \mathbf{1} = \mathbf{1}$ (stable par produit).
+      - **Loi en vecteur ligne** : $\pi_{n+1} = \pi_n P \implies \pi_n = \pi_0 P^n$, avec $(P^n)_{i,j} = \P(X_n = j \mid X_0 = i)$ et $P^{m+n} = P^m P^n$ (Chapman-Kolmogorov).
+  - titre: Distributions stationnaires et propriétés spectrales
+    statut: demontre
+    contenu: |
+      - $\pi$ est **stationnaire** ssi $\pi_i \geqslant 0$, $\sum \pi_i = 1$ et **$\pi P = \pi$** (toujours ajouter $\sum \pi_i = 1$ pour résoudre).
+      - $1 \in \operatorname{Sp}(P)$ et toute valeur propre réelle $\lambda$ de $P$ vérifie $|\lambda| \leqslant 1$.
+      - En dimension $2$ ($P = \begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$, $a+b > 0$) : $\operatorname{Sp}(P) = \{1, 1-a-b\}$ et $\pi = \left(\frac{b}{a+b}, \frac{a}{a+b}\right)$.
+  - titre: Convergence asymptotique et états absorbants
+    statut: admis
+    contenu: |
+      - **Théorème de convergence** *(admis)* : s'il existe $k \geqslant 1$ tel que $P^k > 0$, alors $\pi$ est unique et $\pi_0 P^n \to \pi$ pour toute loi initiale $\pi_0$ ($P^n$ converge vers la matrice dont toutes les lignes valent $\pi$).
+      - Attention aux chaînes **périodiques** (ex. $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$) : $\pi$ unique mais pas de convergence.
+      - **Temps moyen avant absorption** *(démontré par conditionnement, si tout état transitoire peut atteindre $A$, donc $I - Q$ inversible)* : pour la sous-matrice $Q$ des états transitoires, $(I - Q) m = \mathbf{1}$.
+  - titre: Application finance (migrations de crédit et régimes)
+    statut: simplifie
+    contenu: |
+      Les matrices de migration de crédit (IG / HY / Défaut) donnent les probabilités de défaut cumulées à horizon $T$ via la colonne Défaut de $P^T$, et le temps moyen avant défaut via $(I - Q)^{-1}\mathbf{1}$.

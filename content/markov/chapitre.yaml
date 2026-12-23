@@ -1,0 +1,44 @@
+id: markov
+titre: Chaînes de Markov
+prerequis: [diagonalisation, va-discretes, graphes]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Chaîne de Markov homogène à espace d'états fini et matrice de transition stochastique"
+    - "Loi à l'instant $n$ : $\\pi_n = \\pi_0 P^n$ et lien avec les graphes pondérés"
+    - "Distributions stationnaires ($\\pi P = \\pi$) et lien avec les valeurs propres"
+    - "Comportement asymptotique, états absorbants et convergence vers la loi stationnaire"
+manuel:
+  - source: complements
+    chapitre: Compléments ECG
+    pages: 1-20
+    note: Chaînes de Markov à espace d'états fini (appliquées & finance)
+objectif:
+  savoirFaire:
+    - "Modéliser un système dynamique aléatoire par une matrice de transition stochastique $P$ (somme de chaque ligne égale à $1$) et son graphe pondéré."
+    - "Calculer la loi à l'instant $n$ via $\\pi_n = \\pi_0 P^n$ et interpréter les coefficients $(P^n)_{i,j}$."
+    - "Déterminer les distributions stationnaires ($\\pi P = \\pi$, $\\sum \\pi_i = 1$, $\\pi_i \\geqslant 0$) et étudier la convergence de $P^n$ par diagonalisation."
+    - "Calculer des probabilités de défaut cumulées et des temps moyens d'absorption dans un modèle de migration de crédit."
+finance:
+  titre: Matrice de migration de notations de crédit et probabilité de défaut cumulée
+  probleme: |
+    Une agence de notation regroupe les émetteurs en trois états : **IG** (Investment Grade), **HY** (High Yield) et **D** (Défaut, état absorbant). La matrice de transition annuelle est :
+    $$P = \begin{pmatrix} 0{,}90 & 0{,}08 & 0{,}02 \\ 0{,}10 & 0{,}80 & 0{,}10 \\ 0 & 0 & 1 \end{pmatrix}.$$
+    1. Vérifier que $P$ est une matrice stochastique et interpréter sa troisième ligne.
+    2. Pour un émetteur noté **IG** aujourd'hui ($\pi_0 = (1, 0, 0)$), calculer sa distribution de notation à $1$ an ($\pi_1$) puis à $2$ ans ($\pi_2 = \pi_1 P$).
+    3. Quelle est sa probabilité de défaut cumulée à $2$ ans ? Quelle est l'unique distribution stationnaire de $P$ ?
+  resolution: |
+    1. **Matrice stochastique** : tous les coefficients sont dans $[0, 1]$ et chaque ligne somme à $1$ ($0{,}90 + 0{,}08 + 0{,}02 = 1$, $0{,}10 + 0{,}80 + 0{,}10 = 1$, $0 + 0 + 1 = 1$). La troisième ligne $(0, 0, 1)$ signifie que l'état **D** est **absorbant** : une fois en défaut, l'émetteur y reste avec probabilité $1$.
+    2. **Distribution à 1 an et à 2 ans** :
+       - À $1$ an : $\pi_1 = \pi_0 P = (0{,}90,\ 0{,}08,\ 0{,}02)$.
+       - À $2$ ans : $\pi_2 = \pi_1 P$ donne :
+         - $\P(X_2 = \text{IG}) = 0{,}90 \times 0{,}90 + 0{,}08 \times 0{,}10 + 0{,}02 \times 0 = 0{,}818$,
+         - $\P(X_2 = \text{HY}) = 0{,}90 \times 0{,}08 + 0{,}08 \times 0{,}80 + 0{,}02 \times 0 = 0{,}136$,
+         - $\P(X_2 = \text{D}) = 0{,}90 \times 0{,}02 + 0{,}08 \times 0{,}10 + 0{,}02 \times 1 = 0{,}018 + 0{,}008 + 0{,}020 = 0{,}046$.
+         *(Vérification : $0{,}818 + 0{,}136 + 0{,}046 = 1$.)*
+    3. **Défaut cumulé et loi stationnaire** : la probabilité de défaut cumulée à $2$ ans vaut **$4{,}6\,\%$**. L'équation $\pi P = \pi$ donne $0{,}90\pi_1 + 0{,}10\pi_2 = \pi_1 \implies \pi_1 = \pi_2$, puis $0{,}08\pi_1 + 0{,}80\pi_2 = \pi_2 \implies 0{,}12\pi_2 = 0 \implies \pi_1 = \pi_2 = 0$ et $\pi_3 = 1$ : l'unique loi stationnaire est $\pi_\infty = (0, 0, 1)$ (à horizon infini, tous les émetteurs finissent absorbés par le défaut).
+visualisations:
+  - id: chaine-markov
+    titre: Convergence d'une chaîne de Markov à deux états (Calme / Crise)
+    description: "Fais varier les probabilités de transition $a$, $b$ et l'état initial $p_0$ : observe la convergence de $\\P(X_n = \\text{Calme})$ vers la loi stationnaire $\\pi_C = \\frac{b}{a+b}$ au rythme $|1 - a - b|^n$."

@@ -21,5 +21,6 @@ export const VIZ_IDS = [
   'densite-quantile',
   'covariance-correlation',
   'convolution-somme',
+  'chaine-markov',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

@@ -1,0 +1,165 @@
+exercices:
+  - id: ex-mkv-2etats
+    palier: 1
+    minutes: 15
+    titre: Régimes de marché (Calme / Crise) et formule explicite de π_n
+    enonce: |
+      Un modèle à deux régimes (état $1$ : Calme, état $2$ : Crise) a pour matrice de transition mensuelle :
+      $$P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}4 & 0{,}6 \end{pmatrix}.$$
+      On note $p_n = \P(X_n = 1)$ la probabilité d'être en régime Calme au mois $n$, en supposant $p_0 = 1$.
+      1. Calculer $p_1$ et $p_2$.
+      2. Établir la relation de récurrence $p_{n+1} = 0{,}5\,p_n + 0{,}4$ pour tout $n \in \N$.
+      3. Déterminer la distribution stationnaire $\pi = (\pi_1, \pi_2)$, puis exprimer $p_n$ en fonction de $n$ et donner sa limite quand $n \to +\infty$.
+    indices:
+      - "Utilise $\\P(X_n = 2) = 1 - p_n$ dans $p_{n+1} = 0{,}9 p_n + 0{,}4(1 - p_n)$."
+      - "C'est une suite arithmético-géométrique : trouve son point fixe $\\ell = 0{,}5\\ell + 0{,}4$."
+      - "La suite $v_n = p_n - 0{,}8$ est géométrique de raison $0{,}5$ et de premier terme $v_0 = 0{,}2$."
+    correction: |
+      1. **Premiers termes** :
+         - $p_1 = 0{,}9 \times 1 + 0{,}4 \times 0 = 0{,}9$.
+         - $p_2 = 0{,}9 \times 0{,}9 + 0{,}4 \times 0{,}1 = 0{,}81 + 0{,}04 = 0{,}85$.
+
+      2. **Relation de récurrence** :
+         Par la formule des probabilités totales :
+         $$p_{n+1} = \P(X_n = 1)\,p_{1,1} + \P(X_n = 2)\,p_{2,1} = 0{,}9\,p_n + 0{,}4(1 - p_n) = 0{,}5\,p_n + 0{,}4.$$
+
+      3. **Loi stationnaire et formule explicite** :
+         Le point fixe vérifie $\pi_1 = 0{,}5\pi_1 + 0{,}4 \implies 0{,}5\pi_1 = 0{,}4 \implies \pi_1 = 0{,}8$, d'où $\pi = (0{,}8,\ 0{,}2)$.
+         La suite $v_n = p_n - 0{,}8$ vérifie $v_{n+1} = 0{,}5 v_n$, donc $v_n = v_0 \cdot 0{,}5^n = 0{,}2 \cdot 0{,}5^n$.
+         Ainsi :
+         $$\forall n \in \N, \qquad p_n = 0{,}8 + 0{,}2 \times 0{,}5^n \xrightarrow[n \to +\infty]{} 0{,}8.$$
+         À long terme, le marché passe $80\,\%$ du temps en régime Calme et $20\,\%$ en régime Crise.
+    bareme:
+      - critere: "Calcul exact de $p_1 = 0{,}9$ et $p_2 = 0{,}85$"
+        points: 2
+      - critere: "Établissement propre de $p_{n+1} = 0{,}5 p_n + 0{,}4$"
+        points: 3
+      - critere: "Loi stationnaire $(0{,}8, 0{,}2)$, formule $p_n = 0{,}8 + 0{,}2 \times 0{,}5^n$ et limite $0{,}8$"
+        points: 5
+
+  - id: ex-mkv-3etats-diag
+    palier: 2
+    minutes: 20
+    titre: Chaîne à 3 états, diagonalisation et convergence de P^n
+    enonce: |
+      On considère la chaîne de Markov à $3$ états de matrice de transition :
+      $$P = \begin{pmatrix} 0{,}5 & 0{,}5 & 0 \\ 0{,}25 & 0{,}5 & 0{,}25 \\ 0 & 0{,}5 & 0{,}5 \end{pmatrix}.$$
+      1. Vérifier que $P$ est stochastique et calculer $P^2$ (en déduire que $P^2 > 0$).
+      2. Déterminer l'unique distribution stationnaire $\pi = (\pi_1, \pi_2, \pi_3)$.
+      3. Montrer que $\operatorname{Sp}(P) = \{1,\ 0{,}5,\ 0\}$ en exhibant un vecteur propre (colonne) pour chaque valeur propre.
+      4. Sans calculer explicitement $Q^{-1}$, quelle est la matrice limite $\lim_{n \to +\infty} P^n$ ?
+    indices:
+      - "Pour $\\pi P = \\pi$, écris les 3 équations de colonnes : $0{,}5\\pi_1 + 0{,}25\\pi_2 = \\pi_1 \\implies \\pi_2 = 2\\pi_1$, et symétriquement $\\pi_2 = 2\\pi_3$."
+      - "Pour les vecteurs propres colonnes : $v_1 = (1, 1, 1)^\\top$ ($\\lambda=1$), $v_2 = (1, 0, -1)^\\top$ ($\\lambda=0{,}5$), et $v_3 = (1, -1, 1)^\\top$ ($\\lambda=0$)."
+      - "Comme $P^2 > 0$ (ou $\\operatorname{Sp} = \\{1, 0{,}5, 0\\}$), toutes les lignes de $\\lim_{n \\to +\\infty} P^n$ sont égales à $\\pi$ !"
+    correction: |
+      1. **Stochastique et $P^2 > 0$** :
+         Les coefficients sont $\geqslant 0$ et chaque ligne somme à $1$. On calcule :
+         $$P^2 = \begin{pmatrix} 0{,}375 & 0{,}5 & 0{,}125 \\ 0{,}25 & 0{,}5 & 0{,}25 \\ 0{,}125 & 0{,}5 & 0{,}375 \end{pmatrix}.$$
+         Tous les coefficients de $P^2$ sont strictement positifs ($P$ est primitive).
+
+      2. **Unique distribution stationnaire** :
+         $\pi P = \pi$ donne :
+         $$\begin{cases} 0{,}5\pi_1 + 0{,}25\pi_2 = \pi_1 \implies \pi_2 = 2\pi_1 \\ 0{,}25\pi_2 + 0{,}5\pi_3 = \pi_3 \implies \pi_2 = 2\pi_3 \end{cases}$$
+         Avec $\pi_1 + \pi_2 + \pi_3 = 1$, on obtient $\pi_1 + 2\pi_1 + \pi_1 = 4\pi_1 = 1$, d'où $\pi = (0{,}25,\ 0{,}5,\ 0{,}25)$. *(Vérification sur la colonne 2 : $0{,}5(0{,}25) + 0{,}5(0{,}5) + 0{,}5(0{,}25) = 0{,}5 = \pi_2$.)*
+
+      3. **Spectre de $P$** :
+         - $P \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} \implies 1 \in \operatorname{Sp}(P)$.
+         - $P \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix} = \begin{pmatrix} 0{,}5 \\ 0 \\ -0{,}5 \end{pmatrix} = 0{,}5 \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix} \implies 0{,}5 \in \operatorname{Sp}(P)$.
+         - $P \begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} \implies 0 \in \operatorname{Sp}(P)$.
+         $P$ étant $3 \times 3$ avec $3$ valeurs propres distinctes, $\operatorname{Sp}(P) = \{1,\ 0{,}5,\ 0\}$ et $P$ est diagonalisable.
+
+      4. **Limite de $P^n$** :
+         Comme $P^2 > 0$ (et $|\lambda_2| = 0{,}5 < 1$, $|\lambda_3| = 0 < 1$), $P^n$ converge vers la matrice dont chaque ligne est la loi stationnaire $\pi$ :
+         $$\lim_{n \to +\infty} P^n = \begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \\ 0{,}25 & 0{,}5 & 0{,}25 \\ 0{,}25 & 0{,}5 & 0{,}25 \end{pmatrix}.$$
+    bareme:
+      - critere: "Calcul exact de $P^2$ et constatation $P^2 > 0$"
+        points: 2
+      - critere: "Résolution exacte de $\\pi = (0{,}25, 0{,}5, 0{,}25)$"
+        points: 3
+      - critere: "Exhibition des 3 vecteurs propres et conclusion $\\operatorname{Sp}(P) = \\{1, 0{,}5, 0\\}$"
+        points: 3
+      - critere: "Matrice limite exacte"
+        points: 2
+
+  - id: ex-mkv-temps-defaut
+    palier: 3
+    minutes: 20
+    titre: Temps moyen avant défaut dans une matrice de crédit (états absorbants)
+    enonce: |
+      On reprend la matrice de migration de crédit (IG, HY, Défaut) de l'exemple finance :
+      $$P = \begin{pmatrix} 0{,}90 & 0{,}08 & 0{,}02 \\ 0{,}10 & 0{,}80 & 0{,}10 \\ 0 & 0 & 1 \end{pmatrix}.$$
+      On note $T = \inf\{n \in \N \mid X_n = \text{D}\}$ la date (en années) d'entrée en défaut, et $m_1 = \E(T \mid X_0 = \text{IG})$, $m_2 = \E(T \mid X_0 = \text{HY})$ (en admettant que ces espérances sont finies).
+      1. En conditionnant selon l'état $X_1$ après un an (formule de l'espérance totale + propriété de Markov), écrire le système linéaire de $2$ équations vérifié par $(m_1, m_2)$.
+      2. Écrire ce système sous la forme $(I_2 - Q)\begin{pmatrix} m_1 \\ m_2 \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ où $Q$ est la sous-matrice $2 \times 2$ des états transitoires $\{\text{IG}, \text{HY}\}$.
+      3. Résoudre le système pour trouver les valeurs exactes de $m_1$ et $m_2$.
+    indices:
+      - "Depuis IG, au bout d'un an on passe en IG (prob. $0{,}90$, temps restant moyen $m_1$), en HY (prob. $0{,}08$, temps restant $m_2$), ou en D (prob. $0{,}02$, temps restant $0$) : donc $m_1 = 1 + 0{,}90 m_1 + 0{,}08 m_2$."
+      - "Le système s'écrit $0{,}10 m_1 - 0{,}08 m_2 = 1$ et $-0{,}10 m_1 + 0{,}20 m_2 = 1$."
+      - "Additionne les deux équations pour trouver directement $0{,}12 m_2 = 2$, soit $m_2 = 50/3$ !"
+    correction: |
+      1. **Conditionnement au premier pas** :
+         Depuis un état transitoire $i \in \{1, 2\}$, il faut au moins $1$ an, puis le temps restant suit la même loi à partir du nouvel état $X_1$ (propriété de Markov, et temps restant nul si $X_1 = \text{D}$). Par la formule de l'espérance totale :
+         $$\begin{cases} m_1 = 1 + 0{,}90\,m_1 + 0{,}08\,m_2 + 0{,}02 \times 0 \\ m_2 = 1 + 0{,}10\,m_1 + 0{,}80\,m_2 + 0{,}10 \times 0 \end{cases}$$
+
+      2. **Forme matricielle $(I_2 - Q) m = \mathbf{1}$** :
+         Avec $Q = \begin{pmatrix} 0{,}90 & 0{,}08 \\ 0{,}10 & 0{,}80 \end{pmatrix}$, on obtient $I_2 - Q = \begin{pmatrix} 0{,}10 & -0{,}08 \\ -0{,}10 & 0{,}20 \end{pmatrix}$ et :
+         $$\begin{cases} 0{,}10\,m_1 - 0{,}08\,m_2 = 1 \\ -0{,}10\,m_1 + 0{,}20\,m_2 = 1 \end{cases}$$
+
+      3. **Résolution** :
+         En additionnant les deux équations : $0{,}12\,m_2 = 2 \implies m_2 = \frac{2}{0{,}12} = \frac{50}{3} \approx 16{,}67$ ans.
+         Puis $0{,}10\,m_1 = 1 + 0{,}08 \times \frac{50}{3} = 1 + \frac{4}{3} = \frac{7}{3} \implies m_1 = \frac{70}{3} \approx 23{,}33$ ans.
+         *(Un émetteur Investment Grade met en moyenne $23{,}3$ ans avant le défaut, contre $16{,}7$ ans pour un émetteur High Yield.)*
+    bareme:
+      - critere: "Établissement rigoureux des deux équations au premier pas"
+        points: 4
+      - critere: "Identification exacte de $Q$ et écriture $(I_2 - Q) m = \\mathbf{1}$"
+        points: 2
+      - critere: "Résolution exacte $m_1 = 70/3$ et $m_2 = 50/3$"
+        points: 4
+
+  - id: ex-mkv-spectral-concours
+    palier: 4
+    minutes: 25
+    titre: Propriétés spectrales des matrices stochastiques et périodicité (concours)
+    enonce: |
+      Soit $P = (p_{i,j}) \in \mathcal{M}_N(\R)$ une matrice stochastique par lignes ($\forall i, j,\ p_{i,j} \geqslant 0$ et $\sum_{j=1}^N p_{i,j} = 1$).
+      1. Démontrer que le produit $P Q$ de deux matrices stochastiques est encore une matrice stochastique. En déduire que $P^n$ est stochastique pour tout $n \in \N$.
+      2. Démontrer que $1 \in \operatorname{Sp}(P)$ et que toute valeur propre réelle $\lambda$ de $P$ vérifie $|\lambda| \leqslant 1$.
+      3. On suppose de plus que $p_{i,j} > 0$ pour tous $i, j \in \llbracket 1, N \rrbracket$. Démontrer que $E_1(P) = \operatorname{Vect}(\mathbf{1})$ (dimension $1$) et que $-1 \notin \operatorname{Sp}(P)$.
+      4. Donner un exemple de matrice stochastique $2 \times 2$ possédant une unique distribution stationnaire mais telle que $P^n$ ne converge pas.
+    indices:
+      - "Pour la question 1, calcule $(P Q)\\mathbf{1} = P(Q\\mathbf{1}) = P\\mathbf{1} = \\mathbf{1}$ (et $P Q \\geqslant 0$)."
+      - "Pour la question 3, si $P v = v$, choisis $i_0$ tel que $v_{i_0} = \\max_k v_k$ : alors $\\sum_j p_{i_0, j}(v_{i_0} - v_j) = 0$ avec chaque $p_{i_0, j} > 0$ et $v_{i_0} - v_j \\geqslant 0$ !"
+      - "Pour $-1 \\notin \\operatorname{Sp}(P)$ quand $P > 0$, si $P v = -v$ ($v \\neq 0$), choisis $i_0$ maximisant $|v_k|$ et montre que tous les $v_j$ doivent avoir le même signe opposé à $v_{i_0}$, ce qui contredit $j = i_0$ !"
+    correction: |
+      1. **Stabilité par produit** :
+         Si $P, Q$ sont stochastiques, alors pour tous $i, j$, $(PQ)_{i,j} = \sum_k p_{i,k} q_{k,j} \geqslant 0$, et :
+         $$(P Q)\mathbf{1} = P(Q \mathbf{1}) = P \mathbf{1} = \mathbf{1},$$
+         donc chaque ligne de $PQ$ somme à $1$. Par récurrence (avec $P^0 = I_N$ stochastique), $P^n$ est stochastique pour tout $n \in \N$.
+
+      2. **Spectre dans $[-1, 1]$** :
+         - $P \mathbf{1} = \mathbf{1}$ avec $\mathbf{1} \neq 0 \implies 1 \in \operatorname{Sp}(P)$.
+         - Soit $\lambda \in \operatorname{Sp}(P)$ et $v \in \R^N \setminus \{0\}$ tel que $P v = \lambda v$. Soit $i_0$ un indice tel que $|v_{i_0}| = \max_{1 \leqslant k \leqslant N} |v_k| > 0$. La $i_0$-ème ligne de $P v = \lambda v$ donne :
+           $$|\lambda|\,|v_{i_0}| = \left|\sum_{j=1}^N p_{i_0, j} v_j\right| \leqslant \sum_{j=1}^N p_{i_0, j} |v_j| \leqslant \sum_{j=1}^N p_{i_0, j} |v_{i_0}| = |v_{i_0}|.$$
+           En divisant par $|v_{i_0}| > 0$, on obtient $|\lambda| \leqslant 1$.
+
+      3. **Cas $P > 0$ (strictement positive)** :
+         - **$E_1(P) = \operatorname{Vect}(\mathbf{1})$** : soit $v \in E_1(P)$ ($P v = v$) et $i_0$ tel que $v_{i_0} = \max_k v_k$. Comme $\sum_j p_{i_0, j} = 1$ :
+           $$\sum_{j=1}^N p_{i_0, j}(v_{i_0} - v_j) = v_{i_0} - (P v)_{i_0} = 0.$$
+           Or chaque terme de la somme est $\geqslant 0$ ($p_{i_0, j} > 0$ et $v_{i_0} - v_j \geqslant 0$). Une somme de termes positifs est nulle ssi chaque terme est nul : donc $\forall j,\ v_j = v_{i_0}$, soit $v = v_{i_0}\mathbf{1} \in \operatorname{Vect}(\mathbf{1})$.
+         - **$-1 \notin \operatorname{Sp}(P)$** : supposons par l'absurde $P v = -v$ avec $v \neq 0$, et soit $i_0$ tel que $|v_{i_0}| = \max_k |v_k| > 0$. Quitte à remplacer $v$ par $-v$, supposons $v_{i_0} > 0$. Alors $-v_{i_0} = \sum_j p_{i_0, j} v_j$, donc :
+           $$\sum_{j=1}^N p_{i_0, j}(v_j + v_{i_0}) = 0.$$
+           Comme $v_j + v_{i_0} \geqslant 0$ et $p_{i_0, j} > 0$ pour tout $j$, on obtient $v_j = -v_{i_0}$ pour tout $j$, en particulier pour $j = i_0$ : $v_{i_0} = -v_{i_0} \implies v_{i_0} = 0$, contradiction ! Donc $-1 \notin \operatorname{Sp}(P)$.
+
+      4. **Contre-exemple périodique** :
+         $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ a pour unique distribution stationnaire $\pi = (0{,}5,\ 0{,}5)$, mais $P^{2k} = I_2$ et $P^{2k+1} = P$, donc $P^n$ ne converge pas.
+    bareme:
+      - critere: "Stabilité par produit et récurrence sur $P^n$"
+        points: 2
+      - critere: "Preuve complète de $1 \\in \\operatorname{Sp}(P)$ et $|\\lambda| \\leqslant 1$ via $\\max_k |v_k|$"
+        points: 3
+      - critere: "Preuves rigoureuses de $E_1(P) = \\operatorname{Vect}(\\mathbf{1})$ et $-1 \\notin \\operatorname{Sp}(P)$ pour $P > 0$"
+        points: 4
+      - critere: "Contre-exemple périodique exact"
+        points: 1

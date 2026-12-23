@@ -1,0 +1,123 @@
+code:
+  - id: py-mkv-puissance
+    langage: python
+    titre: Probabilité de défaut cumulée sur 10 ans (matrice de crédit)
+    consigne: |
+      Complète `defaut_cumule(P, pi0, horizon)` qui calcule la probabilité de défaut (indice `2`) à l'horizon `horizon` via `pi0 @ np.linalg.matrix_power(P, horizon)`, puis vérifie $p_{\text{def}}(2) = 0{,}046$ sur la matrice IG/HY/D.
+    code: |
+      import numpy as np
+
+      def defaut_cumule(P, pi0, horizon):
+          # À COMPLÉTER : calculer pi_h = pi0 @ np.linalg.matrix_power(P, horizon) et renvoyer float(pi_h[2])
+          pass
+
+      P = np.array([
+          [0.90, 0.08, 0.02],
+          [0.10, 0.80, 0.10],
+          [0.00, 0.00, 1.00],
+      ])
+      pi0 = np.array([1.0, 0.0, 0.0])
+      d2 = defaut_cumule(P, pi0, 2)
+      d10 = defaut_cumule(P, pi0, 10)
+      print("Défaut cumulé IG à 2 ans :", round(d2 * 100, 2), "% · à 10 ans :", round(d10 * 100, 2), "%")
+    solution: |
+      import numpy as np
+
+      def defaut_cumule(P, pi0, horizon):
+          pi_h = pi0 @ np.linalg.matrix_power(P, horizon)
+          return float(pi_h[2])
+
+      P = np.array([
+          [0.90, 0.08, 0.02],
+          [0.10, 0.80, 0.10],
+          [0.00, 0.00, 1.00],
+      ])
+      pi0 = np.array([1.0, 0.0, 0.0])
+      d2 = defaut_cumule(P, pi0, 2)
+      d10 = defaut_cumule(P, pi0, 10)
+      print("Défaut cumulé IG à 2 ans :", round(d2 * 100, 2), "% · à 10 ans :", round(d10 * 100, 2), "%")
+    test: |
+      assert abs(d2 - 0.046) < 1e-12
+      assert 0.20 < d10 < 0.45
+
+  - id: py-mkv-stationnaire
+    langage: python
+    titre: Calcul exact de la distribution stationnaire d'une chaîne à 3 états
+    consigne: |
+      Complète `loi_stationnaire(P)` qui résout $\pi P = \pi$ avec $\sum \pi_i = 1$ (en remplaçant la dernière ligne de $P^\top - I$ par une ligne de $1$ et un second membre $(0, \dots, 0, 1)^\top$), puis vérifie $\pi = (0{,}25,\ 0{,}5,\ 0{,}25)$ et $\lim P^n$.
+    code: |
+      import numpy as np
+
+      def loi_stationnaire(P):
+          n = P.shape[0]
+          A = P.T - np.eye(n)
+          # À COMPLÉTER : remplacer la dernière ligne de A par des 1, construire b = [0, ..., 0, 1], résoudre A pi = b
+          pass
+
+      P = np.array([
+          [0.50, 0.50, 0.00],
+          [0.25, 0.50, 0.25],
+          [0.00, 0.50, 0.50],
+      ])
+      pi = loi_stationnaire(P)
+      P50 = np.linalg.matrix_power(P, 50)
+      print("pi =", np.round(pi, 4))
+      print("ligne 0 de P^50 =", np.round(P50[0], 4))
+    solution: |
+      import numpy as np
+
+      def loi_stationnaire(P):
+          n = P.shape[0]
+          A = P.T - np.eye(n)
+          A[-1, :] = 1.0
+          b = np.zeros(n)
+          b[-1] = 1.0
+          return np.linalg.solve(A, b)
+
+      P = np.array([
+          [0.50, 0.50, 0.00],
+          [0.25, 0.50, 0.25],
+          [0.00, 0.50, 0.50],
+      ])
+      pi = loi_stationnaire(P)
+      P50 = np.linalg.matrix_power(P, 50)
+      print("pi =", np.round(pi, 4))
+      print("ligne 0 de P^50 =", np.round(P50[0], 4))
+    test: |
+      assert np.allclose(pi, np.array([0.25, 0.50, 0.25]), atol=1e-12)
+      assert np.allclose(pi @ P, pi, atol=1e-12)
+      assert np.allclose(P50[0], pi, atol=1e-12)
+
+  - id: py-mkv-temps-defaut
+    langage: python
+    titre: Temps moyen avant défaut via (I - Q) m = 1
+    consigne: |
+      Complète `temps_moyen_absorption(Q)` qui résout $(I - Q) m = \mathbf{1}$ pour la sous-matrice `Q` des états transitoires, et vérifie $m_{\text{IG}} = 70/3$ et $m_{\text{HY}} = 50/3$ sur la matrice de crédit.
+    code: |
+      import numpy as np
+
+      def temps_moyen_absorption(Q):
+          # À COMPLÉTER : résoudre (I - Q) m = ones avec np.linalg.solve
+          pass
+
+      Q = np.array([
+          [0.90, 0.08],
+          [0.10, 0.80],
+      ])
+      m = temps_moyen_absorption(Q)
+      print("Temps moyen avant défaut (IG, HY) =", np.round(m, 3), "ans")
+    solution: |
+      import numpy as np
+
+      def temps_moyen_absorption(Q):
+          n = Q.shape[0]
+          return np.linalg.solve(np.eye(n) - Q, np.ones(n))
+
+      Q = np.array([
+          [0.90, 0.08],
+          [0.10, 0.80],
+      ])
+      m = temps_moyen_absorption(Q)
+      print("Temps moyen avant défaut (IG, HY) =", np.round(m, 3), "ans")
+    test: |
+      assert np.allclose(m, np.array([70.0 / 3.0, 50.0 / 3.0]), atol=1e-12)

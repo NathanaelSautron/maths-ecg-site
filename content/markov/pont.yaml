@@ -1,0 +1,15 @@
+pont:
+  titre: "Chaînes de Markov en finance : migrations de crédit, modèles à changements de régime et MCMC"
+  sections:
+    - titre: Matrices de migration de crédit (CreditMetrics / Jarrow-Lando-Turnbull)
+      horsProgramme: true
+      contenu: |
+        Les agences de notation (S&P, Moody's, Fitch) publient chaque année des **matrices de transition empiriques** entre classes de notation (AAA, AA, A, BBB, BB, B, CCC, Défaut). Les banques utilisent $P^T$ pour projeter la distribution des notations d'un portefeuille de prêts à l'horizon $T$ ans et calculer les provisions réglementaires (IFRS 9 / Bâle III) ainsi que la VaR de crédit (*CreditMetrics*).
+    - titre: Modèles à changements de régime (Hamilton, 1989)
+      horsProgramme: true
+      contenu: |
+        Les marchés financiers alternent entre des régimes de **faible volatilité** (expansion) et de **forte volatilité** (crise). Les modèles *Markov-Switching* pilotent les paramètres $(\mu_{S_t}, \sigma_{S_t})$ des rendements par une chaîne de Markov latente $(S_t)$ : la loi stationnaire donne la fraction du temps passée en crise, et $1 / (1 - p_{K,K})$ donne la durée moyenne d'une crise !
+    - titre: Méthodes MCMC et chaînes de Markov en temps continu
+      horsProgramme: true
+      contenu: |
+        En statistique bayésienne et finance quantitative, les algorithmes **MCMC** (*Markov Chain Monte Carlo*, Metropolis-Hastings) construisent volontairement une chaîne de Markov dont la distribution stationnaire est la loi a posteriori complexe qu'on souhaite simuler. Pour modéliser des sauts de notation à n'importe quelle date réelle $t > 0$, on passe aux chaînes de Markov en temps continu ($P(t) = e^{t G}$, où $G$ est le générateur infinitésimal).
