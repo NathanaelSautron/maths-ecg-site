@@ -20,5 +20,6 @@ export const VIZ_IDS = [
   'lagrange-contrainte',
   'densite-quantile',
   'covariance-correlation',
+  'convolution-somme',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

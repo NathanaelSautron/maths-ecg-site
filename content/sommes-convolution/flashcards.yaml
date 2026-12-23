@@ -1,0 +1,67 @@
+flashcards:
+  - id: fc-conv-discret
+    type: formule
+    recto: |
+      Quelle est la formule du produit de convolution discret pour deux variables indépendantes $X, Y$ à valeurs dans $\N$ ?
+    verso: |
+      $$\forall s \in \N, \qquad \P(X + Y = s) = \sum_{k=0}^s \P(X = k)\,\P(Y = s - k).$$
+  - id: fc-conv-stab-disc
+    type: hypotheses
+    recto: |
+      Énoncer la stabilité par somme indépendante des lois binomiale et de Poisson (avec leurs hypothèses exactes !).
+    verso: |
+      Pour $X$ et $Y$ **indépendantes** :
+      - $X \sim \mathcal{B}(n, p)$ et $Y \sim \mathcal{B}(m, p)$ (**même $p$**) $\implies X + Y \sim \mathcal{B}(n + m, p)$.
+      - $X \sim \mathcal{P}(\lambda)$ et $Y \sim \mathcal{P}(\mu) \implies X + Y \sim \mathcal{P}(\lambda + \mu)$.
+  - id: fc-conv-densite
+    type: formule
+    recto: |
+      Si $X$ et $Y$ sont indépendantes de densités $f_X$ et $f_Y$, quelle est une densité de $X + Y$ ?
+    verso: |
+      $$f_{X + Y}(x) = (f_X * f_Y)(x) = \int_{-\infty}^{+\infty} f_X(t)\,f_Y(x - t)\,\mathrm{d}t.$$
+      *(Attention aux bornes d'intégration imposées par les supports de $f_X$ et $f_Y$ !)*
+  - id: fc-conv-stab-norm
+    type: formule
+    recto: |
+      Si $X_1 \sim \mathcal{N}(m_1, \sigma_1^2), \dots, X_n \sim \mathcal{N}(m_n, \sigma_n^2)$ sont mutuellement indépendantes, quelle est la loi de $\sum_{k=1}^n a_k X_k$ ($a_k$ non tous nuls) ?
+    verso: |
+      $$\sum_{k=1}^n a_k X_k \sim \mathcal{N}\!\left(\sum_{k=1}^n a_k m_k,\ \sum_{k=1}^n a_k^2 \sigma_k^2\right).$$
+  - id: fc-conv-stab-gamma
+    type: formule
+    recto: |
+      Si $X \sim \gamma(\nu_1)$ et $Y \sim \gamma(\nu_2)$ sont indépendantes ($\nu_1, \nu_2 > 0$), quelle est la loi de $X + Y$ ? Que vaut la somme de $n$ lois $\mathcal{E}(1)$ indépendantes ?
+    verso: |
+      $X + Y \sim \gamma(\nu_1 + \nu_2)$.
+      Comme $\mathcal{E}(1) = \gamma(1)$, la somme de $n$ variables i.i.d. $\mathcal{E}(1)$ suit **$\gamma(n)$**.
+  - id: fc-conv-max
+    type: formule
+    recto: |
+      Pour $X_1, \dots, X_n$ mutuellement indépendantes, quelle est la fonction de répartition de $M = \max(X_1, \dots, X_n)$ ?
+    verso: |
+      $$F_M(x) = \P\!\left(\bigcap_{k=1}^n [X_k \leqslant x]\right) = \prod_{k=1}^n F_{X_k}(x).$$
+  - id: fc-conv-min
+    type: formule
+    recto: |
+      Pour $X_1, \dots, X_n$ mutuellement indépendantes, comment calcule-t-on la fonction de répartition de $m = \min(X_1, \dots, X_n)$ ?
+    verso: |
+      Toujours passer par le complémentaire $[m > x] = \bigcap_{k=1}^n [X_k > x]$ :
+      $$1 - F_m(x) = \prod_{k=1}^n \big(1 - F_{X_k}(x)\big) \implies F_m(x) = 1 - \prod_{k=1}^n \big(1 - F_{X_k}(x)\big).$$
+  - id: fc-conv-min-exp
+    type: formule
+    recto: |
+      Si $T_1 \sim \mathcal{E}(\lambda_1), \dots, T_n \sim \mathcal{E}(\lambda_n)$ sont mutuellement indépendantes, quelle est la loi de $\min(T_1, \dots, T_n)$ ?
+    verso: |
+      $$\min(T_1, \dots, T_n) \sim \mathcal{E}(\lambda_1 + \dots + \lambda_n).$$
+  - id: fc-conv-gen-def
+    type: formule
+    recto: |
+      Donner la définition de la fonction génératrice $G_X(t)$ ($X$ à valeurs dans $\N$), sa propriété sur $X + Y$ ($X \perp Y$) et les formules des moments en $t = 1$.
+    verso: |
+      $G_X(t) = \E(t^X) = \sum_{k=0}^{+\infty} \P(X = k) t^k$. Si $X \perp Y$, $G_{X+Y}(t) = G_X(t) G_Y(t)$.
+      $G_X(1) = 1$, $G_X'(1) = \E(X)$, $G_X''(1) = \E(X(X - 1))$, $\V(X) = G_X''(1) + G_X'(1) - G_X'(1)^2$.
+  - id: fc-conv-wald
+    type: formule
+    recto: |
+      Énoncer les formules de Wald pour une somme aléatoire $S_N = \sum_{k=1}^N X_k$ ($N$ indépendante des $X_k$ i.i.d.).
+    verso: |
+      $$\E(S_N) = \E(N)\,\E(X_1), \qquad \V(S_N) = \E(N)\,\V(X_1) + \V(N)\,\big(\E(X_1)\big)^2.$$

@@ -1,0 +1,122 @@
+etapes:
+  - id: convolution-discrete
+    titre: Convolution discrète et stabilité (binomiale, Poisson)
+    intuition: |
+      Lorsqu'on additionne deux variables aléatoires **indépendantes** $X$ et $Y$, la probabilité que $X + Y = s$ s'obtient en sommant sur toutes les décompositions possibles $(X = k, Y = s - k)$. Certaines familles de lois (binomiale à même $p$, Poisson) ont la propriété remarquable d'être **stables** par cette opération : la somme reste dans la même famille !
+    exemple: |
+      Si le desk A reçoit $X \sim \mathcal{P}(3)$ ordres par minute et le desk B en reçoit $Y \sim \mathcal{P}(5)$ indépendamment, le flux total $X + Y$ suit $\mathcal{P}(8)$.
+    enonce: |
+      Soient $X$ et $Y$ deux variables discrètes **indépendantes** à valeurs dans $\N$.
+      - **Produit de convolution discret** *(démontré par probabilités totales)* :
+        $$\forall s \in \N, \qquad \P(X + Y = s) = \sum_{k=0}^s \P(X = k)\,\P(Y = s - k)$$
+        *(si $X, Y$ sont à valeurs dans $\Z$, la somme porte sur $k \in \Z$)*.
+      - **Stabilité de la loi binomiale** *(démontré)* : si $X \sim \mathcal{B}(n, p)$ et $Y \sim \mathcal{B}(m, p)$ sont indépendantes (avec le **même** paramètre $p \in [0, 1]$), alors $X + Y \sim \mathcal{B}(n + m, p)$.
+      - **Stabilité de la loi de Poisson** *(démontré par la formule du binôme)* : si $X \sim \mathcal{P}(\lambda)$ et $Y \sim \mathcal{P}(\mu)$ sont indépendantes ($\lambda, \mu > 0$), alors $X + Y \sim \mathcal{P}(\lambda + \mu)$.
+    piege: |
+      Ne **jamais** additionner deux lois binomiales de paramètres $p_1 \neq p_2$ différents : si $X \sim \mathcal{B}(n, p_1)$ et $Y \sim \mathcal{B}(m, p_2)$ avec $p_1 \neq p_2$, la somme $X + Y$ ne suit **pas** une loi binomiale ! De même, l'**indépendance** de $X$ et $Y$ est indispensable pour toutes les stabilités.
+    question:
+      id: q-conv-poiss
+      type: numerique
+      enonce: |
+        Soient $X \sim \mathcal{P}(2)$ et $Y \sim \mathcal{P}(3)$ indépendantes. Que vaut la variance $\V(X + Y)$ ?
+      reponse: 5
+      tolerance: 0
+      explication: |
+        Par stabilité de Poisson, $X + Y \sim \mathcal{P}(2 + 3) = \mathcal{P}(5)$, donc $\V(X + Y) = 5$.
+
+  - id: convolution-densite
+    titre: Convolution à densité et stabilité (normale, gamma)
+    intuition: |
+      Dans le monde continu, la somme discrète $\sum_k \P(X = k)\P(Y = s - k)$ devient une **intégrale de convolution** $\int_{-\infty}^{+\infty} f_X(t) f_Y(x - t)\,\mathrm{d}t$. Elle lisse les densités (deux rectangles uniformes donnent un triangle, trois donnent déjà une cloche !) et préserve les lois normales et gamma.
+    exemple: |
+      Si $X \sim \mathcal{N}(2, 9)$ et $Y \sim \mathcal{N}(-1, 16)$ sont indépendantes, alors $X + Y \sim \mathcal{N}(1, 25)$ (écart-type $\sqrt{9 + 16} = 5$, et non $3 + 4 = 7$ !), et $X - Y \sim \mathcal{N}(3, 25)$.
+    enonce: |
+      - **Produit de convolution à densité** *(admis)* : si $X$ et $Y$ sont deux variables à densité **indépendantes** de densités $f_X$ et $f_Y$, alors $X + Y$ est une variable à densité, dont une densité est donnée par :
+        $$\forall x \in \R, \qquad f_{X + Y}(x) = (f_X * f_Y)(x) = \int_{-\infty}^{+\infty} f_X(t)\,f_Y(x - t)\,\mathrm{d}t$$
+        *(en supposant l'intégrale convergente pour tout $x$, ce qui est toujours vrai si l'une des densités est bornée)*.
+      - **Stabilité de la loi normale** *(admis)* : si $X_1 \sim \mathcal{N}(m_1, \sigma_1^2), \dots, X_n \sim \mathcal{N}(m_n, \sigma_n^2)$ sont mutuellement indépendantes et $a_1, \dots, a_n \in \R$ (non tous nuls), alors :
+        $$\sum_{k=1}^n a_k X_k \sim \mathcal{N}\!\left(\sum_{k=1}^n a_k m_k,\ \sum_{k=1}^n a_k^2 \sigma_k^2\right).$$
+      - **Stabilité de la loi Gamma** *(admis / démontré pour $\nu$ entiers)* : si $X \sim \gamma(\nu_1)$ et $Y \sim \gamma(\nu_2)$ sont indépendantes ($\nu_1, \nu_2 > 0$), alors $X + Y \sim \gamma(\nu_1 + \nu_2)$. En particulier, la somme de $n$ lois $\mathcal{E}(1)$ indépendantes suit $\gamma(n)$, et la somme de $n$ carrés de normales centrées réduites indépendantes suit $\chi^2(n)$ (i.e. $\frac{1}{2}\sum Z_k^2 \sim \gamma(n/2)$).
+    piege: |
+      Dans l'intégrale de convolution $\int_{-\infty}^{+\infty} f_X(t) f_Y(x - t)\,\mathrm{d}t$, **ne pas oublier les bornes d'intégration** imposées par les indicatrices ! Si $f_X$ et $f_Y$ sont nulles hors de $[0, 1]$, il faut à la fois $0 \leqslant t \leqslant 1$ **et** $0 \leqslant x - t \leqslant 1$ (soit $x - 1 \leqslant t \leqslant x$), donc l'intégrale porte sur $[\max(0, x - 1),\ \min(1, x)]$ !
+    question:
+      id: q-conv-norm-diff
+      type: numerique
+      enonce: |
+        Soient $X \sim \mathcal{N}(5, 9)$ et $Y \sim \mathcal{N}(2, 16)$ indépendantes. Quel est l'écart-type de $X - Y$ ?
+      reponse: 5
+      tolerance: 0
+      explication: |
+        $X - Y \sim \mathcal{N}(5 - 2,\ 9 + 16) = \mathcal{N}(3, 25)$ (les variances s'ajoutent !), donc son écart-type vaut $\sqrt{25} = 5$.
+
+  - id: min-max-indep
+    titre: Lois du minimum et du maximum de variables indépendantes
+    intuition: |
+      Dans un produit structuré *Worst-of* (qui paie selon la pire action d'un panier) ou un contrat *First-to-Default* (qui déclenche au premier défaut), la variable clé n'est plus une somme, mais un **minimum** ou un **maximum**. Le calcul est étonnamment simple grâce à l'indépendance : un maximum est $\leqslant x$ ssi **toutes** les variables sont $\leqslant x$, et un minimum est $> x$ ssi **toutes** les variables sont $> x$ !
+    exemple: |
+      Si $U_1, \dots, U_n \sim \mathcal{U}([0, 1])$ sont indépendantes et $M_n = \max(U_1, \dots, U_n)$, alors pour $x \in [0, 1]$, $F_{M_n}(x) = x^n$, donc $f_{M_n}(x) = n x^{n - 1}\mathbf{1}_{[0, 1]}(x)$ et $\E(M_n) = \frac{n}{n + 1}$.
+    enonce: |
+      Soient $X_1, \dots, X_n$ des variables aléatoires **mutuellement indépendantes**, $M = \max(X_1, \dots, X_n)$ et $m = \min(X_1, \dots, X_n)$.
+      - **Loi du maximum** *(démontré)* : pour tout $x \in \R$, $[M \leqslant x] = \bigcap_{k=1}^n [X_k \leqslant x]$, donc :
+        $$F_M(x) = \prod_{k=1}^n F_{X_k}(x) \qquad \big(\text{et } F_M(x) = F_X(x)^n \text{ si i.i.d.}\big).$$
+      - **Loi du minimum** *(démontré)* : pour tout $x \in \R$, $[m > x] = \bigcap_{k=1}^n [X_k > x]$, donc :
+        $$1 - F_m(x) = \P(m > x) = \prod_{k=1}^n \big(1 - F_{X_k}(x)\big) \implies F_m(x) = 1 - \prod_{k=1}^n \big(1 - F_{X_k}(x)\big).$$
+      - **Cas exponentiel** *(démontré)* : si $T_k \sim \mathcal{E}(\lambda_k)$ sont indépendantes ($\lambda_k > 0$), alors $\min(T_1, \dots, T_n) \sim \mathcal{E}\!\left(\sum_{k=1}^n \lambda_k\right)$.
+    piege: |
+      Pour le **minimum**, ne jamais écrire $\P(m \leqslant x) = \prod \P(X_k \leqslant x)$ ! L'événement $[m \leqslant x]$ signifie « au moins un $X_k$ est $\leqslant x$ » (une **réunion**, pas une intersection) : il faut **toujours passer au complémentaire** $[m > x] = \bigcap [X_k > x]$.
+    question:
+      id: q-conv-min-exp
+      type: numerique
+      enonce: |
+        Soient $T_1 \sim \mathcal{E}(0{,}1)$, $T_2 \sim \mathcal{E}(0{,}15)$ et $T_3 \sim \mathcal{E}(0{,}25)$ indépendantes. Que vaut $\E\big(\min(T_1, T_2, T_3)\big)$ ?
+      reponse: 2
+      tolerance: 0
+      explication: |
+        $\min(T_1, T_2, T_3) \sim \mathcal{E}(0{,}1 + 0{,}15 + 0{,}25) = \mathcal{E}(0{,}5)$, donc son espérance vaut $\frac{1}{0{,}5} = 2$.
+
+  - id: fonctions-generatrices
+    titre: Fonctions génératrices (cas discret) et sommes aléatoires
+    intuition: |
+      La **fonction génératrice** $G_X(t) = \E(t^X)$ transforme une loi discrète entière en une fonction analytique dont la multiplication correspond à l'addition de variables indépendantes : $G_{X + Y}(t) = G_X(t)\,G_Y(t)$. Une convolution fastidieuse devient un simple produit de deux fonctions !
+    exemple: |
+      - Si $X \sim \mathcal{B}(n, p)$ : $G_X(t) = (p t + 1 - p)^n$.
+      - Si $X \sim \mathcal{P}(\lambda)$ : $G_X(t) = \sum_{k=0}^{+\infty} e^{-\lambda}\frac{(\lambda t)^k}{k!} = e^{\lambda(t - 1)}$.
+      On lit immédiatement $G_{X+Y}(t) = e^{\lambda(t-1)} e^{\mu(t-1)} = e^{(\lambda + \mu)(t - 1)} \implies X + Y \sim \mathcal{P}(\lambda + \mu)$ !
+    enonce: |
+      Soit $X$ une variable aléatoire discrète à valeurs dans $\N$.
+      - **Définition** : la **fonction génératrice** de $X$ est définie (au moins pour $t \in [-1, 1]$) par :
+        $$G_X(t) = \E(t^X) = \sum_{k=0}^{+\infty} \P(X = k)\,t^k.$$
+      - **Caractérisation de la loi** *(admis)* : $G_X$ détermine de manière unique la loi de $X$ ($\P(X = k) = \frac{G_X^{(k)}(0)}{k!}$).
+      - **Moments en $t = 1$** *(admis dans le cas infini, démontré dans le cas fini)* : $G_X(1) = 1$, et si $G_X$ est dérivable (resp. deux fois dérivable) en $1$ :
+        $$G_X'(1) = \E(X), \qquad G_X''(1) = \E\big(X(X - 1)\big), \qquad \V(X) = G_X''(1) + G_X'(1) - \big(G_X'(1)\big)^2.$$
+      - **Somme indépendante** *(démontré)* : si $X$ et $Y$ sont indépendantes à valeurs dans $\N$, alors :
+        $$G_{X + Y}(t) = \E(t^{X + Y}) = \E(t^X t^Y) = \E(t^X)\,\E(t^Y) = G_X(t)\,G_Y(t).$$
+    piege: |
+      Attention : $G_X''(1)$ vaut $\E(X(X - 1)) = \E(X^2) - \E(X)$ et **non** $\E(X^2)$ ! Ne pas oublier d'ajouter $+ G_X'(1)$ dans la formule de la variance $\V(X) = G_X''(1) + G_X'(1) - G_X'(1)^2$.
+    question:
+      id: q-conv-gen-poiss
+      type: numerique
+      enonce: |
+        Une variable $X$ à valeurs dans $\N$ a pour fonction génératrice $G_X(t) = (0{,}3 t + 0{,}7)^{10}$. Que vaut $\E(X)$ ?
+      reponse: 3
+      tolerance: 0
+      explication: |
+        $G_X'(t) = 10 \times 0{,}3 (0{,}3 t + 0{,}7)^9$, donc $\E(X) = G_X'(1) = 3$ (on reconnaît $X \sim \mathcal{B}(10,\ 0{,}3)$).
+
+methodes:
+  - id: m-conv-somme
+    si: "tu dois trouver la loi de $X + Y$ pour deux variables indépendantes $X, Y$"
+    alors: |
+      1. **Réflexe stabilité** : vérifie d'abord si $X, Y$ appartiennent à une famille stable ($\mathcal{B}(n, p)$ même $p$, $\mathcal{P}$, $\mathcal{N}$, $\gamma$).
+      2. **Cas discret** : utilise $\P(X + Y = s) = \sum_k \P(X = k)\P(Y = s - k)$ ou les fonctions génératrices $G_{X+Y} = G_X G_Y$.
+      3. **Cas à densité** : calcule $f_{X+Y}(x) = \int_{-\infty}^{+\infty} f_X(t) f_Y(x - t)\,\mathrm{d}t$ en déterminant soigneusement les bornes où $f_X(t) > 0$ **et** $f_Y(x - t) > 0$.
+  - id: m-conv-minmax
+    si: "tu dois trouver la loi de $M = \\max(X_1, \\dots, X_n)$ ou $m = \\min(X_1, \\dots, X_n)$ (indépendantes)"
+    alors: |
+      1. Pour le **max** : passe directement par $F_M(x) = \P(\bigcap [X_k \leqslant x]) = \prod F_{X_k}(x)$.
+      2. Pour le **min** : passe **toujours** par le complémentaire $1 - F_m(x) = \P(\bigcap [X_k > x]) = \prod (1 - F_{X_k}(x))$.
+      3. Si les $X_k$ sont à densité, vérifie la régularité et dérive $F_M$ ou $F_m$ pour obtenir la densité.
+  - id: m-conv-gen-wald
+    si: "tu rencontres une somme aléatoire $S_N = \\sum_{k=1}^N X_k$ ($N$ indépendante des $X_k$ i.i.d. à valeurs dans $\\N$)"
+    alors: |
+      Conditionne sur $[N = n]$ pour montrer $G_{S_N}(t) = G_N(G_X(t))$, puis dérive une et deux fois en $t = 1$ pour obtenir les formules de Wald : $\E(S_N) = \E(N)\E(X_1)$ et $\V(S_N) = \E(N)\V(X_1) + \V(N)\E(X_1)^2$.

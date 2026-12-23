@@ -1,0 +1,15 @@
+pont:
+  titre: "Convolution et min/max en finance : volatilité annualisée, produits Worst-of et risque opérationnel"
+  sections:
+    - titre: Règle de la racine du temps (√T) et limites en pratique
+      horsProgramme: true
+      contenu: |
+        Dans la gestion des risques (Bâle III), on passe souvent d'une VaR à 1 jour à une VaR à 10 jours en multipliant par $\sqrt{10}$, ou d'une volatilité journalière à une volatilité annuelle en multipliant par $\sqrt{252}$. Cette règle repose directement sur la **stabilité de la loi normale par somme indépendante** (variance additive en $T$, écart-type en $\sqrt{T}$). En présence de regroupement de volatilité (*volatility clustering*, modèles GARCH du Module 7) ou de queues lourdes, l'indépendance est violée et la règle $\sqrt{T}$ peut sous-estimer le risque.
+    - titre: Produits structurés Worst-of et dérivés First-to-Default
+      horsProgramme: true
+      contenu: |
+        De nombreux produits structurés (Autocalls, Reverse Convertibles *Worst-of*, Module 8) ont un remboursement indexé sur le **minimum** des performances d'un panier de 3 ou 4 actions. Plus le panier compte d'actifs décorrélés, plus la distribution du minimum $\min(R_1, \dots, R_n)$ se décale vers la gauche (risque accru de toucher la barrière), ce qui permet à l'émetteur d'offrir un coupon plus élevé en échange de ce risque supplémentaire.
+    - titre: Risque opérationnel et modèle fréquence-sévérité (Poisson composé)
+      horsProgramme: true
+      contenu: |
+        Dans les banques et assurances (méthode AMA / Solvabilité II), la perte annuelle totale due aux incidents opérationnels ou sinistres est modélisée par une **somme aléatoire** $S_N = \sum_{k=1}^N X_k$ (fréquence $N \sim \mathcal{P}(\lambda)$, sévérités $X_k$ i.i.d.). Les formules de Wald donnent immédiatement la perte attendue $\lambda \E(X_1)$ et la variance $\lambda \E(X_1^2)$.

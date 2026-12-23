@@ -1,0 +1,99 @@
+code:
+  - id: py-conv-triangle
+    langage: python
+    titre: Convolution de deux lois uniformes U([0, 1]) (loi triangulaire)
+    consigne: |
+      Complète `simuler_somme_unif(n_sim=200_000, seed=42)` qui simule $S = U_1 + U_2$ avec $U_1, U_2 \sim \mathcal{U}([0, 1])$ indépendantes, puis vérifie empiriquement $\P(S \leqslant 0{,}5) \approx 0{,}125$, $\E(S) \approx 1$ et $\V(S) \approx 1/6$.
+    code: |
+      import numpy as np
+
+      def simuler_somme_unif(n_sim=200_000, seed=42):
+          rng = np.random.default_rng(seed)
+          # À COMPLÉTER : tirer U1 et U2 indépendantes sur [0, 1] et renvoyer U1 + U2
+          pass
+
+      S = simuler_somme_unif()
+      p_demi = float(np.mean(S <= 0.5))
+      print("E(S) =", round(float(S.mean()), 4), "V(S) =", round(float(S.var()), 4), "P(S<=0.5) =", round(p_demi, 4))
+    solution: |
+      import numpy as np
+
+      def simuler_somme_unif(n_sim=200_000, seed=42):
+          rng = np.random.default_rng(seed)
+          U1 = rng.uniform(0.0, 1.0, size=n_sim)
+          U2 = rng.uniform(0.0, 1.0, size=n_sim)
+          return U1 + U2
+
+      S = simuler_somme_unif()
+      p_demi = float(np.mean(S <= 0.5))
+      print("E(S) =", round(float(S.mean()), 4), "V(S) =", round(float(S.var()), 4), "P(S<=0.5) =", round(p_demi, 4))
+    test: |
+      assert abs(float(S.mean()) - 1.0) < 0.01
+      assert abs(float(S.var()) - 1.0 / 6.0) < 0.005
+      assert abs(p_demi - 0.125) < 0.005
+
+  - id: py-conv-ftd
+    langage: python
+    titre: Panier First-to-Default (minimum de lois exponentielles indépendantes)
+    consigne: |
+      Complète `simuler_premier_defaut(lambdas, n_sim=150_000, seed=1)` qui simule les temps de défaut indépendants $T_k \sim \mathcal{E}(\lambda_k)$ et renvoie $T_{\min} = \min_k T_k$, puis vérifie que $\E(T_{\min}) \approx 1 / \sum \lambda_k$ et $\P(T_{\min} \leqslant 1) \approx 1 - e^{-\sum \lambda_k}$.
+    code: |
+      import numpy as np
+
+      def simuler_premier_defaut(lambdas, n_sim=150_000, seed=1):
+          rng = np.random.default_rng(seed)
+          # À COMPLÉTER : tirer une matrice (n_sim, len(lambdas)) de lois exponentielles et prendre le min par ligne
+          pass
+
+      lambdas = np.array([0.01, 0.02, 0.02, 0.03])
+      T_min = simuler_premier_defaut(lambdas)
+      lam_tot = float(np.sum(lambdas))
+      p_1an = float(np.mean(T_min <= 1.0))
+      print("E(T_min) =", round(float(T_min.mean()), 3), "vs", 1.0 / lam_tot)
+      print("P(T_min<=1) =", round(p_1an, 4), "vs", round(1.0 - np.exp(-lam_tot), 4))
+    solution: |
+      import numpy as np
+
+      def simuler_premier_defaut(lambdas, n_sim=150_000, seed=1):
+          rng = np.random.default_rng(seed)
+          T = rng.exponential(scale=1.0 / np.asarray(lambdas), size=(n_sim, len(lambdas)))
+          return np.min(T, axis=1)
+
+      lambdas = np.array([0.01, 0.02, 0.02, 0.03])
+      T_min = simuler_premier_defaut(lambdas)
+      lam_tot = float(np.sum(lambdas))
+      p_1an = float(np.mean(T_min <= 1.0))
+      print("E(T_min) =", round(float(T_min.mean()), 3), "vs", 1.0 / lam_tot)
+      print("P(T_min<=1) =", round(p_1an, 4), "vs", round(1.0 - np.exp(-lam_tot), 4))
+    test: |
+      assert abs(float(T_min.mean()) - 12.5) < 0.2
+      assert abs(p_1an - (1.0 - np.exp(-0.08))) < 0.004
+
+  - id: py-conv-wald
+    langage: python
+    titre: Vérification numérique des formules de Wald (somme aléatoire composée)
+    consigne: |
+      Complète `simuler_somme_composee(lam, n_b, p_b, n_sim=100_000, seed=7)` où $N \sim \mathcal{P}(\lambda)$ et $X_k \sim \mathcal{B}(n_b, p_b)$ i.i.d. indépendantes de $N$ (astuce : sachant $N$, $\sum_{k=1}^N X_k \sim \mathcal{B}(N \cdot n_b, p_b)$ !), puis vérifie $\E(S_N) = 15$ et $\V(S_N) = 55{,}5$.
+    code: |
+      import numpy as np
+
+      def simuler_somme_composee(lam, n_b, p_b, n_sim=100_000, seed=7):
+          rng = np.random.default_rng(seed)
+          # À COMPLÉTER : tirer N ~ Poisson(lam) puis S ~ Binomiale(N * n_b, p_b)
+          pass
+
+      S = simuler_somme_composee(lam=5.0, n_b=10, p_b=0.3)
+      print("E(S_N) =", round(float(S.mean()), 3), "vs 15.0 · V(S_N) =", round(float(S.var()), 3), "vs 55.5")
+    solution: |
+      import numpy as np
+
+      def simuler_somme_composee(lam, n_b, p_b, n_sim=100_000, seed=7):
+          rng = np.random.default_rng(seed)
+          N = rng.poisson(lam, size=n_sim)
+          return rng.binomial(N * n_b, p_b)
+
+      S = simuler_somme_composee(lam=5.0, n_b=10, p_b=0.3)
+      print("E(S_N) =", round(float(S.mean()), 3), "vs 15.0 · V(S_N) =", round(float(S.var()), 3), "vs 55.5")
+    test: |
+      assert abs(float(S.mean()) - 15.0) < 0.15
+      assert abs(float(S.var()) - 55.5) < 0.8

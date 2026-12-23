@@ -1,0 +1,155 @@
+entree:
+  - id: e-conv-binom
+    type: vraifaux
+    enonce: |
+      Si $X \sim \mathcal{B}(4,\ 0{,}3)$ et $Y \sim \mathcal{B}(6,\ 0{,}3)$ sont indépendantes, alors $X + Y \sim \mathcal{B}(10,\ 0{,}3)$.
+    reponse: true
+    explication: |
+      Vrai : stabilité de la loi binomiale par somme indépendante à **même** paramètre $p = 0{,}3$.
+  - id: e-conv-binom-diffp
+    type: vraifaux
+    enonce: |
+      Si $X \sim \mathcal{B}(4,\ 0{,}2)$ et $Y \sim \mathcal{B}(6,\ 0{,}5)$ sont indépendantes, alors $X + Y$ suit une loi binomiale.
+    reponse: false
+    explication: |
+      Faux : la stabilité de la loi binomiale exige le **même** paramètre $p$.
+  - id: e-conv-norm-esp
+    type: numerique
+    enonce: |
+      Soient $X \sim \mathcal{N}(3, 4)$ et $Y \sim \mathcal{N}(1, 5)$ indépendantes. Que vaut la variance de $X + Y$ ?
+    reponse: 9
+    tolerance: 0
+    explication: |
+      $X + Y \sim \mathcal{N}(3 + 1,\ 4 + 5) = \mathcal{N}(4, 9)$, donc $\V(X + Y) = 9$.
+  - id: e-conv-gamma-esp
+    type: numerique
+    enonce: |
+      Soient $E_1, E_2, E_3 \sim \mathcal{E}(1)$ mutuellement indépendantes. Que vaut $\E(E_1 + E_2 + E_3)$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      $E_1 + E_2 + E_3 \sim \gamma(3)$, d'espérance $3$ (ou directement par linéarité de l'espérance : $1 + 1 + 1 = 3$).
+  - id: e-conv-max-fdr
+    type: vraifaux
+    enonce: |
+      Si $X$ et $Y$ sont indépendantes, alors pour tout $x \in \R$, $\P(\max(X, Y) \leqslant x) = F_X(x)\,F_Y(x)$.
+    reponse: true
+    explication: |
+      Vrai : $[\max(X, Y) \leqslant x] = [X \leqslant x] \cap [Y \leqslant x]$, puis indépendance.
+
+sortie:
+  - id: s-conv-poiss-somme
+    etape: convolution-discrete
+    type: numerique
+    enonce: |
+      Soient $X \sim \mathcal{P}(1{,}5)$ et $Y \sim \mathcal{P}(2{,}5)$ indépendantes. Que vaut $\P(X + Y = 0)$ (arrondi à $0{,}001$ près) ?
+    reponse: 0.0183
+    tolerance: 0.001
+    explication: |
+      $X + Y \sim \mathcal{P}(4)$, donc $\P(X + Y = 0) = e^{-4} \approx 0{,}0183$.
+  - id: s-conv-poiss-cond
+    etape: convolution-discrete
+    type: qcm
+    enonce: |
+      Soient $X \sim \mathcal{P}(3)$ et $Y \sim \mathcal{P}(7)$ indépendantes. Quelle est la loi conditionnelle de $X$ sachant $[X + Y = 10]$ ?
+    choix:
+      - "$\\mathcal{P}(3)$"
+      - "$\\mathcal{B}(10,\\ 0{,}3)$"
+      - "$\\mathcal{B}(10,\\ 0{,}7)$"
+      - "$\\mathcal{U}(\\llbracket 0, 10 \\rrbracket)$"
+    reponses: [1]
+    explication: |
+      Sachant $[X + Y = n]$, $X$ suit $\mathcal{B}(n,\ \frac{\lambda}{\lambda + \mu}) = \mathcal{B}(10,\ \frac{3}{10}) = \mathcal{B}(10,\ 0{,}3)$.
+  - id: s-conv-norm-lin
+    etape: convolution-densite
+    type: numerique
+    enonce: |
+      Soient $X \sim \mathcal{N}(1, 2)$ et $Y \sim \mathcal{N}(0, 4)$ indépendantes. Quelle est la variance de $2 X - Y$ ?
+    reponse: 12
+    tolerance: 0
+    explication: |
+      $2 X - Y \sim \mathcal{N}(2,\ 4 \times 2 + 1 \times 4) = \mathcal{N}(2, 12)$, donc $\V(2X - Y) = 12$.
+  - id: s-conv-vol-annuelle
+    etape: convolution-densite
+    type: numerique
+    enonce: |
+      Les log-rendements journaliers i.i.d. d'un actif ont un écart-type de $2\,\%$. Quel est l'écart-type (en %) du log-rendement cumulé sur $100$ jours ?
+    reponse: 20
+    tolerance: 0
+    explication: |
+      La variance est multipliée par $100$, donc l'écart-type est multiplié par $\sqrt{100} = 10$ : $10 \times 2\,\% = 20\,\%$.
+  - id: s-conv-triangle
+    etape: convolution-densite
+    type: numerique
+    enonce: |
+      Soient $U_1, U_2 \sim \mathcal{U}([0, 1])$ indépendantes. Que vaut la densité $f_{U_1 + U_2}(1{,}4)$ ?
+    reponse: 0.6
+    tolerance: 0.01
+    explication: |
+      Pour $x \in [1, 2]$, la densité triangulaire vaut $2 - x$, donc $f_{U_1 + U_2}(1{,}4) = 2 - 1{,}4 = 0{,}6$.
+  - id: s-conv-gamma-sum
+    etape: convolution-densite
+    type: numerique
+    enonce: |
+      Soient $X \sim \gamma(2{,}5)$ et $Y \sim \gamma(1{,}5)$ indépendantes. Que vaut $\V(X + Y)$ ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      Par stabilité de la loi Gamma, $X + Y \sim \gamma(2{,}5 + 1{,}5) = \gamma(4)$, de variance $4$.
+  - id: s-conv-min-piege
+    etape: min-max-indep
+    type: vraifaux
+    enonce: |
+      Si $X$ et $Y$ sont indépendantes, alors $\P(\min(X, Y) \leqslant x) = F_X(x)\,F_Y(x)$.
+    reponse: false
+    explication: |
+      Faux : $F_X(x) F_Y(x)$ est la fonction de répartition du **maximum** ! Pour le minimum, $F_{\min}(x) = 1 - (1 - F_X(x))(1 - F_Y(x))$.
+  - id: s-conv-min-exp-calc
+    etape: min-max-indep
+    type: numerique
+    enonce: |
+      Cinq émetteurs indépendants ont chacun un temps de défaut de loi $\mathcal{E}(0{,}04)$. Quel est le temps moyen (en années) jusqu'au **premier** défaut ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      $T_{\min} \sim \mathcal{E}(5 \times 0{,}04) = \mathcal{E}(0{,}20)$, donc $\E(T_{\min}) = \frac{1}{0{,}20} = 5$ ans.
+  - id: s-conv-max-unif-esp
+    etape: min-max-indep
+    type: numerique
+    enonce: |
+      Soient $U_1, U_2, U_3 \sim \mathcal{U}([0, 4])$ indépendantes. Que vaut $\E\big(\max(U_1, U_2, U_3)\big)$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      Pour $n = 3$ et $\theta = 4$ : $\E(M_n) = \frac{n}{n + 1}\theta = \frac{3}{4} \times 4 = 3$.
+  - id: s-conv-gen-var
+    etape: fonctions-generatrices
+    type: qcm
+    enonce: |
+      Pour une variable $X$ à valeurs dans $\N$ dont la fonction génératrice $G_X$ est deux fois dérivable en $1$, que vaut $G_X''(1)$ ?
+    choix:
+      - "$\\E(X^2)$"
+      - "$\\V(X)$"
+      - "$\\E(X(X - 1))$"
+      - "$\\E(X)^2$"
+    reponses: [2]
+    explication: |
+      En dérivant deux fois $\sum \P(X = k) t^k$ en $t = 1$, on obtient $\sum k(k - 1)\P(X = k) = \E(X(X - 1))$.
+  - id: s-conv-gen-poiss-id
+    etape: fonctions-generatrices
+    type: numerique
+    enonce: |
+      Une variable $X$ à valeurs dans $\N$ a pour fonction génératrice $G_X(t) = e^{4(t - 1)}$. Que vaut $\V(X)$ ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      On reconnaît la fonction génératrice de $\mathcal{P}(4)$ (ou $G_X'(1) = 4$, $G_X''(1) = 16 \implies \V(X) = 16 + 4 - 16 = 4$).
+  - id: s-conv-wald-esp
+    etape: fonctions-generatrices
+    type: numerique
+    enonce: |
+      Soit $S_N = \sum_{k=1}^N X_k$ avec $N \sim \mathcal{P}(4)$ indépendante des $X_k$ i.i.d. telles que $\E(X_1) = 3$ et $\V(X_1) = 2$. Que vaut $\V(S_N)$ ?
+    reponse: 44
+    tolerance: 0
+    explication: |
+      Par la formule de Wald : $\V(S_N) = \E(N)\V(X_1) + \V(N)(\E X_1)^2 = 4 \times 2 + 4 \times 9 = 8 + 36 = 44$.

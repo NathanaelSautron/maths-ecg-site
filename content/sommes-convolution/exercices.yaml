@@ -1,0 +1,147 @@
+exercices:
+  - id: ex-conv-poisson-cond
+    palier: 1
+    minutes: 15
+    titre: Convolution de lois de Poisson et loi conditionnelle sachant la somme
+    enonce: |
+      Soient $X \sim \mathcal{P}(\lambda)$ et $Y \sim \mathcal{P}(\mu)$ deux variables indépendantes ($\lambda, \mu > 0$).
+      1. Retrouver directement par le produit de convolution discret que $S = X + Y \sim \mathcal{P}(\lambda + \mu)$.
+      2. Pour $n \in \N$ fixé, déterminer la loi conditionnelle de $X$ sachant $[X + Y = n]$.
+    indices:
+      - "Écris $\\P(X + Y = n) = \\sum_{k=0}^n e^{-\\lambda}\\frac{\\lambda^k}{k!} e^{-\\mu}\\frac{\\mu^{n-k}}{(n-k)!}$ et fais apparaître $\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$."
+      - "Reconnais la formule du binôme de Newton : $\\sum_{k=0}^n \\binom{n}{k} \\lambda^k \\mu^{n-k} = (\\lambda + \\mu)^n$."
+      - "Pour la question 2, calcule $\\frac{\\P(X = k, Y = n - k)}{\\P(X + Y = n)}$ : les exponentielles et $n!$ se simplifient !"
+    correction: |
+      1. **Stabilité par convolution** :
+         Pour tout $n \in \N$, par indépendance de $X$ et $Y$ :
+         $$\begin{aligned}
+         \P(X + Y = n) &= \sum_{k=0}^n \P(X = k)\,\P(Y = n - k) = \sum_{k=0}^n e^{-\lambda}\frac{\lambda^k}{k!}\,e^{-\mu}\frac{\mu^{n-k}}{(n-k)!} \\
+         &= \frac{e^{-(\lambda + \mu)}}{n!}\sum_{k=0}^n \binom{n}{k}\lambda^k \mu^{n - k} = e^{-(\lambda + \mu)}\frac{(\lambda + \mu)^n}{n!}.
+         \end{aligned}$$
+         On reconnaît exactement la loi $\mathcal{P}(\lambda + \mu)$.
+
+      2. **Loi conditionnelle de $X$ sachant $[X + Y = n]$** :
+         Pour $k \in \llbracket 0, n \rrbracket$ :
+         $$\P_{[X + Y = n]}(X = k) = \frac{\P(X = k,\ Y = n - k)}{\P(X + Y = n)} = \frac{e^{-\lambda}\frac{\lambda^k}{k!}\,e^{-\mu}\frac{\mu^{n-k}}{(n-k)!}}{e^{-(\lambda + \mu)}\frac{(\lambda + \mu)^n}{n!}} = \binom{n}{k}\left(\frac{\lambda}{\lambda + \mu}\right)^k \left(\frac{\mu}{\lambda + \mu}\right)^{n - k}.$$
+         Sachant $[X + Y = n]$, $X$ suit la loi binomiale $\mathcal{B}\!\left(n,\ \frac{\lambda}{\lambda + \mu}\right)$.
+    bareme:
+      - critere: "Calcul complet de la convolution via le binôme de Newton et conclusion $S \\sim \\mathcal{P}(\\lambda + \\mu)$"
+        points: 5
+      - critere: "Calcul exact de $\\P_{[X+Y=n]}(X = k)$ et identification de $\\mathcal{B}(n, \\frac{\\lambda}{\\lambda + \\mu})$"
+        points: 5
+
+  - id: ex-conv-unif-exp
+    palier: 2
+    minutes: 15
+    titre: Convolution de deux uniformes (loi triangulaire) et de deux exponentielles
+    enonce: |
+      1. Soient $U_1, U_2 \sim \mathcal{U}([0, 1])$ indépendantes. Calculer la densité $f_{U_1 + U_2}(x)$ par l'intégrale de convolution, en distinguant les cas $x < 0$, $x \in [0, 1]$, $x \in ]1, 2]$ et $x > 2$. En déduire $\P(U_1 + U_2 \leqslant 0{,}5)$.
+      2. Soient $E_1, E_2 \sim \mathcal{E}(1)$ indépendantes. Calculer la densité de $E_1 + E_2$ par convolution et reconnaître une loi Gamma.
+    indices:
+      - "Pour $U_1 + U_2$, l'intégrande vaut $1$ sur $[0, 1] \\cap [x - 1, x]$ : calcule la longueur de cet intervalle selon la position de $x$ !"
+      - "Pour $E_1 + E_2$, il faut $t \\geqslant 0$ et $x - t \\geqslant 0$, donc $t \\in [0, x]$ (et $0$ si $x < 0$)."
+      - "Dans $\\int_0^x e^{-t} e^{-(x-t)}\\,\\mathrm{d}t$, $e^{-x}$ sort de l'intégrale !"
+    correction: |
+      1. **Somme de deux uniformes $\mathcal{U}([0, 1])$** :
+         $f_{U_1 + U_2}(x) = \int_{-\infty}^{+\infty} \mathbf{1}_{[0, 1]}(t)\,\mathbf{1}_{[0, 1]}(x - t)\,\mathrm{d}t$.
+         La condition $t \in [0, 1]$ et $x - t \in [0, 1] \iff t \in [\max(0, x - 1),\ \min(1, x)]$.
+         - Si $x < 0$ ou $x > 2$ : l'intervalle est vide, donc $f_{U_1 + U_2}(x) = 0$.
+         - Si $x \in [0, 1]$ : $t \in [0, x]$, donc $f_{U_1 + U_2}(x) = \int_0^x 1\,\mathrm{d}t = x$.
+         - Si $x \in ]1, 2]$ : $t \in [x - 1, 1]$, donc $f_{U_1 + U_2}(x) = \int_{x - 1}^1 1\,\mathrm{d}t = 2 - x$.
+         On obtient la **loi triangulaire** sur $[0, 2]$, et $\P(U_1 + U_2 \leqslant 0{,}5) = \int_0^{0{,}5} x\,\mathrm{d}x = \frac{0{,}5^2}{2} = \frac{1}{8} = 0{,}125$.
+
+      2. **Somme de deux exponentielles $\mathcal{E}(1)$** :
+         Pour $x < 0$, il n'existe aucun $t$ vérifiant $t \geqslant 0$ et $x - t \geqslant 0$, donc $f_{E_1 + E_2}(x) = 0$.
+         Pour $x \geqslant 0$ :
+         $$f_{E_1 + E_2}(x) = \int_0^x e^{-t}\,e^{-(x - t)}\,\mathrm{d}t = e^{-x} \int_0^x 1\,\mathrm{d}t = x e^{-x}.$$
+         Comme $\Gamma(2) = 1! = 1$, $f_{E_1 + E_2}(x) = \frac{1}{\Gamma(2)} x^{2 - 1} e^{-x}\mathbf{1}_{[0, +\infty[}(x)$ : on reconnaît la loi **$\gamma(2)$**.
+    bareme:
+      - critere: "Détermination correcte des bornes d'intégration et densité triangulaire complète + $\\P = 1/8$"
+        points: 6
+      - critere: "Calcul de $x e^{-x}\\mathbf{1}_{[0,+\\infty[}$ et identification de $\\gamma(2)$"
+        points: 4
+
+  - id: ex-conv-max-unif
+    palier: 3
+    minutes: 20
+    titre: Maximum d'un échantillon uniforme U([0, θ]) et prélude à l'estimation
+    enonce: |
+      Soient $X_1, \dots, X_n$ des variables indépendantes de même loi $\mathcal{U}([0, \theta])$ ($\theta > 0$), et $M_n = \max(X_1, \dots, X_n)$.
+      1. Déterminer la fonction de répartition $F_{M_n}(x)$ et une densité $f_{M_n}(x)$ de $M_n$.
+      2. Calculer $\E(M_n)$ et $\V(M_n)$.
+      3. On pose $T_n = \frac{n + 1}{n} M_n$. Montrer que $\E(T_n) = \theta$ (estimateur sans biais de $\theta$) et calculer $\V(T_n)$. Que devient $\V(T_n)$ lorsque $n \to +\infty$ ?
+    indices:
+      - "Pour $x \\in [0, \\theta]$, $F_X(x) = x / \\theta$, donc $F_{M_n}(x) = (x / \\theta)^n$."
+      - "Calcule $\\E(M_n) = \\int_0^\\theta \\frac{n x^n}{\\theta^n}\\,\\mathrm{d}x = \\frac{n}{n+1}\\theta$, et $\\E(M_n^2) = \\frac{n}{n+2}\\theta^2$."
+      - "Simplifie $\\V(M_n) = \\frac{n}{n+2}\\theta^2 - \\left(\\frac{n}{n+1}\\right)^2\\theta^2 = \\frac{n}{(n+1)^2(n+2)}\\theta^2$."
+    correction: |
+      1. **Loi de $M_n$** :
+         Par indépendance, $F_{M_n}(x) = (F_X(x))^n$ :
+         - $0$ si $x < 0$,
+         - $\left(\frac{x}{\theta}\right)^n$ si $x \in [0, \theta]$,
+         - $1$ si $x > \theta$.
+         $F_{M_n}$ est continue sur $\R$ et $\mathcal{C}^1$ sur $\R \setminus \{0, \theta\}$, donc $M_n$ est à densité :
+         $$f_{M_n}(x) = \frac{n x^{n - 1}}{\theta^n}\,\mathbf{1}_{[0, \theta]}(x).$$
+
+      2. **Espérance et variance** :
+         $$\E(M_n) = \int_0^\theta \frac{n x^n}{\theta^n}\,\mathrm{d}x = \frac{n}{n + 1}\,\theta, \qquad \E(M_n^2) = \int_0^\theta \frac{n x^{n + 1}}{\theta^n}\,\mathrm{d}x = \frac{n}{n + 2}\,\theta^2.$$
+         Par Koenig-Huygens :
+         $$\V(M_n) = \theta^2\left(\frac{n}{n + 2} - \frac{n^2}{(n + 1)^2}\right) = \theta^2\,\frac{n(n^2 + 2n + 1) - n^2(n + 2)}{(n + 2)(n + 1)^2} = \frac{n}{(n + 1)^2(n + 2)}\,\theta^2.$$
+
+      3. **Estimateur $T_n$** :
+         $$\E(T_n) = \frac{n + 1}{n}\E(M_n) = \theta, \qquad \V(T_n) = \left(\frac{n + 1}{n}\right)^2 \V(M_n) = \frac{\theta^2}{n(n + 2)} \xrightarrow[n \to +\infty]{} 0.$$
+         *(La variance décroît en $O(1/n^2)$, bien plus vite que le $O(1/n)$ classique de la moyenne empirique !)*
+    bareme:
+      - critere: "Calcul de $F_{M_n}$ sur les 3 zones et densité $f_{M_n}$"
+        points: 3
+      - critere: "Calcul exact de $\\E(M_n) = \\frac{n}{n+1}\\theta$ et $\\V(M_n) = \\frac{n}{(n+1)^2(n+2)}\\theta^2$"
+        points: 4
+      - critere: "Calcul de $\\E(T_n) = \\theta$ et $\\V(T_n) = \\frac{\\theta^2}{n(n+2)} \\to 0$"
+        points: 3
+
+  - id: ex-conv-wald-concours
+    palier: 4
+    minutes: 25
+    titre: Somme aléatoire composée et formules de Wald (concours & risque opérationnel)
+    enonce: |
+      Dans un modèle de risque opérationnel (ou d'assurance), le nombre $N$ d'incidents dans l'année est une variable à valeurs dans $\N$, et les pertes élémentaires $X_1, X_2, \dots$ sont des variables i.i.d. à valeurs dans $\N$, indépendantes de $N$. On suppose que $N$ et $X_1$ admettent un moment d'ordre $2$, et on étudie la perte totale $S_N = \sum_{k=1}^N X_k$ (avec $S_0 = 0$).
+      1. En conditionnant selon le système complet d'événements $([N = n])_{n \in \N}$, démontrer que pour tout $t \in [-1, 1]$ :
+         $$G_{S_N}(t) = G_N\big(G_{X_1}(t)\big).$$
+      2. En admettant la dérivabilité en $1$ (vraie par existence des moments d'ordre 2), dériver $G_{S_N}$ une puis deux fois en $t = 1$ pour démontrer les **formules de Wald** :
+         $$\E(S_N) = \E(N)\,\E(X_1), \qquad \V(S_N) = \E(N)\,\V(X_1) + \V(N)\,\big(\E(X_1)\big)^2.$$
+      3. Application numérique : $N \sim \mathcal{P}(5)$ et $X_k \sim \mathcal{B}(10,\ 0{,}3)$. Calculer $\E(S_N)$ et $\V(S_N)$.
+    indices:
+      - "Sachant $[N = n]$, $S_N = X_1 + \\dots + X_n$ est indépendant de $[N = n]$, donc $\\E(t^{S_N} \\mid N = n) = (G_{X_1}(t))^n$."
+      - "Dérive $G_N(G_{X_1}(t))$ : $G'_{S_N}(t) = G'_N(G_{X_1}(t)) G'_{X_1}(t)$ et $G''_{S_N}(t) = G''_N(G_{X_1}(t)) (G'_{X_1}(t))^2 + G'_N(G_{X_1}(t)) G''_{X_1}(t)$."
+      - "Utilise $G_{X_1}(1) = 1$ et $\\V(Y) = G''_Y(1) + G'_Y(1) - (G'_Y(1))^2$ pour simplifier $\\V(S_N)$."
+    correction: |
+      1. **Fonction génératrice de $S_N$** :
+         Pour $t \in [-1, 1]$, la formule de l'espérance totale sur $([N = n])_{n \in \N}$ donne :
+         $$G_{S_N}(t) = \E(t^{S_N}) = \sum_{n=0}^{+\infty} \P(N = n)\,\E(t^{X_1 + \dots + X_n} \mid N = n).$$
+         Par indépendance de $N$ et des $X_k$, et indépendance mutuelle des $X_k$ de même loi :
+         $$\E(t^{X_1 + \dots + X_n} \mid N = n) = \E(t^{X_1} \cdots t^{X_n}) = \big(G_{X_1}(t)\big)^n.$$
+         D'où $G_{S_N}(t) = \sum_{n=0}^{+\infty} \P(N = n)\,\big(G_{X_1}(t)\big)^n = G_N\big(G_{X_1}(t)\big)$.
+
+      2. **Formules de Wald** :
+         Notons $G_X = G_{X_1}$. Comme $G_X(1) = 1$ :
+         - Première dérivée : $G'_{S_N}(t) = G'_N(G_X(t))\,G'_X(t)$, d'où en $t = 1$ :
+           $$\E(S_N) = G'_{S_N}(1) = G'_N(1)\,G'_X(1) = \E(N)\,\E(X_1).$$
+         - Seconde dérivée : $G''_{S_N}(t) = G''_N(G_X(t))\,(G'_X(t))^2 + G'_N(G_X(t))\,G''_X(t)$, d'où en $t = 1$ :
+           $$G''_{S_N}(1) = G''_N(1)\,(\E X_1)^2 + \E(N)\,G''_X(1).$$
+         On injecte dans $\V(S_N) = G''_{S_N}(1) + G'_{S_N}(1) - (G'_{S_N}(1))^2$ :
+         $$\begin{aligned}
+         \V(S_N) &= G''_N(1)(\E X_1)^2 + \E(N) G''_X(1) + \E(N)\E(X_1) - (\E N)^2(\E X_1)^2 \\
+         &= \E(N)\Big(G''_X(1) + \E(X_1) - (\E X_1)^2\Big) + \Big(G''_N(1) + \E(N) - (\E N)^2\Big)(\E X_1)^2 \\
+         &= \E(N)\,\V(X_1) + \V(N)\,(\E X_1)^2.
+         \end{aligned}$$
+
+      3. **Application numérique** :
+         $\E(N) = \V(N) = 5$, $\E(X_1) = 10 \times 0{,}3 = 3$, $\V(X_1) = 10 \times 0{,}3 \times 0{,}7 = 2{,}1$.
+         $$\E(S_N) = 5 \times 3 = 15, \qquad \V(S_N) = 5 \times 2{,}1 + 5 \times 3^2 = 10{,}5 + 45 = 55{,}5.$$
+    bareme:
+      - critere: "Preuve rigoureuse de $G_{S_N}(t) = G_N(G_{X_1}(t))$ par conditionnement et indépendance"
+        points: 3
+      - critere: "Dérivations composées en $t = 1$ et obtention complète des deux formules de Wald"
+        points: 5
+      - critere: "Application numérique exacte : $\\E(S_N) = 15$ et $\\V(S_N) = 55{,}5$"
+        points: 2

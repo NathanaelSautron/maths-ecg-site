@@ -1,0 +1,31 @@
+resume: |
+  Produit de convolution discret et à densité, stabilité par somme indépendante ($\mathcal{B}$, $\mathcal{P}$, $\mathcal{N}$, $\gamma$), lois du min et du max, fonctions génératrices et formules de Wald.
+sections:
+  - titre: Produit de convolution et stabilités
+    statut: admis
+    contenu: |
+      - **Discret** *(démontré)* : $\P(X + Y = s) = \sum_{k=0}^s \P(X = k)\P(Y = s - k)$ ($X \perp Y$ sur $\N$).
+      - **À densité** *(admis)* : $f_{X + Y}(x) = (f_X * f_Y)(x) = \int_{-\infty}^{+\infty} f_X(t) f_Y(x - t)\,\mathrm{d}t$.
+      - **Stabilités par somme indépendante** :
+        - $\mathcal{B}(n, p) + \mathcal{B}(m, p) = \mathcal{B}(n + m, p)$ (**même $p$**) ;
+        - $\mathcal{P}(\lambda) + \mathcal{P}(\mu) = \mathcal{P}(\lambda + \mu)$ ;
+        - $\sum a_k \mathcal{N}(m_k, \sigma_k^2) = \mathcal{N}(\sum a_k m_k,\ \sum a_k^2 \sigma_k^2)$ ($a_k$ non tous nuls) ;
+        - $\gamma(\nu_1) + \gamma(\nu_2) = \gamma(\nu_1 + \nu_2)$ (somme de $n$ lois $\mathcal{E}(1)$ indép. $\sim \gamma(n)$).
+  - titre: Lois du minimum et du maximum
+    statut: demontre
+    contenu: |
+      Pour $X_1, \dots, X_n$ mutuellement indépendantes :
+      - **Maximum** $M = \max(X_1, \dots, X_n)$ : $F_M(x) = \prod_{k=1}^n F_{X_k}(x)$.
+      - **Minimum** $m = \min(X_1, \dots, X_n)$ : $1 - F_m(x) = \prod_{k=1}^n (1 - F_{X_k}(x))$.
+      - Si $T_k \sim \mathcal{E}(\lambda_k)$ indépendantes : $\min(T_1, \dots, T_n) \sim \mathcal{E}\!\left(\sum_{k=1}^n \lambda_k\right)$.
+  - titre: Fonctions génératrices et sommes aléatoires
+    statut: demontre
+    contenu: |
+      - $G_X(t) = \E(t^X) = \sum_{k=0}^{+\infty} \P(X = k) t^k$ (détermine la loi *(admis)*). Si $X \perp Y$, $G_{X+Y} = G_X G_Y$.
+      - *(Admis dans le cas infini)* $G_X(1) = 1$, $G_X'(1) = \E(X)$, $G_X''(1) = \E(X(X - 1))$, $\V(X) = G_X''(1) + G_X'(1) - G_X'(1)^2$.
+      - **Somme aléatoire** $S_N = \sum_{k=1}^N X_k$ : $G_{S_N}(t) = G_N(G_{X_1}(t))$, d'où **Wald** : $\E(S_N) = \E(N)\E(X_1)$ et $\V(S_N) = \E(N)\V(X_1) + \V(N)(\E X_1)^2$.
+  - titre: Application finance (règle √T et First-to-Default)
+    statut: simplifie
+    contenu: |
+      - Pour des log-rendements journaliers i.i.d. $\mathcal{N}(\mu_j, \sigma_j^2)$, le log-rendement sur $T$ jours suit $\mathcal{N}(T\mu_j, T\sigma_j^2)$ : la volatilité croît en $\sqrt{T}$.
+      - Dans un panier *First-to-Default* d'émetteurs indépendants d'intensités $\lambda_k$, le premier défaut arrive à l'intensité totale $\sum \lambda_k$.

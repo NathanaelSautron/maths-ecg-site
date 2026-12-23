@@ -1,0 +1,40 @@
+id: sommes-convolution
+titre: Sommes de variables indépendantes et convolution
+prerequis: [vecteurs-aleatoires, densites]
+programme:
+  annee: 2
+  semestres: [3]
+  rubriques:
+    - "Produit de convolution discret et stabilité des lois binomiale et de Poisson"
+    - "Produit de convolution à densité et stabilité des lois normale et gamma"
+    - "Lois du minimum et du maximum de variables aléatoires indépendantes"
+    - "Fonctions génératrices (cas discret) et applications aux sommes aléatoires"
+manuel:
+  - source: complements
+    chapitre: Chapitres 6 & 9
+    pages: 120-128
+    note: Sommes de variables aléatoires indépendantes (approfondies)
+objectif:
+  savoirFaire:
+    - "Calculer la loi de $X + Y$ pour deux variables indépendantes (convolution discrète ou intégrale de convolution à densité)."
+    - "Utiliser la stabilité par somme indépendante des lois binomiale (même $p$), de Poisson, normale et gamma."
+    - "Déterminer la loi du minimum et du maximum de variables indépendantes via les fonctions de répartition."
+    - "Manipuler la fonction génératrice $G_X(t) = \\E(t^X)$ d'une variable discrète à valeurs dans $\\N$ pour retrouver loi d'une somme et moments."
+finance:
+  titre: Agrégation de rendements (règle √T) et panier de crédit First-to-Default
+  probleme: |
+    1. **Agrégation temporelle** : les log-rendements journaliers $R_1, \dots, R_{252}$ d'un titre sur une année boursière ($252$ séances) sont indépendants et de même loi $\mathcal{N}(\mu_j, \sigma_j^2)$ avec $\mu_j = 0{,}03\,\%$ et $\sigma_j = 1\,\%$. Quelle est la loi exacte du log-rendement annuel $R_{\text{an}} = \sum_{k=1}^{252} R_k$ ? Calculer sa moyenne et son écart-type (volatilité annualisée).
+    2. **First-to-Default (FtD)** : un dérivé de crédit porte sur $4$ émetteurs dont les temps jusqu'au défaut $T_1, T_2, T_3, T_4$ sont indépendants, de lois exponentielles d'intensités $\lambda_1 = 0{,}01$, $\lambda_2 = 0{,}02$, $\lambda_3 = 0{,}02$, $\lambda_4 = 0{,}03\,\text{an}^{-1}$. Quelle est la loi de la date du premier défaut $T_{\min} = \min(T_1, T_2, T_3, T_4)$ ? Calculer $\E(T_{\min})$ et $\P(T_{\min} \leqslant 1)$.
+  resolution: |
+    1. **Stabilité gaussienne et règle $\sqrt{T}$** :
+       Par stabilité de la loi normale par somme de variables indépendantes :
+       $$R_{\text{an}} = \sum_{k=1}^{252} R_k \sim \mathcal{N}\big(252\,\mu_j,\ 252\,\sigma_j^2\big).$$
+       On obtient $\E(R_{\text{an}}) = 252 \times 0{,}03\,\% = 7{,}56\,\%$ et $\sigma_{\text{an}} = \sqrt{252} \times 1\,\% \approx 15{,}87\,\%$. *(Le rendement espéré croît linéairement en $T$, tandis que la volatilité croît en $\sqrt{T}$ — hypothèse d'indépendance cruciale, remise en cause en cas d'autocorrélation.)*
+    2. **Date du premier défaut** :
+       Pour tout $t \geqslant 0$, par indépendance :
+       $$\P(T_{\min} > t) = \P\!\left(\bigcap_{k=1}^4 [T_k > t]\right) = \prod_{k=1}^4 e^{-\lambda_k t} = e^{-(\lambda_1 + \lambda_2 + \lambda_3 + \lambda_4)t} = e^{-0{,}08 t}.$$
+       Donc $T_{\min} \sim \mathcal{E}(0{,}08)$ : le temps moyen avant le premier défaut vaut $\E(T_{\min}) = \frac{1}{0{,}08} = 12{,}5$ ans, et la probabilité d'au moins un défaut dans l'année vaut $\P(T_{\min} \leqslant 1) = 1 - e^{-0{,}08} \approx 7{,}69\,\%$.
+visualisations:
+  - id: convolution-somme
+    titre: Convolution de lois uniformes et lois du min/max de lois exponentielles
+    description: "Observe la densité de $U_1 + \\dots + U_n$ qui s'arrondit en cloche dès $n = 3$, ou compare la loi du premier défaut ($\\min$) et du dernier défaut ($\\max$) d'un panier d'émetteurs."
