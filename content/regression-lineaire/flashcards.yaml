@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-reg-formules-mco
+    type: formule
+    recto: "Formules des coefficients MCO $\\hat{\\beta}$ et $\\hat{\\alpha}$ en régression linéaire simple ?"
+    verso: "$\\hat{\\beta} = \\frac{\\operatorname{Cov}(x, y)}{\\operatorname{Var}(x)}$ (si $\\operatorname{Var}(x) > 0$) et $\\hat{\\alpha} = \\bar{y} - \\hat{\\beta}\\bar{x}$. La droite passe par le point moyen $(\\bar{x}, \\bar{y})$."
+  - id: fc-reg-projection
+    type: definition
+    recto: "Quelle est l'interprétation géométrique de la régression linéaire simple dans $\\R^n$ ?"
+    verso: "Le vecteur ajusté $\\hat{y} = \\hat{\\alpha}\\mathbf{1} + \\hat{\\beta}x$ est la **projection orthogonale** de $y$ sur le plan $F = \\operatorname{Vect}(\\mathbf{1}, x)$."
+  - id: fc-reg-ortho-residus
+    type: formule
+    recto: "Quelles relations d'orthogonalité vérifient toujours les résidus $e = y - \\hat{y}$ (avec constante) ?"
+    verso: "$\\sum_{i=1}^n e_i = 0$, $\\sum_{i=1}^n e_i x_i = 0$ et $\\sum_{i=1}^n e_i \\hat{y}_i = 0$ (car $e \\perp \\operatorname{Vect}(\\mathbf{1}, x)$)."
+  - id: fc-reg-equations-normales
+    type: formule
+    recto: "Écriture matricielle des équations normales pour $A = [\\mathbf{1}, x]$ ?"
+    verso: "$A^\\top A\\,\\hat{\\theta} = A^\\top y$, d'unique solution $\\hat{\\theta} = (A^\\top A)^{-1} A^\\top y$ dès que $\\operatorname{Var}(x) > 0$ ($\\operatorname{rg}(A) = 2$)."
+  - id: fc-reg-pythagore
+    type: formule
+    recto: "Formule de décomposition de la variance (analyse de la variance) en régression avec constante ?"
+    verso: "$\\mathrm{SCT} = \\mathrm{SCE} + \\mathrm{SCR}$, soit $\\sum (y_i - \\bar{y})^2 = \\sum (\\hat{y}_i - \\bar{y})^2 + \\sum (y_i - \\hat{y}_i)^2$."
+  - id: fc-reg-r2
+    type: formule
+    recto: "Définition du coefficient de détermination $R^2$ et lien avec la corrélation $r(x, y)$ ?"
+    verso: "$R^2 = \\frac{\\mathrm{SCE}}{\\mathrm{SCT}} = 1 - \\frac{\\mathrm{SCR}}{\\mathrm{SCT}} = r(x, y)^2 \\in [0, 1]$ (en régression simple avec constante)."
+  - id: fc-reg-sans-cte
+    type: hypotheses
+    recto: "Que change une régression sans constante ($y = \\beta x$) par rapport à la régression avec constante ?"
+    verso: "$\\hat{\\beta}_0 = \\frac{\\langle x, y\\rangle}{\\|x\\|_2^2}$, $\\langle e, x\\rangle = 0$ reste vrai, mais en général $\\sum e_i \\neq 0$ et $\\mathrm{SCT} \\neq \\mathrm{SCE} + \\mathrm{SCR}$."
+  - id: fc-reg-non-symetrie
+    type: hypotheses
+    recto: "Si on échange $x$ et $y$, la pente de régression de $x$ sur $y$ est-elle $1/\\hat{\\beta}$ ?"
+    verso: "Non ! Le produit des deux pentes vaut $\\frac{\\operatorname{Cov}(x, y)^2}{\\operatorname{Var}(x)\\operatorname{Var}(y)} = r^2 \\leqslant 1$ (égal à $1$ seulement si les points sont parfaitement alignés)."
+  - id: fc-reg-pieges
+    type: hypotheses
+    recto: "Pourquoi faut-il régresser les **rendements** et jamais les **prix** en finance ?"
+    verso: "Deux séries de prix non stationnaires en tendance ont une corrélation artificielle très élevée (*régression fallacieuse*), même si elles sont indépendantes."
+  - id: fc-reg-var-beta
+    type: formule
+    recto: "Dans le modèle linéaire $Y_i = \\alpha + \\beta x_i + \\varepsilon_i$ ($\\varepsilon_i$ i.i.d. $(0, \\sigma^2)$), que vaut $\\V(\\hat{\\beta})$ ?"
+    verso: "$\\V(\\hat{\\beta}) = \\frac{\\sigma^2}{\\sum_{i=1}^n (x_i - \\bar{x})^2} = \\frac{\\sigma^2}{S_{xx}}$ (et $\\hat{\\beta}$ est sans biais)."

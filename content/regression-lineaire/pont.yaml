@@ -1,0 +1,15 @@
+pont:
+  titre: "Régression linéaire en finance : modèle de marché, couverture bêta-neutre et modèles factoriels"
+  sections:
+    - titre: Modèle de marché (CAPM) et couverture bêta-neutre
+      horsProgramme: true
+      contenu: |
+        Pour une action ou un fonds de rendement excédentaire $R_i - r_f$ face au marché $R_M - r_f$, la régression $R_i - r_f = \alpha + \beta (R_M - r_f) + \varepsilon$ sépare la performance pure ($\alpha$) de l'exposition au marché ($\beta$). Un gérant *long/short equity* qui vend $\hat{\beta}$ euros de contrats futures sur l'indice pour chaque euro investi dans l'action obtient un portefeuille **bêta-neutre** dont le rendement se réduit à $\alpha + \varepsilon$, immunisé au premier ordre contre les mouvements du marché.
+    - titre: Du CAPM aux modèles multi-factoriels (Fama-French)
+      horsProgramme: true
+      contenu: |
+        La régression simple (1 facteur : le marché) se généralise directement à la **régression multiple** $\hat{\theta} = (A^\top A)^{-1} A^\top y$ (Module 7) pour décomposer les rendements sur plusieurs facteurs de risque simultanés : taille (*SMB*), valeur (*HML*), momentum (*UMD*), qualité ou volatilité.
+    - titre: Régressions fallacieuses et stationnarité des séries financières
+      horsProgramme: true
+      contenu: |
+        Régresser deux séries de prix non stationnaires (marches aléatoires) l'une sur l'autre produit des $R^2$ élevés et des statistiques $t$ artificiellement significatives même si les deux actifs sont totalement indépendants (Granger & Newbold, 1974). En finance quantitative, on régresse donc les **rendements** (stationnaires), sauf dans le cadre spécifique de la **cointégration** (arbitrage statistique / *pairs trading*).

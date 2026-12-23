@@ -1,0 +1,126 @@
+entree:
+  - id: e-reg-cov-var
+    type: numerique
+    enonce: "Pour $x = (-1, 0, 1)$, que vaut la variance empirique $\\operatorname{Var}(x) = \\frac{1}{3}\\sum (x_i - \\bar{x})^2$ ? (Arrondir à $10^{-3}$ près.)"
+    reponse: 0.667
+    tolerance: 0.002
+    explication: "$\\bar{x} = 0$, $\\sum x_i^2 = 2$, donc $\\operatorname{Var}(x) = 2/3 \\approx 0{,}667$."
+  - id: e-reg-proj-ortho
+    type: vraifaux
+    enonce: "La projection orthogonale $p_F(y)$ d'un vecteur $y \\in \\R^n$ sur un sous-espace $F$ est l'unique vecteur caractérisé par $p_F(y) \\in F$ et $y - p_F(y) \\in F^\\perp$."
+    reponse: true
+    explication: "Vrai : c'est la caractérisation fondamentale de la projection orthogonale dans un espace euclidien."
+  - id: e-reg-corr-bornes
+    type: qcm
+    enonce: "Dans quel intervalle se situe toujours le coefficient de corrélation linéaire $r(x, y)$ ?"
+    choix:
+      - "$[0, 1]$"
+      - "$[-1, 1]$"
+      - "$]-\\infty, +\\infty[$"
+      - "$[0, +\\infty[$"
+    reponses: [1]
+    explication: "Par l'inégalité de Cauchy-Schwarz, $|r(x, y)| \\leqslant 1$, donc $r(x, y) \\in [-1, 1]$."
+  - id: e-reg-droite-moy
+    type: vraifaux
+    enonce: "La droite de régression des moindres carrés $\\hat{y} = \\hat{\\alpha} + \\hat{\\beta} x$ passe toujours par le point moyen $(\\bar{x}, \\bar{y})$."
+    reponse: true
+    explication: "Vrai : $\\hat{\\alpha} + \\hat{\\beta}\\bar{x} = (\\bar{y} - \\hat{\\beta}\\bar{x}) + \\hat{\\beta}\\bar{x} = \\bar{y}$."
+  - id: e-reg-pythagore
+    type: numerique
+    enonce: "Si $u \\perp v$ dans $\\R^n$ avec $\\|u\\|_2 = 3$ et $\\|v\\|_2 = 4$, que vaut $\\|u + v\\|_2^2$ ?"
+    reponse: 25
+    tolerance: 0.01
+    explication: "Par Pythagore, $\\|u + v\\|_2^2 = \\|u\\|_2^2 + \\|v\\|_2^2 = 9 + 16 = 25$."
+
+sortie:
+  - id: s-reg-beta-calc
+    etape: mco-formules
+    type: numerique
+    enonce: "On donne $\\operatorname{Cov}(x, y) = 3{,}6$ et $\\operatorname{Var}(x) = 2{,}4$. Que vaut la pente MCO $\\hat{\\beta}$ ?"
+    reponse: 1.5
+    tolerance: 0.001
+    explication: "$\\hat{\\beta} = \\frac{3{,}6}{2{,}4} = 1{,}5$."
+  - id: s-reg-alpha-calc
+    etape: mco-formules
+    type: numerique
+    enonce: "Avec $\\bar{x} = 2$, $\\bar{y} = 5$ et $\\hat{\\beta} = 1{,}5$, que vaut l'ordonnée à l'origine $\\hat{\\alpha}$ ?"
+    reponse: 2
+    tolerance: 0.001
+    explication: "$\\hat{\\alpha} = \\bar{y} - \\hat{\\beta}\\bar{x} = 5 - 1{,}5 \\times 2 = 2$."
+  - id: s-reg-non-sym
+    etape: mco-formules
+    type: numerique
+    enonce: "La pente de régression de $y$ sur $x$ vaut $0{,}8$ et celle de $x$ sur $y$ vaut $0{,}45$. Que vaut le coefficient de détermination $R^2$ ?"
+    reponse: 0.36
+    tolerance: 0.001
+    explication: "Le produit des deux pentes vaut $\\frac{\\operatorname{Cov}(x,y)^2}{\\operatorname{Var}(x)\\operatorname{Var}(y)} = r^2 = R^2 = 0{,}8 \\times 0{,}45 = 0{,}36$."
+  - id: s-reg-somme-res
+    etape: projection-rn
+    type: numerique
+    enonce: "Dans une régression simple avec constante sur $4$ points, les trois premiers résidus valent $+0{,}3$, $-0{,}5$ et $+0{,}4$. Que vaut le quatrième résidu $e_4$ ?"
+    reponse: -0.2
+    tolerance: 0.001
+    explication: "Comme $\\sum_{i=1}^4 e_i = 0$, $e_4 = -(0{,}3 - 0{,}5 + 0{,}4) = -0{,}2$."
+  - id: s-reg-unicite
+    etape: projection-rn
+    type: qcm
+    enonce: "À quelle condition la droite des moindres carrés ordinaires est-elle définie de façon unique ?"
+    choix:
+      - "$\\bar{x} \\neq 0$"
+      - "$\\operatorname{Var}(x) > 0$ (les $x_i$ ne sont pas tous égaux)"
+      - "$\\operatorname{Var}(y) > 0$"
+      - "$\\operatorname{Cov}(x, y) \\neq 0$"
+    reponses: [1]
+    explication: "$A = [\\mathbf{1}, x]$ est de rang $2$ ssi $x$ n'est pas colinéaire à $\\mathbf{1}$, c'est-à-dire $\\operatorname{Var}(x) > 0$."
+  - id: s-reg-sans-cte-calc
+    etape: projection-rn
+    type: numerique
+    enonce: "En régression sans constante ($y = \\beta x$) sur les points $(1, 3)$ et $(2, 4)$, que vaut $\\hat{\\beta}_0 = \\frac{\\langle x, y\\rangle}{\\|x\\|_2^2}$ ?"
+    reponse: 2.2
+    tolerance: 0.001
+    explication: "$\\langle x, y\\rangle = 1\\times 3 + 2\\times 4 = 11$ et $\\|x\\|_2^2 = 1 + 4 = 5$, donc $\\hat{\\beta}_0 = 11/5 = 2{,}2$."
+  - id: s-reg-sct-sce-scr
+    etape: decomposition-r2
+    type: numerique
+    enonce: "Dans une régression avec constante, on a $\\mathrm{SCE} = 36$ et $\\mathrm{SCR} = 14$. Que vaut $R^2$ ?"
+    reponse: 0.72
+    tolerance: 0.001
+    explication: "$\\mathrm{SCT} = \\mathrm{SCE} + \\mathrm{SCR} = 50$, donc $R^2 = 36/50 = 0{,}72$."
+  - id: s-reg-r-from-r2
+    etape: decomposition-r2
+    type: numerique
+    enonce: "Une régression simple avec constante donne $\\hat{\\beta} = -0{,}6$ et $R^2 = 0{,}64$. Que vaut le coefficient de corrélation linéaire $r(x, y)$ ?"
+    reponse: -0.8
+    tolerance: 0.001
+    explication: "$|r| = \\sqrt{R^2} = 0{,}8$, et $r$ a le même signe que $\\hat{\\beta} < 0$, donc $r = -0{,}8$."
+  - id: s-reg-r2-sans-cte
+    etape: decomposition-r2
+    type: vraifaux
+    enonce: "Dans une régression sans constante ($y = \\beta x$), l'identité $\\mathrm{SCT} = \\mathrm{SCE} + \\mathrm{SCR}$ reste toujours valable."
+    reponse: false
+    explication: "Faux : sans constante, $\\mathbf{1} \\notin \\operatorname{Vect}(x)$, donc $\\hat{y} - \\bar{y}\\mathbf{1}$ n'est plus orthogonal au résidu $e$."
+  - id: s-reg-capm-risque
+    etape: decomposition-r2
+    type: numerique
+    enonce: "La régression CAPM d'une action contre le CAC 40 donne $R^2 = 0{,}35$. Quelle fraction (en décimal) de la variance de l'action relève du risque spécifique ?"
+    reponse: 0.65
+    tolerance: 0.001
+    explication: "Part du risque spécifique $= 1 - R^2 = 1 - 0{,}35 = 0{,}65$ ($65\\,\\%$)."
+  - id: s-reg-fallacieuse
+    etape: limites-correlation
+    type: qcm
+    enonce: "Pour estimer le $\\beta$ d'une action contre un indice de marché sur $2$ ans de données journalières, sur quelles grandeurs doit-on faire la régression ?"
+    choix:
+      - "Les niveaux de prix $P_t$ et $I_t$ directement."
+      - "Les rendements (ou log-rendements) $R_t$ et $R_{M, t}$."
+      - "Les volumes échangés uniquement."
+      - "Les prix divisés par $t$."
+    reponses: [1]
+    explication: "Régresser les niveaux de prix non stationnaires produit une régression fallacieuse ; on régresse toujours les rendements."
+  - id: s-reg-var-beta-calc
+    etape: limites-correlation
+    type: numerique
+    enonce: "Dans le modèle linéaire $Y_i = \\alpha + \\beta x_i + \\varepsilon_i$ avec $\\sigma^2 = 4$ et $S_{xx} = \\sum (x_i - \\bar{x})^2 = 100$, que vaut l'écart-type de l'estimateur $\\hat{\\beta}$ ?"
+    reponse: 0.2
+    tolerance: 0.001
+    explication: "$\\V(\\hat{\\beta}) = \\frac{\\sigma^2}{S_{xx}} = \\frac{4}{100} = 0{,}04$, donc $\\sigma(\\hat{\\beta}) = \\sqrt{0{,}04} = 0{,}2$."

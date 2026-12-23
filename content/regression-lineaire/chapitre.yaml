@@ -1,0 +1,45 @@
+id: regression-lineaire
+titre: Régression linéaire simple
+prerequis: [projection-orthogonale, vecteurs-aleatoires]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Ajustement affine par moindres carrés ordinaires : formules de la pente et de l'ordonnée à l'origine"
+    - "Interprétation géométrique comme projection orthogonale dans R^n"
+    - "Décomposition de la variance (SCT = SCE + SCR) et coefficient de détermination R^2"
+    - "Limites de la corrélation linéaire et implémentation Python"
+manuel:
+  - source: complements
+    chapitre: Compléments ECG — Statistique descriptive bivariée et moindres carrés
+    pages: 1-16
+    note: Régression linéaire simple, projection orthogonale dans R^n, R^2 et CAPM
+objectif:
+  savoirFaire:
+    - "Calculer les coefficients des moindres carrés ordinaires $\\hat{\\beta} = \\frac{\\operatorname{Cov}(x, y)}{\\operatorname{Var}(x)}$ et $\\hat{\\alpha} = \\bar{y} - \\hat{\\beta}\\bar{x}$."
+    - "Interpréter la droite de régression comme la projection orthogonale de $y$ sur $\\operatorname{Vect}(\\mathbf{1}, x)$ dans $\\R^n$ et en déduire l'orthogonalité des résidus."
+    - "Appliquer la décomposition de la variance $\\mathrm{SCT} = \\mathrm{SCE} + \\mathrm{SCR}$ et interpréter $R^2 = r^2$."
+    - "Identifier les pièges de la corrélation linéaire (non-linéarité, outliers, causalité) et estimer le $\\beta$ d'une action en Python."
+finance:
+  titre: Estimer l'alpha et le bêta d'une action face à l'indice de marché (modèle de marché / CAPM)
+  probleme: |
+    Sur $n = 5$ mois, on relève les rendements excédentaires (en $\%$) de l'indice de marché $x = (-2, -1, 0, 1, 2)$ et d'une action $y = (-2{,}5,\ -0{,}5,\ 0{,}5,\ 1{,}5,\ 3{,}5)$.
+    On ajuste le modèle de marché $y_i = \alpha + \beta x_i + \varepsilon_i$ par moindres carrés ordinaires.
+    1. Calculer $\bar{x}$, $\bar{y}$, $\operatorname{Var}(x)$ et $\operatorname{Cov}(x, y)$, puis en déduire $\hat{\beta}$ et $\hat{\alpha}$.
+    2. Calculer les valeurs ajustées $\hat{y}_i$, les résidus $e_i = y_i - \hat{y}_i$, ainsi que $\mathrm{SCT}$, $\mathrm{SCE}$, $\mathrm{SCR}$ et $R^2$.
+    3. Interpréter financièrement $\hat{\alpha}$, $\hat{\beta}$ et $R^2$.
+  resolution: |
+    1. **Moyennes, variance et covariance** :
+       $$\bar{x} = 0, \qquad \bar{y} = \frac{2{,}5}{5} = 0{,}5, \qquad \operatorname{Var}(x) = \frac{4 + 1 + 0 + 1 + 4}{5} = 2,$$
+       $$\operatorname{Cov}(x, y) = \frac{(-2)(-3) + (-1)(-1) + 0(0) + 1(1) + 2(3)}{5} = \frac{14}{5} = 2{,}8.$$
+       D'où $\hat{\beta} = \frac{2{,}8}{2} = \mathbf{1{,}4}$ et $\hat{\alpha} = \bar{y} - \hat{\beta}\bar{x} = \mathbf{0{,}5\,\%}$.
+    2. **Ajustement, résidus et décomposition de la variance** :
+       - $\hat{y} = (-2{,}3,\ -0{,}9,\ 0{,}5,\ 1{,}9,\ 3{,}3)$ et résidus $e = y - \hat{y} = (-0{,}2,\ +0{,}4,\ 0,\ -0{,}4,\ +0{,}2)$.
+       - On vérifie $\sum e_i = 0$ et $\sum e_i x_i = 0$ (orthogonalité des résidus à $\mathbf{1}$ et à $x$ !).
+       - $\mathrm{SCT} = \sum (y_i - 0{,}5)^2 = 9 + 1 + 0 + 1 + 9 = 20$, $\mathrm{SCR} = \sum e_i^2 = 0{,}04 + 0{,}16 + 0 + 0{,}16 + 0{,}04 = 0{,}4$, et $\mathrm{SCE} = \mathrm{SCT} - \mathrm{SCR} = 19{,}6$.
+       - Coefficient de détermination : $R^2 = \frac{19{,}6}{20} = \mathbf{0{,}98}$ ($98\,\%$).
+    3. **Lecture financière** : l'action amplifie les mouvements du marché d'un facteur $\hat{\beta} = 1{,}4$ (titre offensif), génère une surperformance mensuelle moyenne $\hat{\alpha} = +0{,}5\,\%$, et $98\,\%$ de sa variance est expliquée par le risque de marché ($2\,\%$ seulement de risque spécifique).
+visualisations:
+  - id: regression-mco
+    titre: Ajustement par moindres carrés ordinaires et sensibilité aux outliers
+    description: "Fais glisser la pente $\\beta$ pour observer les résidus verticaux et la somme des carrés $\\mathrm{SCR}$ atteindre leur minimum exact en $\\hat{\\beta}$, puis ajoute un point aberrant pour mesurer son effet sur la pente et $R^2$."

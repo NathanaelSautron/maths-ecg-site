@@ -1,0 +1,23 @@
+resume: "La régression linéaire simple minimise la somme des carrés des résidus verticaux : c'est la projection orthogonale de y sur Vect(1, x) dans R^n, qui décompose la variance SCT = SCE + SCR avec R² = r²."
+sections:
+  - titre: Moindres carrés ordinaires (MCO)
+    statut: demontre
+    contenu: |
+      - Si $\operatorname{Var}(x) > 0$, le minimum global unique de $\sum_{i=1}^n (y_i - \alpha - \beta x_i)^2$ est atteint en :
+        $$\hat{\beta} = \frac{\operatorname{Cov}(x, y)}{\operatorname{Var}(x)}, \qquad \hat{\alpha} = \bar{y} - \hat{\beta}\bar{x}.$$
+      - La droite passe par le point moyen $(\bar{x}, \bar{y})$ et les résidus $e_i = y_i - \hat{y}_i$ vérifient $\sum e_i = 0$ et $\sum e_i x_i = 0$.
+  - titre: Interprétation géométrique dans R^n
+    statut: demontre
+    contenu: |
+      - $\hat{y} = A\hat{\theta}$ est la **projection orthogonale** de $y$ sur $F = \operatorname{Vect}(\mathbf{1}, x)$ : $A^\top A\,\hat{\theta} = A^\top y$, $e = y - \hat{y} \in F^\perp$.
+      - Sans constante ($y = \beta x$, $x \neq 0$) : projection sur $\operatorname{Vect}(x)$, $\hat{\beta}_0 = \frac{\langle x, y \rangle}{\|x\|_2^2}$, mais en général $\sum e_i \neq 0$.
+  - titre: Décomposition de la variance et R²
+    statut: demontre
+    contenu: |
+      - Par Pythagore (avec constante, $\operatorname{Var}(y) > 0$) : $\mathrm{SCT} = \mathrm{SCE} + \mathrm{SCR}$ et $R^2 = \frac{\mathrm{SCE}}{\mathrm{SCT}} = 1 - \frac{\mathrm{SCR}}{\mathrm{SCT}} = r(x, y)^2 \in [0, 1]$.
+      - En finance (CAPM) : $R^2$ est la part de risque systématique (marché), $1 - R^2$ la part de risque spécifique.
+  - titre: Limites et propriétés statistiques (Au-delà)
+    statut: simplifie
+    contenu: |
+      - Pièges : non-linéarité ($y = x^2 \implies r = 0$), outliers à fort levier, corrélation ≠ causalité, régressions fallacieuses sur les **prix** (toujours utiliser les **rendements**).
+      - Sous modèle linéaire ($Y_i = \alpha + \beta x_i + \varepsilon_i$, $x_i$ déterministes avec $S_{xx} > 0$, $\varepsilon_i$ i.i.d. $(0, \sigma^2)$) : $\hat{\beta}$ est sans biais de variance $\frac{\sigma^2}{S_{xx}}$, et $\hat{\sigma}^2 = \frac{\mathrm{SCR}}{n - 2}$ ($n \geqslant 3$) est sans biais.

@@ -24,5 +24,6 @@ export const VIZ_IDS = [
   'chaine-markov',
   'tlc-convergence',
   'intervalle-confiance',
+  'regression-mco',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

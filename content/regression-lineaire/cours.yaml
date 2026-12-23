@@ -1,0 +1,125 @@
+etapes:
+  - id: mco-formules
+    titre: "Moindres carrés ordinaires : pente et ordonnée à l'origine"
+    intuition: |
+      **Rappel ECT (2 min)** : face à un nuage de $n$ points $(x_1, y_1), \dots, (x_n, y_n)$ où les $x_i$ ne sont pas tous égaux, on cherche la droite $y = \alpha + \beta x$ qui passe « au plus près » des points en minimisant la **somme des carrés des écarts verticaux** $S(\alpha, \beta) = \sum_{i=1}^n (y_i - \alpha - \beta x_i)^2$. Pourquoi des écarts *au carré* ? Parce que $S$ est une fonction quadratique convexe de classe $\mathcal{C}^2$ dont le minimum global unique a une formule fermée exacte !
+    exemple: |
+      Pour $x = (1, 2, 3, 4)$ et $y = (3, 5, 6, 10)$, on a $\bar{x} = 2{,}5$, $\bar{y} = 6$, $\sum (x_i - \bar{x})^2 = 5$ et $\sum (x_i - \bar{x})(y_i - \bar{y}) = 11$.
+      Donc $\hat{\beta} = \frac{11}{5} = 2{,}2$ et $\hat{\alpha} = 6 - 2{,}2 \times 2{,}5 = 0{,}5$. La droite passe par le point moyen $(\bar{x}, \bar{y}) = (2{,}5,\ 6)$.
+    enonce: |
+      Soit $(x_1, y_1), \dots, (x_n, y_n) \in \R^2$ tels que $\operatorname{Var}(x) = \frac{1}{n}\sum_{i=1}^n (x_i - \bar{x})^2 > 0$.
+      - **Minimisation de $S(\alpha, \beta) = \sum_{i=1}^n (y_i - \alpha - \beta x_i)^2$** *(démontrée par calcul différentiel / convexité)* :
+        L'annulation du gradient $\nabla S(\alpha, \beta) = 0$ donne les **équations normales** :
+        $$\begin{cases} \frac{\partial S}{\partial \alpha} = -2\sum_{i=1}^n (y_i - \alpha - \beta x_i) = 0 \implies \alpha = \bar{y} - \beta \bar{x}, \\ \frac{\partial S}{\partial \beta} = -2\sum_{i=1}^n x_i(y_i - \alpha - \beta x_i) = 0 \implies \beta = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (x_i - \bar{x})^2}. \end{cases}$$
+      - **Formules MCO** :
+        $$\hat{\beta} = \frac{\operatorname{Cov}(x, y)}{\operatorname{Var}(x)}, \qquad \hat{\alpha} = \bar{y} - \hat{\beta}\bar{x}.$$
+        *(Le facteur $\frac{1}{n}$ ou $\frac{1}{n-1}$ se simplifie entre le numérateur et le dénominateur !)*
+      - **Propriétés immédiates** : la droite passe toujours par le **point moyen** $G(\bar{x}, \bar{y})$, et la somme des résidus $e_i = y_i - \hat{y}_i$ (avec $\hat{y}_i = \hat{\alpha} + \hat{\beta} x_i$) est **toujours nulle** : $\sum_{i=1}^n e_i = 0$.
+    piege: |
+      La régression de $y$ sur $x$ **n'est pas symétrique** avec celle de $x$ sur $y$ ! En échangeant $x$ et $y$, la pente devient $\frac{\operatorname{Cov}(x, y)}{\operatorname{Var}(y)}$, et le produit des deux pentes vaut $r^2 \leqslant 1$ (et non $1$, sauf alignement parfait).
+    question:
+      id: q-reg-pente
+      type: numerique
+      enonce: |
+        Pour deux séries statistiques vérifiant $\operatorname{Var}(x) = 4$, $\operatorname{Var}(y) = 9$ et $\operatorname{Cov}(x, y) = 5$, quelle est la pente $\hat{\beta}$ de la régression de $y$ sur $x$ ?
+      reponse: 1.25
+      tolerance: 0.001
+      explication: |
+        $\hat{\beta} = \frac{\operatorname{Cov}(x, y)}{\operatorname{Var}(x)} = \frac{5}{4} = 1{,}25$.
+
+  - id: projection-rn
+    titre: Interprétation géométrique dans R^n (projection orthogonale)
+    intuition: |
+      Vu sous l'angle de l'algèbre bilinéaire (Module 2), la régression linéaire simple n'est rien d'autre qu'une **projection orthogonale** dans $\R^n$ muni du produit scalaire usuel ! On a un vecteur d'observations $y \in \R^n$ et on cherche le vecteur $\hat{y} = \alpha \mathbf{1} + \beta x$ le plus proche de $y$ dans le plan $F = \operatorname{Vect}(\mathbf{1}, x)$. Le théorème de projection orthogonale dit immédiatement que le vecteur résidu $e = y - \hat{y}$ doit être **orthogonal** à $F$, c'est-à-dire à $\mathbf{1}$ et à $x$.
+    exemple: |
+      Dans l'exemple CAPM d'ouverture ($x = (-2, -1, 0, 1, 2)$, $e = (-0{,}2,\ 0{,}4,\ 0,\ -0{,}4,\ 0{,}2)$), on vérifie instantanément :
+      $$\langle e, \mathbf{1} \rangle = \sum e_i = 0 \qquad \text{et} \qquad \langle e, x \rangle = (-2)(-0{,}2) + (-1)(0{,}4) + 0 + 1(-0{,}4) + 2(0{,}2) = 0.$$
+    enonce: |
+      Dans $\R^n$ muni du produit scalaire euclidien $\langle u, v \rangle = u^\top v$, on note $\mathbf{1} = (1, \dots, 1)^\top$, $x = (x_1, \dots, x_n)^\top$, $y = (y_1, \dots, y_n)^\top$ et $A = \begin{pmatrix} \mathbf{1} & x \end{pmatrix} \in \mathcal{M}_{n, 2}(\R)$.
+      - **Problème des moindres carrés** *(démontré)* : minimiser $\|y - A\theta\|_2^2$ sur $\theta = (\alpha, \beta)^\top \in \R^2$ revient à projeter orthogonalement $y$ sur $F = \operatorname{Im}(A) = \operatorname{Vect}(\mathbf{1}, x)$ :
+        $$\hat{y} = p_F(y) = A\hat{\theta} \iff y - A\hat{\theta} \perp F \iff A^\top (y - A\hat{\theta}) = 0 \iff A^\top A\,\hat{\theta} = A^\top y.$$
+      - **Existence et unicité** : $\operatorname{Var}(x) > 0 \iff x$ n'est pas colinéaire à $\mathbf{1} \iff \operatorname{rg}(A) = 2 \iff A^\top A$ est symétrique définie positive (inversible), donc $\hat{\theta} = (A^\top A)^{-1} A^\top y$ est **unique**.
+      - **Orthogonalité des résidus** : $e = y - \hat{y} \in F^\perp$ entraîne $\sum e_i = 0$, $\sum e_i x_i = 0$ et $\sum e_i \hat{y}_i = 0$ (donc les résidus sont décorrélés des valeurs prédites $\hat{y}$).
+    piege: |
+      Dans une régression **sans constante** ($y_i = \beta x_i + \varepsilon_i$, projection sur $\operatorname{Vect}(x)$ uniquement), le résidu est orthogonal à $x$ ($\sum e_i x_i = 0$) mais **n'est plus orthogonal à $\mathbf{1}$** : en général $\sum e_i \neq 0$ !
+    question:
+      id: q-reg-ortho
+      type: vraifaux
+      enonce: |
+        Dans une régression linéaire simple **avec constante** ($\hat{y}_i = \hat{\alpha} + \hat{\beta} x_i$), les résidus $e_i = y_i - \hat{y}_i$ vérifient toujours $\sum_{i=1}^n e_i = 0$ et $\sum_{i=1}^n e_i \hat{y}_i = 0$.
+      reponse: true
+      explication: |
+        Vrai : $e = y - p_F(y) \perp F = \operatorname{Vect}(\mathbf{1}, x)$, et comme $\mathbf{1} \in F$ et $\hat{y} \in F$, on a $\langle e, \mathbf{1}\rangle = 0$ et $\langle e, \hat{y}\rangle = 0$.
+
+  - id: decomposition-r2
+    titre: Décomposition de la variance (SCT = SCE + SCR) et R²
+    intuition: |
+      Le théorème de Pythagore appliqué au triangle orthogonal $(y - \bar{y}\mathbf{1}) = (\hat{y} - \bar{y}\mathbf{1}) + (y - \hat{y})$ décompose la variabilité totale de $y$ en deux parts exactes : ce que le modèle **explique** ($\mathrm{SCE}$) et ce qui reste dans les **résidus** ($\mathrm{SCR}$). Le ratio $R^2 = \frac{\mathrm{SCE}}{\mathrm{SCT}} \in [0, 1]$ mesure la fraction de variance expliquée.
+    exemple: |
+      Dans l'exemple CAPM ($n = 5$), $\mathrm{SCT} = 20$, $\mathrm{SCE} = 19{,}6$ et $\mathrm{SCR} = 0{,}4$, donc $R^2 = \frac{19{,}6}{20} = 0{,}98$. En parallèle, $r = \frac{\operatorname{Cov}(x, y)}{\sqrt{\operatorname{Var}(x)\operatorname{Var}(y)}} = \frac{2{,}8}{\sqrt{2 \times 4}} = \frac{2{,}8}{\sqrt{8}} \approx 0{,}98995$, et $r^2 = \frac{7{,}84}{8} = 0{,}98 = R^2$ !
+    enonce: |
+      Pour une régression linéaire simple **avec constante** (avec $\operatorname{Var}(y) > 0$) :
+      - **Équation d'analyse de la variance (Pythagore)** *(démontrée)* :
+        $$\underbrace{\sum_{i=1}^n (y_i - \bar{y})^2}_{\mathrm{SCT}} = \underbrace{\sum_{i=1}^n (\hat{y}_i - \bar{y})^2}_{\mathrm{SCE}} + \underbrace{\sum_{i=1}^n (y_i - \hat{y}_i)^2}_{\mathrm{SCR}}.$$
+        *Preuve* : $\hat{y} - \bar{y}\mathbf{1} \in F = \operatorname{Vect}(\mathbf{1}, x)$ et $e = y - \hat{y} \in F^\perp$, donc $\langle \hat{y} - \bar{y}\mathbf{1},\, y - \hat{y} \rangle = 0$, puis Pythagore : $\|y - \bar{y}\mathbf{1}\|_2^2 = \|\hat{y} - \bar{y}\mathbf{1}\|_2^2 + \|y - \hat{y}\|_2^2$.
+      - **Coefficient de détermination $R^2$** *(démontré)* :
+        $$R^2 = \frac{\mathrm{SCE}}{\mathrm{SCT}} = 1 - \frac{\mathrm{SCR}}{\mathrm{SCT}} \in [0, 1].$$
+        En régression simple **avec constante**, comme $\hat{y}_i - \bar{y} = \hat{\beta}(x_i - \bar{x})$, on a $\mathrm{SCE} = \hat{\beta}^2 S_{xx} = \frac{S_{xy}^2}{S_{xx}}$, donc $R^2$ est exactement égal au carré du coefficient de corrélation linéaire :
+        $$R^2 = \frac{S_{xy}^2}{S_{xx} S_{yy}} = r(x, y)^2 = \frac{\operatorname{Cov}(x, y)^2}{\operatorname{Var}(x)\operatorname{Var}(y)}.$$
+      - **Interprétation des cas extrêmes** : $R^2 = 1 \iff \mathrm{SCR} = 0$ (tous les points sont exactement alignés sur la droite) ; $R^2 = 0 \iff \hat{\beta} = 0$ (aucune liaison *linéaire* : la meilleure droite est l'horizontale $y = \bar{y}$).
+    piege: |
+      Dans une régression **sans constante**, le vecteur $\bar{y}\mathbf{1}$ n'appartient pas à $\operatorname{Vect}(x)$, donc le double produit $\langle \hat{y} - \bar{y}\mathbf{1},\, e\rangle$ n'est plus nul et la relation $\mathrm{SCT} = \mathrm{SCE} + \mathrm{SCR}$ est **fausse** (un $R^2$ calculé comme $1 - \mathrm{SCR}/\mathrm{SCT}$ peut même devenir négatif !).
+    question:
+      id: q-reg-r2
+      type: numerique
+      enonce: |
+        Dans une régression linéaire simple avec constante, on trouve $\mathrm{SCT} = 50$ et $\mathrm{SCR} = 9$. Que vaut le coefficient de détermination $R^2$ ?
+      reponse: 0.82
+      tolerance: 0.001
+      explication: |
+        $R^2 = 1 - \frac{\mathrm{SCR}}{\mathrm{SCT}} = 1 - \frac{9}{50} = 1 - 0{,}18 = 0{,}82$.
+
+  - id: limites-correlation
+    titre: Limites de la corrélation linéaire et inférence sur β
+    intuition: |
+      Un $R^2$ proche de $0$ ne prouve **pas** l'absence de relation entre $x$ et $y$, et un $R^2$ proche de $1$ ne prouve **pas** une causalité ! De plus, comme les MCO minimisent les carrés des résidus, un seul point aberrant (*outlier*) placé loin de $\bar{x}$ exerce un **effet de levier** considérable et peut faire basculer la pente $\hat{\beta}$.
+    exemple: |
+      Si $x = (-2, -1, 0, 1, 2)$ et $y = x^2 = (4, 1, 0, 1, 4)$, la relation entre $y$ et $x$ est **100 % déterministe**, mais par symétrie $\operatorname{Cov}(x, y) = 0$, donc $r = 0$ et $R^2 = 0$ ! (En finance : le payoff d'un *straddle* ou le terme Gamma $\frac{1}{2}\Gamma (\Delta S)^2$ d'une option a une corrélation linéaire nulle avec $\Delta S$ autour de $0$.)
+    enonce: |
+      - **Quatre pièges classiques de la régression simple** :
+        1. **Non-linéarité** : $r = 0$ signifie absence de liaison *affine*, pas indépendance (ex. $Y = X^2$).
+        2. **Sensibilité aux outliers** : minimiser $\sum e_i^2$ pénalise quadratiquement les grands écarts ; un point extrême en $x$ (fort levier) peut à lui seul créer ou détruire une corrélation (quartet d'Anscombe).
+        3. **Corrélation ≠ causalité** : deux séries non stationnaires qui croissent dans le temps (ex. deux cours d'actions en tendance haussière) ont un $R^2$ artificiellement élevé (*régression fallacieuse* : en finance, on régresse toujours les **rendements**, jamais les prix !).
+        4. **Extrapolation** : la droite ajustée sur une plage $[x_{\min}, x_{\max}]$ ne garantit rien en dehors (ex. en période de krach où les corrélations sautent vers $1$).
+      - **Propriétés statistiques des estimateurs MCO** *(modèle linéaire $Y_i = \alpha + \beta x_i + \varepsilon_i$, $\varepsilon_i$ i.i.d. de moyenne $0$ et variance $\sigma^2$, $x_i$ déterministes — Au-delà)* :
+        $$\E(\hat{\beta}) = \beta, \qquad \V(\hat{\beta}) = \frac{\sigma^2}{\sum_{i=1}^n (x_i - \bar{x})^2}, \qquad \hat{\sigma}^2 = \frac{\mathrm{SCR}}{n - 2} \text{ sans biais pour } \sigma^2.$$
+        *(On divise par $n - 2$ car $2$ paramètres $\alpha, \beta$ ont été estimés.)*
+    piege: |
+      Ne jamais régresser deux séries de **prix** $P_t^{(1)}$ et $P_t^{(2)}$ l'une sur l'autre : leur tendance commune crée une corrélation fallacieuse proche de $1$. Toujours passer aux **rendements** $R_t = \frac{P_t - P_{t-1}}{P_{t-1}}$ (ou log-rendements $\ln(P_t/P_{t-1})$).
+    question:
+      id: q-reg-piege-parabole
+      type: vraifaux
+      enonce: |
+        Si le coefficient de détermination $R^2$ entre $x$ et $y$ vaut $0$, alors il n'existe aucune relation fonctionnelle entre $x$ et $y$.
+      reponse: false
+      explication: |
+        Faux : $R^2 = 0$ indique seulement l'absence de relation **affine** (par exemple $y = x^2$ sur $\{-2, -1, 0, 1, 2\}$ donne $R^2 = 0$).
+
+methodes:
+  - id: m-reg-calcul-mco
+    si: "On donne une série de couples $(x_i, y_i)$ et on demande la droite de régression et $R^2$."
+    alors: |
+      1. Calcule $\bar{x}$ et $\bar{y}$, puis $S_{xx} = \sum (x_i - \bar{x})^2$, $S_{yy} = \sum (y_i - \bar{y})^2$ et $S_{xy} = \sum (x_i - \bar{x})(y_i - \bar{y})$.
+      2. Obtiens $\hat{\beta} = S_{xy} / S_{xx}$ et $\hat{\alpha} = \bar{y} - \hat{\beta}\bar{x}$.
+      3. Calcule $R^2 = \frac{S_{xy}^2}{S_{xx} S_{yy}}$ (vérifie $R^2 \in [0, 1]$) et contrôle que $\sum e_i = 0$.
+  - id: m-reg-sans-constante
+    si: "On impose une droite passant par l'origine $y = \\beta x$ (régression sans constante)."
+    alors: |
+      1. Projette $y$ sur la droite $\operatorname{Vect}(x)$ : $\hat{\beta}_0 = \frac{\langle x, y \rangle}{\|x\|_2^2} = \frac{\sum x_i y_i}{\sum x_i^2}$ (sans centrer $x$ ni $y$ !).
+      2. Vérifie l'orthogonalité $\langle y - \hat{\beta}_0 x,\, x \rangle = 0$, mais n'utilise **pas** $\sum e_i = 0$ ni $\mathrm{SCT} = \mathrm{SCE} + \mathrm{SCR}$.
+  - id: m-reg-diagnostic-finance
+    si: "On estime le $\\beta$ d'une action contre un indice de marché sur données historiques."
+    alors: |
+      1. Travaille sur les **rendements** (pas les prix !) pour éviter une régression fallacieuse.
+      2. Inspecte le nuage de points pour repérer les outliers (jours de résultats ou de krach) et les non-linéarités.
+      3. Interprète $\hat{\beta}$ (sensibilité au marché), $\hat{\alpha}$ (surperformance moyenne), $R^2$ (part du risque systématique) et $1 - R^2$ (part du risque spécifique diversifiable).
