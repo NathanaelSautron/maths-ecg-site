@@ -1,0 +1,119 @@
+etapes:
+  - id: couples-discrets
+    titre: "Couples discrets : loi conjointe, marginales, conditionnelles et indépendance"
+    intuition: |
+      Étudier deux actifs séparément (leurs lois marginales) ne suffit jamais pour mesurer le risque d'un portefeuille : deux actifs de même loi individuelle peuvent monter ensemble ou en sens opposé ! C'est la **loi conjointe** du couple $(X, Y)$ qui décrit entièrement leurs mouvements communs.
+    exemple: |
+      Si $\P(X = 0, Y = 0) = 0{,}3$, $\P(X = 0, Y = 1) = 0{,}2$, $\P(X = 1, Y = 0) = 0{,}1$ et $\P(X = 1, Y = 1) = 0{,}4$, alors la marginale de $X$ est $\P(X = 0) = 0{,}5$, $\P(X = 1) = 0{,}5$ ; la loi conditionnelle de $Y$ sachant $[X = 1]$ est $\P_{[X=1]}(Y = 1) = \frac{0{,}4}{0{,}5} = 0{,}8$.
+    enonce: |
+      Soit $(X, Y)$ un couple de variables aléatoires discrètes sur $(\Omega, \mathcal{A}, \P)$.
+      - **Loi conjointe** : c'est la donnée des probabilités $p_{x, y} = \P([X = x] \cap [Y = y])$ pour $(x, y) \in X(\Omega) \times Y(\Omega)$ (positifs et de somme $1$).
+      - **Lois marginales** *(formule des probabilités totales)* :
+        $$\forall x \in X(\Omega),\ \P(X = x) = \sum_{y \in Y(\Omega)} \P(X = x,\ Y = y), \qquad \forall y \in Y(\Omega),\ \P(Y = y) = \sum_{x \in X(\Omega)} \P(X = x,\ Y = y).$$
+      - **Loi conditionnelle** : pour tout $x \in X(\Omega)$ tel que $\P(X = x) > 0$, la loi de $Y$ sachant $[X = x]$ est donnée par $\P_{[X = x]}(Y = y) = \frac{\P(X = x,\ Y = y)}{\P(X = x)}$.
+      - **Indépendance** : $X$ et $Y$ sont indépendantes ssi $\forall (x, y) \in X(\Omega) \times Y(\Omega),\ \P(X = x,\ Y = y) = \P(X = x)\P(Y = y)$ (équivalent à : les lois conditionnelles de $Y$ sachant $[X = x]$ ne dépendent pas de $x$).
+    piege: |
+      Pour prouver que $X$ et $Y$ **ne sont pas** indépendantes, il suffit d'exhiber **un seul** couple $(x_0, y_0)$ tel que $\P(X = x_0, Y = y_0) \neq \P(X = x_0)\P(Y = y_0)$ (souvent une case nulle dans le tableau alors que les deux marginales sont $> 0$ !). À l'inverse, pour prouver l'indépendance, il faut vérifier l'égalité pour **tous** les couples.
+    question:
+      id: q-va-indep
+      type: vraifaux
+      enonce: |
+        Dans le tableau conjoint de l'exemple finance ($\P(X=-2, Y=-1)=0{,}30$, $\P(X=-2)=0{,}40$, $\P(Y=-1)=0{,}40$), les variables $X$ et $Y$ sont indépendantes.
+      reponse: false
+      explication: |
+        Faux : $\P(X=-2)\P(Y=-1) = 0{,}40 \times 0{,}40 = 0{,}16 \neq 0{,}30 = \P(X=-2, Y=-1)$.
+
+  - id: coalitions-vecteurs
+    titre: Vecteurs aléatoires, indépendance mutuelle et lemme des coalitions
+    intuition: |
+      Un portefeuille de $n$ actifs est un **vecteur aléatoire** $X = (X_1, \dots, X_n)$. Dire que les $X_i$ sont mutuellement indépendants est beaucoup plus fort que de dire qu'ils sont indépendants deux à deux : dès qu'ils le sont mutuellement, toute fonction d'un sous-groupe de variables est indépendante de toute fonction d'un sous-groupe disjoint (**lemme des coalitions**).
+    exemple: |
+      Si $X_1, X_2, X_3, X_4$ sont mutuellement indépendantes, alors par le lemme des coalitions, $U = X_1 + X_2$ et $V = \max(X_3, X_4)$ sont indépendantes (les indices $\{1, 2\}$ et $\{3, 4\}$ sont disjoints).
+    enonce: |
+      - **Indépendance mutuelle** : les variables $X_1, \dots, X_n$ sont **mutuellement indépendantes** si pour tous boréliens (en pratique intervalles ou ensembles) $A_1, \dots, A_n$ :
+        $$\P\!\left(\bigcap_{k=1}^n [X_k \in A_k]\right) = \prod_{k=1}^n \P(X_k \in A_k).$$
+      - **Indépendance mutuelle $\implies$ indépendance deux à deux**, mais la réciproque est **fausse** !
+      - **Lemme des coalitions** *(admis)* : si $X_1, \dots, X_n$ sont mutuellement indépendantes et si $I_1, \dots, I_m$ sont des sous-ensembles **deux à deux disjoints** de $\llbracket 1, n \rrbracket$, alors pour toutes fonctions $g_1, \dots, g_m$ (continues ou discrètes), les variables $g_1((X_i)_{i \in I_1}), \dots, g_m((X_i)_{i \in I_m})$ sont mutuellement indépendantes.
+      - **Espérance d'un produit** *(démontré dans le cas discret)* : si $X$ et $Y$ sont indépendantes et admettent une espérance, alors $XY$ admet une espérance et $\E(XY) = \E(X)\E(Y)$.
+    piege: |
+      Ne jamais appliquer le lemme des coalitions avec des groupes qui **partagent une variable** ! Par exemple, même si $X_1, X_2, X_3$ sont mutuellement indépendantes, $X_1 + X_2$ et $X_2 + X_3$ ne sont **pas** indépendantes (elles partagent $X_2$).
+    question:
+      id: q-va-coalition
+      type: vraifaux
+      enonce: |
+        Si $X_1, X_2, X_3$ sont trois variables aléatoires indépendantes deux à deux, alors elles sont nécessairement mutuellement indépendantes.
+      reponse: false
+      explication: |
+        Faux : deux lancers équilibrés $X_1, X_2 \in \{0, 1\}$ et $X_3 = \mathbf{1}_{X_1 = X_2}$ sont indépendants deux à deux mais pas mutuellement (connaître $X_1$ et $X_2$ détermine entièrement $X_3$).
+
+  - id: covariance-correlation
+    titre: Covariance, corrélation, Cauchy-Schwarz et variance d'une somme
+    intuition: |
+      La **covariance** est le produit scalaire (ou plutôt la forme bilinéaire symétrique positive) sur l'espace des variables aléatoires centrées de carré intégrable ! L'inégalité $|\rho(X, Y)| \leqslant 1$ n'est donc rien d'autre que l'inégalité de **Cauchy-Schwarz** (`2.1`), et la formule de la variance d'une somme est exactement le développement de $\|X + Y\|^2$ !
+    exemple: |
+      Pour $X, Y$ telles que $\V(X) = 4$, $\V(Y) = 9$ et $\operatorname{Cov}(X, Y) = -3$, on a $\rho(X, Y) = \frac{-3}{2 \times 3} = -0{,}5$ et $\V(X + Y) = 4 + 9 + 2(-3) = 7$.
+    enonce: |
+      Soient $X, Y$ deux variables aléatoires admettant une variance (moments d'ordre 2).
+      - **Covariance** : $XY$ admet une espérance (par $|xy| \leqslant \frac{1}{2}(x^2 + y^2)$) et on définit :
+        $$\operatorname{Cov}(X, Y) = \E\big((X - \E X)(Y - \E Y)\big) = \E(XY) - \E(X)\E(Y) \qquad \text{(formule de Koenig-Huygens)}.$$
+      - **Propriétés** : bilinéaire, symétrique, $\operatorname{Cov}(X, X) = \V(X)$, $\operatorname{Cov}(a X + b, c Y + d) = a c \operatorname{Cov}(X, Y)$. Si $X \perp Y$, alors $\operatorname{Cov}(X, Y) = 0$.
+      - **Cauchy-Schwarz et corrélation** *(démontré)* : $|\operatorname{Cov}(X, Y)| \leqslant \sigma(X)\sigma(Y)$. Si $\sigma(X) > 0$ et $\sigma(Y) > 0$, le **coefficient de corrélation linéaire** $\rho(X, Y) = \frac{\operatorname{Cov}(X, Y)}{\sigma(X)\sigma(Y)}$ appartient à $[-1, 1]$, et $|\rho(X, Y)| = 1 \iff \exists (a, b) \in \R^* \times \R,\ Y = a X + b$ p.s.
+      - **Variance d'une combinaison linéaire** *(démontré)* :
+        $$\V\!\left(\sum_{i=1}^n a_i X_i\right) = \sum_{i=1}^n a_i^2 \V(X_i) + 2 \sum_{1 \leqslant i < j \leqslant n} a_i a_j \operatorname{Cov}(X_i, X_j) = {}^t a\,\Sigma\,a,$$
+        où $\Sigma = \big(\operatorname{Cov}(X_i, X_j)\big)_{1 \leqslant i, j \leqslant n} \in \mathcal{S}_n^+(\R)$ est la **matrice de covariance** du vecteur $X = (X_1, \dots, X_n)^\top$. Si les $X_i$ sont deux à deux décorrélées (en particulier indépendantes), $\V(\sum a_i X_i) = \sum a_i^2 \V(X_i)$.
+    piege: |
+      **$\operatorname{Cov}(X, Y) = 0$ n'implique PAS que $X$ et $Y$ sont indépendantes !** La covariance ne détecte que les dépendances **linéaires**. Exemple classique : si $X$ suit la loi uniforme sur $\{-1, 0, 1\}$ et $Y = X^2$, alors $\operatorname{Cov}(X, Y) = 0$ alors que $Y$ est entièrement déterminée par $X$.
+    question:
+      id: q-va-var-somme
+      type: numerique
+      enonce: |
+        Soient $X, Y$ telles que $\V(X) = 4$, $\V(Y) = 9$ et $\operatorname{Cov}(X, Y) = 2$. Que vaut $\V(2 X - Y)$ ?
+      reponse: 17
+      tolerance: 0
+      explication: |
+        $\V(2X - Y) = 4\V(X) + \V(Y) - 4\operatorname{Cov}(X, Y) = 16 + 9 - 8 = 17$.
+
+  - id: esperance-conditionnelle
+    titre: Espérance conditionnelle et formule de l'espérance totale
+    intuition: |
+      Sachant qu'un régime de marché (ou la valeur d'un facteur $X = x$) s'est réalisé, quelle est la meilleure prévision moyenne du rendement $Y$ ? C'est l'**espérance conditionnelle** $\E(Y \mid X = x)$. Et si l'on fait la moyenne de ces prévisions pondérée par les probabilités des régimes, on retrouve exactement l'espérance globale $\E(Y)$ !
+    exemple: |
+      Dans un modèle hiérarchique où $N \sim \mathcal{P}(\lambda)$ et, sachant $[N = n]$, $X \sim \mathcal{B}(n, p)$, on a $\E(X \mid N = n) = n p$, donc par la formule de l'espérance totale : $\E(X) = \sum_{n=0}^{+\infty} \P(N = n)\,n p = p\,\E(N) = \lambda p$.
+    enonce: |
+      Soit $(X, Y)$ un couple discret tel que $Y$ admette une espérance.
+      - **Espérance conditionnelle** : pour tout $x \in X(\Omega)$ avec $\P(X = x) > 0$, l'espérance de $Y$ sachant $[X = x]$ est l'espérance calculée pour la loi conditionnelle :
+        $$\E(Y \mid X = x) = \sum_{y \in Y(\Omega)} y\,\P_{[X = x]}(Y = y).$$
+      - **Formule de l'espérance totale** *(démontré dans le cas fini, admis dans le cas dénombrable)* :
+        $$\E(Y) = \sum_{x \in X(\Omega)} \P(X = x)\,\E(Y \mid X = x),$$
+        que l'on note aussi $\E\big(\E(Y \mid X)\big) = \E(Y)$ (en notant $\E(Y \mid X)$ la variable aléatoire qui vaut $\E(Y \mid X = x)$ sur l'événement $[X = x]$).
+      - **Extension au cas continu et projection $L^2$ (Au-delà du programme ECG)** : si $(X, Y)$ sont de carré intégrable, $\E(Y \mid X)$ est la **meilleure prévision** de $Y$ à partir de $X$ au sens des moindres carrés : elle minimise $\E\big((Y - g(X))^2\big)$ parmi toutes les fonctions $g(X)$ (projection orthogonale dans $L^2$).
+    piege: |
+      Ne pas confondre $\E(Y \mid X = x)$ (qui est un **nombre réel**, dépendant de $x$) avec $\E(Y \mid X)$ (qui est une **variable aléatoire**, fonction de $X$, dont l'espérance vaut $\E(Y)$).
+    question:
+      id: q-va-esp-totale
+      type: numerique
+      enonce: |
+        Un actif a un rendement moyen de $+6\,\%$ en régime haussier (probabilité $0{,}7$) et de $-4\,\%$ en régime baissier (probabilité $0{,}3$). Quel est son rendement espéré global (en %) ?
+      reponse: 3
+      tolerance: 0
+      explication: |
+        Par la formule de l'espérance totale : $\E(R) = 0{,}7 \times 6 + 0{,}3 \times (-4) = 4{,}2 - 1{,}2 = 3\,\%$.
+
+methodes:
+  - id: m-va-conjointe
+    si: "on te donne la loi conjointe d'un couple discret $(X, Y)$"
+    alors: |
+      1. Vérifie que la somme de toutes les probabilités vaut $1$.
+      2. Calcule les marginales en sommant par lignes et par colonnes.
+      3. Teste l'indépendance : dès qu'une case ne vaut pas le produit de ses marginales, elles ne sont pas indépendantes.
+      4. Calcule $\E(XY) = \sum_{x, y} x y\,\P(X = x, Y = y)$ puis $\operatorname{Cov}(X, Y) = \E(XY) - \E(X)\E(Y)$.
+  - id: m-va-var-lin
+    si: "tu dois calculer $\\V(\\sum_{i=1}^n a_i X_i)$"
+    alors: |
+      1. Si les $X_i$ sont deux à deux indépendantes (ou décorrélées) : $\V(\sum a_i X_i) = \sum a_i^2 \V(X_i)$.
+      2. Sinon, n'oublie aucun terme croisé : $\sum a_i^2 \V(X_i) + 2 \sum_{i < j} a_i a_j \operatorname{Cov}(X_i, X_j) = {}^t a \Sigma a$.
+  - id: m-va-conditionnement
+    si: "une variable $Y$ est définie en deux étapes (d'abord $X$, puis $Y$ sachant $[X = x]$)"
+    alors: |
+      1. Utilise la formule des probabilités totales pour la loi marginale de $Y$ : $\P(Y = y) = \sum_x \P(X = x)\P_{[X = x]}(Y = y)$.
+      2. Utilise la formule de l'espérance totale pour $\E(Y)$ sans même avoir besoin de la loi marginale : $\E(Y) = \sum_x \P(X = x)\E(Y \mid X = x)$.

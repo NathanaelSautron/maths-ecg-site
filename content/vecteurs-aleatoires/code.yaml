@@ -1,0 +1,114 @@
+code:
+  - id: py-va-conjointe
+    langage: python
+    titre: Analyse complète d'une loi conjointe discrète (marginales, covariance, ρ)
+    consigne: |
+      Complète `analyser_couple(x_vals, y_vals, P)` qui renvoie le dictionnaire `{"ex", "ey", "vx", "vy", "cov", "rho"}` pour une matrice de loi conjointe `P` ($P_{i,j} = \P(X = x_i, Y = y_j)$), puis teste sur l'exemple finance du chapitre.
+    code: |
+      import numpy as np
+
+      def analyser_couple(x_vals, y_vals, P):
+          # À COMPLÉTER : calculer px, py, ex, ey, vx, vy, cov, rho
+          pass
+
+      x_vals = np.array([-2.0, 4.0])
+      y_vals = np.array([-1.0, 3.0])
+      P = np.array([[0.30, 0.10], [0.10, 0.50]])
+      res = analyser_couple(x_vals, y_vals, P)
+      print({k: round(v, 4) for k, v in res.items()})
+    solution: |
+      import numpy as np
+
+      def analyser_couple(x_vals, y_vals, P):
+          px = P.sum(axis=1)
+          py = P.sum(axis=0)
+          ex = float(px @ x_vals)
+          ey = float(py @ y_vals)
+          vx = float(px @ (x_vals ** 2) - ex ** 2)
+          vy = float(py @ (y_vals ** 2) - ey ** 2)
+          exy = float(np.sum(P * np.outer(x_vals, y_vals)))
+          cov = exy - ex * ey
+          rho = cov / np.sqrt(vx * vy)
+          return {"ex": ex, "ey": ey, "vx": vx, "vy": vy, "cov": cov, "rho": float(rho)}
+
+      x_vals = np.array([-2.0, 4.0])
+      y_vals = np.array([-1.0, 3.0])
+      P = np.array([[0.30, 0.10], [0.10, 0.50]])
+      res = analyser_couple(x_vals, y_vals, P)
+      print({k: round(v, 4) for k, v in res.items()})
+    test: |
+      assert abs(res["ex"] - 1.6) < 1e-12
+      assert abs(res["ey"] - 1.4) < 1e-12
+      assert abs(res["vx"] - 8.64) < 1e-12
+      assert abs(res["vy"] - 3.84) < 1e-12
+      assert abs(res["cov"] - 3.36) < 1e-12
+      assert abs(res["rho"] - 7.0 / 12.0) < 1e-12
+
+  - id: py-va-facteur-div
+    langage: python
+    titre: Modèle à un facteur et diversification du risque idiosyncratique (finance)
+    consigne: |
+      Complète `variance_portefeuille_facteur(betas, sigmas_eps, sigma_m)` qui renvoie la variance théorique d'un portefeuille équipondéré de $n$ actifs ($P_n = \frac{1}{n}\sum R_i$), puis compare $n = 1$, $n = 10$ et $n = 100$.
+    code: |
+      import numpy as np
+
+      def variance_portefeuille_facteur(betas, sigmas_eps, sigma_m):
+          # À COMPLÉTER : calculer (mean(betas)^2 * sigma_m^2) + sum(sigmas_eps^2) / n^2
+          pass
+
+      sigma_m = 0.15
+      v1 = variance_portefeuille_facteur(np.ones(1), np.full(1, 0.30), sigma_m)
+      v10 = variance_portefeuille_facteur(np.ones(10), np.full(10, 0.30), sigma_m)
+      v100 = variance_portefeuille_facteur(np.ones(100), np.full(100, 0.30), sigma_m)
+      print("n=1 :", round(v1, 5), "n=10 :", round(v10, 5), "n=100 :", round(v100, 5), "plancher :", sigma_m**2)
+    solution: |
+      import numpy as np
+
+      def variance_portefeuille_facteur(betas, sigmas_eps, sigma_m):
+          n = len(betas)
+          beta_bar = float(np.mean(betas))
+          return float(beta_bar**2 * sigma_m**2 + np.sum(sigmas_eps**2) / (n**2))
+
+      sigma_m = 0.15
+      v1 = variance_portefeuille_facteur(np.ones(1), np.full(1, 0.30), sigma_m)
+      v10 = variance_portefeuille_facteur(np.ones(10), np.full(10, 0.30), sigma_m)
+      v100 = variance_portefeuille_facteur(np.ones(100), np.full(100, 0.30), sigma_m)
+      print("n=1 :", round(v1, 5), "n=10 :", round(v10, 5), "n=100 :", round(v100, 5), "plancher :", sigma_m**2)
+    test: |
+      assert abs(v1 - (0.0225 + 0.09)) < 1e-12
+      assert abs(v10 - (0.0225 + 0.009)) < 1e-12
+      assert abs(v100 - (0.0225 + 0.0009)) < 1e-12
+
+  - id: py-va-poisson-binom
+    langage: python
+    titre: Simulation Poisson–Binomiale et indépendance des achats/ventes
+    consigne: |
+      Complète `simuler_ordres(lam, p, n_sim=100_000, seed=0)` qui tire $N \sim \mathcal{P}(\lambda)$, puis $X \mid N \sim \mathcal{B}(N, p)$ et $Y = N - X$, et renvoie `(X, Y)`. Vérifie que $\E(X) \approx \lambda p$ et $\operatorname{Cov}(X, Y) \approx 0$ !
+    code: |
+      import numpy as np
+
+      def simuler_ordres(lam, p, n_sim=100_000, seed=0):
+          rng = np.random.default_rng(seed)
+          # À COMPLÉTER : tirer N = rng.poisson(lam, n_sim), X = rng.binomial(N, p), Y = N - X
+          pass
+
+      X, Y = simuler_ordres(lam=10.0, p=0.4)
+      cov_xy = float(np.cov(X, Y, ddof=0)[0, 1])
+      print("E(X) =", round(float(X.mean()), 3), "E(Y) =", round(float(Y.mean()), 3), "Cov(X, Y) =", round(cov_xy, 4))
+    solution: |
+      import numpy as np
+
+      def simuler_ordres(lam, p, n_sim=100_000, seed=0):
+          rng = np.random.default_rng(seed)
+          N = rng.poisson(lam, size=n_sim)
+          X = rng.binomial(N, p)
+          Y = N - X
+          return X, Y
+
+      X, Y = simuler_ordres(lam=10.0, p=0.4)
+      cov_xy = float(np.cov(X, Y, ddof=0)[0, 1])
+      print("E(X) =", round(float(X.mean()), 3), "E(Y) =", round(float(Y.mean()), 3), "Cov(X, Y) =", round(cov_xy, 4))
+    test: |
+      assert abs(float(X.mean()) - 4.0) < 0.05
+      assert abs(float(Y.mean()) - 6.0) < 0.05
+      assert abs(cov_xy) < 0.08, "X et Y sont indépendantes donc leur covariance doit être proche de 0"

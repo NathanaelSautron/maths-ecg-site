@@ -1,0 +1,155 @@
+exercices:
+  - id: ex-va-tableau
+    palier: 1
+    minutes: 15
+    titre: Loi conjointe, marginales, indépendance et covariance
+    enonce: |
+      Soit $(X, Y)$ un couple discret à valeurs dans $\{0, 1\} \times \{-1, 0, 1\}$ de loi conjointe :
+      - $\P(X=0, Y=-1) = 0{,}1$, $\P(X=0, Y=0) = 0{,}2$, $\P(X=0, Y=1) = 0{,}2$ ;
+      - $\P(X=1, Y=-1) = 0{,}2$, $\P(X=1, Y=0) = 0{,}1$, $\P(X=1, Y=1) = 0{,}2$.
+      1. Déterminer les lois marginales de $X$ et de $Y$. Les variables $X$ et $Y$ sont-elles indépendantes ?
+      2. Calculer $\E(X)$, $\E(Y)$, $\V(X)$, $\V(Y)$ et $\operatorname{Cov}(X, Y)$.
+      3. En déduire $\V(2 X - Y)$.
+    indices:
+      - "Somme chaque ligne pour $X$ ($0{,}5$ et $0{,}5$) et chaque colonne pour $Y$ ($0{,}3$, $0{,}3$, $0{,}4$)."
+      - "Compare $\\P(X=0, Y=-1) = 0{,}1$ à $\\P(X=0)\\P(Y=-1) = 0{,}5 \\times 0{,}3 = 0{,}15$."
+      - "Pour $\\E(XY)$, seuls les termes avec $X = 1$ et $Y \\neq 0$ contribuent !"
+    correction: |
+      1. **Marginales et indépendance** :
+         - $\P(X = 0) = 0{,}5$, $\P(X = 1) = 0{,}5$ (donc $X \sim \mathcal{B}(1/2)$).
+         - $\P(Y = -1) = 0{,}3$, $\P(Y = 0) = 0{,}3$, $\P(Y = 1) = 0{,}4$.
+         - $\P(X = 0, Y = -1) = 0{,}1 \neq 0{,}5 \times 0{,}3 = 0{,}15$ : $X$ et $Y$ **ne sont pas indépendantes**.
+
+      2. **Espérances, variances et covariance** :
+         - $X \sim \mathcal{B}(1/2) \implies \E(X) = 0{,}5$ et $\V(X) = 0{,}25$.
+         - $\E(Y) = -0{,}3 + 0{,}4 = 0{,}1$ ; $\E(Y^2) = 0{,}3 + 0{,}4 = 0{,}7 \implies \V(Y) = 0{,}7 - 0{,}01 = 0{,}69$.
+         - $\E(XY) = 1 \times (-1) \times 0{,}2 + 1 \times 1 \times 0{,}2 = 0$, d'où :
+           $$\operatorname{Cov}(X, Y) = \E(XY) - \E(X)\E(Y) = 0 - 0{,}5 \times 0{,}1 = -0{,}05.$$
+
+      3. **Variance de $2X - Y$** :
+         $$\V(2X - Y) = 4\V(X) + \V(Y) - 4\operatorname{Cov}(X, Y) = 4(0{,}25) + 0{,}69 - 4(-0{,}05) = 1 + 0{,}69 + 0{,}20 = 1{,}89.$$
+    bareme:
+      - critere: "Lois marginales exactes et preuve propre de non-indépendance"
+        points: 3
+      - critere: "Calcul exact de $\\E(X), \\E(Y), \\V(X), \\V(Y)$ et $\\operatorname{Cov}(X, Y) = -0{,}05$"
+        points: 4
+      - critere: "Calcul exact de $\\V(2X - Y) = 1{,}89$"
+        points: 3
+
+  - id: ex-va-contre-exemples
+    palier: 2
+    minutes: 15
+    titre: Deux pièges classiques (décorrélation ≠ indépendance ; 2 à 2 ≠ mutuelle)
+    enonce: |
+      1. Soit $X$ suivant la loi uniforme sur $\{-1, 0, 1\}$, et $Y = X^2$.
+         - Calculer $\operatorname{Cov}(X, Y)$.
+         - Montrer que $X$ et $Y$ ne sont pourtant pas indépendantes.
+      2. On lance deux fois une pièce équilibrée : soient $X_1, X_2 \sim \mathcal{B}(1/2)$ indépendantes, et $X_3 = \mathbf{1}_{[X_1 = X_2]}$.
+         - Déterminer la loi de $X_3$ et montrer que $X_1, X_2, X_3$ sont **indépendantes deux à deux**.
+         - Montrer qu'elles ne sont **pas mutuellement indépendantes**.
+    indices:
+      - "Pour la question 1, $X Y = X^3 = X$ sur $\\{-1, 0, 1\\}$, et $\\E(X) = 0$ !"
+      - "Pour la question 2, calcule $\\P(X_1 = i, X_3 = j)$ pour $(i, j) \\in \\{0, 1\\}^2$ : chaque probabilité vaut $1/4$."
+      - "Pour la non-indépendance mutuelle, évalue $\\P(X_1 = 1, X_2 = 1, X_3 = 0)$."
+    correction: |
+      1. **Décorrélation sans indépendance** :
+         - $\E(X) = \frac{-1 + 0 + 1}{3} = 0$. Comme $X \in \{-1, 0, 1\}$, $XY = X^3 = X$, donc $\E(XY) = \E(X) = 0$, d'où :
+           $$\operatorname{Cov}(X, Y) = \E(XY) - \E(X)\E(Y) = 0 - 0 = 0.$$
+         - Pourtant $\P(X = 0) = \frac{1}{3}$ et $\P(Y = 1) = \P(X \in \{-1, 1\}) = \frac{2}{3}$, mais $\P(X = 0,\ Y = 1) = 0 \neq \frac{1}{3} \times \frac{2}{3} = \frac{2}{9}$ : $X$ et $Y$ ne sont pas indépendantes.
+
+      2. **Indépendance deux à deux sans indépendance mutuelle** :
+         - $X_3 \in \{0, 1\}$ et $\P(X_3 = 1) = \P(X_1 = X_2) = \P(0, 0) + \P(1, 1) = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}$, donc $X_3 \sim \mathcal{B}(1/2)$.
+         - $X_1$ et $X_2$ sont indépendantes par hypothèse. Pour $(X_1, X_3)$ :
+           $\P(X_1 = 1, X_3 = 1) = \P(X_1 = 1, X_2 = 1) = \frac{1}{4} = \P(X_1 = 1)\P(X_3 = 1)$, et de même pour les 3 autres couples $(0, 1), (1, 0), (0, 0)$ (chacun vaut $\frac{1}{4}$). Donc $X_1 \perp X_3$, et par symétrie $X_2 \perp X_3$.
+         - En revanche, $\P(X_1 = 1, X_2 = 1, X_3 = 0) = 0 \neq \frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{8}$ : elles ne sont **pas mutuellement indépendantes**.
+    bareme:
+      - critere: "Calcul de $\\operatorname{Cov}(X, Y) = 0$ et preuve rigoureuse de non-indépendance"
+        points: 5
+      - critere: "Preuve de l'indépendance deux à deux et contre-exemple pour l'indépendance mutuelle"
+        points: 5
+
+  - id: ex-va-poisson-binom
+    palier: 3
+    minutes: 20
+    titre: Modèle hiérarchique Poisson–Binomiale et indépendance
+    enonce: |
+      Dans une journée, le nombre $N$ d'ordres arrivant sur un marché suit une loi de Poisson $\mathcal{P}(\lambda)$ ($\lambda > 0$). Chaque ordre est, indépendamment des autres, un ordre d'achat avec probabilité $p \in ]0, 1[$ (et de vente avec probabilité $q = 1 - p$). Ainsi, sachant $[N = n]$, le nombre $X$ d'ordres d'achat suit la loi $\mathcal{B}(n, p)$. On note $Y = N - X$ le nombre d'ordres de vente.
+      1. Calculer $\P(X = k,\ Y = m)$ pour tous $(k, m) \in \N^2$.
+      2. En déduire les lois marginales de $X$ et de $Y$, puis montrer que $X$ et $Y$ sont **indépendantes**.
+      3. Retrouver $\E(X) = \lambda p$ en une ligne par la formule de l'espérance totale.
+    indices:
+      - "$[X = k, Y = m] = [N = k + m, X = k]$ : utilise $\\P(N = k+m)\\P_{[N=k+m]}(X = k)$."
+      - "Simplifie $\\frac{\\lambda^{k+m}}{(k+m)!} \\binom{k+m}{k} p^k q^m$ : les $(k+m)!$ se simplifient et il reste un produit de deux lois de Poisson !"
+      - "Écris $e^{-\\lambda} = e^{-\\lambda p} e^{-\\lambda q}$ pour factoriser $\\P(X = k, Y = m)$."
+    correction: |
+      1. **Loi conjointe de $(X, Y)$** :
+         Pour tous $(k, m) \in \N^2$, $[X = k] \cap [Y = m] = [N = k + m] \cap [X = k]$, donc :
+         $$\begin{aligned}
+         \P(X = k,\ Y = m) &= \P(N = k + m)\,\P_{[N = k + m]}(X = k) \\
+         &= e^{-\lambda}\frac{\lambda^{k+m}}{(k+m)!} \cdot \frac{(k+m)!}{k!\,m!}\,p^k q^m \\
+         &= \left(e^{-\lambda p}\frac{(\lambda p)^k}{k!}\right)\left(e^{-\lambda q}\frac{(\lambda q)^m}{m!}\right).
+         \end{aligned}$$
+
+      2. **Lois marginales et indépendance** :
+         En sommant sur $m \in \N$ (série exponentielle $\sum_{m=0}^{+\infty} e^{-\lambda q}\frac{(\lambda q)^m}{m!} = 1$) :
+         $$\forall k \in \N, \qquad \P(X = k) = e^{-\lambda p}\frac{(\lambda p)^k}{k!} \implies X \sim \mathcal{P}(\lambda p),$$
+         et symétriquement $Y \sim \mathcal{P}(\lambda q)$.
+         On constate alors immédiatement que $\forall (k, m) \in \N^2,\ \P(X = k, Y = m) = \P(X = k)\P(Y = m)$ : les nombres d'ordres d'achat et de vente sont **indépendants** !
+
+      3. **Espérance totale** :
+         Comme $\E(X \mid N = n) = n p$, la formule de l'espérance totale donne directement :
+         $$\E(X) = \sum_{n=0}^{+\infty} \P(N = n)\,n p = p\,\E(N) = \lambda p.$$
+    bareme:
+      - critere: "Calcul exact et factorisation de $\\P(X = k, Y = m)$"
+        points: 4
+      - critere: "Lois marginales $\\mathcal{P}(\\lambda p)$ et $\\mathcal{P}(\\lambda q)$ et preuve d'indépendance"
+        points: 4
+      - critere: "Application directe de la formule de l'espérance totale"
+        points: 2
+
+  - id: ex-va-facteur-concours
+    palier: 4
+    minutes: 25
+    titre: Modèle de marché à un facteur et limite de la diversification (concours & finance)
+    enonce: |
+      On modélise les rendements de $n$ actions par un modèle à un facteur :
+      $$\forall i \in \llbracket 1, n \rrbracket, \qquad R_i = \alpha_i + \beta_i R_M + \varepsilon_i,$$
+      où $R_M$ (rendement du marché, variance $\sigma_M^2 > 0$) et $\varepsilon_1, \dots, \varepsilon_n$ (bruits idiosyncratiques centrés de variances $\V(\varepsilon_i) = \sigma_i^2 \leqslant M$) sont **mutuellement indépendants**.
+      1. Calculer $\V(R_i)$ pour tout $i$, et $\operatorname{Cov}(R_i, R_j)$ pour $i \neq j$.
+      2. Écrire la matrice de covariance $\Sigma$ du vecteur $R = (R_1, \dots, R_n)^\top$ sous la forme $\Sigma = \sigma_M^2 \beta {}^t \beta + D$ (en précisant $\beta$ et $D$), et montrer que $\Sigma \in \mathcal{S}_n^+(\R)$.
+      3. On forme le portefeuille équipondéré $P_n = \frac{1}{n}\sum_{i=1}^n R_i$. En posant $\bar{\beta}_n = \frac{1}{n}\sum_{i=1}^n \beta_i$, montrer que :
+         $$\V(P_n) = \bar{\beta}_n^2 \sigma_M^2 + \frac{1}{n^2}\sum_{i=1}^n \sigma_i^2.$$
+      4. En déduire que lorsque $n \to +\infty$ (avec $\bar{\beta}_n \to \bar{\beta}$), le risque idiosyncratique tend vers $0$ mais que le risque systématique $\bar{\beta}^2 \sigma_M^2$ **ne se diversifie pas**.
+    indices:
+      - "Utilise la bilinéarité de la covariance : $\\operatorname{Cov}(R_i, R_j) = \\beta_i \\beta_j \\V(R_M) + \\operatorname{Cov}(\\varepsilon_i, \\varepsilon_j)$ (les constantes $\\alpha_i$ disparaissent !)."
+      - "Pour $P_n$, regroupe d'abord les termes : $P_n = \\bar{\\alpha}_n + \\bar{\\beta}_n R_M + \\frac{1}{n}\\sum_{i=1}^n \\varepsilon_i$, puis utilise l'indépendance mutuelle !"
+      - "Majore $\\frac{1}{n^2}\\sum_{i=1}^n \\sigma_i^2 \\leqslant \\frac{M}{n} \\xrightarrow[n \\to +\\infty]{} 0$."
+    correction: |
+      1. **Variances et covariances** :
+         Par indépendance entre $R_M$ et $\varepsilon_i$ (et invariance de la variance par translation) :
+         $$\V(R_i) = \beta_i^2 \sigma_M^2 + \sigma_i^2.$$
+         Pour $i \neq j$, par bilinéarité de la covariance et indépendance mutuelle de $R_M, \varepsilon_i, \varepsilon_j$ :
+         $$\operatorname{Cov}(R_i, R_j) = \beta_i \beta_j \operatorname{Cov}(R_M, R_M) + \beta_i \underbrace{\operatorname{Cov}(R_M, \varepsilon_j)}_{=0} + \beta_j \underbrace{\operatorname{Cov}(\varepsilon_i, R_M)}_{=0} + \underbrace{\operatorname{Cov}(\varepsilon_i, \varepsilon_j)}_{=0} = \beta_i \beta_j \sigma_M^2.$$
+
+      2. **Matrice de covariance $\Sigma$** :
+         En posant $\beta = (\beta_1, \dots, \beta_n)^\top$ et $D = \operatorname{diag}(\sigma_1^2, \dots, \sigma_n^2)$, le coefficient $(i, j)$ de $\sigma_M^2 \beta {}^t \beta + D$ vaut $\sigma_M^2 \beta_i \beta_j + \sigma_i^2 \delta_{i, j} = \operatorname{Cov}(R_i, R_j)$, donc $\Sigma = \sigma_M^2 \beta {}^t \beta + D$.
+         $\Sigma$ est symétrique, et pour tout $w \in \R^n$ :
+         $${}^t w \Sigma w = \V({}^t w R) = \sigma_M^2 ({}^t \beta w)^2 + \sum_{i=1}^n \sigma_i^2 w_i^2 \geqslant 0 \implies \Sigma \in \mathcal{S}_n^+(\R).$$
+
+      3. **Variance du portefeuille équipondéré $P_n$** :
+         En regroupant : $P_n = \bar{\alpha}_n + \bar{\beta}_n R_M + \frac{1}{n}\sum_{i=1}^n \varepsilon_i$.
+         Par indépendance mutuelle de $R_M, \varepsilon_1, \dots, \varepsilon_n$ :
+         $$\V(P_n) = \bar{\beta}_n^2 \V(R_M) + \frac{1}{n^2}\sum_{i=1}^n \V(\varepsilon_i) = \bar{\beta}_n^2 \sigma_M^2 + \frac{1}{n^2}\sum_{i=1}^n \sigma_i^2.$$
+
+      4. **Limite de la diversification** :
+         Comme $0 \leqslant \sigma_i^2 \leqslant M$, on a $0 \leqslant \frac{1}{n^2}\sum_{i=1}^n \sigma_i^2 \leqslant \frac{n M}{n^2} = \frac{M}{n} \xrightarrow[n \to +\infty]{} 0$.
+         Ainsi $\lim_{n \to +\infty} \V(P_n) = \bar{\beta}^2 \sigma_M^2$ : la diversification élimine le **risque spécifique (idiosyncratique)** en $O(1/n)$, mais laisse intact le **risque de marché (systématique)**.
+    bareme:
+      - critere: "Calcul exact de $\\V(R_i)$ et $\\operatorname{Cov}(R_i, R_j) = \\beta_i \\beta_j \\sigma_M^2$"
+        points: 3
+      - critere: "Écriture $\\Sigma = \\sigma_M^2 \\beta {}^t \\beta + D$ et preuve que $\\Sigma \\in \\mathcal{S}_n^+(\\R)$"
+        points: 3
+      - critere: "Calcul propre de $\\V(P_n)$"
+        points: 2
+      - critere: "Majoration par $M/n \\to 0$ et interprétation financière"
+        points: 2

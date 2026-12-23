@@ -1,0 +1,17 @@
+pont:
+  titre: "Covariance et espérance conditionnelle en finance : bêta CAPM, diversification et filtrage"
+  sections:
+    - titre: Le bêta du CAPM comme rapport de covariance
+      horsProgramme: true
+      contenu: |
+        Dans le modèle d'évaluation des actifs financiers (CAPM, Module 8), le **bêta** d'un titre $i$ par rapport au portefeuille de marché $M$ est défini exactement par :
+        $$\beta_i = \frac{\operatorname{Cov}(R_i, R_M)}{\V(R_M)} = \rho(R_i, R_M)\,\frac{\sigma_i}{\sigma_M}.$$
+        Il mesure la sensibilité linéaire du titre aux mouvements du marché — et c'est aussi la pente de la meilleure prévision linéaire de $R_i$ sachant $R_M$.
+    - titre: Risque systématique vs risque idiosyncratique
+      horsProgramme: true
+      contenu: |
+        Comme le démontre l'exercice 4, la diversification par un grand nombre de titres ($n \to +\infty$) réduit la variance idiosyncratique en $O(1/n)$, mais laisse intacte la composante $\bar{\beta}^2 \sigma_M^2$ due aux **covariances** entre titres. C'est pourquoi le marché ne rémunère (en prime de risque) que le risque systématique, et non le risque spécifique diversifiable.
+    - titre: Espérance conditionnelle et pricing de dérivés (martingales, Module 7)
+      horsProgramme: true
+      contenu: |
+        En finance quantitative, le prix à la date $t$ d'un produit dérivé de payoff $H_T$ à maturité $T$ s'écrit comme une **espérance conditionnelle** sous la probabilité risque-neutre $\mathbb{Q}$ : $V_t = e^{-r(T - t)} \E_{\mathbb{Q}}(H_T \mid \mathcal{F}_t)$. La formule de l'espérance totale $\E(\E(Y \mid X)) = \E(Y)$ (propriété de la tour) est le moteur mathématique du pricing dynamique (arbres binomiaux et Black-Scholes, Module 8).

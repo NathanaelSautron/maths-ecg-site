@@ -19,5 +19,6 @@ export const VIZ_IDS = [
   'hessienne-extrema',
   'lagrange-contrainte',
   'densite-quantile',
+  'covariance-correlation',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

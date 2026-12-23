@@ -1,0 +1,27 @@
+resume: |
+  Couples et vecteurs aléatoires discrets, indépendance mutuelle et lemme des coalitions, covariance, corrélation linéaire, matrice de covariance et formule de l'espérance totale.
+sections:
+  - titre: Couples discrets, indépendance et lemme des coalitions
+    statut: demontre
+    contenu: |
+      - **Marginales** : $\P(X = x) = \sum_y \P(X = x, Y = y)$ ; **conditionnelle** : $\P_{[X=x]}(Y=y) = \frac{\P(X=x, Y=y)}{\P(X=x)}$.
+      - **Indépendance** : $\forall (x, y),\ \P(X = x, Y = y) = \P(X = x)\P(Y = y)$. Si $X \perp Y$, $\E(XY) = \E(X)\E(Y)$.
+      - Indépendance mutuelle $\implies$ indépendance deux à deux (**réciproque fausse**).
+      - **Lemme des coalitions** *(admis)* : des fonctions de blocs d'indices **disjoints** de variables mutuellement indépendantes restent mutuellement indépendantes.
+  - titre: Covariance, corrélation et matrice de covariance
+    statut: demontre
+    contenu: |
+      - **Koenig-Huygens** : $\operatorname{Cov}(X, Y) = \E(XY) - \E(X)\E(Y)$ (bilinéaire, symétrique, $\operatorname{Cov}(aX+b, cY+d) = ac\operatorname{Cov}(X, Y)$).
+      - $X \perp Y \implies \operatorname{Cov}(X, Y) = 0$ (**réciproque fausse** : ex. $X \sim \mathcal{U}(\{-1, 0, 1\})$, $Y = X^2$).
+      - **Cauchy-Schwarz** : $|\operatorname{Cov}(X, Y)| \leqslant \sigma(X)\sigma(Y)$, donc $\rho(X, Y) \in [-1, 1]$ ($|\rho| = 1 \iff Y = aX + b$ p.s., $a \neq 0$).
+      - **Variance d'une combinaison linéaire** : $\V(\sum a_i X_i) = \sum a_i^2 \V(X_i) + 2\sum_{i < j} a_i a_j \operatorname{Cov}(X_i, X_j) = {}^t a \Sigma a$, avec $\Sigma \in \mathcal{S}_n^+(\R)$.
+  - titre: Espérance conditionnelle et espérance totale
+    statut: demontre
+    contenu: |
+      - **Cas discret** : $\E(Y \mid X = x) = \sum_y y\,\P_{[X=x]}(Y = y)$, et **espérance totale** *(démontré en cas fini, admis en dénombrable)* : $\E(Y) = \sum_x \P(X = x)\,\E(Y \mid X = x) = \E(\E(Y \mid X))$.
+      - *(Au-delà)* Dans $L^2$, $\E(Y \mid X)$ est la projection orthogonale de $Y$ (meilleure prévision quadratique).
+  - titre: Application finance (CAPM et diversification)
+    statut: simplifie
+    contenu: |
+      - Bêta d'un titre : $\beta_i = \frac{\operatorname{Cov}(R_i, R_M)}{\V(R_M)} = \rho(R_i, R_M)\frac{\sigma_i}{\sigma_M}$.
+      - Dans un modèle à un facteur $R_i = \alpha_i + \beta_i R_M + \varepsilon_i$, la diversification élimine le risque idiosyncratique en $O(1/n)$ mais laisse intact le risque systématique $\bar{\beta}^2 \sigma_M^2$.

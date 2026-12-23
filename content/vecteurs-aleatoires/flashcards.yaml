@@ -1,0 +1,66 @@
+flashcards:
+  - id: fc-va-marginales
+    type: formule
+    recto: |
+      Comment retrouve-t-on les lois marginales d'un couple discret $(X, Y)$ à partir de sa loi conjointe $\P(X = x, Y = y)$ ?
+    verso: |
+      Par la formule des probabilités totales :
+      $$\P(X = x) = \sum_{y \in Y(\Omega)} \P(X = x,\ Y = y), \qquad \P(Y = y) = \sum_{x \in X(\Omega)} \P(X = x,\ Y = y).$$
+  - id: fc-va-indep-couple
+    type: definition
+    recto: |
+      Quand dit-on que deux variables discrètes $X$ et $Y$ sont indépendantes ?
+    verso: |
+      $$\forall (x, y) \in X(\Omega) \times Y(\Omega), \qquad \P(X = x,\ Y = y) = \P(X = x)\,\P(Y = y).$$
+      Un seul contre-exemple $(x_0, y_0)$ suffit à prouver la non-indépendance.
+  - id: fc-va-coalitions
+    type: hypotheses
+    recto: |
+      Que dit le **lemme des coalitions** pour $X_1, \dots, X_n$ mutuellement indépendantes ?
+    verso: |
+      Si $I_1, \dots, I_m$ sont des sous-ensembles **deux à deux disjoints** de $\llbracket 1, n \rrbracket$, alors $g_1((X_i)_{i \in I_1}), \dots, g_m((X_i)_{i \in I_m})$ sont mutuellement indépendantes.
+      *(Ne jamais appliquer si deux groupes partagent une même variable !)*
+  - id: fc-va-mutuelle-2a2
+    type: hypotheses
+    recto: |
+      L'indépendance deux à deux de $X_1, X_2, X_3$ implique-t-elle leur indépendance mutuelle ?
+    verso: |
+      **Non !** Contre-exemple : $X_1, X_2 \sim \mathcal{B}(1/2)$ indépendantes et $X_3 = \mathbf{1}_{[X_1 = X_2]}$ sont indépendantes deux à deux, mais pas mutuellement ($\P(X_1=1, X_2=1, X_3=0) = 0 \neq 1/8$).
+  - id: fc-va-cov-kh
+    type: formule
+    recto: |
+      Donner la définition et la formule de Koenig-Huygens de la covariance $\operatorname{Cov}(X, Y)$.
+    verso: |
+      $$\operatorname{Cov}(X, Y) = \E\big((X - \E X)(Y - \E Y)\big) = \E(XY) - \E(X)\E(Y).$$
+      Elle est bilinéaire, symétrique, et $\operatorname{Cov}(aX + b, cY + d) = ac\operatorname{Cov}(X, Y)$.
+  - id: fc-va-cs-rho
+    type: formule
+    recto: |
+      Énoncer l'inégalité de Cauchy-Schwarz pour la covariance et le cas d'égalité de $|\rho(X, Y)| = 1$.
+    verso: |
+      $$|\operatorname{Cov}(X, Y)| \leqslant \sigma(X)\sigma(Y).$$
+      Si $\sigma(X) > 0$ et $\sigma(Y) > 0$, alors $\rho(X, Y) = \frac{\operatorname{Cov}(X, Y)}{\sigma(X)\sigma(Y)} \in [-1, 1]$, et $|\rho(X, Y)| = 1 \iff$ il existe $a \neq 0, b \in \R$ tels que $Y = a X + b$ p.s.
+  - id: fc-va-cov-indep-piege
+    type: hypotheses
+    recto: |
+      $\operatorname{Cov}(X, Y) = 0$ implique-t-il que $X$ et $Y$ sont indépendantes ?
+    verso: |
+      **Non !** La réciproque est fausse : si $X$ est uniforme sur $\{-1, 0, 1\}$ et $Y = X^2$, $\operatorname{Cov}(X, Y) = 0$ mais $Y$ dépend de $X$.
+  - id: fc-va-var-somme
+    type: formule
+    recto: |
+      Donner la formule de $\V\!\left(\sum_{i=1}^n a_i X_i\right)$ et son écriture matricielle avec la matrice de covariance $\Sigma$.
+    verso: |
+      $$\V\!\left(\sum_{i=1}^n a_i X_i\right) = \sum_{i=1}^n a_i^2 \V(X_i) + 2\sum_{1 \leqslant i < j \leqslant n} a_i a_j \operatorname{Cov}(X_i, X_j) = {}^t a\,\Sigma\,a.$$
+  - id: fc-va-esp-totale
+    type: formule
+    recto: |
+      Énoncer la formule de l'espérance totale pour un couple discret $(X, Y)$.
+    verso: |
+      $$\E(Y) = \sum_{x \in X(\Omega)} \P(X = x)\,\E(Y \mid X = x) = \E\big(\E(Y \mid X)\big).$$
+  - id: fc-va-beta-capm
+    type: formule
+    recto: |
+      Comment s'exprime le bêta d'un actif $R_i$ par rapport au marché $R_M$ en termes de covariance et de corrélation ?
+    verso: |
+      $$\beta_i = \frac{\operatorname{Cov}(R_i, R_M)}{\V(R_M)} = \rho(R_i, R_M)\,\frac{\sigma(R_i)}{\sigma(R_M)}.$$

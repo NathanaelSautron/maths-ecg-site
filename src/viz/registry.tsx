@@ -19,6 +19,7 @@ import { GradientNiveau } from './GradientNiveau';
 import { HessienneExtrema } from './HessienneExtrema';
 import { LagrangeContrainte } from './LagrangeContrainte';
 import { DensiteQuantile } from './DensiteQuantile';
+import { CovarianceCorrelation } from './CovarianceCorrelation';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -41,6 +42,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'hessienne-extrema': HessienneExtrema,
   'lagrange-contrainte': LagrangeContrainte,
   'densite-quantile': DensiteQuantile,
+  'covariance-correlation': CovarianceCorrelation,
 };
 
 export function Viz({ id }: { id: string }) {
