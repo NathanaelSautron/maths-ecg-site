@@ -1,0 +1,133 @@
+entree:
+  - id: e-est-esp-moy
+    type: vraifaux
+    enonce: "Pour un $n$-échantillon i.i.d. de moyenne $\\mu$, la moyenne empirique $\\bar{X}_n$ vérifie $\\E(\\bar{X}_n) = \\mu$."
+    reponse: true
+    explication: "Vrai par linéarité de l'espérance : $\\E(\\bar{X}_n) = \\frac{1}{n}\\sum_{i=1}^n \\mu = \\mu$."
+  - id: e-est-var-moy
+    type: numerique
+    enonce: "Si $(X_1, \\dots, X_{25})$ est un échantillon i.i.d. de variance $\\sigma^2 = 16$, que vaut l'écart-type de $\\bar{X}_{25}$ ?"
+    reponse: 0.8
+    tolerance: 0.01
+    explication: "$\\sigma(\\bar{X}_{25}) = \\frac{4}{\\sqrt{25}} = \\frac{4}{5} = 0{,}8$."
+  - id: e-est-deriv-ln
+    type: qcm
+    enonce: "Pour $f(\\lambda) = n\\ln\\lambda - \\lambda S$ ($\\lambda > 0$, $S > 0$), en quel point $f'(\\lambda)$ s'annule-t-elle ?"
+    choix:
+      - "$\\lambda = S/n$"
+      - "$\\lambda = n/S$"
+      - "$\\lambda = n S$"
+      - "$\\lambda = 1/(nS)$"
+    reponses: [1]
+    explication: "$f'(\\lambda) = \\frac{n}{\\lambda} - S = 0 \\iff \\lambda = \\frac{n}{S}$."
+  - id: e-est-max-p
+    type: numerique
+    enonce: "Quelle est la valeur maximale de $p(1 - p)$ pour $p \\in [0, 1]$ ?"
+    reponse: 0.25
+    tolerance: 0.001
+    explication: "$p(1 - p) = \\frac{1}{4} - (p - \\frac{1}{2})^2 \\leqslant \\frac{1}{4} = 0{,}25$."
+  - id: e-est-u95
+    type: qcm
+    enonce: "Quel quantile $u_{1 - \\alpha/2}$ de $\\mathcal{N}(0, 1)$ correspond à un intervalle de confiance bilatéral à $95\\,\\%$ ?"
+    choix:
+      - "$1{,}645$"
+      - "$1{,}96$"
+      - "$2{,}33$"
+      - "$2{,}58$"
+    reponses: [1]
+    explication: "$\\P(|Z| \\leqslant 1{,}96) = 2\\Phi(1{,}96) - 1 \\approx 0{,}95$."
+
+sortie:
+  - id: s-est-def-est
+    etape: estimateur-biais-convergence
+    type: vraifaux
+    enonce: "La variable $T_n = \\frac{1}{n}\\sum_{i=1}^n (X_i - \\mu)^2$ est un estimateur de $\\sigma^2$ lorsque $\\mu$ est inconnu."
+    reponse: false
+    explication: "Faux : un estimateur ne doit jamais dépendre d'un paramètre inconnu ($\\mu$)."
+  - id: s-est-biais-sn2
+    etape: estimateur-biais-convergence
+    type: numerique
+    enonce: "Pour $n = 20$ et $\\sigma^2 = 10$, quel est le biais $b(S_{20}^2) = \\E(S_{20}^2) - \\sigma^2$ de la variance empirique non corrigée ?"
+    reponse: -0.5
+    tolerance: 0.01
+    explication: "$b(S_n^2) = -\\frac{\\sigma^2}{n} = -\\frac{10}{20} = -0{,}5$."
+  - id: s-est-var-corrigee-calc
+    etape: estimateur-biais-convergence
+    type: numerique
+    enonce: "Pour l'échantillon $\\{1, 3, 5\\}$, que vaut la variance empirique corrigée $s^{*2}$ ?"
+    reponse: 4
+    tolerance: 0.01
+    explication: "$\\bar{x} = 3$, $\\sum (x_i - 3)^2 = 4 + 0 + 4 = 8$, et $s^{*2} = \\frac{8}{3 - 1} = 4$."
+  - id: s-est-risque-calc
+    etape: risque-quadratique
+    type: numerique
+    enonce: "Un estimateur $T_n$ vérifie $b(T_n) = -0{,}4$ et $\\V(T_n) = 0{,}09$. Quel est son risque quadratique $R(T_n)$ ?"
+    reponse: 0.25
+    tolerance: 0.001
+    explication: "$R(T_n) = \\V(T_n) + b(T_n)^2 = 0{,}09 + 0{,}16 = 0{,}25$."
+  - id: s-est-sb-conv
+    etape: risque-quadratique
+    type: vraifaux
+    enonce: "Tout estimateur sans biais est convergent."
+    reponse: false
+    explication: "Faux : $T_n = X_1$ est sans biais pour $\\mu$ mais $\\V(T_n) = \\sigma^2$ ne tend pas vers $0$."
+  - id: s-est-emv-bern
+    etape: maximum-vraisemblance
+    type: qcm
+    enonce: "Quel est l'EMV de $p$ pour un $n$-échantillon i.i.d. de loi de Bernoulli $\\mathcal{B}(p)$ ?"
+    choix:
+      - "$1 / \\bar{X}_n$"
+      - "$\\bar{X}_n$"
+      - "$\\max(X_1, \\dots, X_n)$"
+      - "$\\bar{X}_n (1 - \\bar{X}_n)$"
+    reponses: [1]
+    explication: "$\\ell(p) = (\\sum x_i)\\ln p + (n - \\sum x_i)\\ln(1-p)$, dont la dérivée s'annule en $p = \\bar{x}_n$."
+  - id: s-est-emv-unif
+    etape: maximum-vraisemblance
+    type: qcm
+    enonce: "Quel est l'EMV de $\\theta$ pour un $n$-échantillon i.i.d. de loi uniforme $\\mathcal{U}([0, \\theta])$ ?"
+    choix:
+      - "$2\\bar{X}_n$"
+      - "$\\frac{n+1}{n}\\max(X_1, \\dots, X_n)$"
+      - "$\\max(X_1, \\dots, X_n)$"
+      - "$\\min(X_1, \\dots, X_n)$"
+    reponses: [2]
+    explication: "$L(x; \\theta) = \\theta^{-n}\\mathbf{1}_{\\theta \\geqslant \\max x_i}$ est décroissante en $\\theta$, donc son maximum est atteint au bord $\\theta = \\max x_i$."
+  - id: s-est-emv-biais
+    etape: maximum-vraisemblance
+    type: vraifaux
+    enonce: "L'estimateur du maximum de vraisemblance est toujours sans biais."
+    reponse: false
+    explication: "Faux : par exemple $\\hat{\\sigma}^2_{\\text{MV}} = S_n^2$ pour $\\mathcal{N}(\\mu, \\sigma^2)$ et $\\hat{\\lambda}_{\\text{MV}} = 1/\\bar{X}_n$ pour $\\mathcal{E}(\\lambda)$ sont biaisés à distance finie."
+  - id: s-est-ic-exact
+    etape: intervalles-confiance
+    type: numerique
+    enonce: "Pour $n = 100$ observations de $\\mathcal{N}(\\mu, \\sigma^2)$ avec $\\sigma = 5$ connu et $\\bar{x} = 12$, quelle est la borne supérieure de l'IC à $95\\,\\%$ ($u = 1{,}96$) ?"
+    reponse: 12.98
+    tolerance: 0.01
+    explication: "Demi-largeur $= 1{,}96 \\times \\frac{5}{\\sqrt{100}} = 0{,}98$, donc borne supérieure $= 12 + 0{,}98 = 12{,}98$."
+  - id: s-est-ic-prop-cons
+    etape: intervalles-confiance
+    type: numerique
+    enonce: "Pour une proportion $p$ observée sur $n = 100$ essais avec $u = 1{,}96$, quelle est la demi-largeur de l'IC asymptotique conservateur $\\frac{u}{2\\sqrt{n}}$ ?"
+    reponse: 0.098
+    tolerance: 0.001
+    explication: "$\\frac{1{,}96}{2\\sqrt{100}} = \\frac{1{,}96}{20} = 0{,}098$."
+  - id: s-est-ic-interp
+    etape: intervalles-confiance
+    type: qcm
+    enonce: "On a obtenu l'IC numérique à $95\\,\\%$ $[0{,}05,\\ 0{,}11]$ pour un taux de défaut $p$. Quelle formulation est rigoureuse ?"
+    choix:
+      - "La probabilité que $p$ soit compris entre $0{,}05$ et $0{,}11$ vaut $95\\,\\%$."
+      - "L'intervalle $[0{,}05,\\ 0{,}11]$ est une réalisation d'un intervalle aléatoire qui recouvre le paramètre fixe $p$ dans $95\\,\\%$ des échantillons."
+      - "$95\\,\\%$ des prêts ont un taux de défaut dans $[0{,}05,\\ 0{,}11]$."
+      - "Si $n$ augmente, le vrai paramètre $p$ se rapproche du centre de l'intervalle."
+    reponses: [1]
+    explication: "En statistique fréquentiste, $p$ est déterministe (fixe) et seul l'intervalle avant tirage est aléatoire."
+  - id: s-est-unif-ratio
+    etape: risque-quadratique
+    type: numerique
+    enonce: "Pour $\\mathcal{U}([0, \\theta])$ avec $n = 10$, quel est le rapport des risques quadratiques $\\frac{R_\\theta(2\\bar{X}_{10})}{R_\\theta(\\frac{11}{10}M_{10})}$ ?"
+    reponse: 4
+    tolerance: 0.01
+    explication: "$\\frac{R_\\theta(T_1)}{R_\\theta(T_2)} = \\frac{\\theta^2 / (3n)}{\\theta^2 / (n(n+2))} = \\frac{n+2}{3} = \\frac{12}{3} = 4$."

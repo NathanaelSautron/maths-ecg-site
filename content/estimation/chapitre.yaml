@@ -1,0 +1,40 @@
+id: estimation
+titre: Estimation ponctuelle, vraisemblance et intervalles de confiance
+prerequis: [convergences]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Estimateur, biais, estimateur sans biais et convergence en probabilité"
+    - "Risque quadratique (Au-delà Annexe 2) et compromis biais-variance"
+    - "Méthode du maximum de vraisemblance (EMV, programme appliquées)"
+    - "Intervalles de confiance exacts (cas gaussien) et asymptotiques (TLC ou Bienaymé-Tchebychev)"
+manuel:
+  - source: manuel-2
+    chapitre: Chapitre 16 — Estimation
+    pages: 1-14
+    note: Biais, convergence, risque quadratique, EMV et intervalles de confiance
+objectif:
+  savoirFaire:
+    - "Calculer le biais, la variance et le risque quadratique $R_\\theta(T_n) = \\V_\\theta(T_n) + b_\\theta(T_n)^2$ d'un estimateur, et prouver sa convergence."
+    - "Expliquer pourquoi la variance empirique corrigée $S_n^{*2} = \\frac{1}{n-1}\\sum (X_i - \\bar{X}_n)^2$ est sans biais alors que $S_n^2$ est biaisée."
+    - "Construire un estimateur par la méthode du maximum de vraisemblance (log-vraisemblance) pour les lois usuelles."
+    - "Construire et interpréter un intervalle de confiance exact (cas gaussien) ou asymptotique (TLC / Bienaymé-Tchebychev) pour une moyenne ou une proportion."
+finance:
+  titre: Pourquoi estimer l'espérance de rendement est beaucoup plus difficile que la volatilité (effet « Mean-Blur »)
+  probleme: |
+    Sur une année boursière ($n = 252$ jours de cotation), on observe sur une action un rendement journalier moyen $\bar{x} = 0{,}0004$ ($4\ \text{bps/jour}$) et un écart-type empirique corrigé $s^* = 0{,}012$ ($1{,}2\,\%\text{/jour}$).
+    1. Estimer le rendement espéré annualisé ($252\,\bar{x}$) et la volatilité annualisée ($\sqrt{252}\,s^*$).
+    2. Construire l'intervalle de confiance asymptotique au niveau $95\,\%$ ($u_{0{,}975} = 1{,}96$) pour le rendement moyen journalier $\mu$, puis annualiser ses bornes.
+    3. Que conclure pour l'allocation de portefeuille (Markowitz) ?
+  resolution: |
+    1. **Estimations ponctuelles annualisées** :
+       $$\hat{\mu}_{\text{an}} = 252 \times 0{,}0004 = 0{,}1008 \ (10{,}08\,\%), \qquad \hat{\sigma}_{\text{an}} = \sqrt{252} \times 0{,}012 \approx 0{,}1905 \ (19{,}05\,\%).$$
+    2. **Intervalle de confiance à $95\,\%$ sur $\mu$** : l'erreur-type journalière vaut $\frac{s^*}{\sqrt{252}} = \frac{0{,}012}{\sqrt{252}} \approx 0{,}000756$, et la demi-largeur vaut $1{,}96 \times 0{,}000756 \approx 0{,}001482$.
+       - En journalier : $\mathrm{IC}_{95\,\%}(\mu) \approx [-0{,}001082,\ 0{,}001882]$.
+       - En annualisé ($\times 252$) : $\mathrm{IC}_{95\,\%}(\mu_{\text{an}}) \approx \mathbf{[-27{,}26\,\%,\ +47{,}42\,\%]}$.
+    3. **Conclusion finance** : avec un an de données journalières, la volatilité est estimée à $\pm 2$ points près, mais l'intervalle de confiance sur l'espérance de rendement couvre **$75$ points de pourcentage** (et contient $0$ !). C'est le phénomène de *Mean-Blur* : estimer $\mu$ par la moyenne historique est très bruité, ce qui rend l'optimisation moyenne-variance naïve très sensible aux erreurs d'estimation.
+visualisations:
+  - id: intervalle-confiance
+    titre: Interprétation fréquentiste d'un intervalle de confiance
+    description: "Fais varier la taille d'échantillon $n$ et le niveau de confiance ($90\\,\\%$, $95\\,\\%$, $99\\,\\%$) : observe que le paramètre $\\mu$ est fixe et qu'environ $1 - \\alpha$ des intervalles aléatoires le recouvrent."

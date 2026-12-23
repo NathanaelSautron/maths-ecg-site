@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-est-biais
+    type: definition
+    recto: "Définition du biais $b_\\theta(T_n)$ d'un estimateur $T_n$ de $g(\\theta)$ ?"
+    verso: "$b_\\theta(T_n) = \\E_\\theta(T_n) - g(\\theta)$. Sans biais si $b_\\theta(T_n) = 0$ pour tout $\\theta$ ; asymptotiquement sans biais si $b_\\theta(T_n) \\to 0$."
+  - id: fc-est-var-corrigee
+    type: formule
+    recto: "Pourquoi divise-t-on par $n - 1$ dans la variance empirique corrigée $S_n^{*2}$ ($n \\geqslant 2$) ?"
+    verso: "Parce que $\\E\\!\\left(\\sum (X_i - \\bar{X}_n)^2\\right) = (n - 1)\\sigma^2$ : diviser par $n$ donne un biais $-\\sigma^2/n$, tandis que $S_n^{*2} = \\frac{1}{n-1}\\sum (X_i - \\bar{X}_n)^2$ est sans biais."
+  - id: fc-est-risque-quad
+    type: formule
+    recto: "Décomposition biais-variance du risque quadratique $R_\\theta(T_n)$ ?"
+    verso: "$R_\\theta(T_n) = \\E_\\theta((T_n - g(\\theta))^2) = \\V_\\theta(T_n) + b_\\theta(T_n)^2$."
+  - id: fc-est-critere-conv
+    type: hypotheses
+    recto: "Condition suffisante de convergence d'un estimateur $T_n$ ?"
+    verso: "Si $b_\\theta(T_n) \\to 0$ et $\\V_\\theta(T_n) \\to 0$ (i.e. $R_\\theta(T_n) \\to 0$), alors $T_n \\xrightarrow{\\P_\\theta} g(\\theta)$."
+  - id: fc-est-sans-biais-non-conv
+    type: hypotheses
+    recto: "Un estimateur sans biais est-il toujours convergent ?"
+    verso: "Non ! Exemple : $T_n = X_1$ est sans biais pour $\\mu$, mais sa variance $\\sigma^2$ ne tend pas vers $0$, donc il ne converge pas."
+  - id: fc-est-emv-principe
+    type: methode
+    recto: "Comment trouve-t-on l'estimateur du maximum de vraisemblance (EMV) ?"
+    verso: "Maximiser $L(x; \\theta) = \\prod f_\\theta(x_i)$ ou $\\ell(\\theta) = \\sum \\ln f_\\theta(x_i)$. Attention : si le support dépend de $\\theta$ (ex. $\\mathcal{U}([0, \\theta])$), étudier la monotonie au bord sans dériver."
+  - id: fc-est-emv-exp
+    type: formule
+    recto: "Quel est l'EMV de $\\lambda$ pour un échantillon i.i.d. de loi $\\mathcal{E}(\\lambda)$ ? Est-il sans biais ?"
+    verso: "$\\hat{\\lambda}_{\\text{MV}} = 1/\\bar{X}_n$. Il est biaisé pour $n$ fini (pour $n \\geqslant 2$, $\\E(\\hat{\\lambda}_{\\text{MV}}) = \\frac{n}{n-1}\\lambda$), mais asymptotiquement sans biais et convergent."
+  - id: fc-est-ic-moyenne
+    type: formule
+    recto: "Intervalle de confiance à niveau $1 - \\alpha$ pour la moyenne $\\mu$ (cas gaussien $\\sigma$ connu vs $\\sigma$ inconnu grand $n$) ?"
+    verso: "$\\bar{X}_n \\pm u_{1-\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$ (exact si $\\mathcal{N}(\\mu, \\sigma^2)$), ou $\\bar{X}_n \\pm u_{1-\\alpha/2}\\frac{S_n^*}{\\sqrt{n}}$ (asymptotique par TLC + Slutsky)."
+  - id: fc-est-ic-prop
+    type: formule
+    recto: "Trois formes classiques d'IC au niveau $1 - \\alpha$ pour une proportion $p$ ?"
+    verso: "TLC fin : $F_n \\pm u\\sqrt{\\frac{F_n(1-F_n)}{n}}$ ; TLC conservateur : $F_n \\pm \\frac{u}{2\\sqrt{n}}$ ; exact Bienaymé-Tchebychev : $F_n \\pm \\frac{1}{2\\sqrt{n\\alpha}}$."
+  - id: fc-est-ic-interp
+    type: definition
+    recto: "Quelle est la bonne interprétation d'un intervalle de confiance à $95\\,\\%$ ?"
+    verso: "Le paramètre $\\theta$ est fixe et l'intervalle $[A_n, B_n]$ est aléatoire : avant tirage, la procédure produit un intervalle contenant $\\theta$ dans au moins $95\\,\\%$ des répétitions."

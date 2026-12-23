@@ -23,5 +23,6 @@ export const VIZ_IDS = [
   'convolution-somme',
   'chaine-markov',
   'tlc-convergence',
+  'intervalle-confiance',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

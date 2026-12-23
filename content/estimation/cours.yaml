@@ -1,0 +1,138 @@
+etapes:
+  - id: estimateur-biais-convergence
+    titre: Estimateur, biais et convergence
+    intuition: |
+      **Rappel ECT (2 min)** : on sait déjà calculer une moyenne ou une variance sur un échantillon. En statistique inférentielle, les observations $(X_1, \dots, X_n)$ sont des **variables aléatoires** i.i.d. dont la loi dépend d'un paramètre inconnu $\theta \in \Theta$. Un **estimateur** $T_n = \varphi(X_1, \dots, X_n)$ est donc lui-même une variable aléatoire (qui ne doit jamais dépendre de $\theta$ !) : on attend qu'il vise juste en moyenne (**sans biais**) et qu'il se concentre sur $\theta$ quand $n \to +\infty$ (**convergent**).
+    exemple: |
+      Pour un échantillon i.i.d. de moyenne $\mu$ et variance $\sigma^2$, la moyenne empirique $\bar{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$ est sans biais ($\E(\bar{X}_n) = \mu$) et convergente ($\V(\bar{X}_n) = \sigma^2/n \to 0$).
+      En revanche, la variance empirique $S_n^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X}_n)^2$ a pour espérance $\frac{n-1}{n}\sigma^2$ : elle sous-estime $\sigma^2$ d'un facteur $\frac{n-1}{n}$ (biais $-\frac{\sigma^2}{n}$). On la corrige en divisant par **$n - 1$** : $S_n^{*2} = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X}_n)^2$ est **sans biais**.
+    enonce: |
+      Soit $(X_1, \dots, X_n)$ un $n$-échantillon i.i.d. de loi dépendant de $\theta \in \Theta$, et $T_n = \varphi(X_1, \dots, X_n)$ un estimateur de $g(\theta)$.
+      - **Biais** : si $T_n$ admet une espérance pour tout $\theta \in \Theta$, le biais est $b_\theta(T_n) = \E_\theta(T_n) - g(\theta)$.
+        - $T_n$ est **sans biais** si $\forall \theta \in \Theta,\ b_\theta(T_n) = 0$ (i.e. $\E_\theta(T_n) = g(\theta)$).
+        - $T_n$ est **asymptotiquement sans biais** si $\forall \theta \in \Theta,\ \lim_{n \to +\infty} b_\theta(T_n) = 0$.
+      - **Convergence** : la suite $(T_n)$ est **convergente** (ou consistante) pour $g(\theta)$ si $\forall \theta \in \Theta,\ T_n \xrightarrow{\P_\theta} g(\theta)$.
+      - **Variance empirique corrigée** *(démontrée, pour $n \geqslant 2$)* :
+        $$\E\!\left(\sum_{i=1}^n (X_i - \bar{X}_n)^2\right) = (n - 1)\sigma^2 \implies S_n^{*2} = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X}_n)^2 \text{ est sans biais pour } \sigma^2.$$
+        *Preuve* : $\sum_{i=1}^n (X_i - \bar{X}_n)^2 = \sum_{i=1}^n (X_i - \mu)^2 - n(\bar{X}_n - \mu)^2$, dont l'espérance vaut $n\sigma^2 - n\frac{\sigma^2}{n} = (n - 1)\sigma^2$.
+    piege: |
+      Deux pièges classiques : (1) un estimateur **ne peut pas contenir le paramètre inconnu $\theta$** (ex. $\frac{1}{n}\sum (X_i - \mu)^2$ n'est pas un estimateur de $\sigma^2$ si $\mu$ est inconnu) ; (2) si $T_n$ est sans biais pour $\theta$, en général $f(T_n)$ est **biaisé** pour $f(\theta)$ dès que $f$ n'est pas affine (par exemple $S_n^* = \sqrt{S_n^{*2}}$ est légèrement biaisé pour $\sigma$, car $\E(\sqrt{Y}) < \sqrt{\E(Y)}$ par concavité de $\sqrt{\cdot}$).
+    question:
+      id: q-est-biais-var
+      type: numerique
+      enonce: |
+        Pour un échantillon de taille $n = 10$ issu d'une loi de variance $\sigma^2 = 20$, quelle est l'espérance de la variance empirique non corrigée $S_{10}^2 = \frac{1}{10}\sum_{i=1}^{10}(X_i - \bar{X}_{10})^2$ ?
+      reponse: 18
+      tolerance: 0.01
+      explication: |
+        $\E(S_{10}^2) = \frac{n-1}{n}\sigma^2 = \frac{9}{10} \times 20 = 18$.
+
+  - id: risque-quadratique
+    titre: Risque quadratique et compromis biais-variance (Au-delà Annexe 2)
+    intuition: |
+      Comment comparer deux estimateurs $T_n$ et $U_n$ d'un même paramètre $\theta$ ? On mesure l'erreur quadratique moyenne $\E_\theta((T_n - g(\theta))^2)$. La formule magique **Risque = Variance + Biais²** explique un résultat contre-intuitif fondamental en statistiques et en finance (shrinkage de Ledoit-Wolf, régression Ridge) : un estimateur légèrement **biaisé** mais de variance beaucoup plus faible peut avoir un risque quadratique **strictement inférieur** au meilleur estimateur sans biais !
+    exemple: |
+      Pour $X_i \sim \mathcal{U}([0, \theta])$, l'estimateur $M_n = \max(X_1, \dots, X_n)$ a pour biais $-\frac{\theta}{n+1}$ et pour variance $\frac{n\theta^2}{(n+1)^2(n+2)}$, d'où un risque quadratique $R_\theta(M_n) = \frac{2\theta^2}{(n+1)(n+2)}$. L'estimateur sans biais $T_2 = \frac{n+1}{n} M_n$ a un risque $R_\theta(T_2) = \frac{\theta^2}{n(n+2)}$, qui est **strictement plus petit** que $R_\theta(M_n)$ dès $n \geqslant 2$ — mais tous deux battent largement $T_1 = 2\bar{X}_n$ dont le risque est $\frac{\theta^2}{3n}$ (ordre $1/n$ contre $1/n^2$ !).
+    enonce: |
+      - **Risque quadratique** *(démontré)* : si $T_n$ admet un moment d'ordre $2$ pour tout $\theta \in \Theta$, son risque quadratique en $g(\theta)$ est :
+        $$R_\theta(T_n) = \E_\theta\!\left((T_n - g(\theta))^2\right) = \V_\theta(T_n) + \left(b_\theta(T_n)\right)^2.$$
+        *Preuve* : écrire $T_n - g(\theta) = (T_n - \E_\theta(T_n)) + (\E_\theta(T_n) - g(\theta))$, développer le carré et prendre l'espérance : le double produit est nul car $\E_\theta(T_n - \E_\theta(T_n)) = 0$.
+      - **Critère suffisant de convergence** *(démontré par Markov)* :
+        $$\forall \theta \in \Theta,\quad \lim_{n \to +\infty} R_\theta(T_n) = 0 \iff \bigl(b_\theta(T_n) \to 0 \text{ et } \V_\theta(T_n) \to 0\bigr) \implies T_n \xrightarrow{\P_\theta} g(\theta).$$
+      - **Comparaison** : entre deux estimateurs sans biais, le plus **efficace** (précis) est celui de plus petite variance. Plus généralement, on préfère l'estimateur de plus petit risque quadratique.
+    piege: |
+      Un estimateur **sans biais** peut être **non convergent** ! Exemple : $T_n = X_1$ (on n'utilise que la première observation) est sans biais pour $\mu$, mais $\V(T_n) = \sigma^2$ ne tend pas vers $0$, donc $T_n$ ne converge pas vers $\mu$.
+    question:
+      id: q-est-risque
+      type: numerique
+      enonce: |
+        Un estimateur $T_n$ a pour biais $b = 0{,}3$ et pour variance $\V(T_n) = 0{,}16$. Quel est son risque quadratique $R(T_n)$ ?
+      reponse: 0.25
+      tolerance: 0.001
+      explication: |
+        $R(T_n) = \V(T_n) + b^2 = 0{,}16 + 0{,}09 = 0{,}25$.
+
+  - id: maximum-vraisemblance
+    titre: Méthode du maximum de vraisemblance (EMV)
+    intuition: |
+      Face à un échantillon observé $(x_1, \dots, x_n)$, quelle valeur du paramètre $\theta$ rend ces observations les plus **plausibles** ? La fonction de **vraisemblance** $L(x_1, \dots, x_n; \theta)$ mesure la probabilité (ou la densité conjointe) d'observer cet échantillon en fonction de $\theta$. Maximiser $L$ — ou, beaucoup plus simple, son logarithme $\ell(\theta) = \ln L(\theta)$ — donne l'**estimateur du maximum de vraisemblance** (EMV).
+    exemple: |
+      Pour $n$ durées i.i.d. de loi exponentielle $\mathcal{E}(\lambda)$ ($\lambda > 0$), $L(x; \lambda) = \prod_{i=1}^n \lambda e^{-\lambda x_i} = \lambda^n e^{-\lambda \sum x_i}$, donc :
+      $$\ell(\lambda) = n \ln \lambda - \lambda \sum_{i=1}^n x_i \implies \ell'(\lambda) = \frac{n}{\lambda} - \sum_{i=1}^n x_i = 0 \iff \hat{\lambda}_{\text{MV}} = \frac{1}{\bar{x}_n}.$$
+      Comme $\ell''(\lambda) = -\frac{n}{\lambda^2} < 0$, c'est bien le maximum global unique sur $]0, +\infty[$.
+    enonce: |
+      - **Fonction de vraisemblance** : pour un $n$-échantillon i.i.d. de loi discrète $p_\theta(x) = \P_\theta(X_1 = x)$ ou de densité $f_\theta(x)$ :
+        $$L(x_1, \dots, x_n; \theta) = \prod_{i=1}^n p_\theta(x_i) \quad \text{(cas discret)} \qquad \text{ou} \qquad \prod_{i=1}^n f_\theta(x_i) \quad \text{(cas continu)}.$$
+      - **Log-vraisemblance** : comme $\ln$ est strictement croissante, maximiser $L$ sur $\Theta$ équivaut à maximiser $\ell(\theta) = \ln L(x_1, \dots, x_n; \theta) = \sum_{i=1}^n \ln f_\theta(x_i)$.
+      - **EMV classiques** *(démontrés par dérivation de $\ell$)* :
+        - Bernoulli $\mathcal{B}(p)$ : $\hat{p}_{\text{MV}} = \bar{X}_n$.
+        - Poisson $\mathcal{P}(\lambda)$ : $\hat{\lambda}_{\text{MV}} = \bar{X}_n$.
+        - Exponentielle $\mathcal{E}(\lambda)$ : $\hat{\lambda}_{\text{MV}} = \frac{1}{\bar{X}_n}$ (biaisé pour $n$ fini : pour $n \geqslant 2$, $\E(\hat{\lambda}_{\text{MV}}) = \frac{n}{n-1}\lambda$, asymptotiquement sans biais et convergent).
+        - Normale $\mathcal{N}(\mu, \sigma^2)$ : $\hat{\mu}_{\text{MV}} = \bar{X}_n$ et $\hat{\sigma}^2_{\text{MV}} = S_n^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X}_n)^2$ (biaisé, divisé par $n$).
+      - **Propriétés asymptotiques** *(admises, Au-delà)* : sous conditions de régularité, l'EMV est convergent, asymptotiquement sans biais et asymptotiquement normal.
+    piege: |
+      Attention : (1) l'EMV n'est **pas toujours sans biais** (ex. $S_n^2$ pour $\mathcal{N}(\mu, \sigma^2)$ et $1/\bar{X}_n$ pour $\mathcal{E}(\lambda)$) ; (2) on ne peut pas toujours dériver ! Pour $\mathcal{U}([0, \theta])$, $L(x; \theta) = \theta^{-n} \mathbf{1}_{\theta \geqslant \max x_i}$ est décroissante sur $[\max x_i, +\infty[$, donc son maximum est atteint au **bord** : $\hat{\theta}_{\text{MV}} = \max(X_1, \dots, X_n)$.
+    question:
+      id: q-est-emv-exp
+      type: numerique
+      enonce: |
+        On observe $4$ durées avant défaut issues d'une loi $\mathcal{E}(\lambda)$ : $2$, $3$, $5$ et $6$ ans. Quelle est l'estimation du maximum de vraisemblance $\hat{\lambda}_{\text{MV}}$ ?
+      reponse: 0.25
+      tolerance: 0.001
+      explication: |
+        La moyenne empirique vaut $\bar{x} = \frac{2+3+5+6}{4} = 4$, donc $\hat{\lambda}_{\text{MV}} = \frac{1}{\bar{x}} = \frac{1}{4} = 0{,}25\ \text{an}^{-1}$.
+
+  - id: intervalles-confiance
+    titre: Intervalles de confiance exacts et asymptotiques
+    intuition: |
+      Une estimation ponctuelle (ex. $\hat{\mu} = 10\,\%$) ne dit rien de sa **précision**. Un **intervalle de confiance** au niveau $1 - \alpha$ (souvent $95\,\%$) est un intervalle **aléatoire** $[A_n, B_n]$ calculé à partir de l'échantillon tel que, avant tirage, la probabilité qu'il contienne la vraie valeur $\theta$ soit au moins $1 - \alpha$.
+    exemple: |
+      Sur $n = 400$ obligations, on observe $32$ défauts, soit une fréquence $f = 0{,}08$. Au niveau $95\,\%$ ($u = 1{,}96$) :
+      - IC asymptotique fin (TLC + Slutsky) : $0{,}08 \pm 1{,}96\sqrt{\frac{0{,}08 \times 0{,}92}{400}} \approx [0{,}0534,\ 0{,}1066]$.
+      - IC asymptotique conservateur (en majorant $p(1-p) \leqslant \frac{1}{4}$) : $0{,}08 \pm \frac{1{,}96}{2\sqrt{400}} = [0{,}031,\ 0{,}129]$.
+    enonce: |
+      - **Définition** : $[A_n, B_n]$ (où $A_n, B_n$ sont deux fonctions de $(X_1, \dots, X_n)$ indépendantes de $\theta$) est un **intervalle de confiance** au niveau de confiance $1 - \alpha$ (ou risque $\alpha \in ]0, 1[$) pour $g(\theta)$ si :
+        $$\forall \theta \in \Theta,\qquad \P_\theta\!\bigl(g(\theta) \in [A_n, B_n]\bigr) \geqslant 1 - \alpha.$$
+        Il est dit **asymptotique** si $\liminf_{n \to +\infty} \P_\theta(g(\theta) \in [A_n, B_n]) \geqslant 1 - \alpha$.
+      - **Cas 1 — IC exact pour la moyenne gaussienne ($\sigma$ connu)** *(démontré)* : si $X_i \sim \mathcal{N}(\mu, \sigma^2)$ i.i.d. avec $\sigma$ connu, alors $\frac{\bar{X}_n - \mu}{\sigma/\sqrt{n}} \sim \mathcal{N}(0, 1)$, donc au niveau $1 - \alpha$ (avec $\Phi(u) = 1 - \frac{\alpha}{2}$, ex. $u = 1{,}96$ pour $95\,\%$) :
+        $$\mathrm{IC}_{1-\alpha}(\mu) = \left[\bar{X}_n - u\frac{\sigma}{\sqrt{n}},\ \bar{X}_n + u\frac{\sigma}{\sqrt{n}}\right].$$
+      - **Cas 2 — IC asymptotique pour une moyenne ($\sigma$ inconnu)** *(via TLC + Slutsky)* : pour toute loi de variance finie $\sigma^2 > 0$, on remplace $\sigma$ par $S_n^*$ (qui converge en probabilité vers $\sigma$) :
+        $$\mathrm{IC}_{1-\alpha}(\mu) = \left[\bar{X}_n - u\frac{S_n^*}{\sqrt{n}},\ \bar{X}_n + u\frac{S_n^*}{\sqrt{n}}\right].$$
+      - **Cas 3 — IC pour une proportion $p$ ($X_i \sim \mathcal{B}(p)$)** :
+        - *Asymptotique (TLC + Slutsky)* : $\left[F_n - u\sqrt{\frac{F_n(1-F_n)}{n}},\ F_n + u\sqrt{\frac{F_n(1-F_n)}{n}}\right]$ (ou version conservatrice $F_n \pm \frac{u}{2\sqrt{n}}$).
+        - *Exact à distance finie (Bienaymé-Tchebychev)* : $\left[F_n - \frac{1}{2\sqrt{n\alpha}},\ F_n + \frac{1}{2\sqrt{n\alpha}}\right]$ (beaucoup plus large).
+    piege: |
+      Une fois l'échantillon observé et l'intervalle numérique calculé (ex. $[5{,}3\,\%,\ 10{,}7\,\%]$), il est **faux** de dire que « $p$ a $95\,\%$ de chances d'être dans $[5{,}3\,\%,\ 10{,}7\,\%]$ » : $p$ est un nombre fixe (il y est ou il n'y est pas). C'est la **méthode** (l'intervalle aléatoire avant tirage) qui recouvre $p$ dans $95\,\%$ des répétitions indépendantes.
+    question:
+      id: q-est-ic-largeur
+      type: qcm
+      enonce: |
+        Dans un intervalle de confiance $\bar{X}_n \pm u\frac{\sigma}{\sqrt{n}}$, comment évolue sa largeur si l'on augmente le niveau de confiance de $95\,\%$ à $99\,\%$ (à $n$ fixé) ?
+      choix:
+        - "Elle diminue."
+        - "Elle reste identique."
+        - "Elle augmente (car $u_{0{,}995} \\approx 2{,}58 > u_{0{,}975} \\approx 1{,}96$)."
+        - "Elle devient nulle."
+      reponses: [2]
+      explication: |
+        Plus on exige un niveau de confiance élevé ($1 - \alpha$ proche de $1$), plus le quantile $u_{1-\alpha/2}$ est grand, donc plus l'intervalle doit être large pour garantir la couverture.
+
+methodes:
+  - id: m-est-etudier-estimateur
+    si: "On donne un estimateur $T_n$ de $g(\\theta)$ et on demande d'étudier ses qualités."
+    alors: |
+      1. Calcule $\E_\theta(T_n)$ et le biais $b_\theta(T_n) = \E_\theta(T_n) - g(\theta)$ (vérifie s'il est nul ou tend vers $0$).
+      2. Calcule $\V_\theta(T_n)$ puis le risque quadratique $R_\theta(T_n) = \V_\theta(T_n) + b_\theta(T_n)^2$.
+      3. Si $R_\theta(T_n) \to 0$, conclus immédiatement par Markov que $T_n \xrightarrow{\P_\theta} g(\theta)$ (estimateur convergent).
+  - id: m-est-trouver-emv
+    si: "On demande l'estimateur du maximum de vraisemblance (EMV) d'un paramètre $\\theta$."
+    alors: |
+      1. Écris la vraisemblance $L(x_1, \dots, x_n; \theta) = \prod_{i=1}^n f_\theta(x_i)$ (vérifie si le support dépend de $\theta$ !).
+      2. Si le support ne dépend pas de $\theta$, passe à la log-vraisemblance $\ell(\theta) = \ln L(\theta)$, résous $\ell'(\theta) = 0$ et vérifie le signe de $\ell'$ (ou $\ell'' < 0$) pour garantir un maximum global.
+      3. Si le support dépend de $\theta$ (ex. $\mathcal{U}([0, \theta])$), étudie directement la monotonie de $L(\theta)$ sur le domaine admissible ($\theta \geqslant \max x_i$).
+  - id: m-est-choisir-ic
+    si: "On demande un intervalle de confiance de niveau $1 - \\alpha$ pour $\\mu$ ou $p$."
+    alors: |
+      1. Identifie le cadre : loi gaussienne à $\sigma$ connu (IC exact), grand échantillon à $\sigma$ inconnu (TLC + $S_n^*$), ou proportion $p$ (TLC avec $\sqrt{F_n(1-F_n)/n}$, ou majoration $\frac{1}{2\sqrt{n}}$, ou Bienaymé-Tchebychev si « exact sans approximation » est exigé).
+      2. Vérifie que les bornes ne dépendent pas du paramètre inconnu.
+      3. Pour une précision $\varepsilon$ imposée, résous $\text{demi-largeur} \leqslant \varepsilon$ pour trouver la taille minimale $n$.

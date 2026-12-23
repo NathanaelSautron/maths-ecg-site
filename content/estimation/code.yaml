@@ -1,0 +1,106 @@
+code:
+  - id: py-est-ic-rendement
+    langage: python
+    titre: Intervalle de confiance annualisé sur un rendement moyen (effet Mean-Blur)
+    consigne: |
+      Complète `ic_rendement_annuel(rendements, u=1.96, jours=252)` qui calcule l'estimation annualisée `mu_an`, la volatilité annualisée `vol_an` (avec `ddof=1`), et l'intervalle de confiance asymptotique `[lo_an, hi_an]` sur le rendement moyen annualisé.
+    code: |
+      import numpy as np
+
+      def ic_rendement_annuel(rendements, u=1.96, jours=252):
+          # TODO : calculer xbar, s_star (ddof=1), marge = u * s_star / sqrt(n)
+          # puis retourner (jours*xbar, sqrt(jours)*s_star, jours*(xbar-marge), jours*(xbar+marge))
+          pass
+    solution: |
+      import numpy as np
+
+      def ic_rendement_annuel(rendements, u=1.96, jours=252):
+          r = np.asarray(rendements, dtype=float)
+          n = len(r)
+          xbar = float(np.mean(r))
+          s_star = float(np.std(r, ddof=1))
+          marge = u * s_star / np.sqrt(n)
+          return (
+              jours * xbar,
+              float(np.sqrt(jours) * s_star),
+              float(jours * (xbar - marge)),
+              float(jours * (xbar + marge)),
+          )
+    test: |
+      # Construction d'un échantillon de 252 valeurs de moyenne exacte 0.0004 et std(ddof=1) exact 0.012
+      rng = np.random.default_rng(123)
+      z = rng.normal(size=252)
+      z = (z - np.mean(z)) / np.std(z, ddof=1)
+      r = 0.0004 + 0.012 * z
+      mu_an, vol_an, lo_an, hi_an = ic_rendement_annuel(r)
+      assert abs(mu_an - 0.1008) < 1e-9
+      assert abs(vol_an - np.sqrt(252) * 0.012) < 1e-9
+      assert abs(lo_an - (-0.2725965745)) < 1e-4
+      assert abs(hi_an - 0.4741965745) < 1e-4
+      print(f"OK : mu_an={mu_an*100:.2f}%, vol_an={vol_an*100:.2f}%, IC95=[{lo_an*100:.2f}%, {hi_an*100:.2f}%]")
+
+  - id: py-est-uniforme-risque
+    langage: python
+    titre: Comparer empiriquement le risque quadratique de 2·X̄ₙ et ((n+1)/n)·Mₙ sur U([0, θ])
+    consigne: |
+      On simule $M = 5\,000$ échantillons de taille $n = 20$ issus de $\mathcal{U}([0, \theta])$ avec $\theta = 10$.
+      Complète `risques_uniforme(echantillons, theta)` qui renvoie `(eqm_T1, eqm_T2)` où $T_1 = 2\bar{X}_n$ et $T_2 = \frac{n+1}{n}\max(X_1, \dots, X_n)$, et vérifie le ratio théorique $\frac{n+2}{3} = \frac{22}{3} \approx 7{,}33$.
+    code: |
+      import numpy as np
+
+      def risques_uniforme(echantillons, theta):
+          # TODO : calculer T1 et T2 sur axis=1, puis les EQM moyennes np.mean((T - theta)**2)
+          pass
+    solution: |
+      import numpy as np
+
+      def risques_uniforme(echantillons, theta):
+          n = echantillons.shape[1]
+          T1 = 2.0 * np.mean(echantillons, axis=1)
+          T2 = ((n + 1) / n) * np.max(echantillons, axis=1)
+          eqm1 = float(np.mean((T1 - theta) ** 2))
+          eqm2 = float(np.mean((T2 - theta) ** 2))
+          return eqm1, eqm2
+    test: |
+      rng = np.random.default_rng(7)
+      X = rng.uniform(0.0, 10.0, size=(5000, 20))
+      r1, r2 = risques_uniforme(X, 10.0)
+      th1 = 100.0 / (3 * 20)
+      th2 = 100.0 / (20 * 22)
+      assert abs(r1 - th1) / th1 < 0.08
+      assert abs(r2 - th2) / th2 < 0.08
+      assert r1 / r2 > 6.0
+      print(f"OK : EQM(T1)={r1:.3f} (th {th1:.3f}), EQM(T2)={r2:.3f} (th {th2:.3f}), ratio={r1/r2:.2f}")
+
+  - id: py-est-emv-exp
+    langage: python
+    titre: Estimateur du maximum de vraisemblance pour une intensité de défaut E(λ)
+    consigne: |
+      Écris `emv_exponentielle(durees)` qui retourne $\hat{\lambda}_{\text{MV}} = 1 / \bar{x}_n$, ainsi que `log_vraisemblance_exp(durees, lam)` qui évalue $\ell(\lambda) = n\ln\lambda - \lambda\sum x_i$.
+    code: |
+      import numpy as np
+
+      def emv_exponentielle(durees):
+          # TODO
+          pass
+
+      def log_vraisemblance_exp(durees, lam):
+          # TODO
+          pass
+    solution: |
+      import numpy as np
+
+      def emv_exponentielle(durees):
+          return float(1.0 / np.mean(durees))
+
+      def log_vraisemblance_exp(durees, lam):
+          x = np.asarray(durees, dtype=float)
+          return float(len(x) * np.log(lam) - lam * np.sum(x))
+    test: |
+      durees = [2.0, 3.0, 5.0, 6.0]
+      lam_hat = emv_exponentielle(durees)
+      assert abs(lam_hat - 0.25) < 1e-12
+      ll_opt = log_vraisemblance_exp(durees, lam_hat)
+      assert ll_opt > log_vraisemblance_exp(durees, 0.20)
+      assert ll_opt > log_vraisemblance_exp(durees, 0.30)
+      print(f"OK : lambda_MV = {lam_hat:.4f}, log-vraisemblance max = {ll_opt:.4f}")

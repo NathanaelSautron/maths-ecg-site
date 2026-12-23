@@ -1,0 +1,25 @@
+resume: "Un estimateur se juge par son biais, sa variance et son risque quadratique (Variance + Biais²). Le maximum de vraisemblance construit des estimateurs systématiques, et les intervalles de confiance quantifient leur incertitude."
+sections:
+  - titre: Biais, convergence et variance corrigée
+    statut: demontre
+    contenu: |
+      - **Biais** : $b_\theta(T_n) = \E_\theta(T_n) - g(\theta)$. Sans biais si $b_\theta(T_n) = 0$ pour tout $\theta$.
+      - **Variance empirique corrigée** : $S_n^{*2} = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X}_n)^2$ est sans biais pour $\sigma^2$ (alors que $S_n^2$ a un biais $-\frac{\sigma^2}{n}$).
+      - **Convergence** : $T_n \xrightarrow{\P_\theta} g(\theta)$ pour tout $\theta \in \Theta$.
+  - titre: Risque quadratique (Au-delà Annexe 2)
+    statut: demontre
+    contenu: |
+      - **Décomposition biais-variance** : $R_\theta(T_n) = \E_\theta((T_n - g(\theta))^2) = \V_\theta(T_n) + b_\theta(T_n)^2$.
+      - $R_\theta(T_n) \to 0 \implies T_n \xrightarrow{\P_\theta} g(\theta)$ (par Markov).
+      - Un estimateur légèrement biaisé peut dominer un estimateur sans biais s'il réduit fortement la variance.
+  - titre: Maximum de vraisemblance (EMV)
+    statut: demontre
+    contenu: |
+      - Maximiser $\ell(\theta) = \sum_{i=1}^n \ln f_\theta(x_i)$ (ou $L(\theta)$ directement si le support dépend de $\theta$).
+      - EMV usuels : $\bar{X}_n$ pour $\mathcal{B}(p)$, $\mathcal{P}(\lambda)$, $\mu$ de $\mathcal{N}(\mu, \sigma^2)$ ; $1/\bar{X}_n$ pour $\mathcal{E}(\lambda)$ ; $S_n^2$ pour $\sigma^2$ de $\mathcal{N}(\mu, \sigma^2)$ ; $\max X_i$ pour $\mathcal{U}([0, \theta])$.
+  - titre: Intervalles de confiance et finance
+    statut: simplifie
+    contenu: |
+      - **Moyenne** : $\bar{X}_n \pm u_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}$ (exact si $\mathcal{N}(\mu, \sigma^2)$ à $\sigma$ connu ; asymptotique avec $S_n^*$ sinon).
+      - **Proportion** : $F_n \pm u\sqrt{\frac{F_n(1-F_n)}{n}}$ (TLC), $F_n \pm \frac{u}{2\sqrt{n}}$ (conservateur), ou $F_n \pm \frac{1}{2\sqrt{n\alpha}}$ (exact BT).
+      - **Finance** : sur $1$ an ($n = 252$), l'IC sur la volatilité est étroit mais l'IC sur $\mu_{\text{an}}$ est immense (*Mean-Blur*).

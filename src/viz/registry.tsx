@@ -23,6 +23,7 @@ import { CovarianceCorrelation } from './CovarianceCorrelation';
 import { ConvolutionSomme } from './ConvolutionSomme';
 import { ChaineMarkov } from './ChaineMarkov';
 import { TlcConvergence } from './TlcConvergence';
+import { IntervalleConfiance } from './IntervalleConfiance';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -49,6 +50,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'convolution-somme': ConvolutionSomme,
   'chaine-markov': ChaineMarkov,
   'tlc-convergence': TlcConvergence,
+  'intervalle-confiance': IntervalleConfiance,
 };
 
 export function Viz({ id }: { id: string }) {

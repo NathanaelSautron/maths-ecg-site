@@ -1,0 +1,119 @@
+exercices:
+  - id: ex-est-variance-corrigee
+    palier: 1
+    minutes: 10
+    titre: Biais de la variance empirique et calcul sur un petit échantillon
+    enonce: |
+      On observe $n = 5$ rendements mensuels (en $\%$) : $-2$, $0$, $1$, $2$, $4$.
+      1. Calculer la moyenne empirique $\bar{x}$, la variance empirique $s^2 = \frac{1}{n}\sum_{i=1}^n (x_i - \bar{x})^2$ et la variance empirique corrigée $s^{*2} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2$.
+      2. Pour un $n$-échantillon i.i.d. de variance $\sigma^2$, rappeler la valeur de $\E(S_n^2)$ et en déduire le biais de $S_n^2$ puis pourquoi $S_n^{*2}$ est sans biais.
+    indices:
+      - "Calcule d'abord $\\bar{x} = (-2 + 0 + 1 + 2 + 4)/5 = 1$, puis les écarts au carré $(x_i - 1)^2$."
+      - "La somme des écarts au carré vaut $9 + 1 + 0 + 1 + 9 = 20$."
+      - "Divise $20$ par $5$ pour $s^2$ et par $4$ pour $s^{*2}$."
+    correction: |
+      1. On a $\bar{x} = \frac{-2 + 0 + 1 + 2 + 4}{5} = 1$. Les écarts à la moyenne sont $(-3, -1, 0, 1, 3)$, donc :
+         $$\sum_{i=1}^5 (x_i - \bar{x})^2 = 9 + 1 + 0 + 1 + 9 = 20.$$
+         D'où $s^2 = \frac{20}{5} = \mathbf{4}$ et $s^{*2} = \frac{20}{4} = \mathbf{5}$.
+      2. En écrivant $\sum_{i=1}^n (X_i - \bar{X}_n)^2 = \sum_{i=1}^n (X_i - \mu)^2 - n(\bar{X}_n - \mu)^2$, on obtient $\E(S_n^2) = \frac{n-1}{n}\sigma^2$, soit un biais négatif $b(S_n^2) = -\frac{\sigma^2}{n}$. En multipliant par $\frac{n}{n-1}$, on obtient $S_n^{*2} = \frac{n}{n-1}S_n^2$, qui vérifie $\E(S_n^{*2}) = \sigma^2$ (sans biais).
+    bareme:
+      - critere: Calcul exact de $\bar{x}$, $s^2 = 4$ et $s^{*2} = 5$
+        points: 5
+      - critere: Expression de $\E(S_n^2)$, biais et justification de $S_n^{*2}$
+        points: 5
+
+  - id: ex-est-emv-poisson
+    palier: 2
+    minutes: 15
+    titre: Estimateur du maximum de vraisemblance pour la loi de Poisson
+    enonce: |
+      Soit $(X_1, \dots, X_n)$ un $n$-échantillon i.i.d. de loi de Poisson $\mathcal{P}(\lambda)$ avec $\lambda > 0$ inconnu (par exemple le nombre quotidien de défauts ou d'ordres exécutés).
+      1. Écrire la fonction de vraisemblance $L(x_1, \dots, x_n; \lambda)$ et la log-vraisemblance $\ell(\lambda)$ pour des observations $x_1, \dots, x_n \in \N$ non toutes nulles.
+      2. En déduire l'estimateur du maximum de vraisemblance $\hat{\lambda}_{\text{MV}}$ (en justifiant qu'il s'agit bien d'un maximum global).
+      3. Étudier le biais, le risque quadratique et la convergence de $\hat{\lambda}_{\text{MV}}$.
+    indices:
+      - "$L(x; \\lambda) = \\prod_{i=1}^n e^{-\\lambda}\\frac{\\lambda^{x_i}}{x_i!} = e^{-n\\lambda}\\lambda^{\\sum x_i} / \\prod (x_i!)$."
+      - "Dans $\\ell(\\lambda) = -n\\lambda + \\left(\\sum x_i\\right)\\ln\\lambda - \\sum \\ln(x_i!)$, le dernier terme est constant par rapport à $\\lambda$."
+      - "Vérifie $\\ell''(\\lambda) = -\\frac{\\sum x_i}{\\lambda^2} < 0$ sur $]0, +\\infty[$."
+    correction: |
+      1. Par indépendance :
+         $$L(x_1, \dots, x_n; \lambda) = \prod_{i=1}^n e^{-\lambda}\frac{\lambda^{x_i}}{x_i!} = \frac{e^{-n\lambda}\,\lambda^{\sum_{i=1}^n x_i}}{\prod_{i=1}^n x_i!},$$
+         $$\ell(\lambda) = -n\lambda + \left(\sum_{i=1}^n x_i\right)\ln \lambda - \sum_{i=1}^n \ln(x_i!).$$
+      2. Pour $\lambda > 0$, $\ell'(\lambda) = -n + \frac{\sum_{i=1}^n x_i}{\lambda}$ s'annule uniquement en $\hat{\lambda} = \frac{1}{n}\sum_{i=1}^n x_i = \bar{x}_n > 0$. Comme $\ell''(\lambda) = -\frac{\sum x_i}{\lambda^2} < 0$ sur $]0, +\infty[$, $\ell$ est strictement concave et atteint son maximum global unique en $\hat{\lambda}_{\text{MV}} = \bar{X}_n$.
+      3. Pour $X_i \sim \mathcal{P}(\lambda)$, $\E_\lambda(X_i) = \lambda$ et $\V_\lambda(X_i) = \lambda$, donc :
+         - $\E_\lambda(\bar{X}_n) = \lambda$ (biais nul : **sans biais**),
+         - $R_\lambda(\bar{X}_n) = \V_\lambda(\bar{X}_n) + 0 = \frac{\lambda}{n} \xrightarrow[n\to+\infty]{} 0$, donc $\bar{X}_n$ est **convergent**.
+    bareme:
+      - critere: Expression correcte de $L(\lambda)$ et $\ell(\lambda)$
+        points: 3
+      - critere: Annulation de $\ell'(\lambda)$ et justification du maximum global
+        points: 4
+      - critere: Biais nul, risque quadratique $\lambda/n$ et convergence
+        points: 3
+
+  - id: ex-est-ic-proportion
+    palier: 3
+    minutes: 15
+    titre: Comparaison de trois intervalles de confiance pour un taux de défaut
+    enonce: |
+      Sur un portefeuille de $n = 400$ prêts indépendants, on observe $32$ défauts, soit une fréquence empirique $f = 0{,}08$. On souhaite construire un intervalle de confiance de niveau $95\,\%$ ($\alpha = 0{,}05$, $u_{0{,}975} = 1{,}96$) pour la probabilité de défaut $p$.
+      1. Calculer l'intervalle de confiance asymptotique fin (via TLC + Slutsky) : $f \pm 1{,}96\sqrt{\frac{f(1-f)}{n}}$.
+      2. Calculer l'intervalle de confiance asymptotique conservateur (en majorant $p(1-p) \leqslant \frac{1}{4}$) : $f \pm \frac{1{,}96}{2\sqrt{n}}$.
+      3. Calculer l'intervalle de confiance exact à distance finie obtenu par Bienaymé-Tchebychev : $f \pm \frac{1}{2\sqrt{n\alpha}}$. Commenter les largeurs respectives.
+    indices:
+      - "Pour la question 1, $f(1-f) = 0{,}08 \\times 0{,}92 = 0{,}0736$, divisé par $400$ donne $0{,}000184$, dont la racine vaut $\\approx 0{,}01356$."
+      - "Pour la question 2, $2\\sqrt{400} = 40$, donc la demi-largeur est $1{,}96/40 = 0{,}049$."
+      - "Pour la question 3, $n\\alpha = 400 \\times 0{,}05 = 20$, donc $2\\sqrt{20} \\approx 8{,}944$."
+    correction: |
+      1. **IC asymptotique fin** : $\sqrt{\frac{0{,}08 \times 0{,}92}{400}} \approx 0{,}01356$, d'où une demi-largeur de $1{,}96 \times 0{,}01356 \approx 0{,}0266$, et :
+         $$\mathrm{IC}_{\text{TLC}} \approx [0{,}0534,\ 0{,}1066] \quad (\text{largeur } 0{,}0532).$$
+      2. **IC asymptotique conservateur** : $\frac{1{,}96}{2\sqrt{400}} = \frac{1{,}96}{40} = 0{,}049$, d'où :
+         $$\mathrm{IC}_{\text{cons}} = [0{,}031,\ 0{,}129] \quad (\text{largeur } 0{,}098).$$
+      3. **IC exact par Bienaymé-Tchebychev** : $\frac{1}{2\sqrt{400 \times 0{,}05}} = \frac{1}{2\sqrt{20}} \approx 0{,}1118$, d'où (en tronquant à $[0, 1]$) :
+         $$\mathrm{IC}_{\text{BT}} \approx [0,\ 0{,}1918].$$
+      **Commentaire** : l'IC fin par TLC est presque $2$ fois plus étroit que la majoration $p(1-p) \leqslant 1/4$ (car $p$ est loin de $0{,}5$) et sa demi-largeur est plus de $4$ fois plus petite que celle de Bienaymé-Tchebychev ($0{,}0266$ vs $0{,}1118$, qui garantit la couverture pour tout $n$, même petit).
+    bareme:
+      - critere: Calcul exact de l'IC asymptotique fin
+        points: 4
+      - critere: Calcul de l'IC conservateur
+        points: 3
+      - critere: Calcul de l'IC Bienaymé-Tchebychev et comparaison
+        points: 3
+
+  - id: ex-est-uniforme-concours
+    palier: 4
+    minutes: 25
+    titre: Comparaison d'estimateurs pour la loi uniforme U([0, θ]) (concours)
+    enonce: |
+      Soit $(X_1, \dots, X_n)$ un $n$-échantillon i.i.d. de loi uniforme $\mathcal{U}([0, \theta])$ avec $\theta > 0$ inconnu. On considère trois estimateurs de $\theta$ :
+      $$T_1 = 2\bar{X}_n, \qquad M_n = \max(X_1, \dots, X_n), \qquad T_2 = \frac{n+1}{n} M_n.$$
+      On rappelle que $M_n$ admet pour densité $f_{M_n}(t) = \frac{n}{\theta^n} t^{n-1} \mathbf{1}_{[0, \theta]}(t)$.
+      1. Vérifier que $T_1$ est sans biais et calculer son risque quadratique $R_\theta(T_1)$.
+      2. Calculer $\E_\theta(M_n)$ et $\V_\theta(M_n)$. En déduire que $T_2$ est sans biais et calculer $R_\theta(T_2)$.
+      3. Calculer le risque quadratique $R_\theta(M_n)$ de l'estimateur biaisé $M_n$ et le comparer à $R_\theta(T_2)$ pour $n \geqslant 2$.
+      4. Comparer $R_\theta(T_1)$ et $R_\theta(T_2)$ quand $n \to +\infty$. Quel estimateur choisir ?
+    indices:
+      - "Pour $X_1 \\sim \\mathcal{U}([0, \\theta])$, $\\E(X_1) = \\theta/2$ et $\\V(X_1) = \\theta^2/12$."
+      - "Pour $M_n$, $\\E(M_n^k) = \\int_0^\\theta \\frac{n}{\\theta^n} t^{n+k-1}\\,dt = \\frac{n}{n+k}\\theta^k$."
+      - "Pour la question 3, $R_\\theta(M_n) = \\V_\\theta(M_n) + b_\\theta(M_n)^2 = \\frac{n\\theta^2}{(n+1)^2(n+2)} + \\frac{\\theta^2}{(n+1)^2}$."
+    correction: |
+      1. $\E_\theta(T_1) = 2\,\E_\theta(\bar{X}_n) = 2 \cdot \frac{\theta}{2} = \theta$ (sans biais), et :
+         $$R_\theta(T_1) = \V_\theta(2\bar{X}_n) = 4 \cdot \frac{\theta^2 / 12}{n} = \frac{\theta^2}{3n}.$$
+      2. Avec $f_{M_n}(t) = \frac{n}{\theta^n} t^{n-1}\mathbf{1}_{[0, \theta]}(t)$ :
+         $$\E_\theta(M_n) = \frac{n}{n+1}\theta, \qquad \E_\theta(M_n^2) = \frac{n}{n+2}\theta^2,$$
+         $$\V_\theta(M_n) = \left(\frac{n}{n+2} - \frac{n^2}{(n+1)^2}\right)\theta^2 = \frac{n}{(n+1)^2(n+2)}\theta^2.$$
+         On en déduit $\E_\theta(T_2) = \frac{n+1}{n} \cdot \frac{n}{n+1}\theta = \theta$ ($T_2$ est sans biais) et :
+         $$R_\theta(T_2) = \V_\theta(T_2) = \left(\frac{n+1}{n}\right)^2 \V_\theta(M_n) = \frac{\theta^2}{n(n+2)}.$$
+      3. Le biais de $M_n$ vaut $b_\theta(M_n) = -\frac{\theta}{n+1}$, donc :
+         $$R_\theta(M_n) = \frac{n\theta^2}{(n+1)^2(n+2)} + \frac{\theta^2}{(n+1)^2} = \frac{(n + n + 2)\theta^2}{(n+1)^2(n+2)} = \frac{2\theta^2}{(n+1)(n+2)}.$$
+         On calcule $R_\theta(T_2) - R_\theta(M_n) = \frac{\theta^2(1 - n)}{n(n+1)(n+2)} < 0$ pour tout $n \geqslant 2$ : ici l'estimateur sans biais $T_2$ domine strictement l'EMV biaisé $M_n$ !
+      4. Le rapport des risques vaut $\frac{R_\theta(T_1)}{R_\theta(T_2)} = \frac{n+2}{3} \xrightarrow[n\to+\infty]{} +\infty$ : $R_\theta(T_2)$ décroît en $O(1/n^2)$ contre $O(1/n)$ pour $T_1$. On choisit donc **$T_2$**, qui est sans biais et infiniment plus précis que $T_1$ pour $n$ grand.
+    bareme:
+      - critere: Biais nul et risque quadratique de $T_1$
+        points: 2
+      - critere: Espérance, variance de $M_n$ et risque de $T_2$
+        points: 3
+      - critere: Risque quadratique de $M_n$ et comparaison avec $T_2$
+        points: 3
+      - critere: Comparaison asymptotique $O(1/n^2)$ vs $O(1/n)$ et conclusion
+        points: 2

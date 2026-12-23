@@ -1,0 +1,15 @@
+pont:
+  titre: "Estimation en finance de marché : Mean-Blur, shrinkage de covariance et calibration par vraisemblance"
+  sections:
+    - titre: L'effet « Mean-Blur » et l'instabilité de Markowitz
+      horsProgramme: true
+      contenu: |
+        Comme le montre l'exemple d'ouverture, estimer l'espérance de rendement $\mu$ sur un historique d'un an produit un intervalle de confiance de plusieurs dizaines de points de pourcentage. Or l'optimisation de Markowitz inverse la matrice de covariance $\Sigma^{-1}\mu$, ce qui amplifie les erreurs sur $\mu$ et produit des poids extrêmes et instables (*error maximization*). C'est pourquoi les gérants utilisent le modèle de **Black-Litterman** ou l'estimation par *shrinkage* (James-Stein) pour stabiliser $\hat{\mu}$.
+    - titre: Compromis biais-variance et shrinkage de Ledoit-Wolf
+      horsProgramme: true
+      contenu: |
+        Pour un portefeuille de $p = 200$ actions et $n = 252$ jours, la matrice de covariance empirique comporte $\frac{p(p+1)}{2} = 20\,100$ paramètres à estimer : bien qu'elle soit sans biais, sa variance d'estimation est énorme (elle peut même devenir mal conditionnée). L'estimateur de **Ledoit-Wolf** introduit un léger biais en combinant la matrice empirique avec une cible structurée $\hat{\Sigma}_{\text{LW}} = (1 - \delta)\hat{\Sigma} + \delta F$, ce qui réduit fortement le risque quadratique global.
+    - titre: Maximum de vraisemblance pour les modèles GARCH et les taux de défaut
+      horsProgramme: true
+      contenu: |
+        En gestion des risques, les paramètres des modèles de volatilité stochastique ou GARCH (Module 7) et des intensités de défaut (modèles à intensité de crédit) sont calibrés par **maximum de vraisemblance** numérique (maximisation de $\ell(\theta)$ par optimisation quasi-Newton) sur les séries historiques de rendements ou de défauts.
