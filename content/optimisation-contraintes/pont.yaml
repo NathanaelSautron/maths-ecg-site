@@ -1,0 +1,15 @@
+pont:
+  titre: "Lagrange en finance : frontière de Markowitz, contraintes d'inégalités (KKT) et prix du risque"
+  sections:
+    - titre: Frontière efficiente et théorème de séparation à deux fonds
+      horsProgramme: true
+      contenu: |
+        Dans la résolution analytique de Markowitz (exercice 4), tout portefeuille de la frontière efficiente s'écrit $w^*(\mu_0) = \lambda_1(\mu_0)\Sigma^{-1}\mathbf{1} + \lambda_2(\mu_0)\Sigma^{-1}\mu$. C'est une combinaison linéaire de **deux portefeuilles fixes** seulement (après normalisation des vecteurs $\Sigma^{-1}\mathbf{1}$ et $\Sigma^{-1}\mu$ pour que leurs poids somment à $1$) : c'est le célèbre *théorème de séparation à deux fonds* (Black, 1972). Toute la gestion passive et la structure du CAPM (Module 8) découlent directement de cette équation de Lagrange.
+    - titre: Prix dual d'une contrainte de risque ou de levier
+      horsProgramme: true
+      contenu: |
+        Dans un desk de gestion, un gérant maximise l'espérance de rendement sous contrainte de budget, de tracking error ou de neutralité sectorielle ($\beta_{\text{secteur}} = 0$). Les multiplicateurs de Lagrange $\lambda_i^*$ mesurent immédiatement le **coût en rendement (ou en variance)** de chaque contrainte : un multiplicateur élevé signale une contrainte très coûteuse pour la performance du portefeuille.
+    - titre: Contraintes d'inégalités (w_i ≥ 0) et conditions KKT (Module 7)
+      horsProgramme: true
+      contenu: |
+        En pratique, la plupart des fonds classiques interdisent la vente à découvert ($w_i \geqslant 0$ pour tout $i$) ou plafonnent chaque ligne ($w_i \leqslant 10\,\%$). Les multiplicateurs de Lagrange se généralisent alors aux **conditions de Karush-Kuhn-Tucker (KKT)** (Module 7), où chaque multiplicateur associé à une inégalité est de signe imposé et nul si la contrainte n'est pas saturée (*complémentarité*).

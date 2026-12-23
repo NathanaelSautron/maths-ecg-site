@@ -17,5 +17,6 @@ export const VIZ_IDS = [
   'theoreme-spectral',
   'gradient-niveau',
   'hessienne-extrema',
+  'lagrange-contrainte',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

@@ -1,0 +1,151 @@
+entree:
+  - id: e-lag-ferme
+    type: vraifaux
+    enonce: |
+      L'ensemble $C = \{(x, y) \in \R^2 \mid 2x + 3y = 1\}$ est un **ouvert** de $\R^2$.
+    reponse: false
+    explication: |
+      Faux : c'est une droite affine, donc un **fermé** (d'intérieur vide), pas un ouvert. C'est pourquoi on ne peut pas écrire $\nabla f(x_0) = 0$ sur $C$.
+  - id: e-lag-orth
+    type: vraifaux
+    enonce: |
+      Si $f \in \mathcal{C}^1(\R^2)$ admet un minimum local en $x_0$ sous la contrainte $x + y = 1$, alors $\nabla f(x_0)$ est colinéaire à $(1, 1)^\top$.
+    reponse: true
+    explication: |
+      Vrai : $H = \{(h_1, h_2) \mid h_1 + h_2 = 0\}$, donc $H^\perp = \operatorname{Vect}((1, 1)^\top)$ et $\nabla f(x_0) \in H^\perp$.
+  - id: e-lag-simple
+    type: numerique
+    enonce: |
+      Quel est le minimum global de $f(x, y) = x^2 + y^2$ sous la contrainte $x + y = 2$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      Par Lagrange (ou Cauchy-Schwarz), le minimum est atteint en $x = y = 1$ et vaut $1^2 + 1^2 = 2$.
+  - id: e-lag-cn
+    type: vraifaux
+    enonce: |
+      Tout point $x_0 \in C$ vérifiant les équations de Lagrange $\nabla f(x_0) = \lambda \nabla g(x_0)$ est nécessairement un extremum local de $f$ sur $C$.
+    reponse: false
+    explication: |
+      Faux : la condition de Lagrange est seulement **nécessaire** (comme $\nabla f = 0$ en optimisation libre).
+  - id: e-lag-compact
+    type: vraifaux
+    enonce: |
+      Toute fonction continue sur la sphère unité $S = \{x \in \R^n \mid \|x\|_2 = 1\}$ admet un minimum global et un maximum global sur $S$.
+    reponse: true
+    explication: |
+      Vrai : $S$ est fermé, borné et non vide, donc le théorème des bornes atteintes s'applique.
+
+sortie:
+  - id: s-lag-lin-r2
+    etape: contraintes-lineaires
+    type: numerique
+    enonce: |
+      On minimise $f(x, y) = x^2 + 2 y^2$ sous la contrainte $x + y = 6$. Quelle est la valeur minimale de $f$ sur cette droite ?
+    reponse: 24
+    tolerance: 0
+    explication: |
+      $\nabla f = (2x, 4y) = \lambda(1, 1) \implies x = 2y$. Avec $x + y = 6$ : $y^* = 2$, $x^* = 4$. Comme $f$ est convexe, $f(4, 2) = 16 + 8 = 24$ est le minimum global.
+  - id: s-lag-lin-hperp
+    etape: contraintes-lineaires
+    type: qcm
+    enonce: |
+      Si $f \in \mathcal{C}^1(\R^3)$ admet un extremum local en $x_0$ sous les deux contraintes linéaires $g_1(x) = b_1$ et $g_2(x) = b_2$, alors $\nabla f(x_0)$ appartient nécessairement à :
+    choix:
+      - "$\\{0_{\\R^3}\\}$"
+      - "$H = \\ker(g_1) \\cap \\ker(g_2)$"
+      - "$H^\\perp = \\operatorname{Vect}(\\nabla g_1(x_0), \\nabla g_2(x_0))$"
+      - "$\\operatorname{Vect}(x_0)$"
+    reponses: [2]
+    explication: |
+      $\nabla f(x_0)$ doit être orthogonal à toute direction admissible $h \in H$, donc $\nabla f(x_0) \in H^\perp = \operatorname{Vect}(\nabla g_1(x_0), \nabla g_2(x_0))$.
+  - id: s-lag-lin-nb
+    etape: contraintes-lineaires
+    type: numerique
+    enonce: |
+      Quel est le minimum global de $f(x_1, x_2, x_3, x_4) = x_1^2 + x_2^2 + x_3^2 + x_4^2$ sous la contrainte $x_1 + x_2 + x_3 + x_4 = 8$ ?
+    reponse: 16
+    tolerance: 0
+    explication: |
+      $\nabla f = 2x = \lambda \mathbf{1} \implies x_1 = x_2 = x_3 = x_4 = 2$, d'où $\min = 4 \times 2^2 = 16$.
+  - id: s-lag-qualif-cercle
+    etape: lagrangien-general
+    type: vraifaux
+    enonce: |
+      Pour la contrainte $g(x, y) = y^2 - x^3 = 0$, la condition de qualification $\nabla g(x, y) \neq (0, 0)$ est satisfaite au point $(0, 0)$.
+    reponse: false
+    explication: |
+      Faux : $\nabla g(x, y) = (-3x^2, 2y)$ s'annule en $(0, 0)$, qui est un point de rebroussement (non qualifié).
+  - id: s-lag-rayleigh-link
+    etape: lagrangien-general
+    type: qcm
+    enonce: |
+      En appliquant Lagrange à $f(x) = {}^t x A x$ ($A \in \mathcal{S}_n(\R)$) sous la contrainte $g(x) = \|x\|_2^2 = 1$, la condition $\nabla f(x) = \lambda \nabla g(x)$ s'écrit :
+    choix:
+      - "$A x = 0$"
+      - "$A x = \\lambda x$ (les points critiques sont les vecteurs propres unitaires de $A$ !)"
+      - "$A x = \\lambda \\mathbf{1}$"
+      - "${}^t x A x = 1$"
+    reponses: [1]
+    explication: |
+      $\nabla f(x) = 2 A x$ et $\nabla g(x) = 2 x$, donc $2 A x = 2 \lambda x \iff A x = \lambda x$ : le théorème des multiplicateurs de Lagrange retrouve les valeurs et vecteurs propres !
+  - id: s-lag-cercle-max
+    etape: lagrangien-general
+    type: numerique
+    enonce: |
+      Quel est le maximum global de $f(x, y) = 6x + 8y$ sur le cercle $x^2 + y^2 = 1$ ?
+    reponse: 10
+    tolerance: 0
+    explication: |
+      $(6, 8) = 2\lambda(x, y)$ avec $x^2 + y^2 = 1$ donne les candidats $\pm(0{,}6,\ 0{,}8)$ ; par compacité du cercle, $\max = \sqrt{6^2 + 8^2} = 10$.
+  - id: s-lag-enveloppe-val
+    etape: interpretation-duale
+    type: numerique
+    enonce: |
+      Pour $f(x, y) = \frac{1}{2}(x^2 + y^2)$ sous $x + y = c$, on a $V^*(c) = \frac{c^2}{4}$. Que vaut le multiplicateur de Lagrange $\lambda^*(6)$ (avec $\mathcal{L} = f - \lambda(x + y - c)$) ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      Par le théorème de l'enveloppe, $\lambda^*(c) = \frac{\mathrm{d}V^*}{\mathrm{d}c}(c) = \frac{c}{2}$, donc $\lambda^*(6) = 3$ (et effectivement $x^* = y^* = 3 = \lambda^*$).
+  - id: s-lag-cobb-douglas
+    etape: interpretation-duale
+    type: numerique
+    enonce: |
+      On maximise $u(x, y) = 0{,}4 \ln(x) + 0{,}6 \ln(y)$ sur $]0, +\infty[^2$ sous la contrainte budgétaire $2x + 3y = 100$. Que vaut la quantité optimale $x^*$ ?
+    reponse: 20
+    tolerance: 0
+    explication: |
+      $x^* = \frac{\alpha R}{p_1} = \frac{0{,}4 \times 100}{2} = 20$ (et $y^* = \frac{0{,}6 \times 100}{3} = 20$).
+  - id: s-lag-global-conv
+    etape: globalite-contraintes
+    type: vraifaux
+    enonce: |
+      Soit $\Sigma \in \mathcal{S}_n^{++}(\R)$. Tout point critique de $f(w) = \frac{1}{2}\,{}^t w \Sigma w$ sous des contraintes d'égalités linéaires $G w = b$ est nécessairement l'unique minimum global de $f$ sous ces contraintes.
+    reponse: true
+    explication: |
+      Vrai : pour tout $h \in \ker(G) \setminus \{0\}$, $f(w^* + h) - f(w^*) = \frac{1}{2}\,{}^t h \Sigma h > 0$ car $\Sigma$ est définie positive.
+  - id: s-lag-global-x3
+    etape: globalite-contraintes
+    type: vraifaux
+    enonce: |
+      La fonction $f(x, y) = x^3 + y^3$ admet un minimum global en $(0, 0)$ sous la contrainte $x - y = 0$.
+    reponse: false
+    explication: |
+      Faux : sur la droite $x = y$, $f(x, x) = 2x^3$ n'a ni minimum ni maximum (même si $(0, 0)$ est l'unique point critique de Lagrange !).
+  - id: s-lag-mv-var
+    etape: globalite-contraintes
+    type: numerique
+    enonce: |
+      Deux actifs décorrélés ont pour variances $\sigma_1^2 = 2$ et $\sigma_2^2 = 2$ ($\Sigma = 2 I_2$). Quelle est la variance minimale $\sigma_{\min}^2$ d'un portefeuille vérifiant $w_1 + w_2 = 1$ ?
+    reponse: 1
+    tolerance: 0
+    explication: |
+      $w_{\text{MV}} = (0{,}5,\ 0{,}5)^\top$, donc $\sigma_{\min}^2 = 2(0{,}25 + 0{,}25) = 1$ (la diversification par deux actifs décorrélés identiques divise la variance par $2$).
+  - id: s-lag-markowitz-d
+    etape: globalite-contraintes
+    type: vraifaux
+    enonce: |
+      Dans le problème de Markowitz ($\Sigma \in \mathcal{S}_n^{++}(\R)$, $(\mathbf{1}, \mu)$ libre), le déterminant $D = A C_0 - B^2$ (avec $A = {}^t\mathbf{1}\Sigma^{-1}\mathbf{1}$, $B = {}^t\mathbf{1}\Sigma^{-1}\mu$, $C_0 = {}^t\mu\Sigma^{-1}\mu$) est toujours strictement positif.
+    reponse: true
+    explication: |
+      Vrai : par l'inégalité de Cauchy-Schwarz stricte appliquée au produit scalaire $\langle u, v \rangle_{\Sigma^{-1}} = {}^t u \Sigma^{-1} v$ et à la famille libre $(\mathbf{1}, \mu)$.

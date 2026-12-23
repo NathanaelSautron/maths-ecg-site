@@ -17,6 +17,7 @@ import { ProjectionOrthogonale } from './ProjectionOrthogonale';
 import { TheoremeSpectral } from './TheoremeSpectral';
 import { GradientNiveau } from './GradientNiveau';
 import { HessienneExtrema } from './HessienneExtrema';
+import { LagrangeContrainte } from './LagrangeContrainte';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -37,6 +38,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'theoreme-spectral': TheoremeSpectral,
   'gradient-niveau': GradientNiveau,
   'hessienne-extrema': HessienneExtrema,
+  'lagrange-contrainte': LagrangeContrainte,
 };
 
 export function Viz({ id }: { id: string }) {

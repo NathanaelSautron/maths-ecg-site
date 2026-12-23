@@ -1,0 +1,24 @@
+resume: |
+  Extrema sous contraintes d'égalités linéaires ($\nabla f(x_0) \in H^\perp$), lagrangien et multiplicateurs de Lagrange (Au-delà), interprétation duale ($\partial_{b_i} V^* = \lambda_i^*$), justification globale et Markowitz analytique.
+sections:
+  - titre: Extrema sous contraintes d'égalités linéaires (programme approfondies)
+    statut: demontre
+    contenu: |
+      - Pour $C = \{x \in \Omega \mid g_1(x) = b_1, \dots, g_p(x) = b_p\}$ ($g_i$ linéaires) et $H = \{h \in \R^n \mid \forall i,\ g_i(h) = 0\}$ : si $f \in \mathcal{C}^1(\Omega)$ admet un extremum local en $x_0 \in C$ sous la contrainte $C$, alors **$\nabla f(x_0) \in H^\perp = \operatorname{Vect}(\nabla g_1, \dots, \nabla g_p)$**.
+      - Il existe donc des multiplicateurs $\lambda_1, \dots, \lambda_p \in \R$ tels que $\nabla f(x_0) = \sum_{i=1}^p \lambda_i \nabla g_i(x_0)$ (joint aux $p$ contraintes $g_i(x_0) = b_i$).
+  - titre: Lagrangien et contraintes C^1 générales (Au-delà)
+    statut: admis
+    contenu: |
+      - **Lagrangien** : $\mathcal{L}(x, \lambda) = f(x) - \sum_{i=1}^p \lambda_i(g_i(x) - b_i)$.
+      - Sous la **condition de qualification** $\big(\nabla g_1(x_0), \dots, \nabla g_p(x_0)\big)$ libre, tout extremum local $x_0 \in C$ vérifie $\nabla_x \mathcal{L}(x_0, \lambda) = 0$ et $\partial_{\lambda_i}\mathcal{L}(x_0, \lambda) = 0$ pour un unique $\lambda \in \R^p$.
+      - Géométriquement (pour $p = 1$) : $\nabla f(x_0) \parallel \nabla g(x_0)$, la ligne de niveau de $f$ est tangente à la contrainte.
+  - titre: Interprétation duale et caractère global
+    statut: demontre
+    contenu: |
+      - **Théorème de l'enveloppe** *(Au-delà, sous régularité $\mathcal{C}^1$ de $x^*(b)$)* : $\frac{\partial V^*}{\partial b_i}(b) = \lambda_i^*(b)$ (sensibilité marginale / prix dual de la contrainte).
+      - Lagrange n'est qu'une **condition nécessaire**. Pour prouver le caractère **global**, utiliser : (1) la substitution, (2) la **convexité** sur contraintes linéaires (ou le développement direct $f(x_0 + h) - f(x_0)$ pour $h \in H$), ou (3) la **compacité** (fermé borné $C$ + bornes atteintes + comparaison des candidats).
+  - titre: Application finance (Markowitz analytique)
+    statut: demontre
+    contenu: |
+      - **Variance minimale** ($\min \frac{1}{2}\,{}^t w \Sigma w$ sous ${}^t \mathbf{1} w = 1$, $\Sigma \in \mathcal{S}_n^{++}(\R)$) : unique minimum global $w_{\text{MV}} = \frac{\Sigma^{-1}\mathbf{1}}{{^t \mathbf{1}}\Sigma^{-1}\mathbf{1}}$, variance $\frac{1}{{^t \mathbf{1}}\Sigma^{-1}\mathbf{1}}$.
+      - **Avec rendement cible** (${}^t \mu w = \mu_0$, $(\mathbf{1}, \mu)$ libre) : $w^* = \lambda_1 \Sigma^{-1}\mathbf{1} + \lambda_2 \Sigma^{-1}\mu$ avec $\begin{pmatrix} A & B \\ B & C_0 \end{pmatrix} \begin{pmatrix} \lambda_1 \\ \lambda_2 \end{pmatrix} = \begin{pmatrix} 1 \\ \mu_0 \end{pmatrix}$ et $D = A C_0 - B^2 > 0$ par Cauchy-Schwarz strict.

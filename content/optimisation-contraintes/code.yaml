@@ -1,0 +1,142 @@
+code:
+  - id: py-lag-kkt-lin
+    langage: python
+    titre: Résolution d'un problème quadratique sous contrainte linéaire (système KKT)
+    consigne: |
+      Complète `resoudre_quad_contrainte(H, G, b)` qui résout $\min \frac{1}{2} x^\top H x$ sous $G x = b$ en assemblant et résolvant le système bloc $\begin{pmatrix} H & G^\top \\ G & 0 \end{pmatrix} \begin{pmatrix} x^* \\ -\lambda^* \end{pmatrix} = \begin{pmatrix} 0 \\ b \end{pmatrix}$, puis applique-le à $f(x, y, z) = x^2 + y^2 + 2z^2$ ($H = \operatorname{diag}(2, 2, 4)$) sous $2x - y + z = 11$.
+    code: |
+      import numpy as np
+
+      def resoudre_quad_contrainte(H, G, b):
+          n = H.shape[0]
+          p = G.shape[0]
+          # À COMPLÉTER : construire la matrice bloc KKT (n+p, n+p) et le second membre, résoudre, renvoyer (x_star, lam_star)
+          pass
+
+      H = np.diag([2.0, 2.0, 4.0])
+      G = np.array([[2.0, -1.0, 1.0]])
+      b = np.array([11.0])
+      x_star, lam_star = resoudre_quad_contrainte(H, G, b)
+      print("x* =", np.round(x_star, 4), "lambda* =", np.round(lam_star, 4))
+    solution: |
+      import numpy as np
+
+      def resoudre_quad_contrainte(H, G, b):
+          n = H.shape[0]
+          p = G.shape[0]
+          K = np.block([
+              [H, G.T],
+              [G, np.zeros((p, p))],
+          ])
+          rhs = np.concatenate([np.zeros(n), b])
+          sol = np.linalg.solve(K, rhs)
+          x_star = sol[:n]
+          lam_star = -sol[n:]
+          return x_star, lam_star
+
+      H = np.diag([2.0, 2.0, 4.0])
+      G = np.array([[2.0, -1.0, 1.0]])
+      b = np.array([11.0])
+      x_star, lam_star = resoudre_quad_contrainte(H, G, b)
+      print("x* =", np.round(x_star, 4), "lambda* =", np.round(lam_star, 4))
+    test: |
+      assert np.allclose(x_star, np.array([4.0, -2.0, 1.0]), atol=1e-12)
+      assert np.allclose(lam_star, np.array([4.0]), atol=1e-12)
+      assert np.allclose(G @ x_star, b, atol=1e-12)
+
+  - id: py-lag-mv
+    langage: python
+    titre: Portefeuille de variance minimale et vérification numérique du prix dual
+    consigne: |
+      Complète `portefeuille_mv(Sigma, c=1.0)` qui calcule l'unique minimiseur $w^*$ de $\frac{1}{2} w^\top \Sigma w$ sous $\mathbf{1}^\top w = c$, ainsi que $\lambda^*$ et $f(w^*)$, puis vérifie numériquement que $\frac{f^*(1 + \varepsilon) - f^*(1 - \varepsilon)}{2\varepsilon} \approx \lambda^*(1)$.
+    code: |
+      import numpy as np
+
+      def portefeuille_mv(Sigma, c=1.0):
+          # À COMPLÉTER : utiliser np.linalg.solve(Sigma, ones) pour calculer w_star, lam_star et f_star
+          pass
+
+      Sigma = np.array([[4.0, 1.0], [1.0, 2.0]])
+      w_star, lam_star, f_star = portefeuille_mv(Sigma, c=1.0)
+      eps = 1e-6
+      _, _, f_plus = portefeuille_mv(Sigma, c=1.0 + eps)
+      _, _, f_minus = portefeuille_mv(Sigma, c=1.0 - eps)
+      df_dc = (f_plus - f_minus) / (2 * eps)
+      print("w* =", np.round(w_star, 4), "lambda* =", round(lam_star, 4), "df*/dc =", round(df_dc, 4))
+    solution: |
+      import numpy as np
+
+      def portefeuille_mv(Sigma, c=1.0):
+          ones = np.ones(Sigma.shape[0])
+          inv_ones = np.linalg.solve(Sigma, ones)
+          A = float(ones @ inv_ones)
+          lam_star = c / A
+          w_star = lam_star * inv_ones
+          f_star = 0.5 * float(w_star @ Sigma @ w_star)
+          return w_star, lam_star, f_star
+
+      Sigma = np.array([[4.0, 1.0], [1.0, 2.0]])
+      w_star, lam_star, f_star = portefeuille_mv(Sigma, c=1.0)
+      eps = 1e-6
+      _, _, f_plus = portefeuille_mv(Sigma, c=1.0 + eps)
+      _, _, f_minus = portefeuille_mv(Sigma, c=1.0 - eps)
+      df_dc = (f_plus - f_minus) / (2 * eps)
+      print("w* =", np.round(w_star, 4), "lambda* =", round(lam_star, 4), "df*/dc =", round(df_dc, 4))
+    test: |
+      assert np.allclose(w_star, np.array([0.25, 0.75]), atol=1e-12)
+      assert abs(lam_star - 1.75) < 1e-12
+      assert abs(f_star - 0.875) < 1e-12
+      assert abs(df_dc - lam_star) < 1e-8, "df*/dc doit égaler le multiplicateur lambda*"
+
+  - id: py-lag-markowitz
+    langage: python
+    titre: Frontière efficiente de Markowitz à 3 actifs (2 contraintes linéaires)
+    consigne: |
+      Complète `markowitz_cible(Sigma, mu, mu0)` qui calcule le portefeuille de variance minimale $w^*$ satisfaisant $\mathbf{1}^\top w = 1$ et $\mu^\top w = \mu_0$ via les scalaires $A, B, C_0$ (ou le système bloc), et vérifie les deux contraintes ainsi que la variance minimale.
+    code: |
+      import numpy as np
+
+      def markowitz_cible(Sigma, mu, mu0):
+          # À COMPLÉTER : calculer A, B, C0, D = A*C0 - B**2, lam1, lam2, puis w_star et variance var_min
+          pass
+
+      Sigma = np.array([
+          [4.0, 1.0, 0.0],
+          [1.0, 2.0, 0.5],
+          [0.0, 0.5, 1.0],
+      ])
+      mu = np.array([10.0, 6.0, 3.0])
+      w_star, var_min = markowitz_cible(Sigma, mu, mu0=7.0)
+      print("w* =", np.round(w_star, 4), "var_min =", round(var_min, 4))
+    solution: |
+      import numpy as np
+
+      def markowitz_cible(Sigma, mu, mu0):
+          ones = np.ones(len(mu))
+          u = np.linalg.solve(Sigma, ones)
+          v = np.linalg.solve(Sigma, mu)
+          A = float(ones @ u)
+          B = float(ones @ v)
+          C0 = float(mu @ v)
+          D = A * C0 - B**2
+          lam1 = (C0 - B * mu0) / D
+          lam2 = (A * mu0 - B) / D
+          w_star = lam1 * u + lam2 * v
+          var_min = float(w_star @ Sigma @ w_star)
+          return w_star, var_min
+
+      Sigma = np.array([
+          [4.0, 1.0, 0.0],
+          [1.0, 2.0, 0.5],
+          [0.0, 0.5, 1.0],
+      ])
+      mu = np.array([10.0, 6.0, 3.0])
+      w_star, var_min = markowitz_cible(Sigma, mu, mu0=7.0)
+      print("w* =", np.round(w_star, 4), "var_min =", round(var_min, 4))
+    test: |
+      assert abs(np.sum(w_star) - 1.0) < 1e-12, "La somme des poids doit valoir 1"
+      assert abs(float(mu @ w_star) - 7.0) < 1e-12, "Le rendement cible doit valoir 7.0"
+      # Vérifie que toute perturbation dans H augmente la variance
+      h = np.array([3.0, -7.0, 4.0])  # 1^T h = 0 et mu^T h = 30 - 42 + 12 = 0
+      w_alt = w_star + 0.05 * h
+      assert float(w_alt @ Sigma @ w_alt) > var_min + 1e-6

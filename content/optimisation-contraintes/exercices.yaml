@@ -1,0 +1,159 @@
+exercices:
+  - id: ex-lag-quad-r3
+    palier: 1
+    minutes: 15
+    titre: Minimisation quadratique sous contrainte affine dans R³
+    enonce: |
+      On considère sur $\R^3$ la fonction $f(x, y, z) = x^2 + y^2 + 2 z^2$ et le plan affine :
+      $$C = \{(x, y, z) \in \R^3 \mid 2x - y + z = 11\}.$$
+      1. Déterminer l'unique point critique $a_0 \in C$ de $f$ sous la contrainte $C$ par la méthode des multiplicateurs de Lagrange.
+      2. Pour tout $u = (x, y, z) \in C$, poser $h = u - a_0 \in H = \{2h_1 - h_2 + h_3 = 0\}$ et développer $f(a_0 + h) - f(a_0)$. En déduire que $a_0$ est l'unique **minimum global** de $f$ sur $C$ et donner sa valeur.
+    indices:
+      - "Écris $\\nabla f(x, y, z) = (2x, 2y, 4z)^\\top = \\lambda(2, -1, 1)^\\top$ pour exprimer $x, y, z$ en fonction de $\\lambda$."
+      - "Reporte dans $2x - y + z = 11$ : tu dois trouver $\\frac{11}{4}\\lambda = 11$, soit $\\lambda = 4$."
+      - "En développant $f(a_0 + h) - f(a_0)$, le terme linéaire vaut $\\langle \\nabla f(a_0), h \\rangle = \\lambda(2h_1 - h_2 + h_3) = 0$ !"
+    correction: |
+      1. **Point critique sous contrainte** :
+         La contrainte est linéaire ($g(x, y, z) = 2x - y + z = 11$, $\nabla g = (2, -1, 1)^\top$) et $f \in \mathcal{C}^1(\R^3)$. La condition $\nabla f(x, y, z) = \lambda \nabla g(x, y, z)$ donne :
+         $$\begin{cases} 2x = 2\lambda \\ 2y = -\lambda \\ 4z = \lambda \end{cases} \iff x = \lambda, \quad y = -\frac{\lambda}{2}, \quad z = \frac{\lambda}{4}.$$
+         En injectant dans la contrainte $2x - y + z = 11$ :
+         $$2\lambda + \frac{\lambda}{2} + \frac{\lambda}{4} = \frac{11}{4}\lambda = 11 \implies \lambda = 4.$$
+         L'unique point critique sous contrainte est donc $a_0 = (4,\ -2,\ 1)$.
+
+      2. **Minimum global strict** :
+         Soit $u = a_0 + h \in C$ avec $h = (h_1, h_2, h_3) \in H$ (donc $2h_1 - h_2 + h_3 = 0$). On développe :
+         $$\begin{aligned}
+         f(a_0 + h) - f(a_0) &= (4 + h_1)^2 + (-2 + h_2)^2 + 2(1 + h_3)^2 - (16 + 4 + 2) \\
+         &= (8 h_1 - 4 h_2 + 4 h_3) + (h_1^2 + h_2^2 + 2 h_3^2) \\
+         &= 4\underbrace{(2h_1 - h_2 + h_3)}_{= 0} + h_1^2 + h_2^2 + 2 h_3^2 = h_1^2 + h_2^2 + 2 h_3^2 \geqslant 0,
+         \end{aligned}$$
+         avec égalité ssi $h_1 = h_2 = h_3 = 0$, soit $u = a_0$.
+         Donc $a_0 = (4, -2, 1)$ est l'**unique minimum global** de $f$ sur $C$, et $\min_C f = f(4, -2, 1) = 16 + 4 + 2 = 22$.
+    bareme:
+      - critere: "Système de Lagrange exact et résolution $\\lambda = 4$, $a_0 = (4, -2, 1)$"
+        points: 5
+      - critere: "Développement exact $f(a_0 + h) - f(a_0) = h_1^2 + h_2^2 + 2h_3^2 \\geqslant 0$ et conclusion $\\min = 22$"
+        points: 5
+
+  - id: ex-lag-sphere
+    palier: 2
+    minutes: 15
+    titre: Extrema globaux sur le cercle unité par compacité (Au-delà)
+    enonce: |
+      On considère $f(x, y) = 3x + 4y$ et le cercle unité $C = \{(x, y) \in \R^2 \mid x^2 + y^2 = 1\}$.
+      1. Justifier que $f$ admet un minimum global et un maximum global sur $C$.
+      2. Vérifier que la contrainte $g(x, y) = x^2 + y^2 = 1$ est qualifiée en tout point de $C$, puis trouver tous les points critiques de Lagrange.
+      3. En déduire le minimum global et le maximum global de $f$ sur $C$, et retrouver le résultat en une ligne par Cauchy-Schwarz.
+    indices:
+      - "Montre que $C$ est fermé et borné (non vide) et $f$ continue, puis applique le théorème des bornes atteintes."
+      - "$\\nabla g(x, y) = (2x, 2y)$ ne s'annule qu'en $(0, 0) \\notin C$. Résous $(3, 4) = 2\\lambda(x, y)$ avec $x^2 + y^2 = 1$."
+      - "Pour Cauchy-Schwarz : $|3x + 4y| = |\\langle (3, 4), (x, y) \\rangle| \\leqslant \\|(3, 4)\\|_2 \\|(x, y)\\|_2$."
+    correction: |
+      1. **Existence** :
+         $C = g^{-1}(\{1\})$ avec $g(x, y) = x^2 + y^2$ continue sur $\R^2$, donc $C$ est **fermé**. De plus $\|(x, y)\|_2 = 1 \leqslant 1$ sur $C$, donc $C$ est **borné** (et non vide car $(1, 0) \in C$). Comme $f$ est continue sur $\R^2$, le théorème des bornes atteintes assure l'existence d'un minimum global et d'un maximum global de $f$ sur $C$.
+
+      2. **Qualification et points critiques de Lagrange** :
+         $\nabla g(x, y) = (2x, 2y)^\top$, qui ne s'annule qu'en $(0, 0) \notin C$ : la contrainte est qualifiée partout sur $C$.
+         La condition $\nabla f(x, y) = \lambda \nabla g(x, y)$ s'écrit :
+         $$\begin{cases} 3 = 2\lambda x \\ 4 = 2\lambda y \end{cases}$$
+         Nécessairement $\lambda \neq 0$, donc $x = \frac{3}{2\lambda}$ et $y = \frac{4}{2\lambda}$. En reportant dans $x^2 + y^2 = 1$ :
+         $$\frac{9 + 16}{4\lambda^2} = 1 \implies 4\lambda^2 = 25 \implies \lambda = \pm \frac{5}{2}.$$
+         On obtient exactement deux candidats : $A = \left(\frac{3}{5}, \frac{4}{5}\right)$ (pour $\lambda = \frac{5}{2}$) et $B = \left(-\frac{3}{5}, -\frac{4}{5}\right)$ (pour $\lambda = -\frac{5}{2}$).
+
+      3. **Extrema globaux et vérification Cauchy-Schwarz** :
+         $f(A) = \frac{9 + 16}{5} = 5$ et $f(B) = -5$. Les extrema globaux existant et devant figurer parmi les points critiques de Lagrange, on conclut :
+         $$\max_C f = 5 \text{ atteint en } \left(\frac{3}{5}, \frac{4}{5}\right), \qquad \min_C f = -5 \text{ atteint en } \left(-\frac{3}{5}, -\frac{4}{5}\right).$$
+         *Vérification Cauchy-Schwarz* : $|\langle (3, 4), (x, y) \rangle| \leqslant \sqrt{3^2 + 4^2}\cdot 1 = 5$, égalité ssi $(x, y) = \pm \frac{1}{5}(3, 4)$.
+    bareme:
+      - critere: "Justification complète de l'existence par compacité (fermé + borné + non vide + continu)"
+        points: 3
+      - critere: "Vérification de la qualification $\\nabla g \\neq 0$ sur $C$ et résolution des 2 candidats $\\pm(3/5, 4/5)$"
+        points: 5
+      - critere: "Conclusion min/max globaux ($\\pm 5$) et vérification Cauchy-Schwarz"
+        points: 2
+
+  - id: ex-lag-cobb-douglas
+    palier: 3
+    minutes: 20
+    titre: Maximisation d'utilité Cobb-Douglas sous contrainte budgétaire et prix dual
+    enonce: |
+      Soient $\alpha \in ]0, 1[$ et $p_1, p_2, R > 0$. Un consommateur choisit $(x, y) \in \Omega = ]0, +\infty[^2$ pour maximiser :
+      $$u(x, y) = \alpha \ln(x) + (1 - \alpha) \ln(y)$$
+      sous la contrainte budgétaire linéaire $C = \{(x, y) \in \Omega \mid p_1 x + p_2 y = R\}$.
+      1. Déterminer l'unique point critique $(x^*, y^*) \in C$ et le multiplicateur $\lambda^*$ (avec $\mathcal{L}(x, y, \lambda) = u(x, y) - \lambda(p_1 x + p_2 y - R)$).
+      2. Calculer $\nabla^2 u(x, y)$ sur l'ouvert convexe $\Omega$ et démontrer que $(x^*, y^*)$ est l'unique **maximum global** de $u$ sur $C$.
+      3. Exprimer la valeur optimale $V^*(R) = u(x^*(R), y^*(R))$ et vérifier directement l'identité de l'enveloppe $\frac{\mathrm{d} V^*}{\mathrm{d} R}(R) = \lambda^*$.
+    indices:
+      - "Les conditions de Lagrange donnent $\\frac{\\alpha}{x} = \\lambda p_1$ et $\\frac{1 - \\alpha}{y} = \\lambda p_2$, donc $p_1 x = \\frac{\\alpha}{\\lambda}$ et $p_2 y = \\frac{1-\\alpha}{\\lambda}$."
+      - "Somme ces deux égalités pour obtenir $R = \\frac{1}{\\lambda}$, soit $\\lambda^* = \\frac{1}{R}$ !"
+      - "La hessienne de $u$ est diagonale à coefficients strictement négatifs sur $\\Omega$, donc $u$ est strictement concave sur $\\Omega$."
+    correction: |
+      1. **Point critique et multiplicateur** :
+         $u \in \mathcal{C}^2(\Omega)$ et la contrainte $p_1 x + p_2 y = R$ est linéaire de gradient $(p_1, p_2)^\top$. La condition $\nabla u(x, y) = \lambda (p_1, p_2)^\top$ donne :
+         $$\begin{cases} \frac{\alpha}{x} = \lambda p_1 \\ \frac{1 - \alpha}{y} = \lambda p_2 \end{cases} \implies \lambda > 0, \quad p_1 x = \frac{\alpha}{\lambda}, \quad p_2 y = \frac{1 - \alpha}{\lambda}.$$
+         En sommant et en utilisant $p_1 x + p_2 y = R$ : $R = \frac{\alpha + (1 - \alpha)}{\lambda} = \frac{1}{\lambda}$, donc $\lambda^* = \frac{1}{R}$.
+         On en déduit l'unique point critique dans $C$ :
+         $$x^* = \frac{\alpha R}{p_1} > 0, \qquad y^* = \frac{(1 - \alpha) R}{p_2} > 0$$
+         *(le consommateur alloue une fraction constante $\alpha$ de son revenu au bien 1 et $1 - \alpha$ au bien 2)*.
+
+      2. **Maximum global par concavité** :
+         Pour tout $(x, y) \in \Omega = ]0, +\infty[^2$,
+         $$\nabla^2 u(x, y) = \begin{pmatrix} -\frac{\alpha}{x^2} & 0 \\ 0 & -\frac{1 - \alpha}{y^2} \end{pmatrix},$$
+         dont les valeurs propres $-\frac{\alpha}{x^2}$ et $-\frac{1-\alpha}{y^2}$ sont strictement négatives partout sur l'ouvert convexe $\Omega$.
+         Pour tout $(x, y) = (x^*, y^*) + h \in C$ ($h \neq 0$, $p_1 h_1 + p_2 h_2 = 0$), la fonction $g(t) = u((x^*, y^*) + t h)$ est $\mathcal{C}^2$ sur $[0, 1]$, strictement concave ($g''(t) = {}^t h \nabla^2 u(\dots) h < 0$) et vérifie $g'(0) = \langle \nabla u(x^*, y^*), h \rangle = \lambda^*(p_1 h_1 + p_2 h_2) = 0$. Donc $g(1) < g(0)$, soit $u(x, y) < u(x^*, y^*)$ : $(x^*, y^*)$ est l'**unique maximum global** sur $C$.
+
+      3. **Théorème de l'enveloppe** :
+         $$V^*(R) = \alpha \ln\!\left(\frac{\alpha R}{p_1}\right) + (1 - \alpha) \ln\!\left(\frac{(1 - \alpha) R}{p_2}\right) = \ln(R) + \alpha \ln\!\left(\frac{\alpha}{p_1}\right) + (1 - \alpha)\ln\!\left(\frac{1 - \alpha}{p_2}\right).$$
+         En dérivant par rapport à $R$, on retrouve exactement $\frac{\mathrm{d} V^*}{\mathrm{d} R}(R) = \frac{1}{R} = \lambda^*$ (utilité marginale du revenu).
+    bareme:
+      - critere: "Résolution exacte de $x^* = \\alpha R / p_1$, $y^* = (1-\\alpha)R/p_2$ et $\\lambda^* = 1/R$"
+        points: 4
+      - critere: "Preuve rigoureuse du maximum global par concavité de $u$ sur $\\Omega$"
+        points: 3
+      - critere: "Calcul de $V^*(R)$ et vérification directe de $V^{*\\prime}(R) = \\lambda^*$"
+        points: 3
+
+  - id: ex-lag-markowitz-concours
+    palier: 4
+    minutes: 25
+    titre: Frontière efficiente de Markowitz à n actifs (concours & finance)
+    enonce: |
+      Soient $n \geqslant 2$, $\Sigma \in \mathcal{S}_n^{++}(\R)$ (matrice de covariance définie positive), $\mathbf{1} = (1, \dots, 1)^\top \in \R^n$ et $\mu \in \R^n$ (rendements espérés) tels que $(\mathbf{1}, \mu)$ soit **libre**.
+      Pour un rendement cible $\mu_0 \in \R$, on cherche à minimiser $f(w) = \frac{1}{2}\,{}^t w \Sigma w$ sous les **deux** contraintes linéaires :
+      $$C = \{w \in \R^n \mid {}^t \mathbf{1} w = 1 \text{ et } {}^t \mu w = \mu_0\}.$$
+      On pose $A = {}^t \mathbf{1}\Sigma^{-1}\mathbf{1}$, $B = {}^t \mathbf{1}\Sigma^{-1}\mu$ et $C_0 = {}^t \mu\Sigma^{-1}\mu$.
+      1. En utilisant le produit scalaire $\langle u, v \rangle_{\Sigma^{-1}} = {}^t u \Sigma^{-1} v$ (vu au chapitre `2.3`), démontrer que $A > 0$, $C_0 > 0$ et $D = A C_0 - B^2 > 0$.
+      2. Écrire les conditions de Lagrange $\Sigma w^* = \lambda_1 \mathbf{1} + \lambda_2 \mu$, en déduire $w^* = \lambda_1 \Sigma^{-1}\mathbf{1} + \lambda_2 \Sigma^{-1}\mu$, puis montrer que $(\lambda_1, \lambda_2)$ est l'unique solution du système :
+         $$\begin{pmatrix} A & B \\ B & C_0 \end{pmatrix} \begin{pmatrix} \lambda_1 \\ \lambda_2 \end{pmatrix} = \begin{pmatrix} 1 \\ \mu_0 \end{pmatrix}.$$
+      3. Démontrer que $w^*$ est l'unique **minimum global** de $f$ sur $C$, et montrer que la variance minimale $\sigma^2(\mu_0) = {}^t w^* \Sigma w^*$ vaut $\lambda_1 + \lambda_2 \mu_0$ (une fonction quadratique convexe de $\mu_0$ : l'hyperbole / parabole de Markowitz !).
+    indices:
+      - "Pour la question 1, comme $\\Sigma \\in \\mathcal{S}_n^{++}(\\R)$, $\\Sigma^{-1} \\in \\mathcal{S}_n^{++}(\\R)$ définit un produit scalaire. Applique Cauchy-Schwarz à $(\\mathbf{1}, \\mu)$, qui est libre (donc inégalité stricte !)."
+      - "Pour la question 2, multiplie $w^* = \\lambda_1 \\Sigma^{-1}\\mathbf{1} + \\lambda_2 \\Sigma^{-1}\\mu$ à gauche par ${}^t \\mathbf{1}$ puis par ${}^t \\mu$."
+      - "Pour la question 3, développe $f(w^* + h)$ pour $h \\in H = \\{{}^t \\mathbf{1} h = 0,\\ {}^t \\mu h = 0\\}$, et calcule ${}^t w^* \\Sigma w^* = {}^t w^*(\\lambda_1 \\mathbf{1} + \\lambda_2 \\mu)$."
+    correction: |
+      1. **Positivité stricte de $A C_0 - B^2$** :
+         Comme $\Sigma \in \mathcal{S}_n^{++}(\R)$, on a $\Sigma^{-1} \in \mathcal{S}_n^{++}(\R)$ (`2.3`), donc $\langle u, v \rangle_{\Sigma^{-1}} = {}^t u \Sigma^{-1} v$ est un produit scalaire sur $\R^n$.
+         On a $A = \|\mathbf{1}\|_{\Sigma^{-1}}^2 > 0$ ($\mathbf{1} \neq 0$), $C_0 = \|\mu\|_{\Sigma^{-1}}^2 > 0$ ($\mu \neq 0$ car $(\mathbf{1}, \mu)$ libre) et $B = \langle \mathbf{1}, \mu \rangle_{\Sigma^{-1}}$.
+         Par l'inégalité de Cauchy-Schwarz, $B^2 \leqslant A C_0$, et comme $(\mathbf{1}, \mu)$ est **libre**, l'inégalité est **stricte** : $D = A C_0 - B^2 > 0$.
+
+      2. **Système de Lagrange** :
+         Les contraintes sont linéaires de gradients $\mathbf{1}$ et $\mu$. La condition de Lagrange s'écrit $\Sigma w^* = \lambda_1 \mathbf{1} + \lambda_2 \mu$, soit $w^* = \lambda_1 \Sigma^{-1}\mathbf{1} + \lambda_2 \Sigma^{-1}\mu$.
+         En reportant dans les deux contraintes :
+         $$\begin{cases} {}^t \mathbf{1} w^* = \lambda_1 A + \lambda_2 B = 1 \\ {}^t \mu w^* = \lambda_1 B + \lambda_2 C_0 = \mu_0 \end{cases} \iff \begin{pmatrix} A & B \\ B & C_0 \end{pmatrix} \begin{pmatrix} \lambda_1 \\ \lambda_2 \end{pmatrix} = \begin{pmatrix} 1 \\ \mu_0 \end{pmatrix}.$$
+         Le déterminant de ce système vaut $D = A C_0 - B^2 > 0$ : il admet une unique solution :
+         $$\lambda_1 = \frac{C_0 - B \mu_0}{D}, \qquad \lambda_2 = \frac{A \mu_0 - B}{D}.$$
+
+      3. **Minimum global et courbe de variance minimale** :
+         Pour tout $w = w^* + h \in C$ ($h \in H$, donc ${}^t \mathbf{1} h = {}^t \mu h = 0$) :
+         $$f(w^* + h) = f(w^*) + \underbrace{{}^t h (\Sigma w^*)}_{= \lambda_1 ({}^t h \mathbf{1}) + \lambda_2 ({}^t h \mu) = 0} + \frac{1}{2}\,{}^t h \Sigma h \geqslant f(w^*),$$
+         avec égalité ssi $h = 0$ car $\Sigma \in \mathcal{S}_n^{++}(\R)$. Donc $w^*$ est l'**unique minimum global** sur $C$.
+         Enfin, la variance minimale vaut :
+         $$\sigma^2(\mu_0) = {}^t w^* (\Sigma w^*) = {}^t w^* (\lambda_1 \mathbf{1} + \lambda_2 \mu) = \lambda_1 ({}^t w^* \mathbf{1}) + \lambda_2 ({}^t w^* \mu) = \lambda_1 + \lambda_2 \mu_0 = \frac{A \mu_0^2 - 2 B \mu_0 + C_0}{D}.$$
+         *(C'est un trinôme de degré 2 en $\mu_0$ à coefficient dominant $A/D > 0$ : son minimum est atteint en $\mu_{\text{MV}} = B / A$, qui redonne le portefeuille de variance minimale globale !)*
+    bareme:
+      - critere: "Preuve rigoureuse de $D = A C_0 - B^2 > 0$ par Cauchy-Schwarz strict pour $\\Sigma^{-1}$"
+        points: 3
+      - critere: "Écriture du système de Lagrange, système $2 \\times 2$ en $(\\lambda_1, \\lambda_2)$ et résolution"
+        points: 4
+      - critere: "Preuve du minimum global strict et formule $\\sigma^2(\\mu_0) = \\lambda_1 + \\lambda_2 \\mu_0$"
+        points: 3

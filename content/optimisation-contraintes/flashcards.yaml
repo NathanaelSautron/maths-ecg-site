@@ -1,0 +1,65 @@
+flashcards:
+  - id: fc-lag-lin-cn
+    type: hypotheses
+    recto: |
+      Quelle est la condition nécessaire pour que $f \in \mathcal{C}^1(\Omega)$ admette un extremum local en $x_0$ sous des contraintes d'égalités linéaires $C = \{g_1(x) = b_1, \dots, g_p(x) = b_p\}$ ?
+    verso: |
+      En notant $H = \{h \in \R^n \mid \forall i,\ g_i(h) = 0\}$, on a $\nabla f(x_0) \in H^\perp$, c'est-à-dire qu'il existe $\lambda_1, \dots, \lambda_p \in \R$ tels que :
+      $$\nabla f(x_0) = \sum_{i=1}^p \lambda_i \nabla g_i(x_0).$$
+  - id: fc-lag-lagrangien
+    type: definition
+    recto: |
+      Comment définit-on le lagrangien $\mathcal{L}(x, \lambda)$ associé à l'optimisation de $f(x)$ sous les contraintes $g_1(x) = b_1, \dots, g_p(x) = b_p$ ?
+    verso: |
+      $$\mathcal{L}(x, \lambda_1, \dots, \lambda_p) = f(x) - \sum_{i=1}^p \lambda_i\big(g_i(x) - b_i\big).$$
+      Les équations $\nabla_x \mathcal{L} = 0$ et $\partial_{\lambda_i}\mathcal{L} = 0$ redonnent exactement la condition de Lagrange et les $p$ contraintes.
+  - id: fc-lag-qualif
+    type: hypotheses
+    recto: |
+      Quelle est la **condition de qualification** du théorème des multiplicateurs de Lagrange pour des contraintes $\mathcal{C}^1$ générales $g_1(x) = b_1, \dots, g_p(x) = b_p$ (Au-delà) ?
+    verso: |
+      La famille $\big(\nabla g_1(x_0), \dots, \nabla g_p(x_0)\big)$ doit être **libre** dans $\R^n$ (pour $p = 1$, simplement $\nabla g(x_0) \neq 0$). Elle assure l'existence et l'unicité des multiplicateurs $\lambda_1, \dots, \lambda_p$.
+  - id: fc-lag-geom
+    type: methode
+    recto: |
+      Quelle est l'interprétation géométrique de $\nabla f(x_0) = \lambda \nabla g(x_0)$ dans $\R^2$ ?
+    verso: |
+      Au point $x_0$, les deux gradients sont **colinéaires**, donc la **ligne de niveau** de $f$ passant par $x_0$ est **tangente** à la courbe de contrainte $g(x) = b$.
+  - id: fc-lag-enveloppe
+    type: formule
+    recto: |
+      Que représente économiquement et financièrement le multiplicateur de Lagrange $\lambda_i^*$ (avec $\mathcal{L} = f - \sum \lambda_i(g_i - b_i)$) ?
+    verso: |
+      Par le théorème de l'enveloppe (Au-delà), $\lambda_i^* = \frac{\partial V^*}{\partial b_i}(b)$ où $V^*(b) = f(x^*(b))$ : c'est la **sensibilité marginale** (prix dual) de la valeur optimale par rapport au second membre $b_i$ de la contrainte.
+  - id: fc-lag-global-convexe
+    type: hypotheses
+    recto: |
+      Comment prouver rapidement qu'un point critique $x_0 \in C$ sous contraintes linéaires est un **minimum global** sur $C$ ?
+    verso: |
+      Si $f \in \mathcal{C}^2(\Omega)$ est **convexe** sur un ouvert convexe $\Omega \supset C$ (ex. $f(x) = \frac{1}{2}{}^t x \Sigma x$ avec $\Sigma \in \mathcal{S}_n^+(\R)$), alors pour tout $h \in H$, $f(x_0 + h) \geqslant f(x_0)$ : tout point critique sous contrainte linéaire est **minimum global** sur $C$.
+  - id: fc-lag-global-compact
+    type: methode
+    recto: |
+      Comment trouver le min et le max globaux de $f \in \mathcal{C}^1$ sur un ensemble **fermé et borné** $C = \{g(x) = b\}$ (ex. sphère unité) ?
+    verso: |
+      1. Invoquer le théorème des bornes atteintes (existence garantie).
+      2. Vérifier la qualification $\nabla g \neq 0$ sur $C$.
+      3. Trouver tous les points critiques de Lagrange et **comparer les valeurs de $f$** entre eux (le plus petit = min global, le plus grand = max global).
+  - id: fc-lag-mv
+    type: formule
+    recto: |
+      Pour une matrice de covariance $\Sigma \in \mathcal{S}_n^{++}(\R)$, quelle est la formule du portefeuille de variance minimale sous la contrainte budgétaire ${}^t \mathbf{1} w = 1$ ?
+    verso: |
+      $$w_{\text{MV}} = \frac{\Sigma^{-1}\mathbf{1}}{{^t \mathbf{1}}\Sigma^{-1}\mathbf{1}}, \qquad \sigma_{\min}^2 = \frac{1}{{^t \mathbf{1}}\Sigma^{-1}\mathbf{1}}.$$
+  - id: fc-lag-piege-cn
+    type: hypotheses
+    recto: |
+      Si un problème sous contrainte admet un **unique** point critique de Lagrange $x_0$, cela suffit-il pour affirmer que $x_0$ est un extremum global ?
+    verso: |
+      **Non !** Lagrange n'est qu'une condition **nécessaire**. Exemple : $f(x, y) = x^3 + y^3$ sous $x - y = 0$ a $(0, 0)$ pour unique point critique, mais $f(x, x) = 2x^3$ n'a ni min ni max.
+  - id: fc-lag-kkt-bloc
+    type: formule
+    recto: |
+      Quel système linéaire bloc résout $\min \frac{1}{2} {}^t x H x$ sous $G x = b$ ($H \in \mathcal{S}_n^{++}(\R)$, $\operatorname{rg}(G) = p$) ?
+    verso: |
+      $$\begin{pmatrix} H & {}^t G \\ G & 0 \end{pmatrix} \begin{pmatrix} x^* \\ -\lambda^* \end{pmatrix} = \begin{pmatrix} 0 \\ b \end{pmatrix}.$$

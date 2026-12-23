@@ -1,0 +1,120 @@
+etapes:
+  - id: contraintes-lineaires
+    titre: Extrema sous contraintes d'égalités linéaires (programme approfondies)
+    intuition: |
+      Dans la vraie vie (et en gestion de portefeuille), on optimise rarement sans contrainte : les poids doivent sommer à $1$ ($\sum w_i = 1$), le rendement espéré doit atteindre une cible ($\sum \mu_i w_i = \mu_0$). L'ensemble admissible $C$ est un sous-espace affine (donc **fermé**, pas ouvert) : on ne peut plus écrire $\nabla f(x_0) = 0$, mais seulement que $\nabla f(x_0)$ est **orthogonal à toutes les directions permises** dans $C$ !
+    exemple: |
+      Pour minimiser $f(x, y) = x^2 + 2y^2$ sous la contrainte $x + y = 3$, les déplacements autorisés appartiennent à la droite $H = \{(h_1, h_2) \mid h_1 + h_2 = 0\}$. La condition $\nabla f(x_0, y_0) \in H^\perp = \operatorname{Vect}((1, 1))$ donne $(2x_0, 4y_0) = \lambda(1, 1)$, soit $x_0 = 2y_0$, d'où $(x_0, y_0) = (2, 1)$.
+    enonce: |
+      Soit $\Omega$ un ouvert de $\R^n$, $f \in \mathcal{C}^1(\Omega, \R)$, et $p$ formes linéaires $g_1, \dots, g_p$ sur $\R^n$ ($g_i(x) = \langle a_i, x \rangle$). On considère l'ensemble des contraintes linéaires :
+      $$C = \{x \in \Omega \mid g_1(x) = b_1,\ \dots,\ g_p(x) = b_p\}, \qquad H = \{h \in \R^n \mid \forall i,\ g_i(h) = 0\}.$$
+      Si $x_0 \in C$, alors tout $x \in C$ s'écrit $x = x_0 + h$ avec $h \in H$ (et $H$ est un sous-espace vectoriel de $\R^n$).
+      - **Condition nécessaire d'extremum local sous contraintes linéaires** *(démontré)* : si $f$ admet un extremum local en $x_0 \in C$ sous la contrainte $C$, alors :
+        $$\nabla f(x_0) \in H^\perp.$$
+        *(Preuve : pour tout $h \in H$, comme $\Omega$ est ouvert, la fonction $\varphi(t) = f(x_0 + t h)$ est définie au voisinage de $0$, vérifie $x_0 + t h \in C$, et admet un extremum local en $0$, donc $0 = \varphi'(0) = \langle \nabla f(x_0), h \rangle$.)*
+      - **Traduction en multiplicateurs de Lagrange** *(démontré via $(F^\perp)^\perp = F$)* : comme $H = \operatorname{Vect}(a_1, \dots, a_p)^\perp$, on a $H^\perp = \operatorname{Vect}(a_1, \dots, a_p) = \operatorname{Vect}(\nabla g_1(x_0), \dots, \nabla g_p(x_0))$. Il existe donc des réels $\lambda_1, \dots, \lambda_p$ (**multiplicateurs de Lagrange**) tels que :
+        $$\nabla f(x_0) = \sum_{i=1}^p \lambda_i \nabla g_i(x_0).$$
+    piege: |
+      Ne pas oublier les **équations de contrainte elles-mêmes** ($g_i(x_0) = b_i$) ! Le système de Lagrange comporte $n + p$ inconnues ($x_1, \dots, x_n$ et $\lambda_1, \dots, \lambda_p$) et exactement $n + p$ équations ($n$ équations de gradient + $p$ contraintes).
+    question:
+      id: q-lag-lin
+      type: numerique
+      enonce: |
+        On minimise $f(x, y) = x^2 + 3 y^2$ sous la contrainte $x + y = 4$. Quelle est la coordonnée $x^*$ du point critique sous contrainte ?
+      reponse: 3
+      tolerance: 0
+      explication: |
+        $\nabla f = (2x, 6y) = \lambda(1, 1) \implies 2x = 6y \implies x = 3y$. Avec $x + y = 4$, on obtient $4y = 4 \implies y^* = 1$ et $x^* = 3$.
+
+  - id: lagrangien-general
+    titre: Lagrangien et contraintes C^1 générales (Au-delà ECG)
+    intuition: |
+      Lorsque la contrainte n'est plus une droite mais une courbe ou une surface lisse $g(x) = b$ (par exemple la sphère unité $\|x\|_2^2 = 1$ dans le quotient de Rayleigh !), la tangente à la contrainte reste orthogonale à $\nabla g(x_0)$. À l'optimum, la ligne de niveau de $f$ est **tangente** à la surface de contrainte, ce qui signifie géométriquement que $\nabla f(x_0)$ et $\nabla g(x_0)$ sont **colinéaires**.
+    exemple: |
+      Pour maximiser $f(x, y) = 3x + 4y$ sur le cercle $g(x, y) = x^2 + y^2 = 1$, on vérifie que $\nabla g(x, y) = (2x, 2y) \neq (0, 0)$ partout sur le cercle (contrainte qualifiée). Le lagrangien $\mathcal{L}(x, y, \lambda) = 3x + 4y - \lambda(x^2 + y^2 - 1)$ donne $(3, 4) = 2\lambda(x, y)$, d'où les deux points critiques $\pm\left(\frac{3}{5}, \frac{4}{5}\right)$.
+    enonce: |
+      **Théorème des multiplicateurs de Lagrange (contraintes $\mathcal{C}^1$ générales — Au-delà du programme ECG)** *(admis)* :
+      Soient $f, g_1, \dots, g_p \in \mathcal{C}^1(\Omega, \R)$ sur un ouvert $\Omega \subset \R^n$, et $C = \{x \in \Omega \mid g_1(x) = b_1, \dots, g_p(x) = b_p\}$.
+      On introduit le **lagrangien** :
+      $$\mathcal{L}(x, \lambda_1, \dots, \lambda_p) = f(x) - \sum_{i=1}^p \lambda_i \big(g_i(x) - b_i\big).$$
+      Si $f$ admet un extremum local en $x_0 \in C$ sous la contrainte $C$, et si la **condition de qualification** est satisfaite en $x_0$ — la famille $\big(\nabla g_1(x_0), \dots, \nabla g_p(x_0)\big)$ est **libre** dans $\R^n$ —, alors il existe un **unique** $p$-uplet $(\lambda_1, \dots, \lambda_p) \in \R^p$ tel que $(x_0, \lambda)$ soit point critique du lagrangien :
+      $$\begin{cases} \nabla_x \mathcal{L}(x_0, \lambda) = \nabla f(x_0) - \sum_{i=1}^p \lambda_i \nabla g_i(x_0) = 0, \\ \partial_{\lambda_i} \mathcal{L}(x_0, \lambda) = -(g_i(x_0) - b_i) = 0 \quad (\forall i \in \llbracket 1, p \rrbracket). \end{cases}$$
+    piege: |
+      Ne jamais omettre la **condition de qualification** pour des contraintes non linéaires ! Si $\nabla g(x_0) = 0$ (point singulier de la contrainte, ex. $g(x, y) = y^2 - x^3 = 0$ en $(0, 0)$), un extremum local en $x_0$ peut exister **sans** qu'il existe de multiplicateur $\lambda$ tel que $\nabla f(x_0) = \lambda \nabla g(x_0)$. Pour des contraintes linéaires, on n'a pas besoin de liberté pour l'existence de $\lambda$ (seulement pour son unicité).
+    question:
+      id: q-lag-qualif
+      type: vraifaux
+      enonce: |
+        Pour une contrainte unique $g(x, y) = x^2 + y^2 = 1$, la condition de qualification $\nabla g(x, y) \neq (0, 0)$ est satisfaite en tout point du cercle.
+      reponse: true
+      explication: |
+        Vrai : $\nabla g(x, y) = (2x, 2y)$ ne s'annule qu'en $(0, 0)$, qui n'appartient pas au cercle $x^2 + y^2 = 1$.
+
+  - id: interpretation-duale
+    titre: Interprétation économique et financière des multiplicateurs (prix dual)
+    intuition: |
+      Le multiplicateur $\lambda_i^*$ n'est pas un simple intermédiaire de calcul à jeter une fois $x^*$ trouvé ! Il mesure **combien vaut marginalement un relâchement de la $i$-ème contrainte** : si l'on augmente le budget $b_i$ d'un petit $\delta b_i$, la valeur optimale $V^*(b) = f(x^*(b))$ varie au premier ordre de $\lambda_i^* \delta b_i$. En économie et en finance, on parle de **prix dual** ou **coût marginal de la contrainte**.
+    exemple: |
+      Pour $f(x, y) = \frac{1}{2}(a x^2 + b y^2)$ sous $x + y = c$, on trouve $f^*(c) = \frac{c^2 a b}{2(a + b)}$ et $\lambda^*(c) = \frac{c a b}{a + b}$. On vérifie immédiatement que $\frac{\mathrm{d} f^*}{\mathrm{d} c}(c) = \lambda^*(c)$ !
+    enonce: |
+      **Théorème de l'enveloppe (Au-delà du programme ECG)** *(démontré sous hypothèse de régularité de $x^*(b)$)* :
+      Supposons que la solution optimale $x^*(b)$ et les multiplicateurs $\lambda^*(b)$ dépendent de manière $\mathcal{C}^1$ du vecteur des seconds membres $b = (b_1, \dots, b_p)$, et posons $V^*(b) = f(x^*(b))$. Alors :
+      $$\forall i \in \llbracket 1, p \rrbracket, \qquad \frac{\partial V^*}{\partial b_i}(b) = \lambda_i^*(b)$$
+      *(avec la convention du lagrangien $\mathcal{L}(x, \lambda) = f(x) - \sum \lambda_i (g_i(x) - b_i)$).*
+
+      *Idée de démonstration.* Comme $g_j(x^*(b)) = b_j$ pour tout $b$, en dérivant par rapport à $b_i$ on obtient $\langle \nabla g_j(x^*), \partial_{b_i} x^* \rangle = \delta_{i, j}$. Or $\nabla f(x^*) = \sum_{j=1}^p \lambda_j^* \nabla g_j(x^*)$, donc par la règle de la chaîne :
+      $$\frac{\partial V^*}{\partial b_i}(b) = \langle \nabla f(x^*), \partial_{b_i} x^* \rangle = \sum_{j=1}^p \lambda_j^* \langle \nabla g_j(x^*), \partial_{b_i} x^* \rangle = \sum_{j=1}^p \lambda_j^* \delta_{i, j} = \lambda_i^*. \quad \blacksquare$$
+    piege: |
+      Attention à la **convention de signe** du lagrangien ! Si l'on écrit $\mathcal{L}(x, \lambda) = f(x) + \sum \lambda_i (g_i(x) - b_i)$, alors $\frac{\partial V^*}{\partial b_i} = -\lambda_i^*$. Toujours vérifier le signe sur un exemple simple (par ex. $\min \frac{1}{2}x^2$ sous $x = b$).
+    question:
+      id: q-lag-enveloppe
+      type: numerique
+      enonce: |
+        Dans un problème de minimisation de coût $f(x)$ sous contrainte $g(x) = b$ (lagrangien $\mathcal{L} = f - \lambda(g - b)$), on a trouvé $V^*(10) = 50$ et $\lambda^*(10) = 3$. Quelle valeur approchée donne le théorème de l'enveloppe pour $V^*(10{,}2)$ ?
+      reponse: 50.6
+      tolerance: 0.01
+      explication: |
+        $V^*(10 + 0{,}2) \approx V^*(10) + \lambda^*(10) \times 0{,}2 = 50 + 3 \times 0{,}2 = 50{,}6$.
+
+  - id: globalite-contraintes
+    titre: Prouver qu'un candidat de Lagrange est un extremum global
+    intuition: |
+      Comme $\nabla f(a) = 0$ en optimisation libre, les équations de Lagrange ne donnent qu'une **condition nécessaire** (des candidats). Elles ne disent ni si le candidat est un minimum, un maximum ou un point-selle, ni s'il est global ! Il faut donc toujours une deuxième étape pour **conclure rigoureusement**.
+    exemple: |
+      Pour $f(x, y) = 3x + 4y$ sur le cercle $C = \{x^2 + y^2 = 1\}$, Lagrange fournit deux candidats : $A = (3/5, 4/5)$ ($f(A) = 5$) et $B = (-3/5, -4/5)$ ($f(B) = -5$). Comme $C$ est **fermé borné** et $f$ continue, le min et le max globaux existent : $A$ est donc le maximum global et $B$ le minimum global.
+    enonce: |
+      Trois stratégies rigoureuses pour conclure sur la nature (locale ou globale) d'un point critique $x_0 \in C$ sous contrainte :
+      1. **Substitution (contrainte linéaire simple)** : exprimer une variable en fonction des autres (ex. $z = b - 2x + y$) et étudier la fonction réduite sur un ouvert de $\R^{n-1}$ avec les outils du chapitre `4.2`.
+      2. **Convexité ou étude directe de $f(x_0 + h) - f(x_0)$** *(très efficace sur contraintes linéaires)* : si $f$ est **convexe** sur un ouvert convexe contenant $C$ (en particulier si $f$ est quadratique de hessienne $\in \mathcal{S}_n^+(\R)$), alors pour tout $x = x_0 + h \in C$ ($h \in H$), la fonction $t \mapsto f(x_0 + t h)$ est convexe de dérivée nulle en $0$ ($\langle \nabla f(x_0), h \rangle = 0$), donc $f(x_0 + h) \geqslant f(x_0)$ : **$x_0$ est un minimum global sur $C$** !
+      3. **Compacité (théorème des bornes atteintes)** : si $C$ est **fermé et borné** (non vide) et $f$ continue sur $C$, alors $f$ atteint son min et son max globaux sur $C$. Si la contrainte est qualifiée partout sur $C$, ces extrema figurent nécessairement parmi les points critiques de Lagrange : il suffit alors de **comparer les valeurs de $f$** en tous les candidats !
+    piege: |
+      Ne **jamais** conclure « il y a un seul point critique de Lagrange, donc c'est le minimum global » sans argument d'existence ou de convexité ! Par exemple, $f(x, y) = x^3 + y^3$ sous $x - y = 0$ a un unique point critique $(0, 0)$ (car $2x^3$ a pour dérivée $6x^2 = 0 \iff x = 0$), mais $(0, 0)$ n'est ni min ni max !
+    question:
+      id: q-lag-global-piege
+      type: vraifaux
+      enonce: |
+        Si $f \in \mathcal{C}^2(\R^n)$ est convexe sur $\R^n$ et $x_0 \in C$ est un point critique de $f$ sous des contraintes d'égalités **linéaires** $C$, alors $x_0$ est nécessairement un minimum global de $f$ sur $C$.
+      reponse: true
+      explication: |
+        Vrai : pour tout $x = x_0 + h \in C$ ($h \in H$), $g(t) = f(x_0 + th)$ est convexe sur $[0, 1]$ et vérifie $g'(0) = \langle \nabla f(x_0), h \rangle = 0$, donc $f(x) = g(1) \geqslant g(0) = f(x_0)$.
+
+methodes:
+  - id: m-lag-lin
+    si: "tu dois optimiser $f \\in \\mathcal{C}^1(\\Omega)$ sous des contraintes linéaires $g_1(x) = b_1, \\dots, g_p(x) = b_p$"
+    alors: |
+      1. Écris le système de Lagrange $\nabla f(x) = \sum_{i=1}^p \lambda_i \nabla g_i(x)$ joint aux $p$ contraintes $g_i(x) = b_i$.
+      2. Résous le système pour trouver tous les candidats critiques $x_0$.
+      3. Conclus sur le caractère global : soit en prouvant $f(x_0 + h) - f(x_0) \geqslant 0$ pour $h \in H$ (ou convexité de $f$), soit par substitution, soit par compacité si $C$ est fermé borné.
+  - id: m-lag-compact
+    si: "tu dois trouver le min et le max globaux de $f \\in \\mathcal{C}^1$ sur un fermé borné $C = \\{g(x) = b\\}$ (ex. sphère)"
+    alors: |
+      1. Justifie que $C$ est fermé et borné (non vide) et $f$ continue $\implies$ le min et le max globaux existent.
+      2. Vérifie la qualification ($\nabla g(x) \neq 0$ sur $C$).
+      3. Résous $\nabla f(x) = \lambda \nabla g(x)$ avec $g(x) = b$.
+      4. Évalue $f$ en chaque candidat trouvé : la plus petite valeur est le min global, la plus grande est le max global.
+  - id: m-lag-markowitz
+    si: "tu dois résoudre un problème quadratique $\\min \\frac{1}{2} {}^t w \\Sigma w$ sous contraintes linéaires $G w = b$ ($\\Sigma \\in \\mathcal{S}_n^{++}$, $\\operatorname{rg}(G) = p$)"
+    alors: |
+      Le système de Lagrange s'écrit en un seul bloc linéaire (système KKT) :
+      $$\begin{pmatrix} \Sigma & {}^t G \\ G & 0 \end{pmatrix} \begin{pmatrix} w^* \\ -\lambda^* \end{pmatrix} = \begin{pmatrix} 0 \\ b \end{pmatrix}$$
+      (ou $\Sigma w^* = {}^t G \lambda^*$, donc $w^* = \Sigma^{-1} {}^t G \lambda^*$, puis $G \Sigma^{-1} {}^t G \lambda^* = b$). La définie positivité de $\Sigma$ assure automatiquement que $w^*$ est l'unique minimum global !
