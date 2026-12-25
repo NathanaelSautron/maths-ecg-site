@@ -57,6 +57,7 @@ describe('accueil, révisions dues et diagnostic', () => {
     expect(conseil.some((x) => x.chapitre.id === 'suites')).toBe(false);
 
     // Un chapitre non rédigé est marqué non-redige (sans aucun verrou)
-    expect(statutChapitre(p, 'fin-markowitz')).toBe('non-redige');
+    const nonRedige = carte.chapitres.find((c) => !chapitres.some((ch) => ch.meta.id === c.id))?.id ?? 'chapitre-a-venir';
+    expect(statutChapitre(p, nonRedige)).toBe('non-redige');
   });
 });

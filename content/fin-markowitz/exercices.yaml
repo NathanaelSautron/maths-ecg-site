@@ -1,0 +1,116 @@
+exercices:
+  - id: ex-mkw-3actifs-diag
+    palier: 1
+    minutes: 12
+    titre: "GMVP et portefeuille tangent pour 3 actifs décorrélés"
+    enonce: |
+      On considère $3$ actifs indépendants de rendements espérés $\mu = (5\,\%, 9\,\%, 14\,\%)^\top$ et de volatilités $\sigma = (10\,\%, 20\,\%, 30\,\%)^\top$, avec un taux sans risque $r_f = 2\,\%$.
+      1. Écrire $\Sigma$ et $\Sigma^{-1}$, puis calculer les poids exacts (en fractions) et la volatilité du GMVP.
+      2. Calculer les poids exacts (en fractions) du portefeuille tangent $w^*$ et son ratio de Sharpe maximal $S^*$.
+    indices:
+      - "$\\Sigma = \\operatorname{diag}(0{,}01,\\ 0{,}04,\\ 0{,}09)$ donc $\\Sigma^{-1} = \\operatorname{diag}(100,\\ 25,\\ 100/9)$."
+      - "Pour le GMVP, $w_i \\propto 1/\\sigma_i^2$. Pour le tangent, $w_i^* \\propto (\\mu_i - r_f)/\\sigma_i^2$."
+      - "$S^* = \\sqrt{(\\mu - r_f\\mathbf{1})^\\top \\Sigma^{-1} (\\mu - r_f\\mathbf{1})} = \\sqrt{\\sum_{i=1}^3 \\frac{(\\mu_i - r_f)^2}{\\sigma_i^2}}$."
+    correction: |
+      1. $\Sigma = \operatorname{diag}(0{,}01,\ 0{,}04,\ 0{,}09)$ et $\Sigma^{-1} = \operatorname{diag}(100,\ 25,\ 100/9)$.
+         - $\Sigma^{-1}\mathbf{1} = (100,\ 25,\ 100/9)^\top = \frac{25}{9}(36,\ 9,\ 4)^\top$, de somme $A = \frac{25 \times 49}{9} = \frac{1225}{9}$.
+         - Donc $w_{\text{GMVP}} = \left(\frac{36}{49},\ \frac{9}{49},\ \frac{4}{49}\right)^\top \approx (73{,}47\,\%,\ 18{,}37\,\%,\ 8{,}16\,\%)^\top$.
+         - Volatilité : $\sigma_{\text{GMVP}} = \frac{1}{\sqrt{A}} = \frac{3}{35} \approx 8{,}571\,\%$.
+      2. Excès de rendement : $\mu - r_f\mathbf{1} = (0{,}03,\ 0{,}07,\ 0{,}12)^\top$.
+         - $\Sigma^{-1}(\mu - r_f\mathbf{1}) = \left(3,\ \frac{7}{4},\ \frac{4}{3}\right)^\top = \frac{1}{12}(36,\ 21,\ 16)^\top$, de somme $\frac{73}{12} > 0$.
+         - Donc $w^* = \left(\frac{36}{73},\ \frac{21}{73},\ \frac{16}{73}\right)^\top \approx (49{,}32\,\%,\ 28{,}77\,\%,\ 21{,}92\,\%)^\top$.
+         - Sharpe maximal :
+           $$S^* = \sqrt{\frac{0{,}03^2}{0{,}01} + \frac{0{,}07^2}{0{,}04} + \frac{0{,}12^2}{0{,}09}} = \sqrt{0{,}09 + 0{,}1225 + 0{,}16} = \sqrt{0{,}3725} \approx 0{,}6103.$$
+    bareme:
+      - critere: "Poids GMVP $(36/49, 9/49, 4/49)$ et $\\sigma_{\\text{GMVP}} = 3/35$"
+        points: 5
+      - critere: "Poids tangent $(36/73, 21/73, 16/73)$ et $S^* = \\sqrt{0{,}3725} \\approx 0{,}6103$"
+        points: 5
+
+  - id: ex-mkw-correlation-parfaite
+    palier: 2
+    minutes: 15
+    titre: "Diversification extrême : corrélation ρ = -1 et ρ = +1"
+    enonce: |
+      On considère $2$ actifs risqués de rendements espérés $\mu_1 = 5\,\%$, $\mu_2 = 11\,\%$ et de volatilités $\sigma_1 = 10\,\%$, $\sigma_2 = 20\,\%$, de corrélation $\rho \in [-1, 1]$.
+      1. Pour $\rho = -1$, exprimer la volatilité $\sigma_p(w_1)$ en fonction de $w_1 \in [0, 1]$. Montrer qu'il existe un portefeuille **sans risque** ($\sigma_p = 0$) et calculer son rendement certain.
+      2. Pour $\rho = +1$, montrer que $\sigma_p(w_1) = w_1\sigma_1 + (1 - w_1)\sigma_2$ pour $w_1 \in [0, 1]$ : y a-t-il un gain de diversification sans vente à découvert ? Et si la vente à découvert ($w_1 \in \R$) est autorisée ?
+      3. Pourquoi, dans les deux cas $|\rho| = 1$, la matrice $\Sigma$ n'est-elle pas inversible ?
+    indices:
+      - "Pour $\\rho = \\pm 1$, $w_1^2\\sigma_1^2 + (1-w_1)^2\\sigma_2^2 \\pm 2 w_1(1-w_1)\\sigma_1\\sigma_2 = (w_1\\sigma_1 \\pm (1-w_1)\\sigma_2)^2$ !"
+      - "Ne pas oublier la valeur absolue : $\\sqrt{x^2} = |x|$."
+      - "Calculer $\\det(\\Sigma) = \\sigma_1^2 \\sigma_2^2 (1 - \\rho^2)$."
+    correction: |
+      1. Pour $\rho = -1$, $\V(R_p) = (w_1 \sigma_1 - (1 - w_1)\sigma_2)^2$, donc $\sigma_p(w_1) = |w_1 \sigma_1 - (1 - w_1)\sigma_2|$.
+         La volatilité s'annule pour $w_1 \sigma_1 = (1 - w_1)\sigma_2 \iff w_1 = \frac{\sigma_2}{\sigma_1 + \sigma_2} = \frac{20}{30} = \frac{2}{3}$ et $w_2 = \frac{1}{3}$.
+         Ce portefeuille sans risque rapporte $\mu_p = \frac{2}{3}(5\,\%) + \frac{1}{3}(11\,\%) = 7\,\%$ avec risque nul !
+      2. Pour $\rho = +1$, $\sigma_p(w_1) = |w_1 \sigma_1 + (1 - w_1)\sigma_2|$. Pour $w_1 \in [0, 1]$, la quantité est positive donc $\sigma_p = w_1\sigma_1 + (1-w_1)\sigma_2$ : la frontière *long-only* est un segment de droite reliant les deux actifs, **aucun** gain de diversification. En revanche, avec vente à découvert, $w_1 = \frac{\sigma_2}{\sigma_2 - \sigma_1} = 2$ et $w_2 = -1$ annule aussi la volatilité (rendement $2 \times 5\,\% - 11\,\% = -1\,\%$).
+      3. $\det(\Sigma) = \sigma_1^2 \sigma_2^2 (1 - \rho^2) = 0$ ssi $|\rho| = 1$ : les deux rendements sont affinement liés p.s., un actif est redondant.
+    bareme:
+      - critere: "Cas $\\rho = -1$ : $w_1 = 2/3$, $\\sigma_p = 0$, $\\mu_p = 7\\,\\%$"
+        points: 4
+      - critere: "Cas $\\rho = +1$ : segment sans gain en long-only, $w_1 = 2$ en short"
+        points: 4
+      - critere: "$\\det(\\Sigma) = \\sigma_1^2\\sigma_2^2(1-\\rho^2) = 0$"
+        points: 2
+
+  - id: ex-mkw-lagrange-frontiere
+    palier: 3
+    minutes: 18
+    titre: "Démonstration de la frontière de Markowitz et de l'équation d'hyperbole"
+    enonce: |
+      Soit $\Sigma \in \mathcal{S}_n^{++}(\R)$ et $\mu \in \R^n$ non colinéaire à $\mathbf{1}$. On pose $A = \mathbf{1}^\top\Sigma^{-1}\mathbf{1}$, $B = \mathbf{1}^\top\Sigma^{-1}\mu$, $C = \mu^\top\Sigma^{-1}\mu$ et $\Delta = AC - B^2$.
+      1. Justifier que $\Delta > 0$ à l'aide de l'inégalité de Cauchy-Schwarz.
+      2. Écrire le lagrangien $\mathcal{L}(w, \lambda_1, \lambda_2) = \frac{1}{2} w^\top \Sigma w - \lambda_1(\mathbf{1}^\top w - 1) - \lambda_2(\mu^\top w - \mu_p)$ et montrer que la solution vérifie $w^*(\mu_p) = \lambda_1 \Sigma^{-1}\mathbf{1} + \lambda_2 \Sigma^{-1}\mu$.
+      3. Résoudre le système $2 \times 2$ en $(\lambda_1, \lambda_2)$ et démontrer que la variance minimale vaut $\sigma^2(\mu_p) = \frac{A\mu_p^2 - 2B\mu_p + C}{\Delta}$.
+    indices:
+      - "Définir le produit scalaire $\\langle u, v \\rangle = u^\\top \\Sigma^{-1} v$ (car $\\Sigma^{-1} \\in \\mathcal{S}_n^{++}(\\R)$) et appliquer Cauchy-Schwarz à $u = \\mathbf{1}$ et $v = \\mu$."
+      - "Condition du 1er ordre : $\\nabla_w \\mathcal{L} = \\Sigma w - \\lambda_1 \\mathbf{1} - \\lambda_2 \\mu = 0$."
+      - "Multiplier $w^* = \\lambda_1 \\Sigma^{-1}\\mathbf{1} + \\lambda_2 \\Sigma^{-1}\\mu$ par $\\mathbf{1}^\\top$ et $\\mu^\\top$ ; puis utiliser $\\sigma^2 = (w^*)^\\top \\Sigma w^* = \\lambda_1 + \\lambda_2 \\mu_p$ !"
+    correction: |
+      1. Comme $\Sigma \in \mathcal{S}_n^{++}(\R)$, $\Sigma^{-1}$ est aussi symétrique définie positive, donc $\langle u, v \rangle = u^\top \Sigma^{-1} v$ est un produit scalaire sur $\R^n$. Comme $\mathbf{1}$ et $\mu$ ne sont pas colinéaires, l'inégalité de Cauchy-Schwarz stricte donne :
+         $$B^2 = \langle \mathbf{1}, \mu \rangle^2 < \|\mathbf{1}\|^2 \|\mu\|^2 = A C \implies \Delta = AC - B^2 > 0.$$
+      2. Le problème est strictement convexe sous contraintes affines : la condition du premier ordre $\nabla_w \mathcal{L} = 0$ est nécessaire et suffisante pour le minimum global :
+         $$\Sigma w^* = \lambda_1 \mathbf{1} + \lambda_2 \mu \iff w^* = \lambda_1 \Sigma^{-1}\mathbf{1} + \lambda_2 \Sigma^{-1}\mu.$$
+      3. En injectant dans les deux contraintes :
+         $$\begin{cases} A\lambda_1 + B\lambda_2 = 1 \\ B\lambda_1 + C\lambda_2 = \mu_p \end{cases} \implies \lambda_1 = \frac{C - B\mu_p}{\Delta}, \qquad \lambda_2 = \frac{A\mu_p - B}{\Delta}.$$
+         Enfin, $\sigma^2(\mu_p) = (w^*)^\top \Sigma w^* = (w^*)^\top (\lambda_1 \mathbf{1} + \lambda_2 \mu) = \lambda_1 \cdot 1 + \lambda_2 \cdot \mu_p = \frac{C - B\mu_p + A\mu_p^2 - B\mu_p}{\Delta} = \frac{A\mu_p^2 - 2B\mu_p + C}{\Delta}$.
+    bareme:
+      - critere: "Preuve $\\Delta > 0$ par Cauchy-Schwarz pour $\\Sigma^{-1}$"
+        points: 3
+      - critere: "Lagrangien, convexité stricte et $w^* = \\lambda_1 \\Sigma^{-1}\\mathbf{1} + \\lambda_2 \\Sigma^{-1}\\mu$"
+        points: 3
+      - critere: "Résolution $(\\lambda_1, \\lambda_2)$ et formule exacte de $\\sigma^2(\\mu_p)$"
+        points: 4
+
+  - id: ex-mkw-tangent-sharpe-concours
+    palier: 4
+    minutes: 20
+    titre: "Maximisation du ratio de Sharpe et propriété d'orthogonalité du GMVP"
+    enonce: |
+      On reprend $\Sigma \in \mathcal{S}_n^{++}(\R)$, $\mu \in \R^n$ non colinéaire à $\mathbf{1}$, et $r_f < \mu_{\text{GMVP}} = \frac{B}{A}$.
+      1. Pour tout portefeuille risqué $w$ tel que $\mathbf{1}^\top w = 1$, démontrer que $\operatorname{Cov}(R_{\text{GMVP}}, R_w) = \sigma_{\text{GMVP}}^2$ (elle est indépendante de $w$ !).
+      2. En remarquant que le ratio de Sharpe $S(w) = \frac{w^\top(\mu - r_f\mathbf{1})}{\sqrt{w^\top\Sigma w}}$ est homogène de degré $0$ ($S(t w) = S(w)$ pour $t > 0$), démontrer à l'aide de Cauchy-Schwarz que :
+         $$\forall w \in \R^n \setminus \{0\},\quad S(w) \leqslant \sqrt{(\mu - r_f\mathbf{1})^\top \Sigma^{-1} (\mu - r_f\mathbf{1})},$$
+         et caractériser l'unique portefeuille normalisé ($\mathbf{1}^\top w^* = 1$) atteignant l'égalité.
+    indices:
+      - "Pour (1), calculer $\\operatorname{Cov}(R_{\\text{GMVP}}, R_w) = w_{\\text{GMVP}}^\\top \\Sigma w$ en remplaçant $w_{\\text{GMVP}} = \\frac{1}{A}\\Sigma^{-1}\\mathbf{1}$."
+      - "Pour (2), poser $u = \\Sigma^{1/2} w$ et $v = \\Sigma^{-1/2}(\\mu - r_f\\mathbf{1})$ dans le produit scalaire euclidien usuel de $\\R^n$ !"
+      - "Le cas d'égalité de Cauchy-Schwarz impose $u = t v$ ($t > 0$), soit $w = t \\Sigma^{-1}(\\mu - r_f\\mathbf{1})$ ; vérifier que $\\mathbf{1}^\\top \\Sigma^{-1}(\\mu - r_f\\mathbf{1}) = B - A r_f > 0$."
+    correction: |
+      1. Par définition du GMVP, $w_{\text{GMVP}} = \frac{1}{A}\Sigma^{-1}\mathbf{1}$, donc pour tout portefeuille $w$ vérifiant $\mathbf{1}^\top w = 1$ :
+         $$\operatorname{Cov}(R_{\text{GMVP}}, R_w) = w_{\text{GMVP}}^\top \Sigma w = \frac{1}{A}\mathbf{1}^\top \Sigma^{-1}\Sigma w = \frac{1}{A}\mathbf{1}^\top w = \frac{1}{A} = \sigma_{\text{GMVP}}^2.$$
+         Tout portefeuille de la frontière (et même tout actif !) a la même covariance avec le GMVP.
+      2. Comme $\Sigma \in \mathcal{S}_n^{++}(\R)$, elle admet une racine carrée symétrique définie positive $\Sigma^{1/2}$ (théorème spectral, chapitre 2.3). Posons $u = \Sigma^{1/2} w$ et $v = \Sigma^{-1/2}(\mu - r_f\mathbf{1})$. Alors :
+         $$w^\top(\mu - r_f\mathbf{1}) = u^\top v, \qquad \sqrt{w^\top \Sigma w} = \|u\|_2.$$
+         Par Cauchy-Schwarz (pour $u \neq 0$) :
+         $$S(w) = \frac{u^\top v}{\|u\|_2} \leqslant \|v\|_2 = \sqrt{(\mu - r_f\mathbf{1})^\top \Sigma^{-1}(\mu - r_f\mathbf{1})}.$$
+         L'égalité a lieu ssi $u = t v$ avec $t > 0$, c'est-à-dire $w = t\,\Sigma^{-1}(\mu - r_f\mathbf{1})$. Or $\mathbf{1}^\top \Sigma^{-1}(\mu - r_f\mathbf{1}) = B - A r_f = A(\mu_{\text{GMVP}} - r_f) > 0$, donc $t = \frac{1}{B - A r_f} > 0$ est bien strictement positif, ce qui donne l'unique portefeuille tangent :
+         $$w^* = \frac{\Sigma^{-1}(\mu - r_f\mathbf{1})}{\mathbf{1}^\top \Sigma^{-1}(\mu - r_f\mathbf{1})}.$$
+    bareme:
+      - critere: "Preuve exacte $\\operatorname{Cov}(R_{\\text{GMVP}}, R_w) = 1/A = \\sigma_{\\text{GMVP}}^2$"
+        points: 3
+      - critere: "Majoration de $S(w)$ par Cauchy-Schwarz avec $\\Sigma^{1/2}$"
+        points: 4
+      - critere: "Cas d'égalité, vérification $t > 0$ via $r_f < \\mu_{\\text{GMVP}}$ et formule de $w^*$"
+        points: 3

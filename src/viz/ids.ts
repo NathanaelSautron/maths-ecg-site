@@ -34,5 +34,6 @@ export const VIZ_IDS = [
   'garch-volatilite',
   'serie-somme-partielle',
   'obligation-convexite',
+  'frontiere-markowitz',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

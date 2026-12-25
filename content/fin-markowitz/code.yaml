@@ -1,0 +1,123 @@
+code:
+  - id: py-mkw-analytique
+    langage: python
+    titre: "GMVP, portefeuille tangent et frontière de Markowitz en NumPy"
+    consigne: "Écris markowitz_analytique(mu, Sigma, rf) qui retourne (w_gmvp, sig_gmvp, w_tan, sharpe_max) à partir de mu, Sigma et rf (sans contrainte de signe)."
+    code: |
+      import numpy as np
+
+      def markowitz_analytique(mu, Sigma, rf):
+          # À compléter
+          return None, 0.0, None, 0.0
+    solution: |
+      import numpy as np
+
+      def markowitz_analytique(mu, Sigma, rf):
+          mu = np.asarray(mu, dtype=float)
+          Sigma = np.asarray(Sigma, dtype=float)
+          ones = np.ones(len(mu))
+          z = np.linalg.solve(Sigma, ones)
+          w_gmvp = z / np.sum(z)
+          sig_gmvp = float(np.sqrt(1.0 / np.sum(z)))
+          exc = mu - rf * ones
+          y = np.linalg.solve(Sigma, exc)
+          w_tan = y / np.sum(y)
+          sharpe_max = float(np.sqrt(exc @ y))
+          return w_gmvp, sig_gmvp, w_tan, sharpe_max
+    test: |
+      mu = np.array([0.06, 0.12])
+      Sigma = np.array([[0.01, 0.005], [0.005, 0.04]])
+      wg, sg, wt, sh = markowitz_analytique(mu, Sigma, 0.02)
+      assert np.allclose(wg, [0.875, 0.125], atol=1e-9)
+      assert abs(sg - np.sqrt(3 / 320)) < 1e-9
+      assert np.allclose(wt, [11 / 19, 8 / 19], atol=1e-9)
+      assert abs(sh - 0.57503623) < 1e-6
+      print(f"GMVP={np.round(wg, 4)}, sig={sg:.4f} ; Tan={np.round(wt, 4)}, Sharpe={sh:.4f}")
+
+  - id: py-mkw-long-only
+    langage: python
+    titre: "Optimisation Markowitz long-only (w_i >= 0) par descente projetée"
+    consigne: "Calcule le GMVP sous contrainte long-only (w_i >= 0, sum w_i = 1) pour 3 actifs corrélés où la solution non contrainte vend à découvert le 3e actif, via projection sur le simplexe."
+    code: |
+      import numpy as np
+
+      def proj_simplexe(v):
+          # Projection euclidienne sur {w >= 0, sum w = 1}
+          u = np.sort(v)[::-1]
+          cssv = np.cumsum(u) - 1.0
+          ind = np.arange(1, len(v) + 1)
+          cond = u - cssv / ind > 0
+          rho = ind[cond][-1]
+          theta = cssv[cond][-1] / float(rho)
+          return np.maximum(v - theta, 0.0)
+
+      def gmvp_long_only(Sigma, steps=2000):
+          # À compléter : descente de gradient projetée sur 0.5 * w^T Sigma w
+          return np.ones(len(Sigma)) / len(Sigma)
+    solution: |
+      import numpy as np
+
+      def proj_simplexe(v):
+          u = np.sort(v)[::-1]
+          cssv = np.cumsum(u) - 1.0
+          ind = np.arange(1, len(v) + 1)
+          cond = u - cssv / ind > 0
+          rho = ind[cond][-1]
+          theta = cssv[cond][-1] / float(rho)
+          return np.maximum(v - theta, 0.0)
+
+      def gmvp_long_only(Sigma, steps=2000):
+          n = len(Sigma)
+          L = float(np.linalg.eigvalsh(Sigma)[-1])
+          lr = 1.0 / L
+          w = np.ones(n) / n
+          for _ in range(steps):
+              w = proj_simplexe(w - lr * (Sigma @ w))
+          return w
+    test: |
+      # Actif 3 très volatil et très corrélé à l'actif 1 -> short en non-contraint
+      Sigma = np.array([
+          [0.010, 0.002, 0.018],
+          [0.002, 0.025, 0.004],
+          [0.018, 0.004, 0.060],
+      ])
+      z = np.linalg.solve(Sigma, np.ones(3))
+      w_free = z / z.sum()
+      assert w_free[2] < 0, "Le 3e actif doit être short sans contrainte"
+      w_lo = gmvp_long_only(Sigma)
+      assert np.all(w_lo >= -1e-12) and abs(w_lo.sum() - 1.0) < 1e-9
+      assert w_lo[2] < 1e-6  # contrainte active w_3 = 0
+      # Vérification analytique sur les actifs 1 et 2 seuls :
+      w12 = np.linalg.solve(Sigma[:2, :2], np.ones(2))
+      w12 /= w12.sum()
+      assert np.allclose(w_lo[:2], w12, atol=1e-5)
+      print(f"Libre={np.round(w_free, 3)}, Long-only={np.round(w_lo, 3)}")
+
+  - id: py-mkw-sensibilite-mu
+    langage: python
+    titre: "Sensibilité extrême de Markowitz aux erreurs sur μ"
+    consigne: "Compare les poids du portefeuille tangent sur 2 actifs fortement corrélés (rho=0.90, sig1=sig2=0.15) pour mu=(0.08, 0.085) puis mu_perturbe=(0.085, 0.08), et mesure la variation L1 des poids."
+    code: |
+      import numpy as np
+
+      def sensibilite_tangent():
+          # À compléter : retourner (w_a, w_b, variation_L1)
+          return None, None, 0.0
+    solution: |
+      import numpy as np
+
+      def sensibilite_tangent():
+          rf = 0.02
+          s = 0.15
+          rho = 0.90
+          Sigma = np.array([[s * s, rho * s * s], [rho * s * s, s * s]])
+          ones = np.ones(2)
+          ya = np.linalg.solve(Sigma, np.array([0.08, 0.085]) - rf * ones)
+          wa = ya / ya.sum()
+          yb = np.linalg.solve(Sigma, np.array([0.085, 0.08]) - rf * ones)
+          wb = yb / yb.sum()
+          return wa, wb, float(np.sum(np.abs(wa - wb)))
+    test: |
+      wa, wb, diff = sensibilite_tangent()
+      assert diff > 1.0, f"variation attendue > 100%, obtenu {diff}"
+      print(f"w_a={np.round(wa, 2)}, w_b={np.round(wb, 2)}, ||w_a - w_b||_1 = {diff:.2f}")

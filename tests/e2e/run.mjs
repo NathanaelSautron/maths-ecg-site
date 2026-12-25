@@ -104,11 +104,14 @@ try {
     if (SCREENS) await page.screenshot({ path: join(SCREENS, 'programme.png') });
     await page.locator('input[type="search"]').fill('Markowitz');
     attendre((await cartes.count()) >= 1 && (await cartes.count()) < 10, 'filtre recherche Markowitz');
-    await page.getByRole('link', { name: /Théorie du portefeuille de Markowitz/ }).click();
-    await page.getByRole('heading', { level: 1, name: /Théorie du portefeuille de Markowitz/ }).waitFor();
-    await page.getByText('À venir', { exact: true }).waitFor();
-    await page.getByText('Sommaire détaillé', { exact: true }).waitFor();
-    await page.goto(BASE + '#/programme');
+    await page.locator('input[type="search"]').fill('');
+    await page.getByLabel('Filtrer par état').selectOption('a-venir');
+    if ((await cartes.count()) > 0) {
+      await cartes.first().locator('a').first().click();
+      await page.getByText('Sommaire détaillé', { exact: true }).waitFor();
+      await page.getByText('À venir', { exact: true }).waitFor();
+      await page.goto(BASE + '#/programme');
+    }
     await page.getByLabel('Filtrer par état').selectOption('redige');
     attendre((await cartes.count()) === chapitres.length, `attendu ${chapitres.length} rédigés, trouvé ${await cartes.count()}`);
     await page.getByRole('link', { name: 'Variables aléatoires discrètes et lois usuelles', exact: true }).click();

@@ -1,0 +1,139 @@
+entree:
+  - id: e-mkw-quad
+    type: qcm
+    enonce: "Pour une matrice symétrique $\\Sigma$, quel est le gradient de $f(w) = \\frac{1}{2} w^\\top \\Sigma w$ ?"
+    choix:
+      - "$\\Sigma w$"
+      - "$2\\Sigma w$"
+      - "$\\frac{1}{2}\\Sigma w$"
+      - "$w^\\top \\Sigma$"
+    reponses: [0]
+    explication: "$\\nabla\\left(\\frac{1}{2} w^\\top \\Sigma w\\right) = \\Sigma w$ lorsque $\\Sigma^\\top = \\Sigma$."
+  - id: e-mkw-sdp
+    type: vraifaux
+    enonce: "Une matrice de covariance $\\Sigma$ est toujours symétrique positive (ses valeurs propres sont $\\geqslant 0$)."
+    reponse: true
+    explication: "Vrai : $\\forall w \\in \\R^n,\\ w^\\top \\Sigma w = \\V(w^\\top R) \\geqslant 0$."
+  - id: e-mkw-var-somme
+    type: numerique
+    enonce: "Soient $R_1, R_2$ de variances $\\sigma_1^2 = 4$, $\\sigma_2^2 = 9$ et covariance $\\operatorname{Cov}(R_1, R_2) = 1$. Quelle est la variance de $0{,}5 R_1 + 0{,}5 R_2$ ?"
+    reponse: 3.75
+    tolerance: 0.01
+    explication: "$0{,}25 \\times 4 + 0{,}25 \\times 9 + 2 \\times 0{,}25 \\times 1 = 1 + 2{,}25 + 0{,}5 = 3{,}75$."
+  - id: e-mkw-lagrange
+    type: qcm
+    enonce: "À un minimum de $f(w)$ sous contrainte d'égalité $\\mathbf{1}^\\top w = 1$, le gradient $\\nabla f(w^*)$ est :"
+    choix:
+      - "Nul"
+      - "Colinéaire à $\\mathbf{1}$"
+      - "Orthogonal à $\\mathbf{1}$"
+      - "Égal à $w^*$"
+    reponses: [1]
+    explication: "Condition de Lagrange : $\\nabla f(w^*) = \\lambda \\mathbf{1}$."
+  - id: e-mkw-kkt-signe
+    type: vraifaux
+    enonce: "En programmation quadratique convexe ($\\Sigma \\succ 0$) sous contraintes linéaires $w_i \\geqslant 0$ et $\\mathbf{1}^\\top w = 1$, les conditions KKT sont nécessaires et suffisantes pour le minimum global."
+    reponse: true
+    explication: "Vrai : la fonction objectif est strictement convexe et les contraintes sont affines."
+
+sortie:
+  - id: s-mkw-vol-ineq
+    etape: rendement-variance-n
+    type: vraifaux
+    enonce: "Pour des poids positifs ($w_i \\geqslant 0$, $\\sum w_i = 1$), la volatilité $\\sigma_p$ d'un portefeuille est toujours inférieure ou égale à la moyenne pondérée des volatilités $\\sum w_i \\sigma_i$."
+    reponse: true
+    explication: "Vrai : $w^\\top \\Sigma w \\leqslant (\\sum w_i \\sigma_i)^2$ car $|\\rho_{ij}| \\leqslant 1$."
+  - id: s-mkw-diversif-lim
+    etape: rendement-variance-n
+    type: numerique
+    enonce: "Si $n$ actifs ont tous une volatilité $\\sigma = 20\\,\\%$ et une corrélation mutuelle $\\rho = 0{,}25$, vers quelle volatilité (en pourcentage) tend le portefeuille équipondéré lorsque $n \\to +\\infty$ ?"
+    reponse: 10
+    tolerance: 0.01
+    explication: "$\\V(R_p) \\to \\rho\\sigma^2 = 0{,}25 \\times 0{,}04 = 0{,}01 \\implies \\sigma_p \\to 10\\,\\%$."
+  - id: s-mkw-gmvp-2
+    etape: gmvp-frontiere
+    type: numerique
+    enonce: "Pour $2$ actifs de volatilités $\\sigma_1 = 10\\,\\%$, $\\sigma_2 = 20\\,\\%$ et corrélation $\\rho = -1$, quel poids $w_1$ (entre $0$ et $1$) annule totalement le risque du portefeuille ?"
+    reponse: 0.667
+    tolerance: 0.005
+    explication: "$w_1 = \\frac{\\sigma_2}{\\sigma_1 + \\sigma_2} = \\frac{20}{30} = \\frac{2}{3} \\approx 0{,}667$."
+  - id: s-mkw-gmvp-cov
+    etape: gmvp-frontiere
+    type: qcm
+    enonce: "Que vaut $\\operatorname{Cov}(R_{\\text{GMVP}}, R_w)$ pour **tout** portefeuille risqué $w$ ($\\mathbf{1}^\\top w = 1$) ?"
+    choix:
+      - "$0$"
+      - "$\\sigma_w^2$"
+      - "$\\sigma_{\\text{GMVP}}^2$"
+      - "$\\sigma_{\\text{GMVP}}\\,\\sigma_w$"
+    reponses: [2]
+    explication: "$w_{\\text{GMVP}}^\\top \\Sigma w = \\frac{1}{A}\\mathbf{1}^\\top \\Sigma^{-1}\\Sigma w = \\frac{1}{A} = \\sigma_{\\text{GMVP}}^2$."
+  - id: s-mkw-forme-frontiere
+    etape: gmvp-frontiere
+    type: qcm
+    enonce: "Dans le plan $(\\sigma, \\mu)$ (sans actif sans risque et sans contrainte de signe), quelle est la forme géométrique de la frontière de variance minimale ?"
+    choix:
+      - "Une droite"
+      - "Une demi-hyperbole (branche d'hyperbole)"
+      - "Un cercle"
+      - "Une parabole d'axe vertical"
+    reponses: [1]
+    explication: "$\\sigma^2 = \\frac{1}{A} + \\frac{A}{\\Delta}(\\mu_p - \\mu_{\\text{GMVP}})^2$ est une hyperbole dans $(\\sigma, \\mu)$ (et une parabole dans $(\\sigma^2, \\mu)$)."
+  - id: s-mkw-branche-inf
+    etape: gmvp-frontiere
+    type: vraifaux
+    enonce: "Un portefeuille situé sur la branche inférieure de la frontière de variance minimale ($\\mu_p < \\mu_{\\text{GMVP}}$) est efficient."
+    reponse: false
+    explication: "Faux : à volatilité égale, le portefeuille symétrique sur la branche supérieure offre un rendement strictement supérieur."
+  - id: s-mkw-tangent-formule
+    etape: cml-portefeuille-tangent
+    type: qcm
+    enonce: "Pour $r_f < \\mu_{\\text{GMVP}}$, à quel vecteur le portefeuille tangent $w^*$ est-il proportionnel ?"
+    choix:
+      - "$\\Sigma^{-1}\\mathbf{1}$"
+      - "$\\Sigma(\\mu - r_f\\mathbf{1})$"
+      - "$\\mu - r_f\\mathbf{1}$"
+      - "$\\Sigma^{-1}(\\mu - r_f\\mathbf{1})$"
+    reponses: [3]
+    explication: "$w^* = \\frac{\\Sigma^{-1}(\\mu - r_f\\mathbf{1})}{\\mathbf{1}^\\top\\Sigma^{-1}(\\mu - r_f\\mathbf{1})}$."
+  - id: s-mkw-sharpe-max
+    etape: cml-portefeuille-tangent
+    type: numerique
+    enonce: "Pour $2$ actifs indépendants de ratios de Sharpe individuels $S_1 = 0{,}6$ et $S_2 = 0{,}8$, que vaut le ratio de Sharpe maximal $S^* = \\sqrt{S_1^2 + S_2^2}$ du portefeuille tangent ?"
+    reponse: 1
+    tolerance: 0.01
+    explication: "Quand $\\Sigma$ est diagonale, $(S^*)^2 = \\sum (\\frac{\\mu_i - r_f}{\\sigma_i})^2 = 0{,}36 + 0{,}64 = 1 \\implies S^* = 1$ !"
+  - id: s-mkw-cml-pente
+    etape: cml-portefeuille-tangent
+    type: qcm
+    enonce: "Quelle est la pente de la droite de marché des capitaux (CML) dans le plan $(\\sigma, \\mu)$ ?"
+    choix:
+      - "Le ratio de Sharpe maximal $S^* = \\frac{\\mu^* - r_f}{\\sigma^*}$"
+      - "Le taux sans risque $r_f$"
+      - "La variance $\\sigma_{\\text{GMVP}}^2$"
+      - "Le rendement $\\mu^*$"
+    reponses: [0]
+    explication: "L'équation de la CML est $\\mu_p = r_f + S^* \\sigma_p$, de pente $S^*$."
+  - id: s-mkw-tobin
+    etape: cml-portefeuille-tangent
+    type: vraifaux
+    enonce: "Selon le théorème de séparation de Tobin, deux investisseurs ayant des aversions au risque différentes choisissent la même composition relative d'actifs risqués ($w^*$) et n'ajustent que leur part d'actif sans risque."
+    reponse: true
+    explication: "Vrai : tous les portefeuilles efficients avec actif sans risque sont sur la CML, combinaisons de $r_f$ et de $w^*$."
+  - id: s-mkw-long-only
+    etape: contraintes-estimation
+    type: vraifaux
+    enonce: "Ajouter les contraintes $w_i \\geqslant 0$ (*long-only*) peut améliorer le ratio de Sharpe maximal théorique par rapport au problème sans contrainte de signe."
+    reponse: false
+    explication: "Faux : restreindre l'ensemble des portefeuilles admissibles ne peut jamais augmenter un maximum théorique (en revanche cela peut améliorer la performance *out-of-sample* en réduisant le bruit d'estimation !)."
+  - id: s-mkw-rem-gmvp
+    etape: contraintes-estimation
+    type: qcm
+    enonce: "Quel portefeuille parmi les suivants ne dépend **pas** de l'estimation bruitée du vecteur des rendements espérés $\\mu$ ?"
+    choix:
+      - "Le portefeuille tangent $w^*$"
+      - "Le portefeuille de variance minimale globale (GMVP)"
+      - "Un portefeuille efficient de rendement cible $\\mu_p = 10\\,\\%$"
+      - "Le portefeuille maximisant le ratio de Sharpe sous contrainte $w_i \\geqslant 0$"
+    reponses: [1]
+    explication: "Le GMVP ne dépend que de $\\Sigma$ : $w_{\\text{GMVP}} = \\Sigma^{-1}\\mathbf{1} / (\\mathbf{1}^\\top\\Sigma^{-1}\\mathbf{1})$."

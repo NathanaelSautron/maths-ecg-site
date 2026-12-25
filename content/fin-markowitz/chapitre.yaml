@@ -1,0 +1,40 @@
+id: fin-markowitz
+titre: Théorie du portefeuille de Markowitz à n actifs
+prerequis: [theoreme-spectral, optimisation-contraintes, kkt-prog-quadratique]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Finance : rendement espéré wᵀμ et variance wᵀΣw d'un portefeuille à n actifs"
+    - "Finance : portefeuille de variance minimale (GMVP), frontière efficiente et théorème des deux fonds"
+    - "Finance : actif sans risque, droite de marché des capitaux (CML), portefeuille tangent et contraintes réalistes (w_i ≥ 0)"
+manuel:
+  - source: complements
+    chapitre: "Module 8 Finance — Allocation de portefeuille (Markowitz)"
+    pages: "1-22"
+    note: "Gestion d'actifs : optimisation moyenne-variance à n actifs (prix Nobel 1990)."
+objectif:
+  savoirFaire:
+    - Exprimer le rendement espéré et la variance d'un portefeuille à n actifs sous forme matricielle
+    - Calculer analytiquement le portefeuille de variance minimale (GMVP) et la frontière efficiente par Lagrange
+    - Calculer le portefeuille tangent maximisant le ratio de Sharpe et tracer la droite de marché des capitaux (CML)
+    - Intégrer des contraintes long-only (w_i ≥ 0) en Python et diagnostiquer la sensibilité aux erreurs d'estimation de μ
+finance:
+  titre: "Construction du GMVP et du portefeuille tangent sur deux classes d'actifs"
+  probleme: |
+    Un gérant alloue son portefeuille entre un fonds obligataire ($\mu_1 = 6\,\%$, $\sigma_1 = 10\,\%$) et un fonds actions ($\mu_2 = 12\,\%$, $\sigma_2 = 20\,\%$), de corrélation $\rho = 0{,}25$ (donc $\operatorname{Cov}(R_1, R_2) = 0{,}005$), avec un taux sans risque $r_f = 2\,\%$.
+    1. Écrire la matrice de covariance $\Sigma$ et son inverse $\Sigma^{-1}$.
+    2. Calculer le portefeuille de variance minimale globale (**GMVP**), son rendement espéré et sa volatilité.
+    3. Calculer le **portefeuille tangent** $w^*$ maximisant le ratio de Sharpe et son ratio de Sharpe maximal $S^*$.
+  resolution: |
+    1. $\Sigma = \begin{pmatrix} 0{,}01 & 0{,}005 \\ 0{,}005 & 0{,}04 \end{pmatrix}$, de déterminant $\det\Sigma = 0{,}0004 - 0{,}000025 = 0{,}000375 = \frac{3}{8000}$, d'où :
+       $$\Sigma^{-1} = \frac{1}{0{,}000375}\begin{pmatrix} 0{,}04 & -0{,}005 \\ -0{,}005 & 0{,}01 \end{pmatrix} = \frac{40}{3}\begin{pmatrix} 8 & -1 \\ -1 & 2 \end{pmatrix}.$$
+    2. On calcule $\Sigma^{-1}\mathbf{1} = \frac{40}{3}\binom{7}{1}$, de somme $A = \mathbf{1}^\top \Sigma^{-1}\mathbf{1} = \frac{320}{3}$. Donc :
+       $$w_{\text{GMVP}} = \frac{\Sigma^{-1}\mathbf{1}}{\mathbf{1}^\top\Sigma^{-1}\mathbf{1}} = \begin{pmatrix} 7/8 \\ 1/8 \end{pmatrix} = \begin{pmatrix} 87{,}5\,\% \\ 12{,}5\,\% \end{pmatrix}, \quad \mu_{\text{GMVP}} = 6{,}75\,\%, \quad \sigma_{\text{GMVP}} = \sqrt{\frac{1}{A}} = \sqrt{\frac{3}{320}} \approx 9{,}682\,\%.$$
+       Remarque clé : ajouter $12{,}5\,\%$ d'actions deux fois plus volatiles fait **baisser** le risque sous $10\,\%$ !
+    3. Avec $\mu - r_f\mathbf{1} = \binom{0{,}04}{0{,}10}$, on obtient $\Sigma^{-1}(\mu - r_f\mathbf{1}) = \frac{40}{3}\binom{0{,}22}{0{,}16}$, de somme $\frac{40}{3} \times 0{,}38$. En normalisant :
+       $$w^* = \begin{pmatrix} 11/19 \\ 8/19 \end{pmatrix} \approx \begin{pmatrix} 57{,}89\,\% \\ 42{,}11\,\% \end{pmatrix}, \quad \mu^* \approx 8{,}526\,\%, \quad \sigma^* \approx 11{,}349\,\%, \quad S^* = \frac{\mu^* - r_f}{\sigma^*} \approx 0{,}5750.$$
+visualisations:
+  - id: frontiere-markowitz
+    titre: "Frontière efficiente de Markowitz, GMVP et droite de marché des capitaux (CML)"
+    description: "Fais varier la corrélation ρ entre les deux actifs et le taux sans risque r_f pour observer le gain de diversification et le déplacement du portefeuille tangent."

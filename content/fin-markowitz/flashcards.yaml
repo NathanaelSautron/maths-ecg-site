@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-mkw-mom
+    type: formule
+    recto: "Rendement espéré et variance d'un portefeuille de poids $w$ ($\\mathbf{1}^\\top w = 1$) sur $n$ actifs ($\\mu, \\Sigma$) ?"
+    verso: "$\\E(R_p) = w^\\top \\mu$ et $\\V(R_p) = w^\\top \\Sigma w$ (et $\\operatorname{Cov}(w^\\top R, v^\\top R) = w^\\top \\Sigma v$)."
+  - id: fc-mkw-diversif
+    type: formule
+    recto: "Variance d'un portefeuille équipondéré de $n$ actifs de même variance $\\sigma^2$ et corrélation commune $\\rho \\in [0, 1]$ ?"
+    verso: "$\\V(R_p) = \\frac{1 - \\rho}{n}\\sigma^2 + \\rho\\sigma^2 \\xrightarrow[n \\to +\\infty]{} \\rho\\sigma^2$ (risque systématique incompressible)."
+  - id: fc-mkw-gmvp
+    type: formule
+    recto: "Poids, rendement et variance du portefeuille de variance minimale globale (GMVP, sans contrainte de signe) ?"
+    verso: "$w_{\\text{GMVP}} = \\frac{\\Sigma^{-1}\\mathbf{1}}{A}$, $\\mu_{\\text{GMVP}} = \\frac{B}{A}$, $\\sigma_{\\text{GMVP}}^2 = \\frac{1}{A}$, où $A = \\mathbf{1}^\\top\\Sigma^{-1}\\mathbf{1}$ et $B = \\mathbf{1}^\\top\\Sigma^{-1}\\mu$."
+  - id: fc-mkw-2actifs
+    type: formule
+    recto: "Poids $w_1^{\\text{GMVP}}$ pour $2$ actifs de variances $\\sigma_1^2, \\sigma_2^2$ et covariance $\\sigma_{12}$ ?"
+    verso: "$w_1^{\\text{GMVP}} = \\frac{\\sigma_2^2 - \\sigma_{12}}{\\sigma_1^2 + \\sigma_2^2 - 2\\sigma_{12}}$ (et $w_2 = 1 - w_1$)."
+  - id: fc-mkw-hyperbole
+    type: formule
+    recto: "Équation de la frontière de variance minimale en fonction de $A, B, C$ et $\\Delta = AC - B^2 > 0$ ?"
+    verso: "$\\sigma^2(\\mu_p) = \\frac{A\\mu_p^2 - 2B\\mu_p + C}{\\Delta} = \\frac{1}{A} + \\frac{A}{\\Delta}(\\mu_p - \\mu_{\\text{GMVP}})^2$ (hyperbole dans le plan $(\\sigma, \\mu)$)."
+  - id: fc-mkw-2fonds
+    type: definition
+    recto: "Qu'énonce le théorème de séparation à deux fonds (Markowitz sans actif sans risque) ?"
+    verso: "Tout portefeuille de la frontière de variance minimale est une combinaison affine de deux portefeuilles distincts quelconques de la frontière."
+  - id: fc-mkw-tangent
+    type: formule
+    recto: "Formule du portefeuille tangent $w^*$ et du ratio de Sharpe maximal $S^*$ (pour $r_f < \\mu_{\\text{GMVP}}$) ?"
+    verso: "$w^* = \\frac{\\Sigma^{-1}(\\mu - r_f\\mathbf{1})}{\\mathbf{1}^\\top\\Sigma^{-1}(\\mu - r_f\\mathbf{1})}$ et $S^* = \\sqrt{(\\mu - r_f\\mathbf{1})^\\top \\Sigma^{-1}(\\mu - r_f\\mathbf{1})}$."
+  - id: fc-mkw-cml
+    type: formule
+    recto: "Équation de la droite de marché des capitaux (CML) et théorème de séparation de Tobin ?"
+    verso: "$\\mu_p = r_f + S^* \\sigma_p$ : tout investisseur optimal combine l'actif sans risque et le même portefeuille tangent $w^*$."
+  - id: fc-mkw-hyp-rf
+    type: hypotheses
+    recto: "Quelle condition sur $r_f$ garantit que $w^* \\propto \\Sigma^{-1}(\\mu - r_f\\mathbf{1})$ maximise (et non minimise) le ratio de Sharpe ?"
+    verso: "$r_f < \\mu_{\\text{GMVP}} = \\frac{B}{A}$, ce qui équivaut à $\\mathbf{1}^\\top\\Sigma^{-1}(\\mu - r_f\\mathbf{1}) = B - A r_f > 0$."
+  - id: fc-mkw-instab
+    type: methode
+    recto: "Pourquoi Markowitz non contraint est-il instable hors échantillon, et comment y remédier ?"
+    verso: "L'inversion $\\Sigma^{-1}$ amplifie les erreurs d'estimation sur $\\mu$ (*error maximization*). Remèdes : contraintes $w_i \\geqslant 0$, shrinkage de $\\Sigma$ (Ledoit-Wolf), GMVP, Risk Parity ou Black-Litterman."

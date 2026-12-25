@@ -1,0 +1,24 @@
+resume: "L'optimisation moyenne-variance de Markowitz minimise wᵀΣw sous contraintes linéaires. Sans contrainte de signe, le GMVP et le portefeuille tangent (Sharpe maximal) ont des formules fermées via Σ⁻¹ ; avec contraintes long-only (w_i ≥ 0), on résout un programme quadratique convexe."
+sections:
+  - titre: Moments d'un portefeuille à n actifs
+    statut: demontre
+    contenu: |
+      Pour $w \in \R^n$ ($\mathbf{1}^\top w = 1$), $\mu = \E(R)$ et $\Sigma = \operatorname{Cov}(R) \in \mathcal{S}_n^{++}(\R)$ :
+      $$\E(R_p) = w^\top \mu, \qquad \V(R_p) = w^\top \Sigma w, \qquad \operatorname{Cov}(w^\top R, v^\top R) = w^\top \Sigma v.$$
+      Pour $n$ actifs équipondérés de variance $\sigma^2$ et corrélation $\rho$ : $\V(R_p) = \frac{1-\rho}{n}\sigma^2 + \rho\sigma^2 \to \rho\sigma^2$.
+  - titre: GMVP et frontière efficiente (sans contrainte de signe)
+    statut: demontre
+    contenu: |
+      Avec $A = \mathbf{1}^\top\Sigma^{-1}\mathbf{1}$, $B = \mathbf{1}^\top\Sigma^{-1}\mu$, $C = \mu^\top\Sigma^{-1}\mu$ et $\Delta = AC - B^2 > 0$ :
+      - **GMVP** : $w_{\text{GMVP}} = \frac{\Sigma^{-1}\mathbf{1}}{A}$, $\mu_{\text{GMVP}} = \frac{B}{A}$, $\sigma_{\text{GMVP}}^2 = \frac{1}{A}$ (et $\forall w,\ \operatorname{Cov}(R_{\text{GMVP}}, R_w) = \sigma_{\text{GMVP}}^2$).
+      - **Frontière** : $\sigma^2(\mu_p) = \frac{1}{A} + \frac{A}{\Delta}(\mu_p - \mu_{\text{GMVP}})^2$ (hyperbole ; branche efficiente : $\mu_p \geqslant \mu_{\text{GMVP}}$).
+  - titre: Actif sans risque, CML et portefeuille tangent
+    statut: demontre
+    contenu: |
+      Sous $r_f < \mu_{\text{GMVP}}$ :
+      - **Portefeuille tangent** (Sharpe maximal) : $w^* = \frac{\Sigma^{-1}(\mu - r_f\mathbf{1})}{\mathbf{1}^\top\Sigma^{-1}(\mu - r_f\mathbf{1})}$, $S^* = \sqrt{(\mu - r_f\mathbf{1})^\top\Sigma^{-1}(\mu - r_f\mathbf{1})}$.
+      - **Droite de marché des capitaux (CML)** : $\mu_p = r_f + S^*\,\sigma_p$ (théorème de séparation de Tobin).
+  - titre: Contraintes réalistes et limites pratiques
+    statut: simplifie
+    contenu: |
+      Sous $w_i \geqslant 0$ et plafonds $w_i \leqslant w_{\max}$, on résout un programme quadratique convexe (KKT / solveur QP). En pratique, $\Sigma^{-1}$ amplifie les erreurs sur $\mu$ (*error maximization*) : on régularise par *long-only*, *shrinkage* de $\Sigma$, GMVP, Risk Parity ou Black-Litterman.

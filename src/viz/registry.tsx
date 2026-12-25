@@ -34,6 +34,7 @@ import { BrownienIto } from './BrownienIto';
 import { GarchVolatilite } from './GarchVolatilite';
 import { SerieSommePartielle } from './SerieSommePartielle';
 import { ObligationConvexite } from './ObligationConvexite';
+import { FrontiereMarkowitz } from './FrontiereMarkowitz';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -71,6 +72,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'garch-volatilite': GarchVolatilite,
   'serie-somme-partielle': SerieSommePartielle,
   'obligation-convexite': ObligationConvexite,
+  'frontiere-markowitz': FrontiereMarkowitz,
 };
 
 export function Viz({ id }: { id: string }) {

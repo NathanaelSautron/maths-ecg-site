@@ -1,0 +1,15 @@
+pont:
+  titre: "Markowitz en gestion d'actifs : Black-Litterman, Risk Parity et Shrinkage"
+  sections:
+    - titre: Modèle de Black-Litterman (Goldman Sachs, 1992)
+      horsProgramme: true
+      contenu: |
+        Pour éviter d'estimer $\mu$ par une moyenne historique trop bruitée, Black et Litterman inversent Markowitz à partir du portefeuille de marché $w_M$ pour extraire les rendements d'équilibre implicites $\Pi = \delta \Sigma w_M$, puis les combinent de manière bayésienne avec les convictions (*views*) subjectives du gérant.
+    - titre: "Risk Parity (All Weather) et Minimum Variance"
+      horsProgramme: true
+      contenu: |
+        En raison de l'instabilité de $\mu$, de nombreux fonds institutionnels construisent leur allocation uniquement à partir de $\Sigma$ : soit le portefeuille **GMVP** (qui minimise $w^\top\Sigma w$ sans utiliser $\mu$), soit la **Risk Parity** (chaque classe d'actifs contribue également au risque total : $w_i (\Sigma w)_i = \frac{1}{n} w^\top\Sigma w$).
+    - titre: Shrinkage de Ledoit-Wolf pour la matrice de covariance
+      horsProgramme: true
+      contenu: |
+        Lorsque le nombre d'actifs $n$ n'est pas négligeable devant la longueur d'historique $T$, la matrice empirique $\hat{\Sigma}$ est mal conditionnée (voire singulière si $n > T$). L'estimateur de Ledoit-Wolf remplace $\hat{\Sigma}$ par une combinaison convexe $(1 - \lambda)\hat{\Sigma} + \lambda F$ (vers une cible structurée $F$, par ex. diagonale ou corrélation constante), stabilisant l'inversion $\Sigma^{-1}$.

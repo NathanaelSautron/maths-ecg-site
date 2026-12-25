@@ -1,0 +1,112 @@
+rappelECT: |
+  **En 2 minutes (algèbre bilinéaire & optimisation quadratique).** Si $\Sigma \in \mathcal{S}_n^{++}(\R)$ est symétrique définie positive (chapitre 2.3), alors $w \mapsto \frac{1}{2} w^\top \Sigma w$ est strictement convexe de gradient $\Sigma w$ et de hessienne $\Sigma$ (chapitre 4.2). Sous contraintes linéaires d'égalité, les multiplicateurs de Lagrange (chapitre 4.3) donnent une solution analytique exacte ; sous contraintes d'inégalité ($w_i \geqslant 0$), on bascule sur KKT et la programmation quadratique (chapitre 7.3).
+
+etapes:
+  - id: rendement-variance-n
+    titre: "Rendement espéré et variance d'un portefeuille à n actifs"
+    intuition: |
+      Dans un portefeuille à $n$ actifs de poids $w = (w_1, \dots, w_n)^\top$ (avec $\sum_{i=1}^n w_i = \mathbf{1}^\top w = 1$), le rendement espéré est une simple moyenne pondérée, mais la **variance** fait intervenir les $n(n - 1)$ termes de **covariance croisée**. À grande taille ($n$ grand), ce sont les covariances — et non les variances individuelles — qui dominent le risque total : c'est le moteur mathématique de la diversification.
+    exemple: |
+      Pour $n$ actifs équipondérés ($w_i = 1/n$) de même variance $\sigma^2$ et de corrélation commune $\rho \in [0, 1]$ :
+      $$\V(R_p) = \frac{1}{n^2}\bigl(n\sigma^2 + n(n-1)\rho\sigma^2\bigr) = \frac{1 - \rho}{n}\sigma^2 + \rho\sigma^2 \xrightarrow[n \to +\infty]{} \rho\sigma^2.$$
+      Le risque spécifique $\frac{1-\rho}{n}\sigma^2$ disparaît par diversification, mais le risque systématique $\rho\sigma^2$ demeure incompressible !
+    enonce: |
+      **Formules matricielles *(démontrées)*.** Soit $R = (R_1, \dots, R_n)^\top$ le vecteur des rendements aléatoires d'espérance $\mu = \E(R) \in \R^n$ et de matrice de covariance $\Sigma = \operatorname{Cov}(R) \in \mathcal{S}_n^{++}(\R)$ (supposée définie positive : aucun actif n'est redondant). Pour tout vecteur de poids $w \in \R^n$ tel que $\mathbf{1}^\top w = 1$ ($R_p = w^\top R$) :
+      $$\E(R_p) = w^\top \mu = \sum_{i=1}^n w_i \mu_i, \qquad \V(R_p) = w^\top \Sigma w = \sum_{i=1}^n w_i^2 \sigma_i^2 + 2 \sum_{1 \leqslant i < j \leqslant n} w_i w_j \operatorname{Cov}(R_i, R_j).$$
+      De plus, pour deux portefeuilles $w$ et $v$, $\operatorname{Cov}(w^\top R, v^\top R) = w^\top \Sigma v$.
+    piege: |
+      La volatilité d'un portefeuille $\sigma_p = \sqrt{w^\top \Sigma w}$ n'est **pas** la moyenne pondérée des volatilités $\sum w_i \sigma_i$ ! Par l'inégalité triangulaire (Cauchy-Schwarz), pour $w_i \geqslant 0$, on a toujours $\sigma_p \leqslant \sum_{i=1}^n w_i \sigma_i$, avec inégalité stricte dès qu'au moins deux actifs ont un poids $w_i > 0$ et une corrélation $< 1$.
+    question:
+      id: q-mkw-diversif
+      type: numerique
+      enonce: "On forme un portefeuille équipondéré de $n = 4$ actifs indépendants ($\\rho = 0$) ayant chacun une volatilité $\\sigma = 20\\,\\%$. Quelle est la volatilité du portefeuille (en pourcentage, ex. $10$) ?"
+      reponse: 10
+      tolerance: 0.01
+      explication: "$\\V(R_p) = \\frac{\\sigma^2}{n} = \\frac{0{,}04}{4} = 0{,}01 \\implies \\sigma_p = \\frac{\\sigma}{\\sqrt{n}} = \\frac{20\\,\\%}{2} = 10\\,\\%$."
+
+  - id: gmvp-frontiere
+    titre: "Résolution par Lagrange : GMVP et frontière efficiente"
+    intuition: |
+      Pour un rendement cible $\mu_p$, on cherche le portefeuille de variance minimale satisfaisant $\mathbf{1}^\top w = 1$ et $\mu^\top w = \mu_p$. Sans contrainte de signe ($w_i \in \R$, vente à découvert autorisée), le lagrangien donne une solution **analytique exacte**, et la courbe $(\sigma(\mu_p), \mu_p)$ est une **hyperbole** (la frontière de Markowitz), dont seule la branche supérieure ($\mu_p \geqslant \mu_{\text{GMVP}}$) est efficiente.
+    exemple: |
+      Pour $3$ actifs indépendants de volatilités $(10\,\%, 20\,\%, 30\,\%)$, $\Sigma^{-1} = \operatorname{diag}(100, 25, 100/9)$, donc les poids du GMVP sont proportionnels à $1/\sigma_i^2$, soit $w_{\text{GMVP}} = \left(\frac{36}{49}, \frac{9}{49}, \frac{4}{49}\right)$ et $\sigma_{\text{GMVP}} = \frac{3}{35} \approx 8{,}57\,\%$ (sous les $10\,\%$ du meilleur actif seul !).
+    enonce: |
+      **Théorème — GMVP et frontière de Markowitz *(démontré par Lagrange)*.** Soit $\Sigma \in \mathcal{S}_n^{++}(\R)$ et $\mu$ non colinéaire à $\mathbf{1}$. On pose :
+      $$A = \mathbf{1}^\top \Sigma^{-1}\mathbf{1} > 0, \qquad B = \mathbf{1}^\top \Sigma^{-1}\mu, \qquad C = \mu^\top \Sigma^{-1}\mu > 0, \qquad \Delta = AC - B^2 > 0$$
+      *(stricte positivité de $\Delta$ par Cauchy-Schwarz pour le produit scalaire $\langle u, v \rangle_{\Sigma^{-1}} = u^\top \Sigma^{-1} v$)*.
+      1. **Portefeuille de variance minimale globale (GMVP)** ($\min \frac{1}{2}w^\top \Sigma w$ s.c. $\mathbf{1}^\top w = 1$) :
+         $$w_{\text{GMVP}} = \frac{\Sigma^{-1}\mathbf{1}}{A}, \qquad \mu_{\text{GMVP}} = \frac{B}{A}, \qquad \sigma_{\text{GMVP}}^2 = \frac{1}{A}.$$
+      2. **Frontière de variance minimale** ($\min \frac{1}{2}w^\top \Sigma w$ s.c. $\mathbf{1}^\top w = 1$ et $\mu^\top w = \mu_p$) :
+         $$w^*(\mu_p) = \lambda_1 \Sigma^{-1}\mathbf{1} + \lambda_2 \Sigma^{-1}\mu, \qquad \sigma^2(\mu_p) = \frac{A\mu_p^2 - 2B\mu_p + C}{\Delta} = \frac{1}{A} + \frac{A}{\Delta}\left(\mu_p - \frac{B}{A}\right)^2.$$
+      3. **Théorème de séparation à deux fonds** : tout portefeuille de la frontière est combinaison affine de **deux** portefeuilles distincts de la frontière (par ex. $w_{\text{GMVP}}$ et $w_1 = \Sigma^{-1}\mu / B$ si $B \neq 0$).
+    piege: |
+      La branche inférieure de l'hyperbole ($\mu_p < \mu_{\text{GMVP}}$) minimise bien la variance à rendement fixé, mais elle est **dominée** : à volatilité égale, la branche supérieure ($\mu_p > \mu_{\text{GMVP}}$) offre un rendement strictement plus élevé ! Seule la demi-hyperbole supérieure est la **frontière efficiente**.
+    question:
+      id: q-mkw-gmvp-indep
+      type: numerique
+      enonce: "Pour $2$ actifs indépendants de variances $\\sigma_1^2 = 1$ et $\\sigma_2^2 = 3$, quel est le poids $w_1$ du portefeuille de variance minimale (GMVP) ?"
+      reponse: 0.75
+      tolerance: 0.01
+      explication: "Les poids sont proportionnels à $1/\\sigma_i^2$ : $w_1 = \\frac{1/1}{1/1 + 1/3} = \\frac{3}{4} = 0{,}75$."
+
+  - id: cml-portefeuille-tangent
+    titre: "Actif sans risque, CML et portefeuille tangent"
+    intuition: |
+      Si l'on introduit un **actif sans risque** de rendement $r_f$ (volatilité nulle), combiner $r_f$ avec un portefeuille risqué $w$ trace une **demi-droite** dans le plan $(\sigma, \mu)$ de pente égale au **ratio de Sharpe** $\frac{\mu_w - r_f}{\sigma_w}$. La meilleure demi-droite possible est la **tangente** à la frontière efficiente : c'est la **droite de marché des capitaux (CML)**, qui touche l'hyperbole en un unique **portefeuille tangent** $w^*$.
+    exemple: |
+      Si le portefeuille tangent a $\mu^* = 8{,}53\,\%$, $\sigma^* = 11{,}35\,\%$ et $r_f = 2\,\%$ ($S^* \approx 0{,}575$), un investisseur prudent qui accepte une volatilité cible $\sigma_c = 5{,}675\,\%$ place simplement $50\,\%$ dans le portefeuille tangent et $50\,\%$ dans l'actif sans risque : il obtient $\mu_c = 2\,\% + 0{,}5 \times 6{,}53\,\% = 5{,}265\,\%$ !
+    enonce: |
+      **Théorème — Portefeuille tangent et CML *(démontré)*.** Supposons $r_f < \mu_{\text{GMVP}} = \frac{B}{A}$ (soit $\mathbf{1}^\top \Sigma^{-1}(\mu - r_f\mathbf{1}) > 0$).
+      1. Le portefeuille risqué $w^*$ ($\mathbf{1}^\top w^* = 1$) qui **maximise le ratio de Sharpe** $S(w) = \frac{w^\top \mu - r_f}{\sqrt{w^\top \Sigma w}}$ est unique et vaut :
+         $$w^* = \frac{\Sigma^{-1}(\mu - r_f \mathbf{1})}{\mathbf{1}^\top \Sigma^{-1}(\mu - r_f \mathbf{1})}.$$
+      2. **Ratio de Sharpe maximal** : $S^* = \sqrt{(\mu - r_f \mathbf{1})^\top \Sigma^{-1} (\mu - r_f \mathbf{1})}$.
+      3. **Théorème de séparation de Tobin (CML)** : tous les investisseurs optimaux combinent l'actif sans risque et le **même** portefeuille risqué tangent $w^*$, le long de la **Capital Market Line (CML)** :
+         $$\mu_p = r_f + S^*\,\sigma_p.$$
+         Seule la proportion $\alpha \in \R_+$ investie dans $w^*$ dépend de l'aversion au risque de l'investisseur ($\alpha < 1$ : prêt au taux $r_f$ ; $\alpha > 1$ : emprunt avec levier).
+    piege: |
+      L'hypothèse $r_f < \mu_{\text{GMVP}}$ est indispensable ! Si $r_f > \mu_{\text{GMVP}}$, alors $\mathbf{1}^\top\Sigma^{-1}(\mu - r_f\mathbf{1}) < 0$ et la formule $\frac{\Sigma^{-1}(\mu - r_f\mathbf{1})}{\mathbf{1}^\top\Sigma^{-1}(\mu - r_f\mathbf{1})}$ donne le point de tangence sur la branche **inférieure** (minimisant le ratio de Sharpe) !
+    question:
+      id: q-mkw-cml
+      type: numerique
+      enonce: "Le portefeuille tangent a $\\mu^* = 10\\,\\%$, $\\sigma^* = 16\\,\\%$ et le taux sans risque vaut $r_f = 2\\,\\%$. Quel rendement espéré (en pourcentage) obtient-on sur la CML pour une volatilité cible de $8\\,\\%$ ?"
+      reponse: 6
+      tolerance: 0.01
+      explication: "Sharpe maximal $S^* = \\frac{10 - 2}{16} = 0{,}5$, d'où $\\mu_p = 2\\,\\% + 0{,}5 \\times 8\\,\\% = 6\\,\\%$ (soit $50\\,\\%$ dans $w^*$ et $50\\,\\%$ sans risque)."
+
+  - id: contraintes-estimation
+    titre: "Contraintes réalistes (long-only) et sensibilité aux erreurs sur μ"
+    intuition: |
+      Sur papier, Markowitz non contraint est magnifique. En pratique sur $n = 50$ actions, la formule $w^* \propto \Sigma^{-1}(\mu - r_f\mathbf{1})$ donne souvent des poids extrêmes ($+300\,\%$ sur une action, $-250\,\%$ sur une autre) qui explosent dès qu'on modifie $\mu_i$ de $0{,}5\,\%$ ! C'est le problème d'**error maximization** (Michaud), qui motive les contraintes $w_i \geqslant 0$ et la régularisation.
+    exemple: |
+      Si deux actions ont une corrélation $\rho = 0{,}95$ et des rendements espérés estimés à $8{,}0\,\%$ et $8{,}5\,\%$, $\Sigma$ est presque singulière (mauvais conditionnement) : $\Sigma^{-1}$ amplifie la minuscule différence $0{,}5\,\%$ (pourtant purement bruitée !) en positions longues/courtes gigantesques.
+    enonce: |
+      **Problème contraint (Programmation Quadratique, chapitre 7.3) *(admis pour les algorithmes)*.** En gestion d'actifs réelle, on résout numériquement (via KKT / `scipy.optimize` ou solveur QP) :
+      $$\min_{w \in \R^n} \frac{1}{2} w^\top \Sigma w \quad \text{s.c.}\quad \mathbf{1}^\top w = 1,\quad \mu^\top w \geqslant \mu_p,\quad 0 \leqslant w_i \leqslant w_{\max}.$$
+      **Pourquoi Markowitz brut est instable en pratique :**
+      1. **Erreur d'estimation sur $\mu$** : pour estimer un rendement annuel à $\pm 1\,\%$ avec $\sigma = 20\,\%$, il faudrait $T \approx (2 \times 20)^2 = 1\,600$ ans de données (chapitre 6.2) ! Or $w^*$ est environ $10\times$ plus sensible aux erreurs sur $\mu$ qu'à celles sur $\Sigma$.
+      2. **Mauvais conditionnement de $\Sigma$** : si les actifs sont fortement corrélés ou si $T$ est proche de $n$, les petites valeurs propres de $\hat{\Sigma}$ sont bruitées et $\hat{\Sigma}^{-1}$ les inverse en poids énormes.
+      3. **Remèdes industriels** : contrainte *long-only* ($w_i \geqslant 0$, qui agit comme une régularisation $\ell_1$), *shrinkage* de $\Sigma$ (Ledoit-Wolf), portefeuille **GMVP** (qui n'utilise pas $\mu$ !), **Risk Parity**, ou modèle **Black-Litterman** (bayésien).
+    piege: |
+      Ne pas confondre la performance *in-sample* (sur les données qui ont servi à estimer $\hat{\mu}, \hat{\Sigma}$, où Markowitz est par construction optimal) et la performance *out-of-sample* : sur données réelles, le simple portefeuille équipondéré $1/n$ bat souvent Markowitz non contraint si $\mu$ n'est pas régularisé !
+    question:
+      id: q-mkw-stabilite
+      type: qcm
+      enonce: "Quelle entrée du modèle de Markowitz est généralement la plus difficile à estimer précisément et la plus déstabilisatrice pour les poids $w^*$ ?"
+      choix:
+        - "Le taux sans risque $r_f$"
+        - "La contrainte budgétaire $\\mathbf{1}^\\top w = 1$"
+        - "Le vecteur des rendements espérés $\\mu$"
+        - "Le nombre d'actifs $n$"
+      reponses: [2]
+      explication: "Les rendements espérés $\\mu$ ont un rapport signal/bruit très faible : une petite erreur sur $\\mu$ est fortement amplifiée par $\\Sigma^{-1}$."
+
+methodes:
+  - id: m-mkw-gmvp-tan
+    si: "On donne $\\mu$, $\\Sigma$ et $r_f$ et on demande le GMVP ou le portefeuille tangent (sans contrainte de signe)."
+    alors: "1) Calculer $\\Sigma^{-1}$ (ou résoudre le système linéaire $\\Sigma z = \\mathbf{1}$ puis $\\Sigma y = \\mu - r_f\\mathbf{1}$) ; 2) Normaliser $w_{\\text{GMVP}} = z / (\\mathbf{1}^\\top z)$ et $w^* = y / (\\mathbf{1}^\\top y)$ ; 3) Vérifier $\\mathbf{1}^\\top y > 0$ (soit $r_f < \\mu_{\\text{GMVP}}$)."
+  - id: m-mkw-2actifs
+    si: "Le portefeuille ne contient que $n = 2$ actifs risqués de variances $\\sigma_1^2, \\sigma_2^2$ et covariance $\\sigma_{12}$."
+    alors: "Utiliser directement la formule fermée $w_1^{\\text{GMVP}} = \\frac{\\sigma_2^2 - \\sigma_{12}}{\\sigma_1^2 + \\sigma_2^2 - 2\\sigma_{12}}$ et $w_2^{\\text{GMVP}} = 1 - w_1^{\\text{GMVP}}$, obtenue en annulant la dérivée de $w_1^2\\sigma_1^2 + (1-w_1)^2\\sigma_2^2 + 2 w_1(1-w_1)\\sigma_{12}$."
+  - id: m-mkw-contraint
+    si: "On impose des contraintes $w_i \\geqslant 0$ ou $w_i \\leqslant w_{\\max}$."
+    alors: "Il n'y a plus de formule matricielle directe : vérifier les conditions KKT à la main pour $n = 2, 3$ (cas actif / inactif), ou résoudre le programme quadratique convexe en Python (`scipy.optimize.minimize` méthode SLSQP)."
