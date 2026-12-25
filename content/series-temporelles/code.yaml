@@ -1,0 +1,120 @@
+code:
+  - id: py-st-ar1-mco
+    langage: python
+    titre: "Simuler un AR(1) et estimer (c, phi) par MCO"
+    consigne: "Simule 4 000 observations de X_t = 0.2 + 0.7 * X_{t-1} + eps_t (eps_t ~ N(0, 0.5^2)), puis estime (c_hat, phi_hat) par moindres carrés ordinaires et l'ACF empirique au décalage 1."
+    code: |
+      import numpy as np
+
+      def simuler_et_estimer_ar1(c=0.2, phi=0.7, sigma=0.5, T=4000, seed=42):
+          rng = np.random.default_rng(seed)
+          # À compléter : simuler X (taille T), puis estimer (c_hat, phi_hat) par MCO
+          return 0.0, 0.0, 0.0
+    solution: |
+      import numpy as np
+
+      def simuler_et_estimer_ar1(c=0.2, phi=0.7, sigma=0.5, T=4000, seed=42):
+          rng = np.random.default_rng(seed)
+          eps = rng.normal(0.0, sigma, size=T)
+          x = np.zeros(T)
+          x[0] = c / (1.0 - phi)
+          for t in range(1, T):
+              x[t] = c + phi * x[t - 1] + eps[t]
+          A = np.column_stack([np.ones(T - 1), x[:-1]])
+          c_hat, phi_hat = np.linalg.lstsq(A, x[1:], rcond=None)[0]
+          xc = x - x.mean()
+          acf1 = float(np.dot(xc[1:], xc[:-1]) / np.dot(xc, xc))
+          return float(c_hat), float(phi_hat), acf1
+    test: |
+      c_hat, phi_hat, acf1 = simuler_et_estimer_ar1()
+      assert abs(c_hat - 0.2) < 0.04, f"c_hat={c_hat}"
+      assert abs(phi_hat - 0.7) < 0.04, f"phi_hat={phi_hat}"
+      assert abs(acf1 - 0.7) < 0.04, f"acf1={acf1}"
+      print(f"c_hat={c_hat:.3f}, phi_hat={phi_hat:.3f}, acf1={acf1:.3f}")
+
+  - id: py-st-garch-sim
+    langage: python
+    titre: "Faits stylisés sur une série GARCH(1,1) simulée"
+    consigne: "Simule 10 000 rendements GARCH(1,1) (omega=1e-5, alpha=0.10, beta=0.85), puis vérifie que l'ACF(1) de r_t est proche de 0, que l'ACF(1) de r_t^2 est nettement positive et que le kurtosis empirique dépasse 3."
+    code: |
+      import numpy as np
+
+      def faits_stylises_garch(omega=1e-5, alpha=0.10, beta=0.85, T=10000, seed=7):
+          rng = np.random.default_rng(seed)
+          # À compléter : retourner (acf1_r, acf1_r2, kurtosis)
+          return 0.0, 0.0, 0.0
+    solution: |
+      import numpy as np
+
+      def faits_stylises_garch(omega=1e-5, alpha=0.10, beta=0.85, T=10000, seed=7):
+          rng = np.random.default_rng(seed)
+          z = rng.standard_normal(T)
+          r = np.zeros(T)
+          sig2 = np.zeros(T)
+          sig2[0] = omega / (1.0 - alpha - beta)
+          r[0] = np.sqrt(sig2[0]) * z[0]
+          for t in range(1, T):
+              sig2[t] = omega + alpha * r[t - 1] ** 2 + beta * sig2[t - 1]
+              r[t] = np.sqrt(sig2[t]) * z[t]
+          rc = r - r.mean()
+          acf1_r = float(np.dot(rc[1:], rc[:-1]) / np.dot(rc, rc))
+          r2 = r ** 2
+          r2c = r2 - r2.mean()
+          acf1_r2 = float(np.dot(r2c[1:], r2c[:-1]) / np.dot(r2c, r2c))
+          kurt = float(np.mean(rc ** 4) / (np.mean(rc ** 2) ** 2))
+          return acf1_r, acf1_r2, kurt
+    test: |
+      acf_r, acf_r2, kurt = faits_stylises_garch()
+      assert abs(acf_r) < 0.05, f"acf_r={acf_r}"
+      assert acf_r2 > 0.10, f"acf_r2={acf_r2}"
+      assert kurt > 3.5, f"kurt={kurt}"
+      print(f"ACF(r)={acf_r:.3f}, ACF(r^2)={acf_r2:.3f}, kurtosis={kurt:.2f}")
+
+  - id: py-st-garch-loglik
+    langage: python
+    titre: "Log-vraisemblance gaussienne et prévision GARCH(1,1)"
+    consigne: "Écris deux fonctions : garch_neg_loglik(params, r) qui calcule l'opposé de la log-vraisemblance gaussienne (à la constante ln(2*pi) près), et prevision_garch(omega, alpha, beta, sig2_t1, h) qui retourne la variance prévue à horizon h >= 1."
+    code: |
+      import numpy as np
+
+      def garch_neg_loglik(params, r):
+          omega, alpha, beta = params
+          # À compléter : retourner 0.5 * sum(log(sig2_t) + r_t^2 / sig2_t)
+          return 0.0
+
+      def prevision_garch(omega, alpha, beta, sig2_t1, h):
+          # À compléter : retourner E(sigma_{t+h}^2 | F_t)
+          return 0.0
+    solution: |
+      import numpy as np
+
+      def garch_neg_loglik(params, r):
+          omega, alpha, beta = params
+          if omega <= 0 or alpha < 0 or beta < 0 or alpha + beta >= 1:
+              return 1e12
+          T = len(r)
+          sig2 = np.empty(T)
+          sig2[0] = np.var(r)
+          for t in range(1, T):
+              sig2[t] = omega + alpha * r[t - 1] ** 2 + beta * sig2[t - 1]
+          return float(0.5 * np.sum(np.log(sig2) + (r ** 2) / sig2))
+
+      def prevision_garch(omega, alpha, beta, sig2_t1, h):
+          bar_sig2 = omega / (1.0 - alpha - beta)
+          return float(bar_sig2 + ((alpha + beta) ** (h - 1)) * (sig2_t1 - bar_sig2))
+    test: |
+      # Test sur une série simulée : les vrais paramètres doivent battre un mauvais jeu
+      rng = np.random.default_rng(12)
+      T = 1500
+      w0, a0, b0 = 1e-5, 0.08, 0.88
+      r = np.zeros(T)
+      s2 = w0 / (1 - a0 - b0)
+      for t in range(T):
+          r[t] = np.sqrt(s2) * rng.standard_normal()
+          s2 = w0 + a0 * r[t] ** 2 + b0 * s2
+      nll_vrai = garch_neg_loglik((w0, a0, b0), r)
+      nll_faux = garch_neg_loglik((1e-4, 0.30, 0.20), r)
+      assert nll_vrai < nll_faux, f"{nll_vrai} >= {nll_faux}"
+      p5 = prevision_garch(5e-6, 0.10, 0.85, 3e-4, 5)
+      assert abs(p5 - (1e-4 + (0.95 ** 4) * 2e-4)) < 1e-10
+      print(f"NLL vrai={nll_vrai:.1f} < NLL faux={nll_faux:.1f}, prev(5)={p5:.6f}")

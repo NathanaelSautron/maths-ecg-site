@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-st-stat-def
+    type: definition
+    recto: "Quelles sont les conditions de stationnarité faible d'un processus $(X_t)_{t \\in \\Z}$ de carré intégrable ?"
+    verso: "$\\E(X_t) = \\mu$ constante et $\\operatorname{Cov}(X_t, X_{t+h}) = \\gamma(h)$ ne dépend que du décalage $h$ (pas de $t$)."
+  - id: fc-st-acf-pacf
+    type: definition
+    recto: "Comment distingue-t-on un $\\mathrm{AR}(p)$ grâce à son ACF et sa PACF ?"
+    verso: "L'ACF décroît exponentiellement (ou en sinusoïde amortie), tandis que la PACF s'annule brusquement pour tout décalage $h > p$."
+  - id: fc-st-bb
+    type: definition
+    recto: "Différence entre bruit blanc faible et bruit blanc fort ?"
+    verso: "Bruit blanc faible : centré, variance constante, $\\operatorname{Cov}(\\varepsilon_t, \\varepsilon_{t+h}) = 0$ ($h \\neq 0$). Bruit blanc fort : variables i.i.d. (indépendance, donc aussi pas de corrélation sur $\\varepsilon_t^2$)."
+  - id: fc-st-ar1-stat
+    type: formule
+    recto: "Condition de stationnarité causale, espérance et variance d'un $\\mathrm{AR}(1)$ $X_t = c + \\phi X_{t-1} + \\varepsilon_t$ ?"
+    verso: "$|\\phi| < 1$ ; $\\mu = \\frac{c}{1 - \\phi}$ ; $\\V(X_t) = \\frac{\\sigma_\\varepsilon^2}{1 - \\phi^2}$ ; $\\rho(h) = \\phi^{|h|}$."
+  - id: fc-st-arp-stat
+    type: formule
+    recto: "Condition de stationnarité causale d'un processus $\\mathrm{AR}(p)$ $X_t = c + \\sum_{k=1}^p \\phi_k X_{t-k} + \\varepsilon_t$ ?"
+    verso: "Toutes les racines complexes du polynôme caractéristique $\\Phi(z) = 1 - \\phi_1 z - \\dots - \\phi_p z^p$ vérifient $|z| > 1$."
+  - id: fc-st-stylises
+    type: definition
+    recto: "Quels sont les 4 grands faits stylisés des rendements financiers journaliers ?"
+    verso: "1) $\\rho_r(h) \\approx 0$ ; 2) Grappes de volatilité ($\\rho_{r^2}(h) > 0$ longtemps) ; 3) Queues épaisses (kurtosis $> 3$) ; 4) Asymétrie négative / effet de levier."
+  - id: fc-st-arch1-kurt
+    type: formule
+    recto: "Pour $\\mathrm{ARCH}(1)$ gaussien ($\\sigma_t^2 = \\omega + \\alpha \\epsilon_{t-1}^2$, $3\\alpha^2 < 1$), que vaut le kurtosis $\\kappa$ ?"
+    verso: "$\\kappa = 3\\,\\frac{1 - \\alpha^2}{1 - 3\\alpha^2} > 3$ (dès que $\\alpha > 0$) : la volatilité conditionnelle crée des queues épaisses."
+  - id: fc-st-garch-stat
+    type: formule
+    recto: "Condition de stationnarité au second ordre et variance inconditionnelle d'un $\\mathrm{GARCH}(1,1)$ ?"
+    verso: "$\\alpha + \\beta < 1$ (avec $\\omega > 0, \\alpha \\geqslant 0, \\beta \\geqslant 0$) et $\\bar{\\sigma}^2 = \\frac{\\omega}{1 - \\alpha - \\beta}$."
+  - id: fc-st-garch-prev
+    type: formule
+    recto: "Prévision de variance à horizon $h \\geqslant 1$ pour un $\\mathrm{GARCH}(1,1)$ stationnaire ?"
+    verso: "$\\E(\\sigma_{t+h}^2 \\mid \\mathcal{F}_t) = \\bar{\\sigma}^2 + (\\alpha + \\beta)^{h-1}(\\sigma_{t+1}^2 - \\bar{\\sigma}^2)$ (demi-vie $h_{1/2} = \\frac{-\\ln 2}{\\ln(\\alpha + \\beta)}$)."
+  - id: fc-st-garch-loglik
+    type: formule
+    recto: "Log-vraisemblance conditionnelle gaussienne utilisée pour estimer $\\mathrm{GARCH}(1,1)$ ?"
+    verso: "$\\ell(\\omega, \\alpha, \\beta) = -\\frac{1}{2}\\sum_{t=1}^T \\left(\\ln(2\\pi) + \\ln \\sigma_t^2 + \\frac{\\epsilon_t^2}{\\sigma_t^2}\\right)$."

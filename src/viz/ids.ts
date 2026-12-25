@@ -31,5 +31,6 @@ export const VIZ_IDS = [
   'taylor-approx',
   'test-hypothese',
   'brownien-ito',
+  'garch-volatilite',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

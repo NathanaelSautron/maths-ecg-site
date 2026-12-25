@@ -1,0 +1,42 @@
+id: series-temporelles
+titre: Séries temporelles (AR, GARCH)
+prerequis: [estimation, tests-regression-multiple, suites]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Au-delà ECG : stationnarité faible, autocorrélation (ACF/PACF) et bruit blanc"
+    - "Au-delà ECG : processus autorégressifs AR(1) et AR(p), condition de stationnarité et estimation"
+    - "Au-delà ECG : faits stylisés des rendements financiers et modèles ARCH(1) / GARCH(1,1)"
+manuel:
+  - source: complements
+    chapitre: "Au-delà ECG — Séries temporelles et volatilité conditionnelle"
+    pages: "1-20"
+    note: "Hors programme ECG (au-delà) : économétrie des séries temporelles financières."
+objectif:
+  savoirFaire:
+    - Vérifier la stationnarité faible d'un processus et calculer son autocovariance et son ACF
+    - Analyser un processus AR(1) stationnaire (espérance, variance, ACF, PACF, estimation MCO)
+    - Reconnaître les faits stylisés des rendements financiers (queues épaisses, grappes de volatilité, asymétrie)
+    - Calculer la variance inconditionnelle, la persistance et les prévisions à horizon h d'un modèle GARCH(1,1)
+finance:
+  titre: "Clustering de volatilité et prévision de risque sous GARCH(1,1)"
+  probleme: |
+    Sur un indice actions, on calibre un modèle $\mathrm{GARCH}(1,1)$ journalier :
+    $$r_t = \sigma_t z_t, \qquad \sigma_t^2 = \omega + \alpha r_{t-1}^2 + \beta \sigma_{t-1}^2$$
+    avec $\omega = 10^{-5}$, $\alpha = 0{,}08$ et $\beta = 0{,}88$ ($z_t$ i.i.d. centrées réduites).
+    Quelle est la volatilité inconditionnelle annualisée $\bar{\sigma}_{\text{an}}$ (base $252$ jours) ?
+    Si un choc porte la volatilité du lendemain à $\sigma_{t+1} = 2\bar{\sigma}$, quelle volatilité annualisée prévoit-on à $h = 10$ jours, et quelle est la demi-vie de ce choc en variance ?
+  resolution: |
+    1. **Stationnarité et variance de long terme** : $\alpha + \beta = 0{,}08 + 0{,}88 = 0{,}96 < 1$, donc le processus est faiblement stationnaire de variance inconditionnelle :
+       $$\bar{\sigma}^2 = \frac{\omega}{1 - \alpha - \beta} = \frac{10^{-5}}{0{,}04} = 2{,}5 \times 10^{-4}.$$
+       En volatilité journalière : $\bar{\sigma} = \sqrt{2{,}5 \times 10^{-4}} \approx 1{,}581\,\%$. En base annualisée :
+       $$\bar{\sigma}_{\text{an}} = \sqrt{252 \times 2{,}5 \times 10^{-4}} = \sqrt{0{,}063} \approx 25{,}10\,\%.$$
+    2. **Prévision à horizon $h = 10$ jours** : comme $\sigma_{t+1}^2 = 4\bar{\sigma}^2$, on a :
+       $$\E(\sigma_{t+10}^2 \mid \mathcal{F}_t) = \bar{\sigma}^2 + (\alpha + \beta)^{9}(\sigma_{t+1}^2 - \bar{\sigma}^2) = \bar{\sigma}^2\left(1 + 3 \times 0{,}96^9\right) \approx 3{,}0776\,\bar{\sigma}^2.$$
+       D'où $\sqrt{252\,\E(\sigma_{t+10}^2 \mid \mathcal{F}_t)} \approx 25{,}10\,\% \times \sqrt{3{,}0776} \approx 44{,}03\,\%$ (contre $50{,}20\,\%$ à $t+1$).
+    3. **Demi-vie du choc en variance** : $(\alpha + \beta)^{h_{1/2}} = \frac{1}{2} \implies h_{1/2} = \frac{-\ln 2}{\ln(0{,}96)} \approx 17{,}0\text{ jours de bourse}$.
+visualisations:
+  - id: garch-volatilite
+    titre: "Grappes de volatilité et persistance d'un modèle GARCH(1,1)"
+    description: "Fais varier la réaction aux chocs α et la persistance β pour observer l'ampleur et la durée de la grappe de volatilité après un choc de marché."

@@ -1,0 +1,137 @@
+exercices:
+  - id: ex-st-ar1-moments
+    palier: 1
+    minutes: 10
+    titre: "Étude complète d'un processus AR(1) de spread de crédit"
+    enonce: |
+      On modélise un spread de crédit mensuel $X_t$ (en points de pourcentage) par :
+      $$X_t = 0{,}4 + 0{,}8 X_{t-1} + \varepsilon_t, \qquad (\varepsilon_t) \sim \mathrm{BB}(0, 0{,}36).$$
+      1. Justifier l'existence d'une solution causale faiblement stationnaire et calculer sa moyenne $\mu$ et sa variance $\gamma(0)$.
+      2. Calculer $\rho(1)$, $\rho(2)$ et $\rho(3)$, ainsi que $\operatorname{Cov}(X_t, X_{t-2})$.
+      3. En supposant de plus les chocs $(\varepsilon_t)$ i.i.d. (bruit blanc fort), calculer la prévision optimale $\widehat{X}_{t+2 \mid t} = \E(X_{t+2} \mid X_t, X_{t-1}, \dots)$ lorsque $X_t = 3{,}0$.
+    indices:
+      - "Pour la stationnarité, vérifier $|\\phi| < 1$. Utiliser $\\mu = \\frac{c}{1-\\phi}$ et $\\gamma(0) = \\frac{\\sigma_\\varepsilon^2}{1-\\phi^2}$."
+      - "Pour l'ACF d'un $\\mathrm{AR}(1)$, $\\rho(h) = \\phi^{|h|}$ et $\\gamma(h) = \\rho(h)\\gamma(0)$."
+      - "Exprimer $X_{t+2} - \\mu$ en fonction de $X_t - \\mu$, $\\varepsilon_{t+1}$ et $\\varepsilon_{t+2}$, puis prendre l'espérance conditionnelle."
+    correction: |
+      1. Ici $\phi = 0{,}8$ vérifie $|\phi| < 1$ : il existe une unique solution causale faiblement stationnaire.
+         - $\mu = \frac{0{,}4}{1 - 0{,}8} = \frac{0{,}4}{0{,}2} = 2{,}0$ (spread moyen de $2\,\%$).
+         - $\gamma(0) = \frac{0{,}36}{1 - 0{,}8^2} = \frac{0{,}36}{0{,}36} = 1{,}0$ (écart-type stationnaire $\sigma_X = 1{,}0$).
+      2. $\rho(1) = 0{,}8$, $\rho(2) = 0{,}8^2 = 0{,}64$, $\rho(3) = 0{,}8^3 = 0{,}512$.
+         $$\operatorname{Cov}(X_t, X_{t-2}) = \gamma(2) = \rho(2)\gamma(0) = 0{,}64 \times 1{,}0 = 0{,}64.$$
+      3. Comme $X_{t+1} - \mu = \phi(X_t - \mu) + \varepsilon_{t+1}$, on a $X_{t+2} - \mu = \phi^2(X_t - \mu) + \phi\varepsilon_{t+1} + \varepsilon_{t+2}$. Les chocs futurs étant centrés et indépendants du passé, on obtient :
+         $$\widehat{X}_{t+2 \mid t} = \mu + \phi^2(X_t - \mu) = 2{,}0 + 0{,}64 \times (3{,}0 - 2{,}0) = 2{,}64.$$
+    bareme:
+      - critere: "Stationnarité, $\\mu = 2$ et $\\gamma(0) = 1$"
+        points: 4
+      - critere: "ACF et $\\operatorname{Cov}(X_t, X_{t-2}) = 0{,}64$"
+        points: 3
+      - critere: "Prévision $\\widehat{X}_{t+2\\mid t} = 2{,}64$"
+        points: 3
+
+  - id: ex-st-arch1-kurtosis
+    palier: 2
+    minutes: 15
+    titre: "Queues épaisses induites par un modèle ARCH(1)"
+    enonce: |
+      Soit un processus $\mathrm{ARCH}(1)$ stationnaire : $\epsilon_t = \sigma_t z_t$, $\sigma_t^2 = \omega + \alpha \epsilon_{t-1}^2$, avec $\omega > 0$, $\alpha \in ]0, 1[$ et $(z_t)$ i.i.d. $\mathcal{N}(0, 1)$ (on rappelle que $\E(z_t^4) = 3$).
+      1. Montrer que $(\epsilon_t)$ est un bruit blanc faible : $\E(\epsilon_t) = 0$ et $\operatorname{Cov}(\epsilon_t, \epsilon_{t-h}) = 0$ pour $h \geqslant 1$.
+      2. En supposant $3\alpha^2 < 1$ et $\E(\epsilon_t^4) < \infty$, calculer $\E(\epsilon_t^4)$ en fonction de $\omega$ et $\alpha$.
+      3. En déduire que le kurtosis $\kappa = \frac{\E(\epsilon_t^4)}{\V(\epsilon_t)^2}$ vaut $\kappa = 3\,\frac{1 - \alpha^2}{1 - 3\alpha^2}$ et le calculer pour $\alpha = 0{,}5$.
+    indices:
+      - "Conditionner par rapport à $\\mathcal{F}_{t-1}$ : $\\sigma_t$ et $\\epsilon_{t-h}$ ($h \\geqslant 1$) sont $\\mathcal{F}_{t-1}$-mesurables, et $z_t$ est indépendant de $\\mathcal{F}_{t-1}$."
+      - "Écrire $\\E(\\epsilon_t^4) = \\E(\\sigma_t^4)\\E(z_t^4) = 3\\,\\E\\!\\left((\\omega + \\alpha \\epsilon_{t-1}^2)^2\\right)$ et développer le carré."
+      - "Remplacer $\\E(\\epsilon_{t-1}^2) = \\bar{\\sigma}^2 = \\frac{\\omega}{1 - \\alpha}$ et résoudre l'équation linéaire en $\\E(\\epsilon_t^4)$."
+    correction: |
+      1. Par la loi des espérances totales :
+         $$\E(\epsilon_t) = \E\bigl(\E(\sigma_t z_t \mid \mathcal{F}_{t-1})\bigr) = \E(\sigma_t \E(z_t)) = 0.$$
+         Pour $h \geqslant 1$, $\epsilon_{t-h}$ et $\sigma_t$ sont $\mathcal{F}_{t-1}$-mesurables :
+         $$\operatorname{Cov}(\epsilon_t, \epsilon_{t-h}) = \E(\epsilon_t \epsilon_{t-h}) = \E\bigl(\epsilon_{t-h}\sigma_t \E(z_t \mid \mathcal{F}_{t-1})\bigr) = 0.$$
+         Donc $(\epsilon_t)$ est un bruit blanc faible de variance $\bar{\sigma}^2 = \frac{\omega}{1 - \alpha}$.
+      2. Comme $z_t$ est indépendant de $\sigma_t$ et $\E(z_t^4) = 3$ :
+         $$\E(\epsilon_t^4) = 3\,\E(\sigma_t^4) = 3\,\E\bigl(\omega^2 + 2\omega\alpha\epsilon_{t-1}^2 + \alpha^2 \epsilon_{t-1}^4\bigr).$$
+         Par stationnarité, $\E(\epsilon_{t-1}^4) = \E(\epsilon_t^4)$ et $\E(\epsilon_{t-1}^2) = \frac{\omega}{1 - \alpha}$, d'où :
+         $$(1 - 3\alpha^2)\E(\epsilon_t^4) = 3\omega^2 + 6\omega\alpha\frac{\omega}{1 - \alpha} = 3\omega^2\frac{1 + \alpha}{1 - \alpha}.$$
+         Ainsi, pour $3\alpha^2 < 1$ :
+         $$\E(\epsilon_t^4) = \frac{3\omega^2(1 + \alpha)}{(1 - \alpha)(1 - 3\alpha^2)}.$$
+      3. En divisant par $\bar{\sigma}^4 = \frac{\omega^2}{(1 - \alpha)^2}$ :
+         $$\kappa = \frac{3\omega^2(1 + \alpha)}{(1 - \alpha)(1 - 3\alpha^2)} \cdot \frac{(1 - \alpha)^2}{\omega^2} = 3\,\frac{1 - \alpha^2}{1 - 3\alpha^2}.$$
+         Pour $\alpha > 0$, $1 - \alpha^2 > 1 - 3\alpha^2 > 0$, donc $\kappa > 3$. Pour $\alpha = 0{,}5$ ($3\alpha^2 = 0{,}75 < 1$) :
+         $$\kappa = 3 \times \frac{1 - 0{,}25}{1 - 0{,}75} = 3 \times \frac{0{,}75}{0{,}25} = 9.$$
+    bareme:
+      - critere: "Preuve bruit blanc faible par espérance conditionnelle"
+        points: 3
+      - critere: "Calcul de $\\E(\\epsilon_t^4)$"
+        points: 4
+      - critere: "Formule du kurtosis $\\kappa = 3\\frac{1-\\alpha^2}{1-3\\alpha^2}$ et valeur $9$"
+        points: 3
+
+  - id: ex-st-garch-prevision
+    palier: 3
+    minutes: 15
+    titre: "Prévision de volatilité et structure par terme sous GARCH(1,1)"
+    enonce: |
+      On considère un modèle $\mathrm{GARCH}(1,1)$ stationnaire ($\alpha + \beta < 1$) :
+      $$\epsilon_t = \sigma_t z_t, \qquad \sigma_t^2 = \omega + \alpha \epsilon_{t-1}^2 + \beta \sigma_{t-1}^2.$$
+      1. Démontrer par récurrence que pour tout entier $h \geqslant 1$ :
+         $$\E(\sigma_{t+h}^2 \mid \mathcal{F}_t) = \bar{\sigma}^2 + (\alpha + \beta)^{h-1}\left(\sigma_{t+1}^2 - \bar{\sigma}^2\right), \quad \text{où } \bar{\sigma}^2 = \frac{\omega}{1 - \alpha - \beta}.$$
+      2. Application : $\omega = 5 \times 10^{-6}$, $\alpha = 0{,}10$, $\beta = 0{,}85$. Calculer $\bar{\sigma}^2$ et la volatilité de long terme annualisée ($\times \sqrt{252}$).
+      3. Si $\sigma_{t+1}^2 = 3 \times 10^{-4}$, calculer la variance prévue à $h = 5$ jours et la volatilité moyenne annualisée prévue sur les $5$ prochains jours $\sqrt{\frac{252}{5}\sum_{h=1}^5 \E(\sigma_{t+h}^2 \mid \mathcal{F}_t)}$.
+    indices:
+      - "Pour l'hérédité, écrire $\\sigma_{t+h+1}^2 - \\bar{\\sigma}^2 = \\alpha(\\epsilon_{t+h}^2 - \\bar{\\sigma}^2) + \\beta(\\sigma_{t+h}^2 - \\bar{\\sigma}^2)$ en utilisant $\\omega = (1 - \\alpha - \\beta)\\bar{\\sigma}^2$."
+      - "Utiliser $\\E(\\epsilon_{t+h}^2 \\mid \\mathcal{F}_t) = \\E(\\E(\\sigma_{t+h}^2 z_{t+h}^2 \\mid \\mathcal{F}_{t+h-1}) \\mid \\mathcal{F}_t) = \\E(\\sigma_{t+h}^2 \\mid \\mathcal{F}_t)$."
+      - "Pour la somme sur $h = 1, \\dots, 5$, reconnaître une somme géométrique $\\sum_{k=0}^4 q^k = \\frac{1 - q^5}{1 - q}$ avec $q = 0{,}95$."
+    correction: |
+      1. **Initialisation ($h = 1$)** : $\sigma_{t+1}^2$ est $\mathcal{F}_t$-mesurable, donc $\E(\sigma_{t+1}^2 \mid \mathcal{F}_t) = \sigma_{t+1}^2 = \bar{\sigma}^2 + (\alpha + \beta)^0(\sigma_{t+1}^2 - \bar{\sigma}^2)$.
+         **Hérédité** : comme $\omega = (1 - \alpha - \beta)\bar{\sigma}^2$, on a :
+         $$\sigma_{t+h+1}^2 - \bar{\sigma}^2 = \alpha(\epsilon_{t+h}^2 - \bar{\sigma}^2) + \beta(\sigma_{t+h}^2 - \bar{\sigma}^2).$$
+         Or $\E(\epsilon_{t+h}^2 \mid \mathcal{F}_t) = \E\bigl(\sigma_{t+h}^2 \E(z_{t+h}^2 \mid \mathcal{F}_{t+h-1}) \mid \mathcal{F}_t\bigr) = \E(\sigma_{t+h}^2 \mid \mathcal{F}_t)$. Donc :
+         $$\E(\sigma_{t+h+1}^2 - \bar{\sigma}^2 \mid \mathcal{F}_t) = (\alpha + \beta)\,\E(\sigma_{t+h}^2 - \bar{\sigma}^2 \mid \mathcal{F}_t) = (\alpha + \beta)^h(\sigma_{t+1}^2 - \bar{\sigma}^2).$$
+      2. $\alpha + \beta = 0{,}95 < 1$, donc $\bar{\sigma}^2 = \frac{5 \times 10^{-6}}{0{,}05} = 10^{-4}$ ($\bar{\sigma} = 1\,\%$/jour), soit $\bar{\sigma}_{\text{an}} = \sqrt{252 \times 10^{-4}} = \sqrt{0{,}0252} \approx 15{,}87\,\%$.
+      3. Avec $\sigma_{t+1}^2 - \bar{\sigma}^2 = 2 \times 10^{-4}$ et $q = 0{,}95$ :
+         - À $h = 5$ : $\E(\sigma_{t+5}^2 \mid \mathcal{F}_t) = 10^{-4} + 0{,}95^4 \times 2 \times 10^{-4} \approx 10^{-4}(1 + 2 \times 0{,}814506) \approx 2{,}6290 \times 10^{-4}$.
+         - Moyenne sur $5$ jours : $\sum_{k=0}^4 0{,}95^k = \frac{1 - 0{,}95^5}{0{,}05} = \frac{1 - 0{,}773781}{0{,}05} \approx 4{,}52438$, d'où :
+           $$\frac{1}{5}\sum_{h=1}^5 \E(\sigma_{t+h}^2 \mid \mathcal{F}_t) = 10^{-4} + \frac{4{,}52438}{5} \times 2 \times 10^{-4} \approx 2{,}8098 \times 10^{-4}.$$
+           En volatilité annualisée : $\sqrt{252 \times 2{,}8098 \times 10^{-4}} \approx \sqrt{0{,}070806} \approx 26{,}61\,\%$.
+    bareme:
+      - critere: "Récurrence complète pour $\\E(\\sigma_{t+h}^2 \\mid \\mathcal{F}_t)$"
+        points: 4
+      - critere: "Variance et volatilité de long terme ($15{,}87\\,\\%$)"
+        points: 2
+      - critere: "Prévision à $h = 5$ et volatilité moyenne ($26{,}61\\,\\%$)"
+        points: 4
+
+  - id: ex-st-ar2-concours
+    palier: 4
+    minutes: 20
+    titre: "Stationnarité et équations de Yule-Walker d'un processus AR(2)"
+    enonce: |
+      On considère le processus centré $\mathrm{AR}(2)$ :
+      $$X_t = 0{,}5 X_{t-1} + 0{,}24 X_{t-2} + \varepsilon_t, \qquad (\varepsilon_t) \sim \mathrm{BB}(0, \sigma_\varepsilon^2).$$
+      1. Déterminer les racines du polynôme caractéristique $\Phi(z) = 1 - 0{,}5 z - 0{,}24 z^2$ et vérifier que le processus est causalement stationnaire.
+      2. Écrire les équations de Yule-Walker pour $\rho(1)$ et $\rho(2)$ en multipliant la récurrence par $X_{t-1}$ puis $X_{t-2}$ et en prenant l'espérance. En déduire $\rho(1)$ et $\rho(2)$.
+      3. Exprimer la variance stationnaire $\gamma(0)$ en fonction de $\sigma_\varepsilon^2$.
+    indices:
+      - "Résoudre $0{,}24 z^2 + 0{,}5 z - 1 = 0$ (discriminant $\\Delta = 0{,}25 + 0{,}96 = 1{,}21 = 1{,}1^2$ !)."
+      - "Pour $h = 1$ : $\\gamma(1) = 0{,}5\\gamma(0) + 0{,}24\\gamma(1)$ car $\\gamma(-1) = \\gamma(1)$ ; diviser par $\\gamma(0)$."
+      - "Pour $\\gamma(0)$, calculer $\\E(X_t^2) = 0{,}5\\gamma(1) + 0{,}24\\gamma(2) + \\sigma_\\varepsilon^2$."
+    correction: |
+      1. $\Phi(z) = 0 \iff 0{,}24 z^2 + 0{,}5 z - 1 = 0$. Le discriminant vaut $\Delta = 0{,}5^2 + 4 \times 0{,}24 = 0{,}25 + 0{,}96 = 1{,}21 = 1{,}1^2$. Les deux racines sont :
+         $$z_1 = \frac{-0{,}5 + 1{,}1}{0{,}48} = \frac{0{,}6}{0{,}48} = 1{,}25, \qquad z_2 = \frac{-0{,}5 - 1{,}1}{0{,}48} = -\frac{1{,}6}{0{,}48} = -\frac{10}{3} \approx -3{,}33.$$
+         Comme $|z_1| = 1{,}25 > 1$ et $|z_2| = \frac{10}{3} > 1$, le processus est causalement stationnaire.
+      2. En multipliant par $X_{t-1}$ et en prenant l'espérance ($\E(\varepsilon_t X_{t-1}) = 0$) :
+         $$\gamma(1) = 0{,}5\gamma(0) + 0{,}24\gamma(1) \implies (1 - 0{,}24)\rho(1) = 0{,}5 \implies \rho(1) = \frac{0{,}5}{0{,}76} = \frac{25}{38} \approx 0{,}6579.$$
+         En multipliant par $X_{t-2}$ :
+         $$\rho(2) = 0{,}5\rho(1) + 0{,}24 = 0{,}5 \times \frac{25}{38} + \frac{6}{25} = \frac{25}{76} + \frac{6}{25} = \frac{625 + 456}{1900} = \frac{1081}{1900} \approx 0{,}5689.$$
+      3. En multipliant par $X_t$ ($\E(\varepsilon_t X_t) = \E(\varepsilon_t^2) = \sigma_\varepsilon^2$) :
+         $$\gamma(0) = 0{,}5\gamma(1) + 0{,}24\gamma(2) + \sigma_\varepsilon^2 = \gamma(0)\bigl(0{,}5\rho(1) + 0{,}24\rho(2)\bigr) + \sigma_\varepsilon^2.$$
+         Or $0{,}5\rho(1) + 0{,}24\rho(2) = \frac{25}{76} + \frac{6}{25}\cdot\frac{1081}{1900} = \frac{625 \times 25 + 6 \times 1081}{47500} = \frac{15625 + 6486}{47500} = \frac{22111}{47500} \approx 0{,}4655$.
+         Donc $1 - (0{,}5\rho(1) + 0{,}24\rho(2)) = \frac{25389}{47500} \approx 0{,}5345$, et :
+         $$\gamma(0) = \frac{47500}{25389}\,\sigma_\varepsilon^2 \approx 1{,}8709\,\sigma_\varepsilon^2.$$
+    bareme:
+      - critere: "Racines $z_1 = 1{,}25$ et $z_2 = -10/3$ et conclusion"
+        points: 3
+      - critere: "Équations de Yule-Walker, $\\rho(1) = 25/38$ et $\\rho(2) = 1081/1900$"
+        points: 4
+      - critere: "Variance stationnaire $\\gamma(0) = \\frac{47500}{25389}\\sigma_\\varepsilon^2$"
+        points: 3

@@ -1,0 +1,137 @@
+entree:
+  - id: e-st-suite-lim
+    type: numerique
+    enonce: "Soit la suite récurrente $u_{n+1} = 0{,}6 u_n + 2$. Quelle est sa limite $\\ell$ ?"
+    reponse: 5
+    tolerance: 0.01
+    explication: "Point fixe : $\\ell = 0{,}6\\ell + 2 \\implies 0{,}4\\ell = 2 \\implies \\ell = 5$ (et $|0{,}6| < 1$ assure la convergence)."
+  - id: e-st-cov-indep
+    type: vraifaux
+    enonce: "Si deux variables aléatoires $X$ et $Y$ vérifient $\\operatorname{Cov}(X, Y) = 0$, alors elles sont nécessairement indépendantes."
+    reponse: false
+    explication: "Faux : la nullité de la covariance implique seulement l'absence de dépendance linéaire (exemple : $Y = X^2$ pour $X \\sim \\mathcal{N}(0, 1)$)."
+  - id: e-st-kurt-norm
+    type: numerique
+    enonce: "Pour $Z \\sim \\mathcal{N}(0, 1)$, que vaut le moment d'ordre $4$, $\\E(Z^4)$ (qui est aussi le kurtosis de toute loi normale) ?"
+    reponse: 3
+    tolerance: 0.01
+    explication: "Pour $Z \\sim \\mathcal{N}(0, 1)$, $\\E(Z^4) = 3$ (excès de kurtosis nul)."
+  - id: e-st-serie-geom
+    type: numerique
+    enonce: "Que vaut la somme de la série géométrique $\\sum_{k=0}^{+\\infty} (0{,}5)^k$ ?"
+    reponse: 2
+    tolerance: 0.01
+    explication: "$\\sum_{k=0}^{+\\infty} q^k = \\frac{1}{1 - q} = \\frac{1}{0{,}5} = 2$."
+  - id: e-st-mco-obj
+    type: qcm
+    enonce: "Que minimise l'estimateur des moindres carrés ordinaires (MCO) ?"
+    choix:
+      - "La somme des valeurs absolues des résidus"
+      - "La somme des carrés des résidus"
+      - "Le maximum des résidus en valeur absolue"
+      - "La variance des variables explicatives"
+    reponses: [1]
+    explication: "Les MCO minimisent $\\sum_t (y_t - \\hat{y}_t)^2$, la somme des carrés des résidus."
+
+sortie:
+  - id: s-st-stat-marche
+    etape: stationnarite-acf
+    type: vraifaux
+    enonce: "La marche aléatoire $X_t = X_{t-1} + \\varepsilon_t$ (avec $X_0 = 0$ et $(\\varepsilon_t) \\sim \\mathrm{BB}(0, \\sigma^2)$) est faiblement stationnaire."
+    reponse: false
+    explication: "Faux : $\\V(X_t) = t\\sigma^2$ dépend de $t$ (et tend vers $+\\infty$)."
+  - id: s-st-ar1-cond
+    etape: processus-ar
+    type: qcm
+    enonce: "À quelle condition le processus $\\mathrm{AR}(1)$ $X_t = c + \\phi X_{t-1} + \\varepsilon_t$ admet-il une solution causale faiblement stationnaire ?"
+    choix:
+      - "$|\\phi| < 1$"
+      - "$\\phi > 0$"
+      - "$|\\phi| \\leqslant 1$"
+      - "$c = 0$"
+    reponses: [0]
+    explication: "La condition nécessaire et suffisante de stationnarité causale d'un $\\mathrm{AR}(1)$ est $|\\phi| < 1$."
+  - id: s-st-ar1-esp
+    etape: processus-ar
+    type: numerique
+    enonce: "Soit $X_t = 0{,}6 + 0{,}7 X_{t-1} + \\varepsilon_t$ (stationnaire). Que vaut $\\E(X_t)$ ?"
+    reponse: 2
+    tolerance: 0.01
+    explication: "$\\mu = \\frac{c}{1 - \\phi} = \\frac{0{,}6}{1 - 0{,}7} = \\frac{0{,}6}{0{,}3} = 2$."
+  - id: s-st-ar1-acf
+    etape: processus-ar
+    type: numerique
+    enonce: "Pour un $\\mathrm{AR}(1)$ stationnaire de coefficient $\\phi = -0{,}5$, que vaut $\\rho(2)$ ?"
+    reponse: 0.25
+    tolerance: 0.001
+    explication: "$\\rho(h) = \\phi^{|h|}$, donc $\\rho(2) = (-0{,}5)^2 = 0{,}25$."
+  - id: s-st-pacf-ar
+    etape: processus-ar
+    type: qcm
+    enonce: "Comment se comporte la fonction d'autocorrélation partielle (PACF) d'un processus $\\mathrm{AR}(2)$ stationnaire ?"
+    choix:
+      - "Elle décroît géométriquement sans jamais s'annuler"
+      - "Elle est nulle pour tout $h \\geqslant 1$"
+      - "Elle s'annule brusquement pour tout $h > 2$"
+      - "Elle vaut $1$ pour $h = 1$ et $h = 2$"
+    reponses: [2]
+    explication: "Pour un $\\mathrm{AR}(p)$, la PACF s'annule exactement après le décalage $p$ (ici $p = 2$)."
+  - id: s-st-arp-racines
+    etape: processus-ar
+    type: qcm
+    enonce: "Un processus $\\mathrm{AR}(p)$ de polynôme caractéristique $\\Phi(z) = 1 - \\phi_1 z - \\dots - \\phi_p z^p$ est causalement stationnaire ssi toutes les racines de $\\Phi$ vérifient :"
+    choix:
+      - "$|z| < 1$"
+      - "$z \\in \\R$"
+      - "$|z| = 1$"
+      - "$|z| > 1$"
+    reponses: [3]
+    explication: "Toutes les racines complexes de $\\Phi(z)$ doivent être strictement à l'extérieur du disque unité ($|z| > 1$)."
+  - id: s-st-clustering
+    etape: faits-stylises
+    type: qcm
+    enonce: "Quelle signature statistique caractérise les grappes de volatilité (*volatility clustering*) sur les rendements financiers $r_t$ ?"
+    choix:
+      - "$\\rho_r(1) \\approx 0{,}95$"
+      - "$\\rho_r(h) \\approx 0$ mais $\\rho_{r^2}(h) > 0$ de manière persistante"
+      - "Kurtosis strictement inférieur à $3$"
+      - "Variance empirique nulle"
+    reponses: [1]
+    explication: "Les rendements sont quasiment non corrélés linéairement, mais leurs carrés $r_t^2$ présentent une forte autocorrélation positive."
+  - id: s-st-arch-kurt
+    etape: arch-garch
+    type: vraifaux
+    enonce: "Un modèle $\\mathrm{ARCH}(1)$ avec innovations $z_t \\sim \\mathcal{N}(0, 1)$ et $\\alpha > 0$ ($3\\alpha^2 < 1$) a toujours un kurtosis inconditionnel strictement supérieur à $3$."
+    reponse: true
+    explication: "Vrai : $\\kappa = 3\\frac{1 - \\alpha^2}{1 - 3\\alpha^2} > 3$ dès que $\\alpha > 0$."
+  - id: s-st-garch-stat
+    etape: arch-garch
+    type: qcm
+    enonce: "Quelle est la condition de stationnarité au second ordre d'un modèle $\\mathrm{GARCH}(1,1)$ ($\\omega > 0, \\alpha \\geqslant 0, \\beta \\geqslant 0$) ?"
+    choix:
+      - "$\\alpha + \\beta < 1$"
+      - "$\\alpha \\beta < 1$"
+      - "$\\alpha < 1$ et $\\beta < 1$"
+      - "$\\omega + \\alpha + \\beta < 1$"
+    reponses: [0]
+    explication: "La variance inconditionnelle $\\bar{\\sigma}^2 = \\frac{\\omega}{1 - \\alpha - \\beta}$ est finie et positive ssi $\\alpha + \\beta < 1$."
+  - id: s-st-garch-var
+    etape: arch-garch
+    type: numerique
+    enonce: "Soit un $\\mathrm{GARCH}(1,1)$ avec $\\omega = 4 \\times 10^{-5}$, $\\alpha = 0{,}05$ et $\\beta = 0{,}90$. Quelle est la volatilité journalière de long terme $\\bar{\\sigma}$ (en décimal, ex. $0.02$) ?"
+    reponse: 0.02828
+    tolerance: 0.0005
+    explication: "$\\bar{\\sigma}^2 = \\frac{4 \\times 10^{-5}}{0{,}05} = 8 \\times 10^{-4}$, donc $\\bar{\\sigma} = \\sqrt{8 \\times 10^{-4}} \\approx 0{,}02828$."
+  - id: s-st-garch-prev
+    etape: arch-garch
+    type: numerique
+    enonce: "Pour un $\\mathrm{GARCH}(1,1)$ de persistance $\\alpha + \\beta = 0{,}8$ et variance de long terme $\\bar{\\sigma}^2 = 1$, si $\\sigma_{t+1}^2 = 2$, que vaut $\\E(\\sigma_{t+2}^2 \\mid \\mathcal{F}_t)$ ?"
+    reponse: 1.8
+    tolerance: 0.01
+    explication: "$\\E(\\sigma_{t+2}^2 \\mid \\mathcal{F}_t) = \\bar{\\sigma}^2 + (\\alpha + \\beta)^{2-1}(\\sigma_{t+1}^2 - \\bar{\\sigma}^2) = 1 + 0{,}8(2 - 1) = 1{,}8$."
+  - id: s-st-garch-bb
+    etape: arch-garch
+    type: vraifaux
+    enonce: "Dans un modèle $\\mathrm{GARCH}(1,1)$ stationnaire, les chocs $\\epsilon_t = \\sigma_t z_t$ forment un bruit blanc faible (non corrélés entre eux)."
+    reponse: true
+    explication: "Vrai : $\\E(\\epsilon_t) = 0$ et $\\operatorname{Cov}(\\epsilon_t, \\epsilon_{t-h}) = 0$ pour tout $h \\geqslant 1$, bien que $\\epsilon_t^2$ et $\\epsilon_{t-h}^2$ soient corrélés."

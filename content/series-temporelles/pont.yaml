@@ -1,0 +1,15 @@
+pont:
+  titre: "Séries temporelles en finance : VaR dynamique, effet de levier et retour à la moyenne"
+  sections:
+    - titre: VaR dynamique et modèle RiskMetrics (EWMA)
+      horsProgramme: true
+      contenu: |
+        Dans une VaR historique à fenêtre fixe, une crise soudaine met des semaines à se refléter dans le risque estimé puis disparaît brutalement quand l'observation sort de la fenêtre (*ghost effect*). Le modèle **RiskMetrics** (J.P. Morgan) est le cas limite IGARCH de $\mathrm{GARCH}(1,1)$ avec $\omega = 0$ et $\alpha + \beta = 1$ (souvent $\sigma_t^2 = 0{,}06 r_{t-1}^2 + 0{,}94 \sigma_{t-1}^2$) : la volatilité conditionnelle réagit dès le lendemain du choc puis décroît progressivement.
+    - titre: "Effet de levier : GJR-GARCH et asymétrie des chocs"
+      horsProgramme: true
+      contenu: |
+        Dans $\mathrm{GARCH}(1,1)$, seuls les carrés $\epsilon_{t-1}^2$ comptent : un choc de $-3\,\%$ et un choc de $+3\,\%$ ont exactement le même impact sur $\sigma_t^2$. En pratique sur les indices actions, une baisse brutale accroît bien davantage la volatilité future qu'une hausse symétrique (effet de levier financier). Le modèle **GJR-GARCH** ajoute un terme asymétrique $\gamma \epsilon_{t-1}^2 \mathbf{1}_{\{\epsilon_{t-1} < 0\}}$ ($\gamma > 0$) à l'équation de $\sigma_t^2$.
+    - titre: Retour à la moyenne (AR(1)) sur les taux et spreads de crédit
+      horsProgramme: true
+      contenu: |
+        Contrairement aux prix d'actions qui suivent une marche aléatoire géométrique, les taux courts, spreads de crédit ou volatilités implicites (VIX) reviennent vers un niveau d'équilibre $\mu$ : leur dynamique discrète s'écrit $X_t - X_{t-1} = (1 - \phi)(\mu - X_{t-1}) + \varepsilon_t$, avec vitesse de rappel $1 - \phi > 0$. Son analogue en temps continu est le processus d'Ornstein-Uhlenbeck (modèle de Vasicek pour les taux courts).

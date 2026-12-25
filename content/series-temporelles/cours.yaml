@@ -1,0 +1,126 @@
+rappelECT: |
+  **En 2 minutes (suites récurrentes & covariance).** Tu sais déjà résoudre une suite arithmético-géométrique $u_{n+1} = a u_n + b$ : elle converge lorsque $|a| < 1$ vers son point fixe $\ell = \frac{b}{1 - a}$ (chapitre 0.3). En probabilités, $\operatorname{Cov}(X, Y) = \E(XY) - \E(X)\E(Y)$ mesure la dépendance linéaire, et deux variables non corrélées ne sont pas nécessairement indépendantes (chapitre 5.2). Une **série temporelle** combine ces deux mondes : une suite de variables aléatoires $(X_t)_{t \in \Z}$ indexées par le temps.
+
+etapes:
+  - id: stationnarite-acf
+    titre: "Stationnarité faible, bruit blanc et ACF/PACF"
+    intuition: |
+      En statistique classique (chapitre 6.2), on dispose d'un échantillon i.i.d. Pour une série temporelle, on n'observe qu'une **unique trajectoire** $(x_1, \dots, x_T)$ avec des observations dépendantes dans le temps. Pour pouvoir estimer une moyenne ou une variance sur cette unique trajectoire, il faut que la structure statistique ne dérive pas avec le temps : c'est la **stationnarité faible**.
+    exemple: |
+      Les prix d'une action $S_t$ ne sont pas stationnaires (leur moyenne et leur variance croissent avec $t$). En revanche, les rendements logarithmiques $r_t = \ln(S_t / S_{t-1})$ oscillent autour d'une moyenne quasi constante : on les modélise par des processus stationnaires.
+    enonce: |
+      **Définitions (Hors programme ECG — Au-delà).** Un processus $(X_t)_{t \in \Z}$ de carré intégrable ($\E(X_t^2) < \infty$) est **faiblement stationnaire** (ou stationnaire au second ordre) si :
+      1. $\forall t \in \Z,\ \E(X_t) = \mu$ (moyenne constante) ;
+      2. $\forall t, h \in \Z,\ \operatorname{Cov}(X_t, X_{t+h}) = \gamma(h)$ ne dépend que du décalage $h$ (et pas de $t$).
+
+      On appelle :
+      - $\gamma(h)$ la **fonction d'autocovariance** ($\gamma(-h) = \gamma(h)$, $\gamma(0) = \V(X_t)$) ;
+      - $\rho(h) = \frac{\gamma(h)}{\gamma(0)} \in [-1, 1]$ la **fonction d'autocorrélation (ACF)** ($\rho(0) = 1$) ;
+      - $\phi_{hh}$ la **fonction d'autocorrélation partielle (PACF)** : la corrélation entre $X_t$ et $X_{t+h}$ après avoir retiré par régression linéaire l'influence des valeurs intermédiaires $X_{t+1}, \dots, X_{t+h-1}$.
+
+      Un **bruit blanc faible** $\mathrm{BB}(0, \sigma^2)$ est un processus stationnaire centré tel que $\gamma(0) = \sigma^2$ et $\gamma(h) = 0$ pour tout $h \neq 0$ (donc $\rho(h) = 0$ pour $h \neq 0$). Si les $\varepsilon_t$ sont de plus i.i.d., on parle de **bruit blanc fort**.
+    piege: |
+      Un bruit blanc **faible** n'a aucune corrélation linéaire ($\operatorname{Cov}(\varepsilon_t, \varepsilon_{t+h}) = 0$), mais $\varepsilon_t^2$ et $\varepsilon_{t+h}^2$ peuvent être fortement corrélés ! C'est exactement ce qui se passe dans les modèles ARCH/GARCH.
+    question:
+      id: q-st-acf
+      type: numerique
+      enonce: "Pour un bruit blanc faible $(\\varepsilon_t) \\sim \\mathrm{BB}(0, 4)$, que vaut l'autocorrélation $\\rho(3)$ ?"
+      reponse: 0
+      tolerance: 0.001
+      explication: "Par définition d'un bruit blanc, $\\gamma(h) = 0$ pour tout $h \\neq 0$, donc $\\rho(3) = 0$."
+
+  - id: processus-ar
+    titre: "Processus autorégressifs AR(1) et AR(p)"
+    intuition: |
+      Un processus $\mathrm{AR}(1)$ est l'analogue stochastique d'une suite arithmético-géométrique : demain dépend linéairement d'aujourd'hui plus un choc aléatoire imprévisible. Si le coefficient de rappel $|\phi| < 1$, les chocs s'amortissent géométriquement et le processus revient vers sa moyenne de long terme (*mean reversion*, typique des taux courts ou des spreads de crédit).
+    exemple: |
+      Considérons $X_t = 0{,}01 + 0{,}6 X_{t-1} + \varepsilon_t$ avec $(\varepsilon_t) \sim \mathrm{BB}(0, 0{,}04^2)$ :
+      - $|\phi| = 0{,}6 < 1$ : stationnaire.
+      - Moyenne : $\mu = \frac{0{,}01}{1 - 0{,}6} = 0{,}025$.
+      - Variance : $\gamma(0) = \frac{0{,}04^2}{1 - 0{,}6^2} = \frac{0{,}0016}{0{,}64} = 0{,}0025$, soit $\sigma_X = 0{,}05$.
+      - ACF : $\rho(h) = 0{,}6^{|h|}$ ($\rho(1) = 0{,}6$, $\rho(2) = 0{,}36$, etc.) ; PACF : $\phi_{11} = 0{,}6$ et $\phi_{hh} = 0$ pour $h \geqslant 2$.
+    enonce: |
+      **Théorème — Processus $\mathrm{AR}(1)$ *(démontré pour les moments sous stationnarité)*.** Soit $X_t = c + \phi X_{t-1} + \varepsilon_t$ avec $(\varepsilon_t) \sim \mathrm{BB}(0, \sigma_\varepsilon^2)$ tel que $\operatorname{Cov}(\varepsilon_t, X_{t-k}) = 0$ pour tout $k \geqslant 1$.
+      - Il existe une unique solution causale faiblement stationnaire si et seulement si **$|\phi| < 1$** : $X_t = \frac{c}{1 - \phi} + \sum_{k=0}^{+\infty} \phi^k \varepsilon_{t-k}$ (convergence en $L^2$).
+      - Sous $|\phi| < 1$ :
+        $$\mu = \E(X_t) = \frac{c}{1 - \phi}, \qquad \gamma(0) = \V(X_t) = \frac{\sigma_\varepsilon^2}{1 - \phi^2}, \qquad \rho(h) = \phi^{|h|} \quad (h \in \Z).$$
+      - Sa PACF s'annule brusquement après le rang $1$ : $\phi_{11} = \phi$ et $\phi_{hh} = 0$ pour $h \geqslant 2$.
+
+      *Démonstration (moments).* Par stationnarité, $\E(X_t) = \E(X_{t-1}) = \mu$, d'où $\mu = c + \phi \mu \implies \mu = \frac{c}{1 - \phi}$. En posant $Y_t = X_t - \mu$, on a $Y_t = \phi Y_{t-1} + \varepsilon_t$. Comme $\operatorname{Cov}(Y_{t-1}, \varepsilon_t) = 0$, $\V(Y_t) = \phi^2 \V(Y_{t-1}) + \sigma_\varepsilon^2$, d'où $\gamma(0) = \frac{\sigma_\varepsilon^2}{1 - \phi^2}$. Enfin, pour $h \geqslant 1$, $\gamma(h) = \E(Y_t Y_{t-h}) = \phi \E(Y_{t-1} Y_{t-h}) + \E(\varepsilon_t Y_{t-h}) = \phi \gamma(h-1)$, donc $\gamma(h) = \phi^h \gamma(0)$.
+
+      **Extension $\mathrm{AR}(p)$ *(admis)*.** $X_t = c + \sum_{k=1}^p \phi_k X_{t-k} + \varepsilon_t$ est causalement stationnaire ssi toutes les racines complexes du polynôme $\Phi(z) = 1 - \phi_1 z - \dots - \phi_p z^p$ vérifient $|z| > 1$. Sa PACF s'annule pour $h > p$. On estime $(c, \phi_1, \dots, \phi_p)$ par **MCO** (chapitre 7.4) en régressant $X_t$ sur $(1, X_{t-1}, \dots, X_{t-p})$.
+    piege: |
+      Si $\phi = 1$ ($X_t = X_{t-1} + \varepsilon_t$), on obtient une **marche aléatoire** (racine unitaire) : $\V(X_t) = t\sigma_\varepsilon^2 \to +\infty$, le processus n'est **pas** stationnaire ! Appliquer naïvement des MCO entre deux marches aléatoires indépendantes produit des « régressions fallacieuses » (*spurious regressions*) avec $R^2$ élevé et $p$-valeur minuscule.
+    question:
+      id: q-st-ar1-var
+      type: numerique
+      enonce: "Soit le processus $\\mathrm{AR}(1)$ stationnaire $X_t = 0{,}8 X_{t-1} + \\varepsilon_t$ avec $\\sigma_\\varepsilon = 3$. Quelle est la variance stationnaire $\\V(X_t)$ ?"
+      reponse: 25
+      tolerance: 0.01
+      explication: "$\\V(X_t) = \\frac{\\sigma_\\varepsilon^2}{1 - \\phi^2} = \\frac{9}{1 - 0{,}64} = \\frac{9}{0{,}36} = 25$."
+
+  - id: faits-stylises
+    titre: "Faits stylisés des rendements financiers"
+    intuition: |
+      Le modèle géométrique brownien à volatilité constante (chapitre 7.5) suppose des rendements logarithmiques i.i.d. gaussiens. En pratique, les données de marché (actions, indices, changes, matières premières) violent systématiquement cette hypothèse de 4 manières universelles, appelées **faits stylisés**.
+    exemple: |
+      Sur le S&P 500 journalier, les autocorrélations de $r_t$ sont proches de $0$ (souvent $< 0{,}05$ en valeur absolue), mais l'autocorrélation de $r_t^2$ reste significativement positive même à $20$ ou $40$ jours de décalage, et le kurtosis dépasse souvent $10$ (contre $3$ pour une loi normale).
+    enonce: |
+      **Les 4 faits stylisés majeurs *(constats empiriques)*.** Pour les rendements logarithmiques $r_t = \ln(S_t / S_{t-1})$ à fréquence journalière :
+      1. **Quasi-absence d'autocorrélation linéaire** : $\rho_r(h) \approx 0$ pour $h \geqslant 1$ (cohérent avec l'absence d'arbitrage linéaire simple).
+      2. **Grappes de volatilité (*volatility clustering*)** : les fortes variations tendent à être suivies de fortes variations (quel que soit le signe), et les périodes calmes de périodes calmes. Mathématiquement, $\rho_{r^2}(h) > 0$ et $\rho_{|r|}(h) > 0$ décroissent lentement avec $h$.
+      3. **Queues épaisses (*leptokurticité*)** : le coefficient d'aplatissement (**kurtosis**) $\kappa = \frac{\E[(r - \mu)^4]}{\sigma^4}$ est strictement supérieur à $3$ (excès de kurtosis $\kappa - 3 > 0$), ce qui implique beaucoup plus d'événements extrêmes qu'une loi normale.
+      4. **Asymétrie négative et effet de levier** : la distribution est souvent étirée à gauche (*skewness* $\frac{\E[(r - \mu)^3]}{\sigma^3} < 0$), et une baisse du marché ($r_{t-1} < 0$) augmente davantage la volatilité future qu'une hausse de même amplitude.
+    piege: |
+      Confondre « $\rho_r(h) \approx 0$ » avec « les rendements sont indépendants » : la corrélation ne capture que la dépendance **linéaire** sur le signe et l'amplitude, alors que la dépendance non linéaire sur la **variance** ($\rho_{r^2}(h) > 0$) est massive et directement exploitable pour gérer le risque (VaR dynamique, couverture).
+    question:
+      id: q-st-kurtosis
+      type: vraifaux
+      enonce: "Si une série de rendements financiers vérifie $\\rho_r(h) = 0$ pour tout $h \\geqslant 1$, alors les rendements sont indépendants et la volatilité est nécessairement constante."
+      reponse: false
+      explication: "Faux : un processus non corrélé peut présenter une forte dépendance sur ses carrés $r_t^2$ (grappes de volatilité, comme dans un GARCH)."
+
+  - id: arch-garch
+    titre: "Modèles ARCH(1) et GARCH(1,1) : volatilité conditionnelle"
+    intuition: |
+      Pour capturer les grappes de volatilité sans introduire de prévisibilité linéaire sur les rendements, Engle (1982, prix Nobel 2003) et Bollerslev (1986) ont rendu la **variance conditionnelle** $\sigma_t^2 = \V(\epsilon_t \mid \mathcal{F}_{t-1})$ autorégressive : la variance d'aujourd'hui est une moyenne pondérée de la variance de long terme, du choc d'hier au carré $\epsilon_{t-1}^2$, et de la variance d'hier $\sigma_{t-1}^2$.
+    exemple: |
+      Pour $\mathrm{GARCH}(1,1)$ avec $\omega = 10^{-5}$, $\alpha = 0{,}08$, $\beta = 0{,}88$ :
+      - $\alpha + \beta = 0{,}96 < 1$ (stationnaire, forte persistance).
+      - Variance de long terme : $\bar{\sigma}^2 = \frac{10^{-5}}{1 - 0{,}96} = 2{,}5 \times 10^{-4}$ ($\bar{\sigma}_{\text{an}} = \sqrt{252 \times 2{,}5 \times 10^{-4}} \approx 25{,}10\,\%$).
+      - Demi-vie d'un choc de variance : $h_{1/2} = \frac{-\ln 2}{\ln(0{,}96)} \approx 17{,}0$ jours.
+    enonce: |
+      **Définitions et propriétés *(moments et prévisions démontrés en exercices ; existence stationnaire admise)*.** On écrit $r_t = \mu + \epsilon_t$ avec $\epsilon_t = \sigma_t z_t$, où $(z_t)$ est i.i.d. de moyenne $0$ et variance $1$ (indépendante de $\mathcal{F}_{t-1}$) et $\sigma_t > 0$ est $\mathcal{F}_{t-1}$-mesurable.
+
+      - **$\mathrm{ARCH}(1)$** : $\sigma_t^2 = \omega + \alpha \epsilon_{t-1}^2$ ($\omega > 0, \alpha \geqslant 0$).
+        - Stationnaire au second ordre ssi $\alpha < 1$, avec $\bar{\sigma}^2 = \frac{\omega}{1 - \alpha}$.
+        - Si $z_t \sim \mathcal{N}(0, 1)$, $\alpha > 0$ et $3\alpha^2 < 1$, le kurtosis inconditionnel vaut $\kappa = 3\,\frac{1 - \alpha^2}{1 - 3\alpha^2} > 3$ : **même avec des innovations gaussiennes, ARCH produit des queues épaisses !**
+      - **$\mathrm{GARCH}(1,1)$** : $\sigma_t^2 = \omega + \alpha \epsilon_{t-1}^2 + \beta \sigma_{t-1}^2$ ($\omega > 0, \alpha \geqslant 0, \beta \geqslant 0$).
+        - $(\epsilon_t)$ est un bruit blanc **faible** : $\E(\epsilon_t) = 0$ et $\operatorname{Cov}(\epsilon_t, \epsilon_{t-h}) = 0$ pour $h \geqslant 1$.
+        - Stationnaire au second ordre ssi **$\alpha + \beta < 1$**, de variance inconditionnelle :
+          $$\bar{\sigma}^2 = \E(\sigma_t^2) = \V(\epsilon_t) = \frac{\omega}{1 - \alpha - \beta}.$$
+        - **Prévision à horizon $h \geqslant 1$** : par récurrence sur $\E(\epsilon_{t+k}^2 \mid \mathcal{F}_t) = \E(\sigma_{t+k}^2 \mid \mathcal{F}_t)$,
+          $$\E(\sigma_{t+h}^2 \mid \mathcal{F}_t) = \bar{\sigma}^2 + (\alpha + \beta)^{h-1}\left(\sigma_{t+1}^2 - \bar{\sigma}^2\right),$$
+          qui revient géométriquement vers $\bar{\sigma}^2$ avec demi-vie $h_{1/2} = \frac{-\ln 2}{\ln(\alpha + \beta)}$ (pour $0 < \alpha + \beta < 1$).
+      - **Estimation par maximum de vraisemblance (QMLE)** : en supposant $z_t \sim \mathcal{N}(0, 1)$, on maximise numériquement (via `scipy.optimize`) la log-vraisemblance conditionnelle :
+        $$\ell(\omega, \alpha, \beta) = -\frac{1}{2} \sum_{t=1}^T \left(\ln(2\pi) + \ln \sigma_t^2 + \frac{\epsilon_t^2}{\sigma_t^2}\right).$$
+    piege: |
+      Dans $\mathrm{GARCH}(1,1)$, $\sigma_t^2$ est **observée/connue** à $t - 1$, mais $\sigma_{t+1}^2$ est déjà connue à $t$ (car elle ne dépend que de $\epsilon_t^2$ et $\sigma_t^2$). L'exposant dans la formule de prévision de $\sigma_{t+h}^2$ sachant $\mathcal{F}_t$ est donc **$h - 1$** (et non $h$) : pour $h = 1$, $(\alpha + \beta)^0 = 1$ redonne bien $\sigma_{t+1}^2$.
+    question:
+      id: q-st-garch-var
+      type: numerique
+      enonce: "Pour un $\\mathrm{GARCH}(1,1)$ de paramètres $\\omega = 2 \\times 10^{-5}$, $\\alpha = 0{,}10$ et $\\beta = 0{,}80$, que vaut la variance inconditionnelle $\\bar{\\sigma}^2$ ?"
+      reponse: 0.0002
+      tolerance: 0.00001
+      explication: "$\\bar{\\sigma}^2 = \\frac{\\omega}{1 - \\alpha - \\beta} = \\frac{2 \\times 10^{-5}}{0{,}10} = 2 \\times 10^{-4} = 0{,}0002$."
+
+methodes:
+  - id: m-st-ar1
+    si: "On donne une relation de récurrence linéaire $X_t = c + \\phi X_{t-1} + \\varepsilon_t$."
+    alors: "1) Vérifier $|\\phi| < 1$ pour la stationnarité ; 2) Calculer $\\mu = \\frac{c}{1-\\phi}$ ; 3) Calculer $\\gamma(0) = \\frac{\\sigma_\\varepsilon^2}{1-\\phi^2}$ ; 4) En déduire $\\rho(h) = \\phi^{|h|}$ et la PACF ($\\phi_{11} = \\phi$, nulle au-delà)."
+  - id: m-st-identifier
+    si: "On veut distinguer bruit blanc, AR(1) et GARCH(1,1) à partir d'une série observée."
+    alors: "Observer l'ACF et la PACF de $r_t$ (si ACF géométrique et PACF coupée à $p$ : $\\mathrm{AR}(p)$ ; si ACF $\\approx 0$ : bruit blanc faible), puis observer l'ACF de $r_t^2$ : si elle est significativement positive, modéliser la variance par ARCH/GARCH."
+  - id: m-st-garch-prev
+    si: "On demande la variance ou la volatilité prévue à horizon $h$ par un $\\mathrm{GARCH}(1,1)$."
+    alors: "Vérifier $\\alpha + \\beta < 1$, calculer $\\bar{\\sigma}^2 = \\frac{\\omega}{1 - \\alpha - \\beta}$, puis appliquer $\\E(\\sigma_{t+h}^2 \\mid \\mathcal{F}_t) = \\bar{\\sigma}^2 + (\\alpha + \\beta)^{h-1}(\\sigma_{t+1}^2 - \\bar{\\sigma}^2)$ avant de prendre la racine carrée et d'annualiser par $\\sqrt{252}$."
