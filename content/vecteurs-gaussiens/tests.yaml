@@ -1,0 +1,124 @@
+entree:
+  - id: e-vg-mat-cov-sym
+    type: vraifaux
+    enonce: "Toute matrice de covariance $\\Sigma = \\operatorname{Cov}(X)$ est symétrique positive ($u^\\top \\Sigma u \\geqslant 0$ pour tout $u \\in \\R^d$)."
+    reponse: true
+    explication: "Vrai : $u^\\top \\Sigma u = \\V(u^\\top X) \\geqslant 0$ pour tout $u \\in \\R^d$."
+  - id: e-vg-det-2x2
+    type: numerique
+    enonce: "Quel est le déterminant de la matrice $\\Sigma = \\begin{pmatrix} 4 & 2 \\\\ 2 & 3 \\end{pmatrix}$ ?"
+    reponse: 8
+    tolerance: 0.01
+    explication: "$\\det(\\Sigma) = 4 \\times 3 - 2 \\times 2 = 12 - 4 = 8$."
+  - id: e-vg-somme-normales
+    type: numerique
+    enonce: "Si $X \\sim \\mathcal{N}(1, 4)$ et $Y \\sim \\mathcal{N}(2, 5)$ sont indépendantes, quelle est la variance de $X + Y$ ?"
+    reponse: 9
+    tolerance: 0.01
+    explication: "Par indépendance, $\\V(X + Y) = 4 + 5 = 9$."
+  - id: e-vg-var-comb
+    type: numerique
+    enonce: "Si $\\V(X) = 4$, $\\V(Y) = 1$ et $\\operatorname{Cov}(X, Y) = 1$, que vaut $\\V(X + 2Y)$ ?"
+    reponse: 12
+    tolerance: 0.01
+    explication: "$\\V(X + 2Y) = \\V(X) + 4\\V(Y) + 4\\operatorname{Cov}(X, Y) = 4 + 4 + 4 = 12$."
+  - id: e-vg-chgt-1d
+    type: qcm
+    enonce: "Si $X$ a pour densité $f_X$ et $Y = 3X$, quelle est la densité $f_Y(y)$ ?"
+    choix:
+      - "$3 f_X(3y)$"
+      - "$\\frac{1}{3} f_X(y/3)$"
+      - "$3 f_X(y/3)$"
+      - "$\\frac{1}{3} f_X(3y)$"
+    reponses: [1]
+    explication: "$F_Y(y) = F_X(y/3) \\implies f_Y(y) = \\frac{1}{3} f_X(y/3)$."
+
+sortie:
+  - id: s-vg-marge
+    etape: couples-densite-jacobien
+    type: numerique
+    enonce: "Pour $(X, Y)$ de densité $f(x, y) = (x + y)\\mathbf{1}_{[0, 1]^2}(x, y)$, que vaut $f_X(0{,}5)$ ?"
+    reponse: 1
+    tolerance: 0.01
+    explication: "$f_X(x) = x + 0{,}5$, donc $f_X(0{,}5) = 1$."
+  - id: s-vg-jacobien-polaire
+    etape: couples-densite-jacobien
+    type: qcm
+    enonce: "Pour le passage en coordonnées polaires $(x, y) = (r\\cos\\theta, r\\sin\\theta)$, que vaut le déterminant jacobien $|\\det J_\\psi(r, \\theta)|$ ?"
+    choix:
+      - "$1$"
+      - "$r$"
+      - "$r^2$"
+      - "$2\\pi r$"
+    reponses: [1]
+    explication: "$\\det\\begin{pmatrix} \\cos\\theta & -r\\sin\\theta \\\\ \\sin\\theta & r\\cos\\theta \\end{pmatrix} = r(\\cos^2\\theta + \\sin^2\\theta) = r$."
+  - id: s-vg-jacobien-lin
+    etape: couples-densite-jacobien
+    type: numerique
+    enonce: "Soit $X \\sim \\mathcal{N}(0, I_2)$ et $Y = A X$ avec $A = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$. Que vaut la densité $f_Y(0, 0) \\times 2\\pi$ ?"
+    reponse: 0.25
+    tolerance: 0.001
+    explication: "$f_Y(0) = \\frac{1}{|\\det A|} f_X(0) = \\frac{1}{4} \\cdot \\frac{1}{2\\pi}$, donc $2\\pi f_Y(0, 0) = 0{,}25$."
+  - id: s-vg-def-marg
+    etape: definition-vecteur-gaussien
+    type: vraifaux
+    enonce: "Si $X_1$ et $X_2$ suivent chacune une loi normale, alors $(X_1, X_2)$ est forcément un vecteur gaussien."
+    reponse: false
+    explication: "Faux : il faut que toute combinaison linéaire $u_1 X_1 + u_2 X_2$ suive une loi normale."
+  - id: s-vg-cov-transfo
+    etape: definition-vecteur-gaussien
+    type: numerique
+    enonce: "Soit $X \\sim \\mathcal{N}(0, I_2)$ et $Y = A X$ avec $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 1 \\end{pmatrix}$. Que vaut $\\operatorname{Cov}(Y_1, Y_2)$ ?"
+    reponse: 5
+    tolerance: 0.01
+    explication: "$\\Sigma_Y = A A^\\top$, donc $(\\Sigma_Y)_{1,2} = 1 \\times 3 + 2 \\times 1 = 5$."
+  - id: s-vg-densite-exist
+    etape: definition-vecteur-gaussien
+    type: vraifaux
+    enonce: "Un vecteur gaussien $X \\sim \\mathcal{N}(\\mu, \\Sigma)$ dans $\\R^d$ admet une densité sur $\\R^d$ si et seulement si $\\det(\\Sigma) > 0$."
+    reponse: true
+    explication: "Vrai : $\\Sigma \\in \\mathcal{S}_d^+(\\R)$ est définie positive ssi $\\det(\\Sigma) > 0$ (toutes ses valeurs propres sont strictement positives)."
+  - id: s-vg-indep-u-v
+    etape: independance-covariance
+    type: vraifaux
+    enonce: "Si $X_1, X_2$ sont i.i.d. de loi $\\mathcal{N}(0, 1)$, alors $U = X_1 + X_2$ et $V = X_1 - X_2$ sont indépendantes."
+    reponse: true
+    explication: "Vrai : $(U, V)$ est un vecteur gaussien et $\\operatorname{Cov}(U, V) = \\V(X_1) - \\V(X_2) = 0$."
+  - id: s-vg-indep-non-gauss
+    etape: independance-covariance
+    type: qcm
+    enonce: "Pourquoi $\\operatorname{Cov}(X, Y) = 0$ n'implique-t-il pas l'indépendance pour $Y = \\varepsilon X$ ($X \\sim \\mathcal{N}(0, 1)$, $\\varepsilon \\in \\{-1, 1\\}$ indépendant) ?"
+    choix:
+      - "Parce que $Y$ ne suit pas une loi normale."
+      - "Parce que le couple $(X, Y)$ n'est pas un vecteur gaussien."
+      - "Parce que $\\operatorname{Cov}(X, Y) \\neq 0$."
+      - "Parce que $\\V(X) = 0$."
+    reponses: [1]
+    explication: "$X$ et $Y$ sont bien marginalement $\\mathcal{N}(0, 1)$ avec covariance nulle, mais le couple $(X, Y)$ n'est pas gaussien."
+  - id: s-vg-cond-esp
+    etape: lois-conditionnelles-gaussiennes
+    type: numerique
+    enonce: "Pour un couple gaussien centré $(X, Y)$ avec $\\sigma_X = 2$, $\\sigma_Y = 4$ et $\\rho = 0{,}5$, que vaut $\\E(Y \\mid X = 3)$ ?"
+    reponse: 3
+    tolerance: 0.01
+    explication: "$\\E(Y \\mid X = 3) = \\rho\\frac{\\sigma_Y}{\\sigma_X} \\times 3 = 0{,}5 \\times \\frac{4}{2} \\times 3 = 3$."
+  - id: s-vg-cond-var-calc
+    etape: lois-conditionnelles-gaussiennes
+    type: numerique
+    enonce: "Dans le même couple ($\\sigma_X = 2$, $\\sigma_Y = 4$, $\\rho = 0{,}5$), que vaut la variance conditionnelle $\\V(Y \\mid X = 3)$ ?"
+    reponse: 12
+    tolerance: 0.01
+    explication: "$\\V(Y \\mid X = 3) = \\sigma_Y^2(1 - \\rho^2) = 16 \\times (1 - 0{,}25) = 12$."
+  - id: s-vg-cond-homosc
+    etape: lois-conditionnelles-gaussiennes
+    type: vraifaux
+    enonce: "Pour un couple gaussien $(X, Y)$, la variance conditionnelle $\\V(Y \\mid X = x)$ dépend linéairement de $x$."
+    reponse: false
+    explication: "Faux : $\\V(Y \\mid X = x) = \\sigma_Y^2(1 - \\rho^2)$ est constante (indépendante de $x$)."
+  - id: s-vg-portefeuille-var
+    etape: definition-vecteur-gaussien
+    type: numerique
+    enonce: "Si $R \\sim \\mathcal{N}(\\mu, \\Sigma)$ avec $\\Sigma = \\begin{pmatrix} 0{,}04 & 0 \\\\ 0 & 0{,}04 \\end{pmatrix}$ et $w = (0{,}5,\\ 0{,}5)^\\top$, que vaut la variance du portefeuille $w^\\top R$ ?"
+    reponse: 0.02
+    tolerance: 0.001
+    explication: "$w^\\top \\Sigma w = 0{,}25 \\times 0{,}04 + 0{,}25 \\times 0{,}04 = 0{,}02$ (la diversification divise la variance par $2$)."

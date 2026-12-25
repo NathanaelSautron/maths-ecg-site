@@ -1,0 +1,41 @@
+id: vecteurs-gaussiens
+titre: Couples à densité, vecteurs gaussiens et matrices de covariance
+prerequis: [theoreme-spectral, densites, vecteurs-aleatoires]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Couples et vecteurs à densité dans R^n, lois marginales et changement de variable (jacobien)"
+    - "Vecteurs gaussiens : définition par combinaisons linéaires, moyenne et matrice de covariance Σ"
+    - "Indépendance ↔ covariance nulle dans le cadre gaussien et densité quand Σ est définie positive"
+    - "Transformations affines, lois conditionnelles gaussiennes et stabilité par combinaison linéaire"
+manuel:
+  - source: complements
+    chapitre: Au-delà du programme ECG — Vecteurs gaussiens et lois continues multivariées
+    pages: 1-24
+    note: Densités jointes, jacobien, vecteurs gaussiens, indépendance et conditionnement
+objectif:
+  savoirFaire:
+    - "Calculer les densités marginales d'un couple à densité et appliquer la formule du changement de variable (jacobien)."
+    - "Manipuler la définition d'un vecteur gaussien $X \\sim \\mathcal{N}(\\mu, \\Sigma)$ : stabilité par transformation affine $A X + b$ et densité quand $\\Sigma \\succ 0$."
+    - "Utiliser l'équivalence spécifique aux vecteurs gaussiens : indépendance des composantes $\\iff \\Sigma$ diagonale."
+    - "Calculer la loi conditionnelle d'une composante sachant une autre (stress-test conditionnel d'un portefeuille)."
+finance:
+  titre: Loi d'un portefeuille multi-actifs et stress-test conditionnel
+  probleme: |
+    Les rendements annuels de deux actifs (Actions $R_1$ et Obligations $R_2$) suivent un vecteur gaussien $R = (R_1, R_2)^\top \sim \mathcal{N}(\mu, \Sigma)$ avec :
+    $$\mu = \begin{pmatrix} 0{,}08 \\ 0{,}05 \end{pmatrix}, \qquad \Sigma = \begin{pmatrix} 0{,}04 & 0{,}01 \\ 0{,}01 & 0{,}01 \end{pmatrix} \qquad (\sigma_1 = 20\,\%,\ \sigma_2 = 10\,\%,\ \rho = 0{,}5).$$
+    1. Déterminer la loi exacte du rendement du portefeuille $R_P = 0{,}6 R_1 + 0{,}4 R_2$.
+    2. **Stress-test** : sachant que l'actif $2$ subit un choc $R_2 = -5\,\%$ ($-0{,}05$), quelle est la loi conditionnelle de $R_1 \mid (R_2 = -0{,}05)$ ?
+  resolution: |
+    1. **Loi du portefeuille $R_P = w^\top R$** avec $w = (0{,}6,\ 0{,}4)^\top$ : comme $R$ est un vecteur gaussien, toute combinaison linéaire $w^\top R$ suit une loi normale $\mathcal{N}(w^\top \mu,\, w^\top \Sigma w)$ :
+       $$\mu_P = 0{,}6 \times 0{,}08 + 0{,}4 \times 0{,}05 = \mathbf{6{,}8\,\%},$$
+       $$\sigma_P^2 = 0{,}36 \times 0{,}04 + 2 \times 0{,}24 \times 0{,}01 + 0{,}16 \times 0{,}01 = 0{,}0208 \implies \sigma_P \approx \mathbf{14{,}42\,\%}.$$
+    2. **Loi conditionnelle $R_1 \mid (R_2 = -0{,}05)$** : pour un couple gaussien, la loi conditionnelle est encore gaussienne :
+       $$\E(R_1 \mid R_2 = -0{,}05) = \mu_1 + \rho\frac{\sigma_1}{\sigma_2}(-0{,}05 - \mu_2) = 0{,}08 + 0{,}5 \times \frac{0{,}20}{0{,}10}(-0{,}10) = \mathbf{-2{,}0\,\%},$$
+       $$\V(R_1 \mid R_2 = -0{,}05) = \sigma_1^2(1 - \rho^2) = 0{,}04 \times 0{,}75 = \mathbf{0{,}03} \quad (\sigma_{\text{cond}} \approx 17{,}32\,\%).$$
+       Le choc de $-10$ points (par rapport à sa moyenne) sur l'actif $2$ fait chuter l'espérance conditionnelle de l'actif $1$ de $+8\,\%$ à $-2\,\%$, tout en réduisant sa variance de $25\,\%$ ($\rho^2 = 0{,}25$).
+visualisations:
+  - id: vecteur-gaussien
+    titre: Ellipses d'iso-densité d'un couple gaussien N(0, Σ) et espérance conditionnelle
+    description: "Fais varier la corrélation $\\rho$ et l'écart-type $\\sigma_2$ : observe l'inclinaison des ellipses $x^\\top \\Sigma^{-1} x = c^2$ et la droite de régression conditionnelle $\\E(X_2 \\mid X_1 = x) = \\rho \\frac{\\sigma_2}{\\sigma_1} x$."

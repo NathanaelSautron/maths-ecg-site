@@ -1,0 +1,105 @@
+code:
+  - id: py-vg-portefeuille-cond
+    langage: python
+    titre: Loi d'un portefeuille gaussien et stress-test conditionnel
+    consigne: |
+      Complète `loi_portefeuille(mu, Sigma, w)` qui renvoie `(mu_p, sigma_p)` pour $R_P = w^\top R$, et `loi_conditionnelle_2d(mu, Sigma, r2_obs)` qui renvoie `(mu_cond, sigma_cond)` pour $(R_1 \mid R_2 = r_{2,\text{obs}})$.
+    code: |
+      import numpy as np
+
+      def loi_portefeuille(mu, Sigma, w):
+          # TODO : retourner (w @ mu, sqrt(w @ Sigma @ w))
+          pass
+
+      def loi_conditionnelle_2d(mu, Sigma, r2_obs):
+          # TODO : mu_cond = mu[0] + (Sigma[0,1]/Sigma[1,1]) * (r2_obs - mu[1])
+          #        var_cond = Sigma[0,0] - Sigma[0,1]**2 / Sigma[1,1]
+          pass
+    solution: |
+      import numpy as np
+
+      def loi_portefeuille(mu, Sigma, w):
+          mu = np.asarray(mu, dtype=float)
+          Sigma = np.asarray(Sigma, dtype=float)
+          w = np.asarray(w, dtype=float)
+          return float(w @ mu), float(np.sqrt(w @ Sigma @ w))
+
+      def loi_conditionnelle_2d(mu, Sigma, r2_obs):
+          mu = np.asarray(mu, dtype=float)
+          Sigma = np.asarray(Sigma, dtype=float)
+          mu_cond = float(mu[0] + (Sigma[0, 1] / Sigma[1, 1]) * (r2_obs - mu[1]))
+          var_cond = float(Sigma[0, 0] - (Sigma[0, 1] ** 2) / Sigma[1, 1])
+          return mu_cond, float(np.sqrt(var_cond))
+    test: |
+      mu = np.array([0.08, 0.05])
+      Sigma = np.array([[0.04, 0.01], [0.01, 0.01]])
+      w = np.array([0.6, 0.4])
+      mp, sp = loi_portefeuille(mu, Sigma, w)
+      assert abs(mp - 0.068) < 1e-12
+      assert abs(sp - np.sqrt(0.0208)) < 1e-12
+      mc, sc = loi_conditionnelle_2d(mu, Sigma, -0.05)
+      assert abs(mc - (-0.02)) < 1e-12
+      assert abs(sc - np.sqrt(0.03)) < 1e-12
+      print(f"OK : portefeuille ({mp*100:.2f}%, {sp*100:.2f}%), cond ({mc*100:.2f}%, {sc*100:.2f}%)")
+
+  - id: py-vg-densite-2d
+    langage: python
+    titre: Évaluer la densité exacte d'un vecteur gaussien N(μ, Σ)
+    consigne: |
+      Complète `densite_gaussienne(x, mu, Sigma)` qui évalue $f(x) = \frac{1}{(2\pi)^{d/2}\sqrt{\det \Sigma}}\exp\!\left(-\frac{1}{2}(x - \mu)^\top \Sigma^{-1}(x - \mu)\right)$ avec `np.linalg.det` et `np.linalg.solve`.
+    code: |
+      import numpy as np
+
+      def densite_gaussienne(x, mu, Sigma):
+          # TODO : calculer d = len(x), quad = (x - mu) @ solve(Sigma, x - mu), puis f(x)
+          pass
+    solution: |
+      import numpy as np
+
+      def densite_gaussienne(x, mu, Sigma):
+          x = np.asarray(x, dtype=float)
+          mu = np.asarray(mu, dtype=float)
+          Sigma = np.asarray(Sigma, dtype=float)
+          d = len(x)
+          diff = x - mu
+          quad = float(diff @ np.linalg.solve(Sigma, diff))
+          det = float(np.linalg.det(Sigma))
+          return float(np.exp(-0.5 * quad) / ((2.0 * np.pi) ** (d / 2.0) * np.sqrt(det)))
+    test: |
+      mu = np.array([1.0, -1.0])
+      Sigma = np.array([[4.0, 2.0], [2.0, 2.0]])
+      f_centre = densite_gaussienne(mu, mu, Sigma)
+      assert abs(f_centre - 1.0 / (4.0 * np.pi)) < 1e-12
+      f_pt = densite_gaussienne([3.0, 0.0], mu, Sigma)
+      # u = 2, v = 1 -> quad = u^2/2 - u*v + v^2 = 2 - 2 + 1 = 1
+      assert abs(f_pt - np.exp(-0.5) / (4.0 * np.pi)) < 1e-12
+      print(f"OK : f(mu)={f_centre:.5f}, f(3,0)={f_pt:.5f}")
+
+  - id: py-vg-box-muller
+    langage: python
+    titre: Implémenter l'algorithme de Box-Muller à partir d'uniformes
+    consigne: |
+      Écris `box_muller(u1, u2)` qui transforme deux tableaux d'uniformes indépendantes dans $]0, 1[$ en un couple `(z1, z2)` de tableaux gaussiens $\mathcal{N}(0, 1)$ indépendants.
+    code: |
+      import numpy as np
+
+      def box_muller(u1, u2):
+          # TODO : r = sqrt(-2 * log(u1)), theta = 2 * pi * u2
+          pass
+    solution: |
+      import numpy as np
+
+      def box_muller(u1, u2):
+          r = np.sqrt(-2.0 * np.log(u1))
+          theta = 2.0 * np.pi * u2
+          return r * np.cos(theta), r * np.sin(theta)
+    test: |
+      rng = np.random.default_rng(2026)
+      u1 = rng.uniform(1e-12, 1.0, size=20000)
+      u2 = rng.uniform(0.0, 1.0, size=20000)
+      z1, z2 = box_muller(u1, u2)
+      assert abs(np.mean(z1)) < 0.03 and abs(np.mean(z2)) < 0.03
+      assert abs(np.std(z1) - 1.0) < 0.03 and abs(np.std(z2) - 1.0) < 0.03
+      corr = np.corrcoef(z1, z2)[0, 1]
+      assert abs(corr) < 0.03
+      print(f"OK : Box-Muller std=({np.std(z1):.3f}, {np.std(z2):.3f}), corr={corr:.4f}")

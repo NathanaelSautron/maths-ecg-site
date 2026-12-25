@@ -25,6 +25,7 @@ import { ChaineMarkov } from './ChaineMarkov';
 import { TlcConvergence } from './TlcConvergence';
 import { IntervalleConfiance } from './IntervalleConfiance';
 import { RegressionMco } from './RegressionMco';
+import { VecteurGaussien } from './VecteurGaussien';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -53,6 +54,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'tlc-convergence': TlcConvergence,
   'intervalle-confiance': IntervalleConfiance,
   'regression-mco': RegressionMco,
+  'vecteur-gaussien': VecteurGaussien,
 };
 
 export function Viz({ id }: { id: string }) {

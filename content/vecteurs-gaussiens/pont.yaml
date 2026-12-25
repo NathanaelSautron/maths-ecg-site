@@ -1,0 +1,15 @@
+pont:
+  titre: "Vecteurs gaussiens en finance : allocation Black-Litterman, filtre de Kalman et limites des copules gaussiennes"
+  sections:
+    - titre: Modèle de Black-Litterman et conditionnement gaussien
+      horsProgramme: true
+      contenu: |
+        Le modèle d'allocation de **Black-Litterman** (Goldman Sachs, 1990) combine les rendements d'équilibre du marché (prior gaussien) avec les vues subjectives d'un gérant ($P\mu = q + \varepsilon$) en appliquant exactement la formule du **conditionnement gaussien par blocs** (complément de Schur) pour obtenir la distribution a posteriori des rendements espérés.
+    - titre: Filtre de Kalman et facteurs latents
+      horsProgramme: true
+      contenu: |
+        Dans les modèles d'espace d'états linéaires gaussiens (estimation d'un bêta variable dans le temps, extraction de facteurs de courbe des taux), l'état caché et les observations forment à chaque pas un **vecteur gaussien joint**. La mise à jour bayésienne de l'état sachant la nouvelle observation (filtre de Kalman) n'est autre que la formule de conditionnement gaussien par blocs !
+    - titre: Limite majeure — les copules gaussiennes et la crise de 2008
+      horsProgramme: true
+      contenu: |
+        Un vecteur gaussien présente une **dépendance de queue nulle** (sauf si $|\rho| = 1$) : la probabilité que deux actifs s'effondrent simultanément au-delà d'un seuil extrême tend vers $0$ bien plus vite que dans la réalité. L'usage aveugle de la copule gaussienne pour pricer les tranches de CDO avant 2008 a massivement sous-estimé le risque de défauts simultanés en crise.

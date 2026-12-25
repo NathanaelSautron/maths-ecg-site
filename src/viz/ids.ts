@@ -25,5 +25,6 @@ export const VIZ_IDS = [
   'tlc-convergence',
   'intervalle-confiance',
   'regression-mco',
+  'vecteur-gaussien',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];
