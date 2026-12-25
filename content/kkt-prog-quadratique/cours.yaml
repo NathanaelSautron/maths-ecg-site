@@ -1,0 +1,137 @@
+etapes:
+  - id: optimisation-inegalites
+    titre: Optimisation sous contraintes d'inégalités et convention de signe
+    intuition: |
+      **Rappel 4.3 (2 min)** : avec des contraintes d'égalité $h_i(x) = 0$, on a vu que $\nabla f(x^*) = -\sum \lambda_i \nabla h_i(x^*)$ avec des multiplicateurs $\lambda_i \in \R$ de signe quelconque. Mais en finance, presque toutes les contraintes réelles sont des **inégalités** : interdiction de vente à découvert ($w_i \geqslant 0$, soit $-w_i \leqslant 0$), plafond sectoriel ($w_i \leqslant 0{,}25$), budget maximal. Pour une inégalité $g_j(x) \leqslant 0$, deux cas s'offrent à l'optimum $x^*$ : soit la contrainte est **inactive** ($g_j(x^*) < 0$, elle ne gêne pas → $\mu_j = 0$), soit elle est **active** ($g_j(x^*) = 0$, elle bloque la descente → $-\nabla f(x^*)$ doit pointer vers l'extérieur du domaine, donc $\mu_j \geqslant 0$).
+    exemple: |
+      Minimiser $f(x) = (x - 3)^2$ sous la contrainte $g(x) = x - 1 \leqslant 0$ (i.e. $x \leqslant 1$). Le minimum libre est $x = 3$ (hors domaine), donc la contrainte s'active en $x^* = 1$ :
+      $$f'(1) + \mu g'(1) = 2(1 - 3) + \mu \cdot 1 = 0 \implies \mu = 4 > 0.$$
+      Si la contrainte avait été $x \leqslant 5$, elle serait inactive en $x^* = 3$ ($3 < 5$) avec $\mu = 0$.
+    enonce: |
+      On considère le problème standard de **minimisation** :
+      $$(\mathcal{P}) \qquad \min_{x \in \R^d} f(x) \qquad \text{sous} \qquad \begin{cases} h_i(x) = 0 & (i = 1, \dots, p), \\ g_j(x) \leqslant 0 & (j = 1, \dots, m), \end{cases}$$
+      où $f, h_i, g_j$ sont de classe $\mathcal{C}^1$ sur $\R^d$.
+      - **Convention de signe impérative** : toujours écrire un problème de **minimisation** avec toutes les inégalités sous la forme **$g_j(x) \leqslant 0$** (par exemple $w_i \geqslant 0 \iff -w_i \leqslant 0$).
+      - **Lagrangien** :
+        $$\mathcal{L}(x, \lambda, \mu) = f(x) + \sum_{i=1}^p \lambda_i h_i(x) + \sum_{j=1}^m \mu_j g_j(x), \qquad \lambda \in \R^p,\ \mu \in \R_+^m.$$
+      - **Contrainte active / inactive** en un point admissible $x$ : la contrainte $j$ est **active** (ou saturée) si $g_j(x) = 0$, et **inactive** si $g_j(x) < 0$.
+    piege: |
+      Le piège n°1 en KKT est l'erreur de **signe** : si tu maximises $f$, transforme d'abord en $\min (-f)$ ; si tu as une contrainte $x \geqslant c$, réécris-la $c - x \leqslant 0$ avant d'écrire le lagrangien $\mathcal{L} = f + \sum \mu_j g_j$ avec $\mu_j \geqslant 0$ !
+    question:
+      id: q-kkt-signe
+      type: qcm
+      enonce: |
+        Dans le problème standard $\min f(x)$ sous $g_j(x) \leqslant 0$ avec le lagrangien $\mathcal{L}(x, \mu) = f(x) + \sum \mu_j g_j(x)$, quel doit être le signe des multiplicateurs $\mu_j$ associés aux inégalités ?
+      choix:
+        - "$\\mu_j \\leqslant 0$"
+        - "$\\mu_j \\geqslant 0$"
+        - "Signe quelconque ($\\mu_j \\in \\R$)"
+        - "$\\mu_j > 0$ strictement, même si la contrainte est inactive"
+      reponses: [1]
+      explication: |
+        Avec la convention $\min f$ sous $g_j \leqslant 0$ et $\mathcal{L} = f + \sum \mu_j g_j$, on a toujours $\mu_j \geqslant 0$ (et $\mu_j = 0$ si $g_j(x^*) < 0$).
+
+  - id: conditions-kkt
+    titre: "Théorème de Karush-Kuhn-Tucker (KKT) : les 4 blocs"
+    intuition: |
+      Les conditions KKT généralisent exactement les multiplicateurs de Lagrange aux inégalités en ajoutant deux règles : la **positivité** des multiplicateurs $\mu_j \geqslant 0$ et la **complémentarité** $\mu_j g_j(x^*) = 0$ (pour chaque contrainte $j$, l'un au moins des deux facteurs $\mu_j$ ou $g_j(x^*)$ est nul). Dans le cas **convexe**, ces conditions ne sont pas seulement nécessaires : elles sont **suffisantes** pour garantir un **minimum global** !
+    exemple: |
+      Minimiser $f(x, y) = (x - 3)^2 + (y - 2)^2$ sous $g(x, y) = x + y - 3 \leqslant 0$.
+      Stationnarité : $2(x - 3) + \mu = 0$ et $2(y - 2) + \mu = 0 \implies x = 3 - \frac{\mu}{2}$, $y = 2 - \frac{\mu}{2}$.
+      Si $\mu = 0$, $x + y = 5 > 3$ (inadmissible). Donc $x + y = 3$ est active : $5 - \mu = 3 \implies \mu = 2 > 0$, et **$x^* = (2, 1)$**. Comme $f$ et $g$ sont convexes, $(2, 1)$ est l'unique minimum global.
+    enonce: |
+      - **Conditions KKT en $(x^*, \lambda^*, \mu^*)$** :
+        1. **Stationnarité** : $\nabla_x \mathcal{L}(x^*, \lambda^*, \mu^*) = \nabla f(x^*) + \sum_{i=1}^p \lambda_i^* \nabla h_i(x^*) + \sum_{j=1}^m \mu_j^* \nabla g_j(x^*) = 0$.
+        2. **Faisabilité primale** : $h_i(x^*) = 0$ ($\forall i$) et $g_j(x^*) \leqslant 0$ ($\forall j$).
+        3. **Faisabilité duale** : $\mu_j^* \geqslant 0$ ($\forall j = 1, \dots, m$). *(Aucun signe imposé sur $\lambda_i^*$.)*
+        4. **Écarts complémentaires** : $\mu_j^* g_j(x^*) = 0$ ($\forall j = 1, \dots, m$).
+      - **Condition nécessaire** *(admise)* : si $x^*$ est un minimum local de $(\mathcal{P})$ et les contraintes sont **qualifiées** en $x^*$ (par exemple : toutes les contraintes sont affines, ou les gradients des contraintes actives sont libres), alors il existe $(\lambda^*, \mu^*)$ vérifiant les 4 blocs KKT.
+      - **Condition suffisante en optimisation convexe** *(démontrée)* : si $f$ et les $g_j$ sont **convexes** et les $h_i$ sont **affines**, alors **tout** point $(x^*, \lambda^*, \mu^*)$ vérifiant les 4 blocs KKT est un **minimum global** de $(\mathcal{P})$ !
+        *Preuve* : pour tout $x$ admissible, $x \mapsto \mathcal{L}(x, \lambda^*, \mu^*)$ est convexe (somme de fonctions convexes avec $\mu_j^* \geqslant 0$) et son gradient s'annule en $x^*$, donc $\mathcal{L}(x, \lambda^*, \mu^*) \geqslant \mathcal{L}(x^*, \lambda^*, \mu^*) = f(x^*)$ (car $h_i(x^*) = 0$ et $\mu_j^* g_j(x^*) = 0$). Or $\mathcal{L}(x, \lambda^*, \mu^*) = f(x) + \sum \mu_j^* g_j(x) \leqslant f(x)$ puisque $\mu_j^* \geqslant 0$ et $g_j(x) \leqslant 0$. D'où $f(x^*) \leqslant f(x)$ !
+    piege: |
+      N'oublie jamais de vérifier **tous** les 4 blocs : si tu supposes une contrainte active ($g_j = 0$) et que tu trouves $\mu_j < 0$, c'est que cette hypothèse est **fausse** (la contrainte ne doit pas être activée — ou tu as trouvé un maximum au lieu d'un minimum) !
+    question:
+      id: q-kkt-comp
+      type: vraifaux
+      enonce: |
+        Si $f$ et $g_j$ sont convexes de classe $\mathcal{C}^1$ et $h_i$ affines, alors tout point $(x^*, \lambda^*, \mu^*)$ satisfaisant les 4 conditions KKT est automatiquement un minimum **global** du problème.
+      reponse: true
+      explication: |
+        Vrai : c'est la propriété centrale de l'optimisation convexe (prouvée en 3 lignes via la convexité du lagrangien $\mathcal{L}(\cdot, \lambda^*, \mu^*)$).
+
+  - id: prog-quadratique
+    titre: "Programmation quadratique convexe (QP)"
+    intuition: |
+      Un **programme quadratique** (QP) minimise une fonction quadratique $\frac{1}{2} x^\top Q x + c^\top x$ sous des contraintes **linéaires** (égalités $A x = b$ et inégalités $G x \leqslant h$). C'est exactement la forme mathématique de **Markowitz avec contraintes** (sans vente à découvert, plafonds par actif/secteur, contraintes de turnover ou de neutralité bêta) ! Dès que $Q$ est symétrique positive ($Q \succeq 0$), le problème est convexe ; si $Q \succ 0$, le minimum global est même **unique**.
+    exemple: |
+      Minimiser $\frac{1}{2}(x^2 + 2y^2) - 4x - 4y$ sous $x + y \leqslant 4$. Ici $Q = \operatorname{diag}(1, 2) \succ 0$ (strictement convexe), $c = (-4, -4)^\top$. Le minimum libre est $(4, 2)$ (somme $6 > 4$), donc $x + y = 4$ est active : $x - 4 + \mu = 0$ et $2y - 4 + \mu = 0 \implies \mu = \frac{4}{3} > 0$, et l'unique solution globale est **$(8/3,\ 4/3)$**.
+    enonce: |
+      - **Forme canonique d'un QP** :
+        $$\min_{x \in \R^d}\ \frac{1}{2} x^\top Q x + c^\top x \qquad \text{sous} \qquad A x = b \quad \text{et} \quad G x \leqslant h,$$
+        où $Q \in \mathcal{S}_d(\R)$, $c \in \R^d$, $A \in \mathcal{M}_{p, d}(\R)$, $G \in \mathcal{M}_{m, d}(\R)$.
+      - **Convexité et unicité** *(démontrées via la hessienne $\nabla^2 f(x) = Q$)* :
+        - Si $Q \in \mathcal{S}_d^+(\R)$ (toutes les valeurs propres $\geqslant 0$), le QP est **convexe** : toute solution KKT est minimum global.
+        - Si $Q \in \mathcal{S}_d^{++}(\R)$ (toutes les valeurs propres $> 0$), l'objectif est **strictement convexe** : dès que le domaine admissible est non vide, le minimum global existe et est **unique**.
+      - **Système KKT d'un QP** : les contraintes étant affines, la qualification est **automatiquement vérifiée** ! Les conditions KKT s'écrivent :
+        $$Q x^* + c + A^\top \lambda^* + G^\top \mu^* = 0, \qquad A x^* = b, \qquad G x^* \leqslant h, \qquad \mu^* \geqslant 0, \qquad \mu_j^*(G x^* - h)_j = 0.$$
+    piege: |
+      En dimension $d$ avec $m$ inégalités, tester à la main tous les sous-ensembles de contraintes actives ($2^m$ cas) devient impossible dès que $m > 5$. En pratique, on résout les QP par des algorithmes spécialisés : **méthodes d'ensembles actifs** (*active-set*), **points intérieurs** (*interior-point*), ou **descente de gradient projetée** (chapitre 9.8).
+    question:
+      id: q-qp-unicite
+      type: qcm
+      enonce: |
+        À quelle condition sur la matrice symétrique $Q$ le programme quadratique $\min \frac{1}{2} x^\top Q x + c^\top x$ sous contraintes affines (domaine non vide) admet-il un **unique** minimum global ?
+      choix:
+        - "$Q$ est inversible ($\\det Q \\neq 0$)."
+        - "$Q$ est symétrique définie positive ($Q \\succ 0$)."
+        - "$\\operatorname{Tr}(Q) > 0$."
+        - "$Q$ est orthogonale."
+      reponses: [1]
+      explication: |
+        $Q \succ 0$ assure la stricte convexité et la coercivité de $f$, garantissant l'existence et l'unicité du minimum global sur tout polyèdre convexe fermé non vide.
+
+  - id: resolution-pratique-projection
+    titre: Résolution analytique (water-filling) et numérique en Python
+    intuition: |
+      Un problème QP revient sans cesse en finance : **projeter un vecteur de poids cibles $y$ sur le simplexe** $\Delta_d = \{w \in \R^d : w_i \geqslant 0,\ \sum w_i = 1\}$ (ou imposer des bornes $0 \leqslant w_i \leqslant u_i$). Les conditions KKT donnent une formule explicite élégante appelée **water-filling** : $w_i^* = \max(y_i - \lambda, 0)$, où le seuil $\lambda$ est ajusté pour que les poids somment à $1$. Pour un QP général à $n$ actifs, on couple la descente de gradient projetée (ou `scipy.optimize.minimize` / solveur QP) avec cette projection !
+    exemple: |
+      Projeter $y = (0{,}8,\ 0{,}5,\ -0{,}1)^\top$ sur le simplexe $\Delta_3$ : on cherche $\lambda$ tel que $\sum \max(y_i - \lambda, 0) = 1$. En essayant les $2$ plus grandes composantes : $(0{,}8 - \lambda) + (0{,}5 - \lambda) = 1 \implies \lambda = 0{,}15$. On vérifie $-0{,}1 - 0{,}15 = -0{,}25 \leqslant 0$, donc **$w^* = (0{,}65,\ 0{,}35,\ 0)^\top$** (et $\mu_3 = 0{,}25 > 0$).
+    enonce: |
+      - **Projection sur le simplexe par KKT** *(démontrée)* : le problème $\min \frac{1}{2}\|w - y\|_2^2$ sous $\sum_{i=1}^d w_i = 1$ et $-w_i \leqslant 0$ a pour conditions KKT :
+        $$w_i - y_i + \lambda - \mu_i = 0, \qquad \mu_i \geqslant 0, \qquad \mu_i w_i = 0.$$
+        - Si $w_i > 0$, alors $\mu_i = 0 \implies w_i = y_i - \lambda > 0$.
+        - Si $w_i = 0$, alors $\mu_i = \lambda - y_i \geqslant 0 \implies y_i - \lambda \leqslant 0$.
+        Dans tous les cas, **$w_i^* = \max(y_i - \lambda, 0)$**, où $\lambda$ est l'unique réel tel que $\sum_{i=1}^d \max(y_i - \lambda, 0) = 1$.
+      - **Descente de gradient projetée pour un QP sur le simplexe** : pour minimiser $f(w) = \frac{1}{2} w^\top \Sigma w + c^\top w$ sur $\Delta_d$, on itère :
+        $$w^{(k+1)} = \operatorname{proj}_{\Delta_d}\!\left(w^{(k)} - \eta \bigl(\Sigma w^{(k)} + c\bigr)\right),$$
+        qui converge vers l'unique minimum global dès que $\Sigma \succ 0$ et que le pas $\eta \in ]0,\ 2/\lambda_{\max}(\Sigma)[$ !
+    piege: |
+      Pour projeter sur le simplexe, **ne jamais** simplement tronquer les négatifs à $0$ puis renormaliser par la somme ($w_i / \sum w_j$) ! Par exemple, pour $y = (0{,}8,\ 0{,}5,\ -0{,}1)$, tronquer et renormaliser donne $(8/13,\ 5/13,\ 0) \approx (0{,}615,\ 0{,}385,\ 0)$ au lieu de la vraie projection $(0{,}65,\ 0{,}35,\ 0)$ !
+    question:
+      id: q-kkt-simplexe
+      type: numerique
+      enonce: |
+        Quelle est la première composante $w_1^*$ de la projection euclidienne de $y = (0{,}8,\ 0{,}5,\ -0{,}1)^\top$ sur le simplexe $\Delta_3 = \{w \geqslant 0, \sum w_i = 1\}$ ?
+      reponse: 0.65
+      tolerance: 0.001
+      explication: |
+        $w_i^* = \max(y_i - \lambda, 0)$ avec $\lambda = 0{,}15$, donc $w_1^* = 0{,}8 - 0{,}15 = 0{,}65$.
+
+methodes:
+  - id: m-kkt-resoudre
+    si: "On demande de résoudre un problème convexe $\\min f(x)$ sous $g_j(x) \\leqslant 0$ par KKT."
+    alors: |
+      1. Vérifie la convexité de $f$ et des $g_j$ (alors KKT est suffisante pour un minimum global) et teste d'abord le minimum **libre** ($\nabla f = 0$) : s'il est admissible, c'est fini ($\mu = 0$) !
+      2. Sinon, examine les cas d'activation des contraintes ($g_j = 0$) : résous la stationnarité $\nabla f + \sum \mu_j \nabla g_j = 0$ avec les contraintes actives.
+      3. Retiens l'unique solution qui vérifie **simultanément** la faisabilité primale ($g_j \leqslant 0$) et duale ($\mu_j \geqslant 0$).
+  - id: m-kkt-water-filling
+    si: "On doit projeter un vecteur $y \\in \\R^d$ sur le simplexe $\\Delta_d = \\{w \\geqslant 0, \\sum w_i = 1\\}$."
+    alors: |
+      1. Trie $y$ par ordre décroissant : $y_{(1)} \geqslant y_{(2)} \geqslant \dots \geqslant y_{(d)}$.
+      2. Cherche le plus grand entier $k \in \{1, \dots, d\}$ tel que $y_{(k)} > \lambda_k = \frac{1}{k}\left(\sum_{j=1}^k y_{(j)} - 1\right)$.
+      3. Pose $w_i^* = \max(y_i - \lambda_k, 0)$ : les $4$ conditions KKT sont garanties satisfaites !
+  - id: m-kkt-plafond
+    si: "Un portefeuille de variance minimale a des plafonds $0 \\leqslant w_i \\leqslant u_i$ et $\\sum w_i = 1$."
+    alors: |
+      1. Résous d'abord sans les plafonds ; si tous les poids sont dans $[0, u_i]$, c'est optimal.
+      2. Si un poids dépasse son plafond $u_j$, sature-le ($w_j = u_j$), réoptimise les poids restants sur le budget $1 - u_j$, puis vérifie que le multiplicateur $\mu_j$ associé à $w_j - u_j \leqslant 0$ est bien $\geqslant 0$.

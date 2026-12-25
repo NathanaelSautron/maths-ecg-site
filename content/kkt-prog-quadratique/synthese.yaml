@@ -1,0 +1,23 @@
+resume: "Les conditions KKT généralisent Lagrange aux contraintes d'inégalités g_j(x) ≤ 0 via la positivité duale (μ_j ≥ 0) et la complémentarité (μ_j g_j = 0). En optimisation convexe et en programmation quadratique (Q ≻ 0), KKT est suffisante pour un minimum global."
+sections:
+  - titre: Conditions de Karush-Kuhn-Tucker (KKT)
+    statut: admis
+    contenu: |
+      Pour $\min f(x)$ sous $h_i(x) = 0$ et $g_j(x) \leqslant 0$, avec $\mathcal{L}(x, \lambda, \mu) = f(x) + \sum \lambda_i h_i(x) + \sum \mu_j g_j(x)$ :
+      1. **Stationnarité** : $\nabla_x \mathcal{L}(x^*, \lambda^*, \mu^*) = 0$.
+      2. **Faisabilité primale** : $h_i(x^*) = 0$, $g_j(x^*) \leqslant 0$.
+      3. **Faisabilité duale** : $\mu_j^* \geqslant 0$ ($\lambda_i^* \in \R$ quelconque).
+      4. **Complémentarité** : $\mu_j^* g_j(x^*) = 0$ pour tout $j$.
+  - titre: Suffisance en optimisation convexe
+    statut: demontre
+    contenu: |
+      Si $f$ et les $g_j$ sont **convexes** et les $h_i$ **affines**, alors toute solution des 4 blocs KKT est un **minimum global**. Si $f$ est strictement convexe, ce minimum global est **unique**.
+  - titre: Programmation quadratique (QP) et projection sur le simplexe
+    statut: demontre
+    contenu: |
+      - **QP convexe** : $\min \frac{1}{2} x^\top Q x + c^\top x$ sous $A x = b$, $G x \leqslant h$ avec $Q \in \mathcal{S}_d^+(\R)$ (unique si $Q \succ 0$ et domaine non vide).
+      - **Projection sur le simplexe** $\Delta_d = \{w \geqslant 0, \sum w_i = 1\}$ : $w_i^* = \max(y_i - \lambda, 0)$ avec $\sum \max(y_i - \lambda, 0) = 1$ (*water-filling*).
+  - titre: Application finance (Markowitz long-only et plafonds)
+    statut: simplifie
+    contenu: |
+      L'interdiction de vente à découvert ($w_i \geqslant 0$) et les plafonds sectoriels ($w_i \leqslant u_i$) transforment Markowitz en QP convexe ; les multiplicateurs $\mu_j > 0$ mesurent le coût marginal (en demi-variance, ou en variance selon le facteur $\frac{1}{2}$ de l'objectif) de chaque contrainte réglementaire active.

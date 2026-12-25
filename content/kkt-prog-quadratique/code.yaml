@@ -1,0 +1,116 @@
+code:
+  - id: py-kkt-proj-simplexe
+    langage: python
+    titre: Projection euclidienne exacte sur le simplexe (algorithme water-filling)
+    consigne: |
+      Complète `proj_simplexe(y)` qui implémente l'algorithme KKT exact en $O(d \log d)$ : trier $y$ par ordre décroissant $u$, trouver le plus grand $k \in \{1, \dots, d\}$ tel que $u_{k-1} > \frac{1}{k}\left(\sum_{j=0}^{k-1} u_j - 1\right)$, puis retourner `np.maximum(y - lam, 0.0)`.
+    code: |
+      import numpy as np
+
+      def proj_simplexe(y):
+          # TODO : trier y en ordre décroissant, calculer sommes cumulées, trouver lam,
+          # retourner np.maximum(y - lam, 0.0)
+          pass
+    solution: |
+      import numpy as np
+
+      def proj_simplexe(y):
+          y = np.asarray(y, dtype=float)
+          u = np.sort(y)[::-1]
+          cssv = np.cumsum(u) - 1.0
+          ind = np.arange(1, len(y) + 1)
+          cond = u - cssv / ind > 0
+          k = int(ind[cond][-1])
+          lam = cssv[k - 1] / k
+          return np.maximum(y - lam, 0.0)
+    test: |
+      w = proj_simplexe([0.8, 0.5, -0.1])
+      assert np.allclose(w, [0.65, 0.35, 0.0], atol=1e-12)
+      w2 = proj_simplexe([-0.2, 1.2])
+      assert np.allclose(w2, [0.0, 1.0], atol=1e-12)
+      w3 = proj_simplexe([0.2, 0.3, 0.5])
+      assert np.allclose(w3, [0.2, 0.3, 0.5], atol=1e-12)
+      print("OK : proj_simplexe([0.8, 0.5, -0.1]) =", np.round(w, 4))
+
+  - id: py-kkt-gmv-longonly
+    langage: python
+    titre: Portefeuille de variance minimale long-only par descente de gradient projetée
+    consigne: |
+      En utilisant la projection sur le simplexe, complète `gmv_long_only(Sigma, n_iter=500)` qui minimise $\frac{1}{2} w^\top \Sigma w$ sur $\Delta_d$ avec un pas $\eta = \frac{1}{\lambda_{\max}(\Sigma)}$ : à chaque itération, `w = proj_simplexe(w - eta * (Sigma @ w))`.
+    code: |
+      import numpy as np
+
+      def proj_simplexe(y):
+          u = np.sort(y)[::-1]
+          cssv = np.cumsum(u) - 1.0
+          ind = np.arange(1, len(y) + 1)
+          k = int(ind[u - cssv / ind > 0][-1])
+          return np.maximum(y - cssv[k - 1] / k, 0.0)
+
+      def gmv_long_only(Sigma, n_iter=500):
+          # TODO : calculer eta = 1.0 / np.max(np.linalg.eigvalsh(Sigma)),
+          # initialiser w uniforme, puis itérer w = proj_simplexe(w - eta * (Sigma @ w))
+          pass
+    solution: |
+      import numpy as np
+
+      def proj_simplexe(y):
+          u = np.sort(y)[::-1]
+          cssv = np.cumsum(u) - 1.0
+          ind = np.arange(1, len(y) + 1)
+          k = int(ind[u - cssv / ind > 0][-1])
+          return np.maximum(y - cssv[k - 1] / k, 0.0)
+
+      def gmv_long_only(Sigma, n_iter=500):
+          Sigma = np.asarray(Sigma, dtype=float)
+          d = Sigma.shape[0]
+          eta = 1.0 / float(np.max(np.linalg.eigvalsh(Sigma)))
+          w = np.ones(d) / d
+          for _ in range(n_iter):
+              w = proj_simplexe(w - eta * (Sigma @ w))
+          return w
+    test: |
+      Sigma = np.array([[0.09, 0.03], [0.03, 0.02]])
+      w = gmv_long_only(Sigma, n_iter=400)
+      assert np.allclose(w, [0.0, 1.0], atol=1e-6)
+      Sigma3 = np.diag([4.0, 2.0, 1.0])
+      w3 = gmv_long_only(Sigma3, n_iter=400)
+      assert np.allclose(w3, [1/7, 2/7, 4/7], atol=1e-6)
+      print("OK : GMV 2D long-only =", np.round(w, 4), "· 3D =", np.round(w3, 4))
+
+  - id: py-kkt-verif
+    langage: python
+    titre: Vérifier automatiquement les 4 conditions KKT d'une solution de portefeuille
+    consigne: |
+      Écris `verifier_kkt_simplexe(Sigma, w, tol=1e-6)` qui, pour un candidat `w` censé minimiser $\frac{1}{2} w^\top \Sigma w$ sur $\Delta_d$, calcule $\lambda = -(\Sigma w)_i$ sur les composantes strictement positives (`w > tol`), en déduit $\mu = \Sigma w + \lambda \mathbf{1}$, et vérifie les 4 blocs KKT (faisabilité primale, duale $\mu \geqslant -\text{tol}$, complémentarité $|\mu_i w_i| \leqslant \text{tol}$).
+    code: |
+      import numpy as np
+
+      def verifier_kkt_simplexe(Sigma, w, tol=1e-6):
+          # TODO : retourner True si les 4 conditions KKT sont vérifiées à tol près
+          pass
+    solution: |
+      import numpy as np
+
+      def verifier_kkt_simplexe(Sigma, w, tol=1e-6):
+          Sigma = np.asarray(Sigma, dtype=float)
+          w = np.asarray(w, dtype=float)
+          if abs(np.sum(w) - 1.0) > tol or np.min(w) < -tol:
+              return False
+          grad = Sigma @ w
+          pos = w > tol
+          if not np.any(pos):
+              return False
+          lam = -float(np.mean(grad[pos]))
+          mu = grad + lam
+          if np.min(mu) < -tol:
+              return False
+          if np.max(np.abs(mu * w)) > tol:
+              return False
+          return True
+    test: |
+      Sigma = np.array([[0.09, 0.03], [0.03, 0.02]])
+      assert verifier_kkt_simplexe(Sigma, [0.0, 1.0]) is True
+      assert verifier_kkt_simplexe(Sigma, [0.5, 0.5]) is False
+      assert verifier_kkt_simplexe(Sigma, [-0.2, 1.2]) is False
+      print("OK : vérificateur KKT validé (optimal=True, sous-optimal=False, inadmissible=False)")

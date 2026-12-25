@@ -27,6 +27,7 @@ import { IntervalleConfiance } from './IntervalleConfiance';
 import { RegressionMco } from './RegressionMco';
 import { VecteurGaussien } from './VecteurGaussien';
 import { AcpAxes } from './AcpAxes';
+import { KktContraintes } from './KktContraintes';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -57,6 +58,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'regression-mco': RegressionMco,
   'vecteur-gaussien': VecteurGaussien,
   'acp-axes': AcpAxes,
+  'kkt-contraintes': KktContraintes,
 };
 
 export function Viz({ id }: { id: string }) {

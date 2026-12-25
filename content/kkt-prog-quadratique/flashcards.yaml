@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-kkt-convention
+    type: hypotheses
+    recto: "Quelle est la convention standard d'écriture d'un problème pour appliquer KKT sans erreur de signe ?"
+    verso: "**Minimiser** $f(x)$ sous $h_i(x) = 0$ et **$g_j(x) \\leqslant 0$**, avec $\\mathcal{L}(x, \\lambda, \\mu) = f(x) + \\sum \\lambda_i h_i(x) + \\sum \\mu_j g_j(x)$ et $\\mu_j \\geqslant 0$."
+  - id: fc-kkt-4blocs
+    type: definition
+    recto: "Quels sont les 4 blocs de conditions de Karush-Kuhn-Tucker (KKT) ?"
+    verso: "1) Stationnarité $\\nabla_x \\mathcal{L} = 0$ ; 2) Faisabilité primale ($h_i = 0, g_j \\leqslant 0$) ; 3) Faisabilité duale ($\\mu_j \\geqslant 0$) ; 4) Complémentarité ($\\mu_j g_j(x^*) = 0$)."
+  - id: fc-kkt-complementarite
+    type: definition
+    recto: "Que signifie la condition d'écarts complémentaires $\\mu_j^* g_j(x^*) = 0$ ?"
+    verso: "Si la contrainte $j$ est inactive ($g_j(x^*) < 0$), alors $\\mu_j^* = 0$ ; si $\\mu_j^* > 0$, la contrainte est nécessairement active ($g_j(x^*) = 0$)."
+  - id: fc-kkt-convexe
+    type: hypotheses
+    recto: "Quand les conditions KKT sont-elles **suffisantes** pour un minimum global ?"
+    verso: "Lorsque $f$ et les $g_j$ sont **convexes** (de classe $\\mathcal{C}^1$) et les $h_i$ sont **affines**."
+  - id: fc-kkt-geom
+    type: definition
+    recto: "Interprétation géométrique de la stationnarité KKT en $x^*$ (sans égalités) ?"
+    verso: "$-\\nabla f(x^*) = \\sum_{j \\in I(x^*)} \\mu_j^* \\nabla g_j(x^*)$ avec $\\mu_j^* \\geqslant 0$ : la direction de descente $-\\nabla f(x^*)$ appartient au cône normal des contraintes actives."
+  - id: fc-kkt-signe-mu
+    type: methode
+    recto: "Que conclure si, en supposant une contrainte $g_j(x) = 0$ active, la résolution donne $\\mu_j < 0$ ?"
+    verso: "L'hypothèse d'activation est **fausse** (la faisabilité duale $\\mu_j \\geqslant 0$ est violée) : il faut tester un autre ensemble de contraintes actives."
+  - id: fc-qp-forme
+    type: definition
+    recto: "Forme canonique d'un programme quadratique (QP) convexe ?"
+    verso: "$\\min \\frac{1}{2} x^\\top Q x + c^\\top x$ sous $A x = b$ et $G x \\leqslant h$, avec $Q \\in \\mathcal{S}_d^+(\\R)$ (unique solution globale si $Q \\succ 0$ et domaine non vide)."
+  - id: fc-qp-simplexe
+    type: formule
+    recto: "Formule KKT (water-filling) de la projection euclidienne de $y \\in \\R^d$ sur le simplexe $\\Delta_d = \\{w \\geqslant 0, \\sum w_i = 1\\}$ ?"
+    verso: "$w_i^* = \\max(y_i - \\lambda^*, 0)$, où $\\lambda^*$ est l'unique réel tel que $\\sum_{i=1}^d \\max(y_i - \\lambda^*, 0) = 1$."
+  - id: fc-qp-piege-norm
+    type: hypotheses
+    recto: "Projeter $y$ sur le simplexe $\\Delta_d$ revient-il à remplacer les $y_i < 0$ par $0$ puis diviser par la somme ?"
+    verso: "Non ! Ce bricolage ne minimise pas $\\|w - y\\|_2^2$ : il faut soustraire un même seuil $\\lambda^*$ avant de tronquer à $0$."
+  - id: fc-kkt-finance
+    type: definition
+    recto: "Que mesure le multiplicateur KKT $\\mu_j > 0$ d'une contrainte $w_j \\geqslant 0$ ou $w_j \\leqslant u_j$ dans Markowitz ?"
+    verso: "Le coût marginal (en variance) de cette contrainte active : relâcher légèrement la borne de $\\varepsilon$ réduirait l'objectif d'environ $\\mu_j \\varepsilon$."

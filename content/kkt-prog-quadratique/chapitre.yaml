@@ -1,0 +1,41 @@
+id: kkt-prog-quadratique
+titre: Conditions KKT et programmation quadratique
+prerequis: [optimisation-contraintes, theoreme-spectral]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Optimisation convexe sous contraintes d'inégalités g_j(x) ≤ 0 et d'égalités h_i(x) = 0"
+    - "Conditions de Karush-Kuhn-Tucker (KKT) : stationnarité, faisabilité primale/duale et complémentarité"
+    - "Programmation quadratique convexe : min (1/2) x^T Q x + c^T x sous contraintes affines"
+    - "Résolution analytique sur petits cas et numérique (lien chapitre 9.8)"
+manuel:
+  - source: complements
+    chapitre: Au-delà du programme ECG — Optimisation convexe, KKT et programmation quadratique
+    pages: 1-22
+    note: Contraintes d'inégalités, complémentarité, QP convexe et portefeuille long-only
+objectif:
+  savoirFaire:
+    - "Écrire le lagrangien et les 4 blocs de conditions de Karush-Kuhn-Tucker (KKT) pour un problème avec égalités et inégalités."
+    - "Distinguer contrainte active ($g_j(x^*) = 0$, $\\mu_j \\geqslant 0$) et inactive ($g_j(x^*) < 0$, $\\mu_j = 0$) grâce aux écarts complémentaires $\\mu_j g_j(x^*) = 0$."
+    - "Reconnaître un programme quadratique convexe ($Q \\in \\mathcal{S}_d^+(\\R)$) et savoir que KKT est alors **suffisante** pour un minimum global."
+    - "Résoudre un problème d'allocation de portefeuille sans vente à découvert ($w_i \\geqslant 0$) ou avec plafonds par KKT et en Python."
+finance:
+  titre: Portefeuille de variance minimale sans vente à découvert (contrainte long-only w_i ≥ 0)
+  probleme: |
+    Deux actifs ont pour matrice de covariance $\Sigma = \begin{pmatrix} 0{,}09 & 0{,}03 \\ 0{,}03 & 0{,}02 \end{pmatrix}$. On cherche le portefeuille $w = (w_1, w_2)^\top$ de variance minimale $\min \frac{1}{2} w^\top \Sigma w$ sous contrainte budgétaire $w_1 + w_2 = 1$ **et** interdiction de vente à découvert ($w_1 \geqslant 0,\ w_2 \geqslant 0$).
+    1. Calculer d'abord le portefeuille de variance minimale **sans** contrainte de signe ($w_1 + w_2 = 1$ seulement). Est-il admissible ?
+    2. Appliquer les conditions KKT (avec $g_1(w) = -w_1 \leqslant 0$ et $g_2(w) = -w_2 \leqslant 0$) pour trouver le portefeuille optimal *long-only* et les multiplicateurs $(\lambda, \mu_1, \mu_2)$.
+  resolution: |
+    1. **Sans contrainte de signe** : $w_1^* = \frac{\sigma_2^2 - \sigma_{12}}{\sigma_1^2 + \sigma_2^2 - 2\sigma_{12}} = \frac{0{,}02 - 0{,}03}{0{,}09 + 0{,}02 - 0{,}06} = -0{,}20$ et $w_2^* = 1{,}20$ (variance $0{,}018$). Ce portefeuille vend $20\,\%$ de l'actif $1$ à découvert : il est **inadmissible** sous la contrainte $w_1 \geqslant 0$.
+    2. **Résolution KKT** : le lagrangien vaut $\mathcal{L}(w, \lambda, \mu) = \frac{1}{2} w^\top \Sigma w + \lambda(w_1 + w_2 - 1) - \mu_1 w_1 - \mu_2 w_2$ avec $\mu_1, \mu_2 \geqslant 0$.
+       La stationnarité $\nabla_w \mathcal{L} = 0$ donne :
+       $$\begin{cases} 0{,}09 w_1 + 0{,}03 w_2 + \lambda - \mu_1 = 0, \\ 0{,}03 w_1 + 0{,}02 w_2 + \lambda - \mu_2 = 0. \end{cases}$$
+       En activant $w_1 = 0$ (donc $w_2 = 1 > 0 \implies \mu_2 = 0$ par complémentarité) :
+       - 2e équation : $0{,}02 + \lambda = 0 \implies \lambda = -0{,}02$,
+       - 1re équation : $0{,}03 - 0{,}02 - \mu_1 = 0 \implies \mu_1 = \mathbf{0{,}01 > 0}$ !
+       Toutes les conditions KKT sont satisfaites et le problème est convexe ($\Sigma \succ 0$) : l'unique minimum global *long-only* est **$w^* = (0,\ 1)^\top$** (variance $0{,}02$). Le multiplicateur $\mu_1 = 0{,}01 > 0$ mesure le coût marginal (en demi-variance) de l'interdiction de vendre l'actif $1$ à découvert.
+visualisations:
+  - id: kkt-contraintes
+    titre: Géométrie des conditions KKT sur le simplexe {x ≥ 0, y ≥ 0, x + y ≤ 3}
+    description: "Déplace le minimum libre $(a, b)$ : observe quelles contraintes s'activent et comment le vecteur $-\\nabla f(x^*)$ reste toujours dans le cône engendré par les gradients des contraintes actives ($\\mu_j \\geqslant 0$)."

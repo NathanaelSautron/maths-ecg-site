@@ -1,0 +1,15 @@
+pont:
+  titre: "KKT et programmation quadratique en gestion d'actifs : fonds UCITS, coûts de transaction et SVM"
+  sections:
+    - titre: Allocation de portefeuille sous contraintes réglementaires (UCITS / ratio 5-10-40)
+      horsProgramme: true
+      contenu: |
+        Dans la pratique, un fonds européen UCITS ne peut pas vendre d'actions à découvert ($w_i \geqslant 0$), ni investir plus de $10\,\%$ sur un même émetteur ($w_i \leqslant 0{,}10$), et doit souvent respecter des limites d'exposition sectorielle ou de *tracking error*. L'optimiseur de portefeuille résout chaque jour un **programme quadratique convexe** (QP) à plusieurs centaines de variables dont les multiplicateurs KKT indiquent au gérant quelles contraintes brident le plus le ratio de Sharpe.
+    - titre: Rebalancement avec coûts de transaction et turnover
+      horsProgramme: true
+      contenu: |
+        En ajoutant une pénalité de rebalancement $\|w - w_{\text{actuel}}\|_1$ (coûts proportionnels au volume échangé), les conditions KKT créent une **zone de non-transaction** (*no-trade region*) autour du portefeuille courant : on ne réalloue un actif que si son bénéfice marginal dépasse le coût marginal de transaction.
+    - titre: Lien avec le Machine Learning (SVM et régression LASSO)
+      horsProgramme: true
+      contenu: |
+        Les machines à vecteurs de support (SVM) en classification financière (scoring de crédit) résolvent exactement un **QP convexe** où les points ayant $\mu_j > 0$ (contraintes actives) sont précisément les *vecteurs de support* qui définissent la frontière de décision.

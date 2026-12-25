@@ -1,0 +1,124 @@
+entree:
+  - id: e-kkt-grad-quad
+    type: qcm
+    enonce: "Pour $Q \\in \\mathcal{S}_d(\\R)$ et $f(x) = \\frac{1}{2} x^\\top Q x + c^\\top x$, quel est le gradient $\\nabla f(x)$ ?"
+    choix:
+      - "$Q x + c$"
+      - "$2 Q x + c$"
+      - "$\\frac{1}{2} Q x + c$"
+      - "$Q^2 x + c$"
+    reponses: [0]
+    explication: "Comme $Q$ est symétrique, $\\nabla(\\frac{1}{2} x^\\top Q x + c^\\top x) = Q x + c$."
+  - id: e-kkt-conv-q
+    type: vraifaux
+    enonce: "La fonction $f(x) = \\frac{1}{2} x^\\top Q x + c^\\top x$ ($Q$ symétrique) est convexe sur $\\R^d$ si et seulement si toutes les valeurs propres de $Q$ sont positives ou nulles."
+    reponse: true
+    explication: "Vrai : $\\nabla^2 f(x) = Q$, donc $f$ est convexe ssi $Q \\in \\mathcal{S}_d^+(\\R)$."
+  - id: e-kkt-ineq-conv
+    type: qcm
+    enonce: "Comment réécrire la contrainte financière « sans vente à découvert » $w_i \\geqslant 0$ sous la forme standard $g_i(w) \\leqslant 0$ ?"
+    choix:
+      - "$w_i \\leqslant 0$"
+      - "$-w_i \\leqslant 0$"
+      - "$w_i - 1 \\leqslant 0$"
+      - "$w_i^2 \\leqslant 0$"
+    reponses: [1]
+    explication: "$w_i \\geqslant 0 \\iff -w_i \\leqslant 0$, donc $g_i(w) = -w_i$."
+  - id: e-kkt-lag-eg
+    type: vraifaux
+    enonce: "Pour une contrainte d'**égalité** $h(x) = 0$, le multiplicateur de Lagrange $\\lambda$ doit nécessairement être positif ou nul."
+    reponse: false
+    explication: "Faux : un multiplicateur $\\lambda$ associé à une égalité $h(x) = 0$ est de signe quelconque ($\\lambda \\in \\R$)."
+  - id: e-kkt-min-libre
+    type: numerique
+    enonce: "Quel est le minimum libre de $f(x, y) = (x - 4)^2 + 2(y - 1)^2$ : que vaut la coordonnée $x^*$ ?"
+    reponse: 4
+    tolerance: 0.01
+    explication: "$\\nabla f(x, y) = (2(x - 4),\\ 4(y - 1)) = 0 \\implies (x^*, y^*) = (4, 1)$."
+
+sortie:
+  - id: s-kkt-signe-mu
+    etape: optimisation-inegalites
+    type: vraifaux
+    enonce: "Dans $\\min f(x)$ sous $g_j(x) \\leqslant 0$ avec $\\mathcal{L} = f + \\sum \\mu_j g_j$, la faisabilité duale impose $\\mu_j \\geqslant 0$ pour tout $j$."
+    reponse: true
+    explication: "Vrai : c'est l'un des 4 blocs des conditions KKT."
+  - id: s-kkt-inactive
+    etape: optimisation-inegalites
+    type: numerique
+    enonce: "Si en un point KKT $x^*$ on a $g_1(x^*) = -2 < 0$, que vaut nécessairement le multiplicateur $\\mu_1^*$ ?"
+    reponse: 0
+    tolerance: 0.001
+    explication: "Par complémentarité $\\mu_1^* g_1(x^*) = 0$ avec $g_1(x^*) \\neq 0$, on a $\\mu_1^* = 0$."
+  - id: s-kkt-1d-calc
+    etape: conditions-kkt
+    type: numerique
+    enonce: "Pour $\\min (x - 5)^2$ sous $x \\leqslant 2$, que vaut le multiplicateur KKT $\\mu^*$ associé à $g(x) = x - 2 \\leqslant 0$ ?"
+    reponse: 6
+    tolerance: 0.01
+    explication: "$2(x - 5) + \\mu = 0$ en $x^* = 2$ donne $2(-3) + \\mu = 0 \\implies \\mu^* = 6 > 0$."
+  - id: s-kkt-conv-suff
+    etape: conditions-kkt
+    type: qcm
+    enonce: "Pour qu'un point vérifiant les 4 conditions KKT soit garanti d'être un **minimum global**, quelle hypothèse suffit ?"
+    choix:
+      - "$f$ est de classe $\\mathcal{C}^2$."
+      - "$f$ et les $g_j$ sont convexes et les $h_i$ sont affines."
+      - "Tous les multiplicateurs $\\mu_j$ sont strictement positifs."
+      - "Il n'y a aucune contrainte d'égalité."
+    reponses: [1]
+    explication: "En optimisation convexe ($f, g_j$ convexes et $h_i$ affines), KKT est suffisante pour un minimum global."
+  - id: s-kkt-mu-negatif
+    etape: conditions-kkt
+    type: vraifaux
+    enonce: "Si, en supposant $g_1(x) = 0$ active dans un problème de minimisation convexe, on obtient $\\mu_1 = -3$, alors ce point est quand même un minimum global."
+    reponse: false
+    explication: "Faux : $\\mu_1 = -3 < 0$ viole la faisabilité duale KKT ; la contrainte ne doit pas être activée."
+  - id: s-kkt-qp-calc
+    etape: prog-quadratique
+    type: numerique
+    enonce: "Pour $\\min \\frac{1}{2}(x^2 + 2y^2) - 4x - 4y$ sous $x + y \\leqslant 7$, que vaut $x^*$ ?"
+    reponse: 4
+    tolerance: 0.01
+    explication: "Le minimum libre $(4, 2)$ vérifie $4 + 2 = 6 < 7$ : la contrainte est inactive et $x^* = 4$."
+  - id: s-kkt-qp-active
+    etape: prog-quadratique
+    type: numerique
+    enonce: "Pour $\\min \\frac{1}{2}(x^2 + 2y^2) - 4x - 4y$ sous $x + y \\leqslant 4$, que vaut $x^* + y^*$ à l'optimum ?"
+    reponse: 4
+    tolerance: 0.01
+    explication: "Le minimum libre $(4, 2)$ est hors domaine ($6 > 4$), donc la contrainte s'active : $x^* + y^* = 4$ ($x^* = 8/3, y^* = 4/3$)."
+  - id: s-kkt-qp-unicite
+    etape: prog-quadratique
+    type: vraifaux
+    enonce: "Un programme quadratique avec $Q \\succ 0$ et un domaine admissible polyédral non vide possède toujours un unique minimum global."
+    reponse: true
+    explication: "Vrai : $f$ est strictement convexe et coercive, et le polyèdre admissible est convexe fermé non vide."
+  - id: s-kkt-longonly
+    etape: prog-quadratique
+    type: numerique
+    enonce: "Pour $\\Sigma = \\begin{pmatrix} 0{,}09 & 0{,}03 \\\\ 0{,}03 & 0{,}02 \\end{pmatrix}$ sous $w_1 + w_2 = 1$ et $w_1, w_2 \\geqslant 0$, que vaut le poids optimal $w_2^*$ ?"
+    reponse: 1
+    tolerance: 0.01
+    explication: "Sans contrainte de signe $w_1 = -0{,}2 < 0$, donc $w_1 \\geqslant 0$ s'active : $w^* = (0, 1)^\\top$."
+  - id: s-kkt-simplexe-2d
+    etape: resolution-pratique-projection
+    type: numerique
+    enonce: "Quelle est la première composante $w_1^*$ de la projection euclidienne de $y = (1{,}2,\\ 0{,}2)^\\top$ sur le simplexe $\\Delta_2 = \\{w_1, w_2 \\geqslant 0, w_1 + w_2 = 1\\}$ ?"
+    reponse: 1
+    tolerance: 0.01
+    explication: "Avec $\\lambda = 0{,}2$, $\\max(1{,}2 - 0{,}2, 0) + \\max(0{,}2 - 0{,}2, 0) = 1 + 0 = 1$, donc $w^* = (1, 0)^\\top$."
+  - id: s-kkt-simplexe-3d
+    etape: resolution-pratique-projection
+    type: numerique
+    enonce: "Pour la projection de $y = (0{,}8,\\ 0{,}5,\\ -0{,}1)^\\top$ sur $\\Delta_3$, que vaut le seuil $\\lambda^*$ de water-filling ?"
+    reponse: 0.15
+    tolerance: 0.001
+    explication: "$(0{,}8 - \\lambda^*) + (0{,}5 - \\lambda^*) = 1 \\implies \\lambda^* = 0{,}15$ (et $-0{,}1 - 0{,}15 < 0$)."
+  - id: s-kkt-plafond-3d
+    etape: prog-quadratique
+    type: numerique
+    enonce: "Pour $\\Sigma = \\operatorname{diag}(4, 2, 1)$ sous $\\sum w_i = 1, w_i \\geqslant 0$ et $w_3 \\leqslant 0{,}5$, que vaut le poids optimal $w_2^*$ ? (Arrondir à $10^{-3}$ près.)"
+    reponse: 0.333
+    tolerance: 0.002
+    explication: "$w_3^* = 1/2$ (actif), puis $w_1^* = 1/6$ et $w_2^* = 1/3 \\approx 0{,}333$."
