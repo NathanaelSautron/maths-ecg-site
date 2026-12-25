@@ -1,0 +1,23 @@
+resume: "L'ACP diagonalise la covariance Σ pour extraire les facteurs orthogonaux dominants, la SVD généralise cette décomposition à toute matrice rectangulaire (approximation de rang k), et Cholesky (Σ = L Lᵀ) permet de simuler des vecteurs corrélés."
+sections:
+  - titre: Analyse en composantes principales (ACP)
+    statut: demontre
+    contenu: |
+      - Diagonalisation de $\Sigma \in \mathcal{S}_d^+(\R)$ : $\Sigma = P D P^\top$ avec $\lambda_1 \geqslant \dots \geqslant \lambda_d \geqslant 0$.
+      - Composantes principales $C_j = v_j^\top (X - \mu)$ non corrélées, de variances $\lambda_j$.
+      - Part de variance expliquée par les $k$ premiers axes : $\tau_k = \frac{\lambda_1 + \dots + \lambda_k}{\operatorname{Tr}(\Sigma)}$.
+  - titre: Décomposition en valeurs singulières (SVD)
+    statut: admis
+    contenu: |
+      - Toute $A \in \mathcal{M}_{n, d}(\R)$ de rang $r$ s'écrit $A = U D V^\top = \sum_{j=1}^r \sigma_j u_j v_j^\top$ ($U \in \mathcal{O}_n$, $V \in \mathcal{O}_d$, $\sigma_1 \geqslant \dots \geqslant \sigma_r > 0$).
+      - $\sigma_j^2$ sont les valeurs propres non nulles de $A^\top A$ et $u_j = \frac{1}{\sigma_j} A v_j$.
+      - **Eckart-Young** *(admis)* : $A_k = \sum_{j=1}^k \sigma_j u_j v_j^\top$ minimise $\|A - B\|_F^2$ parmi les matrices de rang $\leqslant k$, avec erreur $\sum_{j=k+1}^r \sigma_j^2$.
+  - titre: Décomposition de Cholesky et simulation corrélée
+    statut: admis
+    contenu: |
+      - **Cholesky** *(admis)* : si $\Sigma \in \mathcal{S}_d^{++}(\R)$, il existe une unique $L$ triangulaire inférieure à diagonale $> 0$ telle que $\Sigma = L L^\top$.
+      - **Simulation** *(démontré)* : si $Z \sim \mathcal{N}(0, I_d)$, alors $X = \mu + L Z \sim \mathcal{N}(\mu, \Sigma)$ (en NumPy par lignes : `mu + Z @ L.T`).
+  - titre: Applications en finance quantitative
+    statut: simplifie
+    contenu: |
+      ACP de la courbe des taux (3 facteurs Niveau / Pente / Courbure expliquent > 95 % de la variance), débruitage de matrices de covariance par SVD, et Monte-Carlo multi-actifs par Cholesky.

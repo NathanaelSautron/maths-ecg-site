@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-acp-principe
+    type: definition
+    recto: "Que calcule l'Analyse en Composantes Principales (ACP) sur une matrice de covariance $\\Sigma$ ?"
+    verso: "Elle diagonalise $\\Sigma = P D P^\\top$ ($\\lambda_1 \\geqslant \\dots \\geqslant \\lambda_d \\geqslant 0$) pour construire des composantes orthogonales non corrélées $C_j = v_j^\\top(X - \\mu)$ de variances décroissantes $\\lambda_j$."
+  - id: fc-acp-part-var
+    type: formule
+    recto: "Proportion de variance totale expliquée par les $k$ premières composantes principales ?"
+    verso: "$\\tau_k = \\frac{\\lambda_1 + \\dots + \\lambda_k}{\\lambda_1 + \\dots + \\lambda_d} = \\frac{\\sum_{j=1}^k \\lambda_j}{\\operatorname{Tr}(\\Sigma)}$."
+  - id: fc-acp-centrage
+    type: hypotheses
+    recto: "Pourquoi faut-il toujours centrer les données avant une ACP (et les réduire si les unités diffèrent) ?"
+    verso: "Sans centrage, le 1er axe pointe vers la moyenne $\\bar{x}$ au lieu de la dispersion maximale ; sans réduction, la variable de plus grande unité écrase toutes les autres."
+  - id: fc-svd-def
+    type: formule
+    recto: "Énoncé de la décomposition en valeurs singulières (SVD) d'une matrice $A \\in \\mathcal{M}_{n, d}(\\R)$ ?"
+    verso: "$A = U D V^\\top = \\sum_{j=1}^r \\sigma_j u_j v_j^\\top$ avec $U \\in \\mathcal{O}_n(\\R)$, $V \\in \\mathcal{O}_d(\\R)$ et $\\sigma_1 \\geqslant \\dots \\geqslant \\sigma_r > 0$."
+  - id: fc-svd-lien-ata
+    type: formule
+    recto: "Lien entre les valeurs/vecteurs singuliers de $A$ et la matrice symétrique $A^\\top A$ ?"
+    verso: "Les $\\sigma_j^2$ sont les valeurs propres non nulles de $A^\\top A$, les colonnes de $V$ sont ses vecteurs propres orthonormés, et $u_j = \\frac{1}{\\sigma_j} A v_j$."
+  - id: fc-svd-eckart-young
+    type: formule
+    recto: "Que donne le théorème d'Eckart-Young pour l'approximation de rang $\\leqslant k$ de $A$ ?"
+    verso: "$A_k = \\sum_{j=1}^k \\sigma_j u_j v_j^\\top$ minimise $\\|A - B\\|_F^2$, avec erreur minimale $\\sum_{j=k+1}^r \\sigma_j^2$."
+  - id: fc-chol-thm
+    type: hypotheses
+    recto: "Hypothèse et conclusion du théorème de Cholesky ?"
+    verso: "Si $\\Sigma$ est **symétrique définie positive** ($\\Sigma \\succ 0$), il existe une unique matrice triangulaire inférieure $L$ à diagonale $> 0$ telle que $\\Sigma = L L^\\top$."
+  - id: fc-chol-2x2
+    type: formule
+    recto: "Factorisation de Cholesky d'une covariance $2 \\times 2$ de paramètres $(\\sigma_1, \\sigma_2, \\rho)$ ($\\sigma_1, \\sigma_2 > 0$, $|\\rho| < 1$) ?"
+    verso: "$L = \\begin{pmatrix} \\sigma_1 & 0 \\\\ \\rho\\sigma_2 & \\sigma_2\\sqrt{1 - \\rho^2} \\end{pmatrix}$."
+  - id: fc-chol-sim
+    type: methode
+    recto: "Comment simuler $X \\sim \\mathcal{N}(\\mu, \\Sigma)$ en NumPy à partir de $Z \\sim \\mathcal{N}(0, I_d)$ stocké en lignes `(M, d)` ?"
+    verso: "Calculer `L = np.linalg.cholesky(Sigma)`, puis `X = mu + Z @ L.T` (ne pas oublier `.T` !)."
+  - id: fc-acp-taux
+    type: definition
+    recto: "Quels sont les 3 facteurs classiques issus de l'ACP de la courbe des taux ?"
+    verso: "Niveau (translation parallèle, ~85–90 %), Pente (aplatissement/pentification, ~8–10 %) et Courbure (*butterfly*, ~2–4 %)."

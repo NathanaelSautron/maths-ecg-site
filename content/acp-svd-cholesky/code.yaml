@@ -1,0 +1,95 @@
+code:
+  - id: py-acp-courbe-taux
+    langage: python
+    titre: ACP de la courbe des taux (Niveau, Pente, Courbure)
+    consigne: |
+      Complète `acp_covariance(Sigma)` qui diagonalise une matrice de covariance symétrique `Sigma` avec `np.linalg.eigh`, trie les valeurs propres par ordre **décroissant**, et renvoie `(valeurs_propres, vecteurs_propres, part_expliquee)`.
+    code: |
+      import numpy as np
+
+      def acp_covariance(Sigma):
+          # TODO : vals, vecs = np.linalg.eigh(Sigma), trier en ordre décroissant,
+          # calculer part = vals / np.sum(vals)
+          pass
+    solution: |
+      import numpy as np
+
+      def acp_covariance(Sigma):
+          Sigma = np.asarray(Sigma, dtype=float)
+          vals, vecs = np.linalg.eigh(Sigma)
+          idx = np.argsort(vals)[::-1]
+          vals = vals[idx]
+          vecs = vecs[:, idx]
+          part = vals / np.sum(vals)
+          return vals, vecs, part
+    test: |
+      S = np.array([
+          [100.0, 85.0, 70.0],
+          [85.0, 100.0, 85.0],
+          [70.0, 85.0, 100.0],
+      ])
+      vals, vecs, part = acp_covariance(S)
+      assert abs(vals[1] - 30.0) < 1e-10
+      assert abs(np.sum(vals) - 300.0) < 1e-10
+      assert part[0] > 0.86 and (part[0] + part[1]) > 0.96
+      print(f"OK : parts expliquées = {np.round(part * 100, 2)} %")
+
+  - id: py-svd-approx-rangk
+    langage: python
+    titre: Approximation optimale de rang k par SVD (Eckart-Young)
+    consigne: |
+      Écris `approx_rang_k(A, k)` qui calcule la SVD réduite `U, s, Vt = np.linalg.svd(A, full_matrices=False)` et renvoie la meilleure approximation de rang `k` : `U[:, :k] @ np.diag(s[:k]) @ Vt[:k, :]`.
+    code: |
+      import numpy as np
+
+      def approx_rang_k(A, k):
+          # TODO
+          pass
+    solution: |
+      import numpy as np
+
+      def approx_rang_k(A, k):
+          A = np.asarray(A, dtype=float)
+          U, s, Vt = np.linalg.svd(A, full_matrices=False)
+          return (U[:, :k] * s[:k]) @ Vt[:k, :]
+    test: |
+      A = np.array([[1.0, 0.0], [0.0, 2.0], [1.0, 0.0]])
+      A1 = approx_rang_k(A, 1)
+      err = np.linalg.norm(A - A1, ord="fro")
+      assert abs(err - np.sqrt(2.0)) < 1e-12
+      assert np.linalg.matrix_rank(A1) == 1
+      print(f"OK : ||A - A1||_F = {err:.4f} (théorique sqrt(2) = {np.sqrt(2):.4f})")
+
+  - id: py-chol-simulation
+    langage: python
+    titre: Simuler 40 000 vecteurs gaussiens corrélés par Cholesky
+    consigne: |
+      Complète `simuler_gaussien(mu, Sigma, n_sim, seed=42)` qui factorise `L = np.linalg.cholesky(Sigma)`, tire `Z` de forme `(n_sim, d)` de loi $\mathcal{N}(0, 1)$ i.i.d. via `np.random.default_rng(seed)`, et renvoie `mu + Z @ L.T`.
+    code: |
+      import numpy as np
+
+      def simuler_gaussien(mu, Sigma, n_sim, seed=42):
+          # TODO : L = np.linalg.cholesky(Sigma), Z = rng.standard_normal((n_sim, d)), retour mu + Z @ L.T
+          pass
+    solution: |
+      import numpy as np
+
+      def simuler_gaussien(mu, Sigma, n_sim, seed=42):
+          mu = np.asarray(mu, dtype=float)
+          Sigma = np.asarray(Sigma, dtype=float)
+          L = np.linalg.cholesky(Sigma)
+          rng = np.random.default_rng(seed)
+          Z = rng.standard_normal((n_sim, len(mu)))
+          return mu + Z @ L.T
+    test: |
+      mu = np.array([0.08, 0.05, 0.03])
+      Sigma = np.array([
+          [4.0, 2.0, 2.0],
+          [2.0, 5.0, 3.0],
+          [2.0, 3.0, 6.0],
+      ])
+      X = simuler_gaussien(mu, Sigma, 40000, seed=7)
+      assert X.shape == (40000, 3)
+      S_emp = np.cov(X, rowvar=False)
+      assert np.max(np.abs(S_emp - Sigma)) < 0.1
+      print("OK : max|S_emp - Sigma| =", round(float(np.max(np.abs(S_emp - Sigma))), 4))

@@ -26,6 +26,7 @@ import { TlcConvergence } from './TlcConvergence';
 import { IntervalleConfiance } from './IntervalleConfiance';
 import { RegressionMco } from './RegressionMco';
 import { VecteurGaussien } from './VecteurGaussien';
+import { AcpAxes } from './AcpAxes';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -55,6 +56,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'intervalle-confiance': IntervalleConfiance,
   'regression-mco': RegressionMco,
   'vecteur-gaussien': VecteurGaussien,
+  'acp-axes': AcpAxes,
 };
 
 export function Viz({ id }: { id: string }) {

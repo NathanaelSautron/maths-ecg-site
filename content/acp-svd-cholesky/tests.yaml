@@ -1,0 +1,128 @@
+entree:
+  - id: e-acp-spec
+    type: vraifaux
+    enonce: "Toute matrice symétrique réelle $S$ est diagonalisable dans une base orthonormée : $S = P D P^\\top$ avec $P \\in \\mathcal{O}_d(\\R)$."
+    reponse: true
+    explication: "Vrai : c'est le théorème spectral (chapitre 2.3)."
+  - id: e-acp-trace
+    type: numerique
+    enonce: "Une matrice symétrique $3 \\times 3$ a pour diagonale $(4, 7, 9)$ et deux de ses valeurs propres sont $12$ et $5$. Quelle est sa troisième valeur propre ?"
+    reponse: 3
+    tolerance: 0.01
+    explication: "La trace vaut $4 + 7 + 9 = 20 = \\lambda_1 + \\lambda_2 + \\lambda_3$, donc $\\lambda_3 = 20 - 17 = 3$."
+  - id: e-acp-rayleigh
+    type: qcm
+    enonce: "Pour $S \\in \\mathcal{S}_d(\\R)$ de valeurs propres $\\lambda_1 \\geqslant \\dots \\geqslant \\lambda_d$, que vaut $\\max_{\\|v\\|_2 = 1} v^\\top S v$ ?"
+    choix:
+      - "$\\operatorname{Tr}(S)$"
+      - "$\\lambda_1$"
+      - "$\\lambda_d$"
+      - "$\\det(S)$"
+    reponses: [1]
+    explication: "Le maximum du quotient de Rayleigh sur la sphère unité est la plus grande valeur propre $\\lambda_1$."
+  - id: e-acp-cov-affine
+    type: qcm
+    enonce: "Si $Z \\sim \\mathcal{N}(0, I_d)$ et $X = \\mu + L Z$, quelle est la matrice de covariance de $X$ ?"
+    choix:
+      - "$L$"
+      - "$L^2$"
+      - "$L L^\\top$"
+      - "$L^\\top L$"
+    reponses: [2]
+    explication: "$\\operatorname{Cov}(L Z) = L I_d L^\\top = L L^\\top$."
+  - id: e-acp-det-tri
+    type: numerique
+    enonce: "Quel est le déterminant de la matrice triangulaire $L = \\begin{pmatrix} 2 & 0 & 0 \\\\ 1 & 3 & 0 \\\\ 4 & -1 & 5 \\end{pmatrix}$ ?"
+    reponse: 30
+    tolerance: 0.01
+    explication: "Le déterminant d'une matrice triangulaire est le produit de ses coefficients diagonaux : $2 \\times 3 \\times 5 = 30$."
+
+sortie:
+  - id: s-acp-var-exp
+    etape: acp-covariance
+    type: numerique
+    enonce: "Une ACP donne les valeurs propres $(16, 3, 1)$. Quelle fraction (en décimal) de la variance totale explique la première composante principale ?"
+    reponse: 0.8
+    tolerance: 0.001
+    explication: "$\\tau_1 = \\frac{16}{16 + 3 + 1} = \\frac{16}{20} = 0{,}8$."
+  - id: s-acp-non-corr
+    etape: acp-covariance
+    type: vraifaux
+    enonce: "Les composantes principales $C_1, \\dots, C_d$ issues d'une ACP sont toujours deux à deux non corrélées."
+    reponse: true
+    explication: "Vrai : $\\operatorname{Cov}(C_i, C_j) = v_i^\\top \\Sigma v_j = \\lambda_j \\langle v_i, v_j\\rangle = 0$ pour $i \\neq j$."
+  - id: s-acp-normee
+    etape: acp-covariance
+    type: qcm
+    enonce: "Sur quelle matrice réalise-t-on l'ACP lorsque l'on centre **et réduit** toutes les variables (ACP normée) ?"
+    choix:
+      - "La matrice de covariance brute $\\Sigma$"
+      - "La matrice de corrélation $R$"
+      - "La matrice inverse $\\Sigma^{-1}$"
+      - "La matrice identité $I_d$"
+    reponses: [1]
+    explication: "Après centrage et réduction, chaque variable est de variance $1$, donc la matrice de covariance devient la matrice de corrélation $R$."
+  - id: s-svd-val-sing
+    etape: svd-eckart-young
+    type: numerique
+    enonce: "Pour une matrice $A$ telle que $A^\\top A = \\begin{pmatrix} 9 & 0 \\\\ 0 & 16 \\end{pmatrix}$, quelle est la plus grande valeur singulière $\\sigma_1$ de $A$ ?"
+    reponse: 4
+    tolerance: 0.01
+    explication: "Les valeurs propres de $A^\\top A$ sont $16$ et $9$, donc $\\sigma_1 = \\sqrt{16} = 4$."
+  - id: s-svd-signe
+    etape: svd-eckart-young
+    type: vraifaux
+    enonce: "Une matrice symétrique réelle $S$ ayant une valeur propre $-5$ possède une valeur singulière égale à $-5$."
+    reponse: false
+    explication: "Faux : les valeurs singulières sont toujours $\\geqslant 0$ ; pour $S$ symétrique, $\\sigma_j = |\\lambda_j| = 5$."
+  - id: s-svd-eckart
+    etape: svd-eckart-young
+    type: numerique
+    enonce: "Les valeurs singulières d'une matrice $A$ de rang $3$ sont $\\sigma_1 = 10$, $\\sigma_2 = 4$ et $\\sigma_3 = 3$. Quelle est l'erreur $\\|A - A_1\\|_F$ (norme de Frobenius) de sa meilleure approximation de rang $1$ ?"
+    reponse: 5
+    tolerance: 0.01
+    explication: "$\\|A - A_1\\|_F = \\sqrt{\\sigma_2^2 + \\sigma_3^2} = \\sqrt{16 + 9} = \\sqrt{25} = 5$."
+  - id: s-svd-norme2
+    etape: svd-eckart-young
+    type: qcm
+    enonce: "Que vaut la norme d'opérateur $\\|A\\|_2 = \\max_{\\|x\\|_2 = 1} \\|A x\\|_2$ en fonction des valeurs singulières de $A$ ?"
+    choix:
+      - "$\\sigma_1$"
+      - "$\\sigma_1^2$"
+      - "$\\sqrt{\\sum \\sigma_j^2}$"
+      - "$\\sigma_r$"
+    reponses: [0]
+    explication: "$\\|A\\|_2 = \\sigma_1$ (tandis que $\\sqrt{\\sum \\sigma_j^2}$ est la norme de Frobenius $\\|A\\|_F$)."
+  - id: s-chol-hyp
+    etape: cholesky-factorisation
+    type: vraifaux
+    enonce: "Toute matrice symétrique semi-définie positive (y compris avec $\\det(\\Sigma) = 0$) admet une factorisation de Cholesky avec $\\ell_{i,i} > 0$."
+    reponse: false
+    explication: "Faux : Cholesky avec diagonale strictement positive exige $\\Sigma$ **définie** positive ($\\det(\\Sigma) > 0$)."
+  - id: s-chol-calc
+    etape: cholesky-factorisation
+    type: numerique
+    enonce: "Pour $\\Sigma = \\begin{pmatrix} 4 & 2 \\\\ 2 & 10 \\end{pmatrix} = L L^\\top$, que vaut $\\ell_{2, 2}$ ?"
+    reponse: 3
+    tolerance: 0.01
+    explication: "$\\ell_{1,1} = 2$, $\\ell_{2,1} = 2/2 = 1$, puis $\\ell_{2,2} = \\sqrt{10 - 1^2} = 3$."
+  - id: s-chol-det
+    etape: cholesky-factorisation
+    type: numerique
+    enonce: "Si la factorisation de Cholesky $\\Sigma = L L^\\top$ a pour diagonale de $L$ les nombres $(2, 3, 1)$, que vaut $\\det(\\Sigma)$ ?"
+    reponse: 36
+    tolerance: 0.01
+    explication: "$\\det(\\Sigma) = (\\det L)^2 = (2 \\times 3 \\times 1)^2 = 36$."
+  - id: s-sim-2d
+    etape: simulation-correlee
+    type: numerique
+    enonce: "Soit $Z_1, Z_2 \\sim \\mathcal{N}(0, 1)$ indépendantes, $X_1 = Z_1$ et $X_2 = 0{,}8 Z_1 + c Z_2$ ($c > 0$). Quelle valeur de $c$ garantit $\\V(X_2) = 1$ ?"
+    reponse: 0.6
+    tolerance: 0.001
+    explication: "$0{,}8^2 + c^2 = 1 \\implies c = \\sqrt{1 - 0{,}64} = \\sqrt{0{,}36} = 0{,}6$."
+  - id: s-sim-numpy
+    etape: simulation-correlee
+    type: vraifaux
+    enonce: "Si `Z` est un tableau NumPy `(M, d)` de tirages $\\mathcal{N}(0, I_d)$ en lignes et `L = np.linalg.cholesky(Sigma)`, alors `Z @ L` a pour covariance empirique approximative `Sigma`."
+    reponse: false
+    explication: "Faux : `Z @ L` a pour covariance $L^\\top L$, il faut calculer `Z @ L.T` pour obtenir la covariance $L L^\\top = \\Sigma$."

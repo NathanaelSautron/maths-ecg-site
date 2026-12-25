@@ -1,0 +1,15 @@
+pont:
+  titre: "ACP, SVD et Cholesky en finance : couverture de taux, débruitage de covariance et Monte-Carlo multi-actifs"
+  sections:
+    - titre: Couverture d'un portefeuille obligataire par facteurs ACP
+      horsProgramme: true
+      contenu: |
+        Au lieu de couvrir séparément 20 maturités sur la courbe des taux, les desks obligataires couvrent l'exposition aux **3 premières composantes principales** (Niveau, Pente, Courbure). Trois instruments liquides (ex. swaps 2Y, 5Y, 10Y) suffisent ainsi à immuniser plus de $95\,\%$ de la variance du portefeuille.
+    - titre: Débruitage de matrices de covariance (SVD et théorie des matrices aléatoires)
+      horsProgramme: true
+      contenu: |
+        Lorsque le nombre d'actifs $d$ est proche du nombre d'observations $n$, les petites valeurs propres de la matrice de covariance empirique $\hat{\Sigma}$ sont dominées par le bruit d'échantillonnage (loi de Marchenko-Pastur). Troncature SVD (garder les $k$ facteurs dominants) ou *eigenvalue clipping* améliorent drastiquement la stabilité hors échantillon des portefeuilles de Markowitz.
+    - titre: Cholesky et pricing Monte-Carlo de produits structurés multi-actifs
+      horsProgramme: true
+      contenu: |
+        Un produit structuré de type *Autocall Worst-of* sur $d = 4$ actions nécessite de simuler $M = 100\,000$ trajectoires corrélées sur $T$ dates d'observation. À chaque pas de temps, on tire $Z_t \sim \mathcal{N}(0, I_d)$ et on applique la factorisation de Cholesky $L$ de la matrice de corrélation (calculée une seule fois en amont) : c'est le moteur standard de tout pricer Monte-Carlo multi-sous-jacents.

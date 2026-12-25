@@ -1,0 +1,115 @@
+exercices:
+  - id: ex-acp-2x2
+    palier: 1
+    minutes: 10
+    titre: ACP complète d'une matrice de covariance 2×2
+    enonce: |
+      Deux actifs centrés ont pour matrice de covariance $\Sigma = \begin{pmatrix} 5 & 3 \\ 3 & 5 \end{pmatrix}$.
+      1. Calculer les valeurs propres $\lambda_1 \geqslant \lambda_2$ et une base orthonormée de vecteurs propres $(v_1, v_2)$.
+      2. Quelle est la part de variance expliquée par la première composante principale $C_1 = v_1^\top X$ ?
+      3. Vérifier que $\operatorname{Cov}(C_1, C_2) = 0$.
+    indices:
+      - "$\\operatorname{Tr}(\\Sigma) = 10$ et $\\det(\\Sigma) = 25 - 9 = 16$, donc les valeurs propres sont $8$ et $2$."
+      - "Pour $\\lambda_1 = 8$, $(\\Sigma - 8 I_2)v = 0 \\implies v_1 = \\frac{1}{\\sqrt{2}}(1, 1)^\\top$."
+      - "$\\operatorname{Cov}(v_1^\\top X, v_2^\\top X) = v_1^\\top \\Sigma v_2 = \\lambda_2 (v_1^\\top v_2) = 0$."
+    correction: |
+      1. $\operatorname{Tr}(\Sigma) = 10$ et $\det(\Sigma) = 16$, donc le polynôme caractéristique est $\lambda^2 - 10\lambda + 16 = (\lambda - 8)(\lambda - 2)$, d'où $\lambda_1 = \mathbf{8}$ et $\lambda_2 = \mathbf{2}$.
+         - Pour $\lambda_1 = 8$ : $v_1 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ (facteur commun / marché).
+         - Pour $\lambda_2 = 2$ : $v_2 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$ (facteur *spread* / long-short).
+      2. Part de variance expliquée par $C_1$ : $\frac{\lambda_1}{\lambda_1 + \lambda_2} = \frac{8}{10} = \mathbf{80\,\%}$.
+      3. $\operatorname{Cov}(C_1, C_2) = v_1^\top \Sigma v_2 = v_1^\top (2 v_2) = 2\langle v_1, v_2\rangle = 0$ car $v_1 \perp v_2$.
+    bareme:
+      - critere: Valeurs propres $8, 2$ et base orthonormée $(v_1, v_2)$
+        points: 5
+      - critere: Part de variance expliquée $80\,\%$
+        points: 2
+      - critere: Preuve de $\operatorname{Cov}(C_1, C_2) = 0$
+        points: 3
+
+  - id: ex-chol-3x3
+    palier: 2
+    minutes: 15
+    titre: Factorisation de Cholesky 3×3 exacte et déterminant
+    enonce: |
+      On considère la matrice symétrique :
+      $$\Sigma = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 5 & 3 \\ 2 & 3 & 6 \end{pmatrix}.$$
+      1. Calculer la matrice triangulaire inférieure $L$ à diagonale strictement positive telle que $\Sigma = L L^\top$.
+      2. En déduire que $\Sigma$ est symétrique définie positive et calculer $\det(\Sigma)$.
+      3. Si $Z = (Z_1, Z_2, Z_3)^\top \sim \mathcal{N}(0, I_3)$, écrire explicitement $X = L Z$ et vérifier $\operatorname{Cov}(X_2, X_3) = 3$.
+    indices:
+      - "Première colonne : $\\ell_{1,1} = \\sqrt{4} = 2$, $\\ell_{2,1} = 2/2 = 1$, $\\ell_{3,1} = 2/2 = 1$."
+      - "Deuxième colonne : $\\ell_{2,2} = \\sqrt{5 - 1^2} = 2$, $\\ell_{3,2} = (3 - 1\\times 1)/2 = 1$."
+      - "Troisième colonne : $\\ell_{3,3} = \\sqrt{6 - 1^2 - 1^2} = 2$."
+    correction: |
+      1. En identifiant $L L^\top = \Sigma$ colonne par colonne :
+         - $\ell_{1,1} = \sqrt{4} = 2$, $\ell_{2,1} = \frac{2}{2} = 1$, $\ell_{3,1} = \frac{2}{2} = 1$.
+         - $\ell_{2,2} = \sqrt{5 - 1^2} = 2$, $\ell_{3,2} = \frac{3 - 1 \times 1}{2} = 1$.
+         - $\ell_{3,3} = \sqrt{6 - 1^2 - 1^2} = 2$.
+         Donc $L = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 2 & 0 \\ 1 & 1 & 2 \end{pmatrix}$.
+      2. Pour tout $u \neq 0$, $u^\top \Sigma u = \|L^\top u\|_2^2 > 0$ car $L$ est inversible ($\ell_{i,i} > 0$), donc $\Sigma \succ 0$. De plus $\det(\Sigma) = (\det L)^2 = (2 \times 2 \times 2)^2 = \mathbf{64}$.
+      3. $X_1 = 2 Z_1$, $X_2 = Z_1 + 2 Z_2$, $X_3 = Z_1 + Z_2 + 2 Z_3$. Par indépendance des $Z_k$ :
+         $$\operatorname{Cov}(X_2, X_3) = \operatorname{Cov}(Z_1 + 2 Z_2,\ Z_1 + Z_2 + 2 Z_3) = 1\times 1 + 2\times 1 + 0 = 3.$$
+    bareme:
+      - critere: Calcul exact de $L$
+        points: 5
+      - critere: Preuve de $\Sigma \succ 0$ et $\det(\Sigma) = 64$
+        points: 3
+      - critere: Expression de $X = L Z$ et vérification de $\operatorname{Cov}(X_2, X_3)$
+        points: 2
+
+  - id: ex-svd-rectangulaire
+    palier: 3
+    minutes: 15
+    titre: SVD complète d'une matrice 3×2 et approximation de rang 1
+    enonce: |
+      Soit $A = \begin{pmatrix} 1 & 0 \\ 0 & 2 \\ 1 & 0 \end{pmatrix} \in \mathcal{M}_{3, 2}(\R)$.
+      1. Calculer $A^\top A$, ses valeurs propres et ses vecteurs propres orthonormés $(v_1, v_2)$. En déduire les valeurs singulières $\sigma_1 \geqslant \sigma_2$ de $A$.
+      2. Calculer les vecteurs singuliers gauches $u_1 = \frac{1}{\sigma_1} A v_1$ et $u_2 = \frac{1}{\sigma_2} A v_2$, puis compléter en une base orthonormée $(u_1, u_2, u_3)$ de $\R^3$.
+      3. Écrire la meilleure approximation de rang $1$ de $A$, notée $A_1$, et calculer l'erreur $\|A - A_1\|_F$.
+    indices:
+      - "$A^\\top A = \\begin{pmatrix} 2 & 0 \\\\ 0 & 4 \\end{pmatrix}$ est déjà diagonale ! Trie bien $\\sigma_1 = 2$ (pour $e_2$) avant $\\sigma_2 = \\sqrt{2}$ (pour $e_1$)."
+      - "$u_1 = (0, 1, 0)^\\top$, $u_2 = \\frac{1}{\\sqrt{2}}(1, 0, 1)^\\top$, et un vecteur unitaire orthogonal aux deux est $u_3 = \\frac{1}{\\sqrt{2}}(1, 0, -1)^\\top$."
+      - "$A_1 = \\sigma_1 u_1 v_1^\\top = \\begin{pmatrix} 0 & 0 \\\\ 0 & 2 \\\\ 0 & 0 \\end{pmatrix}$, donc $A - A_1 = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$."
+    correction: |
+      1. $A^\top A = \begin{pmatrix} 2 & 0 \\ 0 & 4 \end{pmatrix}$. En triant par ordre décroissant :
+         - $\lambda_1 = 4 \implies \sigma_1 = \mathbf{2}$, $v_1 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$,
+         - $\lambda_2 = 2 \implies \sigma_2 = \mathbf{\sqrt{2}}$, $v_2 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$.
+      2. $u_1 = \frac{1}{2} A v_1 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}$, $u_2 = \frac{1}{\sqrt{2}} A v_2 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$. En complétant avec $u_3 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}$, on obtient $U = (u_1, u_2, u_3) \in \mathcal{O}_3(\R)$ et $A = U \begin{pmatrix} 2 & 0 \\ 0 & \sqrt{2} \\ 0 & 0 \end{pmatrix} V^\top$.
+      3. Par Eckart-Young, $A_1 = \sigma_1 u_1 v_1^\top = \begin{pmatrix} 0 & 0 \\ 0 & 2 \\ 0 & 0 \end{pmatrix}$, et $\|A - A_1\|_F = \sqrt{1^2 + 1^2} = \mathbf{\sqrt{2}} = \sigma_2$.
+    bareme:
+      - critere: Calcul de $A^\top A$, $\sigma_1 = 2, \sigma_2 = \sqrt{2}$ et $(v_1, v_2)$ triés
+        points: 4
+      - critere: Vecteurs $(u_1, u_2, u_3)$ orthonormés
+        points: 3
+      - critere: Matrice $A_1$ et erreur $\|A - A_1\|_F = \sigma_2 = \sqrt{2}$
+        points: 3
+
+  - id: ex-svd-norme-concours
+    palier: 4
+    minutes: 20
+    titre: SVD, norme de Frobenius et pseudo-inverse de Moore-Penrose (Au-delà)
+    enonce: |
+      Soit $A \in \mathcal{M}_{n, d}(\R)$ de rang $r$ et de SVD $A = U D V^\top = \sum_{j=1}^r \sigma_j u_j v_j^\top$ ($\sigma_1 \geqslant \dots \geqslant \sigma_r > 0$).
+      1. Démontrer que pour toute matrice orthogonale $Q$, $\|Q M\|_F = \|M\|_F$, puis en déduire $\|A\|_F^2 = \sum_{j=1}^r \sigma_j^2$.
+      2. Démontrer que la norme d'opérateur $\|A\|_2 = \max_{\|x\|_2 = 1} \|A x\|_2$ vaut $\sigma_1$.
+      3. On suppose $r = d$ (colonnes indépendantes, cas de la régression multiple) et on définit la **pseudo-inverse** $A^+ = \sum_{j=1}^d \frac{1}{\sigma_j} v_j u_j^\top$. Démontrer que $A^+ = (A^\top A)^{-1} A^\top$ et expliquer son intérêt numérique par rapport à l'inversion directe de $A^\top A$.
+    indices:
+      - "$\\|Q M\\|_F^2 = \\operatorname{Tr}(M^\\top Q^\\top Q M) = \\operatorname{Tr}(M^\\top M) = \\|M\\|_F^2$."
+      - "Pour tout $x \\in \\R^d$, $\\|A x\\|_2^2 = x^\\top A^\\top A x = \\sum_{j=1}^r \\sigma_j^2 (v_j^\\top x)^2 \\leqslant \\sigma_1^2 \\|x\\|_2^2$."
+      - "Calcule $(A^\\top A) A^+$ en utilisant $A^\\top A = \\sum_{j=1}^d \\sigma_j^2 v_j v_j^\\top$ et l'orthonormalité des $v_j$."
+    correction: |
+      1. $\|Q M\|_F^2 = \operatorname{Tr}((QM)^\top QM) = \operatorname{Tr}(M^\top Q^\top Q M) = \operatorname{Tr}(M^\top M) = \|M\|_F^2$ (et de même $\|M Q^\top\|_F = \|M\|_F$ par cyclicité de la trace). Donc :
+         $$\|A\|_F^2 = \|U D V^\top\|_F^2 = \|D\|_F^2 = \sum_{j=1}^r \sigma_j^2.$$
+      2. Pour tout $x \in \R^d$ de norme $1$, en décomposant $x = \sum_{j=1}^d \alpha_j v_j$ ($\sum \alpha_j^2 = 1$), on a $A x = \sum_{j=1}^r \sigma_j \alpha_j u_j$, donc par Pythagore :
+         $$\|A x\|_2^2 = \sum_{j=1}^r \sigma_j^2 \alpha_j^2 \leqslant \sigma_1^2 \sum_{j=1}^r \alpha_j^2 \leqslant \sigma_1^2,$$
+         avec égalité pour $x = v_1$. D'où $\|A\|_2 = \sigma_1$.
+      3. Si $r = d$, $A^\top A = \sum_{j=1}^d \sigma_j^2 v_j v_j^\top$ est inversible d'inverse $(A^\top A)^{-1} = \sum_{j=1}^d \frac{1}{\sigma_j^2} v_j v_j^\top$. En multipliant à droite par $A^\top = \sum_{k=1}^d \sigma_k v_k u_k^\top$ et par orthonormalité ($v_j^\top v_k = \delta_{j, k}$) :
+         $$(A^\top A)^{-1} A^\top = \sum_{j=1}^d \frac{1}{\sigma_j} v_j u_j^\top = A^+.$$
+         **Intérêt numérique** : le conditionnement de $A^\top A$ est $\kappa(A^\top A) = (\sigma_1/\sigma_d)^2 = \kappa(A)^2$ : former $A^\top A$ met au carré les erreurs d'arrondi, alors que la SVD (ou QR) travaille directement sur $A$ avec un conditionnement $\sigma_1/\sigma_d$.
+    bareme:
+      - critere: Invariance de la norme de Frobenius et $\|A\|_F^2 = \sum \sigma_j^2$
+        points: 3
+      - critere: Preuve de $\|A\|_2 = \sigma_1$
+        points: 3
+      - critere: Identité $A^+ = (A^\top A)^{-1} A^\top$ et explication du conditionnement $\kappa^2$
+        points: 4

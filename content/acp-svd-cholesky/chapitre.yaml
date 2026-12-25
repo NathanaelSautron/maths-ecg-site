@@ -1,0 +1,46 @@
+id: acp-svd-cholesky
+titre: ACP, décomposition en valeurs singulières (SVD) et Cholesky
+prerequis: [theoreme-spectral, vecteurs-gaussiens]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Analyse en composantes principales (ACP) : diagonalisation de Σ, variance expliquée et réduction de dimension"
+    - "Décomposition en valeurs singulières (SVD) d'une matrice rectangulaire et approximation de rang k"
+    - "Décomposition de Cholesky Σ = L L^T d'une matrice symétrique définie positive"
+    - "Simulation de vecteurs gaussiens corrélés X = μ + L Z en Python"
+manuel:
+  - source: complements
+    chapitre: Au-delà du programme ECG — Factorisations matricielles pour la finance
+    pages: 1-24
+    note: ACP de la courbe des taux, SVD (Eckart-Young), Cholesky et simulation Monte-Carlo corrélée
+objectif:
+  savoirFaire:
+    - "Réaliser une ACP par diagonalisation de la matrice de covariance $\\Sigma$ et calculer la part de variance expliquée $\\frac{\\lambda_1 + \\dots + \\lambda_k}{\\operatorname{Tr}(\\Sigma)}$."
+    - "Calculer la décomposition en valeurs singulières (SVD) $A = U D V^\\top$ d'une petite matrice et construire sa meilleure approximation de rang $k$."
+    - "Calculer la factorisation de Cholesky $\\Sigma = L L^\\top$ d'une matrice symétrique définie positive $2\\times 2$ ou $3\\times 3$."
+    - "Simuler des rendements gaussiens corrélés $X = \\mu + L Z$ en Python."
+finance:
+  titre: Les 3 facteurs de la courbe des taux (Niveau, Pente, Courbure) par ACP
+  probleme: |
+    Les variations hebdomadaires (en points de base) des taux zéro-coupon $2$ ans, $5$ ans et $10$ ans ont pour matrice de covariance :
+    $$\Sigma = \begin{pmatrix} 100 & 85 & 70 \\ 85 & 100 & 85 \\ 70 & 85 & 100 \end{pmatrix}.$$
+    1. Vérifier que $v_2 = \frac{1}{\sqrt{2}}(1,\ 0,\ -1)^\top$ est un vecteur propre de $\Sigma$ et déterminer sa valeur propre $\lambda_2$.
+    2. Les deux autres valeurs propres sont $\lambda_1 \approx 260{,}20$ (associée à $v_1 \approx (0{,}57,\ 0{,}60,\ 0{,}57)^\top$) et $\lambda_3 \approx 9{,}80$ (associée à $v_3 \approx (0{,}42,\ -0{,}80,\ 0{,}42)^\top$). Vérifier $\lambda_1 + \lambda_2 + \lambda_3 = \operatorname{Tr}(\Sigma)$ et calculer la part de variance expliquée par chaque composante.
+    3. Interpréter financièrement les trois axes propres.
+  resolution: |
+    1. **Deuxième axe propre (Pente)** :
+       $$\Sigma \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix} = \begin{pmatrix} 100 - 70 \\ 85 - 85 \\ 70 - 100 \end{pmatrix} = \begin{pmatrix} 30 \\ 0 \\ -30 \end{pmatrix} = 30 \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix} \implies \lambda_2 = \mathbf{30}.$$
+    2. **Trace et part de variance expliquée** : $\operatorname{Tr}(\Sigma) = 100 + 100 + 100 = 300$, et $260{,}20 + 30 + 9{,}80 = 300$.
+       - PC1 : $\frac{260{,}20}{300} \approx \mathbf{86{,}73\,\%}$,
+       - PC2 : $\frac{30}{300} = \mathbf{10{,}00\,\%}$,
+       - PC3 : $\frac{9{,}80}{300} \approx \mathbf{3{,}27\,\%}$.
+       Les deux premiers facteurs expliquent déjà **$96{,}73\,\%$** des mouvements de toute la courbe !
+    3. **Lecture économique (Litterman & Scheinkman, 1991)** :
+       - **$v_1$ (Niveau)** : toutes les maturités bougent dans le même sens (translation parallèle de la courbe).
+       - **$v_2$ (Pente)** : le $2$ ans monte quand le $10$ ans baisse (aplatissement ou pentification).
+       - **$v_3$ (Courbure / *butterfly*)** : le $5$ ans bouge en sens opposé aux extrémités $2$ ans et $10$ ans.
+visualisations:
+  - id: acp-axes
+    titre: Axes principaux ACP en 2D et projection de rang 1
+    description: "Fais varier la corrélation $\\rho$ des données : observe comment PC1 capture jusqu'à plus de $95\\,\\%$ de la variance totale lorsque les variables sont fortement corrélées, et visualise l'erreur de reconstruction $\\lambda_2$."

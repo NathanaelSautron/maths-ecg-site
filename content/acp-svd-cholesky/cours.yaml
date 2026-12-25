@@ -1,0 +1,136 @@
+etapes:
+  - id: acp-covariance
+    titre: "Analyse en composantes principales (ACP) : diagonalisation de Σ"
+    intuition: |
+      **Rappel 2.3 (2 min)** : toute matrice de covariance $\Sigma \in \mathcal{S}_d^+(\R)$ est diagonalisable en base orthonormée ($\Sigma = P D P^\top$, valeurs propres $\lambda_1 \geqslant \dots \geqslant \lambda_d \geqslant 0$). L'**ACP** consiste simplement à changer de repère pour passer dans cette base propre : les nouvelles variables $C_k = v_k^\top (X - \mu)$ (les **composantes principales**) sont deux à deux **non corrélées** et classées par variance décroissante $\V(C_k) = \lambda_k$. On peut alors ne conserver que les $k$ premières composantes pour résumer $d$ actifs fortement corrélés !
+    exemple: |
+      Pour $\Sigma = \begin{pmatrix} 5 & 3 \\ 3 & 5 \end{pmatrix}$, les valeurs propres sont $\lambda_1 = 8$ (vecteur propre $v_1 = \frac{1}{\sqrt{2}}(1, 1)^\top$) et $\lambda_2 = 2$ ($v_2 = \frac{1}{\sqrt{2}}(1, -1)^\top$). La variance totale vaut $\operatorname{Tr}(\Sigma) = 10$ : le premier axe $v_1$ capture à lui seul $\frac{8}{10} = \mathbf{80\,\%}$ de la variance totale.
+    enonce: |
+      Soit $X \in \R^d$ un vecteur aléatoire (ou un nuage centré de $n$ observations dans $\R^d$) de matrice de covariance $\Sigma \in \mathcal{S}_d^+(\R)$.
+      - **Problème d'optimisation** *(démontré par le théorème spectral, chapitre 2.3)* : chercher la direction unitaire $v \in \R^d$ ($\|v\|_2 = 1$) qui maximise la variance projetée $\V(v^\top X) = v^\top \Sigma v$ revient à maximiser le quotient de Rayleigh :
+        $$\max_{\|v\|_2 = 1} v^\top \Sigma v = \lambda_1, \qquad \text{atteint pour un vecteur propre unitaire } v_1 \text{ associé à } \lambda_1.$$
+      - **Axes suivants** : en maximisant $v^\top \Sigma v$ sous $\|v\|_2 = 1$ et $v \perp v_1, \dots, v_{k-1}$, on obtient les vecteurs propres orthonormés $v_1, \dots, v_d$ associés à $\lambda_1 \geqslant \dots \geqslant \lambda_d \geqslant 0$.
+      - **Variance totale et part expliquée** : $\sum_{j=1}^d \V(C_j) = \sum_{j=1}^d \lambda_j = \operatorname{Tr}(\Sigma)$. La proportion de variance expliquée par les $k$ premières composantes vaut :
+        $$\tau_k = \frac{\lambda_1 + \dots + \lambda_k}{\lambda_1 + \dots + \lambda_d} = \frac{\sum_{j=1}^k \lambda_j}{\operatorname{Tr}(\Sigma)} \in [0, 1].$$
+      - **ACP normée vs non normée** : si les variables ont des unités différentes (ex. taux en $\%$ vs prix en €), on **centre et réduit** chaque colonne avant l'ACP, ce qui revient à diagonaliser la matrice de **corrélation** $R$ (dont la trace vaut $d$) au lieu de $\Sigma$.
+    piege: |
+      Ne jamais oublier de **centrer** les données ($X_c = X - \mathbf{1}\bar{x}^\top$) avant de calculer $\Sigma = \frac{1}{n} X_c^\top X_c$ ou la SVD de $X_c$ ! Sans centrage, le premier axe pointe simplement vers le barycentre $\bar{x}$ au lieu de la direction de dispersion maximale.
+    question:
+      id: q-acp-part
+      type: numerique
+      enonce: |
+        Une matrice de covariance $3 \times 3$ a pour valeurs propres $\lambda_1 = 15$, $\lambda_2 = 4$ et $\lambda_3 = 1$. Quelle proportion (en décimal) de la variance totale est expliquée par les deux premières composantes principales ?
+      reponse: 0.95
+      tolerance: 0.001
+      explication: |
+        $\tau_2 = \frac{\lambda_1 + \lambda_2}{\lambda_1 + \lambda_2 + \lambda_3} = \frac{15 + 4}{20} = \frac{19}{20} = 0{,}95$ ($95\,\%$).
+
+  - id: svd-eckart-young
+    titre: Décomposition en valeurs singulières (SVD) et approximation de rang k
+    intuition: |
+      La diagonalisation ne s'applique qu'aux matrices **carrées** (et même symétriques pour une base orthonormée). La **SVD** généralise le théorème spectral à **n'importe quelle matrice rectangulaire** $A \in \mathcal{M}_{n, d}(\R)$ : elle trouve deux bases orthonormées (une dans l'espace de départ $\R^d$, une dans l'espace d'arrivée $\R^n$) dans lesquelles $A$ est purement **diagonale**, avec des coefficients $\sigma_1 \geqslant \dots \geqslant \sigma_r > 0$ appelés **valeurs singulières**.
+    exemple: |
+      Soit $A = \begin{pmatrix} 1 & 0 \\ 0 & 2 \\ 1 & 0 \end{pmatrix} \in \mathcal{M}_{3, 2}(\R)$. Alors $A^\top A = \begin{pmatrix} 2 & 0 \\ 0 & 4 \end{pmatrix}$ a pour valeurs propres $4$ et $2$, donc les valeurs singulières de $A$ sont $\sigma_1 = 2$ (vecteur singulier droit $v_1 = (0, 1)^\top$, gauche $u_1 = \frac{1}{2} A v_1 = (0, 1, 0)^\top$) et $\sigma_2 = \sqrt{2}$ ($v_2 = (1, 0)^\top$, $u_2 = \frac{1}{\sqrt{2}}(1, 0, 1)^\top$). D'où $A = 2 u_1 v_1^\top + \sqrt{2}\,u_2 v_2^\top$.
+    enonce: |
+      - **Théorème SVD** *(admis en général, démontré via le théorème spectral sur $A^\top A$)* : toute matrice $A \in \mathcal{M}_{n, d}(\R)$ de rang $r$ s'écrit :
+        $$A = U D V^\top = \sum_{j=1}^r \sigma_j\,u_j v_j^\top,$$
+        où $U \in \mathcal{O}_n(\R)$, $V \in \mathcal{O}_d(\R)$, et $D \in \mathcal{M}_{n, d}(\R)$ n'a de termes non nuls que sur sa diagonale principale : $\sigma_1 \geqslant \sigma_2 \geqslant \dots \geqslant \sigma_r > 0$.
+      - **Lien avec $A^\top A$ et l'ACP** *(démontré)* : $A^\top A = V (D^\top D) V^\top$, donc :
+        - les $\sigma_j^2$ sont les valeurs propres non nulles de $A^\top A$ (et de $A A^\top$),
+        - les colonnes de $V$ sont les vecteurs propres orthonormés de $A^\top A$, et pour $j \leqslant r$, $u_j = \frac{1}{\sigma_j} A v_j$.
+        - Pour une matrice de données centrées $X_c \in \mathcal{M}_{n, d}(\R)$, la SVD de $X_c$ donne directement l'ACP de $\Sigma = \frac{1}{n} X_c^\top X_c$ ($\lambda_j = \sigma_j^2 / n$) sans même former $X_c^\top X_c$ (plus stable numériquement !).
+      - **Théorème d'Eckart-Young** *(admis)* : pour tout $k \leqslant r$, la matrice $A_k = \sum_{j=1}^k \sigma_j u_j v_j^\top$ est la **meilleure approximation de rang $\leqslant k$** de $A$ pour la norme de Frobenius $\|M\|_F = \sqrt{\operatorname{Tr}(M^\top M)}$ :
+        $$\min_{\operatorname{rg}(B) \leqslant k} \|A - B\|_F^2 = \|A - A_k\|_F^2 = \sum_{j=k+1}^r \sigma_j^2.$$
+    piege: |
+      Ne pas confondre **valeurs propres** et **valeurs singulières** ! Les valeurs singulières $\sigma_j$ sont **toujours positives ou nulles** ($\sigma_j = \sqrt{\lambda_j(A^\top A)} \geqslant 0$). Pour une matrice symétrique $S$, $\sigma_j = |\lambda_j(S)|$ (en valeur absolue !).
+    question:
+      id: q-svd-frob
+      type: numerique
+      enonce: |
+        Une matrice $A$ de rang $3$ a pour valeurs singulières $\sigma_1 = 5$, $\sigma_2 = 3$ et $\sigma_3 = 2$. Quelle est l'erreur quadratique $\|A - A_1\|_F^2$ de sa meilleure approximation de rang $1$ ?
+      reponse: 13
+      tolerance: 0.01
+      explication: |
+        Par le théorème d'Eckart-Young, $\|A - A_1\|_F^2 = \sigma_2^2 + \sigma_3^2 = 3^2 + 2^2 = 9 + 4 = 13$.
+
+  - id: cholesky-factorisation
+    titre: "Décomposition de Cholesky : Σ = L Lᵀ"
+    intuition: |
+      En dimension $1$, pour passer d'une loi $\mathcal{N}(0, 1)$ à $\mathcal{N}(0, \sigma^2)$, on multiplie par $\sigma = \sqrt{\sigma^2}$. En dimension $d$, quelle est la « racine carrée » la plus rapide et la plus pratique d'une matrice de covariance $\Sigma \succ 0$ ? C'est la **décomposition de Cholesky** $\Sigma = L L^\top$, où $L$ est **triangulaire inférieure** à diagonale strictement positive : elle se calcule en une seule passe (deux fois plus vite que LU ou une diagonalisation !) et permet de simuler instantanément des vecteurs corrélés.
+    exemple: |
+      Pour une matrice $2 \times 2$ de variances $\sigma_1^2, \sigma_2^2$ ($\sigma_1, \sigma_2 > 0$) et corrélation $\rho \in ]-1, 1[$ :
+      $$\Sigma = \begin{pmatrix} \sigma_1^2 & \rho\sigma_1\sigma_2 \\ \rho\sigma_1\sigma_2 & \sigma_2^2 \end{pmatrix} = L L^\top \qquad \text{avec} \qquad L = \begin{pmatrix} \sigma_1 & 0 \\ \rho\sigma_2 & \sigma_2\sqrt{1 - \rho^2} \end{pmatrix}.$$
+      Vérification immédiate : $L L^\top = \begin{pmatrix} \sigma_1^2 & \rho\sigma_1\sigma_2 \\ \rho\sigma_1\sigma_2 & \rho^2\sigma_2^2 + (1-\rho^2)\sigma_2^2 \end{pmatrix} = \Sigma$.
+    enonce: |
+      - **Théorème de Cholesky** *(admis en général, vérifié par récurrence sur $d$)* : toute matrice **symétrique définie positive** $\Sigma \in \mathcal{S}_d^{++}(\R)$ admet une **unique** factorisation :
+        $$\Sigma = L L^\top,$$
+        où $L = (\ell_{i, j}) \in \mathcal{M}_d(\R)$ est **triangulaire inférieure** à coefficients diagonaux **strictement positifs** ($\ell_{i, i} > 0$).
+      - **Algorithme de calcul (colonne par colonne ou ligne par ligne)** :
+        $$\ell_{j, j} = \sqrt{\Sigma_{j, j} - \sum_{k=1}^{j-1} \ell_{j, k}^2}, \qquad \ell_{i, j} = \frac{1}{\ell_{j, j}}\left(\Sigma_{i, j} - \sum_{k=1}^{j-1} \ell_{i, k}\ell_{j, k}\right) \quad (i > j).$$
+      - **Propriétés** :
+        - $\det(\Sigma) = (\det L)^2 = \prod_{j=1}^d \ell_{j, j}^2 > 0$.
+        - Résoudre $\Sigma x = b$ revient à deux systèmes triangulaires très rapides : $L y = b$ (descente) puis $L^\top x = y$ (remontée).
+        - **Test pratique de définie positivité** : tenter Cholesky échoue (racine d'un nombre $\leqslant 0$) si et seulement si $\Sigma$ n'est pas définie positive !
+    piege: |
+      La factorisation de Cholesky exige $\Sigma$ **strictement définie positive** ($\lambda_{\min}(\Sigma) > 0$). Si deux actifs sont parfaitement corrélés ($\rho = 1$) ou si le nombre d'observations $n < d$, $\Sigma$ est seulement semi-définie positive et `np.linalg.cholesky` lève une `LinAlgError` (on utilise alors la décomposition spectrale $P D^{1/2}$ ou une régularisation $\Sigma + \varepsilon I_d$).
+    question:
+      id: q-chol-2x2
+      type: numerique
+      enonce: |
+        Soit $\Sigma = \begin{pmatrix} 9 & 6 \\ 6 & 20 \end{pmatrix} = L L^\top$ la factorisation de Cholesky. Que vaut le coefficient diagonal $\ell_{2, 2}$ ?
+      reponse: 4
+      tolerance: 0.01
+      explication: |
+        $\ell_{1,1} = \sqrt{9} = 3$, $\ell_{2,1} = 6/3 = 2$, puis $\ell_{2,2} = \sqrt{20 - 2^2} = \sqrt{16} = 4$.
+
+  - id: simulation-correlee
+    titre: Simulation de vecteurs gaussiens corrélés X = μ + L Z
+    intuition: |
+      En pricing Monte-Carlo multi-actifs (option sur panier, *worst-of*, risque de crédit), on a besoin de simuler des milliers de scénarios de rendements corrélés $R \sim \mathcal{N}(\mu, \Sigma)$. Grâce à Cholesky $\Sigma = L L^\top$ et à la stabilité affine des vecteurs gaussiens (chapitre 7.1), il suffit de tirer un vecteur $Z \sim \mathcal{N}(0, I_d)$ de normales **indépendantes** et de poser $X = \mu + L Z$ !
+    exemple: |
+      En dimension $2$ avec $\sigma_1 = \sigma_2 = 1$ et $\rho = 0{,}6$, $L = \begin{pmatrix} 1 & 0 \\ 0{,}6 & 0{,}8 \end{pmatrix}$. À partir de deux normales indépendantes $Z_1, Z_2 \sim \mathcal{N}(0, 1)$, on obtient immédiatement :
+      $$X_1 = Z_1, \qquad X_2 = 0{,}6 Z_1 + 0{,}8 Z_2,$$
+      qui vérifient bien $\V(X_1) = 1$, $\V(X_2) = 0{,}36 + 0{,}64 = 1$ et $\operatorname{Cov}(X_1, X_2) = 0{,}6$ !
+    enonce: |
+      - **Théorème de simulation** *(démontré)* : soit $\Sigma \in \mathcal{S}_d^{++}(\R)$ de factorisation de Cholesky $\Sigma = L L^\top$, $\mu \in \R^d$, et $Z \sim \mathcal{N}(0, I_d)$. Alors :
+        $$X = \mu + L Z \sim \mathcal{N}(\mu, \Sigma).$$
+        *Preuve* : $X$ est une image affine du vecteur gaussien $Z$, donc $X$ est gaussien de moyenne $\mu + L\cdot 0 = \mu$ et de matrice de covariance $L I_d L^\top = L L^\top = \Sigma$.
+      - **Version vectorisée pour $M$ simulations (NumPy)** : si `Z` est une matrice $(M, d)$ de $\mathcal{N}(0, 1)$ i.i.d. (chaque **ligne** est un tirage), alors :
+        $$X_{\text{sim}} = \mathbf{1}\mu^\top + Z L^\top \in \mathcal{M}_{M, d}(\R).$$
+        *(Attention à la transposée $L^\top$ lorsqu'on multiplie à droite sur des vecteurs-lignes !)*
+      - **Variante spectrale (si $\Sigma$ est seulement positive, $\det \Sigma = 0$)** : si $\Sigma = P D P^\top$ avec $D = \operatorname{diag}(\lambda_1, \dots, \lambda_d) \geqslant 0$, on pose $X = \mu + P D^{1/2} Z$, qui fonctionne même quand $\Sigma$ n'est pas inversible.
+    piege: |
+      Piège classique en Python/NumPy : `np.linalg.cholesky(Sigma)` renvoie $L$ (triangulaire **inférieure**). Si tes $M$ tirages sont stockés en **lignes** dans un tableau `Z` de forme `(M, d)`, la formule correcte est `mu + Z @ L.T` (et **non** `Z @ L`, qui donnerait la covariance $L^\top L \neq L L^\top$ !).
+    question:
+      id: q-sim-transp
+      type: qcm
+      enonce: |
+        En NumPy, `L = np.linalg.cholesky(Sigma)` vérifie `L @ L.T == Sigma`, et `Z` a pour forme `(10000, d)` (chaque ligne est un tirage i.i.d. de $\mathcal{N}(0, I_d)$). Quelle expression simule $10\,000$ tirages de $\mathcal{N}(\mu, \Sigma)$ en lignes ?
+      choix:
+        - "`mu + Z @ L`"
+        - "`mu + Z @ L.T`"
+        - "`mu + L @ Z`"
+        - "`mu + L.T @ Z`"
+      reponses: [1]
+      explication: |
+        Pour chaque ligne $z^\top$, $x^\top = \mu^\top + z^\top L^\top = (\mu + L z)^\top$, donc la matrice des lignes simulées est `mu + Z @ L.T`.
+
+methodes:
+  - id: m-acp-etapes
+    si: "On demande une ACP d'une matrice de covariance $\\Sigma$ (ou de données $X$)."
+    alors: |
+      1. Centre les données si nécessaire ($X_c = X - \bar{x}$), puis forme $\Sigma = \frac{1}{n} X_c^\top X_c$ (ou travaille directement par SVD sur $X_c$).
+      2. Diagonalise $\Sigma$ : trie les valeurs propres $\lambda_1 \geqslant \dots \geqslant \lambda_d \geqslant 0$ et les vecteurs propres unitaires associés $v_1, \dots, v_d$.
+      3. Calcule les parts de variance expliquée $\lambda_j / \operatorname{Tr}(\Sigma)$ et interprète les signes/poids des $v_j$.
+  - id: m-svd-calcul
+    si: "On demande la SVD $A = U D V^\\top$ d'une petite matrice rectangulaire $A \\in \\mathcal{M}_{n, d}(\\R)$."
+    alors: |
+      1. Forme $A^\top A$ (ou $A A^\top$ si $n < d$, choisis la plus petite !) et trouve ses valeurs propres $\lambda_1 \geqslant \dots \geqslant \lambda_r > 0$ et vecteurs propres orthonormés $v_1, \dots, v_d$.
+      2. Pose $\sigma_j = \sqrt{\lambda_j}$ pour $j \leqslant r$, puis $u_j = \frac{1}{\sigma_j} A v_j$ (automatiquement orthonormés !).
+      3. Complète si besoin $(u_1, \dots, u_r)$ en une base orthonormée de $\R^n$ et vérifie $A = \sum_{j=1}^r \sigma_j u_j v_j^\top$.
+  - id: m-chol-calcul
+    si: "On demande la factorisation de Cholesky $\\Sigma = L L^\\top$ d'une matrice $2\\times 2$ ou $3\\times 3$."
+    alors: |
+      1. Pose $L$ triangulaire inférieure à diagonale $> 0$ et identifie $L L^\top = \Sigma$ ligne par ligne (ou colonne par colonne).
+      2. Commence par $\ell_{1,1} = \sqrt{\Sigma_{1,1}}$, puis la 1re colonne $\ell_{i,1} = \Sigma_{i,1}/\ell_{1,1}$, puis $\ell_{2,2} = \sqrt{\Sigma_{2,2} - \ell_{2,1}^2}$, etc.
+      3. Contrôle toujours en vérifiant $\det(L)^2 = \det(\Sigma)$ et le produit $L L^\top$.

@@ -26,5 +26,6 @@ export const VIZ_IDS = [
   'intervalle-confiance',
   'regression-mco',
   'vecteur-gaussien',
+  'acp-axes',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];
