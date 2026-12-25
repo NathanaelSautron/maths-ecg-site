@@ -1,0 +1,44 @@
+id: calcul-stochastique
+titre: Loi log-normale, martingales, mouvement brownien et lemme d'Itô
+prerequis: [vecteurs-gaussiens, convergences, developpements-limites]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Loi log-normale : espérance, variance, quantiles et lien avec les rendements logarithmiques"
+    - "Filtrations et martingales en temps discret (marché équitable, temps d'arrêt intuitif)"
+    - "Mouvement brownien standard : accroissements indépendants gaussiens, variation quadratique (dW_t)^2 = dt"
+    - "Introduction au lemme d'Itô et résolution du mouvement brownien géométrique dS_t = μ S_t dt + σ S_t dW_t"
+manuel:
+  - source: complements
+    chapitre: Au-delà du programme ECG — Introduction au calcul stochastique pour la finance
+    pages: 1-24
+    note: Loi log-normale, martingales, mouvement brownien, lemme d'Itô et mouvement brownien géométrique
+objectif:
+  savoirFaire:
+    - "Calculer l'espérance, la variance et les quantiles d'une variable log-normale $X = e^Y$ ($Y \\sim \\mathcal{N}(m, s^2)$)."
+    - "Vérifier qu'un processus en temps discret est une martingale par rapport à sa filtration naturelle."
+    - "Manipuler les propriétés du mouvement brownien standard $(W_t)_{t \\geqslant 0}$ (covariance $\\min(s, t)$, variation quadratique $(dW_t)^2 = dt$)."
+    - "Appliquer le lemme d'Itô pour résoudre $dS_t = \\mu S_t\\,dt + \\sigma S_t\\,dW_t$ et expliquer la correction $-\\frac{1}{2}\\sigma^2$ (*volatility drag*)."
+finance:
+  titre: Résoudre la dynamique de Black-Scholes et mesurer le « volatility drag » sur une action
+  probleme: |
+    Le cours d'une action suit le mouvement brownien géométrique $dS_t = \mu S_t\,dt + \sigma S_t\,dW_t$ avec $S_0 = 100$ €, $\mu = 8\,\%$ et $\sigma = 20\,\%$, sur un horizon $T = 1$ an.
+    1. À l'aide du lemme d'Itô appliqué à $\ln S_t$, exprimer $S_T$ en fonction de $S_0, \mu, \sigma, T$ et $W_T$.
+    2. Calculer l'espérance $\E(S_1)$ et la **médiane** de $S_1$. Pourquoi la médiane est-elle inférieure à l'espérance ?
+    3. Calculer la probabilité que l'action finisse en hausse ($\P(S_1 > 100)$ ; on donne $\Phi(0{,}30) \approx 0{,}6179$).
+  resolution: |
+    1. **Résolution par le lemme d'Itô** : pour $f(x) = \ln x$, $f'(x) = \frac{1}{x}$ et $f''(x) = -\frac{1}{x^2}$, donc :
+       $$d(\ln S_t) = \frac{1}{S_t}\,dS_t - \frac{1}{2 S_t^2}(dS_t)^2 = \left(\mu - \frac{\sigma^2}{2}\right)dt + \sigma\,dW_t.$$
+       En intégrant de $0$ à $T$ :
+       $$S_T = S_0 \exp\!\left(\left(\mu - \frac{\sigma^2}{2}\right)T + \sigma W_T\right).$$
+    2. **Espérance vs Médiane** : ici $\mu - \frac{\sigma^2}{2} = 0{,}08 - \frac{0{,}04}{2} = 0{,}06$.
+       - $\E(S_1) = 100\,e^{0{,}08} \approx \mathbf{108{,}33}$ €.
+       - $\operatorname{Med}(S_1) = 100\,e^{0{,}06} \approx \mathbf{106{,}18}$ €.
+       La volatilité crée un frein de $-\frac{\sigma^2}{2} = -2\,\%$/an sur la croissance médiane (*volatility drag*) : les rares trajectoires très haussières tirent la moyenne vers le haut, mais la majorité des trajectoires évoluent autour de la médiane.
+    3. **Probabilité de gain** : $S_1 > 100 \iff 0{,}06 + 0{,}20 W_1 > 0 \iff W_1 > -0{,}30$, donc :
+       $$\P(S_1 > 100) = \P(Z > -0{,}30) = \Phi(0{,}30) \approx \mathbf{61{,}79\,\%}.$$
+visualisations:
+  - id: brownien-ito
+    titre: Trajectoires de mouvement brownien géométrique et effet du terme d'Itô −½σ²
+    description: "Fais varier la volatilité $\\sigma$ et le drift $\\mu$ : observe comment l'espérance $S_0 e^{\\mu t}$ reste insensible à $\\sigma$, tandis que la médiane $S_0 e^{(\\mu - \\frac{1}{2}\\sigma^2)t}$ s'effondre lorsque $\\sigma$ grandit."

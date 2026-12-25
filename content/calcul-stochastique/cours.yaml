@@ -1,0 +1,137 @@
+etapes:
+  - id: loi-log-normale
+    titre: "Loi log-normale : moments, quantiles et rendements logarithmiques"
+    intuition: |
+      **Rappel 5.1 (2 min)** : un prix d'action $S_T$ ne peut pas être négatif, contrairement à une loi normale. Si les **log-rendements** $Y = \ln(S_T / S_0)$ suivent une loi normale $\mathcal{N}(m, s^2)$, alors le prix $S_T = S_0 e^Y$ est strictement positif et suit une **loi log-normale** : asymétrique à droite, avec une moyenne toujours strictement supérieure à sa médiane dès que $s > 0$.
+    exemple: |
+      Si $Y \sim \mathcal{N}(0{,}06,\ 0{,}20^2)$ et $X = e^Y$, alors :
+      - Médiane : $\operatorname{Med}(X) = e^{0{,}06} \approx 1{,}0618$,
+      - Espérance : $\E(X) = e^{0{,}06 + 0{,}20^2/2} = e^{0{,}08} \approx 1{,}0833 > \operatorname{Med}(X)$,
+      - Variance : $\V(X) = (e^{0{,}04} - 1)e^{0{,}16} \approx 0{,}0479$ ($\sigma(X) \approx 0{,}2188$).
+    enonce: |
+      Soit $Y \sim \mathcal{N}(m, s^2)$ ($s > 0$) et $X = e^Y$ (loi log-normale).
+      - **Fonction génératrice des moments de $Y$** *(démontrée par complétion du carré)* : pour tout $k \in \R$ :
+        $$\E(e^{k Y}) = \exp\!\left(k m + \frac{k^2 s^2}{2}\right).$$
+      - **Espérance et variance de $X = e^Y$** *(démontrées avec $k = 1$ et $k = 2$)* :
+        $$\E(X) = \exp\!\left(m + \frac{s^2}{2}\right), \qquad \V(X) = \left(e^{s^2} - 1\right)\exp\!\left(2m + s^2\right).$$
+      - **Quantiles et médiane** *(démontrés par croissance stricte de $\exp$)* : pour tout $q \in ]0, 1[$, le quantile d'ordre $q$ de $X$ est :
+        $$x_q = \exp\!\bigl(m + s\,\Phi^{-1}(q)\bigr), \qquad \text{en particulier } \operatorname{Med}(X) = x_{0{,}5} = e^m.$$
+      - **Additivité des log-rendements** : $\ln(S_T / S_0) = \sum_{k=1}^n \ln(S_{t_k} / S_{t_{k-1}})$ : si les log-rendements journaliers sont i.i.d., leur somme est normale (ou tend vers une normale par le TLC), donc le prix $S_T$ est log-normal.
+    piege: |
+      Attention : $\E(e^Y) = e^{m + s^2/2} \neq e^{\E(Y)} = e^m$ ! L'inégalité de Jensen ($\exp$ strictement convexe) impose $\E(e^Y) > e^{\E(Y)}$ dès que $\V(Y) > 0$. Oublier le terme $+\frac{s^2}{2}$ est l'erreur la plus classique en pricing.
+    question:
+      id: q-cs-lognorm
+      type: numerique
+      enonce: |
+        Soit $Y \sim \mathcal{N}(0,\, 2)$ (variance $s^2 = 2$) et $X = e^Y$. Que vaut $\ln(\E(X))$ ?
+      reponse: 1
+      tolerance: 0.01
+      explication: |
+        $\E(X) = e^{m + s^2/2} = e^{0 + 2/2} = e^1$, donc $\ln(\E(X)) = 1$.
+
+  - id: martingales-temps-discret
+    titre: Filtrations et martingales en temps discret
+    intuition: |
+      Une **martingale** est la formalisation mathématique d'un **jeu équitable** : connaissant toute l'histoire passée $\mathcal{F}_n$ jusqu'à la date $n$, la meilleure prévision de la valeur future $M_{n+1}$ est simplement la valeur actuelle $M_n$ ($\E(M_{n+1} \mid \mathcal{F}_n) = M_n$). En finance, sous la probabilité risque-neutre $\mathbb{Q}$, **tous les prix actualisés $\tilde{S}_n = S_n / (1 + r)^n$ sont des martingales** !
+    exemple: |
+      Soit $(\varepsilon_k)_{k \geqslant 1}$ i.i.d. centrées ($\E(\varepsilon_k) = 0$) de variance $1$, et $M_n = \sum_{k=1}^n \varepsilon_k$ ($M_0 = 0$). Sachant $\mathcal{F}_n = \sigma(\varepsilon_1, \dots, \varepsilon_n)$ :
+      $$\E(M_{n+1} \mid \mathcal{F}_n) = \E(M_n + \varepsilon_{n+1} \mid \mathcal{F}_n) = M_n + \E(\varepsilon_{n+1}) = M_n.$$
+      Et $N_n = M_n^2 - n$ est aussi une martingale car $\E(M_{n+1}^2 - (n + 1) \mid \mathcal{F}_n) = M_n^2 + 2 M_n \cdot 0 + \E(\varepsilon_{n+1}^2) - n - 1 = M_n^2 - n$ !
+    enonce: |
+      Soit $(\mathcal{F}_n)_{n \geqslant 0}$ une **filtration** (suite croissante d'informations disponibles à chaque date $n$). Un processus $(M_n)_{n \geqslant 0}$ est une **$\mathcal{F}_n$-martingale** si pour tout $n \geqslant 0$ :
+      1. **Adapté** : $M_n$ est connu à la date $n$ (fonction des observations jusqu'à $n$).
+      2. **Intégrable** : $\E(|M_n|) < +\infty$.
+      3. **Propriété de martingale** : $\E(M_{n+1} \mid \mathcal{F}_n) = M_n$.
+      - **Conséquences** *(démontrées par la tour des espérances)* :
+        - $\forall n \geqslant m,\ \E(M_n \mid \mathcal{F}_m) = M_m$, et en particulier **$\E(M_n) = \E(M_0)$** est constante.
+        - **Théorème d'arrêt (intuitif)** *(admis)* : si $\tau$ est un temps d'arrêt borné (décision d'arrêter basée uniquement sur le passé, sans voir le futur), alors $\E(M_\tau) = \E(M_0)$ — aucune stratégie d'arrêt ne permet de battre un jeu équitable !
+    piege: |
+      Ne pas confondre « $\E(M_n) = \text{constante}$ » avec « $(M_n)$ est une martingale » : la propriété de martingale est **conditionnelle** à toute l'information passée $\mathcal{F}_n$, et pas seulement en moyenne inconditionnelle !
+    question:
+      id: q-cs-martingale
+      type: vraifaux
+      enonce: |
+        Si $(M_n)$ est une martingale, alors la suite des espérances $(\E(M_n))_{n \geqslant 0}$ est constante égale à $\E(M_0)$.
+      reponse: true
+      explication: |
+        Vrai : par la formule de l'espérance totale, $\E(M_{n+1}) = \E(\E(M_{n+1} \mid \mathcal{F}_n)) = \E(M_n)$, donc $\E(M_n) = \E(M_0)$ par récurrence.
+
+  - id: mouvement-brownien
+    titre: "Mouvement brownien standard : accroissements gaussiens et (dW_t)² = dt"
+    intuition: |
+      Prends une marche aléatoire symétrique $M_n$ qui fait des pas $\pm \sqrt{\Delta t}$ toutes les $\Delta t$ secondes, et fais tendre $\Delta t \to 0$ : à la limite (par le TLC), tu obtiens le **mouvement brownien standard** $(W_t)_{t \geqslant 0}$. Ses trajectoires sont **continues partout** mais **dérivables nulle part** — elles oscillent tellement violemment que la somme des carrés des accroissements $\sum (\Delta W_{t_k})^2$ ne tend pas vers $0$, mais vers **$T$** !
+    exemple: |
+      Pour $0 \leqslant s \leqslant t$, $W_t = W_s + (W_t - W_s)$ avec $W_t - W_s$ indépendant de $W_s$ et centré, donc :
+      $$\operatorname{Cov}(W_s, W_t) = \operatorname{Cov}(W_s, W_s) + \operatorname{Cov}(W_s, W_t - W_s) = \V(W_s) + 0 = s = \min(s, t).$$
+      Ainsi $\rho(W_1, W_4) = \frac{\min(1, 4)}{\sqrt{1 \times 4}} = \frac{1}{2}$.
+    enonce: |
+      - **Définition** : un processus $(W_t)_{t \geqslant 0}$ est un **mouvement brownien standard** si :
+        1. $W_0 = 0$ presque sûrement ;
+        2. **Accroissements indépendants** : pour $0 \leqslant t_0 < t_1 < \dots < t_n$, les variables $W_{t_1} - W_{t_0}, \dots, W_{t_n} - W_{t_{n-1}}$ sont indépendantes ;
+        3. **Accroissements gaussiens stationnaires** : pour $0 \leqslant s < t$, $W_t - W_s \sim \mathcal{N}(0,\, t - s)$ ;
+        4. Les trajectoires $t \mapsto W_t$ sont presque sûrement continues.
+      - **Propriétés fondamentales** :
+        - Processus gaussien centré de covariance $\operatorname{Cov}(W_s, W_t) = \min(s, t)$.
+        - $W_t$, $W_t^2 - t$ et l'exponentielle martingale $e^{\theta W_t - \frac{\theta^2}{2} t}$ sont des **martingales**.
+      - **Variation quadratique** *(démontrée en $L^2$)* : pour une subdivision $0 = t_0 < t_1 < \dots < t_n = T$ de pas $\Delta t = T/n$ :
+        $$\sum_{k=0}^{n-1} (W_{t_{k+1}} - W_{t_k})^2 \xrightarrow[n \to +\infty]{L^2} T.$$
+        *Preuve* : chaque terme $(W_{t_{k+1}} - W_{t_k})^2 = \Delta t\,Z_k^2$ a pour espérance $\Delta t$ et pour variance $2(\Delta t)^2$, donc la somme a pour espérance $n \Delta t = T$ et pour variance $2 n (\Delta t)^2 = \frac{2 T^2}{n} \to 0$ !
+        D'où la règle symbolique fondamentale : **$(dW_t)^2 = dt$**, $dW_t\,dt = 0$, $(dt)^2 = 0$.
+    piege: |
+      Pour une fonction $\mathcal{C}^1$ classique $g$, la somme des carrés des accroissements $\sum (g(t_{k+1}) - g(t_k))^2$ tend vers **$0$** (d'ordre $O(\Delta t)$). Pour le brownien, elle tend vers **$T > 0$** : c'est toute la raison d'être du calcul d'Itô !
+    question:
+      id: q-cs-brownien-corr
+      type: numerique
+      enonce: |
+        Pour un mouvement brownien standard $(W_t)$, que vaut la corrélation linéaire $\rho(W_1, W_9)$ ? (Arrondir à $10^{-3}$ près.)
+      reponse: 0.333
+      tolerance: 0.002
+      explication: |
+        $\operatorname{Cov}(W_1, W_9) = \min(1, 9) = 1$, $\sigma(W_1) = 1$, $\sigma(W_9) = 3$, donc $\rho(W_1, W_9) = 1/3 \approx 0{,}333$.
+
+  - id: lemme-ito-gbm
+    titre: "Introduction au lemme d'Itô et mouvement brownien géométrique"
+    intuition: |
+      Le **lemme d'Itô** est simplement la **formule de Taylor à l'ordre 2** (chapitre 3.1) appliquée à un processus d'Itô $dX_t = a_t\,dt + b_t\,dW_t$, dans laquelle on garde le terme d'ordre $2$ en $dX_t$ en appliquant la table de multiplication $(dW_t)^2 = dt$, $dt\,dW_t = 0$, $(dt)^2 = 0$ !
+    exemple: |
+      Pour $f(x) = x^2$ appliquée à $W_t$ ($f'(x) = 2x, f''(x) = 2$) :
+      $$d(W_t^2) = 2 W_t\,dW_t + \frac{1}{2} \cdot 2\,(dW_t)^2 = 2 W_t\,dW_t + dt.$$
+      En intégrant de $0$ à $T$ : $\int_0^T W_t\,dW_t = \frac{1}{2}(W_T^2 - T)$ (et non $\frac{1}{2} W_T^2$ comme en calcul classique !).
+    enonce: |
+      - **Lemme d'Itô (version 1D)** *(admis)* : soit $X_t$ un processus d'Itô vérifiant $dX_t = a_t\,dt + b_t\,dW_t$, et $f(t, x)$ une fonction de classe $\mathcal{C}^{1, 2}$ ($C^1$ en $t$, $C^2$ en $x$). Alors :
+        $$df(t, X_t) = \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial x}\,dX_t + \frac{1}{2}\frac{\partial^2 f}{\partial x^2}\,(dX_t)^2$$
+        $$= \left(\frac{\partial f}{\partial t} + a_t\frac{\partial f}{\partial x} + \frac{1}{2} b_t^2 \frac{\partial^2 f}{\partial x^2}\right)dt + b_t\frac{\partial f}{\partial x}\,dW_t.$$
+      - **Résolution du mouvement brownien géométrique (GBM)** *(démontrée par Itô)* :
+        $$dS_t = \mu S_t\,dt + \sigma S_t\,dW_t \quad (S_0 > 0).$$
+        Avec $f(x) = \ln x$ ($f'(x) = 1/x$, $f''(x) = -1/x^2$) :
+        $$d(\ln S_t) = \left(\mu - \frac{\sigma^2}{2}\right)dt + \sigma\,dW_t \implies S_t = S_0 \exp\!\left(\left(\mu - \frac{\sigma^2}{2}\right)t + \sigma W_t\right).$$
+      - **Propriété martingale** : $\E(S_t) = S_0 e^{\mu t}$, et le prix actualisé $e^{-\mu t} S_t = S_0 e^{\sigma W_t - \frac{\sigma^2}{2} t}$ est une martingale !
+    piege: |
+      Ne jamais oublier le facteur **$\frac{1}{2}$** ni le **signe** de $f''(x)$ dans le lemme d'Itô ! Pour $f(x) = \ln x$, $f''(x) = -1/x^2 < 0$, ce qui produit le fameux **$-\frac{\sigma^2}{2}$** ; en sens inverse, pour $S_t = e^{X_t}$ avec $f(x) = e^x$ ($f''(x) = +e^x$), Itô ajoute **$+\frac{\sigma^2}{2}$** au drift de $S_t$.
+    question:
+      id: q-cs-ito-gbm
+      type: numerique
+      enonce: |
+        Dans la solution $S_t = S_0 \exp(a t + \sigma W_t)$ de $dS_t = 0{,}10 S_t\,dt + 0{,}40 S_t\,dW_t$, que vaut le drift logarithmique $a = \mu - \frac{\sigma^2}{2}$ ?
+      reponse: 0.02
+      tolerance: 0.001
+      explication: |
+        $a = 0{,}10 - \frac{(0{,}40)^2}{2} = 0{,}10 - 0{,}08 = 0{,}02$ ($2\,\%$).
+
+methodes:
+  - id: m-cs-appliquer-ito
+    si: "On demande de calculer $df(t, X_t)$ pour un processus $dX_t = a_t\\,dt + b_t\\,dW_t$."
+    alors: |
+      1. Calcule $\frac{\partial f}{\partial t}$, $\frac{\partial f}{\partial x}$ et $\frac{\partial^2 f}{\partial x^2}$.
+      2. Calcule $(dX_t)^2 = b_t^2\,dt$ (règles $(dW_t)^2 = dt$, $dt\,dW_t = 0$, $(dt)^2 = 0$).
+      3. Regroupe les termes en $dt$ (le **drift**) et les termes en $dW_t$ (la **diffusion**). Si le drift est nul, $f(t, X_t)$ est une martingale locale !
+  - id: m-cs-verifier-martingale
+    si: "On demande de vérifier qu'un processus discret $(M_n)$ est une martingale."
+    alors: |
+      1. Vérifie que $M_n$ est adapté (dépend de $X_1, \dots, X_n$) et intégrable ($\E(|M_n|) < \infty$).
+      2. Calcule $\E(M_{n+1} \mid \mathcal{F}_n)$ en sortant tout ce qui est connu à la date $n$ (linéarité / « ce qui est $\mathcal{F}_n$-mesurable sort de l'espérance conditionnelle ») et en utilisant l'indépendance du nouvel incrément.
+  - id: m-cs-calculs-gbm
+    si: "On demande $\\P(S_T > K)$ ou un quantile de $S_T$ dans un modèle GBM."
+    alors: |
+      1. Passe au logarithme : $\ln(S_T / S_0) = \left(\mu - \frac{\sigma^2}{2}\right)T + \sigma\sqrt{T}\,Z$ avec $Z \sim \mathcal{N}(0, 1)$.
+      2. Isole $Z$ : $S_T > K \iff Z > \frac{\ln(K/S_0) - (\mu - \sigma^2/2)T}{\sigma\sqrt{T}}$, puis utilise $\Phi$.

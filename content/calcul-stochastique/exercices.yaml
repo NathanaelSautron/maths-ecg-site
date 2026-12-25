@@ -1,0 +1,102 @@
+exercices:
+  - id: ex-cs-lognormale
+    palier: 1
+    minutes: 10
+    titre: Espérance, variance et médiane d'une loi log-normale
+    enonce: |
+      Soit $Y \sim \mathcal{N}(m, s^2)$ avec $m = 0{,}06$ et $s = 0{,}20$, et $X = e^Y$.
+      1. En complétant le carré dans l'intégrale $\E(e^{k Y}) = \int_\R e^{k y} \frac{1}{s\sqrt{2\pi}} e^{-\frac{(y-m)^2}{2s^2}}\,dy$, montrer que $\E(e^{k Y}) = \exp\!\left(k m + \frac{k^2 s^2}{2}\right)$.
+      2. En déduire les expressions et valeurs numériques (à $10^{-4}$ près) de $\E(X)$, $\operatorname{Med}(X)$ et $\V(X)$ (on donne $e^{0{,}06} \approx 1{,}0618$, $e^{0{,}08} \approx 1{,}0833$, $e^{0{,}04} \approx 1{,}0408$, $e^{0{,}16} \approx 1{,}1735$).
+    indices:
+      - "Pose $y = m + s z$ ($Z \\sim \\mathcal{N}(0, 1)$) : $k(m + sz) - \\frac{z^2}{2} = km + \\frac{k^2 s^2}{2} - \\frac{(z - ks)^2}{2}$."
+      - "Pour $\\V(X) = \\E(X^2) - \\E(X)^2$, applique la formule à $k = 2$ et $k = 1$."
+      - "$\\operatorname{Med}(X) = e^m$ car $\\P(e^Y \\leqslant e^m) = \\P(Y \\leqslant m) = 1/2$."
+    correction: |
+      1. En écrivant $Y = m + s Z$ ($Z \sim \mathcal{N}(0, 1)$) :
+         $$\E(e^{k Y}) = e^{k m} \int_\R e^{k s z} \frac{e^{-z^2/2}}{\sqrt{2\pi}}\,dz = e^{k m + \frac{k^2 s^2}{2}} \int_\R \frac{e^{-(z - ks)^2/2}}{\sqrt{2\pi}}\,dz = \exp\!\left(k m + \frac{k^2 s^2}{2}\right).$$
+      2. - $\operatorname{Med}(X) = e^m = e^{0{,}06} \approx \mathbf{1{,}0618}$,
+         - $\E(X) = e^{m + s^2/2} = e^{0{,}06 + 0{,}02} = e^{0{,}08} \approx \mathbf{1{,}0833}$,
+         - $\V(X) = e^{2m + 2s^2} - e^{2m + s^2} = (e^{s^2} - 1)e^{2m + s^2} = (e^{0{,}04} - 1)e^{0{,}16} \approx 0{,}0408 \times 1{,}1735 \approx \mathbf{0{,}0479}$.
+    bareme:
+      - critere: Preuve exacte de $\E(e^{k Y}) = \exp(km + k^2 s^2 / 2)$
+        points: 5
+      - critere: Valeurs de $\operatorname{Med}(X)$, $\E(X)$ et $\V(X)$
+        points: 5
+
+  - id: ex-cs-martingale-discrete
+    palier: 2
+    minutes: 15
+    titre: Martingales en temps discret (additive et multiplicative)
+    enonce: |
+      1. Soit $(\varepsilon_k)_{k \geqslant 1}$ i.i.d. telles que $\P(\varepsilon_k = 1) = \P(\varepsilon_k = -1) = \frac{1}{2}$, $M_0 = 0$, $M_n = \sum_{k=1}^n \varepsilon_k$ et $\mathcal{F}_n = \sigma(\varepsilon_1, \dots, \varepsilon_n)$.
+         Vérifier que $(M_n)$ et $(M_n^2 - n)$ sont des $\mathcal{F}_n$-martingales.
+      2. Soit $(U_k)_{k \geqslant 1}$ i.i.d. positives intégrables telles que $\E(U_k) = 1$, et $S_n = S_0 \prod_{k=1}^n U_k$ ($S_0 > 0$). Montrer que $(S_n)$ est une martingale par rapport à $\mathcal{F}_n = \sigma(U_1, \dots, U_n)$.
+    indices:
+      - "Pour $M_{n+1}^2 - (n+1) = M_n^2 + 2 M_n \\varepsilon_{n+1} + \\varepsilon_{n+1}^2 - n - 1$, conditionne par $\\mathcal{F}_n$ et utilise $\\E(\\varepsilon_{n+1}) = 0$ et $\\E(\\varepsilon_{n+1}^2) = 1$."
+      - "Pour $S_{n+1} = S_n U_{n+1}$, $S_n$ est connu à la date $n$ (sort de l'espérance conditionnelle) et $U_{n+1}$ est indépendant de $\\mathcal{F}_n$."
+      - "N'oublie pas de mentionner l'adaptabilité et l'intégrabilité ($|M_n| \\leqslant n$, $\\E(|S_n|) = S_0$)."
+    correction: |
+      1. $M_n$ et $M_n^2 - n$ sont adaptées et bornées ($|M_n| \leqslant n$), donc intégrables.
+         - $\E(M_{n+1} \mid \mathcal{F}_n) = \E(M_n + \varepsilon_{n+1} \mid \mathcal{F}_n) = M_n + \E(\varepsilon_{n+1}) = M_n$.
+         - $\E(M_{n+1}^2 - (n + 1) \mid \mathcal{F}_n) = M_n^2 + 2 M_n \E(\varepsilon_{n+1}) + \E(\varepsilon_{n+1}^2) - n - 1 = M_n^2 + 0 + 1 - n - 1 = M_n^2 - n$.
+      2. $S_n$ est adaptée, positive et $\E(|S_n|) = S_0 \prod_{k=1}^n \E(U_k) = S_0 < \infty$ par indépendance.
+         De plus $\E(S_{n+1} \mid \mathcal{F}_n) = \E(S_n U_{n+1} \mid \mathcal{F}_n) = S_n \E(U_{n+1} \mid \mathcal{F}_n) = S_n \E(U_{n+1}) = S_n$ : $(S_n)$ est une martingale (c'est le modèle binomial actualisé sous probabilité risque-neutre !).
+    bareme:
+      - critere: Vérification martingale pour $M_n$ et $M_n^2 - n$
+        points: 5
+      - critere: Vérification martingale pour $S_n$ (adaptabilité, intégrabilité, conditionnement)
+        points: 5
+
+  - id: ex-cs-brownien-cov
+    palier: 3
+    minutes: 15
+    titre: Covariance du mouvement brownien et exponentielle martingale
+    enonce: |
+      Soit $(W_t)_{t \geqslant 0}$ un mouvement brownien standard et $\theta \in \R$.
+      1. Démontrer que pour tous $s, t \geqslant 0$, $\operatorname{Cov}(W_s, W_t) = \min(s, t)$, et calculer la corrélation $\rho(W_1, W_4)$.
+      2. Démontrer que $Z_t = \exp\!\left(\theta W_t - \frac{\theta^2}{2} t\right)$ vérifie $\E(Z_t \mid \mathcal{F}_s) = Z_s$ pour tous $0 \leqslant s \leqslant t$ (martingale exponentielle).
+    indices:
+      - "Suppose $s \\leqslant t$ et écris $W_t = W_s + (W_t - W_s)$."
+      - "Pour $Z_t$, factorise $Z_t = Z_s \\cdot \\exp\\!\\left(\\theta(W_t - W_s) - \\frac{\\theta^2}{2}(t - s)\\right)$."
+      - "Comme $W_t - W_s \\sim \\mathcal{N}(0, t - s)$ est indépendant de $\\mathcal{F}_s$, $\\E(e^{\\theta(W_t - W_s)}) = e^{\\frac{\\theta^2}{2}(t - s)}$ !"
+    correction: |
+      1. Quitte à échanger $s$ et $t$, supposons $0 \leqslant s \leqslant t$. Comme $W_s$ et $W_t$ sont centrées et $W_t - W_s \perp\!\!\!\perp W_s$ :
+         $$\operatorname{Cov}(W_s, W_t) = \E(W_s(W_s + W_t - W_s)) = \E(W_s^2) + \E(W_s)\E(W_t - W_s) = s = \min(s, t).$$
+         Donc $\rho(W_1, W_4) = \frac{1}{\sqrt{1 \times 4}} = \mathbf{0{,}5}$.
+      2. Pour $0 \leqslant s \leqslant t$ :
+         $$Z_t = Z_s \cdot \exp\!\left(\theta(W_t - W_s) - \frac{\theta^2}{2}(t - s)\right).$$
+         $Z_s$ est $\mathcal{F}_s$-mesurable et $W_t - W_s \sim \mathcal{N}(0, t - s)$ est indépendant de $\mathcal{F}_s$, donc :
+         $$\E(Z_t \mid \mathcal{F}_s) = Z_s\,e^{-\frac{\theta^2}{2}(t - s)}\,\E\!\left(e^{\theta(W_t - W_s)}\right) = Z_s\,e^{-\frac{\theta^2}{2}(t - s)}\,e^{\frac{\theta^2}{2}(t - s)} = Z_s.$$
+    bareme:
+      - critere: Preuve de $\operatorname{Cov}(W_s, W_t) = \min(s, t)$ et $\rho(W_1, W_4) = 0{,}5$
+        points: 4
+      - critere: Factorisation et preuve de la propriété martingale de $Z_t$
+        points: 6
+
+  - id: ex-cs-ito-concours
+    palier: 4
+    minutes: 20
+    titre: "Calculs par le lemme d'Itô : intégrale stochastique et puissances de S_t"
+    enonce: |
+      1. En appliquant le lemme d'Itô à $f(x) = x^2$ sur $W_t$, calculer $d(W_t^2)$ et en déduire la valeur exacte de l'intégrale d'Itô $\int_0^T W_t\,dW_t$.
+      2. Soit $S_t$ vérifiant $dS_t = \mu S_t\,dt + \sigma S_t\,dW_t$ ($S_0 > 0$). Appliquer le lemme d'Itô à $f(x) = x^n$ ($n \in \Z$) pour trouver la dynamique de $Y_t = S_t^n$.
+      3. En déduire pour quelle valeur de $\mu$ (en fonction de $n$ et $\sigma$) le processus $S_t^n$ a un drift nul (martingale locale). Vérifier le cas $n = -1$ ($1/S_t$, taux de change inversé — paradoxe de Siegel).
+    indices:
+      - "Question 1 : $f'(x) = 2x, f''(x) = 2 \\implies d(W_t^2) = 2 W_t\\,dW_t + dt$, puis intègre entre $0$ et $T$."
+      - "Question 2 : $f'(x) = n x^{n-1}$, $f''(x) = n(n - 1) x^{n-2}$ et $(dS_t)^2 = \\sigma^2 S_t^2\\,dt$."
+      - "Question 3 : annule le coefficient de $dt$ : $n\\mu + \\frac{1}{2}n(n - 1)\\sigma^2 = 0$."
+    correction: |
+      1. $d(W_t^2) = 2 W_t\,dW_t + \frac{1}{2}\cdot 2\,(dW_t)^2 = 2 W_t\,dW_t + dt$. En intégrant de $0$ à $T$ ($W_0 = 0$) :
+         $$W_T^2 = 2\int_0^T W_t\,dW_t + T \implies \int_0^T W_t\,dW_t = \mathbf{\frac{1}{2}(W_T^2 - T)}.$$
+      2. Avec $f(x) = x^n$, $f'(S_t) = n S_t^{n-1}$ et $f''(S_t) = n(n - 1) S_t^{n-2}$ :
+         $$d(S_t^n) = n S_t^{n-1}(\mu S_t\,dt + \sigma S_t\,dW_t) + \frac{1}{2} n(n - 1) S_t^{n-2}(\sigma^2 S_t^2\,dt)$$
+         $$= \left(n\mu + \frac{1}{2}n(n - 1)\sigma^2\right) S_t^n\,dt + n\sigma S_t^n\,dW_t.$$
+         Ainsi $S_t^n$ est encore un mouvement brownien géométrique !
+      3. Pour $n \neq 0$, le drift est nul ssi $\mu = -\frac{n - 1}{2}\sigma^2$. Pour $n = -1$ ($Y_t = 1/S_t$), on obtient $d(1/S_t) = (-\mu + \sigma^2)(1/S_t)\,dt - \sigma(1/S_t)\,dW_t$ : même si $\mu = 0$ (taux de change EUR/USD sans drift), le taux inversé USD/EUR $1/S_t$ a un drift positif $+\sigma^2 > 0$ (paradoxe de Siegel, dû à la convexité de $x \mapsto 1/x$ !).
+    bareme:
+      - critere: $d(W_t^2)$ et $\int_0^T W_t\,dW_t = \frac{1}{2}(W_T^2 - T)$
+        points: 3
+      - critere: Dynamique exacte de $d(S_t^n)$ par le lemme d'Itô
+        points: 4
+      - critere: Condition de drift nul et application à $1/S_t$ (paradoxe de Siegel)
+        points: 3

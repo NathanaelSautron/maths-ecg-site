@@ -1,0 +1,133 @@
+entree:
+  - id: e-cs-var-somme
+    type: numerique
+    enonce: "Si $Z_1, \\dots, Z_4$ sont i.i.d. de loi $\\mathcal{N}(0, 1)$, quelle est la variance de $Z_1 + Z_2 + Z_3 + Z_4$ ?"
+    reponse: 4
+    tolerance: 0.01
+    explication: "Par indépendance, $\\V(Z_1 + \\dots + Z_4) = 4 \\times 1 = 4$."
+  - id: e-cs-dl-ln
+    type: qcm
+    enonce: "Pour $f(x) = \\ln x$, que vaut la dérivée seconde $f''(x)$ ?"
+    choix:
+      - "$1/x^2$"
+      - "$-1/x^2$"
+      - "$-1/x$"
+      - "$2/x^2$"
+    reponses: [1]
+    explication: "$f'(x) = x^{-1} \\implies f''(x) = -x^{-2} = -1/x^2$."
+  - id: e-cs-jensen
+    type: vraifaux
+    enonce: "Pour toute variable aléatoire $Y$ telle que $\\V(Y) > 0$ et $\\E(e^Y) < \\infty$, on a $\\E(e^Y) > e^{\\E(Y)}$."
+    reponse: true
+    explication: "Vrai par l'inégalité de Jensen stricte ($\\exp$ est strictement convexe)."
+  - id: e-cs-esp-cond
+    type: vraifaux
+    enonce: "Si $X$ est indépendant de $Y$, alors $\\E(X \\mid Y) = \\E(X)$."
+    reponse: true
+    explication: "Vrai : connaître $Y$ n'apporte aucune information sur $X$."
+  - id: e-cs-taylor2
+    type: qcm
+    enonce: "Quel est le terme d'ordre $2$ dans le développement de Taylor de $f(x + h)$ autour de $x$ ?"
+    choix:
+      - "$f''(x) h^2$"
+      - "$\\frac{1}{2} f''(x) h^2$"
+      - "$\\frac{1}{2} f'(x) h^2$"
+      - "$2 f''(x) h^2$"
+    reponses: [1]
+    explication: "$f(x + h) = f(x) + f'(x) h + \\frac{1}{2} f''(x) h^2 + o(h^2)$."
+
+sortie:
+  - id: s-cs-lognorm-esp
+    etape: loi-log-normale
+    type: numerique
+    enonce: "Soit $Y \\sim \\mathcal{N}(0{,}10,\\ 0{,}40^2)$ et $X = e^Y$. Que vaut $\\ln(\\E(X))$ ?"
+    reponse: 0.18
+    tolerance: 0.001
+    explication: "$\\ln(\\E(X)) = m + \\frac{s^2}{2} = 0{,}10 + \\frac{0{,}16}{2} = 0{,}18$."
+  - id: s-cs-lognorm-med
+    etape: loi-log-normale
+    type: vraifaux
+    enonce: "Pour une variable log-normale $X = e^Y$ avec $Y \\sim \\mathcal{N}(m, s^2)$ et $s > 0$, la médiane de $X$ est strictement supérieure à son espérance $\\E(X)$."
+    reponse: false
+    explication: "Faux : $\\operatorname{Med}(X) = e^m < e^{m + s^2/2} = \\E(X)$."
+  - id: s-cs-mart-carre
+    etape: martingales-temps-discret
+    type: qcm
+    enonce: "Soit $M_n = \\sum_{k=1}^n \\varepsilon_k$ une marche aléatoire symétrique ($\\varepsilon_k = \\pm 1$ équiprobables). Quel processus est une martingale ?"
+    choix:
+      - "$M_n^2 - n$"
+      - "$M_n^2$"
+      - "$M_n^2 + n$"
+      - "$M_n - n$"
+    reponses: [0]
+    explication: "$\\E(M_{n+1}^2 - (n+1) \\mid \\mathcal{F}_n) = M_n^2 + 1 - n - 1 = M_n^2 - n$."
+  - id: s-cs-mart-rec
+    etape: martingales-temps-discret
+    type: vraifaux
+    enonce: "Tout processus $(X_n)$ tel que $\\E(X_n) = 0$ pour tout $n$ est une martingale."
+    reponse: false
+    explication: "Faux : la propriété de martingale exige $\\E(X_{n+1} \\mid \\mathcal{F}_n) = X_n$ (par exemple $X_n = \\varepsilon_n$ i.i.d. centrées vérifie $\\E(X_{n+1} \\mid \\mathcal{F}_n) = 0 \\neq X_n$)."
+  - id: s-cs-bm-var
+    etape: mouvement-brownien
+    type: numerique
+    enonce: "Pour un mouvement brownien standard $(W_t)$, quelle est la variance de $W_5 - W_2$ ?"
+    reponse: 3
+    tolerance: 0.01
+    explication: "$W_5 - W_2 \\sim \\mathcal{N}(0, 5 - 2) = \\mathcal{N}(0, 3)$, donc variance $= 3$."
+  - id: s-cs-bm-cov
+    etape: mouvement-brownien
+    type: numerique
+    enonce: "Pour un mouvement brownien standard $(W_t)$, que vaut $\\operatorname{Cov}(W_3, W_7)$ ?"
+    reponse: 3
+    tolerance: 0.01
+    explication: "$\\operatorname{Cov}(W_3, W_7) = \\min(3, 7) = 3$."
+  - id: s-cs-bm-vq
+    etape: mouvement-brownien
+    type: numerique
+    enonce: "Vers quelle limite (en $L^2$) converge la somme $\\sum_{k=0}^{n-1} (W_{(k+1)T/n} - W_{kT/n})^2$ pour $T = 4$ lorsque $n \\to +\\infty$ ?"
+    reponse: 4
+    tolerance: 0.01
+    explication: "La variation quadratique du mouvement brownien sur $[0, T]$ vaut $T = 4$."
+  - id: s-cs-ito-regle
+    etape: lemme-ito-gbm
+    type: qcm
+    enonce: "Dans le calcul d'Itô, que vaut $(dW_t)^2$ ?"
+    choix:
+      - "$0$"
+      - "$(dt)^2$"
+      - "$dt$"
+      - "$dW_t$"
+    reponses: [2]
+    explication: "C'est la règle fondamentale du calcul d'Itô issue de la variation quadratique : $(dW_t)^2 = dt$."
+  - id: s-cs-ito-int
+    etape: lemme-ito-gbm
+    type: qcm
+    enonce: "Que vaut l'intégrale d'Itô $\\int_0^T W_t\\,dW_t$ ?"
+    choix:
+      - "$\\frac{1}{2} W_T^2$"
+      - "$\\frac{1}{2}(W_T^2 + T)$"
+      - "$W_T^2 - T$"
+      - "$\\frac{1}{2}(W_T^2 - T)$"
+    reponses: [3]
+    explication: "$d(W_t^2) = 2 W_t\\,dW_t + dt \\implies \\int_0^T W_t\\,dW_t = \\frac{1}{2}(W_T^2 - T)$."
+  - id: s-cs-gbm-drift
+    etape: lemme-ito-gbm
+    type: numerique
+    enonce: "Pour $dS_t = 0{,}06 S_t\\,dt + 0{,}20 S_t\\,dW_t$, quel est le drift de $\\ln S_t$ (soit $\\mu - \\frac{1}{2}\\sigma^2$) ?"
+    reponse: 0.04
+    tolerance: 0.001
+    explication: "$\\mu - \\frac{\\sigma^2}{2} = 0{,}06 - \\frac{0{,}04}{2} = 0{,}04$."
+  - id: s-cs-etf-levier
+    etape: lemme-ito-gbm
+    type: numerique
+    enonce: "Si un actif a un drift $\\mu = 0$ et une volatilité $\\sigma = 0{,}20$, quel est le *volatility drag* $-\\frac{1}{2}(L\\sigma)^2$ annuel d'un ETF à levier $L = 3$ ?"
+    reponse: -0.18
+    tolerance: 0.001
+    explication: "$-\\frac{1}{2}(3 \\times 0{,}20)^2 = -\\frac{1}{2}(0{,}36) = -0{,}18$ ($-18\\,\\%$/an !)."
+  - id: s-cs-exp-mart
+    etape: mouvement-brownien
+    type: numerique
+    enonce: "Pour quelle valeur de $c$ le processus $\\exp(2 W_t - c t)$ est-il une martingale ?"
+    reponse: 2
+    tolerance: 0.01
+    explication: "L'exponentielle martingale est $\\exp(\\theta W_t - \\frac{\\theta^2}{2} t)$ ; pour $\\theta = 2$, $c = \\frac{2^2}{2} = 2$."

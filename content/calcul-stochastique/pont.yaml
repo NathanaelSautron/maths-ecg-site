@@ -1,0 +1,15 @@
+pont:
+  titre: "Calcul stochastique en finance : équation de Black-Scholes, probabilité risque-neutre et ETF à effet de levier"
+  sections:
+    - titre: De la formule d'Itô à l'EDP de Black-Scholes
+      horsProgramme: true
+      contenu: |
+        Si $V(t, S_t)$ est le prix d'une option sur un sous-jacent suivant $dS_t = \mu S_t\,dt + \sigma S_t\,dW_t$, le lemme d'Itô donne $dV = (\partial_t V + \mu S \partial_S V + \frac{1}{2}\sigma^2 S^2 \partial_{SS} V)\,dt + \sigma S \partial_S V\,dW_t$. En constituant le portefeuille autofinancé $\Pi_t = V_t - \frac{\partial V}{\partial S} S_t$, le terme aléatoire $dW_t$ disparaît exactement ! Par absence d'arbitrage, $d\Pi_t = r \Pi_t\,dt$, ce qui donne l'équation aux dérivées partielles de Black-Scholes (Module 8).
+    - titre: Le « volatility drag » des ETF à effet de levier (2x / 3x journalier)
+      horsProgramme: true
+      contenu: |
+        Un ETF à levier $L$ (ex. $L = 2$ ou $L = 3$) réplique $dP_t / P_t = L\,dS_t / S_t = L\mu\,dt + L\sigma\,dW_t$. Par le lemme d'Itô, son rendement logarithmique annuel vaut $L\mu - \frac{1}{2} L^2 \sigma^2$ : le terme de frein quadratique est multiplié par **$L^2$** ($4\times$ ou $9\times$) ! Sur un marché volatil et sans tendance ($\mu = 0, \sigma = 30\,\%$), un ETF $3\times$ perd en médiane $1 - e^{-9 \times 0{,}09 / 2} \approx 33\,\%$ en un an !
+    - titre: Probabilité risque-neutre et théorème de Girsanov
+      horsProgramme: true
+      contenu: |
+        Pour pricer un dérivé, on remplace le drift réel $\mu$ par le taux sans risque $r$ (changement de probabilité de Girsanov) de sorte que le prix actualisé $e^{-rt} S_t$ devienne une **martingale** sous $\mathbb{Q}$. Le prix de tout payoff $h(S_T)$ est alors simplement l'espérance actualisée $e^{-rT}\E^{\mathbb{Q}}(h(S_T))$.

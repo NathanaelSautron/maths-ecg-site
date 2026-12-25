@@ -1,0 +1,80 @@
+code:
+  - id: py-cs-gbm-sim
+    langage: python
+    titre: Simuler un mouvement brownien géométrique et vérifier E[S_T] vs Médiane(S_T)
+    consigne: |
+      Complète `simuler_gbm_final(S0, mu, sigma, T, n_sim, seed=42)` qui simule $S_T = S_0 \exp\!\left((\mu - \frac{1}{2}\sigma^2)T + \sigma\sqrt{T}\,Z\right)$ avec `Z ~ N(0, 1)` et renvoie `(moyenne, mediane)`.
+    code: |
+      import numpy as np
+
+      def simuler_gbm_final(S0, mu, sigma, T, n_sim, seed=42):
+          # TODO : tirer Z = rng.standard_normal(n_sim), calculer S_T, retourner (mean, median)
+          pass
+    solution: |
+      import numpy as np
+
+      def simuler_gbm_final(S0, mu, sigma, T, n_sim, seed=42):
+          rng = np.random.default_rng(seed)
+          Z = rng.standard_normal(n_sim)
+          ST = S0 * np.exp((mu - 0.5 * sigma ** 2) * T + sigma * np.sqrt(T) * Z)
+          return float(np.mean(ST)), float(np.median(ST))
+    test: |
+      moy, med = simuler_gbm_final(100.0, 0.08, 0.50, 1.0, 50000, seed=7)
+      th_moy = 100.0 * np.exp(0.08)
+      th_med = 100.0 * np.exp(0.08 - 0.5 * 0.25)
+      assert abs(moy - th_moy) / th_moy < 0.02
+      assert abs(med - th_med) / th_med < 0.02
+      assert med < 100.0 < moy
+      print(f"OK : sigma=50% -> E[S1]={moy:.2f} (th {th_moy:.2f}), Med={med:.2f} (th {th_med:.2f})")
+
+  - id: py-cs-variation-quad
+    langage: python
+    titre: Vérifier numériquement la variation quadratique ∑(ΔW_k)² → T
+    consigne: |
+      Écris `variation_quadratique(T, n_pas, seed=0)` qui simule une trajectoire brownienne sur $[0, T]$ avec `n_pas` incréments $\Delta W_k \sim \mathcal{N}(0, T/n_{\text{pas}})$ et renvoie la somme $\sum_{k=1}^{n_{\text{pas}}} (\Delta W_k)^2$.
+    code: |
+      import numpy as np
+
+      def variation_quadratique(T, n_pas, seed=0):
+          # TODO
+          pass
+    solution: |
+      import numpy as np
+
+      def variation_quadratique(T, n_pas, seed=0):
+          rng = np.random.default_rng(seed)
+          dt = T / n_pas
+          dW = np.sqrt(dt) * rng.standard_normal(n_pas)
+          return float(np.sum(dW ** 2))
+    test: |
+      vq = variation_quadratique(2.0, 50000, seed=42)
+      assert abs(vq - 2.0) < 0.05
+      print(f"OK : variation quadratique sur [0, 2] avec 50 000 pas = {vq:.4f} (théorique 2.0)")
+
+  - id: py-cs-integrale-ito
+    langage: python
+    titre: Vérifier numériquement l'intégrale d'Itô ∫ W_t dW_t = ½(W_T² − T)
+    consigne: |
+      Complète `integrale_ito_W(T, n_pas, seed=1)` qui calcule la somme d'Itô (évaluée au **début** de chaque intervalle !) $\sum_{k=0}^{n-1} W_{t_k} (W_{t_{k+1}} - W_{t_k})$ et renvoie `(somme_ito, formule_exacte)` où `formule_exacte = 0.5 * (W_T**2 - T)`.
+    code: |
+      import numpy as np
+
+      def integrale_ito_W(T, n_pas, seed=1):
+          # TODO : simuler dW, construire W = np.concatenate([[0.0], np.cumsum(dW)]),
+          # somme_ito = np.sum(W[:-1] * dW), formule = 0.5 * (W[-1]**2 - T)
+          pass
+    solution: |
+      import numpy as np
+
+      def integrale_ito_W(T, n_pas, seed=1):
+          rng = np.random.default_rng(seed)
+          dt = T / n_pas
+          dW = np.sqrt(dt) * rng.standard_normal(n_pas)
+          W = np.concatenate([[0.0], np.cumsum(dW)])
+          somme_ito = float(np.sum(W[:-1] * dW))
+          formule = float(0.5 * (W[-1] ** 2 - T))
+          return somme_ito, formule
+    test: |
+      s_ito, f_ex = integrale_ito_W(1.0, 50000, seed=11)
+      assert abs(s_ito - f_ex) < 0.02
+      print(f"OK : somme d'Itô={s_ito:.4f}, 1/2(W_T^2 - T)={f_ex:.4f}, écart={abs(s_ito-f_ex):.4f}")

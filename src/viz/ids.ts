@@ -30,5 +30,6 @@ export const VIZ_IDS = [
   'kkt-contraintes',
   'taylor-approx',
   'test-hypothese',
+  'brownien-ito',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

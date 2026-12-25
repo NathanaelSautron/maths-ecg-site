@@ -1,0 +1,24 @@
+resume: "La loi log-normale modélise les prix positifs (E > Médiane), les martingales formalisent les marchés équitables, le mouvement brownien vérifie (dW_t)² = dt, et le lemme d'Itô (Taylor ordre 2) résout le mouvement brownien géométrique."
+sections:
+  - titre: Loi log-normale
+    statut: demontre
+    contenu: |
+      Pour $X = e^Y$ avec $Y \sim \mathcal{N}(m, s^2)$ ($s > 0$) :
+      - $\E(X) = e^{m + s^2/2}$, $\quad \V(X) = (e^{s^2} - 1)e^{2m + s^2}$, $\quad \operatorname{Med}(X) = e^m < \E(X)$.
+      - Quantiles : $x_q = \exp(m + s\,\Phi^{-1}(q))$.
+  - titre: Martingales et mouvement brownien
+    statut: demontre
+    contenu: |
+      - **Martingale** : adapté, intégrable, $\E(M_{n+1} \mid \mathcal{F}_n) = M_n \implies \E(M_n) = \E(M_0)$ constante.
+      - **Mouvement brownien** $(W_t)$ : $W_0 = 0$, accroissements indépendants $W_t - W_s \sim \mathcal{N}(0, t - s)$, $\operatorname{Cov}(W_s, W_t) = \min(s, t)$.
+      - **Variation quadratique** : $\sum (W_{t_{k+1}} - W_{t_k})^2 \xrightarrow{L^2} T$, d'où $(dW_t)^2 = dt$, $dt\,dW_t = 0$, $(dt)^2 = 0$.
+  - titre: Lemme d'Itô et mouvement brownien géométrique
+    statut: admis
+    contenu: |
+      - **Lemme d'Itô** *(admis)* : pour $dX_t = a_t\,dt + b_t\,dW_t$ et $f \in \mathcal{C}^{1, 2}$ :
+        $$df(t, X_t) = \left(\frac{\partial f}{\partial t} + a_t\frac{\partial f}{\partial x} + \frac{1}{2} b_t^2 \frac{\partial^2 f}{\partial x^2}\right)dt + b_t\frac{\partial f}{\partial x}\,dW_t.$$
+      - **GBM** *(démontré via Itô, $S_0 > 0$)* : $dS_t = \mu S_t\,dt + \sigma S_t\,dW_t \iff S_t = S_0 \exp\!\left((\mu - \frac{\sigma^2}{2})t + \sigma W_t\right)$.
+  - titre: Pont vers Black-Scholes (Module 8)
+    statut: simplifie
+    contenu: |
+      Appliquer le lemme d'Itô au prix d'une option $C(t, S_t)$ et annuler le terme en $dW_t$ par couverture Delta ($\Delta = \frac{\partial C}{\partial S}$) donne directement l'EDP de Black-Scholes !

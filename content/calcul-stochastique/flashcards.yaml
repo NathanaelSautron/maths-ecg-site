@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-cs-lognorm-mom
+    type: formule
+    recto: "Espérance, variance et médiane d'une loi log-normale $X = e^Y$ avec $Y \\sim \\mathcal{N}(m, s^2)$ ?"
+    verso: "$\\E(X) = e^{m + s^2/2}$, $\\V(X) = (e^{s^2} - 1)e^{2m + s^2}$, $\\operatorname{Med}(X) = e^m$ ($< \\E(X)$ dès que $s > 0$)."
+  - id: fc-cs-mgf-norm
+    type: formule
+    recto: "Que vaut $\\E(e^{k Y})$ pour $Y \\sim \\mathcal{N}(m, s^2)$ et $k \\in \\R$ ?"
+    verso: "$\\E(e^{k Y}) = \\exp\\!\\left(k m + \\frac{k^2 s^2}{2}\\right)$."
+  - id: fc-cs-mart-def
+    type: definition
+    recto: "Quelles sont les 3 conditions pour que $(M_n)_{n \\geqslant 0}$ soit une $\\mathcal{F}_n$-martingale ?"
+    verso: "1) Adapté ($M_n$ connu à la date $n$) ; 2) Intégrable ($\\E(|M_n|) < \\infty$) ; 3) $\\E(M_{n+1} \\mid \\mathcal{F}_n) = M_n$."
+  - id: fc-cs-mart-esp
+    type: formule
+    recto: "Que peut-on dire de la suite $(\\E(M_n))$ si $(M_n)$ est une martingale ?"
+    verso: "Elle est constante : $\\forall n \\geqslant 0,\\ \\E(M_n) = \\E(M_0)$ (mais la réciproque est fausse !)."
+  - id: fc-cs-bm-def
+    type: definition
+    recto: "Quelles sont les propriétés qui définissent le mouvement brownien standard $(W_t)_{t \\geqslant 0}$ ?"
+    verso: "$W_0 = 0$, accroissements indépendants, $W_t - W_s \\sim \\mathcal{N}(0, t - s)$ ($0 \\leqslant s < t$), et trajectoires continues p.s."
+  - id: fc-cs-bm-cov
+    type: formule
+    recto: "Que vaut $\\operatorname{Cov}(W_s, W_t)$ pour un mouvement brownien standard ?"
+    verso: "$\\operatorname{Cov}(W_s, W_t) = \\min(s, t)$ (et pour $s, t > 0$, $\\rho(W_s, W_t) = \\sqrt{\\min(s, t)/\\max(s, t)}$)."
+  - id: fc-cs-var-quad
+    type: formule
+    recto: "Quelle est la table de multiplication du calcul d'Itô (issue de la variation quadratique) ?"
+    verso: "$(dW_t)^2 = dt$, $dt\\,dW_t = 0$, $(dt)^2 = 0$."
+  - id: fc-cs-ito-formule
+    type: formule
+    recto: "Formule du lemme d'Itô 1D pour $f(t, X_t)$ avec $dX_t = a_t\\,dt + b_t\\,dW_t$ ?"
+    verso: "$df(t, X_t) = \\left(\\frac{\\partial f}{\\partial t} + a_t\\frac{\\partial f}{\\partial x} + \\frac{1}{2}b_t^2\\frac{\\partial^2 f}{\\partial x^2}\\right)dt + b_t\\frac{\\partial f}{\\partial x}\\,dW_t$."
+  - id: fc-cs-gbm-sol
+    type: formule
+    recto: "Solution exacte du mouvement brownien géométrique $dS_t = \\mu S_t\\,dt + \\sigma S_t\\,dW_t$ ?"
+    verso: "$S_t = S_0 \\exp\\!\\left(\\left(\\mu - \\frac{\\sigma^2}{2}\\right)t + \\sigma W_t\\right)$ (terme d'Itô $-\\frac{\\sigma^2}{2}$ = *volatility drag*)."
+  - id: fc-cs-int-w
+    type: formule
+    recto: "Que vaut l'intégrale stochastique d'Itô $\\int_0^T W_t\\,dW_t$ ?"
+    verso: "$\\int_0^T W_t\\,dW_t = \\frac{1}{2}(W_T^2 - T)$ (le terme $-T/2$ provient de $(dW_t)^2 = dt$ et assure que c'est une martingale centrée)."
