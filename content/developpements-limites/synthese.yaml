@@ -1,0 +1,23 @@
+resume: "Les équivalents simplifient les produits et quotients (jamais les sommes !), les développements limités donnent les approximations locales et positions de courbes, et Taylor-Lagrange fournit des bornes globales d'erreur."
+sections:
+  - titre: Comparaison (o, O, ~) et croissances comparées
+    statut: demontre
+    contenu: |
+      - $f \sim_a g \iff f - g = o_a(g)$. Autorisé : produit, quotient, puissance fixe, signe. **Interdit** : somme d'équivalents et composition par $\exp/\ln$.
+      - En $+\infty$ ($\alpha, \beta > 0, a > 1$) : $(\ln n)^\beta \ll n^\alpha \ll a^n \ll n! \ll n^n$.
+  - titre: Les trois formules de Taylor
+    statut: demontre
+    contenu: |
+      - **Reste intégral** ($f \in \mathcal{C}^{n+1}$) : $f(x) = T_n(x) + \int_{x_0}^x \frac{(x-t)^n}{n!} f^{(n+1)}(t)\,dt$.
+      - **Inégalité de Taylor-Lagrange** ($|f^{(n+1)}| \leqslant M$) : $|f(x) - T_n(x)| \leqslant M\frac{|x - x_0|^{n+1}}{(n+1)!}$.
+      - **Taylor-Young** ($f \in \mathcal{C}^n$, locale) : $f(x) = T_n(x) + o((x - x_0)^n)$.
+  - titre: DL usuels en 0 et opérations
+    statut: demontre
+    contenu: |
+      - $e^x = \sum_{k=0}^n \frac{x^k}{k!} + o(x^n)$ ; $\frac{1}{1-x} = \sum_{k=0}^n x^k + o(x^n)$ ; $\ln(1+x) = \sum_{k=1}^n \frac{(-1)^{k-1}}{k}x^k + o(x^n)$ ; $(1+x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2}x^2 + o(x^2)$.
+      - Composition $f(g(x))$ licite uniquement si $g(x) \to 0$ ; intégration terme à terme augmente l'ordre de $1$.
+  - titre: Applications (tangente, asymptotes, finance)
+    statut: simplifie
+    contenu: |
+      - Premier terme non nul $a_p(x - x_0)^p$ ($p \geqslant 2$) donne la position par rapport à la tangente ; $u = 1/x$ donne l'asymptote en $\pm\infty$.
+      - **Finance** : DL d'ordre 2 = approximation **duration-convexité** d'une obligation et **Delta-Gamma** d'une option (préambule au lemme d'Itô, chapitre 7.5).

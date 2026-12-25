@@ -1,0 +1,126 @@
+entree:
+  - id: e-dl-lim-exp
+    type: numerique
+    enonce: "Que vaut $\\lim_{x \\to 0} \\frac{e^x - 1}{x}$ ?"
+    reponse: 1
+    tolerance: 0.01
+    explication: "C'est le taux d'accroissement de $e^x$ en $0$, qui vaut $e^0 = 1$."
+  - id: e-dl-lim-ln
+    type: numerique
+    enonce: "Que vaut $\\lim_{x \\to 0} \\frac{\\ln(1 + 3x)}{x}$ ?"
+    reponse: 3
+    tolerance: 0.01
+    explication: "$\\ln(1 + 3x) \\sim_0 3x$, donc le quotient tend vers $3$."
+  - id: e-dl-deriv-2
+    type: numerique
+    enonce: "Pour $f(x) = \\ln(1 + x)$, que vaut $f''(0)$ ?"
+    reponse: -1
+    tolerance: 0.01
+    explication: "$f'(x) = (1 + x)^{-1}$, donc $f''(x) = -(1 + x)^{-2}$ et $f''(0) = -1$."
+  - id: e-dl-croiss
+    type: qcm
+    enonce: "Quelle suite domine toutes les autres lorsque $n \\to +\\infty$ ?"
+    choix:
+      - "$(\\ln n)^{10}$"
+      - "$n^{100}$"
+      - "$3^n$"
+      - "$n!$"
+    reponses: [3]
+    explication: "En $+\\infty$, $(\\ln n)^{10} \\ll n^{100} \\ll 3^n \\ll n!$."
+  - id: e-dl-tangente
+    type: numerique
+    enonce: "La tangente à $f(x) = e^{2x}$ en $x_0 = 0$ a pour équation $y = 1 + a x$. Que vaut $a$ ?"
+    reponse: 2
+    tolerance: 0.01
+    explication: "$f'(x) = 2 e^{2x} \\implies a = f'(0) = 2$."
+
+sortie:
+  - id: s-dl-equiv-cos
+    etape: comparaison-equivalents
+    type: numerique
+    enonce: "Que vaut $\\lim_{x \\to 0} \\frac{1 - \\cos(2x)}{x^2}$ ?"
+    reponse: 2
+    tolerance: 0.01
+    explication: "$1 - \\cos(2x) \\sim_0 \\frac{(2x)^2}{2} = 2x^2$, donc la limite vaut $2$."
+  - id: s-dl-equiv-exp-piege
+    etape: comparaison-equivalents
+    type: vraifaux
+    enonce: "Comme $n + 1 \\sim_{+\\infty} n$, on a $e^{n+1} \\sim_{+\\infty} e^n$."
+    reponse: false
+    explication: "Faux : $\\frac{e^{n+1}}{e^n} = e \\neq 1$ ! On ne compose pas un équivalent à gauche par $\\exp$."
+  - id: s-dl-lim-diff
+    etape: comparaison-equivalents
+    type: numerique
+    enonce: "Que vaut $\\lim_{x \\to 0} \\frac{e^x - 1 - x}{x^2}$ ?"
+    reponse: 0.5
+    tolerance: 0.001
+    explication: "$e^x - 1 - x = \\frac{x^2}{2} + o(x^2)$, donc le quotient tend vers $0{,}5$."
+  - id: s-dl-tl-role
+    etape: formules-taylor
+    type: qcm
+    enonce: "Quelle formule de Taylor permet d'obtenir une **majoration numérique garantie** de $|f(0{,}5) - T_2(0{,}5)|$ ?"
+    choix:
+      - "La formule de Taylor-Young uniquement."
+      - "L'inégalité de Taylor-Lagrange (ou Taylor avec reste intégral)."
+      - "Un équivalent simple en $0$."
+      - "Aucune formule de Taylor."
+    reponses: [1]
+    explication: "Taylor-Young est purement locale ($o(x^2)$) ; seule Taylor-Lagrange (ou le reste intégral) donne une borne globale."
+  - id: s-dl-tl-borne
+    etape: formules-taylor
+    type: numerique
+    enonce: "Pour $f(x) = \\sin x$ sur $[0, 1]$ ($|f^{(3)}(t)| = |\\cos t| \\leqslant 1$), quel majorant donne Taylor-Lagrange à l'ordre $2$ pour $|\\sin(0{,}6) - 0{,}6|$ ? (Arrondir à $10^{-3}$ près.)"
+    reponse: 0.036
+    tolerance: 0.001
+    explication: "$|\\sin(0{,}6) - 0{,}6| \\leqslant 1 \\times \\frac{(0{,}6)^3}{3!} = \\frac{0{,}216}{6} = 0{,}036$."
+  - id: s-dl-sqrt
+    etape: dl-usuels-operations
+    type: numerique
+    enonce: "Dans le $\\mathrm{DL}_2(0)$ de $\\sqrt{1 + x} = 1 + a_1 x + a_2 x^2 + o(x^2)$, que vaut $a_2$ ?"
+    reponse: -0.125
+    tolerance: 0.001
+    explication: "$\\alpha = 1/2 \\implies a_2 = \\frac{\\frac{1}{2}(\\frac{1}{2} - 1)}{2} = -\\frac{1}{8} = -0{,}125$."
+  - id: s-dl-prod
+    etape: dl-usuels-operations
+    type: numerique
+    enonce: "Dans le $\\mathrm{DL}_2(0)$ de $e^x \\ln(1 + x) = a_1 x + a_2 x^2 + o(x^2)$, que vaut $a_2$ ?"
+    reponse: 0.5
+    tolerance: 0.001
+    explication: "$(1 + x + o(x))(x - \\frac{x^2}{2} + o(x^2)) = x + \\frac{1}{2}x^2 + o(x^2)$, donc $a_2 = 0{,}5$."
+  - id: s-dl-compo-piege
+    etape: dl-usuels-operations
+    type: vraifaux
+    enonce: "Pour calculer le $\\mathrm{DL}_2(0)$ de $e^{\\cos x}$, on peut remplacer directement $u = \\cos x$ dans $e^u = 1 + u + \\frac{u^2}{2} + o(u^2)$."
+    reponse: false
+    explication: "Faux : $\\cos 0 = 1 \\neq 0$ ! Il faut écrire $e^{\\cos x} = e \\cdot e^{\\cos x - 1}$ pour avoir $u = \\cos x - 1 \\to 0$."
+  - id: s-dl-integ
+    etape: dl-usuels-operations
+    type: numerique
+    enonce: "Sachant que $\\frac{1}{1 + t} = 1 - t + t^2 + o(t^2)$, quel est le coefficient de $x^3$ dans le $\\mathrm{DL}_3(0)$ de $\\ln(1 + x) = \\int_0^x \\frac{dt}{1 + t}$ ? (Arrondir à $10^{-3}$ près.)"
+    reponse: 0.333
+    tolerance: 0.002
+    explication: "Par intégration terme à terme, $\\int_0^x t^2\\,dt = \\frac{x^3}{3}$, donc le coefficient vaut $1/3 \\approx 0{,}333$."
+  - id: s-dl-tang-pos
+    etape: applications-dl
+    type: qcm
+    enonce: "Si $f(x) = 3 + 2x - 4x^2 + o(x^2)$ au voisinage de $0$, comment est située $\\mathcal{C}_f$ par rapport à sa tangente $y = 3 + 2x$ près de $0$ ?"
+    choix:
+      - "Au-dessus de sa tangente."
+      - "En dessous de sa tangente."
+      - "Elle traverse sa tangente (point d'inflexion)."
+      - "Elle est confondue avec sa tangente."
+    reponses: [1]
+    explication: "$f(x) - (3 + 2x) \\sim_0 -4x^2 < 0$ pour $x \\neq 0$, donc $\\mathcal{C}_f$ est en dessous de sa tangente."
+  - id: s-dl-asymptote-b
+    etape: applications-dl
+    type: numerique
+    enonce: "La fonction $f(x) = x\\sqrt{\\frac{x + 1}{x - 1}}$ admet en $+\\infty$ une asymptote oblique $y = x + b$. Que vaut $b$ ?"
+    reponse: 1
+    tolerance: 0.01
+    explication: "$f(x) = x + 1 + \\frac{1}{2x} + o(1/x)$, donc $b = 1$."
+  - id: s-dl-fin-conv
+    etape: applications-dl
+    type: vraifaux
+    enonce: "Pour une obligation zéro-coupon $P(y) = 100 e^{-T y}$ ($P''(y) > 0$), l'approximation linéaire par la duration seule (ordre 1) sous-estime toujours le vrai prix après un choc de taux $\\Delta y \\neq 0$."
+    reponse: true
+    explication: "Vrai : $P$ est strictement convexe ($P'' > 0$), donc la courbe est toujours strictement au-dessus de sa tangente !"

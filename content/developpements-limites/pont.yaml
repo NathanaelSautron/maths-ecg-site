@@ -1,0 +1,17 @@
+pont:
+  titre: "Développements limités en finance : duration-convexité, Delta-Gamma et naissance du lemme d'Itô"
+  sections:
+    - titre: Approximation Delta-Gamma d'un portefeuille d'options
+      horsProgramme: true
+      contenu: |
+        Pour une option de prix $C(S, t)$, un développement de Taylor à l'ordre $2$ en $S$ et à l'ordre $1$ en $t$ donne l'approximation du P&L journalier :
+        $$\Delta C \approx \underbrace{\frac{\partial C}{\partial S}}_{\Delta}\,\Delta S + \frac{1}{2}\underbrace{\frac{\partial^2 C}{\partial S^2}}_{\Gamma}\,(\Delta S)^2 + \underbrace{\frac{\partial C}{\partial t}}_{\Theta}\,\Delta t.$$
+        Les desks de gestion des risques utilisent cette formule (*Delta-Gamma VaR*) pour recalculer en quelques millisecondes le risque de milliers d'options sans relancer le pricer complet.
+    - titre: Pourquoi Taylor à l'ordre 2 est indispensable en calcul stochastique (Itô)
+      horsProgramme: true
+      contenu: |
+        En calcul différentiel classique, $(\Delta x)^2 = o(\Delta x)$ disparaît quand $\Delta x \to 0$. Mais pour un mouvement brownien $W_t$ (chapitre 7.5), l'accroissement $\Delta W_t$ est d'ordre $\sqrt{\Delta t}$, donc $(\Delta W_t)^2$ est d'ordre **$\Delta t$** et ne disparaît pas ! C'est pour cela que le **lemme d'Itô** n'est autre qu'une formule de Taylor à l'ordre $2$ où l'on conserve le terme $\frac{1}{2} f''(W_t)\,dt$.
+    - titre: Formules approchées de volatilité implicite (Brenner-Subrahmanyam)
+      horsProgramme: true
+      contenu: |
+        Pour une option européenne à la monnaie (*ATM*, $K = S e^{rT}$), un développement limité à l'ordre $1$ de la fonction de répartition normale $\Phi(x) = \frac{1}{2} + \frac{x}{\sqrt{2\pi}} + o(x^2)$ dans la formule de Black-Scholes donne l'approximation célèbre des traders : $C_{\text{ATM}} \approx 0{,}4\,S\sigma\sqrt{T}$ (car $1/\sqrt{2\pi} \approx 0{,}3989$).

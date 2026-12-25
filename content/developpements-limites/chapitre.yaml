@@ -1,0 +1,42 @@
+id: developpements-limites
+titre: Comparaison, développements limités et formules de Taylor
+prerequis: [fonctions, suites]
+programme:
+  annee: 1
+  semestres: [2]
+  rubriques:
+    - "Négligeabilité (o), domination (O) et équivalence (~) au voisinage d'un point ou de l'infini"
+    - "Formules de Taylor-Young, Taylor-Lagrange et Taylor avec reste intégral"
+    - "Développements limités usuels en 0 et opérations (somme, produit, composition, intégration)"
+    - "Applications : limites, position par rapport à la tangente et asymptotes"
+manuel:
+  - source: manuel-1
+    chapitre: Chapitres 14 & 22 — Équivalence, négligeabilité et étude locale des fonctions
+    pages: 1-20
+    note: Comparaison asymptotique, formules de Taylor, DL usuels et applications
+objectif:
+  savoirFaire:
+    - "Manipuler les relations de comparaison ($o$, $O$, $\\sim$) sur les suites et fonctions sans tomber dans le piège de la somme d'équivalents."
+    - "Appliquer les formules de Taylor-Young (locale), Taylor-Lagrange (majoration globale d'erreur) et Taylor avec reste intégral."
+    - "Calculer un développement limité en $0$ (ou en $x_0$ / $+\\infty$) par somme, produit, composition et intégration des DL usuels."
+    - "Utiliser un DL pour lever une forme indéterminée, déterminer la position d'une courbe par rapport à sa tangente ou son asymptote, et approximer le prix d'une obligation (duration-convexité)."
+finance:
+  titre: Approximation duration-convexité (Taylor à l'ordre 2) du prix d'une obligation zéro-coupon
+  probleme: |
+    Une obligation zéro-coupon de nominal $100$ € et de maturité $T = 10$ ans a pour prix en fonction du taux actuariel continu $y$ :
+    $$P(y) = 100\,e^{-10 y}.$$
+    Au taux initial $y_0 = 4\,\%$, on a $P(0{,}04) = 100 e^{-0{,}4} \approx 67{,}0320$ €. Les taux montent brusquement de $\Delta y = +1\,\%$ ($+0{,}01$, soit $y = 5\,\%$).
+    1. Calculer l'approximation linéaire (ordre $1$, **duration** seule) $P_1 = P(y_0) + P'(y_0)\Delta y$.
+    2. Calculer l'approximation quadratique (ordre $2$, **duration + convexité**) $P_2 = P(y_0) + P'(y_0)\Delta y + \frac{1}{2} P''(y_0)(\Delta y)^2$.
+    3. Comparer avec le prix exact $P(0{,}05) = 100 e^{-0{,}5} \approx 60{,}6531$ €.
+  resolution: |
+    1. **Ordre 1 (duration)** : $P'(y) = -10 P(y)$, donc $\frac{P'(y_0)}{P(y_0)} = -10$ (la duration vaut $10$ ans).
+       $$P_1 = P(0{,}04)\,(1 - 10 \times 0{,}01) = 0{,}90 \times 67{,}0320 \approx \mathbf{60{,}3288}\text{ EUR}.$$
+       Erreur par rapport au prix exact : $|60{,}3288 - 60{,}6531| \approx \mathbf{0{,}3243}$ € (l'ordre $1$ sous-estime toujours le prix d'une obligation convexe).
+    2. **Ordre 2 (duration + convexité)** : $P''(y) = 100 P(y)$ (convexité $= 100$), donc :
+       $$P_2 = P(0{,}04)\left(1 - 10 \times 0{,}01 + \frac{100}{2}(0{,}01)^2\right) = 0{,}905 \times 67{,}0320 \approx \mathbf{60{,}6640}\text{ EUR}.$$
+    3. **Gain de précision** : l'erreur tombe à $|60{,}6640 - 60{,}6531| \approx \mathbf{0{,}0109}$ € — elle est divisée par **$30$** en ajoutant le terme d'ordre $2$ !
+visualisations:
+  - id: taylor-approx
+    titre: Convergence du polynôme de Taylor Tₙ(x) vers f(x) en 0
+    description: "Choisis une fonction ($e^x$, $\\ln(1+x)$, $\\sin x$) et fais croître l'ordre $n$ de $1$ à $5$ : observe comment $T_n(x)$ épouse la courbe autour de $0$ et à quelle vitesse décroît l'erreur en $x_0 = 0{,}8$."

@@ -28,5 +28,6 @@ export const VIZ_IDS = [
   'vecteur-gaussien',
   'acp-axes',
   'kkt-contraintes',
+  'taylor-approx',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

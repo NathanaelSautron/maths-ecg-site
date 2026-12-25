@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-dl-equiv-def
+    type: definition
+    recto: "Définition de $f \\sim_a g$ et opérations **interdites** sur les équivalents ?"
+    verso: "$f - g = o_a(g)$ (si $g \\neq 0$, $f/g \\to 1$). Autorisé : produit, quotient, puissance fixe, signe. **Interdit** : additionner des équivalents, composer par $\\exp$ ou $\\ln$ sans précaution."
+  - id: fc-dl-croissances
+    type: formule
+    recto: "Échelle des croissances comparées en $+\\infty$ ($\\alpha, \\beta > 0$, $a > 1$) ?"
+    verso: "$(\\ln n)^\\beta \\ll n^\\alpha \\ll a^n \\ll n! \\ll n^n$."
+  - id: fc-dl-taylor-young
+    type: formule
+    recto: "Énoncé et nature de la formule de Taylor-Young en $x_0$ ?"
+    verso: "Formule **locale** (pour $f \\in \\mathcal{C}^n$) : $f(x) = \\sum_{k=0}^n \\frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + o((x - x_0)^n)$."
+  - id: fc-dl-taylor-lagrange
+    type: formule
+    recto: "Énoncé et usage de l'inégalité de Taylor-Lagrange ?"
+    verso: "Si $f \\in \\mathcal{C}^{n+1}(I)$ et $|f^{(n+1)}| \\leqslant M$ sur $I$, alors $|f(x) - T_n(x)| \\leqslant M\\frac{|x - x_0|^{n+1}}{(n+1)!}$. Sert à **majorer quantitativement** une erreur."
+  - id: fc-dl-exp-ln
+    type: formule
+    recto: "DL à l'ordre $3$ en $0$ de $e^x$ et $\\ln(1 + x)$ ?"
+    verso: "$e^x = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + o(x^3)$ ; $\\ln(1 + x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3)$."
+  - id: fc-dl-puissance
+    type: formule
+    recto: "DL à l'ordre $2$ en $0$ de $(1 + x)^\\alpha$ ($\\alpha \\in \\R$) ?"
+    verso: "$(1 + x)^\\alpha = 1 + \\alpha x + \\frac{\\alpha(\\alpha - 1)}{2} x^2 + o(x^2)$."
+  - id: fc-dl-geom
+    type: formule
+    recto: "DL à l'ordre $n$ en $0$ de $\\frac{1}{1 - x}$ et $\\frac{1}{1 + x}$ ?"
+    verso: "$\\frac{1}{1 - x} = \\sum_{k=0}^n x^k + o(x^n)$ ; $\\frac{1}{1 + x} = \\sum_{k=0}^n (-1)^k x^k + o(x^n)$."
+  - id: fc-dl-compo-hyp
+    type: hypotheses
+    recto: "Condition indispensable pour composer le DL en $0$ de $f$ par $g(x)$ ?"
+    verso: "Il faut impérativement **$\\lim_{x \\to 0} g(x) = 0$** (sinon factoriser ou translater d'abord, ex. $e^{\\cos x} = e \\cdot e^{\\cos x - 1}$)."
+  - id: fc-dl-position
+    type: methode
+    recto: "Comment trouver la position de $\\mathcal{C}_f$ par rapport à sa tangente en $x_0$ grâce à un DL ?"
+    verso: "Si $f(x_0 + h) = a_0 + a_1 h + a_p h^p + o(h^p)$ ($p \\geqslant 2, a_p \\neq 0$), le signe de $a_p h^p$ donne la position (si $p$ pair, même côté ; si $p$ impair, point d'inflexion)."
+  - id: fc-dl-asymptote
+    type: methode
+    recto: "Comment obtenir l'asymptote oblique en $+\\infty$ et la position relative par DL ?"
+    verso: "Poser $u = 1/x \\to 0^+$ et écrire $f(x) = a x + b + \\frac{c}{x^p} + o(1/x^p)$ : $y = ax + b$ est l'asymptote et le signe de $c/x^p$ donne la position."

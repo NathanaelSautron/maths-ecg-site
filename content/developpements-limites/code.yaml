@@ -1,0 +1,84 @@
+code:
+  - id: py-dl-duration-convexite
+    langage: python
+    titre: Approximation duration-convexité d'une obligation zéro-coupon (Taylor ordre 1 vs 2)
+    consigne: |
+      Complète `approx_obligation(nominal, T, y0, dy)` qui retourne `(p_exact, p_ordre1, p_ordre2)` pour $P(y) = \text{nominal} \cdot e^{-T y}$ après un choc `dy`, en utilisant $P'(y_0) = -T P(y_0)$ et $P''(y_0) = T^2 P(y_0)$.
+    code: |
+      import math
+
+      def approx_obligation(nominal, T, y0, dy):
+          # TODO : calculer p0, p_exact, p1 (ordre 1) et p2 (ordre 2)
+          pass
+    solution: |
+      import math
+
+      def approx_obligation(nominal, T, y0, dy):
+          p0 = nominal * math.exp(-T * y0)
+          p_exact = nominal * math.exp(-T * (y0 + dy))
+          p1 = p0 * (1.0 - T * dy)
+          p2 = p0 * (1.0 - T * dy + 0.5 * (T ** 2) * (dy ** 2))
+          return p_exact, p1, p2
+    test: |
+      pe, p1, p2 = approx_obligation(100.0, 10.0, 0.04, 0.01)
+      err1 = abs(p1 - pe)
+      err2 = abs(p2 - pe)
+      assert abs(pe - 100.0 * math.exp(-0.5)) < 1e-12
+      assert abs(p1 - 60.328803) < 1e-4
+      assert abs(p2 - 60.663963) < 1e-4
+      assert err2 < err1 / 25.0
+      print(f"OK : exact={pe:.4f}, err ordre 1={err1:.4f}, err ordre 2={err2:.4f} (gain {err1/err2:.1f}x)")
+
+  - id: py-dl-taylor-exp
+    langage: python
+    titre: Vérifier la borne de Taylor-Lagrange pour e^x sur [0, 0.5]
+    consigne: |
+      Écris `taylor_exp(x, n)` qui évalue $\sum_{k=0}^n \frac{x^k}{k!}$ et `borne_tl_exp(x, n)` qui renvoie la borne de Taylor-Lagrange $e^x \frac{x^{n+1}}{(n+1)!}$ pour $x \geqslant 0$.
+    code: |
+      import math
+
+      def taylor_exp(x, n):
+          # TODO
+          pass
+
+      def borne_tl_exp(x, n):
+          # TODO
+          pass
+    solution: |
+      import math
+
+      def taylor_exp(x, n):
+          return sum((x ** k) / math.factorial(k) for k in range(n + 1))
+
+      def borne_tl_exp(x, n):
+          return math.exp(x) * (x ** (n + 1)) / math.factorial(n + 1)
+    test: |
+      for n in range(1, 6):
+          err = math.exp(0.5) - taylor_exp(0.5, n)
+          bound = borne_tl_exp(0.5, n)
+          assert 0.0 <= err <= bound
+      assert abs(borne_tl_exp(0.5, 2) - math.exp(0.5) * 0.125 / 6.0) < 1e-12
+      print("OK : 0 <= erreur <= borne Taylor-Lagrange vérifié pour n = 1..5")
+
+  - id: py-dl-asymptote
+    langage: python
+    titre: Vérifier numériquement le développement asymptotique de x·√((x+1)/(x−1))
+    consigne: |
+      Écris `ecart_asymptote(x)` qui renvoie $f(x) - (x + 1)$ pour $f(x) = x\sqrt{\frac{x + 1}{x - 1}}$, et vérifie que $x \cdot (f(x) - (x + 1)) \to \frac{1}{2}$ quand $x \to +\infty$.
+    code: |
+      import math
+
+      def ecart_asymptote(x):
+          # TODO
+          pass
+    solution: |
+      import math
+
+      def ecart_asymptote(x):
+          return x * math.sqrt((x + 1.0) / (x - 1.0)) - (x + 1.0)
+    test: |
+      e100 = ecart_asymptote(100.0)
+      e10000 = ecart_asymptote(10000.0)
+      assert e100 > 0 and e10000 > 0
+      assert abs(10000.0 * e10000 - 0.5) < 1e-3
+      print(f"OK : x*(f(x)-(x+1)) en x=10000 vaut {10000.0 * e10000:.6f} (théorique 0.5)")

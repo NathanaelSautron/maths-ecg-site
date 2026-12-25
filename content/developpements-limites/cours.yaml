@@ -1,0 +1,135 @@
+etapes:
+  - id: comparaison-equivalents
+    titre: Négligeabilité (o), domination (O) et équivalence (~)
+    intuition: |
+      **Rappel ECT (2 min)** : pour étudier une limite indéterminée ou une vitesse de convergence, on compare une suite (ou fonction) à une référence plus simple. Dire que $u_n = o(v_n)$ signifie que $u_n$ devient infiniment petit devant $v_n$ ; dire que $u_n \sim v_n$ signifie que leur rapport tend vers $1$ (ils ont le même comportement dominant, et même signe à partir d'un certain rang).
+    exemple: |
+      Échelle fondamentale des croissances comparées en $+\infty$ (pour $\alpha > 0, \beta > 0, a > 1$) :
+      $$(\ln n)^\beta = o(n^\alpha), \qquad n^\alpha = o(a^n), \qquad a^n = o(n!), \qquad n! = o(n^n).$$
+      En $0$, $e^x - 1 \sim x$, $\ln(1 + x) \sim x$, $\sin x \sim x$, $1 - \cos x \sim \frac{x^2}{2}$, $(1 + x)^\alpha - 1 \sim \alpha x$.
+    enonce: |
+      Au voisinage d'un point $a \in \overline{\R}$ (ou pour des suites en $+\infty$) :
+      - **Négligeabilité** : $f(x) = o_a(g(x))$ s'il existe $\varepsilon$ définie au voisinage de $a$ telle que $f(x) = \varepsilon(x) g(x)$ et $\lim_{x \to a} \varepsilon(x) = 0$ (si $g \neq 0$ près de $a$, cela équivaut à $\frac{f(x)}{g(x)} \to 0$).
+      - **Domination** : $f(x) = O_a(g(x))$ s'il existe $M > 0$ tel que $|f(x)| \leqslant M |g(x)|$ au voisinage de $a$.
+      - **Équivalence** : $f(x) \sim_a g(x) \iff f(x) - g(x) = o_a(g(x))$ (si $g \neq 0$ près de $a$, $\iff \frac{f(x)}{g(x)} \to 1$).
+      - **Opérations autorisées sur les équivalents** *(démontrées)* : produit, quotient, puissance fixe $\alpha \in \R$ (si $> 0$), valeur absolue. Deux fonctions équivalentes ont le **même signe** au voisinage de $a$ et la même limite.
+    piege: |
+      **Interdictions absolues sur les équivalents** : on ne peut **jamais** additionner deux équivalents (ex. $e^x - 1 \sim_0 x$ et $-\sin x \sim_0 -x$, mais leur somme $e^x - 1 - \sin x \sim_0 \frac{x^2}{2} \neq 0$ !), ni composer à gauche par $\exp$ ou $\ln$ sans précaution ($n + 1 \sim n$ mais $e^{n+1} = e \cdot e^n \not\sim e^n$). Dès qu'il y a une **somme** ou une **composition**, il faut passer aux **développements limités** (avec des $o$) !
+    question:
+      id: q-dl-equiv-somme
+      type: vraifaux
+      enonce: |
+        Comme $e^x - 1 \sim_0 x$ et $\ln(1 + x) \sim_0 x$, on peut en déduire que $(e^x - 1) - \ln(1 + x) \sim_0 0$.
+      reponse: false
+      explication: |
+        Faux ! On n'additionne jamais des équivalents (d'ailleurs aucune fonction non identiquement nulle près de $0$ n'est équivalente à $0$). Un DL à l'ordre 2 donne $(e^x - 1) - \ln(1 + x) = x^2 + o(x^2) \sim_0 x^2$.
+
+  - id: formules-taylor
+    titre: Formules de Taylor-Young, Taylor-Lagrange et reste intégral
+    intuition: |
+      Les trois formules de Taylor approchent une fonction $f$ autour de $x_0$ par le même polynôme $\sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k$, mais elles diffèrent par la **nature du reste** :
+      - **Taylor-Young** est **locale** (reste qualitatif $o((x - x_0)^n)$, idéal pour les limites et DL).
+      - **Taylor-Lagrange** est **globale** (borne quantitative $|R_n(x)| \leqslant M\frac{|x - x_0|^{n+1}}{(n+1)!}$, idéale pour majorer une erreur numérique).
+      - **Taylor avec reste intégral** est **exacte** (utile pour des preuves d'inégalités et des séries).
+    exemple: |
+      Pour $f(x) = e^x$ sur $[0, 0{,}5]$ à l'ordre $n = 2$ : $\max_{[0, 0{,}5]} |f^{(3)}(t)| = e^{0{,}5}$, donc l'inégalité de Taylor-Lagrange donne la majoration **garantie** :
+      $$\forall x \in [0, 0{,}5],\qquad \left|e^x - \left(1 + x + \frac{x^2}{2}\right)\right| \leqslant \frac{e^{0{,}5}}{3!}(0{,}5)^3 \approx 0{,}0343.$$
+    enonce: |
+      Soit $I$ un intervalle de $\R$, $x_0 \in I$ et $n \in \N$.
+      - **Formule de Taylor avec reste intégral** *(démontrée par récurrence et IPP)* : si $f \in \mathcal{C}^{n+1}(I, \R)$, alors pour tout $x \in I$ :
+        $$f(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + \int_{x_0}^x \frac{(x - t)^n}{n!}\,f^{(n+1)}(t)\,dt.$$
+      - **Inégalité de Taylor-Lagrange** *(démontrée à partir du reste intégral)* : si $f \in \mathcal{C}^{n+1}(I, \R)$ et $\forall t \in I,\ |f^{(n+1)}(t)| \leqslant M$, alors pour tout $x \in I$ :
+        $$\left|f(x) - \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k\right| \leqslant M\,\frac{|x - x_0|^{n+1}}{(n+1)!}.$$
+      - **Formule de Taylor-Young** *(admise si $f$ seulement $n$ fois dérivable en $x_0$, démontrée si $f \in \mathcal{C}^n(I)$)* : si $f$ est de classe $\mathcal{C}^n$ au voisinage de $x_0$, alors :
+        $$f(x) \underset{x \to x_0}{=} \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + o\!\left((x - x_0)^n\right).$$
+    piege: |
+      Ne jamais utiliser Taylor-Young pour majorer une erreur en un point **fixé** $x = 0{,}5$ : $o(x^n)$ ne dit absolument rien sur la taille de l'erreur en $x = 0{,}5$ ! Pour une borne numérique rigoureuse, il faut **Taylor-Lagrange**.
+    question:
+      id: q-dl-tl-denom
+      type: numerique
+      enonce: |
+        Dans l'inégalité de Taylor-Lagrange à l'ordre $n = 3$, par quel entier $(n + 1)!$ divise-t-on $M |x - x_0|^4$ ?
+      reponse: 24
+      tolerance: 0.01
+      explication: |
+        Pour $n = 3$, $(n + 1)! = 4! = 24$.
+
+  - id: dl-usuels-operations
+    titre: Développements limités usuels en 0 et opérations
+    intuition: |
+      Plutôt que de dériver $5$ fois une fonction compliquée pour appliquer Taylor-Young, on combine quelques **DL usuels en $0$** connus par cœur par somme, produit, composition et intégration — en jetant à chaque étape tous les termes de degré strictement supérieur à l'ordre voulu $n$ !
+    exemple: |
+      DL à l'ordre $3$ en $0$ de $e^x \ln(1 + x)$ :
+      $$e^x \ln(1 + x) = \left(1 + x + \frac{x^2}{2} + o(x^2)\right)\left(x - \frac{x^2}{2} + \frac{x^3}{3} + o(x^3)\right) = x + \frac{1}{2}x^2 + \frac{1}{3}x^3 + o(x^3).$$
+      *(Remarque : comme $\ln(1 + x)$ commence par $x$, il suffit de développer $e^x$ à l'ordre $2$ pour obtenir le produit à l'ordre $3$ !)*
+    enonce: |
+      - **Unicité** *(démontrée)* : si $f$ admet un $\mathrm{DL}_n(0)$, la partie polynomiale $P_n(x) = \sum_{k=0}^n a_k x^k$ est **unique**. Si $f$ est paire (resp. impaire), $P_n$ ne contient que des puissances paires (resp. impaires).
+      - **DL usuels en $0$ à connaître par cœur** :
+        - $e^x = 1 + x + \frac{x^2}{2!} + \dots + \frac{x^n}{n!} + o(x^n)$
+        - $\frac{1}{1 - x} = 1 + x + x^2 + \dots + x^n + o(x^n)$ et $\frac{1}{1 + x} = 1 - x + x^2 + \dots + (-1)^n x^n + o(x^n)$
+        - $\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots + (-1)^{n-1}\frac{x^n}{n} + o(x^n)$
+        - $(1 + x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha - 1)}{2!}x^2 + \dots + \frac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!}x^n + o(x^n)$
+        - $\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} + \dots$, $\quad \sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} + \dots$
+      - **Opérations** :
+        - **Somme / Produit** : on tronque au degré $n$ (ordre minimal des deux DL).
+        - **Composition** $f(g(x))$ : licite si **$\lim_{x\to 0} g(x) = 0$** (sinon il faut d'abord se ramener en $0$ par translation !).
+        - **Intégration** : si $f$ est continue et $f(x) = P_n(x) + o(x^n)$, toute primitive $F$ admet le $\mathrm{DL}_{n+1}(0)$ : $F(x) = F(0) + \int_0^x P_n(t)\,dt + o(x^{n+1})$.
+    piege: |
+      **Piège de la composition** : pour développer $e^{\cos x}$ en $0$, ne surtout pas substituer $\cos x$ dans $e^u = 1 + u + \dots$ car $\cos 0 = 1 \neq 0$ ! Écrire d'abord $e^{\cos x} = e \cdot e^{\cos x - 1}$ où $u = \cos x - 1 = -\frac{x^2}{2} + o(x^2) \to 0$.
+    question:
+      id: q-dl-compo
+      type: numerique
+      enonce: |
+        Dans le $\mathrm{DL}_2(0)$ de $\ln(1 + 2x) = a_1 x + a_2 x^2 + o(x^2)$, que vaut le coefficient $a_2$ ?
+      reponse: -2
+      tolerance: 0.01
+      explication: |
+        $\ln(1 + u) = u - \frac{u^2}{2} + o(u^2)$ avec $u = 2x \to 0$, donc $\ln(1 + 2x) = 2x - \frac{4x^2}{2} + o(x^2) = 2x - 2x^2 + o(x^2)$, soit $a_2 = -2$.
+
+  - id: applications-dl
+    titre: "Applications : limites, tangente, asymptotes et finance"
+    intuition: |
+      Le DL est le couteau suisse de l'analyse locale : il lève instantanément les formes indéterminées, donne l'équation de la tangente **et** la position de la courbe par rapport à cette tangente, et — via le changement de variable $u = 1/x$ — donne l'asymptote oblique en $\pm\infty$ et la position par rapport à l'asymptote !
+    exemple: |
+      Pour $f(x) = x\sqrt{\frac{x + 1}{x - 1}}$ en $+\infty$, en posant $u = 1/x \to 0^+$ :
+      $$f(x) = \frac{1}{u}\sqrt{\frac{1 + u}{1 - u}} = \frac{1}{u}\left(1 + u + \frac{u^2}{2} + o(u^2)\right) = x + 1 + \frac{1}{2x} + o\!\left(\frac{1}{x}\right).$$
+      Donc la droite $y = x + 1$ est asymptote oblique en $+\infty$, et comme $\frac{1}{2x} > 0$, la courbe est **au-dessus** de son asymptote en $+\infty$.
+    enonce: |
+      - **Tangente et position relative en $x_0$** : si $f(x_0 + h) = a_0 + a_1 h + a_p h^p + o(h^p)$ avec $p \geqslant 2$ et $a_p \neq 0$, alors :
+        - la droite $y = a_0 + a_1(x - x_0)$ est la **tangente** en $x_0$ ($a_0 = f(x_0)$, $a_1 = f'(x_0)$),
+        - le signe de $f(x) - (a_0 + a_1(x - x_0)) \sim a_p(x - x_0)^p$ indique la **position** : si $p$ est pair, la courbe reste d'un même côté (au-dessus si $a_p > 0$, en dessous si $a_p < 0$) ; si $p$ est impair, la courbe **traverse** sa tangente (point d'inflexion).
+      - **Asymptote oblique en $\pm\infty$** : poser $u = 1/x \to 0$ et développer $\frac{f(x)}{x}$ (ou $f(x)$) : si $f(x) = a x + b + \frac{c}{x^p} + o\!\left(\frac{1}{x^p}\right)$ ($c \neq 0, p \geqslant 1$), alors $y = ax + b$ est asymptote oblique et le signe de $\frac{c}{x^p}$ donne la position relative.
+      - **Développement en $x_0 \neq 0$** : toujours poser $h = x - x_0 \to 0$, développer en $h$, puis remplacer $h$ par $x - x_0$.
+    piege: |
+      Ne jamais dériver un DL pour obtenir le DL de $f'$ sans justification (faux en général si $f'$ n'admet pas de DL ! En revanche, si $f$ est $\mathcal{C}^n$, on peut dériver son $\mathrm{DL}_n$ pour obtenir le $\mathrm{DL}_{n-1}$ de $f'$).
+    question:
+      id: q-dl-tangente
+      type: qcm
+      enonce: |
+        Au voisinage de $0$, une fonction vérifie $f(x) = 2 - 3x + 5x^3 + o(x^3)$. Quelle est la position de la courbe $\mathcal{C}_f$ par rapport à sa tangente $y = 2 - 3x$ en $0$ ?
+      choix:
+        - "Toujours au-dessus de la tangente près de $0$."
+        - "Toujours en dessous de la tangente près de $0$."
+        - "En dessous pour $x < 0$ et au-dessus pour $x > 0$ (point d'inflexion)."
+        - "On ne peut pas conclure."
+      reponses: [2]
+      explication: |
+        $f(x) - (2 - 3x) \sim_0 5x^3$, qui change de signe en $0$ ($< 0$ pour $x < 0$, $> 0$ pour $x > 0$) : la courbe traverse sa tangente en $0$.
+
+methodes:
+  - id: m-dl-choix-ordre
+    si: "On doit calculer une limite de quotient $\\frac{N(x)}{D(x)}$ en $0$ par DL."
+    alors: |
+      1. Trouve d'abord un équivalent simple du dénominateur $D(x) \sim c x^p$ (donne l'ordre $p$ requis !).
+      2. Développe le numérateur $N(x)$ à l'ordre $p$ (si tous les termes jusqu'à $x^p$ s'annulent, pousse d'un ordre supplémentaire).
+      3. Conclus immédiatement $\frac{N(x)}{D(x)} \sim \frac{a_p x^p}{c x^p} = \frac{a_p}{c}$.
+  - id: m-dl-point-quelconque
+    si: "On demande un DL en $x_0 \\neq 0$ ou en $+\\infty$."
+    alors: |
+      1. En $x_0 \neq 0$ : pose $h = x - x_0 \to 0$ et factorise les constantes (ex. $\ln(x_0 + h) = \ln x_0 + \ln(1 + h/x_0)$).
+      2. En $+\infty$ : pose $u = 1/x \to 0^+$, factorise le terme dominant et applique les DL usuels en $0$.
+  - id: m-dl-majorer-erreur
+    si: "On demande une borne numérique garantie sur $|f(x) - T_n(x)|$ sur un intervalle $[a, b]$."
+    alors: |
+      1. Calcule la dérivée $(n + 1)$-ième $f^{(n+1)}(t)$ et majore $|f^{(n+1)}(t)| \leqslant M$ sur $[a, b]$.
+      2. Applique l'inégalité de Taylor-Lagrange : $|f(x) - T_n(x)| \leqslant M \frac{|x - x_0|^{n+1}}{(n + 1)!}$.

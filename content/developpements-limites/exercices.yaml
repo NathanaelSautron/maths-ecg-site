@@ -1,0 +1,113 @@
+exercices:
+  - id: ex-dl-equivalents
+    palier: 1
+    minutes: 10
+    titre: Équivalents, limites et piège de la somme
+    enonce: |
+      1. Calculer $\lim_{n \to +\infty} n\left(e^{1/n} - 1\right)$.
+      2. Calculer $\lim_{x \to 0} \frac{\ln(1 + 2x) - 2x}{x^2}$ en expliquant pourquoi un simple équivalent $\ln(1 + 2x) \sim_0 2x$ ne suffit pas.
+      3. Classer par ordre de croissance en $+\infty$ : $(\ln n)^5$, $n^2$, $2^n$, $n!$.
+    indices:
+      - "Question 1 : pose $u = 1/n \\to 0$ et utilise $e^u - 1 \\sim_0 u$."
+      - "Question 2 : utilise le $\\mathrm{DL}_2(0)$ de $\\ln(1 + u) = u - \\frac{u^2}{2} + o(u^2)$ avec $u = 2x$."
+      - "Question 3 : utilise les croissances comparées $(\\ln n)^\\beta \\ll n^\\alpha \\ll a^n \\ll n!$."
+    correction: |
+      1. Comme $1/n \to 0$, $e^{1/n} - 1 \sim \frac{1}{n}$, donc $n(e^{1/n} - 1) \sim n \cdot \frac{1}{n} = 1$, d'où la limite **$\mathbf{1}$**.
+      2. On ne peut pas soustraire les équivalents $\ln(1 + 2x) \sim 2x$ et $2x$. On utilise le $\mathrm{DL}_2(0)$ :
+         $$\ln(1 + 2x) = 2x - \frac{(2x)^2}{2} + o(x^2) = 2x - 2x^2 + o(x^2),$$
+         d'où $\frac{\ln(1 + 2x) - 2x}{x^2} = -2 + o(1) \xrightarrow[x \to 0]{} \mathbf{-2}$.
+      3. Par croissances comparées en $+\infty$ : $(\ln n)^5 = o(n^2)$, $n^2 = o(2^n)$ et $2^n = o(n!)$.
+    bareme:
+      - critere: Limite $1$ avec équivalent justifié
+        points: 3
+      - critere: $\mathrm{DL}_2(0)$ et limite $-2$ (piège de la somme expliqué)
+        points: 4
+      - critere: Classement exact des croissances comparées
+        points: 3
+
+  - id: ex-dl-operations
+    palier: 2
+    minutes: 15
+    titre: Calcul de DL à l'ordre 3 (produit et composition)
+    enonce: |
+      1. Déterminer le $\mathrm{DL}_3(0)$ de $f(x) = e^x \ln(1 + x)$. En déduire l'équation de la tangente en $0$ et la position de $\mathcal{C}_f$ par rapport à sa tangente près de $0$.
+      2. Déterminer le $\mathrm{DL}_3(0)$ de $g(x) = \frac{1}{1 + x + x^2}$.
+    indices:
+      - "Question 1 : multiplie $(1 + x + \\frac{x^2}{2} + o(x^2))$ par $(x - \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3))$ en ne gardant que les termes de degré $\\leqslant 3$."
+      - "Question 2 : pose $u = x + x^2 \\to 0$ dans $\\frac{1}{1 + u} = 1 - u + u^2 - u^3 + o(u^3)$."
+      - "Pour $g$, $u^2 = x^2 + 2x^3 + o(x^3)$ et $u^3 = x^3 + o(x^3)$, les termes en $x^2$ s'annulent !"
+    correction: |
+      1. Comme $\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} + o(x^3)$ commence au degré $1$, il suffit de $e^x = 1 + x + \frac{x^2}{2} + o(x^2)$ :
+         $$e^x \ln(1 + x) = x + \left(-\frac{1}{2} + 1\right)x^2 + \left(\frac{1}{3} - \frac{1}{2} + \frac{1}{2}\right)x^3 + o(x^3) = \mathbf{x + \frac{1}{2}x^2 + \frac{1}{3}x^3 + o(x^3)}.$$
+         La tangente en $0$ est $y = x$, et $f(x) - x \sim_0 \frac{1}{2}x^2 > 0$ (pour $x \neq 0$) : la courbe est **au-dessus** de sa tangente au voisinage de $0$.
+      2. Posons $u = x + x^2 \to 0$. À l'ordre $3$ en $x$ :
+         - $u = x + x^2$,
+         - $u^2 = (x + x^2)^2 = x^2 + 2x^3 + o(x^3)$,
+         - $u^3 = x^3 + o(x^3)$.
+         Donc $\frac{1}{1 + u} = 1 - (x + x^2) + (x^2 + 2x^3) - x^3 + o(x^3) = \mathbf{1 - x + x^3 + o(x^3)}$.
+    bareme:
+      - critere: $\mathrm{DL}_3(0)$ exact de $e^x \ln(1 + x)$
+        points: 4
+      - critere: Tangente $y = x$ et position au-dessus
+        points: 2
+      - critere: $\mathrm{DL}_3(0)$ exact de $\frac{1}{1 + x + x^2} = 1 - x + x^3 + o(x^3)$
+        points: 4
+
+  - id: ex-dl-taylor-lagrange
+    palier: 3
+    minutes: 15
+    titre: Majoration d'erreur garantie par l'inégalité de Taylor-Lagrange
+    enonce: |
+      1. En appliquant la formule de Taylor avec reste intégral (et l'inégalité de Taylor-Lagrange) à $f(x) = e^x$ à l'ordre $n = 2$ entre $0$ et $x \in [0, 0{,}5]$, démontrer que :
+         $$\forall x \in [0, 0{,}5],\qquad 0 \leqslant e^x - \left(1 + x + \frac{x^2}{2}\right) \leqslant \frac{e^{0{,}5}}{6}\,x^3.$$
+      2. En déduire une borne numérique de l'erreur pour $x = 0{,}5$ (on donne $e^{0{,}5} \approx 1{,}6487$).
+      3. Application finance : pour $P(y) = 100 e^{-10 y}$ entre $y_0 = 0{,}04$ et $y = 0{,}05$, majorer l'erreur de l'approximation duration-convexité (ordre $2$) par Taylor-Lagrange.
+    indices:
+      - "La dérivée $3$-ième de $e^x$ est $e^x$, qui est positive et croissante sur $[0, 0{,}5]$, donc $0 \\leqslant f^{(3)}(t) \\leqslant e^{0{,}5}$."
+      - "Pour la minoration par $0$, utilise le reste intégral $\\int_0^x \\frac{(x-t)^2}{2} e^t\\,dt \\geqslant 0$ !"
+      - "Pour $P(y) = 100 e^{-10 y}$, $|P^{(3)}(t)| = 100 \\times 10^3 e^{-10 t} \\leqslant 10^5 e^{-0{,}4}$ sur $[0{,}04, 0{,}05]$."
+    correction: |
+      1. $f(x) = e^x$ est $\mathcal{C}^\infty$ sur $\R$ et $f^{(3)}(t) = e^t$. Par Taylor avec reste intégral en $0$ :
+         $$e^x - \left(1 + x + \frac{x^2}{2}\right) = \int_0^x \frac{(x - t)^2}{2}\,e^t\,dt.$$
+         Pour $0 \leqslant t \leqslant x \leqslant 0{,}5$, l'intégrande est positif (d'où la minoration par $0$) et $e^t \leqslant e^{0{,}5}$, d'où :
+         $$0 \leqslant \int_0^x \frac{(x - t)^2}{2} e^t\,dt \leqslant e^{0{,}5}\int_0^x \frac{(x - t)^2}{2}\,dt = \frac{e^{0{,}5}}{6}\,x^3.$$
+      2. Pour $x = 0{,}5$, $x^3 = 0{,}125$, donc l'erreur est majorée par $\frac{1{,}6487 \times 0{,}125}{6} \approx 0{,}03435 \leqslant \mathbf{0{,}0344}$ (erreur réelle : $0{,}0237$).
+      3. Sur $[0{,}04, 0{,}05]$, $|P^{(3)}(t)| = 100 \times 10^3 e^{-10 t} \leqslant 10^5 e^{-0{,}4} \approx 67\,032$. Par Taylor-Lagrange à l'ordre $2$ avec $\Delta y = 0{,}01$ :
+         $$|P(0{,}05) - P_2| \leqslant 67\,032 \times \frac{(0{,}01)^3}{6} \approx \mathbf{0{,}0112}\ \text{EUR}$$
+         (l'erreur réelle était $0{,}0109$ € : la borne est remarquablement serrée !).
+    bareme:
+      - critere: Preuve complète de l'encadrement sur $[0, 0{,}5]$
+        points: 4
+      - critere: Borne numérique $0{,}0343$ en $x = 0{,}5$
+        points: 2
+      - critere: Majoration de $|P^{(3)}|$ et borne $0{,}0112$ € pour l'obligation
+        points: 4
+
+  - id: ex-dl-asymptote-concours
+    palier: 4
+    minutes: 20
+    titre: Étude asymptotique en +∞ et position par rapport à l'asymptote (concours)
+    enonce: |
+      Soit $f(x) = x\sqrt{\frac{x + 1}{x - 1}}$ définie sur $]1, +\infty[$.
+      1. En posant $u = \frac{1}{x} \to 0^+$, calculer le développement limité à l'ordre $2$ en $0$ de $g(u) = \sqrt{\frac{1 + u}{1 - u}}$.
+      2. En déduire le développement asymptotique de $f(x)$ en $+\infty$ jusqu'au terme en $\frac{1}{x}$.
+      3. Démontrer que $\mathcal{C}_f$ admet une asymptote oblique $\Delta$ en $+\infty$ dont on donnera l'équation, et préciser la position de $\mathcal{C}_f$ par rapport à $\Delta$ au voisinage de $+\infty$.
+    indices:
+      - "Écris $\\sqrt{\\frac{1+u}{1-u}} = (1 + u)^{1/2}(1 - u)^{-1/2}$."
+      - "$(1 + u)^{1/2} = 1 + \\frac{1}{2}u - \\frac{1}{8}u^2 + o(u^2)$ et $(1 - u)^{-1/2} = 1 + \\frac{1}{2}u + \\frac{3}{8}u^2 + o(u^2)$."
+      - "Multiplie les deux DL à l'ordre 2, puis divise par $u$ (c'est-à-dire multiplie par $x$) !"
+    correction: |
+      1. Pour $u \to 0$, $(1 + u)^\alpha = 1 + \alpha u + \frac{\alpha(\alpha - 1)}{2}u^2 + o(u^2)$ donne :
+         $$(1 + u)^{1/2} = 1 + \frac{1}{2}u - \frac{1}{8}u^2 + o(u^2), \qquad (1 - u)^{-1/2} = 1 + \frac{1}{2}u + \frac{3}{8}u^2 + o(u^2).$$
+         Le produit à l'ordre $2$ donne :
+         $$g(u) = 1 + \left(\frac{1}{2} + \frac{1}{2}\right)u + \left(\frac{3}{8} + \frac{1}{4} - \frac{1}{8}\right)u^2 + o(u^2) = \mathbf{1 + u + \frac{1}{2}u^2 + o(u^2)}.$$
+      2. Pour $x > 1$ et $u = 1/x \to 0^+$ :
+         $$f(x) = \frac{1}{u}\,g(u) = \frac{1}{u} + 1 + \frac{u}{2} + o(u) = \mathbf{x + 1 + \frac{1}{2x} + o\!\left(\frac{1}{x}\right)}.$$
+      3. Comme $f(x) - (x + 1) = \frac{1}{2x} + o\!\left(\frac{1}{x}\right) \xrightarrow[x \to +\infty]{} 0$, la droite $\Delta : y = x + 1$ est **asymptote oblique** à $\mathcal{C}_f$ en $+\infty$. De plus $f(x) - (x + 1) \sim_{+\infty} \frac{1}{2x} > 0$, donc $\mathcal{C}_f$ est **au-dessus** de $\Delta$ au voisinage de $+\infty$.
+    bareme:
+      - critere: $\mathrm{DL}_2(0)$ de $(1+u)^{1/2}$ et $(1-u)^{-1/2}$ et produit $1 + u + \frac{1}{2}u^2 + o(u^2)$
+        points: 5
+      - critere: Développement asymptotique de $f(x)$ en $+\infty$
+        points: 2
+      - critere: Équation de l'asymptote $y = x + 1$ et position au-dessus justifiée
+        points: 3
