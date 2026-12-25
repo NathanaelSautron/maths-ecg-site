@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-obl-prix-ytm
+    type: definition
+    recto: "Relation entre prix plein, prix pied de coupon et coupon couru ?"
+    verso: "$P_{\\text{plein}} = P_{\\text{pied}} + CC$ (l'acheteur paie le prix plein ; le marché cote le prix pied de coupon)."
+  - id: fc-obl-pair
+    type: hypotheses
+    recto: "Quand une obligation à taux fixe cote-t-elle au pair, sur le pair ou sous le pair ?"
+    verso: "$P(y) = N \\iff y = c$ (au pair) ; $P(y) > N \\iff y < c$ (sur le pair) ; $P(y) < N \\iff y > c$ (sous le pair)."
+  - id: fc-obl-dmac
+    type: formule
+    recto: "Définition de la duration de Macaulay $D$ d'une obligation versant $F_t$ à $t = 1, \\dots, T$ ?"
+    verso: "$D = \\frac{1}{P(y)} \\sum_{t=1}^T t \\frac{F_t}{(1+y)^t}$ (date moyenne pondérée des flux actualisés, en années)."
+  - id: fc-obl-dmod
+    type: formule
+    recto: "Lien entre sensibilité (duration modifiée) $D_{\\text{mod}}$, dérivée $P'(y)$ et duration de Macaulay $D$ ?"
+    verso: "$D_{\\text{mod}} = -\\frac{P'(y)}{P(y)} = \\frac{D}{1 + y}$ (en capitalisation annuelle), d'où $\\frac{\\Delta P}{P} \\approx -D_{\\text{mod}}\\,\\Delta y$."
+  - id: fc-obl-zc
+    type: formule
+    recto: "Duration de Macaulay, duration modifiée et convexité d'un zéro-coupon de maturité $T$ au taux $y$ ?"
+    verso: "$D = T$, $D_{\\text{mod}} = \\frac{T}{1 + y}$, $C = \\frac{T(T+1)}{(1 + y)^2}$."
+  - id: fc-obl-perp
+    type: formule
+    recto: "Prix, duration de Macaulay, duration modifiée et convexité d'une perpétuité à coupon constant $F$ ?"
+    verso: "$P = \\frac{F}{y}$, $D = \\frac{1+y}{y}$, $D_{\\text{mod}} = \\frac{1}{y}$, $C = \\frac{2}{y^2}$."
+  - id: fc-obl-conv-dl2
+    type: formule
+    recto: "Approximation d'ordre 2 (duration + convexité) de la variation relative du prix d'une obligation ?"
+    verso: "$\\frac{\\Delta P}{P} \\approx -D_{\\text{mod}}\\,\\Delta y + \\frac{1}{2} C\\,(\\Delta y)^2$, avec $C = \\frac{P''(y)}{P(y)} > 0$."
+  - id: fc-obl-dv01
+    type: definition
+    recto: "Que représente la DV01 (Dollar Value of a 01) d'une obligation ?"
+    verso: "La variation absolue de valeur pour une variation de taux de $1$ point de base ($10^{-4}$) : $\\mathrm{DV01} = D_{\\text{mod}} \\cdot P \\cdot 10^{-4}$."
+  - id: fc-obl-redington
+    type: hypotheses
+    recto: "Quelles sont les 3 conditions de l'immunisation de Redington d'un actif $A$ contre un passif $L$ ?"
+    verso: "1) $A(y_0) = L(y_0)$ ; 2) $D_{\\text{mod}}(A) = D_{\\text{mod}}(L)$ ; 3) $C(A) > C(L)$ (sur-convexité)."
+  - id: fc-obl-barbell
+    type: methode
+    recto: "À duration égale, pourquoi un portefeuille Barbell (court + long) a-t-il plus de convexité qu'un Bullet ?"
+    verso: "Car en capitalisation continue $C = D^2 + \\V(\\tau)$ : la dispersion temporelle $\\V(\\tau)$ des flux est plus grande pour le Barbell ($\\V(\\tau) = 0$ pour le zéro-coupon Bullet)."

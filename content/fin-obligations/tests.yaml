@@ -1,0 +1,134 @@
+entree:
+  - id: e-obl-actu
+    type: numerique
+    enonce: "Quelle est la valeur actuelle d'un flux de $121$ EUR perçu dans $2$ ans au taux annuel de $10\\,\\%$ ?"
+    reponse: 100
+    tolerance: 0.01
+    explication: "$\\frac{121}{1{,}10^2} = \\frac{121}{1{,}21} = 100$ EUR."
+  - id: e-obl-deriv
+    type: qcm
+    enonce: "Quelle est la dérivée de $f(y) = (1 + y)^{-t}$ par rapport à $y$ ?"
+    choix:
+      - "$-t(1 + y)^{-t-1}$"
+      - "$t(1 + y)^{-t-1}$"
+      - "$-t(1 + y)^{-t+1}$"
+      - "$-(1 + y)^{-t-1}$"
+    reponses: [0]
+    explication: "La dérivée de $u^{-t}$ est $-t u^{-t-1} u'$ ; ici $u(y) = 1 + y$, donc $-t(1+y)^{-t-1}$."
+  - id: e-obl-convexe
+    type: vraifaux
+    enonce: "Si une fonction $P$ est strictement convexe ($P'' > 0$), sa courbe représentative est toujours située au-dessus de ses tangentes."
+    reponse: true
+    explication: "Vrai : c'est la propriété géométrique fondamentale de la convexité."
+  - id: e-obl-taylor2
+    type: qcm
+    enonce: "Dans le développement de Taylor d'ordre $2$ de $P(y + \\Delta y)$, quel coefficient multiplie $P''(y)(\\Delta y)^2$ ?"
+    choix:
+      - "$1$"
+      - "$\\frac{1}{2}$"
+      - "$2$"
+      - "$-\\frac{1}{2}$"
+    reponses: [1]
+    explication: "$P(y + \\Delta y) = P(y) + P'(y)\\Delta y + \\frac{1}{2}P''(y)(\\Delta y)^2 + o((\\Delta y)^2)$."
+  - id: e-obl-perp-prix
+    type: numerique
+    enonce: "Que vaut une perpétuité versant $6$ EUR par an à l'infini, actualisée au taux $y = 4\\,\\%$ ?"
+    reponse: 150
+    tolerance: 0.01
+    explication: "$P = \\frac{6}{0{,}04} = 150$ EUR."
+
+sortie:
+  - id: s-obl-sens-prix
+    etape: prix-ytm-zc
+    type: vraifaux
+    enonce: "Lorsque les taux d'intérêt montent, le prix d'une obligation à taux fixe baisse."
+    reponse: true
+    explication: "Vrai : $P'(y) < 0$, la fonction prix-taux est strictement décroissante."
+  - id: s-obl-zc-ytm
+    etape: prix-ytm-zc
+    type: numerique
+    enonce: "Une obligation zéro-coupon de nominal $100$ EUR à $1$ an cote $95{,}24$ EUR. Quel est son taux actuariel $y$ en pourcentage (ex. $5$ pour $5\\,\\%$) ?"
+    reponse: 5
+    tolerance: 0.05
+    explication: "$y = \\frac{100}{95{,}24} - 1 \\approx 0{,}04998 \\approx 5{,}00\\,\\%$."
+  - id: s-obl-clean-dirty
+    etape: prix-ytm-zc
+    type: qcm
+    enonce: "Une obligation cote $101{,}20$ EUR pied de coupon, avec un coupon couru de $1{,}80$ EUR. Combien paie effectivement l'acheteur ?"
+    choix:
+      - "$99{,}40$ EUR"
+      - "$101{,}20$ EUR"
+      - "$103{,}00$ EUR"
+      - "$100{,}00$ EUR"
+    reponses: [2]
+    explication: "L'acheteur paie le prix plein : $P_{\\text{plein}} = P_{\\text{pied}} + CC = 101{,}20 + 1{,}80 = 103{,}00$ EUR."
+  - id: s-obl-zc-dur
+    etape: duration-sensibilite
+    type: numerique
+    enonce: "Quelle est la duration de Macaulay (en années) d'un zéro-coupon de maturité $7$ ans au taux $y = 3\\,\\%$ ?"
+    reponse: 7
+    tolerance: 0.01
+    explication: "Pour tout zéro-coupon de maturité $T$, $D = T = 7$ ans (indépendamment de $y$)."
+  - id: s-obl-dmod-calc
+    etape: duration-sensibilite
+    type: numerique
+    enonce: "Une obligation a une duration de Macaulay $D = 6{,}3$ ans au taux annuel $y = 5\\,\\%$. Que vaut sa duration modifiée $D_{\\text{mod}}$ ?"
+    reponse: 6
+    tolerance: 0.01
+    explication: "$D_{\\text{mod}} = \\frac{D}{1 + y} = \\frac{6{,}3}{1{,}05} = 6$."
+  - id: s-obl-choc-lin
+    etape: duration-sensibilite
+    type: numerique
+    enonce: "Une obligation de prix $100$ EUR et duration modifiée $D_{\\text{mod}} = 8$ subit une baisse de taux de $\\Delta y = -0{,}5\\,\\%$ ($-50$ pb). Quelle est sa variation de prix estimée à l'ordre $1$ (en EUR) ?"
+    reponse: 4
+    tolerance: 0.05
+    explication: "$\\Delta P \\approx -D_{\\text{mod}} \\cdot P \\cdot \\Delta y = -8 \\times 100 \\times (-0{,}005) = +4$ EUR."
+  - id: s-obl-dv01
+    etape: duration-sensibilite
+    type: numerique
+    enonce: "Un portefeuille obligataire vaut $10\\,000\\,000$ EUR avec $D_{\\text{mod}} = 5$. Que vaut sa DV01 (en EUR pour $+1$ pb $= 10^{-4}$) ?"
+    reponse: 5000
+    tolerance: 1
+    explication: "$\\mathrm{DV01} = 5 \\times 10\\,000\\,000 \\times 10^{-4} = 5\\,000$ EUR."
+  - id: s-obl-conv-bonus
+    etape: convexite-dl2
+    type: qcm
+    enonce: "Pour une obligation classique (à flux positifs), comment se situe le prix exact $P(y + \\Delta y)$ par rapport à l'approximation linéaire $P(y)(1 - D_{\\text{mod}}\\,\\Delta y)$ pour $\\Delta y \\neq 0$ ?"
+    choix:
+      - "Toujours strictement au-dessus (la convexité est favorable au détenteur)"
+      - "Toujours strictement en dessous"
+      - "Au-dessus si $\\Delta y > 0$ et en dessous si $\\Delta y < 0$"
+      - "Égal pour tout $\\Delta y$"
+    reponses: [0]
+    explication: "Comme $P''(y) > 0$, la courbe est strictement convexe donc toujours strictement au-dessus de sa tangente."
+  - id: s-obl-dl2-calc
+    etape: convexite-dl2
+    type: numerique
+    enonce: "Une obligation a $D_{\\text{mod}} = 5$ et une convexité $C = 40$. Pour un choc $\\Delta y = +1\\,\\%$ ($+0{,}01$), quelle est la variation relative $\\frac{\\Delta P}{P}$ estimée à l'ordre $2$ (en pourcentage, ex. $-4.8$) ?"
+    reponse: -4.8
+    tolerance: 0.05
+    explication: "$-5 \\times 0{,}01 + \\frac{1}{2} \\times 40 \\times 0{,}01^2 = -0{,}05 + 0{,}002 = -0{,}048 = -4{,}8\\,\\%$."
+  - id: s-obl-immun-poids
+    etape: immunisation-limites
+    type: numerique
+    enonce: "Pour obtenir une duration de $5$ ans avec un zéro-coupon $2$ ans et un zéro-coupon $8$ ans, quel poids (en décimal, entre $0$ et $1$) faut-il investir dans le zéro-coupon $8$ ans ?"
+    reponse: 0.5
+    tolerance: 0.01
+    explication: "$2(1 - w_2) + 8 w_2 = 5 \\implies 6 w_2 = 3 \\implies w_2 = 0{,}5$."
+  - id: s-obl-barbell-bullet
+    etape: immunisation-limites
+    type: vraifaux
+    enonce: "À duration égale, un portefeuille Barbell (maturités courte et longue) a une convexité strictement supérieure à celle d'un zéro-coupon Bullet."
+    reponse: true
+    explication: "Vrai : $C = D^2 + \\V(\\tau)$ (en continu) ; la dispersion des flux augmente la convexité."
+  - id: s-obl-limite-parallele
+    etape: immunisation-limites
+    type: qcm
+    enonce: "Quelle est la principale limite théorique de l'immunisation de Redington ?"
+    choix:
+      - "Elle ne fonctionne que pour des obligations zéro-coupon"
+      - "Elle exige des taux d'intérêt négatifs"
+      - "Elle interdit de détenir plus de deux obligations"
+      - "Elle ne protège que contre des déformations parallèles de la courbe des taux"
+    reponses: [3]
+    explication: "Redington suppose $\\Delta z_t = \\Delta y$ identique pour toutes les maturités ; une pentification ou un twist de courbe peut créer une perte."

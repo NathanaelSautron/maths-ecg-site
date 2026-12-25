@@ -1,0 +1,21 @@
+resume: "Le prix d'une obligation est une fonction décroissante et strictement convexe de son taux actuariel y. La duration modifiée donne la sensibilité d'ordre 1, la convexité le bonus d'ordre 2, et l'immunisation de Redington protège un passif contre les chocs parallèles."
+sections:
+  - titre: Valorisation, coupon couru et taux actuariel (YTM)
+    statut: demontre
+    contenu: |
+      - **Courbe zéro-coupon** : $P_{\text{plein}} = \sum_{t=1}^T \frac{F_t}{(1+z_t)^t} = P_{\text{pied}} + CC$.
+      - **YTM** : unique $y > -1$ tel que $P(y) = \sum_{t=1}^T \frac{F_t}{(1+y)^t} = P_{\text{plein}}$ ($P$ continue strictement décroissante). Au pair $\iff y = c$ ; sous le pair $\iff y > c$.
+  - titre: Duration, sensibilité et convexité
+    statut: demontre
+    contenu: |
+      - **Duration de Macaulay** : $D = \frac{1}{P(y)}\sum_{t=1}^T t \frac{F_t}{(1+y)^t}$ (en années).
+      - **Sensibilité (duration modifiée)** : $D_{\text{mod}} = -\frac{P'(y)}{P(y)} = \frac{D}{1+y}$ ; $\mathrm{DV01} = D_{\text{mod}} P \cdot 10^{-4}$.
+      - **Convexité** : $C = \frac{P''(y)}{P(y)} = \frac{1}{P(y)(1+y)^2}\sum_{t=1}^T t(t+1)\frac{F_t}{(1+y)^t} > 0$.
+      - **DL d'ordre 2** : $\frac{\Delta P}{P} = -D_{\text{mod}}\,\Delta y + \frac{1}{2} C\,(\Delta y)^2 + o((\Delta y)^2)$ (et $P(y + \Delta y) > P(y)(1 - D_{\text{mod}}\Delta y)$).
+      - **Cas clés** : Zéro-coupon ($D = T$, $C = \frac{T(T+1)}{(1+y)^2}$) ; Perpétuité ($P = F/y$, $D = \frac{1+y}{y}$, $D_{\text{mod}} = \frac{1}{y}$, $C = \frac{2}{y^2}$).
+  - titre: Immunisation de Redington et limites
+    statut: demontre
+    contenu: |
+      Pour un actif $A(y)$ et un passif $L(y)$, le surplus $S = A - L$ a un minimum local en $y_0$ face aux chocs parallèles si :
+      $$A(y_0) = L(y_0), \qquad D_{\text{mod}}(A) = D_{\text{mod}}(L), \qquad C(A) > C(L).$$
+      *Limites* : déformations non parallèles (pentification, courbure), rééquilibrage dynamique, obligations à convexité négative (*callable*, MBS).

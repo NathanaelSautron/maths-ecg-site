@@ -1,0 +1,130 @@
+exercices:
+  - id: ex-obl-prix-zc-ytm
+    palier: 1
+    minutes: 10
+    titre: "Valorisation par courbe zéro-coupon et coupon couru"
+    enonce: |
+      On observe la courbe zéro-coupon annuelle : $z_1 = 3\,\%$, $z_2 = 4\,\%$.
+      On considère une obligation de nominal $N = 100$ EUR, maturité $T = 2$ ans, coupon annuel $c = 4\,\%$ ($F_1 = 4$, $F_2 = 104$).
+      1. Calculer le prix sans arbitrage $P$ de cette obligation à partir de la courbe zéro-coupon.
+      2. L'obligation cote-t-elle au pair, sur le pair ou sous le pair ? En déduire si son taux actuariel $y$ est inférieur ou supérieur à $4\,\%$.
+      3. Si cette obligation est achetée $90$ jours après le dernier détachement de coupon (base Act/365, coupon annuel $4$ EUR), quel est le coupon couru et le prix plein si le prix pied de coupon vaut $100{,}04$ EUR ?
+    indices:
+      - "$P = \\frac{4}{1{,}03} + \\frac{104}{1{,}04^2}$."
+      - "Comparer $P$ au nominal $100$ EUR : comme $P(4\\,\\%) = 100$ et $P$ est décroissante, $P > 100 \\iff y < 4\\,\\%$."
+      - "$CC = 4 \\times \\frac{90}{365}$ et $P_{\\text{plein}} = P_{\\text{pied}} + CC$."
+    correction: |
+      1. Par absence d'arbitrage :
+         $$P = \frac{4}{1{,}03} + \frac{104}{1{,}04^2} = \frac{4}{1{,}03} + \frac{104}{1{,}0816} \approx 3{,}8835 + 96{,}1538 = 100{,}0373 \approx 100{,}04\text{ EUR}.$$
+      2. On a $P > 100$ EUR : l'obligation cote légèrement **sur le pair**. Comme $P(0{,}04) = 100$ et que $P(y)$ est strictement décroissante en $y$, son taux actuariel vérifie $y < 4\,\%$ (exactement $y \approx 3{,}980\,\%$).
+      3. Coupon couru : $CC = 4 \times \frac{90}{365} \approx 0{,}9863 \approx 0{,}99$ EUR. Prix plein : $P_{\text{plein}} = 100{,}04 + 0{,}99 = 101{,}03$ EUR.
+    bareme:
+      - critere: "Prix zéro-coupon $P \\approx 100{,}04$ EUR"
+        points: 4
+      - critere: "Sur le pair et $y < 4\\,\\%$"
+        points: 3
+      - critere: "Coupon couru $0{,}99$ EUR et prix plein $101{,}03$ EUR"
+        points: 3
+
+  - id: ex-obl-barbell-bullet
+    palier: 2
+    minutes: 15
+    titre: "Portefeuille Barbell vs Bullet : même duration, convexités différentes"
+    enonce: |
+      La courbe des taux est plate à $y = 4\,\%$. On compare deux portefeuilles de valeur $100$ EUR composés de zéro-coupons :
+      - **Bullet** : $100\,\%$ dans un zéro-coupon de maturité $5$ ans.
+      - **Barbell** : poids $w_1$ dans un zéro-coupon $2$ ans et poids $w_2 = 1 - w_1$ dans un zéro-coupon $10$ ans.
+      1. Déterminer $w_1$ et $w_2$ pour que le Barbell ait exactement la même duration de Macaulay ($D = 5$ ans) que le Bullet.
+      2. Calculer la convexité $C_{\text{bullet}}$ du Bullet et la convexité $C_{\text{barbell}} = w_1 C_2 + w_2 C_{10}$ du Barbell.
+      3. Pour un choc parallèle de $\Delta y = +1\,\%$, estimer l'écart de performance $\frac{\Delta P_{\text{barbell}}}{P} - \frac{\Delta P_{\text{bullet}}}{P}$ à l'ordre $2$.
+    indices:
+      - "Résoudre $2 w_1 + 10(1 - w_1) = 5$."
+      - "Utiliser $C_T = \\frac{T(T+1)}{(1+y)^2}$ pour $T = 2, 5, 10$ avec $(1+y)^2 = 1{,}0816$."
+      - "À duration égale, le terme d'ordre $1$ s'annule : l'écart vaut $\\frac{1}{2}(C_{\\text{barbell}} - C_{\\text{bullet}})(\\Delta y)^2$."
+    correction: |
+      1. $2 w_1 + 10(1 - w_1) = 5 \iff 10 - 8 w_1 = 5 \iff w_1 = \frac{5}{8} = 62{,}5\,\%$ et $w_2 = \frac{3}{8} = 37{,}5\,\%$.
+      2. Avec $(1 + y)^2 = 1{,}04^2 = 1{,}0816$ :
+         - $C_{\text{bullet}} = \frac{5 \times 6}{1{,}0816} = \frac{30}{1{,}0816} \approx 27{,}7367$.
+         - $C_2 = \frac{2 \times 3}{1{,}0816} = \frac{6}{1{,}0816} \approx 5{,}5473$ et $C_{10} = \frac{10 \times 11}{1{,}0816} = \frac{110}{1{,}0816} \approx 101{,}7012$.
+         - $C_{\text{barbell}} = \frac{5}{8} C_2 + \frac{3}{8} C_{10} = \frac{30 + 330}{8 \times 1{,}0816} = \frac{45}{1{,}0816} \approx 41{,}6050$.
+         Le Barbell a une convexité $50\,\%$ plus élevée que le Bullet ($41{,}61$ contre $27{,}74$) !
+      3. Comme les durations modifiées sont identiques ($5 / 1{,}04 \approx 4{,}8077$), l'écart à l'ordre $2$ pour $\Delta y = 0{,}01$ vaut :
+         $$\frac{1}{2}(C_{\text{barbell}} - C_{\text{bullet}})(\Delta y)^2 = \frac{1}{2}\cdot\frac{15}{1{,}0816}\cdot 10^{-4} \approx +6{,}93 \times 10^{-4} \approx +0{,}069\,\% \quad (+6{,}9\text{ pb}).$$
+         Ce gain est positif que les taux montent ($+1\,\%$) ou baissent ($-1\,\%$) !
+    bareme:
+      - critere: "Poids $w_1 = 5/8$ et $w_2 = 3/8$"
+        points: 3
+      - critere: "Convexités $C_{\\text{bullet}} \\approx 27{,}74$ et $C_{\\text{barbell}} \\approx 41{,}61$"
+        points: 4
+      - critere: "Écart d'ordre 2 ($+6{,}9$ pb)"
+        points: 3
+
+  - id: ex-obl-immunisation-redington
+    palier: 3
+    minutes: 15
+    titre: "Immunisation d'un passif assureur et vérification de sur-convexité"
+    enonce: |
+      Un assureur doit payer un passif unique de $L_H = 10\,000\,000$ EUR dans $H = 6$ ans. Le taux de marché (courbe plate) est $y_0 = 5\,\%$.
+      Il dispose de deux obligations zéro-coupon : l'une de maturité $T_1 = 3$ ans et l'autre de maturité $T_2 = 12$ ans.
+      1. Calculer la valeur actuelle $L(y_0)$ du passif à immuniser.
+      2. Quels montants $A_1$ et $A_2$ (en valeur actuelle) investir dans chaque zéro-coupon pour satisfaire les deux premières conditions de Redington ?
+      3. Vérifier la troisième condition de Redington ($C(A) > C(L)$) et calculer le surplus exact $A(y) - L(y)$ si les taux sautent immédiatement à $y = 7\,\%$ ou tombent à $y = 3\,\%$.
+    indices:
+      - "$L(y_0) = 10^7 / 1{,}05^6$."
+      - "Résoudre $w_1 + w_2 = 1$ et $3 w_1 + 12 w_2 = 6$, puis $A_i = w_i L(y_0)$."
+      - "Les nominaux détenus sont $N_1 = A_1 (1{,}05)^3$ et $N_2 = A_2 (1{,}05)^{12}$ ; évaluer $A(y) = N_1/(1+y)^3 + N_2/(1+y)^{12}$."
+    correction: |
+      1. $L(0{,}05) = \frac{10\,000\,000}{1{,}05^6} \approx 7\,462\,153{,}97$ EUR.
+      2. $3 w_1 + 12(1 - w_1) = 6 \iff 9 w_1 = 6 \iff w_1 = \frac{2}{3}$ et $w_2 = \frac{1}{3}$.
+         On investit $A_1 = \frac{2}{3} L(0{,}05) \approx 4\,974\,769{,}31$ EUR dans le $3$ ans et $A_2 = \frac{1}{3} L(0{,}05) \approx 2\,487\,384{,}66$ EUR dans le $12$ ans.
+      3. **Convexité** : avec $(1{,}05)^2 = 1{,}1025$,
+         - $C(L) = \frac{6 \times 7}{1{,}1025} = \frac{42}{1{,}1025} \approx 38{,}095$.
+         - $C(A) = \frac{2}{3}\cdot\frac{3 \times 4}{1{,}1025} + \frac{1}{3}\cdot\frac{12 \times 13}{1{,}1025} = \frac{8 + 52}{1{,}1025} = \frac{60}{1{,}1025} \approx 54{,}422 > C(L)$.
+         La troisième condition est strictement vérifiée !
+         **Chocs exacts** : avec $N_1 = A_1 \times 1{,}05^3 \approx 5\,758\,917{,}32$ EUR et $N_2 = A_2 \times 1{,}05^{12} \approx 4\,466\,985{,}47$ EUR :
+         - À $y = 7\,\%$ : $A(0{,}07) \approx 6\,684\,387$ EUR contre $L(0{,}07) \approx 6\,663\,422$ EUR $\implies$ **surplus $+20\,965$ EUR** !
+         - À $y = 3\,\%$ : $A(0{,}03) \approx 8\,403\,279$ EUR contre $L(0{,}03) \approx 8\,374\,843$ EUR $\implies$ **surplus $+28\,436$ EUR** !
+         Dans les deux sens, le portefeuille immunisé dégage un surplus positif grâce à sa sur-convexité (asymétrique en raison du terme d'ordre $3$).
+    bareme:
+      - critere: "Valeur actuelle $L(0{,}05) \\approx 7{,}462$ M EUR et poids $2/3, 1/3$"
+        points: 3
+      - critere: "Preuve $C(A) = 60/1{,}1025 > C(L) = 42/1{,}1025$"
+        points: 4
+      - critere: "Surplus positif aux deux chocs ($\\approx +21$ k et $+28$ k EUR)"
+        points: 3
+
+  - id: ex-obl-formule-fermee-concours
+    palier: 4
+    minutes: 20
+    titre: "Duration d'une obligation au pair et lien avec la variance des dates"
+    enonce: |
+      1. À l'aide de la série géométrique et de sa dérivée (chapitre 3.2), démontrer que pour une obligation **au pair** ($c = y > 0$) de maturité $T$ années à coupons annuels, la duration de Macaulay vaut :
+         $$D_{\text{pair}}(T, y) = \frac{1 + y}{y}\left(1 - \frac{1}{(1 + y)^T}\right).$$
+         Quelle est sa limite lorsque $T \to +\infty$ ?
+      2. En capitalisation continue, le prix vaut $P(y) = \sum_{t=1}^T F_t e^{-y t}$ ($F_t \geqslant 0$). En introduisant la variable aléatoire discrète $\tau$ prenant la valeur $t$ avec probabilité $w_t = \frac{F_t e^{-y t}}{P(y)}$, démontrer que :
+         $$D = \E(\tau), \qquad C = \frac{P''(y)}{P(y)} = \E(\tau^2) = D^2 + \V(\tau).$$
+      3. En déduire par l'inégalité $\V(\tau) \geqslant 0$ que parmi tous les portefeuilles de même duration continue $D$, le zéro-coupon de maturité $D$ est celui de **convexité minimale**.
+    indices:
+      - "Pour (1), écrire $P(y) = c N \\sum_{t=1}^T (1+y)^{-t} + N(1+y)^{-T}$, dériver la formule fermée $P(y) = N\\frac{c}{y}(1 - (1+y)^{-T}) + N(1+y)^{-T}$ par rapport à $y$, puis évaluer en $c = y$ !"
+      - "Pour (2), calculer $P'(y) = -\\sum t F_t e^{-yt}$ et $P''(y) = \\sum t^2 F_t e^{-yt}$, puis diviser par $P(y)$."
+      - "Pour (3), $\\V(\\tau) = 0 \\iff \\tau$ est constante égale à $D$ (flux concentré en une seule date)."
+    correction: |
+      1. Pour tout $y > 0$, la somme géométrique donne :
+         $$P(y) = N\left[\frac{c}{y}\left(1 - (1+y)^{-T}\right) + (1+y)^{-T}\right].$$
+         En dérivant par rapport à $y$ (à $c$ fixé) :
+         $$P'(y) = N\left[-\frac{c}{y^2}\left(1 - (1+y)^{-T}\right) + \frac{c}{y} T(1+y)^{-T-1} - T(1+y)^{-T-1}\right].$$
+         En évaluant au pair ($c = y$, où $P(y) = N$), les deux derniers termes se simplifient exactement ! Il reste :
+         $$P'(y)\big|_{c=y} = -\frac{N}{y}\left(1 - (1+y)^{-T}\right) \implies D_{\text{mod}} = -\frac{P'(y)}{N} = \frac{1}{y}\left(1 - \frac{1}{(1+y)^T}\right),$$
+         et donc $D_{\text{pair}}(T, y) = (1 + y) D_{\text{mod}} = \frac{1 + y}{y}\left(1 - \frac{1}{(1+y)^T}\right)$.
+         Lorsque $T \to +\infty$, $(1+y)^{-T} \to 0$, donc $D_{\text{pair}}(T, y) \to \frac{1 + y}{y}$ (la duration de la perpétuité !).
+      2. Les poids $w_t = \frac{F_t e^{-yt}}{P(y)} \geqslant 0$ vérifient $\sum_{t=1}^T w_t = 1$ : ils définissent une loi de probabilité sur $\{1, \dots, T\}$.
+         - $P'(y) = -\sum_{t=1}^T t F_t e^{-yt} \implies D = -\frac{P'(y)}{P(y)} = \sum_{t=1}^T t w_t = \E(\tau)$.
+         - $P''(y) = \sum_{t=1}^T t^2 F_t e^{-yt} \implies C = \frac{P''(y)}{P(y)} = \sum_{t=1}^T t^2 w_t = \E(\tau^2) = \E(\tau)^2 + \V(\tau) = D^2 + \V(\tau)$ (Koenig-Huygens !).
+      3. Comme $\V(\tau) \geqslant 0$, on a $C = D^2 + \V(\tau) \geqslant D^2$, avec égalité ssi $\V(\tau) = 0$, c'est-à-dire ssi tous les flux sont concentrés à la date unique $D$ (un zéro-coupon !). Plus les flux sont **dispersés** dans le temps (portefeuille Barbell), plus $\V(\tau)$ — et donc la convexité — est grande !
+    bareme:
+      - critere: "Démonstration complète de $D_{\\text{pair}}(T, y)$ et limite $\\frac{1+y}{y}$"
+        points: 4
+      - critere: "Preuve $D = \\E(\\tau)$ et $C = D^2 + \\V(\\tau)$"
+        points: 4
+      - critere: "Interprétation dispersion / convexité minimale du zéro-coupon"
+        points: 2

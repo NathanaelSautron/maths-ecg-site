@@ -1,0 +1,42 @@
+id: fin-obligations
+titre: "Obligations : taux actuariel, duration et convexité"
+prerequis: [suites, series, developpements-limites]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Finance : prix d'une obligation, coupon couru, taux actuariel (YTM) et courbe zéro-coupon"
+    - "Finance : duration de Macaulay, sensibilité (duration modifiée) et convexité (DL d'ordre 2)"
+    - "Finance : immunisation d'un passif obligataire et limites des chocs parallèles"
+manuel:
+  - source: complements
+    chapitre: "Module 8 Finance — Obligations et sensibilité aux taux"
+    pages: "1-20"
+    note: "Chapitre finance de marché : valorisation obligataire et gestion du risque de taux."
+objectif:
+  savoirFaire:
+    - Calculer le prix d'une obligation à taux fixe, son coupon couru et son taux actuariel (YTM)
+    - Calculer et interpréter la duration de Macaulay et la duration modifiée (sensibilité)
+    - Calculer la convexité et appliquer le développement limité d'ordre 2 du prix face à un choc de taux
+    - Immuniser un passif unique contre une déformation parallèle de la courbe des taux
+finance:
+  titre: "Choc de taux de +200 pb sur une obligation au pair à 3 ans"
+  probleme: |
+    On détient une obligation de nominal $N = 100$ EUR, maturité $T = 3$ ans, versant un coupon annuel de $5\,\%$ ($F_1 = 5$, $F_2 = 5$, $F_3 = 105$), cotée au taux actuariel initial $y = 5\,\%$.
+    1. Vérifier son prix initial $P(5\,\%)$ et calculer sa duration de Macaulay $D$, sa sensibilité $D_{\text{mod}}$ et sa convexité $C$.
+    2. Estimer son nouveau prix après une hausse brutale de taux $\Delta y = +2\,\%$ ($y = 7\,\%$) par la tangente (ordre 1), puis par l'approximation ordre 2 (duration + convexité), et comparer au prix exact $P(7\,\%)$.
+  resolution: |
+    1. Comme le taux de coupon égale le taux actuariel ($5\,\%$), l'obligation cote **au pair** : $P(0{,}05) = 100$ EUR.
+       - **Duration de Macaulay** :
+         $$D = \frac{1}{100}\left(1\cdot\frac{5}{1{,}05} + 2\cdot\frac{5}{1{,}05^2} + 3\cdot\frac{105}{1{,}05^3}\right) \approx \frac{4{,}7619 + 9{,}0703 + 272{,}1088}{100} \approx 2{,}8594\text{ ans}.$$
+       - **Sensibilité (duration modifiée)** : $D_{\text{mod}} = \frac{D}{1 + y} = \frac{2{,}8594}{1{,}05} \approx 2{,}7232$.
+       - **Convexité** :
+         $$C = \frac{1}{100 \times 1{,}05^2}\left(2\cdot\frac{5}{1{,}05} + 6\cdot\frac{5}{1{,}05^2} + 12\cdot\frac{105}{1{,}05^3}\right) \approx \frac{1125{,}17}{110{,}25} \approx 10{,}2056.$$
+    2. Pour $\Delta y = +0{,}02$ :
+       - **Ordre 1 (duration)** : $\frac{\Delta P}{P} \approx -2{,}7232 \times 0{,}02 = -5{,}4465\,\% \implies P_{\text{lin}} \approx 94{,}55$ EUR.
+       - **Ordre 2 (duration + convexité)** : $-5{,}4465\,\% + \frac{1}{2} \times 10{,}2056 \times 0{,}02^2 = -5{,}4465\,\% + 0{,}2041\,\% = -5{,}2424\,\% \implies P_{\text{quad}} \approx 94{,}76$ EUR.
+       - **Prix exact** : $P(0{,}07) = \frac{5}{1{,}07} + \frac{5}{1{,}07^2} + \frac{105}{1{,}07^3} \approx 94{,}75$ EUR. L'erreur tombe de $20$ centimes à moins de $1$ centime !
+visualisations:
+  - id: obligation-convexite
+    titre: "Courbe prix-taux, tangente (duration) et parabole (convexité)"
+    description: "Fais varier le coupon, la maturité T et le taux y₀ pour voir la courbure convexe de P(y) et l'amélioration apportée par la convexité."

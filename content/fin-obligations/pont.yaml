@@ -1,0 +1,15 @@
+pont:
+  titre: "Obligations en gestion d'actifs : risque de taux, ALM et convexité négative"
+  sections:
+    - titre: Gestion Actif-Passif (ALM) des assureurs et fonds de pension
+      horsProgramme: true
+      contenu: |
+        Les assureurs-vie et fonds de pension utilisent l'immunisation par duration (et par *Key Rate Durations*, sensibilités à chaque point clé de la courbe : 2 ans, 5 ans, 10 ans, 30 ans) pour aligner la sensibilité de leurs obligations souveraines et swaps de taux sur leurs engagements long terme.
+    - titre: "Crise bancaire 2023 (SVB) : le coût d'une duration non couverte"
+      horsProgramme: true
+      contenu: |
+        Un portefeuille d'obligations souveraines 10 ans ($D_{\text{mod}} \approx 8{,}5$) jugé « sans risque de crédit » perd environ $-25\,\%$ en valeur de marché si les taux montent de $+300$ pb. En 2023, la détention massive d'obligations longues non couvertes contre le risque de taux a suffi à provoquer des pertes latentes majeures lors du relèvement rapide des taux directeurs.
+    - titre: Convexité négative des obligations callable et des MBS
+      horsProgramme: true
+      contenu: |
+        Une obligation *callable* (remboursable par anticipation par l'émetteur) ou un prêt hypothécaire américain (MBS) intègre une option vendue par l'investisseur : si les taux baissent fortement, l'emprunteur refinance et le prix plafonne autour du prix de rappel, inversant la courbure ($P''(y) < 0$, **convexité négative**).

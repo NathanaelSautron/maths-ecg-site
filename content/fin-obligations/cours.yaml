@@ -1,0 +1,121 @@
+rappelECT: |
+  **En 2 minutes (actualisation et Taylor ordre 2).** Un flux $F_t$ perçu à la date $t$ actualisé au taux annuel $y > -1$ vaut $\frac{F_t}{(1 + y)^t}$ (chapitre 0.3). Si une fonction $P$ est deux fois dérivable en $y_0$, son développement de Taylor à l'ordre $2$ (chapitre 3.1) s'écrit $P(y_0 + \Delta y) = P(y_0) + P'(y_0)\Delta y + \frac{1}{2}P''(y_0)(\Delta y)^2 + o((\Delta y)^2)$. Toute la gestion du risque de taux obligataire repose sur ces deux formules !
+
+etapes:
+  - id: prix-ytm-zc
+    titre: "Prix d'une obligation, coupon couru, YTM et courbe zéro-coupon"
+    intuition: |
+      Une obligation à taux fixe est un échéancier certain de flux futurs $(F_1, \dots, F_T)$ : des coupons périodiques $C = c N$ et le remboursement du nominal $N$ à maturité. Son prix est simplement la somme actualisée de ces flux. Sur le marché, on cote souvent le prix **pied de coupon** (*clean price*), alors que l'acheteur paie le prix **plein** (*dirty price* = pied de coupon + coupon couru).
+    exemple: |
+      Une obligation zéro-coupon de nominal $N = 100$ EUR à $T = 5$ ans, au taux zéro-coupon $z_5 = 4\,\%$, vaut $P = \frac{100}{1{,}04^5} \approx 82{,}19$ EUR. Si le marché la cote $80$ EUR, son taux actuariel implicite est $y = (100 / 80)^{1/5} - 1 \approx 4{,}564\,\%$.
+    enonce: |
+      **Définitions *(calculs exacts)*.** Soit une obligation versant des flux positifs ou nuls $F_t \geqslant 0$ (non tous nuls) aux dates $t \in \{1, \dots, T\}$ (flux annuel : $F_t = c N$ pour $t < T$, $F_T = (1 + c) N$).
+      - **Valorisation par la courbe zéro-coupon** $(z_t)_{1 \leqslant t \leqslant T}$ (absence d'arbitrage) :
+        $$P_{\text{plein}} = \sum_{t=1}^T \frac{F_t}{(1 + z_t)^t}.$$
+      - **Taux actuariel (YTM, *Yield to Maturity*)** : unique taux constant $y > -1$ tel que
+        $$P(y) = \sum_{t=1}^T \frac{F_t}{(1 + y)^t} = P_{\text{plein}}.$$
+        *(Existence et unicité démontrées par le TVI car $P$ est continue et strictement décroissante sur $]-1, +\infty[$ de $+\infty$ à $0$.)*
+      - **Au pair / sur le pair / sous le pair** : $P(y) = N \iff y = c$ ; $P(y) > N \iff y < c$ ; $P(y) < N \iff y > c$.
+      - **Coupon couru** (*accrued interest*) : entre deux dates de coupon, $CC = C \times \frac{\text{jours écoulés}}{\text{jours de la période}}$, et $P_{\text{plein}} = P_{\text{pied}} + CC$.
+    piege: |
+      Le taux actuariel $y$ suppose implicitement que tous les coupons intermédiaires sont réinvestis au même taux $y$ jusqu'à l'échéance. Deux obligations de même maturité mais de coupons différents n'ont donc **pas** forcément le même YTM si la courbe zéro-coupon n'est pas plate !
+    question:
+      id: q-obl-pair
+      type: vraifaux
+      enonce: "Si le taux actuariel $y$ d'une obligation à taux fixe est strictement supérieur à son taux de coupon $c$, alors son prix est strictement inférieur au nominal $N$ (sous le pair)."
+      reponse: true
+      explication: "Vrai : $P(y)$ est strictement décroissante en $y$ et $P(c) = N$, donc $y > c \\implies P(y) < N$."
+
+  - id: duration-sensibilite
+    titre: "Duration de Macaulay et sensibilité (duration modifiée)"
+    intuition: |
+      La **duration de Macaulay** est la date moyenne pondérée à laquelle tu récupères ton argent, chaque flux étant pondéré par sa part dans le prix actuel. La **sensibilité** (ou duration modifiée) traduit cette durée en pourcentage de variation du prix pour une variation de taux de $1\,\%$ : plus tu récupères ton argent tard, plus le prix est sensible aux taux !
+    exemple: |
+      Pour un zéro-coupon de maturité $T = 10$ ans au taux $y = 4\,\%$, il n'y a qu'un seul flux à $t = 10$ : donc $D_{\text{Mac}} = 10$ ans, et $D_{\text{mod}} = \frac{10}{1{,}04} \approx 9{,}615$. Une hausse de taux de $+0{,}10\,\%$ ($+10$ pb) fait baisser son prix d'environ $0{,}96\,\%$.
+    enonce: |
+      **Définitions et propriétés *(démontrées)*.** Pour $P(y) = \sum_{t=1}^T \frac{F_t}{(1 + y)^t}$ ($F_t \geqslant 0$, non tous nuls) :
+      - **Duration de Macaulay** (en années) :
+        $$D = \frac{1}{P(y)} \sum_{t=1}^T t \cdot \frac{F_t}{(1 + y)^t} = \sum_{t=1}^T w_t \, t, \qquad \text{où } w_t = \frac{F_t / (1 + y)^t}{P(y)} \geqslant 0,\ \sum_{t=1}^T w_t = 1.$$
+      - **Sensibilité (duration modifiée)** : en dérivant $P(y)$ par rapport à $y$,
+        $$P'(y) = -\sum_{t=1}^T \frac{t F_t}{(1 + y)^{t+1}} = -\frac{D}{1 + y} P(y) \implies D_{\text{mod}} = -\frac{P'(y)}{P(y)} = \frac{D}{1 + y}.$$
+      - **Approximation linéaire (ordre 1)** : $\frac{\Delta P}{P} \approx -D_{\text{mod}}\,\Delta y$, et **DV01** (*Dollar Value of a 01*, variation pour $+1$ pb $= 10^{-4}$) : $\mathrm{DV01} = D_{\text{mod}} \cdot P \cdot 10^{-4}$.
+      - **Cas particuliers** *(démontrés)* :
+        - Zéro-coupon de maturité $T$ : $D = T$, $D_{\text{mod}} = \frac{T}{1 + y}$.
+        - Perpétuité à coupon constant $C$ ($y > 0$, chapitre 3.2) : $P(y) = \frac{C}{y} \implies D_{\text{mod}} = \frac{1}{y}$ et $D = \frac{1 + y}{y}$.
+        - Portefeuille d'obligations de poids en valeur $\alpha_i$ (pour un choc parallèle) : $D_{\text{mod, port}} = \sum_i \alpha_i D_{\text{mod}, i}$.
+    piege: |
+      Confondre $D$ (Macaulay) et $D_{\text{mod}} = \frac{D}{1 + y}$ (sensibilité) ! En capitalisation **continue** ($P(y) = \sum F_t e^{-yt}$), les deux coïncident ($-P'/P = D$), mais en capitalisation **annuelle** (convention standard des obligations européennes), il faut diviser par $1 + y$.
+    question:
+      id: q-obl-dmod-perp
+      type: numerique
+      enonce: "Quelle est la duration de Macaulay $D$ (en années) d'une obligation perpétuelle à coupon annuel constant lorsque le taux actuariel vaut $y = 5\\,\\%$ ?"
+      reponse: 21
+      tolerance: 0.01
+      explication: "Pour une perpétuité, $D = \\frac{1 + y}{y} = \\frac{1{,}05}{0{,}05} = 21$ ans (et $D_{\\text{mod}} = \\frac{1}{0{,}05} = 20$)."
+
+  - id: convexite-dl2
+    titre: "Convexité et développement limité d'ordre 2"
+    intuition: |
+      La courbe $y \mapsto P(y)$ est **strictement convexe** ($P''(y) > 0$) : elle se situe toujours **au-dessus** de sa tangente ! Conséquence financière majeure : pour un détenteur d'obligation (position longue), la convexité est toujours un **bonus** — quand les taux baissent, le prix monte *plus* que ne le prédit la duration ; quand les taux montent, le prix baisse *moins* que ne le prédit la duration.
+    exemple: |
+      Pour un zéro-coupon de maturité $T = 10$ ans à $y = 4\,\%$, la convexité vaut $C = \frac{T(T+1)}{(1+y)^2} = \frac{110}{1{,}04^2} \approx 101{,}70$. Pour un choc $\Delta y = +2\,\%$, la correction de convexité vaut $+\frac{1}{2} \times 101{,}70 \times 0{,}02^2 \approx +2{,}03\,\%$ : énorme !
+    enonce: |
+      **Définition et théorème *(démontrés)*.** En dérivant une seconde fois $P(y) = \sum_{t=1}^T F_t (1 + y)^{-t}$ :
+      $$P''(y) = \sum_{t=1}^T \frac{t(t + 1) F_t}{(1 + y)^{t+2}} > 0.$$
+      On définit la **convexité** $C$ par :
+      $$C = \frac{P''(y)}{P(y)} = \frac{1}{P(y)(1 + y)^2} \sum_{t=1}^T t(t + 1) \frac{F_t}{(1 + y)^t} > 0.$$
+      Par la formule de Taylor à l'ordre $2$ (chapitre 3.1) :
+      $$\frac{\Delta P}{P} = \frac{P(y + \Delta y) - P(y)}{P(y)} = -D_{\text{mod}}\,\Delta y + \frac{1}{2} C\,(\Delta y)^2 + o\bigl((\Delta y)^2\bigr).$$
+      - **Propriété géométrique** : comme $P'' > 0$ sur $]-1, +\infty[$, $P$ est strictement convexe, donc pour tout $\Delta y \neq 0$,
+        $$P(y + \Delta y) > P(y)\bigl(1 - D_{\text{mod}}\,\Delta y\bigr).$$
+      - **Zéro-coupon** : $C = \frac{T(T + 1)}{(1 + y)^2}$. **Perpétuité** : $P(y) = C_0/y \implies C = \frac{2}{y^2}$.
+    piege: |
+      Ne pas oublier le facteur **$\frac{1}{2}$** devant $C\,(\Delta y)^2$ dans la formule de Taylor ! Par ailleurs, certaines plateformes (Bloomberg) affichent la convexité divisée par $100$ (pour un choc exprimé en points de pourcentage) : toujours vérifier la convention d'unités.
+    question:
+      id: q-obl-conv-zc
+      type: numerique
+      enonce: "Quelle est la convexité $C$ d'un zéro-coupon de maturité $T = 4$ ans au taux $y = 0\\,\\%$ ?"
+      reponse: 20
+      tolerance: 0.01
+      explication: "$C = \\frac{T(T+1)}{(1+y)^2} = \\frac{4 \\times 5}{1^2} = 20$."
+
+  - id: immunisation-limites
+    titre: "Immunisation d'un passif et limites des chocs parallèles"
+    intuition: |
+      Un assureur ou un fonds de pension doit verser un passif certain $L$ dans $H$ années (par exemple $10$ M EUR dans $7$ ans). Si les taux baissent, la valeur de ses obligations monte mais le réinvestissement des coupons rapporte moins ; si les taux montent, c'est l'inverse. **Immuniser** le portefeuille consiste à caler la duration (et la convexité) de l'actif sur celle du passif pour que ces deux effets se compensent exactement !
+    exemple: |
+      Pour immuniser un passif unique dans $H = 5$ ans de valeur actuelle $100$ EUR à l'aide d'un zéro-coupon $2$ ans ($D_1 = 2$) et d'un zéro-coupon $10$ ans ($D_2 = 10$), il faut $w_1 + w_2 = 1$ et $2 w_1 + 10 w_2 = 5 \implies w_2 = \frac{3}{8} = 37{,}5\,\%$, $w_1 = \frac{5}{8} = 62{,}5\,\%$. De plus, la convexité de ce portefeuille *barbell* est supérieure à celle du passif ($5$ ans) : l'actif domine le passif pour tout choc parallèle !
+    enonce: |
+      **Théorème — Immunisation de Redington *(démontré à l'ordre 2)*.** Soit un actif de valeur $A(y)$ et un passif de valeur $L(y)$ tels qu'au taux courant $y_0$, $A(y_0) = L(y_0)$. Pour que le surplus $S(y) = A(y) - L(y)$ admette un **minimum local en $y_0$** ($S(y) \geqslant 0$ au voisinage de $y_0$) face à tout choc parallèle $\Delta y$, il suffit que :
+      1. **Appariement de valeur** : $A(y_0) = L(y_0)$ ;
+      2. **Appariement de duration** : $D_{\text{mod}}(A) = D_{\text{mod}}(L)$ (soit $S'(y_0) = 0$) ;
+      3. **Sur-convexité** : $C(A) > C(L)$ (soit $S''(y_0) > 0$).
+
+      **Limites pratiques *(constats de marché)*.**
+      - L'immunisation de Redington suppose des **déformations parallèles** de la courbe des taux ($\Delta z_t = \Delta y$ identique pour toutes les maturités). En pratique, la courbe se pentifie, s'aplatit ou se tord (*twist* / *butterfly* — voir ACP des taux au chapitre 7.2 !).
+      - La duration évolue avec le temps et les taux : l'immunisation doit être **rééquilibrée dynamiquement**.
+      - Les obligations avec options intégrées (*callable* / *putable*) peuvent avoir une **convexité négative** (les prêts hypothécaires américains MBS).
+    piege: |
+      À duration égale, un portefeuille **barbell** (maturités courtes + longues, ex. 2 ans + 10 ans) a une convexité **strictement supérieure** à un portefeuille **bullet** (maturité concentrée à 5 ans), mais un rendement (YTM) généralement légèrement inférieur si la courbe est concave : la convexité a un prix !
+    question:
+      id: q-obl-immun-cond
+      type: qcm
+      enonce: "Pour immuniser un actif $A(y)$ contre un passif $L(y)$ (avec $A(y_0) = L(y_0)$) selon Redington, quelles conditions faut-il sur la duration modifiée et la convexité ?"
+      choix:
+        - "$D_{\\text{mod}}(A) > D_{\\text{mod}}(L)$ et $C(A) = C(L)$"
+        - "$D_{\\text{mod}}(A) = D_{\\text{mod}}(L)$ et $C(A) < C(L)$"
+        - "$D_{\\text{mod}}(A) = D_{\\text{mod}}(L)$ et $C(A) > C(L)$"
+        - "$D_{\\text{mod}}(A) = 0$ et $C(A) = 0$"
+      reponses: [2]
+      explication: "$S'(y_0) = 0 \\iff D_{\\text{mod}}(A) = D_{\\text{mod}}(L)$ et $S''(y_0) > 0 \\iff C(A) > C(L)$."
+
+methodes:
+  - id: m-obl-prix-dur
+    si: "On donne les flux $F_1, \\dots, F_T$ et le taux actuariel $y$."
+    alors: "Construire un tableau à 4 colonnes : $t$, $PV_t = F_t/(1+y)^t$, $t \\cdot PV_t$, et $t(t+1) \\cdot PV_t$. Sommer les colonnes pour obtenir $P$, $D = \\sum t\\,PV_t / P$, $D_{\\text{mod}} = D/(1+y)$ et $C = \\sum t(t+1)PV_t / (P(1+y)^2)$."
+  - id: m-obl-choc
+    si: "On demande l'impact d'un choc de taux $\\Delta y$ sur le prix d'une obligation ou d'un portefeuille."
+    alors: "Exprimer $\\Delta y$ en décimal ($+50$ pb $= +0{,}005$), puis calculer $\\frac{\\Delta P}{P} \\approx -D_{\\text{mod}}\\,\\Delta y + \\frac{1}{2} C\\,(\\Delta y)^2$ (attention au signe moins devant $D_{\\text{mod}}$ et au facteur $1/2$ devant $C$)."
+  - id: m-obl-immun
+    si: "On veut immuniser un passif de valeur $L$ et duration $D_L$ avec deux obligations $1$ et $2$."
+    alors: "Résoudre le système linéaire $w_1 + w_2 = 1$ et $w_1 D_1 + w_2 D_2 = D_L$ (si $D_1 < D_L < D_2$, les poids sont positifs), puis vérifier que la convexité pondérée $w_1 C_1 + w_2 C_2$ dépasse $C_L$."

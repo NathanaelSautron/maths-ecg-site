@@ -1,0 +1,76 @@
+code:
+  - id: py-obl-metriques
+    langage: python
+    titre: "Prix, duration de Macaulay, duration modifiée et convexité"
+    consigne: "Écris metriques_obligation(flux, y) qui prend une liste de flux annuels [F_1, ..., F_T] et un taux actuariel y, et retourne (prix, D_mac, D_mod, convexite)."
+    code: |
+      def metriques_obligation(flux, y):
+          # À compléter
+          return 0.0, 0.0, 0.0, 0.0
+    solution: |
+      def metriques_obligation(flux, y):
+          pvs = [f / ((1.0 + y) ** t) for t, f in enumerate(flux, start=1)]
+          prix = sum(pvs)
+          d_mac = sum(t * pv for t, pv in enumerate(pvs, start=1)) / prix
+          d_mod = d_mac / (1.0 + y)
+          conv = sum(t * (t + 1) * pv for t, pv in enumerate(pvs, start=1)) / (prix * ((1.0 + y) ** 2))
+          return prix, d_mac, d_mod, conv
+    test: |
+      p, dm, dmod, c = metriques_obligation([5.0, 5.0, 105.0], 0.05)
+      assert abs(p - 100.0) < 1e-9
+      assert abs(dm - 2.85941043) < 1e-5
+      assert abs(dmod - 2.72324803) < 1e-5
+      assert abs(c - 10.205624) < 1e-4
+      print(f"P={p:.2f}, D={dm:.4f}, D_mod={dmod:.4f}, C={c:.4f}")
+
+  - id: py-obl-ytm-newton
+    langage: python
+    titre: "Calcul numérique du taux actuariel (YTM) par Newton-Raphson"
+    consigne: "Écris calcul_ytm(flux, prix_cible, y0=0.05) qui résout P(y) = prix_cible par la méthode de Newton en utilisant la dérivée exacte P'(y)."
+    code: |
+      def calcul_ytm(flux, prix_cible, y0=0.05):
+          # À compléter : itérer y <- y - (P(y) - prix_cible) / P'(y)
+          return 0.0
+    solution: |
+      def calcul_ytm(flux, prix_cible, y0=0.05):
+          y = y0
+          for _ in range(50):
+              p = sum(f / ((1.0 + y) ** t) for t, f in enumerate(flux, start=1))
+              dp = -sum(t * f / ((1.0 + y) ** (t + 1)) for t, f in enumerate(flux, start=1))
+              step = (p - prix_cible) / dp
+              y -= step
+              if abs(step) < 1e-12:
+                  break
+          return y
+    test: |
+      y = calcul_ytm([5.0, 5.0, 105.0], 94.751368)
+      assert abs(y - 0.07) < 1e-6, f"y={y}"
+      y2 = calcul_ytm([4.0, 104.0], 100.037345)
+      assert abs(y2 - 0.039802) < 1e-4, f"y2={y2}"
+      print(f"YTM(94.75)={y*100:.4f}%, YTM(100.04)={y2*100:.4f}%")
+
+  - id: py-obl-immunisation
+    langage: python
+    titre: "Immunisation Redington d'un passif et stress test"
+    consigne: "Vérifie l'immunisation d'un passif de 10 M EUR à 6 ans (taux 5 %) par deux zéro-coupons (3 ans et 12 ans) : retourne le surplus A(y) - L(y) pour y = 3 %, 5 % et 7 %."
+    code: |
+      def test_immunisation(L_H=10_000_000.0, H=6, T1=3, T2=12, y0=0.05):
+          # À compléter : retourner (surplus_3pct, surplus_5pct, surplus_7pct)
+          return 0.0, 0.0, 0.0
+    solution: |
+      def test_immunisation(L_H=10_000_000.0, H=6, T1=3, T2=12, y0=0.05):
+          L0 = L_H / ((1.0 + y0) ** H)
+          w1 = (T2 - H) / (T2 - T1)
+          w2 = 1.0 - w1
+          N1 = w1 * L0 * ((1.0 + y0) ** T1)
+          N2 = w2 * L0 * ((1.0 + y0) ** T2)
+          def surplus(y):
+              A = N1 / ((1.0 + y) ** T1) + N2 / ((1.0 + y) ** T2)
+              L = L_H / ((1.0 + y) ** H)
+              return A - L
+          return surplus(0.03), surplus(0.05), surplus(0.07)
+    test: |
+      s3, s5, s7 = test_immunisation()
+      assert abs(s5) < 1e-6
+      assert s3 > 20000 and s7 > 20000
+      print(f"Surplus(3%)={s3:+.0f} EUR, Surplus(5%)={s5:+.2f} EUR, Surplus(7%)={s7:+.0f} EUR")

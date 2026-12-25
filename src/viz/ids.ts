@@ -33,5 +33,6 @@ export const VIZ_IDS = [
   'brownien-ito',
   'garch-volatilite',
   'serie-somme-partielle',
+  'obligation-convexite',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];
