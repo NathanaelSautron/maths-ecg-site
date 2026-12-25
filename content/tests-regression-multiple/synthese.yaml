@@ -1,0 +1,24 @@
+resume: "Un test statistique contrôle le risque de faux positif α via la p-valeur ; la régression multiple généralise la projection orthogonale à p facteurs (β̂ = (XᵀX)⁻¹XᵀY), avec Gauss-Markov, t-stats et R² ajusté."
+sections:
+  - titre: Tests d'hypothèses et p-valeur
+    statut: admis
+    contenu: |
+      - Risque de 1re espèce $\alpha = \P_{H_0}(\text{rejet } H_0)$ ; puissance $1 - \beta = \P_{H_1}(\text{rejet } H_0)$.
+      - **$p$-valeur** : probabilité sous $H_0$ d'observer une statistique au moins aussi extrême. Rejet de $H_0 \iff p \leqslant \alpha$.
+      - Jamais interpréter la $p$-valeur comme $\P(H_0 \text{ vraie})$.
+  - titre: Modèle linéaire multiple et MCO
+    statut: demontre
+    contenu: |
+      - $Y = X\beta + \varepsilon$ ($\operatorname{rg}(X) = p < n$) : $\hat{\beta} = (X^\top X)^{-1} X^\top Y$, $\hat{Y} = H Y$ avec $H = X(X^\top X)^{-1} X^\top$ (projecteur orthogonal de trace $p$).
+      - Résidus $e = (I_n - H)Y \perp \operatorname{Im}(X)$ : $X^\top e = 0$.
+  - titre: Propriétés de β̂ et inférence
+    statut: demontre
+    contenu: |
+      - Sous $X$ déterministe de plein rang, $\E(\varepsilon) = 0, \operatorname{Cov}(\varepsilon) = \sigma^2 I_n$ : $\E(\hat{\beta}) = \beta$, $\operatorname{Cov}(\hat{\beta}) = \sigma^2(X^\top X)^{-1}$, $\hat{\sigma}^2 = \frac{\mathrm{SCR}}{n - p}$ sans biais.
+      - **Gauss-Markov** *(admis)* : $\hat{\beta}$ est de variance minimale parmi les estimateurs linéaires sans biais (BLUE).
+      - Sous $\varepsilon \sim \mathcal{N}(0, \sigma^2 I_n)$ *(admis)* : $T_j = \frac{\hat{\beta}_j - \beta_j}{\hat{\sigma}\sqrt{((X^\top X)^{-1})_{j,j}}} \sim \mathcal{T}_{n - p}$.
+  - titre: R² ajusté, multicolinéarité et finance
+    statut: simplifie
+    contenu: |
+      - $R^2_{\text{aj}} = 1 - \frac{n - 1}{n - p}(1 - R^2)$ pénalise l'ajout de facteurs inutiles ; $\mathrm{VIF}_j = \frac{1}{1 - R_j^2}$ détecte la multicolinéarité.
+      - **Finance** : test de significativité d'un alpha, modèles multi-facteurs Fama-French, attention aux tests multiples (*p-hacking*) et à l'hétéroscédasticité.

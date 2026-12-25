@@ -1,0 +1,103 @@
+code:
+  - id: py-trm-ols-complet
+    langage: python
+    titre: Régression linéaire multiple complète (β̂, erreurs-types, t-stats et R² ajusté)
+    consigne: |
+      Complète `ols_multiple(X, y)` (où `X` inclut déjà la colonne de `1`) qui renvoie un dictionnaire contenant `beta`, `se`, `t_stats`, `r2` et `r2_adj`, en utilisant `np.linalg.lstsq` et $\hat{\sigma}^2 = \frac{\mathrm{SCR}}{n - p}$.
+    code: |
+      import numpy as np
+
+      def ols_multiple(X, y):
+          # TODO : calculer beta via np.linalg.lstsq(X, y, rcond=None)[0],
+          # residus, sigma2_hat = SCR/(n-p), cov_beta = sigma2_hat * inv(X.T @ X),
+          # se = sqrt(diag(cov_beta)), t_stats = beta / se, r2 et r2_adj
+          pass
+    solution: |
+      import numpy as np
+
+      def ols_multiple(X, y):
+          X = np.asarray(X, dtype=float)
+          y = np.asarray(y, dtype=float)
+          n, p = X.shape
+          beta = np.linalg.lstsq(X, y, rcond=None)[0]
+          res = y - X @ beta
+          scr = float(np.sum(res ** 2))
+          sct = float(np.sum((y - np.mean(y)) ** 2))
+          sigma2 = scr / (n - p)
+          cov_beta = sigma2 * np.linalg.inv(X.T @ X)
+          se = np.sqrt(np.diag(cov_beta))
+          t_stats = beta / se
+          r2 = 1.0 - scr / sct
+          r2_adj = 1.0 - ((n - 1) / (n - p)) * (1.0 - r2)
+          return {"beta": beta, "se": se, "t_stats": t_stats, "r2": r2, "r2_adj": r2_adj}
+    test: |
+      X = np.array([
+          [1.0, -1.0, -1.0],
+          [1.0, -1.0,  1.0],
+          [1.0,  1.0, -1.0],
+          [1.0,  1.0,  1.0],
+      ])
+      y = np.array([0.0, 4.0, 6.0, 6.0])
+      out = ols_multiple(X, y)
+      assert np.allclose(out["beta"], [4.0, 2.0, 1.0], atol=1e-12)
+      assert np.allclose(out["se"], [1.0, 1.0, 1.0], atol=1e-12)
+      assert np.allclose(out["t_stats"], [4.0, 2.0, 1.0], atol=1e-12)
+      assert abs(out["r2"] - 5.0 / 6.0) < 1e-12
+      assert abs(out["r2_adj"] - 0.5) < 1e-12
+      print("OK : beta=", np.round(out["beta"], 2), "R2_adj=", round(out["r2_adj"], 3))
+
+  - id: py-trm-test-alpha
+    langage: python
+    titre: Calculer la statistique t et la p-valeur asymptotique d'un alpha de gestion
+    consigne: |
+      Écris `test_bilateral_normal(estimateur, se)` qui renvoie `(t_stat, p_valeur)` où $t = \text{estimateur} / \text{se}$ et $p = 2(1 - \Phi(|t|)) = \operatorname{erfc}(|t|/\sqrt{2})$ via `math.erfc`.
+    code: |
+      import math
+
+      def test_bilateral_normal(estimateur, se):
+          # TODO : retourner (t_stat, math.erfc(abs(t_stat) / math.sqrt(2)))
+          pass
+    solution: |
+      import math
+
+      def test_bilateral_normal(estimateur, se):
+          t_stat = estimateur / se
+          p_val = math.erfc(abs(t_stat) / math.sqrt(2.0))
+          return t_stat, p_val
+    test: |
+      t1, p1 = test_bilateral_normal(0.004, 0.0025)
+      assert abs(t1 - 1.6) < 1e-12
+      assert abs(p1 - 0.10959858) < 1e-5
+      t2, p2 = test_bilateral_normal(0.006, 0.0025)
+      assert abs(t2 - 2.4) < 1e-12
+      assert abs(p2 - 0.01639507) < 1e-5
+      print(f"OK : t=1.60 -> p={p1*100:.2f}% (non rejet), t=2.40 -> p={p2*100:.2f}% (rejet 5%)")
+
+  - id: py-trm-data-snooping
+    langage: python
+    titre: Simuler le phénomène de data snooping sur 200 stratégies sans talent (H₀ vraie)
+    consigne: |
+      On simule $K = 200$ stratégies indépendantes dont le vrai rendement moyen est $\mu = 0$ (pur bruit $\mathcal{N}(0, 1)$) sur $n = 36$ mois.
+      Complète `nb_faux_positifs(rendements, seuil_z=1.96)` qui prend un tableau `(K, n)` et compte combien de stratégies ont $|t| = \left|\frac{\bar{x}}{s^*/\sqrt{n}}\right| \geqslant \text{seuil\_z}$.
+    code: |
+      import numpy as np
+
+      def nb_faux_positifs(rendements, seuil_z=1.96):
+          # TODO : calculer moy et s_star (ddof=1) sur axis=1, puis compter |t| >= seuil_z
+          pass
+    solution: |
+      import numpy as np
+
+      def nb_faux_positifs(rendements, seuil_z=1.96):
+          r = np.asarray(rendements, dtype=float)
+          n = r.shape[1]
+          moy = np.mean(r, axis=1)
+          s = np.std(r, axis=1, ddof=1)
+          t = moy / (s / np.sqrt(n))
+          return int(np.sum(np.abs(t) >= seuil_z))
+    test: |
+      rng = np.random.default_rng(1234)
+      R = rng.standard_normal((200, 36))
+      fp = nb_faux_positifs(R, 1.96)
+      assert 3 <= fp <= 25
+      print(f"OK : {fp} faux positifs détectés sur 200 stratégies purement aléatoires au seuil 5 %")

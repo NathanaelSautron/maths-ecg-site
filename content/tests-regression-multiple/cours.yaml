@@ -1,0 +1,127 @@
+etapes:
+  - id: principes-tests
+    titre: "Principes d'un test statistique : H₀, H₁, risques α/β et p-valeur"
+    intuition: |
+      **Rappel 6.2 (2 min)** : un test d'hypothèse fonctionne exactement comme un **procès pénal**. L'hypothèse nulle $H_0$ est la présomption d'innocence (ex. « ce gérant n'a aucun talent, $\alpha = 0$ »). On ne condamne ($H_0$ rejetée) que si les données observées seraient **extrêmement improbables** si $H_0$ était vraie — c'est-à-dire si la **$p$-valeur** tombe sous le seuil de risque toléré (souvent $5\,\%$).
+    exemple: |
+      On observe $n = 64$ rendements mensuels i.i.d. de moyenne $\bar{x} = 0{,}006$ et d'écart-type corrigé $s^* = 0{,}02$, et on teste $H_0 : \mu = 0$ contre $H_1 : \mu \neq 0$. La statistique vaut $Z = \frac{\bar{x} - 0}{s^*/\sqrt{64}} = \frac{0{,}006}{0{,}0025} = 2{,}40$. Comme $|Z| = 2{,}40 > 1{,}96$, la $p$-valeur vaut $2(1 - \Phi(2{,}40)) \approx 1{,}64\,\% < 5\,\%$ : on **rejette $H_0$** au seuil $5\,\%$.
+    enonce: |
+      - **Hypothèses** : on confronte l'hypothèse **nulle** $H_0$ (statu quo) à l'hypothèse **alternative** $H_1$ (bilatérale $\theta \neq \theta_0$ ou unilatérale $\theta > \theta_0$).
+      - **Deux types d'erreurs** :
+        - **Erreur de 1re espèce ($\alpha$)** : rejeter $H_0$ alors qu'elle est vraie (*faux positif*). On fixe le **niveau** (seuil) $\alpha$ à l'avance (ex. $5\,\%$ ou $1\,\%$).
+        - **Erreur de 2e espèce ($\beta$)** : ne pas rejeter $H_0$ alors que $H_1$ est vraie (*faux négatif*). La **puissance** du test est $1 - \beta = \P_{H_1}(\text{rejet de } H_0)$.
+      - **$p$-valeur** : probabilité, **sous $H_0$**, d'observer une statistique de test au moins aussi extrême que celle mesurée sur l'échantillon. Règle de décision universelle :
+        $$\text{On rejette } H_0 \text{ au seuil } \alpha \iff p\text{-valeur} \leqslant \alpha.$$
+      - **Tests usuels** :
+        - *Test $Z$ (asymptotique / $\sigma$ connu)* : $Z = \frac{\bar{X}_n - \mu_0}{\sigma/\sqrt{n}} \sim \mathcal{N}(0, 1)$ sous $H_0$.
+        - *Test de Student $t$ ($\sigma$ inconnu, cas gaussien)* : $T = \frac{\bar{X}_n - \mu_0}{S_n^*/\sqrt{n}} \sim \mathcal{T}_{n-1}$ (loi de Student à $n - 1$ degrés de liberté ; pour $n \geqslant 30$, $\mathcal{T}_{n-1} \approx \mathcal{N}(0, 1)$).
+        - *Test de Fisher $F$* : compare la variance expliquée par un bloc de $q$ variables à la variance résiduelle (significativité globale d'une régression multiple).
+    piege: |
+      **Contresens n°1 sur la $p$-valeur** : $p = 0{,}03$ ne signifie **jamais** « il y a $3\,\%$ de chances que $H_0$ soit vraie » ! C'est une probabilité conditionnelle **sachant $H_0$** : $\P(\text{données aussi extrêmes} \mid H_0)$, et non $\P(H_0 \mid \text{données})$. De même, « ne pas rejeter $H_0$ » ne prouve pas que $H_0$ est vraie (faute de puissance si $n$ est petit).
+    question:
+      id: q-trm-pval
+      type: vraifaux
+      enonce: |
+        Une $p$-valeur égale à $0{,}02$ signifie que la probabilité que l'hypothèse nulle $H_0$ soit vraie est de $2\,\%$.
+      reponse: false
+      explication: |
+        Faux : la $p$-valeur est la probabilité d'observer des données au moins aussi extrêmes **sous l'hypothèse $H_0$**, jamais la probabilité que $H_0$ soit vraie.
+
+  - id: modele-lineaire-multiple
+    titre: "Modèle linéaire multiple Y = X β + ε et estimateur MCO"
+    intuition: |
+      En finance (modèle de Fama-French à $3$ ou $5$ facteurs), un rendement ne dépend pas d'un seul facteur (le marché), mais simultanément de plusieurs facteurs ($X_1, \dots, X_k$). La beauté de l'écriture matricielle $Y = X\beta + \varepsilon$ est que toute la géométrie de la régression simple (chapitre 6.3) s'étend **sans changer une seule ligne** : $\hat{Y} = X\hat{\beta}$ est la projection orthogonale de $Y$ sur $\operatorname{Im}(X) \subset \R^n$ !
+    exemple: |
+      Avec $n = 4$ observations et $p = 3$ colonnes orthogonales $X = \begin{pmatrix} 1 & -1 & -1 \\ 1 & -1 & 1 \\ 1 & 1 & -1 \\ 1 & 1 & 1 \end{pmatrix}$, on a $X^\top X = 4 I_3$. Pour $y = (0, 4, 6, 6)^\top$, $X^\top y = (16, 8, 4)^\top$, donc $\hat{\beta} = \frac{1}{4}(16, 8, 4)^\top = (4, 2, 1)^\top$ instantanément !
+    enonce: |
+      On observe $n$ réalisations expliquées par $p$ régresseurs (en général $1$ constante + $k = p - 1$ variables explicatives), regroupés dans la matrice de design $X \in \mathcal{M}_{n, p}(\R)$ supposée de **plein rang colonne** ($\operatorname{rg}(X) = p < n$) :
+      $$Y = X\beta + \varepsilon, \qquad \beta \in \R^p,\quad \varepsilon \in \R^n.$$
+      - **Estimateur des moindres carrés ordinaires (MCO)** *(démontré par projection orthogonale)* : minimiser $\|Y - X\beta\|_2^2$ revient à résoudre les **équations normales** :
+        $$X^\top X\,\hat{\beta} = X^\top Y \iff \hat{\beta} = (X^\top X)^{-1} X^\top Y.$$
+        *(Comme $\operatorname{rg}(X) = p$, $X^\top X \in \mathcal{S}_p^{++}(\R)$ est inversible.)*
+      - **Matrice chapeau (*hat matrix*)** : $\hat{Y} = X\hat{\beta} = H Y$ avec $H = X(X^\top X)^{-1} X^\top$. La matrice $H$ est symétrique ($H^\top = H$) et idempotente ($H^2 = H$) : c'est la matrice du **projecteur orthogonal** sur $\operatorname{Im}(X)$, de trace $\operatorname{Tr}(H) = \operatorname{rg}(X) = p$.
+      - **Résidus** : $e = Y - \hat{Y} = (I_n - H)Y \perp \operatorname{Im}(X)$ (donc $X^\top e = 0$). Si la constante $\mathbf{1}$ est dans $\operatorname{Im}(X)$, alors $\sum_{i=1}^n e_i = 0$ et $\mathrm{SCT} = \mathrm{SCE} + \mathrm{SCR}$.
+    piege: |
+      Ne jamais inverser explicitement $X^\top X$ si les colonnes de $X$ sont presque colinéaires (**multicolinéarité**) : `np.linalg.lstsq(X, y)` (qui passe par SVD / QR) est bien plus stable numériquement que `inv(X.T @ X) @ X.T @ y`.
+    question:
+      id: q-trm-trace-h
+      type: numerique
+      enonce: |
+        Dans une régression multiple avec $n = 50$ observations et $p = 4$ paramètres (constante + $3$ facteurs), que vaut la trace $\operatorname{Tr}(H)$ de la matrice de projection $H = X(X^\top X)^{-1} X^\top$ ?
+      reponse: 4
+      tolerance: 0.01
+      explication: |
+        $\operatorname{Tr}(H) = \operatorname{Tr}((X^\top X)^{-1} X^\top X) = \operatorname{Tr}(I_p) = p = 4$.
+
+  - id: gauss-markov-inference
+    titre: Propriétés de β̂ (Gauss-Markov) et inférence sous hypothèse gaussienne
+    intuition: |
+      Pourquoi utiliser les MCO plutôt qu'un autre estimateur linéaire de $\beta$ ? Le **théorème de Gauss-Markov** répond : parmi tous les estimateurs linéaires sans biais, $\hat{\beta}$ est celui qui a la **plus petite variance** (BLUE : *Best Linear Unbiased Estimator*). Si de plus les erreurs $\varepsilon$ sont gaussiennes, $\hat{\beta}$ est lui-même un vecteur gaussien, ce qui donne des tests de Student exacts sur chaque coefficient $\beta_j$ !
+    exemple: |
+      Si $\hat{\beta}_j$ a pour erreur-type estimée $\operatorname{SE}(\hat{\beta}_j) = \hat{\sigma}\sqrt{((X^\top X)^{-1})_{j, j}}$, alors la statistique $t_j = \frac{\hat{\beta}_j - 0}{\operatorname{SE}(\hat{\beta}_j)}$ suit une loi de Student $\mathcal{T}_{n - p}$ sous $H_0 : \beta_j = 0$, et l'intervalle de confiance à $95\,\%$ vaut $\hat{\beta}_j \pm t_{n-p; 0{,}975}\,\operatorname{SE}(\hat{\beta}_j)$.
+    enonce: |
+      Sous les hypothèses classiques ($X$ déterministe de rang $p < n$, $\E(\varepsilon) = 0$, $\operatorname{Cov}(\varepsilon) = \sigma^2 I_n$ — homoscédasticité et absence d'autocorrélation) :
+      - **Absence de biais et covariance** *(démontrées)* :
+        $$\hat{\beta} = \beta + (X^\top X)^{-1} X^\top \varepsilon \implies \E(\hat{\beta}) = \beta \qquad \text{et} \qquad \operatorname{Cov}(\hat{\beta}) = \sigma^2 (X^\top X)^{-1}.$$
+      - **Estimation sans biais de $\sigma^2$** *(démontrée)* : comme $e = (I_n - H)\varepsilon$ et $\operatorname{Tr}(I_n - H) = n - p$, $\E(\|e\|_2^2) = (n - p)\sigma^2$, donc :
+        $$\hat{\sigma}^2 = \frac{\mathrm{SCR}}{n - p} = \frac{\|Y - X\hat{\beta}\|_2^2}{n - p} \quad \text{est sans biais pour } \sigma^2.$$
+      - **Théorème de Gauss-Markov** *(admis)* : tout autre estimateur linéaire sans biais $\tilde{\beta} = C Y$ vérifie $\operatorname{Cov}(\tilde{\beta}) - \operatorname{Cov}(\hat{\beta}) \in \mathcal{S}_p^+(\R)$ (variance supérieure ou égale dans toute direction).
+      - **Cadre gaussien** ($\varepsilon \sim \mathcal{N}(0, \sigma^2 I_n)$) *(admis pour la loi de Student)* : $\hat{\beta} \sim \mathcal{N}(\beta, \sigma^2(X^\top X)^{-1})$, $\frac{\mathrm{SCR}}{\sigma^2} \sim \chi^2_{n-p}$ indépendante de $\hat{\beta}$, donc pour chaque $j$ :
+        $$T_j = \frac{\hat{\beta}_j - \beta_j}{\hat{\sigma}\sqrt{((X^\top X)^{-1})_{j, j}}} \sim \mathcal{T}_{n - p}.$$
+    piege: |
+      En finance (rendements financiers), les résidus sont souvent **hétéroscédastiques** (volatilité variable dans le temps) ou autocorrélés : la formule naïve $\hat{\sigma}^2 (X^\top X)^{-1}$ sous-estime alors les erreurs-types et fabrique de faux $t$-stats significatifs ! En pratique, on utilise des erreurs-types robustes (White / Newey-West).
+    question:
+      id: q-trm-ddl
+      type: numerique
+      enonce: |
+        Dans une régression multiple à $n = 60$ observations et $p = 4$ paramètres (constante + $3$ facteurs Fama-French), par quel nombre divise-t-on $\mathrm{SCR}$ pour obtenir l'estimateur sans biais $\hat{\sigma}^2$ ?
+      reponse: 56
+      tolerance: 0.01
+      explication: |
+        On divise par $n - p = 60 - 4 = 56$ degrés de liberté.
+
+  - id: diagnostic-r2-ajuste
+    titre: Diagnostic des résidus, multicolinéarité et R² ajusté
+    intuition: |
+      Ajouter un nouveau facteur dans une régression (même une série de nombres purement aléatoires !) fait **toujours** augmenter $R^2$ car $\operatorname{Im}(X)$ s'agrandit et $\mathrm{SCR}$ ne peut que diminuer. Pour éviter le **surapprentissage** (*overfitting*), on pénalise le nombre de paramètres $p$ grâce au **$R^2$ ajusté**, et on surveille la **multicolinéarité** qui fait exploser la variance de $\hat{\beta}$.
+    exemple: |
+      Avec $n = 25$ observations, un modèle à $1$ facteur ($p = 2$) donne $R^2 = 0{,}60$, soit $R^2_{\text{aj}} = 1 - \frac{24}{23}(0{,}40) \approx 0{,}5826$. Si on ajoute $3$ facteurs inutiles ($p = 5$) qui montent $R^2$ à $0{,}63$, le $R^2$ ajusté **chute** à $1 - \frac{24}{20}(0{,}37) = 0{,}5560$ : les $3$ facteurs dégradent le modèle !
+    enonce: |
+      - **$R^2$ ajusté** (modèle avec constante, $p$ paramètres dont la constante, $n > p$) :
+        $$R^2_{\text{aj}} = 1 - \frac{\mathrm{SCR} / (n - p)}{\mathrm{SCT} / (n - 1)} = 1 - \frac{n - 1}{n - p}(1 - R^2).$$
+        Contrairement à $R^2$, $R^2_{\text{aj}}$ n'augmente lors de l'ajout d'une variable que si le $|t|$ de cette variable dépasse $1$ (et $R^2_{\text{aj}}$ peut être négatif si le modèle est très mauvais).
+      - **Multicolinéarité** : lorsque deux variables explicatives sont fortement corrélées, $X^\top X$ devient presque singulière ($\lambda_{\min}(X^\top X) \approx 0$) :
+        - $\hat{\beta}$ reste sans biais, mais sa variance $\sigma^2(X^\top X)^{-1}$ **explose** (signes instables, $t$-stats individuellement faibles alors que le $F$ global est très significatif !).
+        - On mesure l'inflation de variance par le **VIF** (*Variance Inflation Factor*) : $\mathrm{VIF}_j = \frac{1}{1 - R_j^2}$ (où $R_j^2$ est le $R^2$ de la régression de $X_j$ sur les autres régresseurs ; alerte dès $\mathrm{VIF}_j > 5$ ou $10$).
+      - **Test multiple (*data snooping*)** : si l'on teste $100$ stratégies aléatoires indépendantes au seuil $\alpha = 5\,\%$, environ **$5$** paraîtront « significatives » par pur hasard !
+    piege: |
+      Ne jamais comparer deux modèles ayant des nombres de facteurs différents avec le $R^2$ brut ! Utilise $R^2_{\text{aj}}$, les critères d'information (AIC / BIC) ou une validation hors échantillon (*out-of-sample*).
+    question:
+      id: q-trm-r2aj
+      type: numerique
+      enonce: |
+        Pour $n = 21$ observations et $p = 5$ paramètres (constante + $4$ facteurs), on trouve $R^2 = 0{,}80$. Que vaut le $R^2$ ajusté ?
+      reponse: 0.75
+      tolerance: 0.001
+      explication: |
+        $R^2_{\text{aj}} = 1 - \frac{21 - 1}{21 - 5}(1 - 0{,}80) = 1 - \frac{20}{16} \times 0{,}20 = 1 - 0{,}25 = 0{,}75$.
+
+methodes:
+  - id: m-trm-conduire-test
+    si: "On demande de tester $H_0 : \\theta = \\theta_0$ contre $H_1$ au seuil $\\alpha$."
+    alors: |
+      1. Écris clairement $H_0$ et $H_1$ (bilatéral $\neq$ ou unilatéral $>$ / $<$).
+      2. Calcule la statistique de test $t_{\text{obs}} = \frac{\hat{\theta} - \theta_0}{\operatorname{SE}(\hat{\theta})}$.
+      3. Compare $|t_{\text{obs}}|$ au seuil critique (ou la $p$-valeur à $\alpha$) et conclus en termes de **rejet** ou **non-rejet** de $H_0$ (jamais « $H_0$ est prouvée vraie »).
+  - id: m-trm-mco-multiple
+    si: "On résout une régression multiple $Y = X\\beta + \\varepsilon$."
+    alors: |
+      1. Vérifie $\operatorname{rg}(X) = p$ (inversibilité de $X^\top X$) et calcule $\hat{\beta} = (X^\top X)^{-1} X^\top Y$ (en Python : `np.linalg.lstsq`).
+      2. Calcule les résidus $e = Y - X\hat{\beta}$, $\mathrm{SCR} = \|e\|_2^2$ et $\hat{\sigma}^2 = \frac{\mathrm{SCR}}{n - p}$.
+      3. En déduis les erreurs-types $\operatorname{SE}(\hat{\beta}_j) = \hat{\sigma}\sqrt{((X^\top X)^{-1})_{j, j}}$, les $t$-stats $\hat{\beta}_j / \operatorname{SE}(\hat{\beta}_j)$ et $R^2_{\text{aj}}$.
+  - id: m-trm-diag-multi
+    si: "Une régression a un $R^2$ élevé mais presque aucun coefficient significatif individuellement."
+    alors: |
+      1. Suspecte immédiatement une **multicolinéarité** entre variables explicatives.
+      2. Calcule la matrice de corrélation des régresseurs et les VIF $= 1/(1 - R_j^2)$.
+      3. Supprime le facteur redondant, combine par ACP (chapitre 7.2) ou régularise (Ridge).

@@ -29,6 +29,7 @@ import { VecteurGaussien } from './VecteurGaussien';
 import { AcpAxes } from './AcpAxes';
 import { KktContraintes } from './KktContraintes';
 import { TaylorApprox } from './TaylorApprox';
+import { TestHypothese } from './TestHypothese';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -61,6 +62,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'acp-axes': AcpAxes,
   'kkt-contraintes': KktContraintes,
   'taylor-approx': TaylorApprox,
+  'test-hypothese': TestHypothese,
 };
 
 export function Viz({ id }: { id: string }) {

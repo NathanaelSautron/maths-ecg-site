@@ -1,0 +1,15 @@
+pont:
+  titre: "Tests et régression multiple en finance : modèles Fama-French, data snooping et seuil t > 3 de Harvey-Liu-Zhu"
+  sections:
+    - titre: Modèles multi-facteurs de Fama-French (3 et 5 facteurs)
+      horsProgramme: true
+      contenu: |
+        Pour évaluer si un gérant crée réellement de la valeur au-delà de simples biais de style, on régresse son rendement excédentaire sur les facteurs de Fama-French : Marché ($R_M - r_f$), Taille (*SMB*), Valeur (*HML*), Profitabilité (*RMW*) et Investissement (*CMA*). L'alpha qui semblait significatif en CAPM simple disparaît souvent dès qu'on ajoute ces facteurs dans la régression multiple !
+    - titre: Data snooping et le seuil |t| > 3 en recherche quantitative (Harvey, Liu & Zhu, 2016)
+      horsProgramme: true
+      contenu: |
+        Des centaines de « facteurs » boursiers ont été testés sur les mêmes données historiques au fil des décennies. Si l'on teste $100$ stratégies sans valeur réelle au seuil classique $5\,\%$ ($|t| > 1{,}96$), $5$ en moyenne paraissent significatives par pur hasard (*p-hacking*). Harvey, Liu & Zhu ont montré que pour tenir compte des tests multiples en finance empirique, un nouveau facteur devrait désormais dépasser un seuil d'environ **$|t| > 3$** (correction de type Bonferroni / Benjamini-Hochberg).
+    - titre: Régularisation Ridge et LASSO face à la multicolinéarité
+      horsProgramme: true
+      contenu: |
+        Lorsque $p$ est grand ou que les facteurs macroéconomiques sont fortement corrélés, $(X^\top X)^{-1}$ amplifie le bruit. La régression **Ridge** ajoute une pénalité quadratique $\lambda \|\beta\|_2^2$, ce qui donne $\hat{\beta}_{\text{Ridge}} = (X^\top X + \lambda I_p)^{-1} X^\top Y$ : un léger biais qui réduit drastiquement la variance hors échantillon.

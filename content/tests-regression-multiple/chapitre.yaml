@@ -1,0 +1,38 @@
+id: tests-regression-multiple
+titre: Tests d'hypothèses et régression linéaire multiple
+prerequis: [estimation, projection-orthogonale, vecteurs-gaussiens]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Principes d'un test statistique : H_0, H_1, erreurs de 1re et 2e espèces, p-valeur et tests de Student/Fisher"
+    - "Modèle linéaire multiple Y = X β + ε et estimateur MCO β̂ = (X^T X)^{-1} X^T Y"
+    - "Propriétés de β̂ (Gauss-Markov), loi sous hypothèse gaussienne et intervalles de confiance"
+    - "Diagnostic des résidus, multicolinéarité et R^2 ajusté"
+manuel:
+  - source: complements
+    chapitre: Au-delà du programme ECG — Tests statistiques et régression multiple
+    pages: 1-24
+    note: Tests d'hypothèses, p-valeur, MCO matriciels, Gauss-Markov, Fama-French et R² ajusté
+objectif:
+  savoirFaire:
+    - "Formuler un test statistique ($H_0, H_1$), distinguer risques $\\alpha$ et $\\beta$, calculer une statistique $t$ et interpréter une $p$-valeur sans contresens."
+    - "Résoudre les équations normales $X^\\top X \\hat{\\beta} = X^\\top Y$ en régression multiple et interpréter $\\hat{Y} = H Y$ comme projection orthogonale."
+    - "Démontrer l'absence de biais et la matrice de covariance $\\operatorname{Cov}(\\hat{\\beta}) = \\sigma^2 (X^\\top X)^{-1}$ (théorème de Gauss-Markov)."
+    - "Diagnostiquer la multicolinéarité et comparer deux modèles emboîtés grâce au $R^2$ ajusté et aux tests $t$/$F$."
+finance:
+  titre: Tester si l'alpha d'un gérant de fonds est statistiquement significatif
+  probleme: |
+    Sur $n = 36$ mois (3 ans), la régression CAPM d'un fonds actions contre son indice de référence donne un alpha mensuel $\hat{\alpha} = +0{,}40\,\%$ ($+4{,}8\,\%$ annualisé) avec une erreur-type $\operatorname{SE}(\hat{\alpha}) = 0{,}25\,\%$.
+    1. Formuler les hypothèses $H_0$ et $H_1$ du test bilatéral de significativité de l'alpha, et calculer la statistique de test $t = \frac{\hat{\alpha}}{\operatorname{SE}(\hat{\alpha})}$.
+    2. Au seuil de risque $\alpha_{\text{risque}} = 5\,\%$ (valeur critique $t_{0{,}975} \approx 2{,}03$ pour $34$ degrés de liberté, ou $1{,}96$ en approximation normale), le gérant a-t-il prouvé un talent statistiquement significatif ?
+    3. Combien de mois d'historique faudrait-il (à même ratio $\hat{\alpha}/\hat{\sigma}$) pour atteindre $|t| = 2$ ?
+  resolution: |
+    1. **Hypothèses et statistique** : on teste $H_0 : \alpha = 0$ (pas de talent, la surperformance est due au hasard) contre $H_1 : \alpha \neq 0$. La statistique de Student vaut :
+       $$t = \frac{0{,}40}{0{,}25} = \mathbf{1{,}60}.$$
+    2. **Décision au seuil $5\,\%$** : $|t| = 1{,}60 < 2{,}03$ (et même $< 1{,}96$ ; $p$-valeur normale $\approx 10{,}96\,\%$, Student $\approx 11{,}9\,\% > 5\,\%$). On **ne rejette pas $H_0$** : malgré un $+4{,}8\,\%$ annualisé sur $3$ ans, le signal est trop faible face au bruit résiduel pour conclure à un vrai alpha !
+    3. **Horizon nécessaire** : comme $\operatorname{SE}(\hat{\alpha}) \propto 1/\sqrt{n}$, $t$ croît comme $\sqrt{n}$. Pour passer de $t = 1{,}60$ à $t = 2{,}00$ (facteur $1{,}25$), il faut multiplier $n$ par $(1{,}25)^2 = 1{,}5625$, soit au moins $36 \times 1{,}5625 = 56{,}25 \implies \mathbf{57\ \text{mois}}$ (près de $5$ ans).
+visualisations:
+  - id: test-hypothese
+    titre: Zone de rejet bilatérale et p-valeur sous H₀
+    description: "Fais varier le seuil de risque $\\alpha$ ($10\\,\\%$, $5\\,\\%$, $1\\,\\%$) et la statistique observée $t_{\\text{obs}}$ : observe la $p$-valeur bilatérale et le basculement entre non-rejet et rejet de $H_0$."

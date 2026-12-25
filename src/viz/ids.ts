@@ -29,5 +29,6 @@ export const VIZ_IDS = [
   'acp-axes',
   'kkt-contraintes',
   'taylor-approx',
+  'test-hypothese',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

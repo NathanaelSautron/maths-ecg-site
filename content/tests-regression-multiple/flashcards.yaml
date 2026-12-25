@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-trm-erreurs
+    type: definition
+    recto: "Différence entre erreur de 1re espèce ($\\alpha$) et erreur de 2e espèce ($\\beta$) dans un test ?"
+    verso: "$\\alpha = \\P_{H_0}(\\text{rejet } H_0)$ (faux positif, fixé à l'avance). $\\beta = \\P_{H_1}(\\text{non-rejet } H_0)$ (faux négatif) ; la puissance est $1 - \\beta$."
+  - id: fc-trm-pval
+    type: definition
+    recto: "Définition exacte de la $p$-valeur et contresens à éviter ?"
+    verso: "Probabilité **sous $H_0$** d'observer une statistique au moins aussi extrême (rejet ssi $p \\leqslant \\alpha$). Ce n'est **jamais** $\\P(H_0 \\text{ vraie})$ !"
+  - id: fc-trm-mco
+    type: formule
+    recto: "Formule matricielle de l'estimateur MCO $\\hat{\\beta}$ dans $Y = X\\beta + \\varepsilon$ ($\\operatorname{rg}(X) = p$) ?"
+    verso: "$\\hat{\\beta} = (X^\\top X)^{-1} X^\\top Y$, et $\\hat{Y} = H Y$ avec $H = X(X^\\top X)^{-1} X^\\top$ (projecteur orthogonal sur $\\operatorname{Im}(X)$)."
+  - id: fc-trm-trace-h
+    type: formule
+    recto: "Propriétés et trace de la matrice chapeau $H = X(X^\\top X)^{-1} X^\\top$ ?"
+    verso: "$H^\\top = H$, $H^2 = H$, $\\operatorname{Tr}(H) = p$ et $\\operatorname{Tr}(I_n - H) = n - p$."
+  - id: fc-trm-cov-beta
+    type: formule
+    recto: "Espérance et matrice de covariance de $\\hat{\\beta}$ sous $\\E(\\varepsilon) = 0, \\operatorname{Cov}(\\varepsilon) = \\sigma^2 I_n$ ?"
+    verso: "$\\E(\\hat{\\beta}) = \\beta$ (sans biais) et $\\operatorname{Cov}(\\hat{\\beta}) = \\sigma^2(X^\\top X)^{-1}$."
+  - id: fc-trm-sigma2
+    type: formule
+    recto: "Estimateur sans biais de la variance résiduelle $\\sigma^2$ en régression multiple ($n$ obs., $p$ paramètres) ?"
+    verso: "$\\hat{\\sigma}^2 = \\frac{\\mathrm{SCR}}{n - p} = \\frac{\\|Y - X\\hat{\\beta}\\|_2^2}{n - p}$ (car $\\E(\\|e\\|_2^2) = \\sigma^2 \\operatorname{Tr}(I_n - H) = (n - p)\\sigma^2$)."
+  - id: fc-trm-gauss-markov
+    type: hypotheses
+    recto: "Énoncé du théorème de Gauss-Markov ?"
+    verso: "Sous $X$ déterministe de plein rang, $\\E(\\varepsilon) = 0$ et $\\operatorname{Cov}(\\varepsilon) = \\sigma^2 I_n$, $\\hat{\\beta}$ est de variance minimale parmi tous les estimateurs **linéaires sans biais** (BLUE)."
+  - id: fc-trm-r2aj
+    type: formule
+    recto: "Formule du $R^2$ ajusté et intérêt par rapport au $R^2$ brut ?"
+    verso: "$R^2_{\\text{aj}} = 1 - \\frac{n - 1}{n - p}(1 - R^2)$. Contrairement à $R^2$ qui augmente mécaniquement à chaque variable ajoutée, $R^2_{\\text{aj}}$ pénalise le nombre de paramètres $p$."
+  - id: fc-trm-multicol
+    type: hypotheses
+    recto: "Quels sont les effets de la multicolinéarité entre variables explicatives et comment la détecter ?"
+    verso: "$\\hat{\\beta}$ reste sans biais mais sa variance $\\sigma^2(X^\\top X)^{-1}$ explose (coefficients instables, $t$-stats faibles). Détection par $\\mathrm{VIF}_j = \\frac{1}{1 - R_j^2}$ (alerte si $> 5$ ou $10$)."
+  - id: fc-trm-snooping
+    type: definition
+    recto: "Qu'est-ce que le *data snooping* (tests multiples) en finance quantitative ?"
+    verso: "Tester $K$ stratégies aléatoires au seuil $5\\,\\%$ produit en moyenne $0{,}05 K$ faux positifs ; d'où l'usage de seuils plus stricts (ex. $|t| > 3$ selon Harvey-Liu-Zhu)."
