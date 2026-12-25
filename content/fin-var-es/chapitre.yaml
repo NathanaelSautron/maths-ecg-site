@@ -1,0 +1,39 @@
+id: fin-var-es
+titre: "Mesures de risque : VaR et Expected Shortfall"
+prerequis: [densites, convergences, vecteurs-gaussiens]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Finance : Value-at-Risk (VaR) paramétrique, historique et Monte-Carlo"
+    - "Finance : axiomes d'une mesure de risque cohérente et défaut de sous-additivité de la VaR"
+    - "Finance : Expected Shortfall (CVaR), formule gaussienne, backtesting (Kupiec) et limites en queues épaisses"
+manuel:
+  - source: complements
+    chapitre: "Module 8 Finance — Mesures de risque (VaR, ES, Bâle III / FRTB)"
+    pages: "1-20"
+    note: "Gestion des risques de marché : quantiles extrêmes, cohérence et backtesting."
+objectif:
+  savoirFaire:
+    - Calculer une Value-at-Risk (VaR) par les approches paramétrique gaussienne, historique et Monte-Carlo
+    - Démontrer par un contre-exemple que la VaR n'est pas sous-additive et citer les 4 axiomes de cohérence
+    - Calculer l'Expected Shortfall (CVaR) analytiquement sous loi normale et empiriquement sur échantillon
+    - Appliquer le test de backtesting de Kupiec (POF) et évaluer le risque de queues épaisses
+finance:
+  titre: "Capital risque Bâle III / FRTB : VaR 99 % vs Expected Shortfall 97,5 %"
+  probleme: |
+    Un desk de trading détient un portefeuille de valeur $V_0 = 10\,000\,000$ EUR dont la perte journalière est modélisée par $L \sim \mathcal{N}(0, \sigma_L^2)$ avec $\sigma_L = 1{,}5\,\% \times V_0 = 150\,000$ EUR.
+    1. Calculer la $\mathrm{VaR}_{99\,\%}$ et l'$\mathrm{ES}_{97{,}5\,\%}$ à horizon $1$ jour (on donne $z_{0{,}99} \approx 2{,}3263$, $z_{0{,}975} \approx 1{,}9600$, $\varphi(z_{0{,}975}) \approx 0{,}058445$).
+    2. Passer à l'horizon réglementaire de $10$ jours sous hypothèse i.i.d. (règle de $\sqrt{10}$). Pourquoi les régulateurs (FRTB) ont-ils remplacé $\mathrm{VaR}_{99\,\%}$ par $\mathrm{ES}_{97{,}5\,\%}$ ?
+  resolution: |
+    1. **Horizon $1$ jour** :
+       - $\mathrm{VaR}_{99\,\%}(1\text{ j}) = z_{0{,}99}\,\sigma_L \approx 2{,}3263 \times 150\,000 \approx 348\,952$ EUR.
+       - $\mathrm{ES}_{97{,}5\,\%}(1\text{ j}) = \frac{\varphi(z_{0{,}975})}{1 - 0{,}975}\,\sigma_L \approx \frac{0{,}058445}{0{,}025} \times 150\,000 \approx 2{,}3378 \times 150\,000 \approx 350\,670$ EUR.
+    2. **Horizon $10$ jours ($\times \sqrt{10} \approx 3{,}1623$)** :
+       - $\mathrm{VaR}_{99\,\%}(10\text{ j}) \approx 1\,103\,484$ EUR ;
+       - $\mathrm{ES}_{97{,}5\,\%}(10\text{ j}) \approx 1\,108\,917$ EUR.
+       Sous loi normale, les deux chiffres sont quasi identiques ($2{,}3263$ vs $2{,}3378$) — c'est précisément pourquoi FRTB a choisi le seuil $97{,}5\,\%$ ! Mais dès que les pertes présentent des **queues épaisses**, $\mathrm{ES}_{97{,}5\,\%}$ capture la gravité moyenne au-delà du seuil, contrairement à la VaR qui reste aveugle à la queue extrême.
+visualisations:
+  - id: var-expected-shortfall
+    titre: "VaR et Expected Shortfall : loi normale vs queues épaisses (Student t₅)"
+    description: "Compare la VaR et l'Expected Shortfall sous loi normale et sous loi de Student t₅ (de même variance) en faisant varier le niveau de confiance α."

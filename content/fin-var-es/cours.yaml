@@ -1,0 +1,123 @@
+rappelECT: |
+  **En 2 minutes (quantiles et loi normale).** Pour une variable aléatoire continue $L$ de fonction de répartition $F_L$ (chapitre 5.1), le quantile d'ordre $\alpha \in ]0, 1[$ est le réel $q_\alpha$ tel que $\P(L \leqslant q_\alpha) = \alpha$. Si $L \sim \mathcal{N}(\mu_L, \sigma_L^2)$, alors $q_\alpha = \mu_L + \sigma_L \Phi^{-1}(\alpha)$ (avec $\Phi^{-1}(0{,}95) \approx 1{,}6449$, $\Phi^{-1}(0{,}975) \approx 1{,}9600$, $\Phi^{-1}(0{,}99) \approx 2{,}3263$). Si un portefeuille dépend d'un vecteur gaussien $R \sim \mathcal{N}(\mu, \Sigma)$ (chapitre 7.1), sa perte linéaire $L = -V_0 w^\top R$ reste gaussienne !
+
+etapes:
+  - id: var-definitions
+    titre: "Value-at-Risk (VaR) : paramétrique, historique et Monte-Carlo"
+    intuition: |
+      La **Value-at-Risk** au seuil $\alpha$ (ex. $95\,\%$ ou $99\,\%$) sur un horizon $h$ (ex. $1$ jour ou $10$ jours) répond à la question : *« quelle est la perte maximale qui ne sera dépassée que dans $(1 - \alpha)$ des cas ? »*. Par convention en gestion des risques, on travaille sur la variable de **perte** $L = -\Delta V$ (positive lorsqu'on perd de l'argent), de sorte que la VaR est un nombre positif.
+    exemple: |
+      Pour un portefeuille de $10$ M EUR de perte journalière $L \sim \mathcal{N}(0, 150\,000^2)$, $\mathrm{VaR}_{95\,\%} = 1{,}6449 \times 150\,000 \approx 246\,728$ EUR : il y a $5\,\%$ de chances de perdre plus de $246\,728$ EUR demain.
+    enonce: |
+      **Définition *(exacte)*.** Soit $L = -(V_h - V_0)$ la perte d'un portefeuille sur l'horizon $h$, et $\alpha \in ]0, 1[$. La **Value-at-Risk** au niveau $\alpha$ est le quantile d'ordre $\alpha$ de $L$ :
+      $$\mathrm{VaR}_\alpha(L) = \inf\{x \in \R : \P(L \leqslant x) \geqslant \alpha\}.$$
+      **Les 3 méthodes de calcul :**
+      1. **VaR paramétrique (gaussienne / variance-covariance)** : si $L \sim \mathcal{N}(\mu_L, \sigma_L^2)$ (ou $L = -V_0 w^\top R$ avec $R \sim \mathcal{N}(\mu, \Sigma)$, d'où $\sigma_L = V_0\sqrt{w^\top\Sigma w}$),
+         $$\mathrm{VaR}_\alpha(L) = \mu_L + \sigma_L \Phi^{-1}(\alpha).$$
+         Passage à l'horizon $h$ (pertes i.i.d. centrées) : $\mathrm{VaR}_\alpha(h\text{ j}) = \sqrt{h}\,\mathrm{VaR}_\alpha(1\text{ j})$.
+      2. **VaR historique** : on trie les $T$ pertes historiques observées $L_{(1)} \leqslant \dots \leqslant L_{(T)}$ et on lit le quantile empirique d'ordre $\alpha$ (aucune hypothèse de normalité, mais dépend fortement de la fenêtre choisie).
+      3. **VaR Monte-Carlo** : on simule $M$ scénarios de marché (y compris pour des portefeuilles non linéaires avec options, où la formule gaussienne échoue) et on prend le quantile empirique des $M$ pertes simulées.
+    piege: |
+      La règle de $\sqrt{h}$ ($\mathrm{VaR}(10\text{ j}) = \sqrt{10}\,\mathrm{VaR}(1\text{ j})$) suppose des pertes **i.i.d. centrées et gaussiennes** ! En présence d'autocorrélation, de drift non nul ($\mu_L \cdot h$ croît en $h$, pas en $\sqrt{h}$), de clustering GARCH ou d'options non linéaires, la règle de $\sqrt{h}$ peut sous-estimer ou surestimer fortement le risque.
+    question:
+      id: q-var-norm
+      type: numerique
+      enonce: "La perte journalière d'un portefeuille suit $\\mathcal{N}(0,\\ 100^2)$ (en milliers d'EUR). Que vaut sa $\\mathrm{VaR}_{97{,}5\\,\\%}$ (en milliers d'EUR, sachant $\\Phi^{-1}(0{,}975) \\approx 1{,}96$) ?"
+      reponse: 196
+      tolerance: 0.5
+      explication: "$\\mathrm{VaR}_{97{,}5\\,\\%} = 1{,}96 \\times 100 = 196$ k EUR."
+
+  - id: coherence-sous-additivite
+    titre: "Axiomes de cohérence et défaut de sous-additivité de la VaR"
+    intuition: |
+      Une bonne mesure de risque doit respecter une règle de bon sens financier : **diversifier un portefeuille ne doit jamais augmenter le risque** ($\rho(L_1 + L_2) \leqslant \rho(L_1) + \rho(L_2)$). Or, la VaR **viole** cette règle sur des actifs à risque de défaut ou des options ! De plus, la VaR ne dit strictement rien sur l'ampleur des pertes *au-delà* du seuil.
+    exemple: |
+      Soient $2$ obligations risquées indépendantes faisant chacune défaut avec probabilité $4\,\%$ (perte $100$ en cas de défaut, $0$ sinon). Au seuil $\alpha = 95\,\%$ :
+      - Pour une seule obligation : $\P(L_1 = 0) = 96\,\% \geqslant 95\,\% \implies \mathrm{VaR}_{95\,\%}(L_1) = 0$ !
+      - Pour le portefeuille $L_1 + L_2$ : $\P(L_1 + L_2 = 0) = 0{,}96^2 = 92{,}16\,\% < 95\,\%$, et $\P(L_1 + L_2 \leqslant 100) = 99{,}84\,\% \geqslant 95\,\% \implies \mathrm{VaR}_{95\,\%}(L_1 + L_2) = 100 > 0 + 0$ !
+      La VaR prétend que fusionner deux obligations fait passer le risque de $0$ à $100$ !
+    enonce: |
+      **Définition — Mesure de risque cohérente (Artzner, Delbaen, Eber & Heath, 1999) *(axiomes exacts)*.** Une application $\rho$ associant un réel à toute perte $L$ est dite **cohérente** si elle satisfait les $4$ axiomes suivants :
+      1. **Monotonie** : $L_1 \leqslant L_2$ p.s. $\implies \rho(L_1) \leqslant \rho(L_2)$ ;
+      2. **Invariance par translation** : $\forall c \in \R,\ \rho(L + c) = \rho(L) + c$ (ajouter $c$ de cash réduit le risque de $c$) ;
+      3. **Homogénéité positive** : $\forall \lambda > 0,\ \rho(\lambda L) = \lambda \rho(L)$ (doubler la position double le risque) ;
+      4. **Sous-additivité** : $\rho(L_1 + L_2) \leqslant \rho(L_1) + \rho(L_2)$ (la diversification ne crée jamais de risque).
+
+      **Théorème *(contre-exemple démontré)*.**
+      - La $\mathrm{VaR}_\alpha$ vérifie les axiomes (1), (2) et (3), mais **n'est pas sous-additive en général** : ce n'est **pas** une mesure de risque cohérente !
+      - *Exception* : sur la classe des lois **elliptiques** (en particulier les vecteurs gaussiens), la VaR est sous-additive pour $\alpha \geqslant 0{,}5$ car $\sqrt{w^\top\Sigma w}$ est une norme (inégalité triangulaire).
+    piege: |
+      En pratique, le défaut de sous-additivité de la VaR permet de « tricher » réglementairement : un trader peut vendre des options très en dehors de la monnaie (probabilité de perte $< 1\,\%$) qui affichent une $\mathrm{VaR}_{99\,\%} = 0$ alors qu'elles exposent la banque à une perte catastrophique !
+    question:
+      id: q-var-coherente
+      type: qcm
+      enonce: "Quel axiome d'une mesure de risque cohérente (Artzner et al.) la Value-at-Risk viole-t-elle en général ?"
+      choix:
+        - "La monotonie"
+        - "L'invariance par translation"
+        - "L'homogénéité positive"
+        - "La sous-additivité"
+      reponses: [3]
+      explication: "La VaR viole la sous-additivité (ex. obligations à risque de défaut de $4\\,\\%$ au seuil $95\\,\\%$)."
+
+  - id: expected-shortfall
+    titre: "Expected Shortfall (CVaR) : formule gaussienne et estimation"
+    intuition: |
+      Pour corriger les deux défauts majeurs de la VaR (aveugle à la queue extrême et non sous-additive), on remplace le quantile par la **moyenne des pertes dans les $(1 - \alpha)$ pires scénarios** : c'est l'**Expected Shortfall** (ES, aussi appelé *Conditional Value-at-Risk*, CVaR). Il mesure « combien on perd *en moyenne* quand ça va vraiment mal ».
+    exemple: |
+      Pour $L \sim \mathcal{N}(0, \sigma^2)$ :
+      - À $\alpha = 95\,\%$ : $\mathrm{VaR}_{95\,\%} \approx 1{,}645\,\sigma$, $\mathrm{ES}_{95\,\%} = \frac{\varphi(1{,}6449)}{0{,}05}\sigma \approx 2{,}063\,\sigma$.
+      - À $\alpha = 99\,\%$ : $\mathrm{VaR}_{99\,\%} \approx 2{,}326\,\sigma$, $\mathrm{ES}_{99\,\%} = \frac{\varphi(2{,}3263)}{0{,}01}\sigma \approx 2{,}665\,\sigma$.
+    enonce: |
+      **Définition et théorèmes *(formule gaussienne démontrée ; cohérence admise)*.** Pour une variable de perte continue $L$ intégrable et $\alpha \in ]0, 1[$ :
+      $$\mathrm{ES}_\alpha(L) = \E\bigl(L \mid L \geqslant \mathrm{VaR}_\alpha(L)\bigr) = \frac{1}{1 - \alpha} \int_\alpha^1 \mathrm{VaR}_u(L)\,du.$$
+      - **Propriété fondamentale *(admis)*** : l'Expected Shortfall est une **mesure de risque cohérente** (elle est toujours sous-additive !), et vérifie $\mathrm{ES}_\alpha(L) \geqslant \mathrm{VaR}_\alpha(L)$.
+      - **Formule analytique gaussienne *(démontrée)*** : si $L \sim \mathcal{N}(\mu_L, \sigma_L^2)$ et $z_\alpha = \Phi^{-1}(\alpha)$, alors :
+        $$\mathrm{ES}_\alpha(L) = \mu_L + \sigma_L\,\frac{\varphi(z_\alpha)}{1 - \alpha}, \qquad \text{où } \varphi(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}.$$
+        *Preuve* : pour $Z \sim \mathcal{N}(0, 1)$, $\E(Z \mid Z \geqslant z_\alpha) = \frac{1}{1-\alpha}\int_{z_\alpha}^{+\infty} z\,\frac{e^{-z^2/2}}{\sqrt{2\pi}}\,dz = \frac{1}{1-\alpha}\left[-\frac{e^{-z^2/2}}{\sqrt{2\pi}}\right]_{z_\alpha}^{+\infty} = \frac{\varphi(z_\alpha)}{1-\alpha}$.
+      - **Estimation empirique** : sur un échantillon de $T$ pertes triées $L_{(1)} \leqslant \dots \leqslant L_{(T)}$, on moyenne les $k = \lceil (1 - \alpha) T \rceil$ plus grandes pertes (moyenne de queue).
+    piege: |
+      L'Expected Shortfall est plus difficile à estimer précisément sur petit historique que la VaR : à $\alpha = 99\,\%$ sur $T = 250$ jours ($1$ an), l'ES empirique repose sur la moyenne des **$2$ ou $3$ pires journées** seulement — sa variance d'estimation est donc élevée !
+    question:
+      id: q-var-es-comp
+      type: vraifaux
+      enonce: "Pour toute variable de perte continue intégrable $L$ et tout $\\alpha \\in ]0, 1[$, on a toujours $\\mathrm{ES}_\\alpha(L) \\geqslant \\mathrm{VaR}_\\alpha(L)$."
+      reponse: true
+      explication: "Vrai : $\\mathrm{ES}_\\alpha(L) = \\E(L \\mid L \\geqslant \\mathrm{VaR}_\\alpha(L))$ est une moyenne de valeurs toutes supérieures ou égales à $\\mathrm{VaR}_\\alpha(L)$."
+
+  - id: backtesting-queues
+    titre: "Backtesting de la VaR (test de Kupiec) et limites en queues épaisses"
+    intuition: |
+      Un modèle de VaR doit être confronté chaque jour à la réalité : si l'on annonce une $\mathrm{VaR}_{99\,\%}$ sur $250$ jours de bourse, on s'attend en moyenne à $250 \times 1\,\% = 2{,}5$ dépassements (*exceptions*). Si la banque observe $7$ ou $10$ exceptions dans l'année, son modèle sous-estime manifestement le risque ! Le **test de Kupiec** formalise ce contrôle par un test de rapport de vraisemblance.
+    exemple: |
+      Sur $T = 250$ jours pour une $\mathrm{VaR}_{99\,\%}$ ($p = 0{,}01$), on observe $x = 7$ exceptions ($\hat{p} = 2{,}8\,\%$). La statistique de Kupiec vaut $\mathrm{LR}_{\text{POF}} \approx 5{,}50 > \chi^2_{0{,}95}(1) \approx 3{,}84$ ($p$-valeur $= 1{,}90\,\% < 5\,\%$) : on rejette le modèle au seuil $5\,\%$ !
+    enonce: |
+      **Test de Kupiec (POF, *Proportion of Failures*, 1995) *(démontré par rapport de vraisemblance, loi limite admise)*.**
+      On note $I_t = \mathbf{1}_{\{L_t > \mathrm{VaR}_{\alpha, t}\}}$ les indicatrices de dépassement sur $T$ jours, et $x = \sum_{t=1}^T I_t$ le nombre total d'exceptions. Sous $H_0$ (modèle bien calibré et exceptions indépendantes), $x \sim \mathcal{B}(T, p)$ avec $p = 1 - \alpha$.
+      En posant $\hat{p} = x / T$, la statistique du rapport de vraisemblance vaut :
+      $$\mathrm{LR}_{\text{POF}} = -2 \ln\!\left(\frac{p^x (1 - p)^{T - x}}{\hat{p}^x (1 - \hat{p})^{T - x}}\right) = -2\left[x\ln\!\left(\frac{p}{\hat{p}}\right) + (T - x)\ln\!\left(\frac{1 - p}{1 - \hat{p}}\right)\right] \xrightarrow[T \to +\infty]{\mathcal{L}} \chi^2(1).$$
+      Au seuil $5\,\%$, on rejette $H_0$ si $\mathrm{LR}_{\text{POF}} > 3{,}8415$.
+
+      **Limites en queues épaisses *(constats empiriques)*.**
+      - Sous une loi de Student $t_5$ normalisée (même variance que $\mathcal{N}(0, 1)$, kurtosis $= 9$), $\mathrm{VaR}_{99\,\%}$ passe de $2{,}326\,\sigma$ à $2{,}606\,\sigma$ ($+12\,\%$) et $\mathrm{ES}_{99\,\%}$ bondit de $2{,}665\,\sigma$ à **$3{,}449\,\sigma$** ($+29\,\%$) !
+      - Le test de Kupiec ne vérifie que la **fréquence** globale des exceptions, pas leur **indépendance** dans le temps : si les $4$ exceptions arrivent toutes la même semaine (crise / clustering GARCH), il faut un test d'indépendance (Christoffersen).
+    piege: |
+      En zone de feux tricolores de Bâle (sur $250$ jours à $99\,\%$) : $0$–$4$ exceptions = zone verte, $5$–$9$ = zone jaune (pénalité en capital), $\geqslant 10$ = zone rouge (modèle invalidé). Attention : $0$ exception n'est pas forcément une bonne nouvelle — cela peut signaler un modèle trop conservateur qui immobilise trop de capital !
+    question:
+      id: q-var-kupiec-esp
+      type: numerique
+      enonce: "Pour une $\\mathrm{VaR}_{99\\,\\%}$ backtestée sur $T = 250$ jours de bourse, quel est le nombre **espéré** d'exceptions $\\E(x) = T(1 - \\alpha)$ sous un modèle bien calibré ?"
+      reponse: 2.5
+      tolerance: 0.01
+      explication: "$\\E(x) = 250 \\times (1 - 0{,}99) = 250 \\times 0{,}01 = 2{,}5$ exceptions par an."
+
+methodes:
+  - id: m-var-gauss
+    si: "On donne un portefeuille gaussien $L \\sim \\mathcal{N}(\\mu_L, \\sigma_L^2)$ et un seuil $\\alpha$."
+    alors: "1) Lire $z_\\alpha = \\Phi^{-1}(\\alpha)$ ; 2) Calculer $\\mathrm{VaR}_\\alpha = \\mu_L + z_\\alpha \\sigma_L$ ; 3) Calculer $\\varphi(z_\\alpha) = e^{-z_\\alpha^2/2}/\\sqrt{2\\pi}$ puis $\\mathrm{ES}_\\alpha = \\mu_L + \\sigma_L \\frac{\\varphi(z_\\alpha)}{1 - \\alpha}$."
+  - id: m-var-portefeuille
+    si: "Le portefeuille combine plusieurs actifs gaussiens de vecteur de poids $w$ et matrice de covariance $\\Sigma$."
+    alors: "Calculer d'abord la volatilité du portefeuille $\\sigma_p = \\sqrt{w^\\top \\Sigma w}$ (en tenant compte des corrélations !), puis $\\sigma_L = V_0 \\sigma_p$ avant d'appliquer la formule gaussienne de VaR ou d'ES."
+  - id: m-var-backtest
+    si: "On observe $x$ dépassements de $\\mathrm{VaR}_\\alpha$ sur $T$ jours."
+    alors: "Poser $p = 1 - \\alpha$ et $\\hat{p} = x/T$, calculer $\\mathrm{LR}_{\\text{POF}} = -2[x\\ln(p/\\hat{p}) + (T-x)\\ln((1-p)/(1-\\hat{p}))]$ et comparer au seuil $\\chi^2_{0{,}95}(1) \\approx 3{,}84$."

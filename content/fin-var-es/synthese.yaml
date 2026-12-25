@@ -1,0 +1,21 @@
+resume: "La VaR est le quantile d'ordre α des pertes, simple mais non sous-additive et aveugle à la queue extrême. L'Expected Shortfall (CVaR), moyenne des pertes au-delà de la VaR, est une mesure de risque cohérente retenue par Bâle III / FRTB ; le test de Kupiec vérifie la calibration."
+sections:
+  - titre: Value-at-Risk (VaR) et 3 approches
+    statut: demontre
+    contenu: |
+      $\mathrm{VaR}_\alpha(L) = \inf\{x \in \R : \P(L \leqslant x) \geqslant \alpha\}$.
+      - **Gaussienne** ($L \sim \mathcal{N}(\mu_L, \sigma_L^2)$) : $\mathrm{VaR}_\alpha(L) = \mu_L + \sigma_L \Phi^{-1}(\alpha)$ ($z_{0{,}95} \approx 1{,}645$, $z_{0{,}975} \approx 1{,}960$, $z_{0{,}99} \approx 2{,}326$). Règle de $\sqrt{h}$ uniquement sous pertes i.i.d. centrées gaussiennes.
+      - **Historique** (quantile empirique) et **Monte-Carlo** (indispensable pour les options non linéaires).
+  - titre: Cohérence et Expected Shortfall (CVaR)
+    statut: demontre
+    contenu: |
+      - **4 axiomes de cohérence** : monotonie, invariance par translation, homogénéité positive, **sous-additivité** (violée par la VaR en général, vérifiée par l'ES *(admis)*).
+      - **Expected Shortfall** : $\mathrm{ES}_\alpha(L) = \E(L \mid L \geqslant \mathrm{VaR}_\alpha(L)) = \frac{1}{1-\alpha}\int_\alpha^1 \mathrm{VaR}_u(L)\,du \geqslant \mathrm{VaR}_\alpha(L)$.
+      - **Cas gaussien** : $\mathrm{ES}_\alpha(L) = \mu_L + \sigma_L\frac{\varphi(z_\alpha)}{1 - \alpha}$ ($\frac{\varphi(z_{0{,}975})}{0{,}025} \approx 2{,}338 \approx z_{0{,}99}$, fondement de FRTB).
+      - **Rockafellar-Uryasev** : $\mathrm{ES}_\alpha(L) = \min_{x \in \R}\bigl(x + \frac{1}{1-\alpha}\E[(L-x)_+]\bigr)$ (atteint en $x^* = \mathrm{VaR}_\alpha(L)$).
+  - titre: Backtesting (Kupiec) et queues épaisses
+    statut: simplifie
+    contenu: |
+      Sur $T$ jours avec $x$ exceptions ($p = 1 - \alpha$, $\hat{p} = x/T$) :
+      $$\mathrm{LR}_{\text{POF}} = -2\left[x\ln\!\left(\frac{p}{\hat{p}}\right) + (T - x)\ln\!\left(\frac{1 - p}{1 - \hat{p}}\right)\right] \xrightarrow{\mathcal{L}} \chi^2(1) \quad (\text{seuil } 5\,\% : 3{,}84).$$
+      En queues de puissance (Pareto $\gamma > 1$), $\frac{\mathrm{ES}_\alpha}{\mathrm{VaR}_\alpha} = \frac{\gamma}{\gamma - 1} > 1$ reste constant même à $\alpha \to 1$.

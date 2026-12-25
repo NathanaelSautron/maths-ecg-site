@@ -1,0 +1,129 @@
+exercices:
+  - id: ex-var-portefeuille-2actifs
+    palier: 1
+    minutes: 12
+    titre: "VaR et ES gaussiennes d'un portefeuille à 2 actifs corrélés"
+    enonce: |
+      Un portefeuille de $V_0 = 10\,000\,000$ EUR est investi à $60\,\%$ dans l'actif 1 ($\sigma_1 = 1{,}0\,\%$/jour) et $40\,\%$ dans l'actif 2 ($\sigma_2 = 2{,}0\,\%$/jour), avec rendements journaliers gaussiens centrés de corrélation $\rho = 0{,}25$.
+      1. Calculer les $\mathrm{VaR}_{95\,\%}$ individuelles des deux positions ($6$ M EUR sur l'actif 1 et $4$ M EUR sur l'actif 2), sachant $z_{0{,}95} \approx 1{,}6449$.
+      2. Calculer la volatilité journalière $\sigma_L$ (en EUR) du portefeuille global, puis sa $\mathrm{VaR}_{95\,\%}$ et son $\mathrm{ES}_{95\,\%}$ ($\varphi(z_{0{,}95})/0{,}05 \approx 2{,}0627$).
+      3. Vérifier le gain de diversification $\mathrm{VaR}(L_1 + L_2) < \mathrm{VaR}(L_1) + \mathrm{VaR}(L_2)$.
+    indices:
+      - "$\\sigma_{L_1} = 6\\,000\\,000 \\times 0{,}01 = 60\\,000$ EUR et $\\sigma_{L_2} = 4\\,000\\,000 \\times 0{,}02 = 80\\,000$ EUR."
+      - "$\\sigma_L = \\sqrt{\\sigma_{L_1}^2 + \\sigma_{L_2}^2 + 2\\rho\\sigma_{L_1}\\sigma_{L_2}}$."
+      - "Multiplier $\\sigma_L$ par $1{,}6449$ pour la VaR et par $2{,}0627$ pour l'ES."
+    correction: |
+      1. $\sigma_{L_1} = 60\,000$ EUR et $\sigma_{L_2} = 80\,000$ EUR :
+         - $\mathrm{VaR}_{95\,\%}(L_1) = 1{,}6449 \times 60\,000 \approx 98\,691$ EUR ;
+         - $\mathrm{VaR}_{95\,\%}(L_2) = 1{,}6449 \times 80\,000 \approx 131\,588$ EUR.
+         Somme sans diversification : $\mathrm{VaR}(L_1) + \mathrm{VaR}(L_2) \approx 230\,280$ EUR.
+      2. Variance de la perte totale :
+         $$\sigma_L^2 = 60^2 + 80^2 + 2(0{,}25)(60)(80) = 3600 + 6400 + 2400 = 12\,400\text{ (k EUR)}^2 \implies \sigma_L = \sqrt{12\,400} \approx 111{,}355\text{ k EUR}.$$
+         - $\mathrm{VaR}_{95\,\%}(L) = 1{,}6449 \times 111\,355 \approx 183\,163$ EUR ;
+         - $\mathrm{ES}_{95\,\%}(L) = 2{,}0627 \times 111\,355 \approx 229\,694$ EUR.
+      3. On a bien $183\,163 < 230\,280$ EUR : la diversification réduit la VaR de $47\,117$ EUR ($-20{,}5\,\%$).
+    bareme:
+      - critere: "VaR individuelles ($98\\,691$ et $131\\,588$ EUR)"
+        points: 3
+      - critere: "$\\sigma_L \\approx 111\\,355$ EUR, $\\mathrm{VaR}_{95\\,\\%} \\approx 183\\,163$ EUR et $\\mathrm{ES}_{95\\,\\%} \\approx 229\\,694$ EUR"
+        points: 5
+      - critere: "Vérification et calcul du gain de diversification"
+        points: 2
+
+  - id: ex-var-non-sous-additivite
+    palier: 2
+    minutes: 15
+    titre: "Contre-exemple de non-sous-additivité de la VaR et cohérence de l'ES"
+    enonce: |
+      On considère $2$ obligations risquées indépendantes $A$ et $B$. Chacune fait défaut dans l'année avec probabilité $p = 4\,\%$ (perte $100$ EUR) et rembourse intégralement avec probabilité $96\,\%$ (perte $0$ EUR). On fixe $\alpha = 95\,\%$.
+      1. Déterminer la loi de $L_A$, de $L_B$, et de $L_A + L_B$.
+      2. Calculer $\mathrm{VaR}_{95\,\%}(L_A)$, $\mathrm{VaR}_{95\,\%}(L_B)$ et $\mathrm{VaR}_{95\,\%}(L_A + L_B)$. Conclure sur la sous-additivité.
+      3. Calculer l'Expected Shortfall (défini ici par la formule intégrale générale $\mathrm{ES}_\alpha(L) = \frac{1}{1-\alpha}\int_\alpha^1 \mathrm{VaR}_u(L)\,du$) pour $L_A$, $L_B$ et $L_A + L_B$, et vérifier que $\mathrm{ES}_{95\,\%}(L_A + L_B) \leqslant \mathrm{ES}_{95\,\%}(L_A) + \mathrm{ES}_{95\,\%}(L_B)$.
+    indices:
+      - "$L_A + L_B$ vaut $0$ avec proba $0{,}96^2 = 0{,}9216$, $100$ avec proba $2 \\times 0{,}04 \\times 0{,}96 = 0{,}0768$, et $200$ avec proba $0{,}04^2 = 0{,}0016$."
+      - "Pour $u \\in ]0{,}95, 1]$, tracer la fonction en escalier $u \\mapsto \\mathrm{VaR}_u(L)$ et calculer son aire divisée par $0{,}05$ !"
+      - "Pour $L_A$ : $\\mathrm{VaR}_u(L_A) = 0$ sur $]0{,}95, 0{,}96]$ et $100$ sur $]0{,}96, 1]$."
+    correction: |
+      1. $\P(L_A = 0) = 0{,}96$, $\P(L_A = 100) = 0{,}04$ (idem pour $L_B$). Par indépendance :
+         - $\P(L_A + L_B = 0) = 0{,}96^2 = 0{,}9216$ ;
+         - $\P(L_A + L_B = 100) = 2 \times 0{,}04 \times 0{,}96 = 0{,}0768$ (cumulé : $0{,}9984$) ;
+         - $\P(L_A + L_B = 200) = 0{,}04^2 = 0{,}0016$ (cumulé : $1$).
+      2. - $\mathrm{VaR}_{95\,\%}(L_A) = \mathrm{VaR}_{95\,\%}(L_B) = 0$ (car $0{,}96 \geqslant 0{,}95$).
+         - $\mathrm{VaR}_{95\,\%}(L_A + L_B) = 100$ (car $0{,}9216 < 0{,}95 \leqslant 0{,}9984$).
+         Ainsi $\mathrm{VaR}_{95\,\%}(L_A + L_B) = 100 > 0 + 0 = \mathrm{VaR}_{95\,\%}(L_A) + \mathrm{VaR}_{95\,\%}(L_B)$ : la VaR n'est **pas** sous-additive !
+      3. Par la formule intégrale $\mathrm{ES}_{0{,}95}(L) = \frac{1}{0{,}05}\int_{0{,}95}^1 \mathrm{VaR}_u(L)\,du$ :
+         - Pour $L_A$ (et $L_B$) : $\mathrm{VaR}_u = 0$ sur $]0{,}95, 0{,}96]$ (largeur $0{,}01$) et $100$ sur $]0{,}96, 1]$ (largeur $0{,}04$), donc :
+           $$\mathrm{ES}_{95\,\%}(L_A) = \frac{0{,}01 \times 0 + 0{,}04 \times 100}{0{,}05} = 80\text{ EUR}.$$
+         - Pour $L_A + L_B$ : $\mathrm{VaR}_u = 100$ sur $]0{,}95, 0{,}9984]$ (largeur $0{,}0484$) et $200$ sur $]0{,}9984, 1]$ (largeur $0{,}0016$), donc :
+           $$\mathrm{ES}_{95\,\%}(L_A + L_B) = \frac{0{,}0484 \times 100 + 0{,}0016 \times 200}{0{,}05} = \frac{5{,}16}{0{,}05} = 103{,}2\text{ EUR}.$$
+         On a bien $103{,}2 \leqslant 80 + 80 = 160$ EUR : l'Expected Shortfall récompense la diversification !
+    bareme:
+      - critere: "Loi exacte de $L_A + L_B$ ($0{,}9216$, $0{,}0768$, $0{,}0016$)"
+        points: 3
+      - critere: "Contre-exemple VaR : $100 > 0 + 0$"
+        points: 3
+      - critere: "Calcul exact $\\mathrm{ES}(L_A) = 80$ et $\\mathrm{ES}(L_A+L_B) = 103{,}2 \\leqslant 160$"
+        points: 4
+
+  - id: ex-var-es-exponentielle
+    palier: 3
+    minutes: 15
+    titre: "VaR et Expected Shortfall d'une perte exponentielle et d'une loi de Pareto"
+    enonce: |
+      1. Soit une perte $L \sim \mathcal{E}(\lambda)$ ($\lambda > 0$, densité $\lambda e^{-\lambda x}\mathbf{1}_{x \geqslant 0}$). Calculer $\mathrm{VaR}_\alpha(L)$ et $\mathrm{ES}_\alpha(L)$ pour tout $\alpha \in ]0, 1[$. Que vaut l'écart $\mathrm{ES}_\alpha(L) - \mathrm{VaR}_\alpha(L)$ ?
+      2. Soit maintenant une perte à **queue lourde** suivant une loi de Pareto de paramètre $\gamma > 1$ : $\P(L > x) = x^{-\gamma}$ pour $x \geqslant 1$. Calculer $\mathrm{VaR}_\alpha(L)$ et $\mathrm{ES}_\alpha(L)$, puis le rapport $\frac{\mathrm{ES}_\alpha(L)}{\mathrm{VaR}_\alpha(L)}$. Comparer avec le cas gaussien ($\frac{\mathrm{ES}_\alpha}{\mathrm{VaR}_\alpha} \to 1$ quand $\alpha \to 1$).
+    indices:
+      - "Pour $\\mathcal{E}(\\lambda)$, utiliser l'absence de mémoire : $L - \\mathrm{VaR}_\\alpha \\mid (L \\geqslant \\mathrm{VaR}_\\alpha) \\sim \\mathcal{E}(\\lambda)$ !"
+      - "Pour Pareto, $\\P(L > q) = 1 - \\alpha \\iff q = (1 - \\alpha)^{-1/\\gamma}$."
+      - "Pour Pareto, calculer $\\mathrm{ES}_\\alpha = \\frac{1}{1-\\alpha}\\int_\\alpha^1 (1-u)^{-1/\\gamma}\\,du$ (primitive directe !)."
+    correction: |
+      1. **Loi exponentielle** : $F_L(q) = 1 - e^{-\lambda q} = \alpha \iff \mathrm{VaR}_\alpha(L) = -\frac{\ln(1 - \alpha)}{\lambda}$.
+         Par propriété d'absence de mémoire de la loi exponentielle (chapitre 5.1), sachant $L \geqslant q$, l'excès $L - q$ suit encore $\mathcal{E}(\lambda)$ d'espérance $1/\lambda$. Donc :
+         $$\mathrm{ES}_\alpha(L) = \mathrm{VaR}_\alpha(L) + \frac{1}{\lambda} = \frac{1 - \ln(1 - \alpha)}{\lambda}.$$
+         L'écart $\mathrm{ES}_\alpha - \mathrm{VaR}_\alpha = \frac{1}{\lambda}$ est **constant** (indépendant de $\alpha$).
+      2. **Loi de Pareto ($\gamma > 1$)** : $q^{-\gamma} = 1 - \alpha \iff \mathrm{VaR}_\alpha(L) = (1 - \alpha)^{-1/\gamma}$.
+         Par la formule intégrale :
+         $$\mathrm{ES}_\alpha(L) = \frac{1}{1 - \alpha} \int_\alpha^1 (1 - u)^{-1/\gamma}\,du = \frac{1}{1 - \alpha}\left[-\frac{(1 - u)^{1 - 1/\gamma}}{1 - 1/\gamma}\right]_\alpha^1 = \frac{\gamma}{\gamma - 1}(1 - \alpha)^{-1/\gamma} = \frac{\gamma}{\gamma - 1}\,\mathrm{VaR}_\alpha(L).$$
+         Le rapport $\frac{\mathrm{ES}_\alpha}{\mathrm{VaR}_\alpha} = \frac{\gamma}{\gamma - 1}$ est **strictement supérieur à $1$ et ne tend PAS vers $1$** quand $\alpha \to 1$ (par ex. pour $\gamma = 3$, $\mathrm{ES}_\alpha = 1{,}5\,\mathrm{VaR}_\alpha$ même à $99{,}99\,\%$ !). C'est la signature des queues de puissance (théorie des valeurs extrêmes).
+    bareme:
+      - critere: "VaR et ES exponentielles via absence de mémoire"
+        points: 4
+      - critere: "VaR et ES de Pareto ($\\frac{\\gamma}{\\gamma - 1}\\mathrm{VaR}_\\alpha$)"
+        points: 4
+      - critere: "Interprétation du rapport constant vs cas gaussien"
+        points: 2
+
+  - id: ex-var-formule-es-concours
+    palier: 4
+    minutes: 20
+    titre: "Preuve de la formule gaussienne de l'ES et équivalence avec le problème de Rockafellar-Uryasev"
+    enonce: |
+      1. Soit $L \sim \mathcal{N}(\mu, \sigma^2)$ ($\sigma > 0$). Démontrer par intégration directe que $\mathrm{ES}_\alpha(L) = \mu + \sigma\,\frac{\varphi(z_\alpha)}{1 - \alpha}$ où $z_\alpha = \Phi^{-1}(\alpha)$.
+      2. Montrer que $\frac{\mathrm{ES}_\alpha(Z)}{\mathrm{VaR}_\alpha(Z)} \xrightarrow[\alpha \to 1^-]{} 1$ pour $Z \sim \mathcal{N}(0, 1)$ (on pourra intégrer par parties $\int_z^{+\infty} e^{-t^2/2}\,dt = \int_z^{+\infty} \frac{1}{t}\cdot t e^{-t^2/2}\,dt$).
+      3. *(Formulation convexe de Rockafellar-Uryasev, 2000)* Pour une perte continue intégrable $L$ de densité strictement positive sur $\R$, on définit la fonction :
+         $$F_\alpha(x) = x + \frac{1}{1 - \alpha}\E\bigl[(L - x)_+\bigr], \qquad \text{où } u_+ = \max(u, 0).$$
+         En calculant $F_\alpha'(x)$ (en admettant la dérivation sous l'intégrale), démontrer que $F_\alpha$ est convexe, qu'elle atteint son minimum en $x^* = \mathrm{VaR}_\alpha(L)$ et que sa valeur minimale vaut exactement $\mathrm{ES}_\alpha(L)$.
+    indices:
+      - "Pour (1), poser $Z = (L - \\mu)/\\sigma$ et utiliser $\\frac{d}{dz}(-e^{-z^2/2}) = z e^{-z^2/2}$."
+      - "Pour (2), l'IPP donne $1 - \\Phi(z) = \\frac{\\varphi(z)}{z} - \\int_z^{+\\infty} \\frac{\\varphi(t)}{t^2}\\,dt$, d'où $1 - \\Phi(z) \\sim \\frac{\\varphi(z)}{z}$ !"
+      - "Pour (3), écrire $\\E[(L - x)_+] = \\int_x^{+\\infty} (y - x) f_L(y)\\,dy$ et dériver par rapport à $x$ : la dérivée vaut $-\\P(L \\geqslant x) = -(1 - F_L(x))$ !"
+    correction: |
+      1. En écrivant $L = \mu + \sigma Z$ ($Z \sim \mathcal{N}(0, 1)$), $\mathrm{VaR}_\alpha(L) = \mu + \sigma z_\alpha$, donc :
+         $$\mathrm{ES}_\alpha(L) = \mu + \sigma\,\E(Z \mid Z \geqslant z_\alpha) = \mu + \frac{\sigma}{1 - \alpha}\int_{z_\alpha}^{+\infty} z\,\frac{e^{-z^2/2}}{\sqrt{2\pi}}\,dz = \mu + \frac{\sigma}{1 - \alpha}\left[-\frac{e^{-z^2/2}}{\sqrt{2\pi}}\right]_{z_\alpha}^{+\infty} = \mu + \sigma\,\frac{\varphi(z_\alpha)}{1 - \alpha}.$$
+      2. Par intégration par parties sur $[z, +\infty[$ ($z > 0$) :
+         $$1 - \Phi(z) = \int_z^{+\infty} \frac{1}{t}\bigl(t\varphi(t)\bigr)\,dt = \left[-\frac{\varphi(t)}{t}\right]_z^{+\infty} - \int_z^{+\infty} \frac{\varphi(t)}{t^2}\,dt = \frac{\varphi(z)}{z} - \int_z^{+\infty} \frac{\varphi(t)}{t^2}\,dt.$$
+         Or $0 \leqslant \int_z^{+\infty} \frac{\varphi(t)}{t^2}\,dt \leqslant \frac{1}{z^2}(1 - \Phi(z))$, donc $(1 - \Phi(z))\left(1 + \frac{1}{z^2}\right) \geqslant \frac{\varphi(z)}{z} \geqslant 1 - \Phi(z)$, ce qui prouve $1 - \Phi(z) \sim \frac{\varphi(z)}{z}$ quand $z \to +\infty$. Ainsi :
+         $$\frac{\mathrm{ES}_\alpha(Z)}{\mathrm{VaR}_\alpha(Z)} = \frac{\varphi(z_\alpha)}{z_\alpha(1 - \Phi(z_\alpha))} \xrightarrow[\alpha \to 1^-]{} 1.$$
+      3. On a $\E[(L - x)_+] = \int_x^{+\infty} (y - x) f_L(y)\,dy$. Par dérivation sous l'intégrale :
+         $$\frac{d}{dx}\E[(L - x)_+] = -\int_x^{+\infty} f_L(y)\,dy = -(1 - F_L(x)) \implies F_\alpha'(x) = 1 - \frac{1 - F_L(x)}{1 - \alpha} = \frac{F_L(x) - \alpha}{1 - \alpha}.$$
+         Comme $F_L$ est strictement croissante, $F_\alpha''(x) = \frac{f_L(x)}{1 - \alpha} > 0$ : $F_\alpha$ est **strictement convexe** et atteint son unique minimum global en $x^*$ tel que $F_L(x^*) = \alpha$, soit $x^* = \mathrm{VaR}_\alpha(L)$ !
+         En ce point :
+         $$F_\alpha(x^*) = x^* + \frac{1}{1 - \alpha}\E\bigl[(L - x^*)\mathbf{1}_{\{L \geqslant x^*\}}\bigr] = x^* + \E(L - x^* \mid L \geqslant x^*) = \E(L \mid L \geqslant x^*) = \mathrm{ES}_\alpha(L).$$
+         *(Cette formule montre immédiatement que $\mathrm{ES}_\alpha$ est sous-additive — car infimum d'une somme de fonctions sous-additives — et permet d'optimiser un portefeuille en minimisant l'ES par programmation linéaire !)*
+    bareme:
+      - critere: "Preuve de $\\mathrm{ES}_\\alpha(L) = \\mu + \\sigma \\frac{\\varphi(z_\\alpha)}{1-\\alpha}$"
+        points: 3
+      - critere: "IPP et équivalent $1 - \\Phi(z) \\sim \\varphi(z)/z$ prouvant $\\mathrm{ES}/\\mathrm{VaR} \\to 1$"
+        points: 3
+      - critere: "Calcul de $F_\\alpha'(x)$, convexité et minimum égal à $\\mathrm{ES}_\\alpha(L)$"
+        points: 4

@@ -36,5 +36,6 @@ export const VIZ_IDS = [
   'obligation-convexite',
   'frontiere-markowitz',
   'sml-alpha-beta',
+  'var-expected-shortfall',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

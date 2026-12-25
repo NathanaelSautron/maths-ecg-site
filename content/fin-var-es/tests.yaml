@@ -1,0 +1,133 @@
+entree:
+  - id: e-var-quantile
+    type: qcm
+    enonce: "Pour une variable aléatoire continue $L$ de fonction de répartition $F_L$, le quantile d'ordre $0{,}95$ vérifie :"
+    choix:
+      - "$\\P(L \\leqslant q_{0{,}95}) = 0{,}05$"
+      - "$\\P(L \\leqslant q_{0{,}95}) = 0{,}95$"
+      - "$\\E(L) = 0{,}95$"
+      - "$\\P(L = q_{0{,}95}) = 0{,}95$"
+    reponses: [1]
+    explication: "Par définition, $F_L(q_\\alpha) = \\P(L \\leqslant q_\\alpha) = \\alpha$."
+  - id: e-var-norm-95
+    type: numerique
+    enonce: "Pour $Z \\sim \\mathcal{N}(0, 1)$, quelle est la valeur approchée (à $0{,}01$ près) du quantile unilatéral $z_{0{,}95} = \\Phi^{-1}(0{,}95)$ ?"
+    reponse: 1.645
+    tolerance: 0.015
+    explication: "$\\Phi(1{,}6449) = 0{,}95$ (ne pas confondre avec $1{,}96$ qui est $z_{0{,}975}$ !)."
+  - id: e-var-somme-iid
+    type: numerique
+    enonce: "Si $L_1, \\dots, L_9$ sont i.i.d. de loi $\\mathcal{N}(0, \\sigma^2)$ avec $\\sigma = 10$, quel est l'écart-type de leur somme $L_1 + \\dots + L_9$ ?"
+    reponse: 30
+    tolerance: 0.01
+    explication: "$\\sigma(\\sum_{k=1}^9 L_k) = \\sqrt{9}\\,\\sigma = 3 \\times 10 = 30$."
+  - id: e-var-bin-esp
+    type: numerique
+    enonce: "Si $X \\sim \\mathcal{B}(200, 0{,}05)$, que vaut $\\E(X)$ ?"
+    reponse: 10
+    tolerance: 0.01
+    explication: "$\\E(X) = n p = 200 \\times 0{,}05 = 10$."
+  - id: e-var-exp-mem
+    type: vraifaux
+    enonce: "Pour une loi exponentielle $L \\sim \\mathcal{E}(\\lambda)$, sachant $L \\geqslant q$, la variable $L - q$ suit encore la loi $\\mathcal{E}(\\lambda)$."
+    reponse: true
+    explication: "Vrai : c'est la propriété d'absence de mémoire de la loi exponentielle."
+
+sortie:
+  - id: s-var-calc-1j
+    etape: var-definitions
+    type: numerique
+    enonce: "Un portefeuille a une perte journalière $L \\sim \\mathcal{N}(0,\\ 200^2)$ (en k EUR). Que vaut sa $\\mathrm{VaR}_{95\\,\\%}$ (en k EUR, avec $z_{0{,}95} \\approx 1{,}645$) ?"
+    reponse: 329
+    tolerance: 1
+    explication: "$\\mathrm{VaR}_{95\\,\\%} = 1{,}645 \\times 200 = 329$ k EUR."
+  - id: s-var-sqrt-h
+    etape: var-definitions
+    type: numerique
+    enonce: "Si $\\mathrm{VaR}_{99\\,\\%}(1\\text{ j}) = 100$ k EUR pour des pertes i.i.d. centrées gaussiennes, que vaut $\\mathrm{VaR}_{99\\,\\%}(4\\text{ j})$ (en k EUR) ?"
+    reponse: 200
+    tolerance: 0.5
+    explication: "Par la règle de $\\sqrt{h}$, $\\mathrm{VaR}(4\\text{ j}) = \\sqrt{4} \\times 100 = 200$ k EUR."
+  - id: s-var-mc-utilite
+    etape: var-definitions
+    type: qcm
+    enonce: "Quelle méthode de calcul de VaR est la mieux adaptée à un portefeuille contenant de nombreuses options (fortement non linéaire) ?"
+    choix:
+      - "La VaR paramétrique gaussienne linéaire (variance-covariance)"
+      - "La règle de $\\sqrt{h}$ appliquée au rendement moyen"
+      - "La VaR Monte-Carlo avec réévaluation complète du portefeuille"
+      - "La formule de Gordon-Shapiro"
+    reponses: [2]
+    explication: "La VaR Monte-Carlo avec réévaluation complète (*full revaluation*) capture la non-linéarité (Gamma) des options."
+  - id: s-var-axiome-viole
+    etape: coherence-sous-additivite
+    type: vraifaux
+    enonce: "La Value-at-Risk est toujours sous-additive : pour toutes pertes $L_1, L_2$, $\\mathrm{VaR}_\\alpha(L_1 + L_2) \\leqslant \\mathrm{VaR}_\\alpha(L_1) + \\mathrm{VaR}_\\alpha(L_2)$."
+    reponse: false
+    explication: "Faux : elle viole la sous-additivité sur des actifs à risque de défaut ou asymétriques (ce n'est pas une mesure cohérente)."
+  - id: s-var-homog
+    etape: coherence-sous-additivite
+    type: qcm
+    enonce: "Que signifie l'axiome d'homogénéité positive $\\rho(\\lambda L) = \\lambda \\rho(L)$ ($\\lambda > 0$) ?"
+    choix:
+      - "Doubler la taille d'une position double exactement son risque mesuré"
+      - "Ajouter du cash réduit le risque"
+      - "Diversifier réduit toujours le risque"
+      - "Le risque est toujours nul pour $\\lambda = 1$"
+    reponses: [0]
+    explication: "Multiplier toutes les positions par $\\lambda > 0$ multiplie la mesure de risque par $\\lambda$."
+  - id: s-var-elliptique
+    etape: coherence-sous-additivite
+    type: vraifaux
+    enonce: "Si $(L_1, L_2)$ est un vecteur gaussien, alors $\\mathrm{VaR}_\\alpha$ est sous-additive pour tout $\\alpha \\geqslant 0{,}5$."
+    reponse: true
+    explication: "Vrai : $\\sigma(L_1 + L_2) \\leqslant \\sigma(L_1) + \\sigma(L_2)$ par Cauchy-Schwarz, et $z_\\alpha \\geqslant 0$ pour $\\alpha \\geqslant 0{,}5$."
+  - id: s-var-es-gauss
+    etape: expected-shortfall
+    type: numerique
+    enonce: "Pour $L \\sim \\mathcal{N}(0,\\ 100^2)$ (en k EUR), que vaut $\\mathrm{ES}_{95\\,\\%}(L)$ (en k EUR, sachant $\\varphi(z_{0{,}95})/0{,}05 \\approx 2{,}063$) ?"
+    reponse: 206.3
+    tolerance: 0.5
+    explication: "$\\mathrm{ES}_{95\\,\\%} = 2{,}063 \\times 100 = 206{,}3$ k EUR."
+  - id: s-var-es-coherente
+    etape: expected-shortfall
+    type: qcm
+    enonce: "Pourquoi l'Expected Shortfall est-il préféré à la VaR dans la réglementation FRTB (Bâle III) ?"
+    choix:
+      - "Il est toujours inférieur à la VaR"
+      - "Il est cohérent (sous-additif) et capture la gravité des pertes au-delà du quantile"
+      - "Il ne nécessite jamais de données de marché"
+      - "Il est toujours égal à $2\\sigma$"
+    reponses: [1]
+    explication: "L'ES est une mesure cohérente sensible à la forme de la queue de distribution au-delà de la VaR."
+  - id: s-var-es-exp
+    etape: expected-shortfall
+    type: numerique
+    enonce: "Pour une perte $L \\sim \\mathcal{E}(0{,}2)$ (espérance $5$), que vaut l'écart $\\mathrm{ES}_\\alpha(L) - \\mathrm{VaR}_\\alpha(L)$ ?"
+    reponse: 5
+    tolerance: 0.01
+    explication: "Par absence de mémoire, $\\mathrm{ES}_\\alpha(L) - \\mathrm{VaR}_\\alpha(L) = 1/\\lambda = 1/0{,}2 = 5$ (constant pour tout $\\alpha$)."
+  - id: s-var-pareto-ratio
+    etape: expected-shortfall
+    type: numerique
+    enonce: "Pour une perte de Pareto $\\P(L > x) = x^{-4}$ ($\\gamma = 4$), que vaut le rapport $\\frac{\\mathrm{ES}_{99\\,\\%}}{\\mathrm{VaR}_{99\\,\\%}} = \\frac{\\gamma}{\\gamma - 1}$ ?"
+    reponse: 1.333
+    tolerance: 0.01
+    explication: "$\\frac{\\gamma}{\\gamma - 1} = \\frac{4}{3} \\approx 1{,}333$."
+  - id: s-var-kupiec-loi
+    etape: backtesting-queues
+    type: qcm
+    enonce: "Sous l'hypothèse nulle d'un modèle bien calibré, vers quelle loi converge asymptotiquement la statistique $\\mathrm{LR}_{\\text{POF}}$ de Kupiec ?"
+    choix:
+      - "$\\mathcal{N}(0, 1)$"
+      - "$\\mathcal{E}(1)$"
+      - "Student $t(5)$"
+      - "$\\chi^2(1)$"
+    reponses: [3]
+    explication: "Comme tout test du rapport de vraisemblance à $1$ paramètre (théorème de Wilks), $\\mathrm{LR}_{\\text{POF}} \\xrightarrow{\\mathcal{L}} \\chi^2(1)$."
+  - id: s-var-kupiec-limite
+    etape: backtesting-queues
+    type: vraifaux
+    enonce: "Le test de Kupiec (POF) détecte si les exceptions de VaR surviennent en grappes consécutives lors d'une crise."
+    reponse: false
+    explication: "Faux : Kupiec ne teste que la **fréquence globale** $x/T$, pas l'indépendance temporelle des exceptions (rôle du test de Christoffersen)."

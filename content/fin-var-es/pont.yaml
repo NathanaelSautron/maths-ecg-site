@@ -1,0 +1,15 @@
+pont:
+  titre: "Risque de marché en banque : Bâle III / FRTB, stress tests et théorie des valeurs extrêmes"
+  sections:
+    - titre: Passage de Bâle 2.5 (VaR 99 %) à FRTB (Expected Shortfall 97,5 %)
+      horsProgramme: true
+      contenu: |
+        Après la crise de 2008, le Comité de Bâle (*Fundamental Review of the Trading Book*, FRTB) a remplacé la $\mathrm{VaR}_{99\,\%}$ à $10$ jours par l'$\mathrm{ES}_{97{,}5\,\%}$ avec des horizons de liquidité différenciés ($10$, $20$, $40$, $60$ ou $120$ jours selon la liquidité de chaque classe d'actifs), calibrée sur une période de **stress historique** (type 2008 ou 2020).
+    - titre: Stress tests historiques et hypothétiques
+      horsProgramme: true
+      contenu: |
+        Parce que VaR et ES reposent sur une loi de probabilité estimée sur le passé récent, elles échouent lors d'un changement de régime brutal (crise de liquidité, décorrélation cassée). Les banques complètent donc systématiquement l'ES par des **stress tests** : réévaluation du portefeuille sous des scénarios extrêmes (krach de 1987, faillite de Lehman 2008, choc de taux $+300$ pb).
+    - titre: Optimisation de portefeuille en minimisant la CVaR (Rockafellar-Uryasev)
+      horsProgramme: true
+      contenu: |
+        Grâce à la formulation convexe $F_\alpha(w, x) = x + \frac{1}{1-\alpha}\E[(L(w) - x)_+]$ démontrée en exercice 4, minimiser l'Expected Shortfall d'un portefeuille sur $M$ scénarios historiques ou Monte-Carlo se ramène à un simple **programme linéaire** (LP), parfaitement solvable même pour des portefeuilles contenant des options ou des actifs asymétriques !

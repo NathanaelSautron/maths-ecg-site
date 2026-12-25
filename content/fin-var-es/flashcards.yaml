@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-var-def
+    type: definition
+    recto: "Définition mathématique de la Value-at-Risk $\\mathrm{VaR}_\\alpha(L)$ pour une perte $L$ ?"
+    verso: "$\\mathrm{VaR}_\\alpha(L) = \\inf\\{x \\in \\R : \\P(L \\leqslant x) \\geqslant \\alpha\\}$ (quantile d'ordre $\\alpha$ de la perte $L$)."
+  - id: fc-var-gauss
+    type: formule
+    recto: "Formules de $\\mathrm{VaR}_\\alpha(L)$ et $\\mathrm{ES}_\\alpha(L)$ lorsque $L \\sim \\mathcal{N}(\\mu_L, \\sigma_L^2)$ ?"
+    verso: "$\\mathrm{VaR}_\\alpha(L) = \\mu_L + \\sigma_L z_\\alpha$ et $\\mathrm{ES}_\\alpha(L) = \\mu_L + \\sigma_L \\frac{\\varphi(z_\\alpha)}{1 - \\alpha}$, avec $z_\\alpha = \\Phi^{-1}(\\alpha)$."
+  - id: fc-var-quantiles
+    type: formule
+    recto: "Valeurs à retenir de $z_\\alpha$ et $\\frac{\\varphi(z_\\alpha)}{1 - \\alpha}$ pour $\\alpha = 95\\,\\%$, $97{,}5\\,\\%$ et $99\\,\\%$ ?"
+    verso: "$95\\,\\%$ : $z = 1{,}645$, ES $= 2{,}063$ ; $97{,}5\\,\\%$ : $z = 1{,}960$, ES $= 2{,}338$ ; $99\\,\\%$ : $z = 2{,}326$, ES $= 2{,}665$."
+  - id: fc-var-coherente
+    type: definition
+    recto: "Quels sont les 4 axiomes d'une mesure de risque cohérente (Artzner et al., 1999) ?"
+    verso: "1) Monotonie ; 2) Invariance par translation ; 3) Homogénéité positive ; 4) Sous-additivité ($\\rho(L_1+L_2) \\leqslant \\rho(L_1) + \\rho(L_2)$)."
+  - id: fc-var-defaut
+    type: hypotheses
+    recto: "La VaR est-elle une mesure de risque cohérente ? Dans quel cas particulier est-elle tout de même sous-additive ?"
+    verso: "Non : elle viole la **sous-additivité** en général (ex. obligations à risque de défaut). Elle reste sous-additive sur les lois elliptiques (ex. vecteurs gaussiens) pour $\\alpha \\geqslant 0{,}5$."
+  - id: fc-var-es-def
+    type: formule
+    recto: "Définition de l'Expected Shortfall $\\mathrm{ES}_\\alpha(L)$ (continue et générale) ?"
+    verso: "Cas continu : $\\mathrm{ES}_\\alpha(L) = \\E(L \\mid L \\geqslant \\mathrm{VaR}_\\alpha(L))$ ; cas général : $\\mathrm{ES}_\\alpha(L) = \\frac{1}{1 - \\alpha}\\int_\\alpha^1 \\mathrm{VaR}_u(L)\\,du$ (toujours cohérente et $\\geqslant \\mathrm{VaR}_\\alpha$)."
+  - id: fc-var-frtb
+    type: methode
+    recto: "Pourquoi la réglementation FRTB (Bâle III) a-t-elle remplacé $\\mathrm{VaR}_{99\\,\\%}$ par $\\mathrm{ES}_{97{,}5\\,\\%}$ ?"
+    verso: "Car sous loi normale les deux niveaux sont quasi égaux ($2{,}326\\sigma$ vs $2{,}338\\sigma$), mais l'ES est **cohérente** (sous-additive) et capture le risque de queues épaisses."
+  - id: fc-var-pareto
+    type: formule
+    recto: "Pour une perte à queue de puissance (Pareto $\\P(L > x) = x^{-\\gamma}$, $\\gamma > 1$), que vaut le rapport $\\frac{\\mathrm{ES}_\\alpha}{\\mathrm{VaR}_\\alpha}$ ?"
+    verso: "$\\frac{\\mathrm{ES}_\\alpha}{\\mathrm{VaR}_\\alpha} = \\frac{\\gamma}{\\gamma - 1} > 1$ constant (contrairement au cas gaussien où il tend vers $1$ quand $\\alpha \\to 1$)."
+  - id: fc-var-kupiec
+    type: formule
+    recto: "Statistique du test de backtesting de Kupiec (POF) pour $x$ exceptions sur $T$ jours ($p = 1 - \\alpha$, $\\hat{p} = x/T$) ?"
+    verso: "$\\mathrm{LR}_{\\text{POF}} = -2\\left[x\\ln\\frac{p}{\\hat{p}} + (T-x)\\ln\\frac{1-p}{1-\\hat{p}}\\right] \\xrightarrow{\\mathcal{L}} \\chi^2(1)$ (seuil $5\\,\\%$ : $3{,}84$)."
+  - id: fc-var-ru
+    type: formule
+    recto: "Formulation convexe de Rockafellar-Uryasev permettant d'optimiser l'ES ?"
+    verso: "$\\mathrm{ES}_\\alpha(L) = \\min_{x \\in \\R} \\left(x + \\frac{1}{1 - \\alpha}\\E[(L - x)_+]\\right)$, le minimum étant atteint en $x^* = \\mathrm{VaR}_\\alpha(L)$."

@@ -1,0 +1,88 @@
+code:
+  - id: py-var-es-gauss
+    langage: python
+    titre: "VaR et Expected Shortfall gaussiennes vs empiriques (Monte-Carlo)"
+    consigne: "Écris var_es_empirique(pertes, alpha) qui calcule la VaR historique/MC (quantile alpha) et l'ES empirique (moyenne des pertes >= VaR), puis compare aux formules analytiques sur 100 000 tirages N(0, 150000^2) à alpha = 97.5 %."
+    code: |
+      import numpy as np
+
+      def var_es_empirique(pertes, alpha=0.975):
+          # À compléter : retourner (var_emp, es_emp)
+          return 0.0, 0.0
+    solution: |
+      import numpy as np
+
+      def var_es_empirique(pertes, alpha=0.975):
+          p = np.asarray(pertes, dtype=float)
+          var_emp = float(np.quantile(p, alpha))
+          es_emp = float(np.mean(p[p >= var_emp]))
+          return var_emp, es_emp
+    test: |
+      rng = np.random.default_rng(42)
+      pertes = rng.normal(0.0, 150_000.0, 100_000)
+      v, es = var_es_empirique(pertes, 0.975)
+      assert abs(v - 293_995) < 3_500, f"v={v}"
+      assert abs(es - 350_670) < 4_500, f"es={es}"
+      assert es > v
+      print(f"VaR 97.5%={v:,.0f} EUR, ES 97.5%={es:,.0f} EUR")
+
+  - id: py-var-non-sous-add
+    langage: python
+    titre: "Vérification Monte-Carlo du défaut de sous-additivité de la VaR"
+    consigne: "Simule 200 000 tirages des deux obligations indépendantes (défaut p=0.04, perte 100) et vérifie que VaR_95%(L1 + L2) > VaR_95%(L1) + VaR_95%(L2) alors que ES_95%(L1 + L2) <= ES_95%(L1) + ES_95%(L2)."
+    code: |
+      import numpy as np
+
+      def verif_coherence(M=200_000, seed=12):
+          # À compléter : utiliser la moyenne des k = int(0.05 * M) pires pertes pour l'ES
+          return 0.0, 0.0, 0.0, 0.0
+    solution: |
+      import numpy as np
+
+      def verif_coherence(M=200_000, seed=12):
+          rng = np.random.default_rng(seed)
+          l1 = (rng.random(M) < 0.04).astype(float) * 100.0
+          l2 = (rng.random(M) < 0.04).astype(float) * 100.0
+          ls = l1 + l2
+          k = int(round(0.05 * M))
+          var1 = float(np.quantile(l1, 0.95))
+          vars_ = float(np.quantile(ls, 0.95))
+          es1 = float(np.mean(np.sort(l1)[-k:]))
+          ess = float(np.mean(np.sort(ls)[-k:]))
+          return var1, vars_, es1, ess
+    test: |
+      v1, vs, es1, ess = verif_coherence()
+      assert v1 == 0.0 and vs == 100.0
+      assert vs > 2 * v1
+      assert abs(es1 - 80.0) < 2.0 and abs(ess - 103.2) < 2.5
+      assert ess <= 2 * es1
+      print(f"VaR: {vs:.0f} > {2*v1:.0f} ; ES: {ess:.1f} <= {2*es1:.1f}")
+
+  - id: py-var-kupiec
+    langage: python
+    titre: "Test de backtesting de Kupiec (POF) sur une série d'exceptions"
+    consigne: "Écris kupiec_lr(x, T, alpha) qui calcule la statistique LR_POF de Kupiec pour x exceptions observées sur T jours à un niveau de confiance alpha (p = 1 - alpha), et vérifie le rejet au seuil 5 % (3.8415) pour x=7, T=250, alpha=0.99."
+    code: |
+      import math
+
+      def kupiec_lr(x, T, alpha=0.99):
+          # À compléter
+          return 0.0
+    solution: |
+      import math
+
+      def kupiec_lr(x, T, alpha=0.99):
+          p = 1.0 - alpha
+          phat = x / T
+          if x == 0:
+              return -2.0 * T * math.log(1.0 - p)
+          if x == T:
+              return -2.0 * T * math.log(p)
+          return -2.0 * (x * math.log(p / phat) + (T - x) * math.log((1.0 - p) / (1.0 - phat)))
+    test: |
+      lr7 = kupiec_lr(7, 250, 0.99)
+      assert abs(lr7 - 5.4970) < 1e-3, f"lr7={lr7}"
+      assert lr7 > 3.8415  # rejeté à 5 %
+      lr3 = kupiec_lr(3, 250, 0.99)
+      assert lr3 < 3.8415  # accepté à 5 %
+      print(f"x=7 -> LR={lr7:.4f} (rejet), x=3 -> LR={lr3:.4f} (OK)")
