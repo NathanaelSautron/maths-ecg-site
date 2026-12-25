@@ -1,0 +1,124 @@
+exercices:
+  - id: ex-ser-sommes-exactes
+    palier: 1
+    minutes: 12
+    titre: "Calculs de sommes exactes (télescopique, géométrique dérivée, exponentielle)"
+    enonce: |
+      Justifier la convergence et calculer la valeur exacte de chacune des séries suivantes :
+      1. $A = \sum_{n=1}^{+\infty} \frac{1}{n(n+2)}$ ;
+      2. $B = \sum_{n=0}^{+\infty} \frac{n + 1}{3^n}$ ;
+      3. $C = \sum_{n=0}^{+\infty} \frac{n^2 + 1}{n!}$.
+    indices:
+      - "Pour $A$, décomposer $\\frac{1}{n(n+2)} = \\frac{1}{2}\\left(\\frac{1}{n} - \\frac{1}{n+2}\\right)$ et calculer la somme partielle $S_N$."
+      - "Pour $B$, écrire $\\frac{n+1}{3^n} = (n+1)\\left(\\frac{1}{3}\\right)^n$ et reconnaître la série géométrique dérivée $\\sum_{k=1}^{+\\infty} k q^{k-1} = \\frac{1}{(1-q)^2}$."
+      - "Pour $C$, écrire $n^2 + 1 = n(n-1) + n + 1$ afin de simplifier $\\frac{n(n-1)}{n!} = \\frac{1}{(n-2)!}$ (pour $n \\geqslant 2$)."
+    correction: |
+      1. Pour $n \geqslant 1$, $\frac{1}{n(n+2)} = \frac{1}{2}\left(\frac{1}{n} - \frac{1}{n+2}\right)$. Pour $N \geqslant 2$, par télescopage :
+         $$S_N = \frac{1}{2}\left(1 + \frac{1}{2} - \frac{1}{N+1} - \frac{1}{N+2}\right) \xrightarrow[N \to +\infty]{} \frac{1}{2}\left(1 + \frac{1}{2}\right) = \frac{3}{4}.$$
+         Donc la série converge et $A = \frac{3}{4}$.
+      2. En posant $k = n + 1$ et $q = \frac{1}{3} \in ]-1, 1[$ :
+         $$B = \sum_{k=1}^{+\infty} k \left(\frac{1}{3}\right)^{k-1} = \frac{1}{(1 - 1/3)^2} = \frac{1}{(2/3)^2} = \frac{9}{4}.$$
+      3. Pour $n \geqslant 0$, $n^2 + 1 = n(n-1) + n + 1$. Par linéarité des séries exponentielles (qui convergent toutes) :
+         - $\sum_{n=0}^{+\infty} \frac{n(n-1)}{n!} = \sum_{n=2}^{+\infty} \frac{1}{(n-2)!} = \sum_{j=0}^{+\infty} \frac{1}{j!} = e$ ;
+         - $\sum_{n=0}^{+\infty} \frac{n}{n!} = \sum_{n=1}^{+\infty} \frac{1}{(n-1)!} = e$ ;
+         - $\sum_{n=0}^{+\infty} \frac{1}{n!} = e$.
+         Au total, $C = e + e + e = 3e$.
+    bareme:
+      - critere: "Calcul de $A = 3/4$ par télescopage"
+        points: 3
+      - critere: "Calcul de $B = 9/4$ par série géométrique dérivée"
+        points: 3
+      - critere: "Décomposition $n^2+1 = n(n-1)+n+1$ et résultat $C = 3e$"
+        points: 4
+
+  - id: ex-ser-natures-dl
+    palier: 2
+    minutes: 15
+    titre: "Nature de séries par équivalents, DL et règle de d'Alembert"
+    enonce: |
+      Déterminer la nature (convergente ou divergente) des séries suivantes :
+      1. $\sum_{n \geqslant 1} \left(1 - \cos\!\left(\frac{1}{n}\right)\right)$ ;
+      2. $\sum_{n \geqslant 1} \frac{n!}{n^n}$ ;
+      3. $\sum_{n \geqslant 2} \frac{(-1)^n \ln n}{n^2}$.
+    indices:
+      - "Pour (1), utiliser le DL $\\cos(u) = 1 - \\frac{u^2}{2} + o(u^2)$ en $0$."
+      - "Pour (2), calculer le rapport $\\frac{u_{n+1}}{u_n}$ (règle de d'Alembert) et reconnaître $\\left(1 + \\frac{1}{n}\\right)^n \\to e$."
+      - "Pour (3), passer en valeur absolue et comparer $\\frac{\\ln n}{n^2}$ à une série de Riemann $\\frac{1}{n^{3/2}}$."
+    correction: |
+      1. Pour $n \geqslant 1$, $u_n = 1 - \cos(1/n) \geqslant 0$, et comme $1/n \to 0$ :
+         $$u_n \sim \frac{1}{2 n^2} > 0.$$
+         La série de Riemann $\sum \frac{1}{n^2}$ converge ($\alpha = 2 > 1$), donc par équivalence de séries à termes positifs, $\sum (1 - \cos(1/n))$ **converge**.
+      2. Pour $n \geqslant 1$, $u_n = \frac{n!}{n^n} > 0$, et :
+         $$\frac{u_{n+1}}{u_n} = \frac{(n+1)!}{(n+1)^{n+1}} \cdot \frac{n^n}{n!} = \frac{n^n}{(n+1)^n} = \frac{1}{\left(1 + \frac{1}{n}\right)^n} \xrightarrow[n \to +\infty]{} \frac{1}{e} < 1.$$
+         Par la règle de d'Alembert, $\sum \frac{n!}{n^n}$ **converge**.
+      3. Le terme général change de signe ; étudions la convergence absolue : $|u_n| = \frac{\ln n}{n^2} \geqslant 0$. Par croissances comparées, $n^{3/2} |u_n| = \frac{\ln n}{\sqrt{n}} \to 0$, donc $|u_n| = o\!\left(\frac{1}{n^{3/2}}\right)$. Comme $\sum \frac{1}{n^{3/2}}$ converge ($\alpha = 3/2 > 1$), $\sum |u_n|$ converge : la série est **absolument convergente**, donc **convergente**.
+    bareme:
+      - critere: "Équivalent $\\frac{1}{2n^2}$ et positivité vérifiée"
+        points: 3
+      - critere: "Rapport de d'Alembert $\\to 1/e < 1$"
+        points: 4
+      - critere: "Convergence absolue par comparaison avec $\\frac{1}{n^{3/2}}$"
+        points: 3
+
+  - id: ex-ser-bertrand-integrale
+    palier: 3
+    minutes: 15
+    titre: "Comparaison série-intégrale et série de Bertrand"
+    enonce: |
+      On considère la série $\sum_{n \geqslant 2} \frac{1}{n (\ln n)^\beta}$ où $\beta \in \R$ est un paramètre.
+      1. Pour $\beta \leqslant 0$, montrer rapidement que la série diverge.
+      2. Pour $\beta > 0$, justifier que $f(t) = \frac{1}{t (\ln t)^\beta}$ est continue, positive et décroissante sur $[2, +\infty[$.
+      3. En calculant $\int_2^n \frac{dt}{t (\ln t)^\beta}$ (distinguer $\beta = 1$ et $\beta \neq 1$), déterminer la nature de la série en fonction de $\beta$.
+      4. Pour $\beta = 2$, donner un équivalent du reste $R_n = \sum_{k=n+1}^{+\infty} \frac{1}{k (\ln k)^2}$ lorsque $n \to +\infty$.
+    indices:
+      - "Pour $\\beta \\leqslant 0$ et $n \\geqslant 3$, $(\\ln n)^\\beta \\leqslant 1$, donc $\\frac{1}{n(\\ln n)^\\beta} \\geqslant \\frac{1}{n}$."
+      - "Reconnaître la forme $u'(t) u(t)^{-\\beta}$ avec $u(t) = \\ln t$."
+      - "Pour $\\beta = 2$, $\\int_n^{+\\infty} \\frac{dt}{t(\\ln t)^2} = \\left[-\\frac{1}{\\ln t}\\right]_n^{+\\infty} = \\frac{1}{\\ln n}$."
+    correction: |
+      1. Pour $\beta \leqslant 0$ et $n \geqslant 3$, $\ln n > 1$ donc $(\ln n)^\beta \leqslant 1$, d'où $\frac{1}{n (\ln n)^\beta} \geqslant \frac{1}{n} > 0$. Comme la série harmonique diverge, la série **diverge**.
+      2. Pour $\beta > 0$, $t \mapsto t$ et $t \mapsto (\ln t)^\beta$ sont continues, strictement positives et strictement croissantes sur $[2, +\infty[$, donc leur produit l'est aussi, et son inverse $f(t) = \frac{1}{t(\ln t)^\beta}$ est continue, positive et décroissante sur $[2, +\infty[$.
+      3. Par le changement de variable $u = \ln t$ ($du = dt/t$) :
+         - Si $\beta = 1$ : $\int_2^n \frac{dt}{t \ln t} = \ln(\ln n) - \ln(\ln 2) \to +\infty$, donc la série **diverge**.
+         - Si $\beta > 0, \beta \neq 1$ : $\int_2^n \frac{dt}{t (\ln t)^\beta} = \left[\frac{(\ln t)^{1-\beta}}{1 - \beta}\right]_2^n = \frac{(\ln n)^{1-\beta} - (\ln 2)^{1-\beta}}{1 - \beta}$. Cette quantité admet une limite finie quand $n \to +\infty$ ssi $1 - \beta < 0 \iff \beta > 1$.
+         **Conclusion** : $\sum_{n \geqslant 2} \frac{1}{n (\ln n)^\beta}$ converge **ssi $\beta > 1$**.
+      4. Pour $\beta = 2$, la comparaison série-intégrale donne :
+         $$\int_{n+1}^{+\infty} \frac{dt}{t(\ln t)^2} \leqslant R_n \leqslant \int_n^{+\infty} \frac{dt}{t(\ln t)^2} \iff \frac{1}{\ln(n+1)} \leqslant R_n \leqslant \frac{1}{\ln n}.$$
+         Comme $\frac{\ln n}{\ln(n+1)} \to 1$, on conclut que $R_n \sim \frac{1}{\ln n}$.
+    bareme:
+      - critere: "Cas $\\beta \\leqslant 0$ et monotonie de $f$"
+        points: 2
+      - critere: "Calcul de l'intégrale ($\\beta = 1$ et $\\beta \\neq 1$) et conclusion $\\beta > 1$"
+        points: 5
+      - critere: "Encadrement et équivalent $R_n \\sim 1 / \\ln n$"
+        points: 3
+
+  - id: ex-ser-concours-stirling
+    palier: 4
+    minutes: 20
+    titre: "Constante d'Euler et vitesse de convergence d'une série télescopique"
+    enonce: |
+      On pose pour tout $n \geqslant 1$ : $H_n = \sum_{k=1}^n \frac{1}{k}$ et $v_n = H_n - \ln n$.
+      1. Exprimer $u_n = v_{n+1} - v_n$ et donner son développement limité à l'ordre $2$ en $1/n$ (en utilisant $\ln(1 + x) = x - \frac{x^2}{2} + o(x^2)$).
+      2. En déduire que la série $\sum_{n \geqslant 1} u_n$ converge, et donc que $(v_n)$ converge vers une limite finie $\gamma \in \R$ (la **constante d'Euler-Mascheroni**, $\gamma \approx 0{,}5772$).
+      3. Montrer que $H_n = \ln n + \gamma + \frac{1}{2n} + o\!\left(\frac{1}{n}\right)$ en encadrant le reste de la série $\sum u_k$.
+    indices:
+      - "$u_n = \\frac{1}{n+1} - \\ln\\!\\left(1 + \\frac{1}{n}\\right)$ ; développer $\\frac{1}{n+1} = \\frac{1}{n}\\cdot\\frac{1}{1+1/n} = \\frac{1}{n} - \\frac{1}{n^2} + o(1/n^2)$."
+      - "Le terme en $1/n$ se simplifie ! On obtient $u_n \\sim -\\frac{1}{2n^2}$, de signe constant (négatif) à partir d'un rang."
+      - "Écrire $v_n - \\gamma = -\\sum_{k=n}^{+\\infty} u_k$, et utiliser $\\sum_{k=n}^{+\\infty} \\frac{1}{k^2} \\sim \\frac{1}{n}$."
+    correction: |
+      1. Pour $n \geqslant 1$ :
+         $$u_n = v_{n+1} - v_n = \frac{1}{n+1} - \ln(n+1) + \ln n = \frac{1}{n+1} - \ln\!\left(1 + \frac{1}{n}\right).$$
+         Or $\frac{1}{n+1} = \frac{1}{n}\left(1 - \frac{1}{n} + o\!\left(\frac{1}{n}\right)\right) = \frac{1}{n} - \frac{1}{n^2} + o\!\left(\frac{1}{n^2}\right)$ et $\ln\!\left(1 + \frac{1}{n}\right) = \frac{1}{n} - \frac{1}{2n^2} + o\!\left(\frac{1}{n^2}\right)$. Par soustraction :
+         $$u_n = -\frac{1}{2 n^2} + o\!\left(\frac{1}{n^2}\right).$$
+      2. On a $-u_n \sim \frac{1}{2 n^2} > 0$. Comme la série de Riemann $\sum \frac{1}{n^2}$ converge, la série à termes positifs (à partir d'un rang) $\sum (-u_n)$ converge, donc $\sum u_n$ converge. Or $\sum_{k=1}^{n-1} u_k = v_n - v_1$ (série télescopique), donc la suite $(v_n)$ converge vers une limite finie $\gamma = v_1 + \sum_{k=1}^{+\infty} u_k$.
+      3. Pour tout $n \geqslant 1$, $\gamma - v_n = \sum_{k=n}^{+\infty} u_k$, d'où $v_n - \gamma = \sum_{k=n}^{+\infty} (-u_k)$. Comme $-u_k \sim \frac{1}{2 k^2} > 0$ (série convergente à termes positifs), le théorème de sommation des équivalents sur les restes donne :
+         $$v_n - \gamma \sim \sum_{k=n}^{+\infty} \frac{1}{2 k^2} \sim \frac{1}{2 n}$$
+         (par comparaison série-intégrale, pour $n \geqslant 2$ : $\frac{1}{2n} \leqslant \sum_{k=n}^{+\infty} \frac{1}{2k^2} \leqslant \frac{1}{2(n-1)}$). Ainsi :
+         $$H_n = \ln n + \gamma + \frac{1}{2n} + o\!\left(\frac{1}{n}\right).$$
+    bareme:
+      - critere: "DL exact $u_n = -\\frac{1}{2n^2} + o(1/n^2)$"
+        points: 3
+      - critere: "Convergence de $\\sum u_n$ et existence de $\\gamma$"
+        points: 3
+      - critere: "Équivalent du reste $v_n - \\gamma \\sim \\frac{1}{2n}$ et développement asymptotique de $H_n$"
+        points: 4

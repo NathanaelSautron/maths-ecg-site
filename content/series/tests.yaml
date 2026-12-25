@@ -1,0 +1,140 @@
+entree:
+  - id: e-ser-geom-finie
+    type: numerique
+    enonce: "Que vaut la somme finie $\\sum_{k=0}^3 2^k$ ?"
+    reponse: 15
+    tolerance: 0.01
+    explication: "$\\sum_{k=0}^3 2^k = 1 + 2 + 4 + 8 = 15 = \\frac{2^4 - 1}{2 - 1}$."
+  - id: e-ser-lim-geom
+    type: qcm
+    enonce: "Pour quels réels $q$ la suite $(q^n)$ tend-elle vers $0$ ?"
+    choix:
+      - "$q < 1$"
+      - "$|q| < 1$"
+      - "$0 < q \\leqslant 1$"
+      - "$q \\in \\R$"
+    reponses: [1]
+    explication: "$q^n \\to 0 \\iff |q| < 1$ (c'est-à-dire $-1 < q < 1$)."
+  - id: e-ser-telescopage
+    type: numerique
+    enonce: "Que vaut la somme télescopique $\\sum_{k=1}^4 \\left(\\frac{1}{k} - \\frac{1}{k+1}\\right)$ ?"
+    reponse: 0.8
+    tolerance: 0.001
+    explication: "Elle vaut $1 - \\frac{1}{5} = \\frac{4}{5} = 0{,}8$."
+  - id: e-ser-dl-ln
+    type: qcm
+    enonce: "Quel est l'équivalent simple de $\\ln(1 + 1/n)$ lorsque $n \\to +\\infty$ ?"
+    choix:
+      - "$1/n$"
+      - "$1/n^2$"
+      - "$-1/n$"
+      - "$\\ln n$"
+    reponses: [0]
+    explication: "Comme $1/n \\to 0$, $\\ln(1 + 1/n) \\sim 1/n$."
+  - id: e-ser-croiss-monotone
+    type: vraifaux
+    enonce: "Toute suite réelle croissante et majorée est convergente."
+    reponse: true
+    explication: "Vrai : c'est le théorème de la limite monotone, à la base de tous les critères pour les séries à termes positifs."
+
+sortie:
+  - id: s-ser-cn-harmonique
+    etape: generalites-reference
+    type: vraifaux
+    enonce: "Si $\\lim_{n \\to +\\infty} u_n = 0$, alors la série $\\sum u_n$ converge."
+    reponse: false
+    explication: "Faux : la série harmonique $\\sum \\frac{1}{n}$ vérifie $\\frac{1}{n} \\to 0$ mais diverge vers $+\\infty$."
+  - id: s-ser-geom-depart1
+    etape: generalites-reference
+    type: numerique
+    enonce: "Que vaut $\\sum_{n=1}^{+\\infty} \\left(\\frac{1}{3}\\right)^n$ (attention à l'indice de départ $n = 1$) ?"
+    reponse: 0.5
+    tolerance: 0.001
+    explication: "$\\sum_{n=1}^{+\\infty} (1/3)^n = \\frac{1/3}{1 - 1/3} = \\frac{1/3}{2/3} = \\frac{1}{2} = 0{,}5$."
+  - id: s-ser-geom-deriv2
+    etape: generalites-reference
+    type: numerique
+    enonce: "Que vaut $\\sum_{n=2}^{+\\infty} n(n-1) \\left(\\frac{1}{2}\\right)^{n-2}$ ?"
+    reponse: 16
+    tolerance: 0.01
+    explication: "$\\sum_{n=2}^{+\\infty} n(n-1) q^{n-2} = \\frac{2}{(1 - q)^3} = \\frac{2}{(1/2)^3} = 16$."
+  - id: s-ser-exp-val
+    etape: generalites-reference
+    type: qcm
+    enonce: "Que vaut $\\sum_{n=1}^{+\\infty} \\frac{2^n}{n!}$ ?"
+    choix:
+      - "$e^2$"
+      - "$2 e^2$"
+      - "$e^2 - 1$"
+      - "$e^2 - 2$"
+    reponses: [2]
+    explication: "$\\sum_{n=0}^{+\\infty} \\frac{2^n}{n!} = e^2$, et le terme $n = 0$ vaut $1$, donc $\\sum_{n=1}^{+\\infty} \\frac{2^n}{n!} = e^2 - 1$."
+  - id: s-ser-riemann-cns
+    etape: generalites-reference
+    type: qcm
+    enonce: "Parmi ces séries de Riemann, laquelle est **convergente** ?"
+    choix:
+      - "$\\sum \\frac{1}{\\sqrt{n}}$"
+      - "$\\sum \\frac{1}{n}$"
+      - "$\\sum \\frac{1}{n^{0{,}99}}$"
+      - "$\\sum \\frac{1}{n^{3/2}}$"
+    reponses: [3]
+    explication: "$\\sum 1/n^\\alpha$ converge ssi $\\alpha > 1$ ; seul $\\alpha = 3/2 > 1$ convient."
+  - id: s-ser-equiv-signe
+    etape: termes-positifs
+    type: vraifaux
+    enonce: "Si $u_n \\sim v_n$ (sans aucune hypothèse de signe), alors $\\sum u_n$ et $\\sum v_n$ sont toujours de même nature."
+    reponse: false
+    explication: "Faux : le critère des équivalents exige un **signe constant** à partir d'un rang."
+  - id: s-ser-dalembert-cas1
+    etape: termes-positifs
+    type: qcm
+    enonce: "Pour une série à termes strictement positifs, si $\\lim \\frac{u_{n+1}}{u_n} = 1$, que peut-on conclure ?"
+    choix:
+      - "Rien : la série peut converger ou diverger"
+      - "La série converge nécessairement"
+      - "La série diverge nécessairement"
+      - "La série est géométrique"
+    reponses: [0]
+    explication: "$\\ell = 1$ est le cas douteux de d'Alembert (ex. $\\sum 1/n$ diverge et $\\sum 1/n^2$ converge, toutes deux avec $\\ell = 1$)."
+  - id: s-ser-nature-sin
+    etape: termes-positifs
+    type: qcm
+    enonce: "Quelle est la nature de la série $\\sum_{n \\geqslant 1} \\sin\\!\\left(\\frac{1}{n^2}\\right)$ ?"
+    choix:
+      - "Elle diverge grossièrement"
+      - "Elle converge car $\\sin(1/n^2) \\sim 1/n^2 > 0$"
+      - "Elle diverge par comparaison à la série harmonique"
+      - "Elle est semi-convergente"
+    reponses: [1]
+    explication: "Pour $n \\geqslant 1$, $0 < 1/n^2 \\leqslant 1 < \\pi$, donc $\\sin(1/n^2) > 0$ et $\\sin(1/n^2) \\sim 1/n^2$ (Riemann convergente)."
+  - id: s-ser-reste-eq
+    etape: serie-integrale-restes
+    type: qcm
+    enonce: "Par comparaison série-intégrale, quel est l'équivalent du reste $R_n = \\sum_{k=n+1}^{+\\infty} \\frac{1}{k^2}$ lorsque $n \\to +\\infty$ ?"
+    choix:
+      - "$\\frac{1}{n^2}$"
+      - "$\\frac{1}{2n}$"
+      - "$\\frac{1}{n}$"
+      - "$\\ln n$"
+    reponses: [2]
+    explication: "$\\frac{1}{n+1} = \\int_{n+1}^{+\\infty} \\frac{dt}{t^2} \\leqslant R_n \\leqslant \\int_n^{+\\infty} \\frac{dt}{t^2} = \\frac{1}{n}$, donc $R_n \\sim \\frac{1}{n}$."
+  - id: s-ser-bertrand
+    etape: serie-integrale-restes
+    type: vraifaux
+    enonce: "La série $\\sum_{n \\geqslant 2} \\frac{1}{n \\ln n}$ est convergente."
+    reponse: false
+    explication: "Faux : $\\int_2^n \\frac{dt}{t \\ln t} = \\ln(\\ln n) - \\ln(\\ln 2) \\to +\\infty$, donc elle diverge."
+  - id: s-ser-abs-impl
+    etape: convergence-absolue
+    type: vraifaux
+    enonce: "Toute série absolument convergente est convergente."
+    reponse: true
+    explication: "Vrai : si $\\sum |u_n|$ converge, alors $\\sum u_n$ converge (et $|\\sum u_n| \\leqslant \\sum |u_n|$)."
+  - id: s-ser-gordon-prix
+    etape: generalites-reference
+    type: numerique
+    enonce: "Dans le modèle de Gordon-Shapiro avec $D_1 = 5$ EUR, $r = 10\\,\\%$ et $g = 5\\,\\%$, que vaut $P_0 = \\frac{D_1}{r - g}$ (en EUR) ?"
+    reponse: 100
+    tolerance: 0.01
+    explication: "$P_0 = \\frac{5}{0{,}10 - 0{,}05} = \\frac{5}{0{,}05} = 100$ EUR."

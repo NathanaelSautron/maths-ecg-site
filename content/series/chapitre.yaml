@@ -1,0 +1,40 @@
+id: series
+titre: Séries numériques
+prerequis: [suites, developpements-limites]
+programme:
+  annee: 1
+  semestres: [2]
+  rubriques:
+    - "Sommes partielles, convergence, terme général, séries télescopiques et séries de référence (géométriques et dérivées, exponentielle, Riemann)"
+    - "Séries à termes positifs : comparaison, équivalents, règle de d'Alembert et comparaison série-intégrale"
+    - "Convergence absolue, calculs de sommes et encadrements de restes"
+manuel:
+  - source: manuel-1
+    chapitre: "ECG1 Approfondies — Séries numériques"
+    pages: "1-24"
+    note: "Programme officiel ECG1 Maths approfondies (BO 2021 Annexe 2)."
+objectif:
+  savoirFaire:
+    - Déterminer la nature d'une série à l'aide des séries de référence (géométrique, exponentielle, Riemann)
+    - Utiliser les critères de comparaison, d'équivalence, de d'Alembert et de comparaison série-intégrale
+    - Calculer une somme par télescopage, série géométrique dérivée ou série exponentielle
+    - Encadrer une somme partielle ou un reste et valoriser une perpétuité (Gordon-Shapiro)
+finance:
+  titre: "Modèle de Gordon-Shapiro et sensibilité d'une perpétuité croissante"
+  probleme: |
+    Une action verse un dividende annuel croissant au taux constant $g = 3\,\%$ à l'infini, avec un premier dividende $D_1 = 4$ € dans un an, actualisé au taux $r = 8\,\%$.
+    1. Quelle est la valeur théorique $P_0 = \sum_{n=1}^{+\infty} \frac{D_1 (1 + g)^{n-1}}{(1 + r)^n}$ de l'action ?
+    2. Quelle part de cette valeur provient des flux situés **au-delà** de $N = 20$ ans (reste de la série) ?
+    3. À l'aide de la série géométrique dérivée, calculer la sensibilité $-\frac{1}{P_0}\frac{\partial P_0}{\partial r}$.
+  resolution: |
+    1. On pose $q = \frac{1 + g}{1 + r} = \frac{1{,}03}{1{,}08} \approx 0{,}953704 < 1$. La série géométrique converge :
+       $$P_0 = \frac{D_1}{1 + r}\sum_{k=0}^{+\infty} q^k = \frac{D_1}{1 + r} \cdot \frac{1}{1 - \frac{1+g}{1+r}} = \frac{D_1}{r - g} = \frac{4}{0{,}08 - 0{,}03} = 80\text{ EUR}.$$
+    2. Le reste d'ordre $N = 20$ vaut $R_{20} = \frac{D_1}{1+r} \sum_{k=20}^{+\infty} q^k = q^{20} P_0$. La part de valeur au-delà de $20$ ans est donc :
+       $$\frac{R_{20}}{P_0} = \left(\frac{1{,}03}{1{,}08}\right)^{20} \approx 0{,}3875 \quad (38{,}75\,\%).$$
+    3. En dérivant terme à terme (ou en utilisant $\sum_{n=1}^{+\infty} n q^{n-1} = \frac{1}{(1-q)^2}$) :
+       $$\frac{\partial P_0}{\partial r} = -\frac{D_1}{(1+r)^2}\sum_{n=1}^{+\infty} n q^{n-1} = -\frac{D_1}{(1+r)^2}\cdot\frac{1}{\left(\frac{r-g}{1+r}\right)^2} = -\frac{D_1}{(r - g)^2} = -\frac{P_0}{r - g}.$$
+       La sensibilité vaut donc $-\frac{1}{P_0}\frac{\partial P_0}{\partial r} = \frac{1}{r - g} = \frac{1}{0{,}05} = 20$ : en approximation linéaire, une hausse de taux de $+0{,}1\,\%$ ($+10$ pb) réduit le prix d'environ $2\,\%$ !
+visualisations:
+  - id: serie-somme-partielle
+    titre: "Convergence des sommes partielles : géométrique, Riemann et harmonique alternée"
+    description: "Compare la vitesse de convergence des sommes partielles S_n et observe la frontière α = 1 des séries de Riemann."

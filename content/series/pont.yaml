@@ -1,0 +1,15 @@
+pont:
+  titre: "Séries numériques en finance : perpétuités, DCF et valeur terminale"
+  sections:
+    - titre: Modèle de Gordon-Shapiro et valeur terminale en DCF
+      horsProgramme: true
+      contenu: |
+        Dans une valorisation par flux de trésorerie actualisés (*Discounted Cash Flow*, DCF), on projette les flux explicites sur $N = 5$ à $10$ ans, puis on résume tous les flux au-delà de $N$ par une **valeur terminale** égale au reste d'une série géométrique : $VT_N = \frac{FCF_{N+1}}{WACC - g}$. Comme le montre l'exemple du chapitre, ce reste représente souvent $50\,\%$ à $75\,\%$ de la valeur totale de l'entreprise, ce qui rend le DCF extrêmement sensible à $WACC - g$.
+    - titre: Obligations perpétuelles (Consols, AT1 / CoCos) et duration
+      horsProgramme: true
+      contenu: |
+        Une obligation perpétuelle versant un coupon annuel constant $C$ actualisé au taux $r > 0$ vaut $P(r) = \sum_{n=1}^{+\infty} \frac{C}{(1+r)^n} = \frac{C}{r}$. Par la série géométrique dérivée, sa **duration de Macaulay** vaut $D = \frac{1 + r}{r}$ et sa **convexité** (via la dérivée seconde $\sum n(n+1)q^n$) vaut $\frac{2}{r^2}$ (Module 8.1).
+    - titre: Loi de Poisson et lois discrètes sur N
+      horsProgramme: false
+      contenu: |
+        En probabilités (chapitre 0.8), vérifier qu'une loi discrète sur $\N$ somme à $1$ et calculer son espérance et sa variance repose directement sur les séries géométriques (loi géométrique), leurs deux premières dérivées, et la série exponentielle (loi de Poisson : $\sum_{k=0}^{+\infty} e^{-\lambda}\frac{\lambda^k}{k!} = 1$).

@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-ser-cn
+    type: definition
+    recto: "Quelle est la condition nécessaire de convergence d'une série $\\sum u_n$, et sa réciproque est-elle vraie ?"
+    verso: "Si $\\sum u_n$ converge, alors $\\lim u_n = 0$. La réciproque est **fausse** (contre-exemple : la série harmonique $\\sum \\frac{1}{n}$ diverge)."
+  - id: fc-ser-geom
+    type: formule
+    recto: "Condition de convergence et sommes des séries géométriques et de leurs deux premières dérivées ?"
+    verso: "Convergent ssi $|q| < 1$ : $\\sum_{n=0}^{+\\infty} q^n = \\frac{1}{1-q}$, $\\sum_{n=1}^{+\\infty} n q^{n-1} = \\frac{1}{(1-q)^2}$, $\\sum_{n=2}^{+\\infty} n(n-1) q^{n-2} = \\frac{2}{(1-q)^3}$."
+  - id: fc-ser-exp
+    type: formule
+    recto: "Pour quels $x \\in \\R$ la série exponentielle $\\sum_{n=0}^{+\\infty} \\frac{x^n}{n!}$ converge-t-elle, et quelle est sa somme ?"
+    verso: "Elle converge absolument pour **tout** $x \\in \\R$, et $\\sum_{n=0}^{+\\infty} \\frac{x^n}{n!} = e^x$."
+  - id: fc-ser-riemann
+    type: formule
+    recto: "Condition nécessaire et suffisante de convergence de la série de Riemann $\\sum_{n \\geqslant 1} \\frac{1}{n^\\alpha}$ ?"
+    verso: "Elle converge **si et seulement si $\\alpha > 1$** (diverge pour $\\alpha \\leqslant 1$)."
+  - id: fc-ser-equiv
+    type: hypotheses
+    recto: "Quelle hypothèse cruciale est exigée pour appliquer le critère des équivalents ($u_n \\sim v_n$) à deux séries ?"
+    verso: "Les suites $(u_n)$ et $(v_n)$ doivent être de **signe constant** à partir d'un certain rang !"
+  - id: fc-ser-dalembert
+    type: formule
+    recto: "Énoncé de la règle de d'Alembert pour $u_n > 0$ avec $\\lim \\frac{u_{n+1}}{u_n} = \\ell$ ?"
+    verso: "Si $\\ell < 1$ : converge ; si $\\ell > 1$ : diverge grossièrement ; si $\\ell = 1$ : **cas douteux** (on ne peut pas conclure)."
+  - id: fc-ser-integrale
+    type: formule
+    recto: "Encadrement série-intégrale pour $f$ continue, positive et décroissante sur $[n_0, +\\infty[$ ?"
+    verso: "Pour tout $k \\geqslant n_0 + 1$, $\\int_k^{k+1} f(t)\\,dt \\leqslant f(k) \\leqslant \\int_{k-1}^k f(t)\\,dt$ (et pour le reste si convergence : $\\int_{n+1}^{+\\infty} f \\leqslant R_n \\leqslant \\int_n^{+\\infty} f$)."
+  - id: fc-ser-abs
+    type: definition
+    recto: "Lien entre convergence absolue ($\\sum |u_n|$ converge) et convergence de $\\sum u_n$ ?"
+    verso: "Convergence absolue $\\implies$ convergence (et $|\\sum u_n| \\leqslant \\sum |u_n|$). Réciproque fausse : $\\sum \\frac{(-1)^{n-1}}{n} = \\ln 2$ est semi-convergente."
+  - id: fc-ser-harmonique
+    type: formule
+    recto: "Équivalent et développement asymptotique de la somme harmonique $H_n = \\sum_{k=1}^n \\frac{1}{k}$ ?"
+    verso: "$H_n \\sim \\ln n$, et plus précisément $H_n = \\ln n + \\gamma + \\frac{1}{2n} + o(1/n)$ ($\\gamma \\approx 0{,}5772$)."
+  - id: fc-ser-gordon
+    type: formule
+    recto: "Formule de Gordon-Shapiro pour une perpétuité de premier flux $D_1$ croissant au taux $g < r$ ?"
+    verso: "$P_0 = \\sum_{n=1}^{+\\infty} \\frac{D_1(1+g)^{n-1}}{(1+r)^n} = \\frac{D_1}{r - g}$, de sensibilité $-\\frac{1}{P_0}\\frac{\\partial P_0}{\\partial r} = \\frac{1}{r - g}$."

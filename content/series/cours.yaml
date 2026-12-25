@@ -1,0 +1,125 @@
+rappelECT: |
+  **En 2 minutes (sommes finies et suites).** Tu connais la somme géométrique finie $\sum_{k=0}^n q^k = \frac{1 - q^{n+1}}{1 - q}$ ($q \neq 1$), qui tend vers $\frac{1}{1 - q}$ lorsque $|q| < 1$ (chapitres 0.1 et 0.3). Une **série numérique** $\sum u_n$ n'est rien d'autre que la suite de ses sommes partielles $S_n = \sum_{k=n_0}^n u_k$ : toute la difficulté consiste à savoir si $(S_n)$ converge, et à calculer ou encadrer sa limite.
+
+etapes:
+  - id: generalites-reference
+    titre: "Convergence, reste et séries de référence"
+    intuition: |
+      Additionner une infinité de nombres peut donner un résultat fini si les termes décroissent assez vite vers $0$. Dire que $\sum u_n$ converge signifie que les sommes partielles $S_n = \sum_{k=n_0}^n u_k$ se stabilisent autour d'une limite $S$ : le « reste » $R_n = S - S_n$ tend alors vers $0$.
+    exemple: |
+      - **Télescopage** : pour $n \geqslant 1$, $\frac{1}{n(n+1)} = \frac{1}{n} - \frac{1}{n+1}$, donc $S_n = 1 - \frac{1}{n+1} \to 1$, d'où $\sum_{n=1}^{+\infty} \frac{1}{n(n+1)} = 1$.
+      - **Divergence grossière** : $\sum \frac{n}{n+1}$ diverge car $\lim_{n \to +\infty} \frac{n}{n+1} = 1 \neq 0$.
+    enonce: |
+      **Définitions et propriétés *(démontrées)*.**
+      - La série $\sum_{n \geqslant n_0} u_n$ **converge** si la suite $(S_n)$ des sommes partielles $S_n = \sum_{k=n_0}^n u_k$ admet une limite finie $S = \sum_{n=n_0}^{+\infty} u_n$. En cas de convergence, le **reste** d'ordre $n$, $R_n = \sum_{k=n+1}^{+\infty} u_k = S - S_n$, tend vers $0$.
+      - **Condition nécessaire** : si $\sum u_n$ converge, alors $\lim_{n \to +\infty} u_n = 0$ (car $u_n = S_n - S_{n-1} \to S - S = 0$). Si $u_n \not\to 0$, la série **diverge grossièrement**.
+      - **Linéarité** : si $\sum u_n$ et $\sum v_n$ convergent, alors $\sum (\lambda u_n + \mu v_n)$ converge vers $\lambda \sum u_n + \mu \sum v_n$.
+      - **Séries télescopiques** : $\sum (v_{n+1} - v_n)$ converge $\iff$ la suite $(v_n)$ converge, et $\sum_{n=n_0}^{+\infty} (v_{n+1} - v_n) = \ell - v_{n_0}$.
+
+      **Séries de référence *(géométriques démontrées, exponentielle via Taylor-Lagrange, Riemann via série-intégrale)*.**
+      1. **Géométrique et dérivées** (convergent ssi $|q| < 1$) :
+         $$\sum_{n=0}^{+\infty} q^n = \frac{1}{1 - q}, \qquad \sum_{n=1}^{+\infty} n q^{n-1} = \frac{1}{(1 - q)^2}, \qquad \sum_{n=2}^{+\infty} n(n-1) q^{n-2} = \frac{2}{(1 - q)^3}.$$
+      2. **Exponentielle** : pour tout $x \in \R$, $\sum_{n=0}^{+\infty} \frac{x^n}{n!} = e^x$.
+      3. **Riemann** : $\sum_{n \geqslant 1} \frac{1}{n^\alpha}$ converge **ssi $\alpha > 1$** (en particulier la série harmonique $\sum \frac{1}{n}$ diverge, et $\sum \frac{1}{n^2}$ converge).
+    piege: |
+      La condition $\lim u_n = 0$ est **nécessaire mais pas suffisante** ! Contre-exemple fondamental : la série harmonique $\sum \frac{1}{n}$ a un terme général qui tend vers $0$, mais elle **diverge** vers $+\infty$ ($H_n \sim \ln n$). De même, ne jamais oublier l'indice de départ ($n = 0$ ou $n = 1$) dans une somme géométrique !
+    question:
+      id: q-ser-geom-deriv
+      type: numerique
+      enonce: "Que vaut la somme de la série géométrique dérivée $\\sum_{n=1}^{+\\infty} n \\left(\\frac{1}{2}\\right)^n$ ?"
+      reponse: 2
+      tolerance: 0.01
+      explication: "$\\sum_{n=1}^{+\\infty} n q^n = q \\sum_{n=1}^{+\\infty} n q^{n-1} = \\frac{q}{(1 - q)^2} = \\frac{1/2}{(1/2)^2} = 2$."
+
+  - id: termes-positifs
+    titre: "Séries à termes positifs : comparaison, équivalents et d'Alembert"
+    intuition: |
+      Lorsque $u_n \geqslant 0$, les sommes partielles $S_n$ sont croissantes : elles ne peuvent pas osciller ! La série converge donc ssi $(S_n)$ est majorée. Cela permet de comparer $\sum u_n$ à une série de référence plus simple (Riemann ou géométrique) par inégalité ou par équivalent.
+    exemple: |
+      Pour $u_n = \ln\!\left(1 + \frac{1}{n^2}\right) > 0$ : par DL en $0$, $u_n \sim \frac{1}{n^2} > 0$. Comme la série de Riemann $\sum \frac{1}{n^2}$ converge ($\alpha = 2 > 1$), $\sum \ln\!\left(1 + \frac{1}{n^2}\right)$ converge.
+    enonce: |
+      **Théorèmes — Séries à termes positifs *(démontrés)*.** Soient $(u_n)$ et $(v_n)$ deux suites **positives** à partir d'un certain rang $n_1$.
+      1. **Comparaison** : si $0 \leqslant u_n \leqslant v_n$ (ou $u_n = O(v_n)$ ou $u_n = o(v_n)$) :
+         - $\sum v_n$ converge $\implies \sum u_n$ converge ;
+         - $\sum u_n$ diverge $\implies \sum v_n$ diverge.
+      2. **Équivalents** : si $u_n \sim v_n$ (avec $u_n, v_n$ de **signe constant** à partir d'un rang), alors $\sum u_n$ et $\sum v_n$ sont de **même nature**.
+      3. **Règle de d'Alembert** : si $u_n > 0$ et $\lim_{n \to +\infty} \frac{u_{n+1}}{u_n} = \ell \in [0, +\infty]$ :
+         - si $\ell < 1$, $\sum u_n$ converge ;
+         - si $\ell > 1$, $\sum u_n$ diverge (grossièrement) ;
+         - si $\ell = 1$, **on ne peut pas conclure** (ex. $\sum \frac{1}{n}$ et $\sum \frac{1}{n^2}$ ont toutes deux $\ell = 1$).
+    piege: |
+      Le critère des équivalents exige un **signe constant** ! Contre-exemple classique : $u_n = \frac{(-1)^n}{\sqrt{n}}$ (converge) et $v_n = \frac{(-1)^n}{\sqrt{n}} + \frac{1}{n}$ (diverge, car différence avec $\sum u_n$ est la série harmonique) vérifient $u_n \sim v_n$, mais ne sont pas de même nature !
+    question:
+      id: q-ser-dalembert
+      type: qcm
+      enonce: "Pour $u_n = \\frac{n^2}{3^n}$, que donne la règle de d'Alembert $\\ell = \\lim \\frac{u_{n+1}}{u_n}$ ?"
+      choix:
+        - "$\\ell = 1$, on ne peut pas conclure"
+        - "$\\ell = 3 > 1$, donc la série diverge"
+        - "$\\ell = \\frac{1}{3} < 1$, donc la série converge"
+        - "$\\ell = 0$, donc la série converge"
+      reponses: [2]
+      explication: "$\\frac{u_{n+1}}{u_n} = \\frac{(n+1)^2}{n^2} \\cdot \\frac{1}{3} \\to \\frac{1}{3} < 1$, donc $\\sum \\frac{n^2}{3^n}$ converge."
+
+  - id: serie-integrale-restes
+    titre: "Comparaison série-intégrale et encadrements de sommes ou restes"
+    intuition: |
+      Pour une fonction $f$ positive et décroissante, l'aire des rectangles de largeur $1$ et de hauteur $f(k)$ encadre l'aire sous la courbe de $f$. On ramène ainsi la nature de $\sum f(n)$ à celle de $\int_1^{+\infty} f(t)\,dt$, et surtout on obtient des **équivalents précis** de sommes partielles divergentes ($H_n \sim \ln n$) et de restes convergents ($\sum_{k=n+1}^{+\infty} \frac{1}{k^2} \sim \frac{1}{n}$).
+    exemple: |
+      Pour $f(t) = \frac{1}{t^2}$ (continue, positive, décroissante sur $[1, +\infty[$), pour tout $k \geqslant 2$ :
+      $$\int_k^{k+1} \frac{dt}{t^2} \leqslant \frac{1}{k^2} \leqslant \int_{k-1}^k \frac{dt}{t^2}.$$
+      En sommant de $k = n + 1$ à $+\infty$ : $\frac{1}{n + 1} \leqslant R_n = \sum_{k=n+1}^{+\infty} \frac{1}{k^2} \leqslant \frac{1}{n}$, d'où $R_n \sim \frac{1}{n}$.
+    enonce: |
+      **Théorème — Comparaison série-intégrale *(démontré)*.** Soit $f : [n_0, +\infty[ \to \R_+$ continue, positive et **décroissante**.
+      - Pour tout entier $k \geqslant n_0 + 1$ :
+        $$\int_k^{k+1} f(t)\,dt \leqslant f(k) \leqslant \int_{k-1}^k f(t)\,dt.$$
+      - En sommant de $k = n_0 + 1$ à $n$ :
+        $$\int_{n_0+1}^{n+1} f(t)\,dt \leqslant \sum_{k=n_0+1}^n f(k) \leqslant \int_{n_0}^n f(t)\,dt.$$
+      - **Conséquences** :
+        1. La série $\sum f(n)$ converge ssi la suite $\left(\int_{n_0}^n f(t)\,dt\right)$ est majorée (c'est la preuve du critère de Riemann $\alpha > 1$ !).
+        2. Si $\sum f(n)$ converge, le reste vérifie $\int_{n+1}^{+\infty} f(t)\,dt \leqslant R_n \leqslant \int_n^{+\infty} f(t)\,dt$.
+        3. Pour la série harmonique ($f(t) = 1/t$) : $\ln(n+1) \leqslant H_n \leqslant 1 + \ln n$, donc $H_n \sim \ln n$.
+    piege: |
+      Ne jamais inverser le sens des bornes de l'intégrale ! Pour $f$ **décroissante**, $f(k)$ est le **maximum** de $f$ sur $[k, k+1]$ (donc $\int_k^{k+1} f \leqslant f(k)$) et le **minimum** sur $[k-1, k]$ (donc $f(k) \leqslant \int_{k-1}^k f$). Faire un mini-croquis de deux rectangles évite 100 % des erreurs de sens.
+    question:
+      id: q-ser-reste-riemann
+      type: qcm
+      enonce: "À quoi est équivalent le reste $R_n = \\sum_{k=n+1}^{+\\infty} \\frac{1}{k^3}$ lorsque $n \\to +\\infty$ ?"
+      choix:
+        - "$\\frac{1}{n^2}$"
+        - "$\\frac{1}{2 n^2}$"
+        - "$\\frac{1}{3 n^2}$"
+        - "$\\frac{1}{n^3}$"
+      reponses: [1]
+      explication: "Par comparaison série-intégrale, $\\int_{n+1}^{+\\infty} t^{-3}\\,dt \\leqslant R_n \\leqslant \\int_n^{+\\infty} t^{-3}\\,dt$, soit $\\frac{1}{2(n+1)^2} \\leqslant R_n \\leqslant \\frac{1}{2 n^2}$, d'où $R_n \\sim \\frac{1}{2 n^2}$."
+
+  - id: convergence-absolue
+    titre: "Convergence absolue et séries de signe quelconque"
+    intuition: |
+      Si une série change de signe, les compensations peuvent aider à la convergence, mais les critères de comparaison ne s'appliquent plus directement. On passe alors aux valeurs absolues $|u_n| \geqslant 0$ : si la somme des valeurs absolues est finie, la série d'origine converge nécessairement.
+    exemple: |
+      La série $\sum_{n \geqslant 1} \frac{\cos(n)}{n^2}$ n'est pas à termes positifs, mais $\left|\frac{\cos(n)}{n^2}\right| \leqslant \frac{1}{n^2}$ (Riemann convergente), donc elle converge **absolument**, et par conséquent converge.
+    enonce: |
+      **Définition et théorème *(démontré)*.** On dit que $\sum u_n$ **converge absolument** si la série à termes positifs $\sum |u_n|$ converge.
+      - **Théorème** : toute série absolument convergente est **convergente**, et $\left|\sum_{n=n_0}^{+\infty} u_n\right| \leqslant \sum_{n=n_0}^{+\infty} |u_n|$.
+      - *Preuve (idée)* : on pose $u_n^+ = \max(u_n, 0)$ et $u_n^- = \max(-u_n, 0)$. On a $0 \leqslant u_n^+, u_n^- \leqslant |u_n|$ et $u_n = u_n^+ - u_n^-$. Comme $\sum |u_n|$ converge, $\sum u_n^+$ et $\sum u_n^-$ convergent par comparaison, donc $\sum u_n$ converge par linéarité.
+      - **Semi-convergence** : la réciproque est **fausse** ! Une série qui converge sans converger absolument est dite **semi-convergente**. Exemple fondamental : la série harmonique alternée $\sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n} = \ln 2$ converge (par critère spécial des séries alternées ou intégration de $\frac{1}{1+t}$), alors que $\sum \frac{1}{n}$ diverge.
+    piege: |
+      Si $\sum |u_n|$ diverge, on ne peut **pas** conclure que $\sum u_n$ diverge ! Il faut alors étudier la série autrement (regroupement par paquets, DL du terme général, critère des séries alternées).
+    question:
+      id: q-ser-abs-conv
+      type: vraifaux
+      enonce: "Si la série $\\sum |u_n|$ diverge, alors la série $\\sum u_n$ diverge nécessairement."
+      reponse: false
+      explication: "Faux : la série harmonique alternée $\\sum \\frac{(-1)^{n-1}}{n}$ converge (vers $\\ln 2$) alors que $\\sum \\frac{1}{n}$ diverge."
+
+methodes:
+  - id: m-ser-nature
+    si: "On demande la nature d'une série $\\sum u_n$."
+    alors: "1) Vérifier si $u_n \\to 0$ (sinon divergence grossière) ; 2) Si $u_n$ change de signe, tester la convergence absolue $\\sum |u_n|$ ; 3) Pour $u_n \\geqslant 0$, chercher un équivalent simple (via DL), comparer à une série de Riemann/géométrique, ou appliquer d'Alembert si factorielles/puissances."
+  - id: m-ser-somme
+    si: "On demande la valeur exacte de la somme $\\sum u_n$."
+    alors: "Identifier l'une des 4 familles calculables au programme : 1) série géométrique ou dérivée 1re/2nde (en ajustant les indices !) ; 2) série exponentielle $\\sum x^n / n! = e^x$ (souvent après décomposition d'un polynôme en $n(n-1) + a n + b$) ; 3) série télescopique (ex. fraction rationnelle décomposée en éléments simples) ; 4) combinaison linéaire des précédentes."
+  - id: m-ser-reste
+    si: "On demande un équivalent ou un encadrement d'une somme partielle divergente ou d'un reste $R_n = \\sum_{k=n+1}^{+\\infty} u_k$."
+    alors: "Écrire $u_k = f(k)$ avec $f$ continue, positive et décroissante, appliquer $\\int_k^{k+1} f(t)\\,dt \\leqslant f(k) \\leqslant \\int_{k-1}^k f(t)\\,dt$, sommer sur $k$ et calculer les primitives."

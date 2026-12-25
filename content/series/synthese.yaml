@@ -1,0 +1,21 @@
+resume: "Une série converge ssi ses sommes partielles ont une limite finie (CN : u_n → 0). Les critères de comparaison, d'équivalents (signe constant), de d'Alembert et série-intégrale ramènent l'étude aux séries de référence (géométriques, exponentielle, Riemann)."
+sections:
+  - titre: Généralités et séries de référence
+    statut: demontre
+    contenu: |
+      - **Condition nécessaire** : $\sum u_n$ converge $\implies u_n \to 0$ (réciproque fausse : $\sum 1/n$ diverge).
+      - **Télescopage** : $\sum (v_{n+1} - v_n)$ converge $\iff (v_n)$ converge, de somme $\ell - v_{n_0}$.
+      - **Géométriques** ($|q| < 1$) : $\sum_{n=0}^{+\infty} q^n = \frac{1}{1-q}$, $\sum_{n=1}^{+\infty} n q^{n-1} = \frac{1}{(1-q)^2}$, $\sum_{n=2}^{+\infty} n(n-1) q^{n-2} = \frac{2}{(1-q)^3}$.
+      - **Exponentielle** ($\forall x \in \R$) : $\sum_{n=0}^{+\infty} \frac{x^n}{n!} = e^x$. **Riemann** : $\sum_{n \geqslant 1} \frac{1}{n^\alpha}$ converge $\iff \alpha > 1$.
+  - titre: Séries à termes positifs et série-intégrale
+    statut: demontre
+    contenu: |
+      - **Comparaison** ($0 \leqslant u_n \leqslant v_n$ ou $u_n = o(v_n)$) : $\sum v_n$ CV $\implies \sum u_n$ CV ; $\sum u_n$ DV $\implies \sum v_n$ DV.
+      - **Équivalents** : si $u_n \sim v_n$ **de signe constant** à partir d'un rang, $\sum u_n$ et $\sum v_n$ sont de même nature.
+      - **d'Alembert** ($u_n > 0$, $u_{n+1}/u_n \to \ell$) : $\ell < 1 \implies$ CV, $\ell > 1 \implies$ DV, $\ell = 1 \implies$ cas douteux.
+      - **Série-intégrale** ($f$ continue, positive, décroissante) : $\int_k^{k+1} f \leqslant f(k) \leqslant \int_{k-1}^k f$ (encadrement de $S_n$ et du reste $R_n$).
+  - titre: Convergence absolue et finance
+    statut: demontre
+    contenu: |
+      - **Convergence absolue** : $\sum |u_n|$ converge $\implies \sum u_n$ converge (réciproque fausse : $\sum \frac{(-1)^{n-1}}{n} = \ln 2$ est semi-convergente).
+      - **Gordon-Shapiro** ($r > g > -1$) : $P_0 = \sum_{n=1}^{+\infty} \frac{D_1(1+g)^{n-1}}{(1+r)^n} = \frac{D_1}{r - g}$, sensibilité $-\frac{1}{P_0}\frac{\partial P_0}{\partial r} = \frac{1}{r - g}$.

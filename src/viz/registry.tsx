@@ -32,6 +32,7 @@ import { TaylorApprox } from './TaylorApprox';
 import { TestHypothese } from './TestHypothese';
 import { BrownienIto } from './BrownienIto';
 import { GarchVolatilite } from './GarchVolatilite';
+import { SerieSommePartielle } from './SerieSommePartielle';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -67,6 +68,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'test-hypothese': TestHypothese,
   'brownien-ito': BrownienIto,
   'garch-volatilite': GarchVolatilite,
+  'serie-somme-partielle': SerieSommePartielle,
 };
 
 export function Viz({ id }: { id: string }) {
