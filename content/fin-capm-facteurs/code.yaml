@@ -1,0 +1,95 @@
+code:
+  - id: py-capm-ols
+    langage: python
+    titre: "Estimation MCO de l'alpha et du bêta CAPM d'un fonds"
+    consigne: "À partir des excès de rendement (r_f_exc, r_m_exc), écris estimer_capm(r_f_exc, r_m_exc) qui retourne (alpha, beta, r2, sig_eps) par moindres carrés ordinaires."
+    code: |
+      import numpy as np
+
+      def estimer_capm(r_f_exc, r_m_exc):
+          # À compléter
+          return 0.0, 0.0, 0.0, 0.0
+    solution: |
+      import numpy as np
+
+      def estimer_capm(r_f_exc, r_m_exc):
+          y = np.asarray(r_f_exc, dtype=float)
+          x = np.asarray(r_m_exc, dtype=float)
+          A = np.column_stack([np.ones(len(x)), x])
+          alpha, beta = np.linalg.lstsq(A, y, rcond=None)[0]
+          resid = y - (alpha + beta * x)
+          r2 = 1.0 - float(np.sum(resid ** 2) / np.sum((y - y.mean()) ** 2))
+          sig_eps = float(np.std(resid, ddof=2))
+          return float(alpha), float(beta), r2, sig_eps
+    test: |
+      rng = np.random.default_rng(42)
+      T = 2000
+      rm = rng.normal(0.005, 0.04, T)
+      rf_exc = 0.002 + 1.25 * rm + rng.normal(0.0, 0.015, T)
+      a, b, r2, se = estimer_capm(rf_exc, rm)
+      assert abs(a - 0.002) < 0.001
+      assert abs(b - 1.25) < 0.05
+      assert 0.85 < r2 < 0.96
+      assert abs(se - 0.015) < 0.001
+      print(f"alpha={a:.4f}, beta={b:.3f}, R2={r2:.3f}, sig_eps={se:.4f}")
+
+  - id: py-capm-ratios
+    langage: python
+    titre: "Calcul des ratios Sharpe, Sortino, Tracking Error et Information"
+    consigne: "Écris metriques_perf(r_p, r_b, rf=0.0, periods=12) qui retourne (sharpe_an, sortino_an, te_an, ir_an) à partir des rendements périodiques du fonds r_p et du benchmark r_b."
+    code: |
+      import numpy as np
+
+      def metriques_perf(r_p, r_b, rf=0.0, periods=12):
+          # À compléter : Sortino utilise downside_dev = sqrt(mean(min(r_p - rf, 0)^2))
+          return 0.0, 0.0, 0.0, 0.0
+    solution: |
+      import numpy as np
+
+      def metriques_perf(r_p, r_b, rf=0.0, periods=12):
+          rp = np.asarray(r_p, dtype=float)
+          rb = np.asarray(r_b, dtype=float)
+          exc = rp - rf
+          sharpe = float(np.sqrt(periods) * exc.mean() / np.std(exc, ddof=1))
+          downside = np.minimum(exc, 0.0)
+          dd_dev = float(np.sqrt(np.mean(downside ** 2)))
+          sortino = float(np.sqrt(periods) * exc.mean() / dd_dev)
+          active = rp - rb
+          te_an = float(np.sqrt(periods) * np.std(active, ddof=1))
+          ir_an = float((periods * active.mean()) / te_an)
+          return sharpe, sortino, te_an, ir_an
+    test: |
+      rng = np.random.default_rng(42)
+      rb = rng.normal(0.006, 0.04, 1200)
+      rp = rb + rng.normal(0.002, 0.015, 1200)
+      sh, so, te, ir = metriques_perf(rp, rb, rf=0.0015, periods=12)
+      assert so > sh > 0, f"sh={sh}, so={so}"
+      assert 0.04 < te < 0.07, f"te={te}"
+      assert ir > 0.2, f"ir={ir}"
+      print(f"Sharpe={sh:.2f}, Sortino={so:.2f}, TE={te*100:.2f}%, IR={ir:.2f}")
+
+  - id: py-capm-drawdown
+    langage: python
+    titre: "Maximum Drawdown et courbe de drawdown sur une valeur liquidative"
+    consigne: "Écris max_drawdown(valeurs) qui calcule la série des drawdowns (V_t - M_t)/M_t et retourne le maximum drawdown (valeur négative minimale)."
+    code: |
+      import numpy as np
+
+      def max_drawdown(valeurs):
+          # À compléter
+          return 0.0
+    solution: |
+      import numpy as np
+
+      def max_drawdown(valeurs):
+          v = np.asarray(valeurs, dtype=float)
+          peaks = np.maximum.accumulate(v)
+          dd = (v - peaks) / peaks
+          return float(np.min(dd))
+    test: |
+      mdd = max_drawdown([100, 120, 110, 90, 96, 125, 100])
+      assert abs(mdd - (-0.25)) < 1e-12, f"mdd={mdd}"
+      # Piège : le minimum global (80) est AVANT le maximum (150) -> MDD != (80-150)/150
+      mdd2 = max_drawdown([100, 80, 150, 135])
+      assert abs(mdd2 - (-0.20)) < 1e-12, f"mdd2={mdd2}"
+      print(f"MDD1={mdd*100:.1f}%, MDD2={mdd2*100:.1f}%")

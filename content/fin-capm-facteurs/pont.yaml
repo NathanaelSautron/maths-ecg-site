@@ -1,0 +1,15 @@
+pont:
+  titre: "Modèles factoriels en industrie : Smart Beta, hedge funds et illusion de l'alpha"
+  sections:
+    - titre: Smart Beta et ETF factoriels
+      horsProgramme: true
+      contenu: |
+        Les travaux de Fama-French et Carhart ont donné naissance à l'industrie du **Smart Beta** : au lieu de payer $1{,}5\,\%$ de frais pour un fonds actif dont l'alpha s'explique en réalité par des expositions aux facteurs *Value*, *Momentum*, *Quality* ou *Low Volatility*, les investisseurs peuvent répliquer directement ces facteurs via des ETF à faibles frais ($0{,}15\,\%$–$0{,}30\,\%$).
+    - titre: Hedge funds « market neutral » (β = 0)
+      horsProgramme: true
+      contenu: |
+        Un fonds *long/short equity market neutral* construit un portefeuille tel que $\beta_M = \sum w_i \beta_i \approx 0$ : il neutralise son exposition au marché pour isoler son pur alpha $\alpha$ (et sa volatilité spécifique $\sigma_\varepsilon$), maximisant ainsi son ratio d'appréciation $\alpha / \sigma_\varepsilon$ (modèle de Treynor-Black).
+    - titre: Biais de survie et tests multiples dans le choix de fonds
+      horsProgramme: true
+      contenu: |
+        Les bases de données de fonds souffrent du **biais de survie** (les fonds fermés après de mauvaises performances disparaissent) et du problème des **tests multiples** : sur $1\,000$ gérants purement aléatoires ($\alpha = 0$), environ $25$ afficheront un $t$-stat $> 2$ par simple hasard !

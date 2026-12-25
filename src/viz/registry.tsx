@@ -35,6 +35,7 @@ import { GarchVolatilite } from './GarchVolatilite';
 import { SerieSommePartielle } from './SerieSommePartielle';
 import { ObligationConvexite } from './ObligationConvexite';
 import { FrontiereMarkowitz } from './FrontiereMarkowitz';
+import { SmlAlphaBeta } from './SmlAlphaBeta';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -73,6 +74,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'serie-somme-partielle': SerieSommePartielle,
   'obligation-convexite': ObligationConvexite,
   'frontiere-markowitz': FrontiereMarkowitz,
+  'sml-alpha-beta': SmlAlphaBeta,
 };
 
 export function Viz({ id }: { id: string }) {

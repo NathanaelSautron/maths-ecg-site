@@ -1,0 +1,41 @@
+id: fin-capm-facteurs
+titre: CAPM, modèles factoriels et mesures de performance
+prerequis: [fin-markowitz, tests-regression-multiple]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Finance : CAPM (MEDAF), bêta systématique et droite de marché des titres (SML)"
+    - "Finance : modèles multi-facteurs (Fama-French 3/5 facteurs, APT) et estimation MCO"
+    - "Finance : mesures de performance (Sharpe, Sortino, Treynor, alpha de Jensen, ratio d'information), tracking error et maximum drawdown"
+manuel:
+  - source: complements
+    chapitre: "Module 8 Finance — CAPM, facteurs et attribution de performance"
+    pages: "1-22"
+    note: "Gestion d'actifs : évaluation des actifs financiers et audit d'un gérant."
+objectif:
+  savoirFaire:
+    - Démontrer l'équation du CAPM à partir du portefeuille tangent de Markowitz et distinguer CML et SML
+    - Estimer et interpréter les expositions factorielles (Fama-French) et l'alpha par régression multiple
+    - Calculer et comparer Sharpe, Sortino, Treynor, alpha de Jensen et ratio d'information
+    - Calculer la tracking error et le maximum drawdown sur une série de valeurs liquidatives
+finance:
+  titre: "Audit complet d'un fonds actions actif face au marché"
+  probleme: |
+    Un fonds actions $F$ a délivré un rendement annuel moyen $\mu_F = 11{,}5\,\%$ sur un marché caractérisé par $r_f = 2\,\%$, $\mu_M = 8\,\%$ et $\sigma_M = 16\,\%$. La régression de $R_F - r_f$ sur $R_M - r_f$ donne $\beta_F = 1{,}25$ et une volatilité résiduelle (risque spécifique) $\sigma_\varepsilon = 6\,\%$ (avec $\operatorname{Cov}(R_M, \varepsilon) = 0$).
+    1. Calculer l'**alpha de Jensen** $\alpha_F$, la volatilité totale $\sigma_F$ et la part de variance systématique $R^2$.
+    2. Calculer les ratios de **Sharpe** (fonds vs marché), de **Treynor**, la **tracking error** brute par rapport au marché $M$ et le **ratio d'information**.
+  resolution: |
+    1. **Alpha de Jensen** :
+       $$\alpha_F = \mu_F - \bigl(r_f + \beta_F(\mu_M - r_f)\bigr) = 11{,}5\,\% - (2\,\% + 1{,}25 \times 6\,\%) = +2{,}0\,\%\text{ par an}.$$
+       **Volatilité totale et $R^2$** : par décomposition orthogonale $\V(R_F) = \beta_F^2 \sigma_M^2 + \sigma_\varepsilon^2$,
+       $$\sigma_F^2 = 1{,}25^2 \times 0{,}16^2 + 0{,}06^2 = 0{,}0400 + 0{,}0036 = 0{,}0436 \implies \sigma_F \approx 20{,}88\,\%, \quad R^2 = \frac{0{,}0400}{0{,}0436} \approx 91{,}74\,\%.$$
+    2. - **Sharpe** : $S_F = \frac{11{,}5 - 2}{20{,}88} \approx 0{,}455$ contre $S_M = \frac{8 - 2}{16} = 0{,}375$.
+       - **Treynor** : $T_F = \frac{11{,}5\,\% - 2\,\%}{1{,}25} = 7{,}60\,\%$ (supérieur à la prime de marché $6{,}00\,\%$ car $\alpha_F > 0$).
+       - **Tracking error brute** ($R_F - R_M = \alpha_F + (\beta_F - 1)(R_M - r_f) + \varepsilon$) :
+         $$\mathrm{TE} = \sqrt{(1{,}25 - 1)^2 \times 0{,}16^2 + 0{,}06^2} = \sqrt{0{,}0016 + 0{,}0036} = \sqrt{0{,}0052} \approx 7{,}21\,\%.$$
+       - **Ratio d'information** : $\mathrm{IR} = \frac{\mu_F - \mu_M}{\mathrm{TE}} = \frac{3{,}5\,\%}{7{,}21\,\%} \approx 0{,}485$ (et ratio d'appréciation $\frac{\alpha_F}{\sigma_\varepsilon} = \frac{2\,\%}{6\,\%} \approx 0{,}333$).
+visualisations:
+  - id: sml-alpha-beta
+    titre: "Droite de marché des titres (SML), bêta et alpha de Jensen"
+    description: "Fais varier la prime de marché, le bêta β_F et le rendement μ_F d'un fonds pour visualiser son alpha de Jensen par rapport à la SML."

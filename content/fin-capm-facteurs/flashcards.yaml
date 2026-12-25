@@ -1,0 +1,41 @@
+flashcards:
+  - id: fc-capm-eq
+    type: formule
+    recto: "Équation du CAPM (MEDAF) et définition du bêta $\\beta_i$ d'un actif $i$ ?"
+    verso: "$\\E(R_i) = r_f + \\beta_i(\\E(R_M) - r_f)$, avec $\\beta_i = \\frac{\\operatorname{Cov}(R_i, R_M)}{\\V(R_M)} = \\rho_{i,M}\\frac{\\sigma_i}{\\sigma_M}$."
+  - id: fc-capm-cml-sml
+    type: definition
+    recto: "Différence fondamentale entre la CML et la SML ?"
+    verso: "La **CML** (en fonction de $\\sigma$) ne contient que les portefeuilles **efficients** ; la **SML** (en fonction de $\\beta$) contient **tous** les actifs et portefeuilles à l'équilibre."
+  - id: fc-capm-var-decomp
+    type: formule
+    recto: "Décomposition de la variance totale $\\sigma_i^2$ dans le modèle de marché $R_i - r_f = \\alpha_i + \\beta_i(R_M - r_f) + \\varepsilon_i$ ?"
+    verso: "$\\sigma_i^2 = \\beta_i^2 \\sigma_M^2 + \\sigma_\\varepsilon^2$ (risque systématique + risque spécifique diversifiable), et $R^2 = \\frac{\\beta_i^2\\sigma_M^2}{\\sigma_i^2}$."
+  - id: fc-capm-ff3
+    type: definition
+    recto: "Quels sont les 3 facteurs du modèle de Fama-French (1993) ?"
+    verso: "1) Prime de marché $R_M - r_f$ ; 2) **SMB** (*Small Minus Big*, taille) ; 3) **HML** (*High Minus Low*, *Value vs Growth*)."
+  - id: fc-capm-sharpe
+    type: formule
+    recto: "Formule du ratio de Sharpe et règle d'annualisation (rendements i.i.d.) ?"
+    verso: "$S_p = \\frac{\\mu_p - r_f}{\\sigma_p}$ ; $S_{\\text{an}} = \\sqrt{12}\\,S_{\\text{mensuel}} = \\sqrt{252}\\,S_{\\text{journalier}}$."
+  - id: fc-capm-sortino
+    type: formule
+    recto: "Comment le ratio de Sortino corrige-t-il une limite du ratio de Sharpe ?"
+    verso: "$\\mathrm{Sortino}_p = \\frac{\\mu_p - r_{\\text{cible}}}{\\sigma_-}$ où $\\sigma_- = \\sqrt{\\E[\\min(R_p - r_{\\text{cible}}, 0)^2]}$ : il ne pénalise que la volatilité **baissière**."
+  - id: fc-capm-treynor-jensen
+    type: formule
+    recto: "Définition du ratio de Treynor $T_p$, de l'alpha de Jensen $\\alpha_p$, et relation entre les deux ?"
+    verso: "$T_p = \\frac{\\mu_p - r_f}{\\beta_p}$, $\\alpha_p = \\mu_p - r_f - \\beta_p(\\mu_M - r_f) = \\beta_p(T_p - T_M)$."
+  - id: fc-capm-ir
+    type: formule
+    recto: "Définition de la *tracking error* (TE) et du ratio d'information (IR) d'un gérant face à un benchmark $B$ ?"
+    verso: "$\\mathrm{TE} = \\sigma(R_p - R_B)$ et $\\mathrm{IR} = \\frac{\\mu_p - \\mu_B}{\\mathrm{TE}}$ (excès de rendement actif par unité de risque actif)."
+  - id: fc-capm-mdd
+    type: formule
+    recto: "Définition du drawdown $\\mathrm{DD}_t$, du maximum drawdown (MDD) et du gain nécessaire pour récupérer un drawdown $d$ ?"
+    verso: "$\\mathrm{DD}_t = \\frac{V_t - M_t}{M_t}$ avec $M_t = \\max_{s \\leqslant t} V_s$, $\\mathrm{MDD} = \\min_t \\mathrm{DD}_t$. Récupération d'une perte $d$ : gain $+\\frac{d}{1 - d}$."
+  - id: fc-capm-treynor-black
+    type: formule
+    recto: "Formule de Treynor-Black donnant le ratio de Sharpe maximal en combinant le marché $M$ et un fonds actif $(\\alpha_A, \\sigma_\\varepsilon)$ ?"
+    verso: "$S_{\\max}^2 = S_M^2 + \\left(\\frac{\\alpha_A}{\\sigma_\\varepsilon}\\right)^2$."

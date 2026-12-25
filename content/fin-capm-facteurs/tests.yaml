@@ -1,0 +1,134 @@
+entree:
+  - id: e-capm-pente
+    type: qcm
+    enonce: "Dans une régression linéaire simple $Y = a + b X + \\varepsilon$, quelle est la formule de la pente théorique $b$ ?"
+    choix:
+      - "$\\operatorname{Cov}(X, Y) / \\V(X)$"
+      - "$\\operatorname{Cov}(X, Y) / \\V(Y)$"
+      - "$\\operatorname{Cov}(X, Y) / (\\sigma_X \\sigma_Y)$"
+      - "$\\V(X) / \\V(Y)$"
+    reponses: [0]
+    explication: "La pente MCO est $b = \\frac{\\operatorname{Cov}(X, Y)}{\\V(X)}$."
+  - id: e-capm-cov-lin
+    type: numerique
+    enonce: "Si $\\operatorname{Cov}(R_1, R_M) = 0{,}02$ et $\\operatorname{Cov}(R_2, R_M) = 0{,}04$, que vaut $\\operatorname{Cov}(0{,}5 R_1 + 0{,}5 R_2, R_M)$ ?"
+    reponse: 0.03
+    tolerance: 0.001
+    explication: "Par bilinéarité de la covariance : $0{,}5 \\times 0{,}02 + 0{,}5 \\times 0{,}04 = 0{,}03$."
+  - id: e-capm-r2
+    type: numerique
+    enonce: "Si $Y = b X + \\varepsilon$ avec $\\operatorname{Cov}(X, \\varepsilon) = 0$, $b^2\\V(X) = 9$ et $\\V(\\varepsilon) = 1$, que vaut $R^2 = \\frac{b^2\\V(X)}{\\V(Y)}$ ?"
+    reponse: 0.9
+    tolerance: 0.01
+    explication: "$\\V(Y) = 9 + 1 = 10$, donc $R^2 = 9 / 10 = 0{,}9$."
+  - id: e-capm-tstat
+    type: vraifaux
+    enonce: "Dans un test bilatéral de Student au seuil $5\\,\\%$ avec grand échantillon, on rejette $H_0 : \\alpha = 0$ si $|t| > 1{,}96$."
+    reponse: true
+    explication: "Vrai : $1{,}96$ est le quantile d'ordre $0{,}975$ de $\\mathcal{N}(0, 1)$."
+  - id: e-capm-sharpe-def
+    type: numerique
+    enonce: "Un portefeuille a un rendement espéré de $11\\,\\%$, une volatilité de $15\\,\\%$ et le taux sans risque est $2\\,\\%$. Quel est son ratio de Sharpe ?"
+    reponse: 0.6
+    tolerance: 0.01
+    explication: "$S = \\frac{11 - 2}{15} = \\frac{9}{15} = 0{,}6$."
+
+sortie:
+  - id: s-capm-eq-calc
+    etape: capm-sml
+    type: numerique
+    enonce: "Si $r_f = 2\\,\\%$, $\\E(R_M) = 8\\,\\%$ et $\\beta_i = 1{,}5$, quel est le rendement attendu d'équilibre $\\E(R_i)$ selon le CAPM (en pourcentage) ?"
+    reponse: 11
+    tolerance: 0.01
+    explication: "$\\E(R_i) = 2\\,\\% + 1{,}5 \\times (8\\,\\% - 2\\,\\%) = 2\\,\\% + 9\\,\\% = 11\\,\\%$."
+  - id: s-capm-beta-port
+    etape: capm-sml
+    type: numerique
+    enonce: "Un portefeuille est investi à $40\\,\\%$ dans une action de $\\beta = 0{,}5$ et $60\\,\\%$ dans une action de $\\beta = 1{,}5$. Quel est son bêta ?"
+    reponse: 1.1
+    tolerance: 0.01
+    explication: "$\\beta_p = 0{,}4 \\times 0{,}5 + 0{,}6 \\times 1{,}5 = 0{,}2 + 0{,}9 = 1{,}1$."
+  - id: s-capm-sml-vs-cml
+    etape: capm-sml
+    type: qcm
+    enonce: "À l'équilibre du CAPM, où se situe une action individuelle bien diversifiable dans les plans $(\\sigma, \\E(R))$ et $(\\beta, \\E(R))$ ?"
+    choix:
+      - "Sur la CML et sur la SML"
+      - "Sous la CML et sur la SML"
+      - "Sur la CML et sous la SML"
+      - "Au-dessus de la CML et au-dessus de la SML"
+    reponses: [1]
+    explication: "Un titre individuel a du risque spécifique non diversifié (donc sous la CML), mais son rendement d'équilibre obéit à la SML."
+  - id: s-capm-alpha-pos
+    etape: capm-sml
+    type: qcm
+    enonce: "Un titre situé strictement **au-dessus** de la SML possède :"
+    choix:
+      - "Un alpha de Jensen négatif (titre surévalué)"
+      - "Un alpha de Jensen nul"
+      - "Un alpha de Jensen positif (titre sous-évalué)"
+      - "Un bêta nécessairement supérieur à $1$"
+    reponses: [2]
+    explication: "Au-dessus de la SML signifie $\\E(R_i) > r_f + \\beta_i(\\mu_M - r_f)$, soit $\\alpha_i > 0$."
+  - id: s-capm-ff-hml
+    etape: modeles-multifacteurs
+    type: qcm
+    enonce: "Dans le modèle de Fama-French à 3 facteurs, que signifie un coefficient $\\hat{\\beta}_{\\text{HML}} = +0{,}7$ fortement positif ?"
+    choix:
+      - "Un biais vers les valeurs de croissance (*Growth*)"
+      - "Un biais vers les petites capitalisations (*Small Caps*)"
+      - "Un biais vers les obligations d'État"
+      - "Un biais vers les valeurs décotées (*Value*)"
+    reponses: [3]
+    explication: "HML = *High Minus Low* (fort ratio Book-to-Market moins faible) : $\\beta_{\\text{HML}} > 0$ traduit un style *Value*."
+  - id: s-capm-alpha-sig
+    etape: modeles-multifacteurs
+    type: vraifaux
+    enonce: "Un fonds affichant un alpha estimé $\\hat{\\alpha} = +2\\,\\%$/an sur $3$ ans avec une erreur-type de $3\\,\\%$/an démontre un talent statistiquement significatif au seuil $5\\,\\%$."
+    reponse: false
+    explication: "Faux : $t = 2 / 3 \\approx 0{,}67 < 1{,}96$, l'alpha n'est pas statistiquement distinct de $0$."
+  - id: s-capm-treynor-calc
+    etape: mesures-performance
+    type: numerique
+    enonce: "Un fonds a $\\mu_p = 10\\,\\%$, $r_f = 2\\,\\%$ et $\\beta_p = 0{,}8$. Quel est son ratio de Treynor (en pourcentage, ex. $10$) ?"
+    reponse: 10
+    tolerance: 0.01
+    explication: "$T_p = \\frac{10\\,\\% - 2\\,\\%}{0{,}8} = 10\\,\\%$."
+  - id: s-capm-sortino-diff
+    etape: mesures-performance
+    type: qcm
+    enonce: "Quelle est la différence entre le ratio de Sortino et le ratio de Sharpe ?"
+    choix:
+      - "Sortino ne pénalise que la volatilité baissière (sous le rendement cible)"
+      - "Sortino divise par le bêta au lieu de la volatilité"
+      - "Sortino utilise la tracking error au dénominateur"
+      - "Sortino ne soustrait pas de rendement de référence au numérateur"
+    reponses: [0]
+    explication: "Le dénominateur de Sortino est la *downside deviation* $\\sigma_-$, excluant les écarts positifs."
+  - id: s-capm-ir-calc
+    etape: mesures-performance
+    type: numerique
+    enonce: "Un fonds délivre $\\mu_p = 10\\,\\%$ contre $\\mu_B = 8\\,\\%$ pour son indice de référence, avec une tracking error $\\mathrm{TE} = 4\\,\\%$. Quel est son ratio d'information ?"
+    reponse: 0.5
+    tolerance: 0.01
+    explication: "$\\mathrm{IR} = \\frac{10\\,\\% - 8\\,\\%}{4\\,\\%} = 0{,}5$."
+  - id: s-capm-tb
+    etape: mesures-performance
+    type: numerique
+    enonce: "Dans le modèle de Treynor-Black, le marché a un Sharpe $S_M = 0{,}6$ et un fonds actif a un ratio d'appréciation $\\alpha_A / \\sigma_\\varepsilon = 0{,}8$. Quel est le Sharpe maximal $S_{\\max} = \\sqrt{S_M^2 + (\\alpha_A/\\sigma_\\varepsilon)^2}$ ?"
+    reponse: 1
+    tolerance: 0.01
+    explication: "$S_{\\max} = \\sqrt{0{,}6^2 + 0{,}8^2} = \\sqrt{0{,}36 + 0{,}64} = 1$."
+  - id: s-capm-mdd-calc
+    etape: tracking-error-drawdown
+    type: numerique
+    enonce: "Pour la série de valeurs liquidatives $(100,\\ 80,\\ 160,\\ 120)$, quel est le maximum drawdown en pourcentage (valeur négative, ex. $-25$) ?"
+    reponse: -25
+    tolerance: 0.1
+    explication: "Creux 1 : $(80 - 100)/100 = -20\\,\\%$ ; Creux 2 : $(120 - 160)/160 = -25\\,\\%$. Donc $\\mathrm{MDD} = -25\\,\\%$."
+  - id: s-capm-mdd-recup
+    etape: tracking-error-drawdown
+    type: vraifaux
+    enonce: "Après une baisse de $-50\\,\\%$, il faut un gain de $+50\\,\\%$ pour retrouver le niveau initial."
+    reponse: false
+    explication: "Faux : il faut $+100\\,\\%$ car $(1 - 0{,}5)(1 + 1) = 1$ ($0{,}5 \\times 1{,}5 = 0{,}75$ seulement)."

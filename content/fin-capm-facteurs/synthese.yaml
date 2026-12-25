@@ -1,0 +1,20 @@
+resume: "Le CAPM relie le rendement espéré au risque systématique β (droite SML). Les modèles multi-facteurs (Fama-French) affinent l'attribution de performance, et les ratios (Sharpe, Sortino, Treynor, Jensen, IR) complétés par la tracking error et le maximum drawdown évaluent un gérant."
+sections:
+  - titre: CAPM (MEDAF) et droite SML
+    statut: demontre
+    contenu: |
+      Si le portefeuille de marché $w_M$ coïncide avec le portefeuille tangent $w^*$ :
+      $$\E(R_i) = r_f + \beta_i\bigl(\E(R_M) - r_f\bigr), \qquad \beta_i = \frac{\operatorname{Cov}(R_i, R_M)}{\V(R_M)} = \rho_{i,M}\frac{\sigma_i}{\sigma_M}.$$
+      - **Décomposition de variance** : $\sigma_i^2 = \beta_i^2 \sigma_M^2 + \sigma_\varepsilon^2$ (risque systématique + spécifique), $R^2 = \frac{\beta_i^2\sigma_M^2}{\sigma_i^2}$.
+      - **Additivité** : $\beta_p = \sum w_i \beta_i$ ; **CML** (portefeuilles efficients en $\sigma$) vs **SML** (tous actifs en $\beta$).
+  - titre: Modèles multi-facteurs (Fama-French, APT)
+    statut: simplifie
+    contenu: |
+      $R_{i,t} - r_{f,t} = \alpha_i + \beta_{i,M}(R_{M,t} - r_{f,t}) + \beta_{i,s}\mathrm{SMB}_t + \beta_{i,h}\mathrm{HML}_t + \varepsilon_{i,t}$ (+ RMW, CMA en 5 facteurs ; UMD Momentum en Carhart). Estimation par MCO et test de compétence $H_0 : \alpha_i = 0$ ($t_\alpha = \hat{\alpha}_i / \widehat{\mathrm{SE}}(\hat{\alpha}_i)$).
+  - titre: Mesures de performance, Tracking Error et Drawdown
+    statut: demontre
+    contenu: |
+      - **Sharpe** : $\frac{\mu_p - r_f}{\sigma_p}$ (annuel $= \sqrt{K}\,S_{\text{période}}$) ; **Sortino** : $\frac{\mu_p - r_{\text{cible}}}{\sigma_-}$.
+      - **Treynor** : $T_p = \frac{\mu_p - r_f}{\beta_p}$ ; **Alpha de Jensen** : $\alpha_p = \mu_p - r_f - \beta_p(\mu_M - r_f) = \beta_p(T_p - T_M)$.
+      - **Ratio d'information** : $\mathrm{IR} = \frac{\mu_p - \mu_B}{\mathrm{TE}}$ avec $\mathrm{TE} = \sigma(R_p - R_B)$ ; **Treynor-Black** : $S_{\max}^2 = S_M^2 + (\alpha_A/\sigma_\varepsilon)^2$.
+      - **Maximum Drawdown** : $\mathrm{MDD} = \min_t \frac{V_t - \max_{s \leqslant t} V_s}{\max_{s \leqslant t} V_s}$ ; récupération d'une perte $d$ : $+\frac{d}{1 - d}$.

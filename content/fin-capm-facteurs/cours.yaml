@@ -1,0 +1,111 @@
+rappelECT: |
+  **En 2 minutes (régression MCO et portefeuille tangent).** Dans une régression linéaire simple $Y = a + b X + \varepsilon$ (chapitre 6.3), la pente des MCO vaut $\hat{b} = \frac{\operatorname{Cov}(X, Y)}{\V(X)}$, et la variance se décompose orthogonalement en $\V(Y) = b^2 \V(X) + \V(\varepsilon)$ ($R^2 = b^2\V(X)/\V(Y)$). Au chapitre 8.2, le portefeuille tangent $w^*$ satisfait $\Sigma w^* = \lambda (\mu - r_f\mathbf{1})$. Le CAPM naît de la rencontre exacte de ces deux équations !
+
+etapes:
+  - id: capm-sml
+    titre: "Modèle d'évaluation des actifs financiers (CAPM / MEDAF) et SML"
+    intuition: |
+      Dans un portefeuille bien diversifié, le risque spécifique (idiosyncratique) d'un titre disparaît : seul compte son **risque systématique**, c'est-à-dire sa sensibilité aux mouvements globaux du marché, mesurée par son **bêta** $\beta_i$. À l'équilibre, le marché ne rémunère donc que $\beta_i$, et non la volatilité totale $\sigma_i$.
+    exemple: |
+      Si $r_f = 2\,\%$ et $\E(R_M) = 8\,\%$ (prime de marché $6\,\%$), une action défensive de $\beta = 0{,}7$ a un rendement attendu d'équilibre de $2\,\% + 0{,}7 \times 6\,\% = 6{,}2\,\%$, tandis qu'une valeur technologique de $\beta = 1{,}5$ exige $2\,\% + 1{,}5 \times 6\,\% = 11\,\%$.
+    enonce: |
+      **Théorème — Équation du CAPM (Sharpe 1964, Lintner 1965) *(démontré depuis Markowitz)*.** Si tous les investisseurs optimisent selon Markowitz avec les mêmes anticipations $(\mu, \Sigma)$ et le même taux sans risque $r_f$, le portefeuille de marché $w_M$ coïncide avec le portefeuille tangent $w^*$. Alors, pour **tout** actif ou portefeuille $i$ :
+      $$\E(R_i) = r_f + \beta_i \bigl(\E(R_M) - r_f\bigr), \qquad \text{où } \beta_i = \frac{\operatorname{Cov}(R_i, R_M)}{\V(R_M)}.$$
+      - *Preuve rapide* : $w_M \propto \Sigma^{-1}(\mu - r_f\mathbf{1}) \implies \mu - r_f\mathbf{1} = \gamma\,\Sigma w_M$. La $i$-ème composante donne $\mu_i - r_f = \gamma\,\operatorname{Cov}(R_i, R_M)$. En multipliant par $w_M^\top$, $\mu_M - r_f = \gamma\,\V(R_M)$, d'où $\gamma = \frac{\mu_M - r_f}{\V(R_M)}$ et le résultat !
+      - **Droite de marché des titres (SML, *Security Market Line*)** : graphe de $\E(R_i) = r_f + \beta_i(\mu_M - r_f)$ dans le plan $(\beta, \E(R))$. À l'équilibre, **tous** les titres et portefeuilles se situent sur la SML.
+      - **Additivité du bêta** : pour un portefeuille $w$, $\beta_p = \sum_{i=1}^n w_i \beta_i$.
+    piege: |
+      Ne pas confondre **CML** et **SML** ! La **CML** (axe horizontal = volatilité totale $\sigma$) ne contient que les portefeuilles **efficients** ; un titre individuel est toujours strictement sous la CML. La **SML** (axe horizontal = risque systématique $\beta$) contient **tous** les titres et portefeuilles à l'équilibre.
+    question:
+      id: q-capm-beta
+      type: numerique
+      enonce: "Une action a une volatilité $\\sigma_i = 25\\,\\%$ et une corrélation $\\rho_{i, M} = 0{,}6$ avec le marché ($\\sigma_M = 15\\,\\%$). Que vaut son bêta $\\beta_i = \\rho_{i, M} \\frac{\\sigma_i}{\\sigma_M}$ ?"
+      reponse: 1
+      tolerance: 0.01
+      explication: "$\\beta_i = 0{,}6 \\times \\frac{0{,}25}{0{,}15} = 0{,}6 \\times \\frac{5}{3} = 1$."
+
+  - id: modeles-multifacteurs
+    titre: "Modèles multi-facteurs (Fama-French, APT) et estimation MCO"
+    intuition: |
+      Empiriquement, le CAPM à un seul facteur ne suffit pas : les petites capitalisations (*Small*) et les valeurs décotées (*Value*) ont historiquement surperformé ce que prédit leur seul bêta de marché. Les modèles multi-facteurs généralisent le CAPM en ajoutant des primes de risque systématiques, estimées par régression linéaire multiple (chapitre 7.4).
+    exemple: |
+      Un gérant affiche un alpha CAPM de $+2{,}5\,\%$/an, mais une régression Fama-French 3 facteurs révèle $\beta_{\text{SMB}} = 0{,}6$ et $\beta_{\text{HML}} = 0{,}5$, faisant chuter son alpha résiduel à $+0{,}2\,\%$ (non significatif) : sa « surperformance » n'était qu'une exposition passive aux facteurs taille et value !
+    enonce: |
+      **Modèle de Fama-French à 3 facteurs (1993) *(constat empirique + MCO)*.** Pour tout portefeuille $i$ :
+      $$R_{i,t} - r_{f,t} = \alpha_i + \beta_{i,M}(R_{M,t} - r_{f,t}) + \beta_{i,s}\,\mathrm{SMB}_t + \beta_{i,h}\,\mathrm{HML}_t + \varepsilon_{i,t},$$
+      où :
+      - $\mathrm{SMB}$ (*Small Minus Big*) : portefeuille long petites capitalisations / court grandes capitalisations ;
+      - $\mathrm{HML}$ (*High Minus Low*) : portefeuille long titres *Value* (fort ratio valeur comptable / prix) / court titres *Growth*.
+      *(Le modèle à 5 facteurs de 2015 ajoute $\mathrm{RMW}$ — profitabilité — et $\mathrm{CMA}$ — investissement ; Carhart 1997 ajoute le facteur Momentum $\mathrm{UMD}$.)*
+
+      **Théorie d'évaluation par arbitrage (APT, Ross 1976) *(admis)*.** Si les rendements suivent une structure linéaire à $K$ facteurs communs $R_i = \E(R_i) + \sum_{k=1}^K \beta_{ik} F_k + \varepsilon_i$ (résidus diversifiables), alors par absence d'arbitrage asymptotique, il existe des primes de risque $\lambda_1, \dots, \lambda_K$ telles que :
+      $$\E(R_i) \approx r_f + \sum_{k=1}^K \beta_{ik} \lambda_k.$$
+      **Validation statistique (chapitre 7.4)** : on teste la significativité réelle de la compétence du gérant par le test de Student $H_0 : \alpha_i = 0$ ($t_\alpha = \hat{\alpha}_i / \widehat{\text{SE}}(\hat{\alpha}_i)$).
+    piege: |
+      Un alpha estimé de $+2\,\%$/an sur seulement $3$ ans d'historique avec $\sigma_\varepsilon = 6\,\%$ a un $t$-stat d'à peine $t = \frac{2}{6/\sqrt{3}} \approx 0{,}58$ : c'est statistiquement indiscernable du hasard ! Il faut en général un $t_\alpha > 2$ (voire $> 3$ après correction des tests multiples sur des milliers de fonds) pour parler de talent avéré.
+    question:
+      id: q-capm-tstat-alpha
+      type: numerique
+      enonce: "Un fonds affiche un alpha annuel estimé de $\\hat{\\alpha} = 3\\,\\%$ avec une volatilité résiduelle annuelle $\\sigma_\\varepsilon = 6\\,\\%$ sur $T = 16$ ans. Que vaut approximativement sa statistique de Student $t \\approx \\frac{\\hat{\\alpha}}{\\sigma_\\varepsilon / \\sqrt{T}}$ ?"
+      reponse: 2
+      tolerance: 0.05
+      explication: "$t \\approx \\frac{0{,}03}{0{,}06 / \\sqrt{16}} = \\frac{0{,}03}{0{,}015} = 2$ (seuil approximatif de significativité à $5\\,\\%$)."
+
+  - id: mesures-performance
+    titre: "Mesures de performance ajustées du risque"
+    intuition: |
+      Un rendement de $+15\,\%$ ne veut rien dire sans connaître le risque pris pour l'obtenir. Selon que l'investisseur place toute sa richesse dans le fonds (risque total $\sigma_p$), l'insère dans un portefeuille diversifié (risque systématique $\beta_p$), ou compare le gérant à un indice de référence (risque actif $\mathrm{TE}$), on utilise un ratio différent.
+    exemple: |
+      Si un fonds a un excès de rendement de $6\,\%$, une volatilité de $12\,\%$, une semi-volatilité négative $\sigma_- = 8\,\%$ et un bêta de $0{,}8$ : Sharpe $= 0{,}50$, Sortino $= 0{,}75$, Treynor $= 7{,}5\,\%$.
+    enonce: |
+      **Les 5 ratios essentiels *(définitions exactes)*.** Soit un fonds $p$ (rendement moyen $\mu_p$, volatilité $\sigma_p$, bêta $\beta_p > 0$) et un indice de référence (*benchmark*) $B$ (rendement $\mu_B$) :
+      1. **Ratio de Sharpe** (risque total) : $S_p = \frac{\mu_p - r_f}{\sigma_p}$. Pertinent pour un portefeuille global.
+      2. **Ratio de Sortino** (risque à la baisse uniquement) : $\mathrm{Sortino}_p = \frac{\mu_p - r_{\text{cible}}}{\sigma_-}$, où $\sigma_- = \sqrt{\E[\min(R_p - r_{\text{cible}}, 0)^2]}$ est la *downside deviation* (ne pénalise pas la volatilité haussière).
+      3. **Ratio de Treynor** (risque systématique) : $T_p = \frac{\mu_p - r_f}{\beta_p}$. Pertinent pour un sous-portefeuille intégré dans un portefeuille bien diversifié.
+      4. **Alpha de Jensen** (surperformance absolue vs SML) : $\alpha_p = \mu_p - \bigl(r_f + \beta_p(\mu_M - r_f)\bigr) = \beta_p(T_p - T_M)$.
+      5. **Ratio d'information (IR)** (gestion active vs benchmark $B$) :
+         $$\mathrm{IR} = \frac{\mu_p - \mu_B}{\mathrm{TE}}, \qquad \text{où } \mathrm{TE} = \sigma(R_p - R_B)\text{ est la *tracking error*}.$$
+    piege: |
+      Les ratios de Sharpe et d'Information dépendent de l'horizon ! En supposant les rendements i.i.d., la moyenne est proportionnelle à $T$ et l'écart-type à $\sqrt{T}$, donc $S_{\text{annuel}} = \sqrt{12}\,S_{\text{mensuel}} = \sqrt{252}\,S_{\text{journalier}}$. Ne **jamais** comparer un Sharpe mensuel à un Sharpe annuel sans annualiser !
+    question:
+      id: q-capm-sharpe-ann
+      type: numerique
+      enonce: "Un fonds présente un ratio de Sharpe **mensuel** égal à $0{,}25$ (rendements supposés i.i.d.). Quel est son ratio de Sharpe **annualisé** ($\\times \\sqrt{12}$, arrondi à $0{,}01$ près) ?"
+      reponse: 0.87
+      tolerance: 0.02
+      explication: "$S_{\\text{an}} = 0{,}25 \\times \\sqrt{12} \\approx 0{,}25 \\times 3{,}4641 \\approx 0{,}866 \\approx 0{,}87$."
+
+  - id: tracking-error-drawdown
+    titre: "Tracking error et maximum drawdown sur séries historiques"
+    intuition: |
+      La volatilité mesure les fluctuations symétriques autour de la moyenne, mais un investisseur réel craint surtout la **perte maximale depuis un sommet** : combien puis-je perdre entre le pire moment d'achat et le creux qui suit ? C'est le **maximum drawdown (MDD)**, indicateur incontournable dans tout reporting de fonds.
+    exemple: |
+      Pour la trajectoire de valeur liquidative $V = (100, 120, 110, 90, 96, 125, 100)$, les sommets courants sont $M = (100, 120, 120, 120, 120, 125, 125)$. Les drawdowns successifs sont $(0, 0, -8{,}3\,\%, -25{,}0\,\%, -20{,}0\,\%, 0, -20{,}0\,\%)$ : le **maximum drawdown** vaut $-25\,\%$ (entre $120$ et $90$).
+    enonce: |
+      **Définitions *(calculs exacts sur séries)*.**
+      - **Tracking error (ex-post)** : écart-type empirique (annualisé) des rendements actifs $a_t = R_{p,t} - R_{B,t}$ :
+        $$\mathrm{TE}_{\text{an}} = \sqrt{K} \cdot \sqrt{\frac{1}{T - 1}\sum_{t=1}^T (a_t - \bar{a})^2}$$
+        (où $K = 252$ en journalier, $K = 12$ en mensuel). Un ETF indiciel vise $\mathrm{TE} < 0{,}2\,\%$ ; un fonds actif classique a $\mathrm{TE} \in [3\,\%, 8\,\%]$.
+      - **Drawdown à la date $t$** : pour une courbe de richesse (valeur liquidative) $(V_t)_{0 \leqslant t \leqslant T}$ strictement positive, en notant $M_t = \max_{0 \leqslant s \leqslant t} V_s$ le sommet historique (*high-water mark*) :
+        $$\mathrm{DD}_t = \frac{V_t - M_t}{M_t} \in ]-1, 0], \qquad \mathrm{MDD} = \min_{0 \leqslant t \leqslant T} \mathrm{DD}_t \quad (\text{ou } \max |\mathrm{DD}_t|).$$
+      - **Ratio de Calmar** : $\mathrm{Calmar} = \frac{\text{rendement annualisé}}{|\mathrm{MDD}|}$.
+    piege: |
+      Une perte de $-50\,\%$ exige un gain de **$+100\,\%$** (et non $+50\,\%$) pour retrouver son sommet : $(1 - 0{,}50)(1 + 1{,}00) = 1$ ! En général, après un drawdown $d = |\mathrm{MDD}|$, le gain nécessaire pour revenir à l'équilibre vaut $\frac{d}{1 - d}$.
+    question:
+      id: q-capm-dd-recup
+      type: numerique
+      enonce: "Après un drawdown de $-20\\,\\%$, quel gain en pourcentage (ex. $25$ pour $+25\\,\\%$) faut-il réaliser pour retrouver exactement le sommet précédent ?"
+      reponse: 25
+      tolerance: 0.01
+      explication: "$\\frac{d}{1 - d} = \\frac{0{,}20}{0{,}80} = 0{,}25 = +25\\,\\%$ (en effet $0{,}80 \\times 1{,}25 = 1$)."
+
+methodes:
+  - id: m-capm-decomp
+    si: "On donne $\\beta_F$, $\\sigma_M$ et la volatilité spécifique $\\sigma_\\varepsilon$ d'un fonds."
+    alors: "Utiliser $\\sigma_F^2 = \\beta_F^2 \\sigma_M^2 + \\sigma_\\varepsilon^2$ (indépendance/orthogonalité $\\operatorname{Cov}(R_M, \\varepsilon) = 0$) pour trouver $\\sigma_F$, puis $R^2 = \\beta_F^2 \\sigma_M^2 / \\sigma_F^2$, puis l'alpha $\\alpha_F = \\mu_F - r_f - \\beta_F(\\mu_M - r_f)$."
+  - id: m-capm-choix-ratio
+    si: "On doit comparer deux fonds et choisir le bon ratio de performance."
+    alors: "Portefeuille unique (risque total) → **Sharpe** (ou **Sortino** si distribution asymétrique) ; sous-portefeuille ajouté à un portefeuille diversifié → **Treynor** ou **alpha de Jensen** ; gérant actif comparé à un indice → **Ratio d'information**."
+  - id: m-capm-mdd
+    si: "On donne une suite de valeurs liquidatives $(V_0, \\dots, V_T)$ et on demande le maximum drawdown."
+    alors: "Calculer le maximum cumulé $M_t = \\max_{s \\leqslant t} V_s$ à chaque date, puis $(V_t - M_t)/M_t$, et retenir la valeur la plus négative (ne pas simplement faire $\\min(V) / \\max(V) - 1$, car le minimum doit survenir **après** le maximum !)."

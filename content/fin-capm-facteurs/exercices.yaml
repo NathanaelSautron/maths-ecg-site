@@ -1,0 +1,132 @@
+exercices:
+  - id: ex-capm-portefeuille-beta
+    palier: 1
+    minutes: 10
+    titre: "Bêta, rendement d'équilibre et alpha d'un portefeuille à 2 titres"
+    enonce: |
+      Le taux sans risque vaut $r_f = 3\,\%$ et le rendement espéré du marché vaut $\mu_M = 9\,\%$. On considère deux actions :
+      - Action A : $\beta_A = 0{,}8$, rendement espéré $\mu_A = 8{,}5\,\%$ ;
+      - Action B : $\beta_B = 1{,}4$, rendement espéré $\mu_B = 10{,}5\,\%$.
+      1. Calculer le rendement d'équilibre CAPM et l'alpha de Jensen de chaque action. Laquelle est sous-évaluée par rapport à la SML ?
+      2. On forme un portefeuille $P$ investi à $60\,\%$ en A et $40\,\%$ en B. Calculer $\beta_P$, $\mu_P$ et $\alpha_P$, et vérifier que $\alpha_P = 0{,}6\alpha_A + 0{,}4\alpha_B$.
+    indices:
+      - "Prime de marché $\\mu_M - r_f = 6\\,\\%$ ; $\\alpha_i = \\mu_i - (r_f + \\beta_i(\\mu_M - r_f))$."
+      - "Un titre avec $\\alpha > 0$ se situe **au-dessus** de la SML : il offre plus que son rendement d'équilibre (donc sous-évalué en prix)."
+      - "Utiliser la linéarité de l'espérance et de la covariance : $\\beta_P = w_A \\beta_A + w_B \\beta_B$."
+    correction: |
+      1. Prime de marché $= 9\,\% - 3\,\% = 6\,\%$ :
+         - Action A : $\mu_A^{\text{CAPM}} = 3\,\% + 0{,}8 \times 6\,\% = 7{,}8\,\%$, d'où $\alpha_A = 8{,}5\,\% - 7{,}8\,\% = +0{,}7\,\%$ (au-dessus de la SML : **sous-évaluée**).
+         - Action B : $\mu_B^{\text{CAPM}} = 3\,\% + 1{,}4 \times 6\,\% = 11{,}4\,\%$, d'où $\alpha_B = 10{,}5\,\% - 11{,}4\,\% = -0{,}9\,\%$ (en dessous de la SML : **surévaluée**).
+      2. Par linéarité :
+         - $\beta_P = 0{,}6 \times 0{,}8 + 0{,}4 \times 1{,}4 = 0{,}48 + 0{,}56 = 1{,}04$.
+         - $\mu_P = 0{,}6 \times 8{,}5\,\% + 0{,}4 \times 10{,}5\,\% = 5{,}1\,\% + 4{,}2\,\% = 9{,}3\,\%$.
+         - $\mu_P^{\text{CAPM}} = 3\,\% + 1{,}04 \times 6\,\% = 9{,}24\,\%$, d'où $\alpha_P = 9{,}3\,\% - 9{,}24\,\% = +0{,}06\,\%$.
+         - Vérification : $0{,}6(+0{,}7\,\%) + 0{,}4(-0{,}9\,\%) = 0{,}42\,\% - 0{,}36\,\% = +0{,}06\,\% = \alpha_P$.
+    bareme:
+      - critere: "Alphas $\\alpha_A = +0{,}7\\,\\%$ et $\\alpha_B = -0{,}9\\,\\%$ et diagnostic SML"
+        points: 5
+      - critere: "$\\beta_P = 1{,}04$, $\\mu_P = 9{,}3\\,\\%$ et $\\alpha_P = +0{,}06\\,\\%$"
+        points: 5
+
+  - id: ex-capm-comparaison-gerants
+    palier: 2
+    minutes: 15
+    titre: "Comparaison de deux gérants : Sharpe, Treynor, Jensen et Information"
+    enonce: |
+      Dans un marché où $r_f = 2\,\%$, $\mu_M = 8\,\%$ et $\sigma_M = 16\,\%$, on compare deux fonds actions (tous deux avec $\operatorname{Cov}(R_M, \varepsilon_i) = 0$) :
+      - Fonds 1 : $\mu_1 = 10\,\%$, $\beta_1 = 1{,}0$, $\sigma_1 = 20\,\%$ (soit $\sigma_{\varepsilon, 1} = 12\,\%$, $\mathrm{TE}_1 = 12\,\%$) ;
+      - Fonds 2 : $\mu_2 = 13\,\%$, $\beta_2 = 1{,}5$, $\sigma_2 = 25\,\%$ (soit $\sigma_{\varepsilon, 2} = 7\,\%$, $\mathrm{TE}_2 = \sqrt{0{,}0113} \approx 10{,}63\,\%$).
+      1. Calculer pour chaque fonds (et pour le marché $M$) : le ratio de Sharpe, le ratio de Treynor, l'alpha de Jensen et le ratio d'information (par rapport à $M$).
+      2. Les classements par Sharpe et par Treynor coïncident-ils ici ? Expliquer dans quel cas choisir le Fonds 1 ou le Fonds 2.
+    indices:
+      - "Sharpe $= (\\mu - r_f)/\\sigma$, Treynor $= (\\mu - r_f)/\\beta$, $\\alpha = \\mu - r_f - \\beta(\\mu_M - r_f)$, $\\mathrm{IR} = (\\mu - \\mu_M)/\\mathrm{TE}$."
+      - "Pour le marché $M$ : $\\beta_M = 1$, $S_M = 6/16 = 0{,}375$, $T_M = 6\\,\\%$, $\\alpha_M = 0$."
+      - "Comparer $T_1$ et $T_2$ à $T_M = 6\\,\\%$, et $S_1$ et $S_2$ à $S_M = 0{,}375$."
+    correction: |
+      1. Pour le marché $M$ : $S_M = \frac{6}{16} = 0{,}375$, $T_M = 6{,}00\,\%$, $\alpha_M = 0\,\%$.
+         - **Fonds 1** ($\sigma_1^2 = 1^2 \times 0{,}16^2 + 0{,}12^2 = 0{,}04$) :
+           - $S_1 = \frac{10 - 2}{20} = 0{,}40$ ;
+           - $T_1 = \frac{10\,\% - 2\,\%}{1{,}0} = 8{,}00\,\%$ ;
+           - $\alpha_1 = 10\,\% - (2\,\% + 1{,}0 \times 6\,\%) = +2{,}00\,\%$ ;
+           - $\mathrm{IR}_1 = \frac{10\,\% - 8\,\%}{12\,\%} = \frac{1}{6} \approx 0{,}167$.
+         - **Fonds 2** ($\sigma_2^2 = 1{,}5^2 \times 0{,}16^2 + 0{,}07^2 = 0{,}0625$ et $\mathrm{TE}_2 = \sqrt{0{,}5^2 \times 0{,}16^2 + 0{,}07^2} \approx 10{,}63\,\%$) :
+           - $S_2 = \frac{13 - 2}{25} = 0{,}44$ ;
+           - $T_2 = \frac{13\,\% - 2\,\%}{1{,}5} = \frac{11\,\%}{1{,}5} \approx 7{,}33\,\%$ ;
+           - $\alpha_2 = 13\,\% - (2\,\% + 1{,}5 \times 6\,\%) = +2{,}00\,\%$ ;
+           - $\mathrm{IR}_2 = \frac{13\,\% - 8\,\%}{10{,}63\,\%} \approx 0{,}470$.
+      2. **Divergence des classements** : $S_2 = 0{,}44 > S_1 = 0{,}40$, mais $T_1 = 8{,}00\,\% > T_2 = 7{,}33\,\%$ !
+         - Si l'investisseur place **toute** son épargne risquée dans un seul fonds, il privilégie le **Fonds 2** (meilleur Sharpe, moins de risque spécifique relatif).
+         - Si le fonds est une brique ajoutée à un portefeuille déjà bien diversifié (où le risque spécifique est diversifié), le **Fonds 1** est supérieur car il offre un meilleur rendement par unité de bêta ($T_1 > T_2$, même alpha $+2\,\%$ pour un bêta moindre).
+    bareme:
+      - critere: "Calculs exacts des 4 métriques pour Fonds 1 et Fonds 2"
+        points: 6
+      - critere: "Analyse de l'inversion Sharpe vs Treynor et choix selon le contexte"
+        points: 4
+
+  - id: ex-capm-fama-french
+    palier: 3
+    minutes: 15
+    titre: "Attribution factorielle Fama-French 3 facteurs et test de l'alpha"
+    enonce: |
+      Sur $T = 60$ mois ($5$ ans), on régresse l'excès de rendement mensuel d'un fonds sur les 3 facteurs de Fama-French ($R_M - r_f$, $\mathrm{SMB}$, $\mathrm{HML}$) et on obtient :
+      $$\hat{\alpha} = 0{,}15\,\%/\text{mois}, \quad \hat{\beta}_M = 1{,}10, \quad \hat{\beta}_{\text{SMB}} = 0{,}50, \quad \hat{\beta}_{\text{HML}} = -0{,}40, \quad \widehat{\mathrm{SE}}(\hat{\alpha}) = 0{,}12\,\%/\text{mois}.$$
+      Les primes mensuelles moyennes observées sur la période sont $\overline{R_M - r_f} = 0{,}60\,\%$, $\overline{\mathrm{SMB}} = 0{,}20\,\%$ et $\overline{\mathrm{HML}} = 0{,}30\,\%$.
+      1. Quel est le style d'investissement de ce fonds (taille et *value/growth*) ?
+      2. Décomposer l'excès de rendement mensuel moyen du fonds en contribution de chaque facteur et alpha résiduel.
+      3. Tester $H_0 : \alpha = 0$ contre $H_1 : \alpha \neq 0$ au seuil $5\,\%$ (seuil critique $t_{0{,}975}(56) \approx 2{,}00$). Le gérant crée-t-il un alpha statistiquement significatif ?
+    indices:
+      - "$\\hat{\\beta}_{\\text{SMB}} > 0$ signifie un biais *Small Caps* ; $\\hat{\\beta}_{\\text{HML}} < 0$ signifie un biais *Growth* (opposé à *Value*)."
+      - "Par propriété des MCO avec constante, $\\overline{R_p - r_f} = \\hat{\\alpha} + \\hat{\\beta}_M \\overline{R_M - r_f} + \\hat{\\beta}_{\\text{SMB}}\\overline{\\mathrm{SMB}} + \\hat{\\beta}_{\\text{HML}}\\overline{\\mathrm{HML}}$."
+      - "Calculer $t = \\hat{\\alpha} / \\widehat{\\mathrm{SE}}(\\hat{\\alpha})$ et comparer $|t|$ à $2{,}00$."
+    correction: |
+      1. $\hat{\beta}_M = 1{,}10 > 1$ (légèrement offensif), $\hat{\beta}_{\text{SMB}} = +0{,}50 > 0$ (biais **petites capitalisations / Small Caps**), $\hat{\beta}_{\text{HML}} = -0{,}40 < 0$ (biais **Growth**, valeurs de croissance).
+      2. Attribution mensuelle moyenne :
+         - Marché : $1{,}10 \times 0{,}60\,\% = +0{,}66\,\%$ ;
+         - SMB : $0{,}50 \times 0{,}20\,\% = +0{,}10\,\%$ ;
+         - HML : $(-0{,}40) \times 0{,}30\,\% = -0{,}12\,\%$ ;
+         - Alpha résiduel : $+0{,}15\,\%$.
+         Total : $\overline{R_p - r_f} = 0{,}66 + 0{,}10 - 0{,}12 + 0{,}15 = +0{,}79\,\%$/mois (soit $\approx +9{,}48\,\%$/an en annualisation simple).
+      3. Statistique de Student ($n - p = 60 - 4 = 56$ degrés de liberté) :
+         $$t = \frac{0{,}15}{0{,}12} = 1{,}25.$$
+         Comme $|t| = 1{,}25 < 2{,}00$, on **ne rejette pas** $H_0$ au seuil $5\,\%$ : malgré un alpha apparent de $+1{,}8\,\%$/an, la surperformance n'est pas statistiquement significative sur $5$ ans.
+    bareme:
+      - critere: "Interprétation du style (Small Caps + Growth)"
+        points: 2
+      - critere: "Attribution exacte (+0,66 %, +0,10 %, -0,12 %, +0,15 % = +0,79 %/mois)"
+        points: 4
+      - critere: "Test $t = 1{,}25 < 2{,}00$ et non-rejet de $H_0$"
+        points: 4
+
+  - id: ex-capm-preuve-tangence-concours
+    palier: 4
+    minutes: 20
+    titre: "Preuve du CAPM et amélioration du ratio de Sharpe par l'alpha (Treynor-Black)"
+    enonce: |
+      1. Soit $w^*$ le portefeuille tangent de Markowitz (chapitre 8.2) : $w^* = \frac{\Sigma^{-1}(\mu - r_f\mathbf{1})}{\mathbf{1}^\top\Sigma^{-1}(\mu - r_f\mathbf{1})}$, avec $r_f < \mu_{\text{GMVP}}$. Démontrer que pour **tout** vecteur de poids $w \in \R^n$ vérifiant $\mathbf{1}^\top w = 1$ :
+         $$w^\top \mu - r_f = \frac{\operatorname{Cov}(R_w, R^*)}{\V(R^*)}\bigl(\E(R^*) - r_f\bigr).$$
+      2. *(Modèle de Treynor-Black)* On ajoute au marché $M$ (ratio de Sharpe $S_M = \frac{\mu_M - r_f}{\sigma_M}$) un portefeuille actif $A$ tel que $R_A - r_f = \alpha_A + \beta_A(R_M - r_f) + \varepsilon_A$ ($\E(\varepsilon_A) = 0$, $\operatorname{Cov}(R_M, \varepsilon_A) = 0$, $\V(\varepsilon_A) = \sigma_\varepsilon^2 > 0$).
+         En considérant la combinaison du marché $M$ et de la composante purement active $Z = (R_A - r_f) - \beta_A(R_M - r_f) = \alpha_A + \varepsilon_A$ (qui est **non corrélée** à $R_M$), démontrer que le ratio de Sharpe maximal $S_{\max}$ atteignable vérifie :
+         $$S_{\max}^2 = S_M^2 + \left(\frac{\alpha_A}{\sigma_\varepsilon}\right)^2.$$
+    indices:
+      - "Pour (1), écrire $\\mu - r_f\\mathbf{1} = c\\,\\Sigma w^*$ avec $c = \\mathbf{1}^\\top\\Sigma^{-1}(\\mu - r_f\\mathbf{1})$, puis faire le produit scalaire avec $w$ et avec $w^*$."
+      - "Pour (2), $R_M - r_f$ et $Z = \\alpha_A + \\varepsilon_A$ sont deux actifs en excès de rendement **orthogonaux** ($\\operatorname{Cov}(R_M, Z) = 0$) !"
+      - "Appliquer la formule du Sharpe maximal pour $2$ actifs non corrélés (chapitre 8.2) : $S_{\\max}^2 = S_1^2 + S_2^2$."
+    correction: |
+      1. En posant $c = \mathbf{1}^\top\Sigma^{-1}(\mu - r_f\mathbf{1}) > 0$, on a $\Sigma w^* = \frac{1}{c}(\mu - r_f\mathbf{1})$, soit $\mu - r_f\mathbf{1} = c\,\Sigma w^*$.
+         Pour tout portefeuille $w$ ($\mathbf{1}^\top w = 1$) :
+         $$w^\top(\mu - r_f\mathbf{1}) = w^\top \mu - r_f = c\,w^\top \Sigma w^* = c\,\operatorname{Cov}(R_w, R^*).$$
+         En particulier, pour $w = w^*$ : $\E(R^*) - r_f = c\,\V(R^*)$, d'où $c = \frac{\E(R^*) - r_f}{\V(R^*)}$. En substituant :
+         $$w^\top \mu - r_f = \frac{\operatorname{Cov}(R_w, R^*)}{\V(R^*)}\bigl(\E(R^*) - r_f\bigr).$$
+         C'est exactement l'équation du CAPM dès que $w^* = w_M$ !
+      2. Considérons un portefeuille combinant un poids $x$ sur $R_M - r_f$ et un poids $y$ sur $Z = \alpha_A + \varepsilon_A$ (ce qui revient à détenir $y$ en $A$ et $x - y\beta_A$ en $M$, le reste au taux $r_f$).
+         Comme $\operatorname{Cov}(R_M, \varepsilon_A) = 0$, on a $\operatorname{Cov}(R_M, Z) = 0$, donc l'excès de rendement vaut $x(\mu_M - r_f) + y\alpha_A$ et la variance vaut $x^2 \sigma_M^2 + y^2 \sigma_\varepsilon^2$.
+         Par Cauchy-Schwarz (en posant $u = (x\sigma_M,\ y\sigma_\varepsilon)$ et $v = (S_M,\ \alpha_A / \sigma_\varepsilon)$) :
+         $$S(x, y) = \frac{u^\top v}{\|u\|_2} \leqslant \|v\|_2 = \sqrt{S_M^2 + \left(\frac{\alpha_A}{\sigma_\varepsilon}\right)^2},$$
+         avec égalité atteinte pour $\frac{y}{x} = \frac{\alpha_A / \sigma_\varepsilon^2}{(\mu_M - r_f)/\sigma_M^2}$. Ainsi $S_{\max}^2 = S_M^2 + (\alpha_A / \sigma_\varepsilon)^2$ : c'est le **ratio d'appréciation** $\alpha_A / \sigma_\varepsilon$ qui mesure exactement l'apport d'un gérant actif !
+    bareme:
+      - critere: "Preuve algébrique exacte du CAPM depuis $w^*$"
+        points: 4
+      - critere: "Orthogonalisation via $Z = \\alpha_A + \\varepsilon_A$"
+        points: 3
+      - critere: "Preuve $S_{\\max}^2 = S_M^2 + (\\alpha_A / \\sigma_\\varepsilon)^2$ par Cauchy-Schwarz"
+        points: 3
