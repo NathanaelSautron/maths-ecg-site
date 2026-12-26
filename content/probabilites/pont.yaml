@@ -1,0 +1,18 @@
+pont:
+  titre: Conditionner pour décider
+  sections:
+    - titre: "Le piège de l'indépendance"
+      contenu: |
+        Deux emprunteurs ont chacun $5\,\%$ de risque de défaut. S'ils sont indépendants, le double défaut a pour probabilité $0{,}25\,\%$. Supposons plutôt qu'une crise, de probabilité $10\,\%$, porte le risque de chacun à $23\,\%$, contre $3\,\%$ en temps normal. Le risque individuel est inchangé : $0{,}1 \times 0{,}23 + 0{,}9 \times 0{,}03 = 5\,\%$. Mais le double défaut passe à $0{,}1 \times 0{,}23^2 + 0{,}9 \times 0{,}03^2 = 0{,}61\,\%$, soit $2{,}4$ fois plus.
+
+        Les défauts sont indépendants **sachant** l'état de l'économie, mais pas indépendants tout court. La sous-estimation de cette dépendance a joué un grand rôle dans la crise des crédits immobiliers de 2007-2008.
+    - titre: "Arbres de scénarios"
+      contenu: |
+        Un gérant évalue une position dans plusieurs scénarios macroéconomiques, puis fait la moyenne pondérée : c'est la formule des probabilités totales. Les poids sont des probabilités **historiques** ou des avis d'experts. Pour calculer le prix d'une option sur un arbre (chapitre 8.5), on utilise au contraire des probabilités **risque-neutres**, déduites des prix et non des fréquences.
+    - titre: "Tester mille stratégies"
+      contenu: |
+        Un gérant teste $1\,000$ stratégies sans aucune valeur. Chacune a $5\,\%$ de chances de paraître bonne par hasard. Il en trouvera en moyenne $50$ « gagnantes ». Si seulement $1\,\%$ des stratégies testées ont une vraie valeur, et si le test les repère toutes, une stratégie retenue n'est vraiment bonne qu'avec probabilité $\frac{0{,}01}{0{,}01 + 0{,}99 \times 0{,}05} \approx 16{,}8\,\%$. C'est la formule de Bayes, encore.
+    - titre: Classifieur bayésien naïf
+      horsProgramme: true
+      contenu: |
+        Pour classer un courriel ou une transaction, le classifieur **bayésien naïf** suppose les indices indépendants sachant la classe. Il multiplie alors la cote de départ par les rapports de vraisemblance de chaque indice. L'hypothèse est rarement vraie, mais la méthode reste une bonne référence, simple et rapide.

@@ -1,0 +1,24 @@
+resume: "On nomme les événements, on choisit un système complet, on conditionne. Pour une expérience infinie, on calcule au rang n puis on passe à la limite."
+sections:
+  - titre: Limite monotone
+    statut: demontre
+    contenu: |
+      Suite croissante : $\Prob(\bigcup A_n) = \lim \Prob(A_n)$. Suite décroissante : $\Prob(\bigcap B_n) = \lim \Prob(B_n)$. Négligeable signifie de probabilité nulle, pas impossible.
+  - titre: Conditionnement
+    statut: simplifie
+    contenu: |
+      - Composées : $\Prob(A \cap B) = \Prob(A)\Prob_A(B)$, puis de proche en proche.
+      - Totales : $\Prob(B) = \sum_i \Prob(A_i)\Prob_{A_i}(B)$ sur un système complet d'événements de probabilités non nulles.
+      - Bayes : on inverse le conditionnement, sans oublier le taux de base.
+  - titre: Indépendance
+    statut: simplifie
+    contenu: |
+      Deux événements : $\Prob(A \cap B) = \Prob(A)\Prob(B)$. Mutuelle : l'égalité vaut pour **toutes** les sous-familles. Mutuelle entraîne deux à deux, pas l'inverse. Incompatible n'est pas indépendant.
+  - titre: Dénombrement
+    statut: admis
+    contenu: |
+      $n^k$ (ordre, répétition), $\frac{n!}{(n - k)!}$ (ordre, sans répétition), $\binom nk$ (sans ordre). L'équiprobabilité est une **hypothèse**, à justifier par l'énoncé.
+  - titre: Ruine du joueur
+    statut: demontre
+    contenu: |
+      Capital $k$, objectif $N$, $\rho = \frac{1 - p}{p}$ : $\Prob(\text{ruine}) = \frac{\rho^k - \rho^N}{1 - \rho^N}$ si $p \neq \frac12$, et $1 - \frac kN$ si $p = \frac12$.

@@ -1,0 +1,38 @@
+id: probabilites
+titre: Probabilités discrètes et conditionnement
+ect: partiel
+prerequis: [raisonnement]
+programme:
+  annee: 1
+  semestres: [1, 2]
+  rubriques:
+    - Espace probabilisé, événements négligeables et théorème de la limite monotone
+    - Probabilité conditionnelle, probabilités composées et totales, formule de Bayes
+    - Indépendance d'événements
+    - Dénombrement utile
+manuel: []
+objectif:
+  savoirFaire:
+    - Décrire un événement avec des unions et des intersections, même infinies
+    - Conditionner avec les probabilités composées, les probabilités totales et la formule de Bayes
+    - Calculer la probabilité d'un événement limite avec le théorème de la limite monotone
+    - Distinguer indépendance deux à deux, mutuelle et conditionnelle
+finance:
+  titre: Une alerte signifie-t-elle un défaut ?
+  probleme: |
+    Une banque sait que $2\,\%$ de ses emprunteurs feront défaut dans l'année. Son modèle déclenche une alerte pour $90\,\%$ des futurs défauts, mais aussi pour $8\,\%$ des bons payeurs.
+    1. Un client déclenche une alerte. Quelle est la probabilité qu'il fasse défaut ?
+    2. Et pour un client sans alerte ?
+    3. Pourquoi la première réponse surprend-elle ?
+  resolution: |
+    On note $D$ : « le client fait défaut » et $A$ : « le modèle déclenche une alerte ». $(D, \overline D)$ est un système complet d'événements.
+    1. Probabilités totales : $\Prob(A) = 0{,}02 \times 0{,}9 + 0{,}98 \times 0{,}08 = 0{,}018 + 0{,}0784 = 0{,}0964$. Formule de Bayes :
+       $$\Prob_A(D) = \frac{\Prob(D)\Prob_D(A)}{\Prob(A)} = \frac{0{,}018}{0{,}0964} \approx 18{,}7\,\%.$$
+    2. $\Prob_{\overline A}(D) = \frac{0{,}02 \times 0{,}1}{1 - 0{,}0964} \approx 0{,}22\,\%$. L'absence d'alerte est très rassurante.
+    3. Les défauts sont rares. Sur $10\,000$ clients, il y a $180$ vraies alertes, mais $784$ fausses. L'alerte multiplie le risque par $9$ environ, sans le rendre majoritaire.
+
+    **Limite** : ces taux sont des fréquences **historiques**. Ils peuvent changer brusquement pendant une crise, et le modèle doit alors être recalibré.
+visualisations:
+  - id: bayes-population
+    titre: "Bayes en comptant des clients"
+    description: "Sur $1\\,000$ clients, compare les vraies alertes et les fausses alertes. Que devient la probabilité de défaut sachant l'alerte quand les défauts sont très rares ?"

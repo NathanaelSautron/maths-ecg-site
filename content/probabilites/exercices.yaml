@@ -1,0 +1,151 @@
+exercices:
+  - id: ex-pb-panier
+    palier: 1
+    minutes: 14
+    titre: Choisir des obligations au hasard
+    enonce: |
+      Un gérant choisit au hasard, sans remise, $4$ obligations parmi $10$. Parmi ces $10$ obligations, $3$ feront défaut, mais il l'ignore. Tous les choix sont équiprobables.
+      1. Combien y a-t-il de choix possibles ?
+      2. Quelle est la probabilité qu'aucune des obligations choisies ne fasse défaut ?
+      3. Quelle est la probabilité qu'exactement une fasse défaut ?
+      4. Retrouver le résultat de la question 2 avec la formule des probabilités composées.
+    indices:
+      - |
+        L'ordre ne compte pas et il n'y a pas de répétition : ce sont des combinaisons.
+      - |
+        Pour « exactement une », choisis $1$ obligation parmi les $3$ mauvaises **et** $3$ parmi les $7$ bonnes.
+      - |
+        Imagine que les obligations sont tirées l'une après l'autre.
+    correction: |
+      1. $\binom{10}4 = \frac{10 \times 9 \times 8 \times 7}{24} = 210$.
+      2. Il faut choisir les $4$ obligations parmi les $7$ bonnes : $\binom74 = 35$. La probabilité est $\frac{35}{210} = \frac16$.
+      3. $\binom31\binom73 = 3 \times 35 = 105$, donc la probabilité est $\frac{105}{210} = \frac12$.
+      4. Tirer les $4$ obligations une à une, sans remise, revient au même : chaque choix correspond à $4!$ tirages ordonnés équiprobables. Soit $B_i$ : « la $i$-ème obligation tirée est bonne ». Toutes les probabilités qui conditionnent sont non nulles, donc
+         $$\Prob(B_1 \cap B_2 \cap B_3 \cap B_4) = \frac7{10} \times \frac69 \times \frac58 \times \frac47 = \frac{840}{5\,040} = \frac16.$$
+    bareme:
+      - critere: Nombre de choix
+        points: 2
+      - critere: Aucun défaut
+        points: 2.5
+      - critere: Exactement un défaut
+        points: 3
+      - critere: Probabilités composées
+        points: 2.5
+    etapes: [independance-denombrement, conditionnement]
+
+  - id: ex-pb-migration
+    palier: 2
+    minutes: 22
+    titre: Migration de notes et défaut à deux ans
+    enonce: |
+      Chaque année, un emprunteur noté $A$ reste noté $A$ avec probabilité $0{,}95$, passe en $B$ avec probabilité $0{,}045$ ou fait défaut avec probabilité $0{,}005$. Un emprunteur noté $B$ remonte en $A$ avec probabilité $0{,}06$, reste en $B$ avec probabilité $0{,}90$ ou fait défaut avec probabilité $0{,}04$. Le défaut est définitif. L'évolution d'une année ne dépend que de la note en début d'année.
+      1. Un emprunteur est noté $A$ aujourd'hui. Calculer la probabilité qu'il ait fait défaut d'ici deux ans.
+      2. Sachant qu'il a fait défaut pendant la **deuxième** année, quelle est la probabilité qu'il ait été noté $B$ au bout d'un an ?
+      3. Sachant qu'il n'a pas fait défaut en deux ans, quelle est la probabilité qu'il soit noté $B$ à cette date ?
+      4. Quelle hypothèse du modèle est la plus discutable en période de crise ?
+    indices:
+      - |
+        Système complet : la situation au bout d'un an ($A_1$, $B_1$, $D_1$).
+      - |
+        Le défaut pendant la deuxième année est l'événement $D_2 \cap \overline{D_1}$.
+      - |
+        Pour la question 3, calcule d'abord la probabilité d'être noté $B$ dans deux ans.
+    correction: |
+      On note $A_n$, $B_n$, $D_n$ les événements « noté $A$ », « noté $B$ », « en défaut » au bout de $n$ années. L'emprunteur part de la note $A$.
+      1. $(A_1, B_1, D_1)$ est un système complet d'événements, de probabilités non nulles. Comme le défaut est définitif, $\Prob_{D_1}(D_2) = 1$ et
+         $$\Prob(D_2) = 0{,}95 \times 0{,}005 + 0{,}045 \times 0{,}04 + 0{,}005 \times 1 = 0{,}00475 + 0{,}0018 + 0{,}005 = 0{,}01155.$$
+      2. $\Prob(D_2 \cap \overline{D_1}) = 0{,}00475 + 0{,}0018 = 0{,}00655$. Par la formule de Bayes, la probabilité cherchée est $\frac{0{,}0018}{0{,}00655} \approx 27{,}5\,\%$. Le défaut vient donc le plus souvent d'un emprunteur encore noté $A$, car ils sont bien plus nombreux.
+      3. $\Prob(B_2) = 0{,}95 \times 0{,}045 + 0{,}045 \times 0{,}90 = 0{,}04275 + 0{,}0405 = 0{,}08325$. Comme $B_2 \subset \overline{D_2}$, la probabilité cherchée est $\frac{0{,}08325}{1 - 0{,}01155} \approx 8{,}42\,\%$.
+      4. Le modèle suppose que les probabilités ne changent pas d'une année à l'autre et ne dépendent que de la note actuelle. En crise, les défauts et les dégradations augmentent tous ensemble. De plus, un emprunteur récemment dégradé est souvent plus fragile qu'un autre de même note. Ces probabilités sont **historiques** : elles ne servent pas directement à calculer un prix de marché.
+    bareme:
+      - critere: Système complet et probabilité de défaut à deux ans
+        points: 3.5
+      - critere: Formule de Bayes sur le bon événement
+        points: 2.5
+      - critere: Note $B$ sachant l'absence de défaut
+        points: 2.5
+      - critere: Critique du modèle
+        points: 1.5
+    etapes: [totales-bayes, conditionnement]
+
+  - id: ex-pb-course
+    palier: 3
+    minutes: 28
+    titre: Deux courtiers se disputent un ordre
+    origine: type concours
+    enonce: |
+      Deux courtiers $X$ et $Y$ essaient, à tour de rôle, d'exécuter le même ordre. $X$ commence. À chaque essai, $X$ réussit avec probabilité $p \in {]0, 1[}$ et $Y$ avec probabilité $q \in {]0, 1[}$. Tous les essais sont mutuellement indépendants, et l'on s'arrête au premier succès. On pose $r = (1 - p)(1 - q)$.
+      1. Pour $n \in \N$, calculer la probabilité que $X$ l'emporte à son $(n + 1)$-ème essai.
+      2. En déduire que $X$ l'emporte avec probabilité $\frac{p}{1 - r}$.
+      3. Calculer la probabilité que $Y$ l'emporte. En déduire que l'ordre est presque sûrement exécuté. Retrouver ce résultat avec le théorème de la limite monotone.
+      4. À quelle condition sur $p$ et $q$ le jeu est-il équitable ? Quelle valeur de $q$ faut-il pour $p = 0{,}2$ ? Peut-on compenser l'avantage de $X$ si $p > \frac12$ ?
+    indices:
+      - |
+        Avant le $(n + 1)$-ème essai de $X$, chacun a échoué $n$ fois.
+      - |
+        Les événements « $X$ l'emporte à son $(n + 1)$-ème essai » sont deux à deux incompatibles : somme une série géométrique.
+      - |
+        Équitable signifie $p = (1 - p)q$.
+    correction: |
+      1. Soit $V_n$ : « $X$ l'emporte à son $(n + 1)$-ème essai ». Il faut $n$ échecs de $X$, $n$ échecs de $Y$, puis un succès de $X$. Par indépendance mutuelle, $\Prob(V_n) = (1 - p)^n(1 - q)^np = p\,r^n$.
+      2. « $X$ l'emporte » est l'union des $V_n$, deux à deux incompatibles. Comme $0 < r < 1$, la série géométrique converge et
+         $$\Prob(X \text{ l'emporte}) = \sum_{n=0}^{+\infty} p\,r^n = \frac{p}{1 - r}.$$
+      3. $Y$ l'emporte à son $(n + 1)$-ème essai avec probabilité $(1 - p)^{n+1}(1 - q)^nq = (1 - p)q\,r^n$. Donc $\Prob(Y \text{ l'emporte}) = \frac{(1 - p)q}{1 - r}$. Or $1 - r = p + q - pq = p + (1 - p)q$ : la somme des deux probabilités vaut $1$. Les événements « $X$ l'emporte » et « $Y$ l'emporte » sont incompatibles, donc leur union a pour probabilité $1$ : l'ordre est presque sûrement exécuté.
+
+         Autre méthode : soit $E_n$ : « les $n$ premiers essais de chacun échouent ». La suite $(E_n)$ est décroissante, $\Prob(E_n) = r^n$, et l'événement « aucun succès, jamais » est $\bigcap E_n$. Par limite monotone, sa probabilité est $\lim r^n = 0$.
+      4. Le jeu est équitable si et seulement si $p = (1 - p)q$, soit $q = \frac{p}{1 - p}$. Pour $p = 0{,}2$ : $q = \frac{0{,}2}{0{,}8} = 0{,}25$. Si $p > \frac12$, alors $\frac{p}{1 - p} > 1$ : aucune probabilité $q$ ne convient, l'avantage de commencer est trop fort. (Si $p = \frac12$, il faudrait $q = 1$, exclu ici.)
+    bareme:
+      - critere: Probabilité au rang $n$ avec indépendance mutuelle
+        points: 2
+      - critere: Union incompatible et série géométrique
+        points: 2.5
+      - critere: Victoire de $Y$, somme égale à $1$ et limite monotone
+        points: 3
+      - critere: Condition d'équité et discussion
+        points: 2.5
+    etapes: [espace-probabilise, independance-denombrement]
+
+  - id: ex-pb-ruine
+    palier: 4
+    minutes: 40
+    titre: La ruine du trader
+    origine: type concours
+    enonce: |
+      Un trader dispose de $k$ unités de capital. À chaque opération, indépendamment des autres, il gagne une unité avec probabilité $p \in {]0, 1[}$ ou en perd une avec probabilité $q = 1 - p$. Il s'arrête dès que son capital vaut $0$ (ruine) ou $N$ (objectif), où $N \geqslant 2$ est un entier fixé. Pour $k \in \llbracket 0, N \rrbracket$, on note $u_k$ la probabilité qu'il finisse ruiné en partant de $k$. On pose $\rho = \frac qp$.
+      1. Donner $u_0$ et $u_N$. Montrer que, pour $k \in \llbracket 1, N - 1 \rrbracket$, $u_k = p\,u_{k+1} + q\,u_{k-1}$.
+      2. On suppose $p = \frac12$. Montrer que $u_k = 1 - \frac kN$.
+      3. On suppose $p \neq \frac12$. Montrer que $u_k = \frac{\rho^k - \rho^N}{1 - \rho^N}$.
+      4. Calculer $u_{10}$ pour $N = 20$ et $p = 0{,}55$.
+      5. Le trader n'a plus d'objectif : il continue tant qu'il n'est pas ruiné. À l'aide du théorème de la limite monotone, calculer la probabilité de ruine selon $p$. Commenter le cas $p = \frac12$.
+    indices:
+      - |
+        Conditionne par le résultat de la **première** opération.
+      - |
+        $u_{k+1} - u_k = \rho\,(u_k - u_{k-1})$ : la suite des écarts est géométrique.
+      - |
+        Pour la question 5, soit $R_N$ : « le capital atteint $0$ avant d'atteindre $N$ ». Compare $R_N$ et $R_{N+1}$. Si le trader est ruiné, son capital maximal est fini.
+    correction: |
+      1. $u_0 = 1$ et $u_N = 0$. Soit $G$ : « il gagne la première opération ». $(G, \overline G)$ est un système complet d'événements. Après un gain, tout se passe comme si l'on partait de $k + 1$, et après une perte de $k - 1$, car les opérations sont indépendantes. Par les probabilités totales, $u_k = p\,u_{k+1} + q\,u_{k-1}$.
+      2. Comme $p + q = 1$, la relation s'écrit $p(u_{k+1} - u_k) = q(u_k - u_{k-1})$. Pour $p = q$, les écarts sont constants : la suite est arithmétique, de $u_0 = 1$ à $u_N = 0$. Donc $u_k = 1 - \frac kN$.
+      3. Les écarts $d_k = u_{k+1} - u_k$ vérifient $d_k = \rho\,d_{k-1}$, donc $d_k = d_0\rho^k$. En sommant, avec $\rho \neq 1$ :
+         $$u_k = 1 + d_0\sum_{i=0}^{k-1} \rho^i = 1 + d_0\,\frac{1 - \rho^k}{1 - \rho}.$$
+         $u_N = 0$ donne $\frac{d_0}{1 - \rho} = -\frac{1}{1 - \rho^N}$. Donc $u_k = 1 - \frac{1 - \rho^k}{1 - \rho^N} = \frac{\rho^k - \rho^N}{1 - \rho^N}$.
+      4. $\rho = \frac{0{,}45}{0{,}55} = \frac{9}{11}$ et $\rho^{10} \approx 0{,}1344$. Comme $N = 2k$, $u_{10} = \frac{\rho^{10}(1 - \rho^{10})}{(1 - \rho^{10})(1 + \rho^{10})} = \frac{\rho^{10}}{1 + \rho^{10}} \approx 0{,}1185$. Un petit avantage par opération ramène le risque de ruine de $50\,\%$ à moins de $12\,\%$.
+      5. Soit $k \geqslant 1$ et, pour $N > k$, $R_N$ : « le capital atteint $0$ avant d'atteindre $N$ ». Atteindre $N + 1$ impose d'être passé par $N$, donc $R_N \subset R_{N+1}$. Si le trader est ruiné, il l'est après un nombre fini d'opérations, donc son capital maximal est fini : la ruine est l'événement $\bigcup_{N > k} R_N$. Par le théorème de la limite monotone, sa probabilité est $\lim_{N \to +\infty} \Prob(R_N)$ :
+         - si $p = \frac12$ : $1 - \frac kN \to 1$ ;
+         - si $p < \frac12$, $\rho > 1$ : $\frac{\rho^k - \rho^N}{1 - \rho^N} \to 1$ ;
+         - si $p > \frac12$, $\rho < 1$ : la limite est $\rho^k$.
+
+         Même avec un jeu parfaitement équitable, un trader au capital limité qui joue sans fin est presque sûrement ruiné. Avec un avantage, la probabilité de ruine décroît exponentiellement avec le capital de départ. Limite du modèle : des gains de taille fixe et indépendants. Avec un effet de levier ou des queues épaisses, la ruine peut être bien plus probable, et plus rapide, que ne l'annonce ce modèle.
+    bareme:
+      - critere: Valeurs au bord et relation par conditionnement
+        points: 2
+      - critere: Cas $p = \frac12$
+        points: 1.5
+      - critere: Écarts géométriques et formule générale
+        points: 2.5
+      - critere: Application numérique
+        points: 1
+      - critere: Inclusion, union et limite monotone, avec les trois cas
+        points: 3
+    etapes: [totales-bayes, espace-probabilise]

@@ -1,0 +1,126 @@
+code:
+  - id: py-pb-bayes
+    langage: python
+    titre: Réviser une probabilité après plusieurs alertes
+    consigne: |
+      Complète `reviser(prior, vrai, faux)`, qui applique la formule de Bayes : `prior` est $\Prob(D)$, `vrai` est $\Prob_D(A)$ et `faux` est $\Prob_{\overline D}(A)$. Le programme enchaîne ensuite trois alertes. On suppose qu'elles sont indépendantes **sachant** $D$, et aussi **sachant** $\overline D$.
+    code: |
+      def reviser(prior, vrai, faux):
+          # À COMPLÉTER
+          return prior
+
+      p = 0.02
+      print("Avant toute alerte :", p)
+      for k in range(1, 4):
+          p = reviser(p, 0.90, 0.08)
+          print("Après", k, "alerte(s) :", p)
+    solution: |
+      def reviser(prior, vrai, faux):
+          total = prior * vrai + (1 - prior) * faux
+          return prior * vrai / total
+
+      p = 0.02
+      print("Avant toute alerte :", p)
+      for k in range(1, 4):
+          p = reviser(p, 0.90, 0.08)
+          print("Après", k, "alerte(s) :", p)
+    test: |
+      assert abs(reviser(0.02, 0.9, 0.08) - 0.018 / 0.0964) < 1e-12, "18,7 % après une alerte"
+      assert abs(reviser(0.02, 0.1, 0.92) - 0.002 / 0.9036) < 1e-12, "0,22 % sans alerte"
+      q = reviser(reviser(0.02, 0.9, 0.08), 0.9, 0.08)
+      cote = 0.02 / 0.98 * (0.9 / 0.08)**2
+      assert abs(q - cote / (1 + cote)) < 1e-12, "la formule des cotes donne le même résultat"
+
+  - id: py-pb-ruine
+    langage: python
+    titre: Simuler la ruine du trader
+    consigne: |
+      Complète la boucle de `ruine(k, N, p)` : à chaque opération, le capital augmente de $1$ avec probabilité $p$, sinon il diminue de $1$. La fonction renvoie `True` si le capital finit à $0$. On compare la fréquence simulée à la formule $\frac{\rho^k - \rho^N}{1 - \rho^N}$.
+    code: |
+      import numpy.random as rd
+
+      def ruine(k, N, p):
+          capital = k
+          while 0 < capital < N:
+              # À COMPLÉTER : pour l'instant, le trader perd toujours
+              capital = capital - 1
+          return capital == 0
+
+      def frequence(k, N, p, essais):
+          total = 0
+          for i in range(essais):
+              if ruine(k, N, p):
+                  total = total + 1
+          return total / essais
+
+      p = 0.55
+      rho = (1 - p) / p
+      print("Simulation :", frequence(10, 20, p, 2000))
+      print("Formule    :", (rho**10 - rho**20) / (1 - rho**20))
+    solution: |
+      import numpy.random as rd
+
+      def ruine(k, N, p):
+          capital = k
+          while 0 < capital < N:
+              if rd.random() < p:
+                  capital = capital + 1
+              else:
+                  capital = capital - 1
+          return capital == 0
+
+      def frequence(k, N, p, essais):
+          total = 0
+          for i in range(essais):
+              if ruine(k, N, p):
+                  total = total + 1
+          return total / essais
+
+      p = 0.55
+      rho = (1 - p) / p
+      print("Simulation :", frequence(10, 20, p, 2000))
+      print("Formule    :", (rho**10 - rho**20) / (1 - rho**20))
+    test: |
+      r = 9 / 11
+      assert abs(frequence(10, 20, 0.55, 4000) - (r**10 - r**20) / (1 - r**20)) < 0.035, "environ 11,9 % attendus"
+      assert abs(frequence(3, 10, 0.5, 4000) - 0.7) < 0.045, "si p = 1/2 : 1 - k/N"
+
+  - id: py-pb-crise
+    langage: python
+    titre: Des défauts indépendants… ou pas
+    consigne: |
+      Deux emprunteurs ont chacun $5\,\%$ de probabilité de défaut. **Modèle 1** : défauts indépendants. **Modèle 2** : une crise survient avec probabilité $0{,}1$ ; le risque de chacun est alors de $23\,\%$, contre $3\,\%$ sinon, et les défauts sont indépendants sachant l'état de l'économie. Complète `deux_defauts(n)` : fréquence, sur $n$ simulations du modèle 2, de l'événement « les deux font défaut ».
+    code: |
+      import numpy as np
+      import numpy.random as rd
+
+      def deux_defauts(n):
+          crise = rd.random(n) < 0.1
+          risque = 0.03 + 0.20 * crise
+          D1 = rd.random(n) < risque
+          # À COMPLÉTER : D2 se simule comme D1, avec un nouveau tirage
+          D2 = D1
+          return np.mean(D1 * D2)
+
+      print("Défaut d'un emprunteur :", 0.1 * 0.23 + 0.9 * 0.03)
+      print("Deux défauts, modèle 1 :", 0.05**2)
+      print("Deux défauts, modèle 2 :", 0.1 * 0.23**2 + 0.9 * 0.03**2)
+      print("Simulation du modèle 2 :", deux_defauts(200000))
+    solution: |
+      import numpy as np
+      import numpy.random as rd
+
+      def deux_defauts(n):
+          crise = rd.random(n) < 0.1
+          risque = 0.03 + 0.20 * crise
+          D1 = rd.random(n) < risque
+          D2 = rd.random(n) < risque
+          return np.mean(D1 * D2)
+
+      print("Défaut d'un emprunteur :", 0.1 * 0.23 + 0.9 * 0.03)
+      print("Deux défauts, modèle 1 :", 0.05**2)
+      print("Deux défauts, modèle 2 :", 0.1 * 0.23**2 + 0.9 * 0.03**2)
+      print("Simulation du modèle 2 :", deux_defauts(200000))
+    test: |
+      f = deux_defauts(400000)
+      assert abs(f - 0.0061) < 0.0008, "0,61 % attendus, soit plus du double du modèle indépendant"

@@ -1,0 +1,163 @@
+rappelECT: |
+  **En 5 minutes.** Tu connais la probabilité conditionnelle, les arbres et la formule des probabilités totales. Les trois réflexes :
+  - $\Prob(A \cup B) = \Prob(A) + \Prob(B) - \Prob(A \cap B)$ ;
+  - $\Prob_B(A) = \frac{\Prob(A \cap B)}{\Prob(B)}$ si $\Prob(B) \neq 0$ ;
+  - sur un arbre, on multiplie le long d'un chemin et on additionne les chemins.
+
+  Ce qui change en approfondies : les expériences **infinies**, comme « lancer une pièce jusqu'au premier pile ». Il faut alors des unions infinies, et un théorème pour calculer leur probabilité.
+
+etapes:
+  - id: espace-probabilise
+    titre: Espace probabilisé et théorème de la limite monotone
+    intuition: |
+      Pour une expérience infinie, on ne peut pas compter les cas. On approche alors l'événement par une suite d'événements plus simples, qui grandissent ou rétrécissent jusqu'à lui. Sa probabilité est la limite des leurs.
+    exemple: |
+      **Ne jamais obtenir pile.** On lance indéfiniment une pièce qui donne pile avec la probabilité $p \in {]0, 1]}$. Soit $B_n$ : « aucun pile lors des $n$ premiers lancers ». Alors $\Prob(B_n) = (1 - p)^n$ par indépendance. La suite $(B_n)$ est décroissante et $\bigcap_{n \geqslant 1} B_n$ est l'événement « ne jamais obtenir pile ». Donc
+      $$\Prob\left(\bigcap_{n=1}^{+\infty} B_n\right) = \lim_{n \to +\infty} (1 - p)^n = 0.$$
+      Cet événement n'est pas vide (« face, face, face… » est imaginable), mais il est de probabilité nulle : on dit qu'il est **négligeable**.
+    enonce: |
+      **Tribu et probabilité.** Les événements forment une **tribu** $\mathcal{A}$ sur l'univers $\Omega$ : elle contient $\Omega$, et elle est stable par complémentaire et par union dénombrable. Une **probabilité** est une application $\Prob : \mathcal{A} \to [0, 1]$ telle que :
+      - $\Prob(\Omega) = 1$ ;
+      - pour toute suite $(A_n)$ d'événements **deux à deux incompatibles**, la série $\sum \Prob(A_n)$ converge et $\Prob\left(\bigcup_{n=0}^{+\infty} A_n\right) = \sum_{n=0}^{+\infty} \Prob(A_n)$.
+
+      **Univers fini ou dénombrable.** Une probabilité sur $\Omega = \{\omega_i\}$ est définie par des réels $p_i \geqslant 0$ de somme $1$, avec $\Prob(A) = \sum_{\omega_i \in A} p_i$. Si $\Omega$ est fini et si toutes les issues sont **équiprobables**, $\Prob(A) = \frac{\mathrm{Card}(A)}{\mathrm{Card}(\Omega)}$.
+
+      **Limite monotone.**
+      - Si $A_n \subset A_{n+1}$ pour tout $n$ : $\Prob\left(\bigcup_n A_n\right) = \lim_{n \to +\infty} \Prob(A_n)$.
+      - Si $B_{n+1} \subset B_n$ pour tout $n$ : $\Prob\left(\bigcap_n B_n\right) = \lim_{n \to +\infty} \Prob(B_n)$.
+
+      *Preuve du premier point.* On pose $C_0 = A_0$ et $C_n = A_n \setminus A_{n-1}$ pour $n \geqslant 1$. Les $C_n$ sont deux à deux incompatibles et ont la même union que les $A_n$. Donc $\Prob\left(\bigcup A_n\right) = \sum_{n=0}^{+\infty} \Prob(C_n) = \lim_n \sum_{k=0}^n \Prob(C_k) = \lim_n \Prob(A_n)$. Le second point s'obtient par passage au complémentaire. $\square$
+
+      **Conséquence.** Pour toute suite $(A_n)$ d'événements, $\Prob\left(\bigcup_{n=0}^{+\infty} A_n\right) = \lim_{n \to +\infty} \Prob\left(\bigcup_{k=0}^n A_k\right)$, et de même pour les intersections.
+
+      **Vocabulaire.** $A$ est **négligeable** si $\Prob(A) = 0$, et **presque sûr** si $\Prob(A) = 1$.
+    piege: |
+      Probabilité nulle ne veut pas dire impossible. Et la limite monotone exige une suite **monotone** d'événements : vérifie l'inclusion avant de l'appliquer.
+    question:
+      id: q-pb-limite
+      type: qcm
+      enonce: On répète indéfiniment une expérience de succès $p \in {]0, 1[}$, de façon indépendante. Quelle est la probabilité d'obtenir au moins un succès ?
+      choix:
+        - $p$
+        - $1 - p$
+        - Elle dépend du nombre de répétitions
+        - $1$
+      reponses: [3]
+      explication: |
+        $\Prob(\text{au moins un succès en } n \text{ essais}) = 1 - (1 - p)^n \to 1$, par limite monotone. L'événement est presque sûr.
+
+  - id: conditionnement
+    titre: Probabilité conditionnelle et probabilités composées
+    intuition: |
+      Conditionner par $B$, c'est restreindre le monde aux cas où $B$ est réalisé, puis recalculer les proportions. Pour une succession d'étapes, on multiplie : la première, puis la deuxième sachant la première, et ainsi de suite.
+    exemple: |
+      **Tirages sans remise.** Un panier contient $10$ obligations, dont $3$ sont fragiles. On en tire $3$ sans remise. Soit $S_i$ : « la $i$-ème est solide ». Par la formule des probabilités composées,
+      $$\Prob(S_1 \cap S_2 \cap S_3) = \frac{7}{10} \times \frac69 \times \frac58 = \frac{210}{720} = \frac{7}{24} \approx 0{,}292.$$
+      Le dénombrement donne le même résultat : $\binom73 / \binom{10}3 = \frac{35}{120} = \frac{7}{24}$.
+    enonce: |
+      **Définition.** Si $\Prob(B) \neq 0$, la probabilité de $A$ sachant $B$ est $\Prob_B(A) = \frac{\Prob(A \cap B)}{\Prob(B)}$. L'application $\Prob_B$ est elle-même une **probabilité** (admis ; l'additivité s'hérite de celle de $\Prob$) : toutes les règles de calcul s'appliquent, par exemple $\Prob_B(\overline A) = 1 - \Prob_B(A)$.
+
+      **Probabilités composées.** Si $\Prob(A_1 \cap \dots \cap A_{n-1}) \neq 0$ :
+      $$\Prob(A_1 \cap \dots \cap A_n) = \Prob(A_1)\,\Prob_{A_1}(A_2)\,\Prob_{A_1 \cap A_2}(A_3) \cdots \Prob_{A_1 \cap \dots \cap A_{n-1}}(A_n).$$
+
+      *Preuve.* Chaque quotient est bien défini, car $A_1 \cap \dots \cap A_{n-1}$ est inclus dans chacun des événements qui conditionnent. En remplaçant, le produit se simplifie de proche en proche. $\square$
+    piege: |
+      Ne confonds pas $\Prob_B(A)$ et $\Prob(A \cap B)$. « Parmi les clients en alerte, $19\,\%$ font défaut » est une probabilité conditionnelle. « $1{,}8\,\%$ des clients sont en alerte et font défaut » est une intersection. Et $\Prob_B(A) \neq \Prob_A(B)$ en général.
+    question:
+      id: q-pb-composees
+      type: numerique
+      enonce: Une entreprise survit à une première année avec probabilité $0{,}9$. Si elle a survécu, elle survit à la deuxième avec probabilité $0{,}95$. Quelle est la probabilité qu'elle survive aux deux années ?
+      reponse: 0.855
+      tolerance: 0.0001
+      explication: |
+        $0{,}9 \times 0{,}95 = 0{,}855$.
+
+  - id: totales-bayes
+    titre: Probabilités totales et formule de Bayes
+    viz: bayes-population
+    intuition: |
+      On découpe le monde en scénarios qui s'excluent et couvrent tout. La probabilité d'un événement est la moyenne de ses probabilités dans chaque scénario, pondérée par leurs poids. La formule de Bayes fait le chemin inverse : l'événement est observé, et l'on révise le poids de chaque scénario.
+    exemple: |
+      **Réviser une note de crédit.** Un portefeuille contient $70\,\%$ d'emprunteurs notés $A$, de probabilité de défaut $0{,}5\,\%$, et $30\,\%$ notés $B$, de probabilité de défaut $4\,\%$.
+      - Probabilité de défaut d'un emprunteur pris au hasard : $0{,}7 \times 0{,}005 + 0{,}3 \times 0{,}04 = 0{,}0155$.
+      - Sachant qu'il a fait défaut, il était noté $B$ avec probabilité $\frac{0{,}012}{0{,}0155} \approx 77{,}4\,\%$, contre $30\,\%$ avant l'observation.
+    enonce: |
+      **Système complet d'événements.** Famille finie ou dénombrable $(A_i)_{i \in I}$ d'événements deux à deux incompatibles, dont l'union est $\Omega$. On peut remplacer « l'union est $\Omega$ » par $\sum_{i \in I} \Prob(A_i) = 1$, les $A_i$ restant deux à deux incompatibles : le système est alors dit **quasi complet**.
+
+      **Probabilités totales.** Pour tout événement $B$, la série (ou la somme) $\sum_{i \in I} \Prob(B \cap A_i)$ converge et
+      $$\Prob(B) = \sum_{i \in I} \Prob(B \cap A_i) = \sum_{i \in I} \Prob(A_i)\,\Prob_{A_i}(B),$$
+      la seconde égalité demandant $\Prob(A_i) \neq 0$ pour tout $i$. On convient que les termes où $\Prob(A_i) = 0$ valent $0$.
+
+      *Preuve.* Si le système est complet, $B$ est l'union des $B \cap A_i$, deux à deux incompatibles : on applique l'additivité. S'il est seulement quasi complet, on ajoute $N = \overline{\bigcup A_i}$, qui est négligeable : $\Prob(B \cap N) = 0$ et la formule reste vraie. $\square$
+
+      **Formule de Bayes.** Si de plus $\Prob(B) \neq 0$ et $\Prob(A_j) \neq 0$ :
+      $$\Prob_B(A_j) = \frac{\Prob(A_j)\,\Prob_{A_j}(B)}{\sum_{i \in I} \Prob(A_i)\,\Prob_{A_i}(B)}.$$
+
+      *Preuve.* $\Prob(A_j \cap B) = \Prob(A_j)\Prob_{A_j}(B)$. On divise par $\Prob(B)$, calculée par les probabilités totales. $\square$
+
+      **Version rapide avec les cotes.** Pour deux scénarios $D$ et $\overline D$ de probabilités non nulles, et si $\Prob_{\overline D}(B) \neq 0$,
+      $$\frac{\Prob_B(D)}{\Prob_B(\overline D)} = \frac{\Prob(D)}{\Prob(\overline D)} \times \frac{\Prob_D(B)}{\Prob_{\overline D}(B)}.$$
+      L'observation multiplie la cote par le **rapport de vraisemblance**.
+    piege: |
+      Avant d'appliquer la formule, écris la phrase « $(A_i)$ est un système complet d'événements ». Et n'oublie pas le **taux de base** : une alerte fiable à $90\,\%$ ne signifie pas $90\,\%$ de chances de défaut.
+    question:
+      id: q-pb-bayes
+      type: numerique
+      enonce: "$1\\,\\%$ des transactions sont frauduleuses. Un filtre signale $80\\,\\%$ des fraudes et $1\\,\\%$ des transactions honnêtes. Quelle est la probabilité qu'une transaction signalée soit frauduleuse, à $0{,}001$ près ?"
+      reponse: 0.4469
+      tolerance: 0.001
+      explication: |
+        $\frac{0{,}01 \times 0{,}8}{0{,}01 \times 0{,}8 + 0{,}99 \times 0{,}01} = \frac{0{,}008}{0{,}0179} \approx 0{,}447$.
+
+  - id: independance-denombrement
+    titre: Indépendance et dénombrement utile
+    intuition: |
+      Deux événements sont indépendants si la réalisation de l'un n'apporte aucune information sur l'autre. Pour plus de deux événements, il faut vérifier **tous** les groupes : trois événements peuvent être indépendants deux à deux alors que deux d'entre eux, ensemble, déterminent le troisième.
+    exemple: |
+      **Deux à deux ne suffit pas.** On lance deux pièces équilibrées, de façon indépendante. Soit $A$ : « la première donne pile », $B$ : « la seconde donne pile », $C$ : « les deux résultats sont différents ». Chacun a pour probabilité $\frac12$, et chaque intersection de deux événements a pour probabilité $\frac14$ : ils sont indépendants deux à deux. Mais $A \cap B \cap C = \varnothing$, alors que $\Prob(A)\Prob(B)\Prob(C) = \frac18$ : ils ne sont **pas** mutuellement indépendants.
+    enonce: |
+      **Indépendance de deux événements** : $\Prob(A \cap B) = \Prob(A)\Prob(B)$. Si $\Prob(B) \neq 0$, cela équivaut à $\Prob_B(A) = \Prob(A)$. Alors $A$ et $\overline B$ sont aussi indépendants, car $\Prob(A \cap \overline B) = \Prob(A) - \Prob(A)\Prob(B)$.
+
+      **Indépendance mutuelle** de $A_1, \dots, A_n$ : pour **toute** partie non vide $J \subset \llbracket 1, n \rrbracket$,
+      $$\Prob\left(\bigcap_{i \in J} A_i\right) = \prod_{i \in J} \Prob(A_i).$$
+      Elle entraîne l'indépendance deux à deux ; la réciproque est fausse. Si l'on remplace certains $A_i$ par leurs contraires, l'indépendance mutuelle est conservée (admis). Une **suite infinie** d'événements est mutuellement indépendante si toute sous-famille finie l'est.
+
+      **Indépendance conditionnelle.** Soit $C$ avec $\Prob(C) \neq 0$. $A$ et $B$ sont indépendants **sachant** $C$ si $\Prob_C(A \cap B) = \Prob_C(A)\,\Prob_C(B)$. Cela n'entraîne pas l'indépendance de $A$ et $B$, et réciproquement.
+
+      **Dénombrement (formules admises).** Dans un ensemble à $n$ éléments :
+
+      | On choisit $k$ éléments | Nombre |
+      |---|---|
+      | avec ordre, avec répétition | $n^k$ |
+      | avec ordre, sans répétition ($k \leqslant n$) | $\frac{n!}{(n - k)!}$ |
+      | sans ordre, sans répétition ($k \leqslant n$) | $\binom nk = \frac{n!}{k!\,(n - k)!}$ |
+
+      Il y a $n!$ façons d'ordonner $n$ éléments, et $2^n$ parties.
+    piege: |
+      **Incompatible n'est pas indépendant.** Deux événements incompatibles de probabilités non nulles ne sont **jamais** indépendants : si l'un est réalisé, l'autre est exclu. En finance, supposer des défauts indépendants est souvent faux : une crise les provoque ensemble.
+    question:
+      id: q-pb-indep
+      type: numerique
+      enonce: $A$ et $B$ sont indépendants, avec $\Prob(A) = 0{,}3$ et $\Prob(B) = 0{,}5$. Que vaut $\Prob(A \cup B)$ ?
+      reponse: 0.65
+      tolerance: 0.0001
+      explication: |
+        $0{,}3 + 0{,}5 - 0{,}3 \times 0{,}5 = 0{,}65$.
+
+methodes:
+  - id: m-pb-traduire
+    si: L'énoncé décrit un événement en phrases, surtout avec « au moins », « jamais » ou « toujours ».
+    alors: |
+      Nomme les événements élémentaires ($S_n$ : « succès au rang $n$ »). « Au moins un » est une union, « tous » une intersection. Pour « au moins un », passe au contraire : « aucun ».
+  - id: m-pb-totales
+    si: La probabilité cherchée dépend d'une première étape ou d'un scénario inconnu.
+    alors: |
+      1) Écris le système complet d'événements. 2) Cite la formule des probabilités totales. 3) Si on te donne le résultat et qu'on te demande la cause, continue avec la formule de Bayes.
+  - id: m-pb-infini
+    si: On te demande la probabilité qu'une expérience infinie s'arrête, ou ne s'arrête jamais.
+    alors: |
+      Écris l'événement comme union croissante ou intersection décroissante, calcule la probabilité au rang $n$, puis passe à la limite avec le théorème de la limite monotone. Si les cas sont incompatibles, utilise une somme de série.
+  - id: m-pb-recurrence
+    si: On te demande une probabilité $u_n$ qui dépend de l'étape précédente.
+    alors: |
+      Conditionne par la **première** étape (ou par la dernière) avec un système complet d'événements. Tu obtiens une relation de récurrence, souvent arithmético-géométrique ou d'ordre $2$ (chapitre 0.3).

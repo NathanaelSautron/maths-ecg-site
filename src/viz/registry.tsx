@@ -45,6 +45,7 @@ import { JensenConvexite } from './JensenConvexite';
 import { SommesRiemann } from './SommesRiemann';
 import { IntegraleRiemann } from './IntegraleRiemann';
 import { PortraitPhase } from './PortraitPhase';
+import { BayesPopulation } from './BayesPopulation';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -93,6 +94,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'sommes-riemann': SommesRiemann,
   'integrale-riemann': IntegraleRiemann,
   'portrait-phase': PortraitPhase,
+  'bayes-population': BayesPopulation,
 };
 
 export function Viz({ id }: { id: string }) {

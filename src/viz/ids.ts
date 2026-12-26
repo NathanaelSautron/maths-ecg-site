@@ -45,5 +45,6 @@ export const VIZ_IDS = [
   'sommes-riemann',
   'integrale-riemann',
   'portrait-phase',
+  'bayes-population',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

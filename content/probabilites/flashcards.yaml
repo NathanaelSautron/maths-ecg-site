@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-pb-monotone
+    type: hypotheses
+    recto: Théorème de la limite monotone ?
+    verso: |
+      Si $(A_n)$ est **croissante** : $\Prob(\bigcup A_n) = \lim \Prob(A_n)$. Si $(B_n)$ est **décroissante** : $\Prob(\bigcap B_n) = \lim \Prob(B_n)$.
+  - id: fc-pb-negligeable
+    type: definition
+    recto: Événement négligeable, événement presque sûr ?
+    verso: |
+      $\Prob(A) = 0$ ; $\Prob(A) = 1$. Un événement négligeable n'est pas forcément impossible.
+  - id: fc-pb-cond
+    type: definition
+    recto: Probabilité de $A$ sachant $B$ ?
+    verso: |
+      $\Prob_B(A) = \frac{\Prob(A \cap B)}{\Prob(B)}$, si $\Prob(B) \neq 0$. $\Prob_B$ est une probabilité.
+  - id: fc-pb-composees
+    type: formule
+    recto: Formule des probabilités composées pour trois événements ?
+    verso: |
+      $\Prob(A \cap B \cap C) = \Prob(A)\,\Prob_A(B)\,\Prob_{A \cap B}(C)$, si $\Prob(A \cap B) \neq 0$.
+  - id: fc-pb-sce
+    type: definition
+    recto: Système complet d'événements ?
+    verso: |
+      Famille finie ou dénombrable d'événements deux à deux incompatibles, dont l'union est $\Omega$.
+  - id: fc-pb-totales
+    type: formule
+    recto: Formule des probabilités totales ?
+    verso: |
+      Si $(A_i)$ est un système complet d'événements de probabilités non nulles : $\Prob(B) = \sum_i \Prob(A_i)\,\Prob_{A_i}(B)$.
+  - id: fc-pb-bayes
+    type: formule
+    recto: Formule de Bayes ?
+    verso: |
+      $\Prob_B(A_j) = \frac{\Prob(A_j)\Prob_{A_j}(B)}{\sum_i \Prob(A_i)\Prob_{A_i}(B)}$, avec $(A_i)$ système complet d'événements de probabilités non nulles et $\Prob(B) \neq 0$.
+  - id: fc-pb-indep
+    type: hypotheses
+    recto: Indépendance mutuelle de $A_1, \dots, A_n$ ?
+    verso: |
+      Pour **toute** partie non vide $J$ de $\llbracket 1, n \rrbracket$, $\Prob(\bigcap_{i \in J} A_i) = \prod_{i \in J} \Prob(A_i)$. L'indépendance deux à deux ne suffit pas.
+  - id: fc-pb-denombrer
+    type: formule
+    recto: Nombre de choix de $k$ éléments parmi $n$, selon l'ordre et la répétition ?
+    verso: |
+      Ordre et répétition : $n^k$. Ordre sans répétition : $\frac{n!}{(n - k)!}$. Sans ordre ni répétition : $\binom nk$.
+  - id: fc-pb-au-moins
+    type: methode
+    recto: Réflexe pour calculer la probabilité d'un « au moins un » ?
+    verso: |
+      Passer au contraire. Pour $n$ événements mutuellement indépendants de probabilité $p$ : $1 - (1 - p)^n$.
