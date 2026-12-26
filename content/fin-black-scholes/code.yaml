@@ -1,0 +1,200 @@
+code:
+  - id: py-bs-prix
+    langage: python
+    titre: Prix et grecques d'un call de Black-Scholes
+    horsProgramme: true
+    consigne: |
+      La fonction $\Phi$ est fournie, à partir de `erf`. Complète `call_bs(S, K, r, sigma, T)` qui renvoie un dictionnaire avec le prix et les grecques `delta`, `gamma`, `vega` et `theta` (en valeurs annuelles). Le test vérifie que tes grecques satisfont l'équation de Black-Scholes.
+    code: |
+      from math import erf, exp, log, pi, sqrt
+
+      def Phi(x):
+          return 0.5 * (1 + erf(x / sqrt(2)))
+
+      def phi(x):
+          return exp(-x**2 / 2) / sqrt(2 * pi)
+
+      def call_bs(S, K, r, sigma, T):
+          # À COMPLÉTER : d1, d2, prix et grecques
+          return {"prix": 0.0, "delta": 0.0, "gamma": 0.0, "vega": 0.0, "theta": 0.0}
+
+      c = call_bs(100, 100, 0.02, 0.2, 1)
+      for nom in c:
+          print(f"{nom:6s} = {c[nom]:.5f}")
+    solution: |
+      from math import erf, exp, log, pi, sqrt
+
+      def Phi(x):
+          return 0.5 * (1 + erf(x / sqrt(2)))
+
+      def phi(x):
+          return exp(-x**2 / 2) / sqrt(2 * pi)
+
+      def call_bs(S, K, r, sigma, T):
+          s = sigma * sqrt(T)
+          d1 = (log(S / K) + (r + sigma**2 / 2) * T) / s
+          d2 = d1 - s
+          actu = exp(-r * T)
+          return {
+              "prix": S * Phi(d1) - K * actu * Phi(d2),
+              "delta": Phi(d1),
+              "gamma": phi(d1) / (S * s),
+              "vega": S * phi(d1) * sqrt(T),
+              "theta": -S * phi(d1) * sigma / (2 * sqrt(T)) - r * K * actu * Phi(d2),
+          }
+
+      c = call_bs(100, 100, 0.02, 0.2, 1)
+      for nom in c:
+          print(f"{nom:6s} = {c[nom]:.5f}")
+    test: |
+      assert abs(c["prix"] - 8.91604) < 1e-4, "prix attendu : 8,91604"
+      assert abs(c["delta"] - 0.57926) < 1e-4, "delta attendu : 0,57926"
+      assert abs(c["vega"] - 39.10427) < 1e-3, "vega attendu : 39,104"
+      for S in [70, 100, 130]:
+          g = call_bs(S, 100, 0.03, 0.25, 0.75)
+          edp = g["theta"] + 0.5 * 0.25**2 * S**2 * g["gamma"] + 0.03 * S * g["delta"] - 0.03 * g["prix"]
+          assert abs(edp) < 1e-9, "les grecques doivent vérifier l'équation de Black-Scholes"
+
+  - id: py-bs-iv
+    langage: python
+    titre: Volatilité implicite par dichotomie
+    horsProgramme: true
+    consigne: |
+      Complète `vol_implicite(C, S, K, r, T)`. La fonction renvoie `None` si le prix $C$ n'est pas strictement compris entre $(S - Ke^{-rT})_+$ et $S$. Sinon, elle cherche $\sigma$ par dichotomie entre $10^{-6}$ et $5$, jusqu'à une précision de $10^{-8}$.
+    code: |
+      from math import erf, exp, log, sqrt
+
+      def Phi(x):
+          return 0.5 * (1 + erf(x / sqrt(2)))
+
+      def prix_call(S, K, r, sigma, T):
+          d1 = (log(S / K) + (r + sigma**2 / 2) * T) / (sigma * sqrt(T))
+          return S * Phi(d1) - K * exp(-r * T) * Phi(d1 - sigma * sqrt(T))
+
+      def vol_implicite(C, S, K, r, T):
+          # À COMPLÉTER : test d'existence, puis dichotomie (le prix est croissant en sigma)
+          return 0.0
+
+      iv = vol_implicite(10, 100, 100, 0.02, 1)
+      print("Volatilité implicite :", iv)
+    solution: |
+      from math import erf, exp, log, sqrt
+
+      def Phi(x):
+          return 0.5 * (1 + erf(x / sqrt(2)))
+
+      def prix_call(S, K, r, sigma, T):
+          d1 = (log(S / K) + (r + sigma**2 / 2) * T) / (sigma * sqrt(T))
+          return S * Phi(d1) - K * exp(-r * T) * Phi(d1 - sigma * sqrt(T))
+
+      def vol_implicite(C, S, K, r, T):
+          if C <= max(S - K * exp(-r * T), 0) or C >= S:
+              return None
+          a, b = 1e-6, 5
+          while b - a > 1e-8:
+              m = (a + b) / 2
+              if prix_call(S, K, r, m, T) < C:
+                  a = m
+              else:
+                  b = m
+          return (a + b) / 2
+
+      iv = vol_implicite(10, 100, 100, 0.02, 1)
+      print("Volatilité implicite :", iv)
+    test: |
+      assert abs(iv - 0.227723) < 1e-5, "volatilité implicite attendue : 22,77 %"
+      assert vol_implicite(9, 100, 90, 0.0, 1) is None, "prix inférieur à la borne d'arbitrage"
+      assert vol_implicite(100, 100, 90, 0.0, 1) is None, "un call vaut moins que l'action"
+      for s in [0.1, 0.35, 0.8]:
+          assert abs(vol_implicite(prix_call(100, 120, 0.01, s, 2), 100, 120, 0.01, 2) - s) < 1e-6
+
+  - id: py-bs-skew
+    langage: python
+    titre: Fabriquer un skew avec une loi à queue épaisse
+    horsProgramme: true
+    consigne: |
+      On simule un marché où l'action peut **sauter** : avec probabilité $5\,\%$, un krach multiplie le cours par $0{,}7$. Le reste du temps, le cours suit une loi log-normale. La dérive est ajustée pour que la moyenne du cours final actualisé soit $S_0$.
+      Complète le calcul du prix simulé de chaque call, puis observe la volatilité implicite de Black-Scholes selon le prix d'exercice.
+    code: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+      from math import erf, exp, log, sqrt
+
+      def Phi(x):
+          return 0.5 * (1 + erf(x / sqrt(2)))
+
+      def prix_call(S, K, r, sigma, T):
+          d1 = (log(S / K) + (r + sigma**2 / 2) * T) / (sigma * sqrt(T))
+          return S * Phi(d1) - K * exp(-r * T) * Phi(d1 - sigma * sqrt(T))
+
+      def vol_implicite(C, S, K, r, T):
+          a, b = 1e-6, 5
+          for i in range(60):
+              m = (a + b) / 2
+              if prix_call(S, K, r, m, T) < C:
+                  a = m
+              else:
+                  b = m
+          return a
+
+      S0, r, sigma, T, n = 100, 0.02, 0.15, 1, 400000
+      rng = np.random.default_rng(11)
+      krach = rng.random(n) < 0.05
+      facteur = np.where(krach, 0.7, 1.0) / (0.05 * 0.7 + 0.95)
+      ST = S0 * facteur * np.exp((r - sigma**2 / 2) * T + sigma * np.sqrt(T) * rng.normal(0, 1, n))
+
+      strikes = [80, 90, 100, 110, 120]
+      vols = []
+      for K in strikes:
+          # À COMPLÉTER : prix Monte-Carlo du call de prix d'exercice K
+          C = prix_call(S0, K, r, 0.2, T)
+          vols.append(vol_implicite(C, S0, K, r, T))
+      print("Volatilités implicites :", np.round(vols, 4))
+      plt.plot(strikes, vols, "o-")
+      plt.xlabel("Prix d'exercice K")
+      plt.ylabel("Volatilité implicite")
+      plt.title("Un risque de krach crée un skew")
+      plt.show()
+    solution: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+      from math import erf, exp, log, sqrt
+
+      def Phi(x):
+          return 0.5 * (1 + erf(x / sqrt(2)))
+
+      def prix_call(S, K, r, sigma, T):
+          d1 = (log(S / K) + (r + sigma**2 / 2) * T) / (sigma * sqrt(T))
+          return S * Phi(d1) - K * exp(-r * T) * Phi(d1 - sigma * sqrt(T))
+
+      def vol_implicite(C, S, K, r, T):
+          a, b = 1e-6, 5
+          for i in range(60):
+              m = (a + b) / 2
+              if prix_call(S, K, r, m, T) < C:
+                  a = m
+              else:
+                  b = m
+          return a
+
+      S0, r, sigma, T, n = 100, 0.02, 0.15, 1, 400000
+      rng = np.random.default_rng(11)
+      krach = rng.random(n) < 0.05
+      facteur = np.where(krach, 0.7, 1.0) / (0.05 * 0.7 + 0.95)
+      ST = S0 * facteur * np.exp((r - sigma**2 / 2) * T + sigma * np.sqrt(T) * rng.normal(0, 1, n))
+
+      strikes = [80, 90, 100, 110, 120]
+      vols = []
+      for K in strikes:
+          C = np.exp(-r * T) * np.mean(np.maximum(ST - K, 0))
+          vols.append(vol_implicite(C, S0, K, r, T))
+      print("Volatilités implicites :", np.round(vols, 4))
+      plt.plot(strikes, vols, "o-")
+      plt.xlabel("Prix d'exercice K")
+      plt.ylabel("Volatilité implicite")
+      plt.title("Un risque de krach crée un skew")
+      plt.show()
+    test: |
+      assert abs(np.exp(-r * T) * np.mean(ST) - S0) < 0.2, "le cours actualisé doit avoir pour moyenne S0"
+      assert vols[0] > vols[2] and vols[2] > vols[4], "la volatilité implicite doit décroître avec K"
+      assert vols[0] - vols[4] > 0.02, "l'écart attendu dépasse 2 points de volatilité"

@@ -39,6 +39,7 @@ import { SmlAlphaBeta } from './SmlAlphaBeta';
 import { VarExpectedShortfall } from './VarExpectedShortfall';
 import { MonteCarloConvergence } from './MonteCarloConvergence';
 import { ArbreBinomial } from './ArbreBinomial';
+import { BlackScholesGrecques } from './BlackScholesGrecques';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -81,6 +82,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'var-expected-shortfall': VarExpectedShortfall,
   'monte-carlo-convergence': MonteCarloConvergence,
   'arbre-binomial': ArbreBinomial,
+  'black-scholes-grecques': BlackScholesGrecques,
 };
 
 export function Viz({ id }: { id: string }) {

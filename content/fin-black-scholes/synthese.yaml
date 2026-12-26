@@ -1,0 +1,26 @@
+resume: "La couverture en Delta élimine le risque et le rendement espéré de l'action. Le prix ne dépend plus que d'un paramètre non observable, la volatilité, que le marché révèle sous forme de volatilité implicite."
+sections:
+  - titre: Équation de Black-Scholes
+    statut: simplifie
+    contenu: |
+      Portefeuille $V - \Delta S$ sans risque sur un instant, donc
+      $$\frac{\partial V}{\partial t} + \frac12\sigma^2S^2\frac{\partial^2V}{\partial S^2} + rS\frac{\partial V}{\partial S} - rV = 0.$$
+      $\mu$ disparaît. Hypothèses : $\sigma$ et $r$ constants, marché continu sans coût, pas de dividende.
+  - titre: Formules fermées
+    statut: demontre
+    contenu: |
+      Loi log-normale de $S_T$ sous $\mathbb{Q}$ admise. $C_0 = S_0\Phi(d_1) - Ke^{-rT}\Phi(d_2)$ et $P_0 = Ke^{-rT}\Phi(-d_2) - S_0\Phi(-d_1)$, avec $d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma\sqrt{T}}$ et $d_2 = d_1 - \sigma\sqrt{T}$. Parité : $C_0 - P_0 = S_0 - Ke^{-rT}$. On a $\mathbb{Q}(S_T > K) = \Phi(d_2)$.
+  - titre: Grecques
+    statut: demontre
+    contenu: |
+      - $\Delta_C = \Phi(d_1)$, $\Delta_P = \Delta_C - 1$.
+      - $\Gamma = \frac{\varphi(d_1)}{S_0\sigma\sqrt{T}}$, $\mathcal{V} = S_0\varphi(d_1)\sqrt{T}$.
+      - $\delta V \approx \Delta\,\delta S + \frac12\Gamma(\delta S)^2 + \mathcal{V}\,\delta\sigma + \Theta\,\delta t$.
+      - Identité clé : $S_0\varphi(d_1) = Ke^{-rT}\varphi(d_2)$.
+  - titre: Volatilité implicite
+    statut: demontre
+    contenu: |
+      Le prix est strictement croissant en $\sigma$, de $(S_0 - Ke^{-rT})_+$ à $S_0$ : la solution est unique. À la monnaie forward ($S_0 = Ke^{-rT}$), prix $\approx 0{,}4\,S_0\sigma\sqrt{T}$.
+  - titre: Limites
+    contenu: |
+      Volatilité variable, sauts, queues épaisses, coûts et couverture discrète. Le skew et le smile en sont la trace visible.

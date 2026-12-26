@@ -39,5 +39,6 @@ export const VIZ_IDS = [
   'var-expected-shortfall',
   'monte-carlo-convergence',
   'arbre-binomial',
+  'black-scholes-grecques',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

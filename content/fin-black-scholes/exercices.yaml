@@ -1,0 +1,171 @@
+exercices:
+  - id: ex-bs-pricing
+    palier: 1
+    minutes: 15
+    titre: Prix, parité et Delta d'une option à six mois
+    enonce: |
+      Une action sans dividende cote $S_0 = 100$ EUR. Le taux sans risque continu est $3\,\%$ et la volatilité $25\,\%$ par an. On considère des options européennes de prix d'exercice $K = 105$ EUR et d'échéance six mois. On donne $\Phi(0{,}1028) \approx 0{,}5409$ et $\Phi(0{,}2795) \approx 0{,}6101$.
+      1. Calculer $d_1$ et $d_2$ à $10^{-4}$ près.
+      2. En déduire le prix du call, puis celui du put par la parité.
+      3. Un trader vend $200$ calls. Combien d'actions doit-il acheter pour être couvert en Delta ?
+    indices:
+      - |
+        L'échéance est $T = 0{,}5$ et $\sigma\sqrt{T} \approx 0{,}17678$.
+      - |
+        $\Phi(-x) = 1 - \Phi(x)$ : les deux valeurs données suffisent.
+      - |
+        Le Delta d'un call est $\Phi(d_1)$.
+    correction: |
+      1. $\sigma\sqrt{T} = 0{,}25\sqrt{0{,}5} \approx 0{,}17678$. Donc
+         $$d_1 = \frac{\ln\frac{100}{105} + (0{,}03 + 0{,}03125) \times 0{,}5}{0{,}17678} \approx \frac{-0{,}04879 + 0{,}03063}{0{,}17678} \approx -0{,}1028,$$
+         et $d_2 = d_1 - 0{,}17678 \approx -0{,}2795$.
+      2. $\Phi(d_1) \approx 1 - 0{,}5409 = 0{,}4591$ et $\Phi(d_2) \approx 1 - 0{,}6101 = 0{,}3899$. De plus $105\,e^{-0{,}015} \approx 103{,}437$. Donc
+         $$C_0 \approx 100 \times 0{,}4591 - 103{,}437 \times 0{,}3899 \approx 5{,}58 \text{ EUR}.$$
+         La parité donne $P_0 = C_0 - S_0 + Ke^{-rT} \approx 5{,}58 - 100 + 103{,}44 \approx 9{,}02$ EUR (sans arrondi intermédiaire : $9{,}01$ EUR).
+      3. Le Delta d'un call est $\Phi(d_1) \approx 0{,}459$. La position a un Delta de $-200 \times 0{,}459 \approx -91{,}8$. Il achète donc $92$ actions environ.
+    bareme:
+      - critere: $d_1 \approx -0{,}1028$ et $d_2 \approx -0{,}2795$
+        points: 3
+      - critere: Prix du call d'environ $5{,}58$ EUR
+        points: 3
+      - critere: Parité et prix du put d'environ $9{,}02$ EUR ($9{,}01$ accepté)
+        points: 2
+      - critere: Couverture de $92$ actions
+        points: 2
+    etapes: [formules-fermees, grecques]
+
+  - id: ex-bs-delta-gamma
+    palier: 2
+    minutes: 20
+    titre: Couvrir un livre d'options en Delta puis en Gamma
+    enonce: |
+      Un trader a vendu $1\,000$ calls $A$, avec $\Delta_A = 0{,}58$ et $\Gamma_A = 0{,}020$. Il peut négocier l'action et un call $B$ sur la même action, avec $\Delta_B = 0{,}40$ et $\Gamma_B = 0{,}025$.
+      1. Combien d'actions doit-il acheter pour annuler son Delta ? Quel est alors son Gamma ?
+      2. Avec cette seule couverture, estimer son gain ou sa perte si l'action varie instantanément de $+4$ EUR, puis de $-4$ EUR.
+      3. Déterminer les quantités de calls $B$ et d'actions qui annulent à la fois le Gamma et le Delta.
+      4. La position obtenue est-elle sans risque ?
+    indices:
+      - |
+        Une action a un Delta de $1$ et un Gamma de $0$.
+      - |
+        Pour une position de Delta nul, $\delta V \approx \frac12\Gamma_{\text{total}}(\delta S)^2$.
+      - |
+        Annule d'abord le Gamma avec $B$ : $-1\,000 \times 0{,}020 + 0{,}025\,x = 0$.
+    correction: |
+      1. Le Delta des calls vendus est $-1\,000 \times 0{,}58 = -580$. Il achète $580$ actions. Le Gamma d'une action est nul, donc le Gamma total reste $-1\,000 \times 0{,}020 = -20$.
+      2. À l'ordre $2$, $\delta V \approx \frac12 \times (-20) \times 4^2 = -160$ EUR. Le résultat est le même pour $+4$ et $-4$ : le vendeur d'options couvert en Delta perd dans les **deux** sens.
+      3. Soit $x$ le nombre de calls $B$ et $y$ le nombre d'actions, au total.
+         - Gamma nul : $-20 + 0{,}025x = 0$, donc $x = 800$.
+         - Delta nul : $-580 + 0{,}40 \times 800 + y = 0$, donc $y = 260$.
+
+         Il achète $800$ calls $B$ et détient $260$ actions.
+      4. Non. Les grecques changent dès que le cours, le temps ou la volatilité bougent. La position reste exposée aux grands mouvements (termes d'ordre $3$ et plus), aux sauts et à la volatilité : rien ne garantit que son Vega soit nul.
+    bareme:
+      - critere: Achat de $580$ actions et Gamma de $-20$
+        points: 2
+      - critere: Perte de $160$ EUR dans les deux sens
+        points: 3
+      - critere: Système résolu avec $800$ calls $B$ et $260$ actions
+        points: 3
+      - critere: Risques résiduels identifiés
+        points: 2
+    etapes: [grecques]
+
+  - id: ex-bs-demonstration
+    palier: 3
+    minutes: 30
+    titre: Démontrer la formule de Black-Scholes
+    origine: type concours
+    enonce: |
+      Soit $S_0, K, \sigma, T > 0$ et $r \in \R$. Sous la probabilité $\mathbb{Q}$, on a $S_T = S_0\exp(m + sZ)$, avec $Z \hookrightarrow \mathcal{N}(0, 1)$, $m = \left(r - \frac{\sigma^2}{2}\right)T$ et $s = \sigma\sqrt{T}$.
+      1. Montrer que $S_T > K \iff Z > -d_2$, où $d_2 = \frac{\ln\frac{S_0}{K} + m}{s}$. En déduire $\mathbb{Q}(S_T > K)$.
+      2. Soit $a \in \R$. Justifier la convergence de $\int_{-a}^{+\infty} e^{sz}\varphi(z)\,dz$ et montrer qu'elle vaut $e^{s^2/2}\,\Phi(a + s)$.
+      3. En déduire que $C_0 = e^{-rT}\E_{\mathbb{Q}}((S_T - K)_+) = S_0\Phi(d_1) - Ke^{-rT}\Phi(d_2)$, avec $d_1 = d_2 + s$.
+      4. Une option binaire verse $1$ EUR si $S_T > K$ et $0$ sinon. Donner son prix.
+    indices:
+      - |
+        La fonction $\ln$ est strictement croissante et $s > 0$ : les inégalités se conservent.
+      - |
+        Complète le carré : $sz - \frac{z^2}{2} = \frac{s^2}{2} - \frac{(z - s)^2}{2}$. Pose ensuite $y = z - s$.
+      - |
+        $m + \frac{s^2}{2} = rT$. Utilise le théorème de transfert avec $(S_T - K)_+ = (S_T - K)\mathbf{1}_{\{Z > -d_2\}}$.
+    correction: |
+      1. Comme $\ln$ est strictement croissante et $s > 0$,
+         $$S_T > K \iff m + sZ > \ln\frac{K}{S_0} \iff Z > -\frac{\ln\frac{S_0}{K} + m}{s} = -d_2.$$
+         Par symétrie de la loi normale centrée réduite, $\mathbb{Q}(S_T > K) = \mathbb{Q}(Z > -d_2) = \Phi(d_2)$.
+      2. Pour tout $z \in \R$,
+         $$e^{sz}\varphi(z) = \frac{1}{\sqrt{2\pi}}\exp\!\left(\frac{s^2}{2} - \frac{(z - s)^2}{2}\right) = e^{s^2/2}\varphi(z - s).$$
+         La fonction $\varphi$ est une densité, donc $\int_{-a}^{+\infty}\varphi(z - s)\,dz$ converge. Par le changement de variable affine $y = z - s$,
+         $$\int_{-a}^{+\infty} e^{sz}\varphi(z)\,dz = e^{s^2/2}\int_{-a - s}^{+\infty}\varphi(y)\,dy = e^{s^2/2}\,\Phi(a + s).$$
+      3. $(S_T - K)_+$ est nul si $Z \leqslant -d_2$ et vaut $S_0e^{m + sZ} - K$ sinon. Les intégrales suivantes convergent d'après la question 2, donc le théorème de transfert donne
+         $$\E_{\mathbb{Q}}((S_T - K)_+) = S_0e^m\int_{-d_2}^{+\infty}e^{sz}\varphi(z)\,dz - K\int_{-d_2}^{+\infty}\varphi(z)\,dz = S_0e^{m + s^2/2}\,\Phi(d_2 + s) - K\Phi(d_2).$$
+         Or $m + \frac{s^2}{2} = rT$. En multipliant par $e^{-rT}$, on obtient $C_0 = S_0\Phi(d_1) - Ke^{-rT}\Phi(d_2)$.
+
+         On retrouve bien la définition du cours : $d_1 = d_2 + s = \frac{\ln\frac{S_0}{K} + m + s^2}{s} = \frac{\ln\frac{S_0}{K} + \left(r + \frac{\sigma^2}{2}\right)T}{\sigma\sqrt{T}}$.
+      4. Le prix est l'espérance actualisée du gain : $e^{-rT}\,\E_{\mathbb{Q}}(\mathbf{1}_{\{S_T > K\}}) = e^{-rT}\,\Phi(d_2)$.
+    bareme:
+      - critere: Équivalence $S_T > K \iff Z > -d_2$ et probabilité $\Phi(d_2)$
+        points: 2
+      - critere: Convergence justifiée, carré complété et changement de variable
+        points: 3
+      - critere: Transfert, simplification $m + \frac{s^2}{2} = rT$ et formule finale
+        points: 3.5
+      - critere: Prix de l'option binaire
+        points: 1.5
+    etapes: [formules-fermees]
+
+  - id: ex-bs-volatilite-implicite
+    palier: 4
+    minutes: 40
+    titre: Existence et unicité de la volatilité implicite
+    origine: type concours
+    enonce: |
+      On fixe $S_0, K, T > 0$ et $r \in \R$, et on note $F = Ke^{-rT}$. Pour $\sigma > 0$, on pose $C(\sigma) = S_0\Phi(d_1) - F\Phi(d_2)$, avec
+      $$d_1 = \frac{\ln\frac{S_0}{F}}{\sigma\sqrt{T}} + \frac{\sigma\sqrt{T}}{2}, \qquad d_2 = d_1 - \sigma\sqrt{T}.$$
+      1. Vérifier que $d_1^2 - d_2^2 = 2\ln\frac{S_0}{F}$. En déduire que $S_0\varphi(d_1) = F\varphi(d_2)$.
+      2. Montrer que $C$ est dérivable sur $]0, +\infty[$ et que $C'(\sigma) = S_0\sqrt{T}\,\varphi(d_1)$.
+      3. Déterminer la limite de $C$ en $+\infty$.
+      4. Déterminer la limite de $C$ en $0^+$, en distinguant les cas $S_0 > F$, $S_0 < F$ et $S_0 = F$.
+      5. En déduire que, pour tout réel $c$ tel que $(S_0 - F)_+ < c < S_0$, l'équation $C(\sigma) = c$ admet une unique solution sur $]0, +\infty[$.
+      6. On suppose $S_0 = F$. Montrer que $C(\sigma) = S_0\left(2\Phi\left(\frac{\sigma\sqrt{T}}{2}\right) - 1\right)$, puis que $C(\sigma) \sim \frac{S_0\,\sigma\sqrt{T}}{\sqrt{2\pi}}$ quand $\sigma \to 0^+$. Application : estimer le prix pour $S_0 = 100$, $\sigma = 20\,\%$ et $T = 1$.
+    indices:
+      - |
+        $d_1^2 - d_2^2 = (d_1 - d_2)(d_1 + d_2)$. Compare ensuite $\varphi(d_1)$ et $\varphi(d_2)$ par leur quotient.
+      - |
+        En dérivant, les termes en $d_1'$ se simplifient grâce à la question 1, car $d_2' = d_1' - \sqrt{T}$.
+      - |
+        En $0^+$, le signe de $\ln\frac{S_0}{F}$ décide de la limite de $d_1$ et $d_2$. Pour la question 6, $\Phi(-x) = 1 - \Phi(x)$ et $\Phi'(0) = \frac{1}{\sqrt{2\pi}}$.
+    correction: |
+      1. $d_1 - d_2 = \sigma\sqrt{T}$ et $d_1 + d_2 = \frac{2\ln\frac{S_0}{F}}{\sigma\sqrt{T}}$. Le produit vaut $d_1^2 - d_2^2 = 2\ln\frac{S_0}{F}$. Donc
+         $$\frac{\varphi(d_2)}{\varphi(d_1)} = \exp\!\left(\frac{d_1^2 - d_2^2}{2}\right) = \frac{S_0}{F},$$
+         c'est-à-dire $S_0\varphi(d_1) = F\varphi(d_2)$.
+      2. $d_1$ et $d_2$ sont dérivables en $\sigma$ sur $]0, +\infty[$, et $\Phi$ est dérivable sur $\R$ de dérivée $\varphi$. Par composition, $C$ est dérivable et
+         $$C'(\sigma) = S_0\varphi(d_1)\,d_1'(\sigma) - F\varphi(d_2)\,d_2'(\sigma) = S_0\varphi(d_1)\bigl(d_1'(\sigma) - d_2'(\sigma)\bigr) = S_0\sqrt{T}\,\varphi(d_1),$$
+         d'après la question 1 et la relation $d_1 - d_2 = \sigma\sqrt{T}$.
+      3. Quand $\sigma \to +\infty$, $d_1 \to +\infty$ et $d_2 = \frac{\ln\frac{S_0}{F}}{\sigma\sqrt{T}} - \frac{\sigma\sqrt{T}}{2} \to -\infty$. Donc $\Phi(d_1) \to 1$, $\Phi(d_2) \to 0$ et $C(\sigma) \to S_0$.
+      4. Quand $\sigma \to 0^+$ :
+         - si $S_0 > F$, alors $d_1$ et $d_2$ tendent vers $+\infty$, donc $C(\sigma) \to S_0 - F$ ;
+         - si $S_0 < F$, alors $d_1$ et $d_2$ tendent vers $-\infty$, donc $C(\sigma) \to 0$ ;
+         - si $S_0 = F$, alors $d_1$ et $d_2$ tendent vers $0$, donc $C(\sigma) \to \frac{S_0 - F}{2} = 0$.
+
+         Dans les trois cas, la limite est $(S_0 - F)_+$.
+      5. $C$ est dérivable donc continue sur l'intervalle $]0, +\infty[$, et $C' > 0$ d'après la question 2, donc $C$ est strictement croissante. D'après le théorème de la bijection, $C$ réalise une bijection de $]0, +\infty[$ sur $](S_0 - F)_+\,,\,S_0[$. Tout $c$ de cet intervalle a donc un unique antécédent : c'est la volatilité implicite.
+      6. Si $S_0 = F$, alors $d_1 = \frac{\sigma\sqrt{T}}{2} = -d_2$. Donc $C(\sigma) = S_0\bigl(\Phi(d_1) - \Phi(-d_1)\bigr) = S_0\bigl(2\Phi(d_1) - 1\bigr)$.
+
+         $\Phi$ est dérivable en $0$, avec $\Phi(0) = \frac12$ et $\Phi'(0) = \frac{1}{\sqrt{2\pi}}$. Donc $2\Phi(x) - 1 = \frac{2x}{\sqrt{2\pi}} + o(x)$ en $0$. Avec $x = \frac{\sigma\sqrt{T}}{2}$, on obtient $C(\sigma) \sim \frac{S_0\,\sigma\sqrt{T}}{\sqrt{2\pi}}$.
+
+         Application : $C \approx 0{,}3989 \times 100 \times 0{,}2 \approx 7{,}98$ EUR. La valeur exacte est $100\,(2\Phi(0{,}1) - 1) \approx 7{,}97$ EUR. D'où la règle des traders : à la monnaie **forward** ($S_0 = Ke^{-rT}$) et pour $\sigma\sqrt{T}$ petit, prix $\approx 0{,}4 \times S_0\sigma\sqrt{T}$.
+    bareme:
+      - critere: Identité $S_0\varphi(d_1) = F\varphi(d_2)$
+        points: 1.5
+      - critere: Dérivabilité et calcul du Vega
+        points: 2
+      - critere: Limite en $+\infty$
+        points: 1
+      - critere: Limite en $0^+$ dans les trois cas
+        points: 2
+      - critere: Théorème de la bijection avec toutes ses hypothèses
+        points: 1.5
+      - critere: Cas $S_0 = F$, équivalent et application numérique
+        points: 2
+    etapes: [grecques, volatilite-implicite]

@@ -1,0 +1,171 @@
+rappelECT: |
+  **En 3 minutes.** On note $\varphi(x) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}$ la densité de $\mathcal{N}(0, 1)$ et $\Phi$ sa fonction de répartition. On a $\Phi' = \varphi$ et $\Phi(-x) = 1 - \Phi(x)$.
+
+  Le chapitre 7.5 a introduit le **mouvement brownien géométrique** $dS_t = \mu S_t\,dt + \sigma S_t\,dW_t$, de solution $S_t = S_0\exp\left((\mu - \frac{\sigma^2}{2})t + \sigma W_t\right)$. Le chapitre 8.5 a montré que le prix d'une option est le coût de sa **réplication**, donc une espérance actualisée sous la probabilité **risque-neutre** $\mathbb{Q}$.
+
+etapes:
+  - id: hypotheses-edp
+    titre: Hypothèses, couverture en Delta et équation de Black-Scholes
+    intuition: |
+      Le vendeur d'une option craint les mouvements de l'action. S'il détient à chaque instant la bonne quantité d'actions, les deux risques se compensent. Son portefeuille devient sans risque pendant un court instant : il doit donc rapporter exactement le taux sans risque. Cette seule phrase, traduite en calcul, donne l'équation de Black-Scholes.
+    exemple: |
+      Avec $S = K = 100$, $r = 2\,\%$, $\sigma = 20\,\%$ et $1$ an d'échéance, un call a pour sensibilités $\Delta \approx 0{,}5793$, $\Gamma \approx 0{,}01955$ et $\Theta \approx -4{,}891$ par an. On vérifie l'équation :
+      $$\underbrace{-4{,}891}_{\Theta} + \underbrace{\tfrac12 \times 0{,}04 \times 100^2 \times 0{,}01955}_{\approx\, 3{,}910} + \underbrace{0{,}02 \times 100 \times 0{,}5793}_{\approx\, 1{,}159} - \underbrace{0{,}02 \times 8{,}916}_{\approx\, 0{,}178} \approx 0.$$
+    enonce: |
+      **Hypothèses du modèle.**
+      1. $dS_t = \mu S_t\,dt + \sigma S_t\,dW_t$ avec $\sigma > 0$ et $\mu$ **constants**, sans dividende.
+      2. Taux sans risque continu $r$ constant, pour prêter comme pour emprunter.
+      3. Négociation en continu, sans coût, en quantités réelles quelconques, vente à découvert permise.
+      4. Absence d'opportunité d'arbitrage.
+
+      **Portefeuille autofinancé** : après la date $0$, on n'ajoute ni ne retire d'argent. La valeur ne varie que par les variations de cours et les intérêts.
+
+      **Théorème (équation de Black-Scholes, dérivation simplifiée).** On suppose que le prix de l'option s'écrit $V(t, S_t)$ avec $V$ de classe $\mathcal{C}^{1,2}$. Alors, pour $t \in [0, T[$ et $S > 0$,
+      $$\frac{\partial V}{\partial t} + \frac{1}{2}\sigma^2S^2\frac{\partial^2 V}{\partial S^2} + rS\frac{\partial V}{\partial S} - rV = 0,$$
+      avec la condition finale $V(T, S) = g(S)$, où $g$ est le gain de l'option.
+
+      *Dérivation.* On détient l'option et on vend $\Delta = \frac{\partial V}{\partial S}$ actions : $\Pi = V - \Delta S$. Simplification : on garde $\Delta$ fixe pendant $[t, t + dt]$ (la preuve rigoureuse utilise un portefeuille autofinancé qui réplique l'option). Le lemme d'Itô (chapitre 7.5), avec $(dS_t)^2 = \sigma^2S_t^2\,dt$, donne
+      $$d\Pi = dV - \Delta\,dS = \left(\frac{\partial V}{\partial t} + \frac12\sigma^2S^2\frac{\partial^2V}{\partial S^2}\right)dt.$$
+      Le terme en $dW_t$ a disparu : $\Pi$ est sans risque sur $[t, t + dt]$. Sans arbitrage, $d\Pi = r\Pi\,dt = r(V - \Delta S)\,dt$. On égalise. $\square$
+
+      **Remarque capitale** : $\mu$ a disparu. Deux investisseurs en désaccord sur le rendement futur de l'action s'accordent sur le prix de l'option.
+    piege: |
+      « Sans risque » ne vaut que pendant un instant. $\Delta$ change avec $S$ et avec $t$ : il faut réajuster la couverture en permanence. En pratique, on le fait quelques fois par jour et il reste une erreur (chapitre 8.7).
+    question:
+      id: q-bs-mu
+      type: vraifaux
+      enonce: Dans le modèle de Black-Scholes, si le rendement espéré $\mu$ de l'action augmente et que tout le reste ($S_0$, $\sigma$, $r$) est inchangé, le prix du call augmente.
+      reponse: false
+      explication: |
+        Faux. $\mu$ n'apparaît ni dans l'équation ni dans la formule : la couverture en Delta élimine son effet.
+
+  - id: formules-fermees
+    titre: Formules du call et du put, parité call-put
+    intuition: |
+      Le prix du call est « ce que l'on reçoit » moins « ce que l'on paie », en valeur d'aujourd'hui. On paie $K$ seulement si l'option est exercée, ce qui arrive avec la probabilité risque-neutre $\Phi(d_2)$. D'où le terme $Ke^{-rT}\Phi(d_2)$. Le terme $S_0\Phi(d_1)$ est la valeur aujourd'hui de l'action, reçue seulement en cas d'exercice.
+    exemple: |
+      $S_0 = 100$, $K = 110$, $r = 2\,\%$, $\sigma = 20\,\%$, $T = 1$.
+      - $d_1 = \frac{\ln(100/110) + 0{,}04}{0{,}2} \approx -0{,}2766$ et $d_2 \approx -0{,}4766$.
+      - $\Phi(d_1) \approx 0{,}3911$ et $\Phi(d_2) \approx 0{,}3168$ : l'option a environ $32\,\%$ de chances d'être exercée **sous $\mathbb{Q}$**.
+      - $C_0 \approx 39{,}106 - 34{,}162 \approx 4{,}94$ EUR.
+      - Par parité, $P_0 = 4{,}944 - 100 + 110e^{-0{,}02} \approx 12{,}77$ EUR.
+    enonce: |
+      **Théorème (Black-Scholes, démontré à partir de la loi log-normale sous $\mathbb{Q}$).** Pour $S_0, K, \sigma, T > 0$, les prix du call et du put européens sont
+      $$C_0 = S_0\,\Phi(d_1) - Ke^{-rT}\,\Phi(d_2), \qquad P_0 = Ke^{-rT}\,\Phi(-d_2) - S_0\,\Phi(-d_1),$$
+      $$d_1 = \frac{\ln\frac{S_0}{K} + \left(r + \frac{\sigma^2}{2}\right)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}.$$
+
+      *Idée de preuve.* On admet que, sous $\mathbb{Q}$, $S_T = S_0\exp\left((r - \frac{\sigma^2}{2})T + \sigma\sqrt{T}Z\right)$ avec $Z \hookrightarrow \mathcal{N}(0, 1)$. Alors $S_T > K \iff Z > -d_2$, donc $\mathbb{Q}(S_T > K) = \Phi(d_2)$. On calcule ensuite $e^{-rT}\E_{\mathbb{Q}}(S_T\mathbf{1}_{\{S_T > K\}}) = S_0\Phi(d_1)$ en complétant le carré (exercice de palier 3).
+
+      **Parité call-put (démontrée, sans hypothèse sur la loi de $S_T$).** Pour une action sans dividende,
+      $$C_0 - P_0 = S_0 - Ke^{-rT}.$$
+      *Preuve.* Détenir un call et vendre un put donne $(S_T - K)_+ - (K - S_T)_+ = S_T - K$ à l'échéance. Détenir une action et emprunter $Ke^{-rT}$ donne la même chose. Sans arbitrage, les deux portefeuilles ont le même prix. $\square$
+    piege: |
+      $\Phi(d_2)$ est la probabilité d'exercice **risque-neutre**. La probabilité historique d'exercice s'obtient en remplaçant $r$ par $\mu$ dans $d_2$. Et $\Phi(d_1)$ n'est pas une probabilité d'exercice sous $\mathbb{Q}$ : c'est le Delta du call.
+    question:
+      id: q-bs-atm
+      type: numerique
+      enonce: Une option a pour paramètres $S_0 = K$, $r = 0$, $\sigma = 40\,\%$ et $T = 1$. Que vaut $d_1$ ?
+      reponse: 0.2
+      tolerance: 0.001
+      explication: |
+        $d_1 = \frac{0 + 0{,}08}{0{,}4} = 0{,}2$. Plus généralement, si $S_0 = Ke^{-rT}$, alors $d_1 = \frac{\sigma\sqrt{T}}{2}$ et $d_2 = -d_1$.
+
+  - id: grecques
+    titre: "Les grecques : mesurer chaque risque séparément"
+    viz: black-scholes-grecques
+    intuition: |
+      Les grecques sont des dérivées partielles du prix. Elles forment le tableau de bord d'un trader. **Delta** : combien je gagne si l'action monte de $1$ EUR. **Gamma** : à quelle vitesse mon Delta change. **Vega** : ce que je gagne si la volatilité monte. **Theta** : ce que le temps me coûte. **Rho** : l'effet des taux.
+    exemple: |
+      Pour le call $S_0 = K = 100$, $r = 2\,\%$, $\sigma = 20\,\%$, $T = 1$, de prix $8{,}916$ EUR :
+
+      | Grecque | Valeur | Lecture |
+      |---|---|---|
+      | $\Delta$ | $0{,}579$ | $+1$ EUR sur l'action : environ $+0{,}58$ EUR |
+      | $\Gamma$ | $0{,}0196$ | le Delta gagne $0{,}02$ par euro de hausse |
+      | $\mathcal{V}$ | $39{,}10$ | $+1$ point de volatilité : $+0{,}39$ EUR |
+      | $\Theta$ | $-4{,}89$ par an | un jour qui passe : $-0{,}013$ EUR |
+      | $\rho$ | $49{,}01$ | $+1$ point de taux : $+0{,}49$ EUR |
+
+      **Taylor à l'ordre 2.** Si l'action passe à $101$, le prix devient à peu près $8{,}916 + 0{,}579 + \frac{0{,}0196}{2} \approx 9{,}505$ EUR. La formule exacte donne $9{,}505$ EUR.
+    enonce: |
+      **Formules (obtenues par dérivation ; Delta et Gamma démontrés ci-dessous, Vega en exercice de palier 4).** Pour $S_0, K, \sigma, T > 0$, sans dividende :
+
+      | | Call | Put | Signe |
+      |---|---|---|---|
+      | $\Delta = \frac{\partial V}{\partial S_0}$ | $\Phi(d_1)$ | $\Phi(d_1) - 1$ | call $> 0$, put $< 0$ |
+      | $\Gamma = \frac{\partial^2V}{\partial S_0^2}$ | $\frac{\varphi(d_1)}{S_0\sigma\sqrt{T}}$ | identique | $> 0$ |
+      | $\mathcal{V} = \frac{\partial V}{\partial\sigma}$ | $S_0\varphi(d_1)\sqrt{T}$ | identique | $> 0$ |
+      | $\Theta = -\frac{\partial V}{\partial T}$ | $-\frac{S_0\varphi(d_1)\sigma}{2\sqrt{T}} - rKe^{-rT}\Phi(d_2)$ | $-\frac{S_0\varphi(d_1)\sigma}{2\sqrt{T}} + rKe^{-rT}\Phi(-d_2)$ | call $< 0$ si $r \geqslant 0$ |
+      | $\rho = \frac{\partial V}{\partial r}$ | $KTe^{-rT}\Phi(d_2)$ | $-KTe^{-rT}\Phi(-d_2)$ | call $> 0$, put $< 0$ |
+
+      Toutes ces formules reposent sur une identité : $S_0\varphi(d_1) = Ke^{-rT}\varphi(d_2)$ (exercice de palier 4). Par exemple, comme $\frac{\partial d_1}{\partial S_0} = \frac{\partial d_2}{\partial S_0} = \frac{1}{S_0\sigma\sqrt{T}}$,
+      $$\frac{\partial C_0}{\partial S_0} = \Phi(d_1) + \frac{S_0\varphi(d_1) - Ke^{-rT}\varphi(d_2)}{S_0\sigma\sqrt{T}} = \Phi(d_1),$$
+      et une seconde dérivation donne $\Gamma = \frac{\varphi(d_1)}{S_0\sigma\sqrt{T}}$.
+
+      **Approximation de Taylor.** Pour une petite variation $\delta S$ pendant une petite durée $\delta t$ (chapitre 3.1) :
+      $$\delta V \approx \Delta\,\delta S + \frac{1}{2}\Gamma\,(\delta S)^2 + \Theta\,\delta t.$$
+      Une position couverte en Delta garde le terme $\frac12\Gamma(\delta S)^2$ : l'acheteur d'options gagne quand l'action bouge beaucoup, le vendeur perd.
+    piege: |
+      Attention aux unités. Le Vega brut $39{,}10$ correspond à une hausse de $\sigma$ de $1$, donc de $100$ points. On le divise par $100$ pour un point de volatilité. Le Theta est annuel : on le divise par $365$ (ou $252$ jours de bourse). Et le Theta d'un put européen très dans la monnaie peut être **positif** quand $r > 0$.
+    question:
+      id: q-bs-delta-put
+      type: numerique
+      enonce: Un call européen a un Delta de $0{,}65$. Quel est le Delta du put de mêmes caractéristiques (sans dividende) ?
+      reponse: -0.35
+      tolerance: 0.001
+      explication: |
+        On dérive la parité $C_0 - P_0 = S_0 - Ke^{-rT}$ par rapport à $S_0$ : $\Delta_C - \Delta_P = 1$, donc $\Delta_P = -0{,}35$.
+
+  - id: volatilite-implicite
+    titre: Volatilité implicite, smile et limites du modèle
+    intuition: |
+      Dans la formule, tout est observable sauf $\sigma$. Le marché retourne donc la question : « quelle volatilité faut-il mettre pour retrouver le prix coté ? ». Si le modèle était exact, la réponse serait la même pour tous les prix d'exercice. Elle ne l'est pas.
+    exemple: |
+      Le call $S_0 = K = 100$, $r = 2\,\%$, $T = 1$ cote $10$ EUR. À $20\,\%$ de volatilité, la formule donne $8{,}916$ EUR et un Vega de $39{,}10$. Une étape de la méthode de Newton donne
+      $$\sigma_1 = 0{,}20 + \frac{10 - 8{,}916}{39{,}10} \approx 0{,}2277.$$
+      La valeur exacte est $\sigma_{\text{imp}} \approx 22{,}77\,\%$ : une seule étape a suffi, car le prix à la monnaie est presque linéaire en $\sigma$.
+    enonce: |
+      **Théorème (démontré en exercice).** Soit $S_0, K, T > 0$. La fonction $\sigma \mapsto C_0(\sigma)$ est continue et strictement croissante sur $]0, +\infty[$, de limites $(S_0 - Ke^{-rT})_+$ en $0$ et $S_0$ en $+\infty$. Donc, pour tout prix $C$ tel que
+      $$(S_0 - Ke^{-rT})_+ < C < S_0,$$
+      il existe une **unique** volatilité implicite $\sigma_{\text{imp}} > 0$ telle que $C_0(\sigma_{\text{imp}}) = C$.
+
+      On la calcule par dichotomie (toujours convergente ici) ou par Newton (plus rapide, mais fragile quand le Vega est petit).
+
+      **Smile et skew (constat empirique).** Sur les indices actions, la volatilité implicite est en général plus élevée pour les prix d'exercice bas que pour les prix d'exercice hauts : c'est le **skew**. Sur les changes, elle remonte souvent des deux côtés : c'est le **smile**.
+
+      **Ce que cela révèle sur les hypothèses.**
+      - La volatilité n'est pas constante : elle varie dans le temps et monte souvent quand les cours baissent.
+      - Les rendements ont des **queues plus épaisses** que la loi normale, et les cours sautent.
+      - Les coûts et la négociation discrète rendent la réplication imparfaite.
+    piege: |
+      La volatilité implicite n'est pas une prévision pure de la volatilité future. C'est un paramètre extrait d'un prix, qui contient aussi une prime de risque. Un trader s'en sert comme d'une **unité de cotation**, même en sachant que le modèle est faux.
+    question:
+      id: q-bs-iv
+      type: qcm
+      enonce: Une action sans dividende cote $100$ EUR et le taux est nul. Un call européen de prix d'exercice $90$ EUR est affiché à $9$ EUR. Que peut-on dire ?
+      choix:
+        - Sa volatilité implicite est négative
+        - Sa volatilité implicite est très faible mais positive
+        - Aucune volatilité implicite n'existe, et ce prix permet un arbitrage
+        - Sa volatilité implicite est infinie
+      reponses: [2]
+      explication: |
+        Le prix doit dépasser $S_0 - Ke^{-rT} = 10$ EUR. À $9$ EUR, on achète le call, on vend l'action à $100$ et on place le solde : on détient $91$ EUR alors que racheter l'action coûtera au plus $90$ EUR. Le gain est d'au moins $1$ EUR.
+
+methodes:
+  - id: m-bs-prix
+    si: On te demande le prix d'un call ou d'un put européen dans le modèle de Black-Scholes.
+    alors: |
+      1) Mets $\sigma$, $r$ et $T$ en unités annuelles. 2) Calcule $d_1$, puis $d_2 = d_1 - \sigma\sqrt{T}$. 3) Applique la formule du call. 4) Déduis le put de la parité $P_0 = C_0 - S_0 + Ke^{-rT}$, plus rapide et qui sert de contrôle.
+  - id: m-bs-pnl
+    si: On te demande l'effet d'un mouvement de marché sur un livre d'options.
+    alors: |
+      Additionne les grecques des positions (négatives pour une vente), puis applique $\delta V \approx \Delta\,\delta S + \frac12\Gamma(\delta S)^2 + \mathcal{V}\,\delta\sigma + \Theta\,\delta t$. Pour un grand choc, réévalue avec la formule complète.
+  - id: m-bs-couvrir
+    si: On te demande de neutraliser le Gamma puis le Delta d'une position.
+    alors: |
+      Le Gamma d'une action est nul : il faut donc une **autre option**. Choisis d'abord sa quantité pour annuler le Gamma, recalcule le Delta total, puis annule-le avec des actions.
+  - id: m-bs-iv
+    si: On te donne un prix de marché et on te demande la volatilité implicite.
+    alors: |
+      Vérifie que le prix est strictement compris entre $(S_0 - Ke^{-rT})_+$ et $S_0$. Résous $C_0(\sigma) = C$ par dichotomie, ou par Newton avec $\sigma_{k+1} = \sigma_k - \frac{C_0(\sigma_k) - C}{\mathcal{V}(\sigma_k)}$.

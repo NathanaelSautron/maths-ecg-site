@@ -1,0 +1,36 @@
+id: fin-black-scholes
+titre: Modèle de Black-Scholes et grecques
+prerequis: [fin-binomial-mc, calcul-stochastique, developpements-limites]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Finance : modèle de Black-Scholes, équation aux dérivées partielles et formules fermées"
+    - "Finance : grecques et gestion du risque d'un livre d'options"
+    - "Finance : volatilité implicite, smile et limites du modèle"
+manuel: []
+objectif:
+  savoirFaire:
+    - Énoncer les hypothèses de Black-Scholes et établir l'équation aux dérivées partielles par couverture en Delta
+    - Démontrer et appliquer les formules du call et du put européens, et la parité call-put
+    - Calculer Delta, Gamma, Vega, Theta et Rho, et les utiliser pour estimer un gain ou une perte
+    - Retrouver une volatilité implicite et expliquer ce que le smile dit des limites du modèle
+finance:
+  titre: "Lire une fiche d'option : prix, risque, volatilité implicite"
+  probleme: |
+    Une action sans dividende cote $S_0 = 100$ EUR et le taux sans risque continu est $r = 2\,\%$. Un trader vend $1\,000$ calls européens d'échéance $1$ an et de prix d'exercice $K = 100$ EUR. Il estime la volatilité à $\sigma = 20\,\%$.
+    1. Quel est le prix du call, et combien d'actions le trader achète-t-il pour se couvrir ?
+    2. L'action monte brusquement de $5$ EUR. Combien gagne-t-il ou perd-il, à peu près ?
+    3. Le même call s'échange en réalité à $10$ EUR sur le marché. Qu'en conclure ?
+  resolution: |
+    1. On calcule $d_1 = \frac{\ln 1 + 0{,}02 + 0{,}02}{0{,}2} = 0{,}2$ et $d_2 = d_1 - 0{,}2 = 0$. Donc
+       $$C_0 = 100\,\Phi(0{,}2) - 100\,e^{-0{,}02}\,\Phi(0) \approx 57{,}926 - 49{,}010 \approx 8{,}916 \text{ EUR}.$$
+       Le Delta vaut $\Phi(0{,}2) \approx 0{,}579$. Il achète donc environ $579$ actions.
+    2. La couverture en Delta annule l'effet d'ordre $1$. Il reste l'effet d'ordre $2$, mesuré par le Gamma $\Gamma \approx 0{,}01955$. Le vendeur d'options perd environ
+       $$1\,000 \times \tfrac{1}{2}\,\Gamma\,(5)^2 \approx 244 \text{ EUR}.$$
+       Le calcul exact, en réévaluant les calls, donne une perte de $235$ EUR.
+    3. Le prix de marché correspond à une **volatilité implicite** d'environ $22{,}8\,\%$. Le marché anticipe plus de mouvement que le trader, ou exige une prime pour porter le risque de volatilité. Si le trader a raison pour $\sigma$ et s'il **se couvre en Delta**, il gagne environ $10 - 8{,}916 \approx 1{,}08$ EUR par call (valeur à la date $0$). Ce gain n'est certain que dans le modèle, avec une couverture continue et sans coût. En pratique, il reste une erreur de couverture. Sans couverture, le résultat dépend aussi de la hausse ou de la baisse de l'action.
+visualisations:
+  - id: black-scholes-grecques
+    titre: "Prix et grecques d'une option européenne selon le cours de l'action"
+    description: "Choisis une grandeur, puis fais varier la volatilité et l'échéance. À l'approche de l'échéance, le Gamma se concentre autour du prix d'exercice."

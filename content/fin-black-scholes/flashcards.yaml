@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-bs-hyp
+    type: hypotheses
+    recto: Hypothèses du modèle de Black-Scholes ?
+    verso: |
+      Mouvement brownien géométrique à volatilité constante, taux constant, pas de dividende, négociation continue sans coût, vente à découvert permise, absence d'arbitrage.
+  - id: fc-bs-edp
+    type: formule
+    recto: Équation aux dérivées partielles de Black-Scholes ?
+    verso: |
+      $\frac{\partial V}{\partial t} + \frac12\sigma^2S^2\frac{\partial^2V}{\partial S^2} + rS\frac{\partial V}{\partial S} - rV = 0$, avec $V(T, S) = g(S)$. Le rendement espéré $\mu$ n'y figure pas.
+  - id: fc-bs-call
+    type: formule
+    recto: Formule du call européen, avec $d_1$ et $d_2$ ?
+    verso: |
+      $C_0 = S_0\Phi(d_1) - Ke^{-rT}\Phi(d_2)$, $d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma\sqrt{T}}$, $d_2 = d_1 - \sigma\sqrt{T}$.
+  - id: fc-bs-parite
+    type: formule
+    recto: Parité call-put pour une action sans dividende ? De quel modèle dépend-elle ?
+    verso: |
+      $C_0 - P_0 = S_0 - Ke^{-rT}$. Elle ne dépend d'aucun modèle de cours : seule l'absence d'arbitrage est utilisée.
+  - id: fc-bs-d2
+    type: definition
+    recto: Que représente $\Phi(d_2)$ ?
+    verso: |
+      La probabilité **risque-neutre** que le call soit exercé, $\mathbb{Q}(S_T > K)$. Ce n'est pas la probabilité historique.
+  - id: fc-bs-delta
+    type: formule
+    recto: Delta d'un call et d'un put européens ?
+    verso: |
+      $\Delta_C = \Phi(d_1) \in {]0, 1[}$ et $\Delta_P = \Phi(d_1) - 1 \in {]-1, 0[}$.
+  - id: fc-bs-gamma-vega
+    type: formule
+    recto: Gamma et Vega d'une option européenne ?
+    verso: |
+      $\Gamma = \frac{\varphi(d_1)}{S_0\sigma\sqrt{T}}$ et $\mathcal{V} = S_0\varphi(d_1)\sqrt{T}$. Ils sont identiques pour le call et le put, et strictement positifs.
+  - id: fc-bs-taylor
+    type: methode
+    recto: Comment estimer la variation de valeur d'une option après un petit mouvement ?
+    verso: |
+      $\delta V \approx \Delta\,\delta S + \frac12\Gamma(\delta S)^2 + \mathcal{V}\,\delta\sigma + \Theta\,\delta t$ (développement de Taylor).
+  - id: fc-bs-iv
+    type: hypotheses
+    recto: Quand la volatilité implicite d'un call existe-t-elle, et pourquoi est-elle unique ?
+    verso: |
+      Quand $(S_0 - Ke^{-rT})_+ < C < S_0$. Elle est unique car le Vega est strictement positif : le prix est strictement croissant en $\sigma$.
+  - id: fc-bs-smile
+    type: definition
+    recto: Qu'est-ce que le skew de volatilité, et que montre-t-il ?
+    verso: |
+      Sur les indices actions, la volatilité implicite est plus élevée pour les prix d'exercice bas. Cela contredit l'hypothèse de volatilité constante et reflète la peur des krachs (queues épaisses, sauts).

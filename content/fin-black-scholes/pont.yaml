@@ -1,0 +1,21 @@
+pont:
+  titre: Ce que les traders font vraiment de Black-Scholes
+  sections:
+    - titre: Un langage plus qu'une vérité
+      horsProgramme: true
+      contenu: |
+        Personne ne croit que la volatilité est constante. Pourtant les options se cotent souvent en volatilité implicite, car elle permet de comparer des échéances et des prix d'exercice différents. La formule sert de **traducteur** entre un prix en euros et un niveau de volatilité.
+    - titre: "Probabilité historique et risque-neutre : deux questions"
+      horsProgramme: true
+      contenu: |
+        $\Phi(d_2)$ répond à « quel est le coût actualisé d'une option binaire ? », à un facteur $e^{-rT}$ près. Pour répondre à « quelle est la probabilité que l'action dépasse $K$ ? », il faut la dérive historique $\mu$, très difficile à estimer. Présenter $\Phi(d_2)$ comme une prévision est une erreur fréquente.
+    - titre: "Au-delà : volatilité locale, stochastique et sauts"
+      horsProgramme: true
+      contenu: |
+        - **Volatilité locale** (Dupire) : $\sigma$ devient une fonction de $t$ et de $S$, calée exactement sur le smile observé.
+        - **Volatilité stochastique** (Heston) : la variance suit sa propre équation avec retour à la moyenne.
+        - **Sauts** (Merton) : le cours peut faire un bond, ce qui épaissit les queues, mais la réplication parfaite devient impossible.
+    - titre: "Lien avec l'IA : apprendre une fonction de prix"
+      horsProgramme: true
+      contenu: |
+        Dans les modèles complexes, chaque prix demande une simulation. On entraîne parfois un réseau de neurones à reproduire la fonction « paramètres → prix », puis on obtient les grecques par différentiation automatique. Le réseau hérite des limites du modèle qui l'a formé, et il reste peu fiable hors de son domaine d'entraînement.

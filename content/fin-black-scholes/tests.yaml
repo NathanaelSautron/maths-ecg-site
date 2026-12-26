@@ -1,0 +1,149 @@
+entree:
+  - id: e-bs-phi
+    type: numerique
+    enonce: On donne $\Phi(0{,}5) \approx 0{,}6915$. Que vaut $\Phi(-0{,}5)$ ?
+    reponse: 0.3085
+    tolerance: 0.0006
+    explication: |
+      Par symétrie, $\Phi(-x) = 1 - \Phi(x)$, donc $1 - 0{,}6915 = 0{,}3085$.
+  - id: e-bs-rn
+    type: qcm
+    enonce: Sous la probabilité risque-neutre, quel est le rendement moyen d'une action sans dividende ?
+    choix:
+      - Son rendement historique moyen
+      - Le taux sans risque
+      - Zéro
+      - Sa volatilité
+    reponses: [1]
+    explication: |
+      C'est la définition de cette probabilité (chapitre 8.5) : le cours actualisé y est une martingale.
+  - id: e-bs-ito
+    type: numerique
+    enonce: On a $dS_t = 0{,}05S_t\,dt + 0{,}2S_t\,dW_t$. Que vaut le coefficient de $dt$ dans $d(\ln S_t)$ ?
+    reponse: 0.03
+    tolerance: 0.0005
+    explication: |
+      $\mu - \frac{\sigma^2}{2} = 0{,}05 - 0{,}02 = 0{,}03$ (lemme d'Itô, chapitre 7.5).
+  - id: e-bs-taylor
+    type: numerique
+    enonce: On a $f(10) = 5$, $f'(10) = 2$ et $f''(10) = 4$. Quelle valeur approchée de $f(11)$ donne la formule de Taylor à l'ordre $2$ ?
+    reponse: 9
+    tolerance: 0.001
+    explication: |
+      $5 + 2 \times 1 + \frac{4}{2} \times 1^2 = 9$.
+  - id: e-bs-put
+    type: vraifaux
+    enonce: Un put européen prend de la valeur quand l'action baisse, toutes choses égales par ailleurs.
+    reponse: true
+    explication: |
+      Vrai. Le gain $(K - S_T)_+$ est une fonction décroissante du cours.
+
+sortie:
+  - id: s-bs-hyp
+    etape: hypotheses-edp
+    type: qcm
+    enonce: Laquelle de ces propriétés n'est **pas** une hypothèse du modèle de Black-Scholes ?
+    choix:
+      - La volatilité est constante
+      - On peut négocier en continu et sans coût
+      - Le taux sans risque est constant
+      - Les investisseurs sont d'accord sur le rendement espéré de l'action
+    reponses: [3]
+    explication: |
+      Le rendement espéré $\mu$ disparaît du prix : aucun accord sur sa valeur n'est nécessaire.
+  - id: s-bs-edp
+    etape: hypotheses-edp
+    type: numerique
+    enonce: "Le taux est nul. Une option a un Gamma de $0{,}05$ sur une action à $20$ EUR, de volatilité $30\\,\\%$. D'après l'équation de Black-Scholes, que vaut son Theta annuel ?"
+    reponse: -0.9
+    tolerance: 0.005
+    explication: |
+      Avec $r = 0$, $\Theta = -\frac12\sigma^2S^2\Gamma = -\frac12 \times 0{,}09 \times 400 \times 0{,}05 = -0{,}9$.
+  - id: s-bs-d2
+    etape: formules-fermees
+    type: numerique
+    enonce: On a $d_1 = 0{,}35$, $\sigma = 30\,\%$ et $T = 0{,}25$. Que vaut $d_2$ ?
+    reponse: 0.2
+    tolerance: 0.001
+    explication: |
+      $d_2 = d_1 - \sigma\sqrt{T} = 0{,}35 - 0{,}3 \times 0{,}5 = 0{,}20$.
+  - id: s-bs-parite
+    etape: formules-fermees
+    type: numerique
+    enonce: Une action sans dividende cote $80$ EUR. Le call européen de prix d'exercice $K$ vaut $7$ EUR, et $Ke^{-rT} = 78$ EUR. Que vaut le put de mêmes caractéristiques, en EUR ?
+    reponse: 5
+    tolerance: 0.001
+    explication: |
+      $P_0 = C_0 - S_0 + Ke^{-rT} = 7 - 80 + 78 = 5$ EUR.
+  - id: s-bs-proba
+    etape: formules-fermees
+    type: qcm
+    enonce: Que représente $\Phi(d_2)$ ?
+    choix:
+      - La probabilité risque-neutre que $S_T$ dépasse $K$
+      - La probabilité historique que $S_T$ dépasse $K$
+      - Le Delta du call
+      - Le Vega du call
+    reponses: [0]
+    explication: |
+      $\mathbb{Q}(S_T > K) = \Phi(d_2)$. Le Delta du call est $\Phi(d_1)$.
+  - id: s-bs-binaire
+    etape: formules-fermees
+    type: numerique
+    enonce: Une option verse $100$ EUR si $S_T > K$, et rien sinon. On a $r = 0$ et $\Phi(d_2) = 0{,}42$. Quel est son prix, en EUR ?
+    reponse: 42
+    tolerance: 0.01
+    explication: |
+      $100 \times e^{-rT}\Phi(d_2) = 100 \times 0{,}42 = 42$ EUR.
+  - id: s-bs-couverture
+    etape: grecques
+    type: numerique
+    enonce: Un trader a acheté $500$ puts de Delta $-0{,}40$. Combien d'actions doit-il acheter pour annuler son Delta ?
+    reponse: 200
+    tolerance: 0
+    explication: |
+      Le Delta des puts est $500 \times (-0{,}40) = -200$. Il achète donc $200$ actions.
+  - id: s-bs-gamma
+    etape: grecques
+    type: numerique
+    enonce: Une position couverte en Delta a un Gamma total de $+30$. L'action varie brusquement de $-3$ EUR. Quel gain estime-t-on à l'ordre $2$, en EUR ?
+    reponse: 135
+    tolerance: 0.01
+    explication: |
+      $\frac12 \times 30 \times (-3)^2 = 135$ EUR. Le signe du mouvement n'a pas d'importance.
+  - id: s-bs-vega
+    etape: grecques
+    type: numerique
+    enonce: Une option a un Vega de $25$ (pour une variation de $\sigma$ égale à $1$). La volatilité passe de $20\,\%$ à $22\,\%$. De combien son prix varie-t-il environ, en EUR ?
+    reponse: 0.5
+    tolerance: 0.001
+    explication: |
+      $25 \times 0{,}02 = 0{,}50$ EUR.
+  - id: s-bs-signe
+    etape: grecques
+    type: vraifaux
+    enonce: Un call et un put européens de mêmes caractéristiques, sans dividende, ont le même Gamma et le même Vega.
+    reponse: true
+    explication: |
+      Vrai. On dérive la parité $C_0 - P_0 = S_0 - Ke^{-rT}$ : la dérivée seconde en $S_0$ et la dérivée en $\sigma$ du membre de droite sont nulles.
+  - id: s-bs-newton
+    etape: volatilite-implicite
+    type: numerique
+    enonce: À $\sigma = 20\,\%$, la formule donne $5$ EUR avec un Vega de $20$. Le marché cote $5{,}60$ EUR. Quelle volatilité, en $\%$, donne une étape de Newton ?
+    reponse: 23
+    tolerance: 0.01
+    unite: "%"
+    explication: |
+      $0{,}20 + \frac{5{,}60 - 5}{20} = 0{,}20 + 0{,}03 = 0{,}23$, soit $23\,\%$.
+  - id: s-bs-skew
+    etape: volatilite-implicite
+    type: qcm
+    enonce: Que montre l'existence d'un skew de volatilité sur les indices actions ?
+    choix:
+      - Que la parité call-put est fausse
+      - Que le marché attribue plus de poids aux fortes baisses que la loi log-normale
+      - Que les taux d'intérêt sont négatifs
+      - Que le Vega des options est négatif
+    reponses: [1]
+    explication: |
+      Une volatilité implicite plus élevée pour les prix d'exercice bas signifie que la protection contre les krachs se paie plus cher que ne le prévoit le modèle. Il s'agit de poids **risque-neutres** : ils contiennent une prime de risque, pas seulement une prévision.
