@@ -1,0 +1,145 @@
+entree:
+  - id: e-opt-gradient
+    type: numerique
+    enonce: Soit $f(x, y) = x^2 + 3xy$. Que vaut $\frac{\partial f}{\partial x}(2, 1)$ ?
+    reponse: 7
+    tolerance: 0
+    explication: |
+      $\frac{\partial f}{\partial x} = 2x + 3y$, donc $4 + 3 = 7$.
+  - id: e-opt-direction
+    type: qcm
+    enonce: Dans quelle direction une fonction de classe $\mathcal{C}^1$ diminue-t-elle le plus vite, si son gradient n'est pas nul ?
+    choix:
+      - Celle du gradient
+      - Une direction orthogonale au gradient
+      - Celle d'un axe
+      - Celle de l'opposé du gradient
+    reponses: [3]
+    explication: |
+      Le gradient indique la plus forte montée. Son opposé indique la plus forte descente.
+  - id: e-opt-geometrique
+    type: vraifaux
+    enonce: La suite $(-0{,}9)^k$ tend vers $0$ quand $k \to +\infty$.
+    reponse: true
+    explication: |
+      Vrai, car $|-0{,}9| < 1$. Elle change de signe à chaque étape.
+  - id: e-opt-convexe
+    type: vraifaux
+    enonce: Pour une fonction convexe de classe $\mathcal{C}^1$ sur $\R^n$, tout point critique est un minimum global.
+    reponse: true
+    explication: |
+      Vrai : la fonction reste au-dessus de son plan tangent, qui est horizontal en un point critique.
+  - id: e-opt-variance
+    type: numerique
+    enonce: Deux actifs non corrélés ont des variances $0{,}04$ et $0{,}01$. Quelle est la variance du portefeuille moitié-moitié ?
+    reponse: 0.0125
+    tolerance: 0.00001
+    explication: |
+      $0{,}25 \times 0{,}04 + 0{,}25 \times 0{,}01 = 0{,}0125$.
+
+sortie:
+  - id: s-opt-etape
+    etape: descente
+    type: numerique
+    enonce: Soit $f(x) = x^2 - 4x$, $x_0 = 0$ et $\rho = 0{,}1$. Que vaut $x_1$ ?
+    reponse: 0.4
+    tolerance: 0.001
+    explication: |
+      $f'(0) = -4$, donc $x_1 = 0 + 0{,}1 \times 4 = 0{,}4$.
+  - id: s-opt-seuil
+    etape: descente
+    type: numerique
+    enonce: Pour $f(x, y) = \frac{1}{2}(x^2 + 20y^2)$, en dessous de quelle valeur strictement positive le pas doit-il rester pour que la descente converge depuis tout départ ?
+    reponse: 0.1
+    tolerance: 0.0001
+    explication: |
+      $\frac{2}{L} = \frac{2}{20} = 0{,}1$.
+  - id: s-opt-vitesse
+    etape: descente
+    type: numerique
+    enonce: Pour une fonction quadratique de conditionnement $\kappa = 9$, par quel facteur l'erreur est-elle au plus multipliée à chaque étape, avec le meilleur pas fixe ?
+    reponse: 0.8
+    tolerance: 0.001
+    explication: |
+      $\frac{\kappa - 1}{\kappa + 1} = \frac{8}{10} = 0{,}8$.
+  - id: s-opt-local
+    etape: descente
+    type: vraifaux
+    enonce: Si $\nabla f(x_k) \to 0$, alors $f(x_k)$ tend vers le minimum global de $f$, même si $f$ n'est pas convexe.
+    reponse: false
+    explication: |
+      Faux : la suite peut s'approcher d'un minimum local ou d'un autre point critique.
+  - id: s-opt-armijo
+    etape: recherche-lineaire
+    type: numerique
+    enonce: Soit $f(x) = 2x^2$ en $x = 1$, avec $\alpha = 0{,}25$ et un premier essai $t = 1$, divisé par $2$ à chaque refus. Quel pas est accepté ?
+    reponse: 0.25
+    tolerance: 0.0001
+    explication: |
+      $f'(1) = 4$, donc il faut $2(1 - 4t)^2 \leqslant 2 - 4t$. Pour $t = 1$ : $18 > -2$. Pour $t = 0{,}5$ : $2 > 0$. Pour $t = 0{,}25$ : $0 \leqslant 1$, accepté.
+  - id: s-opt-arret
+    etape: recherche-lineaire
+    type: qcm
+    enonce: Quel critère d'arrêt convient pour une descente de gradient sans contrainte ?
+    choix:
+      - La valeur de $f$ est négative
+      - La norme du gradient est inférieure à une tolérance, ou le nombre maximal d'étapes est atteint
+      - Le pas vaut exactement $1$
+      - $x_k$ est un vecteur entier
+    reponses: [1]
+    explication: |
+      Un gradient presque nul signale un point presque critique. La limite sur les étapes évite une boucle sans fin.
+  - id: s-opt-methode
+    etape: scipy-contraintes
+    type: qcm
+    enonce: Un problème a une contrainte d'égalité et des bornes. Quelle méthode de `minimize` choisir parmi celles-ci ?
+    choix:
+      - "`BFGS`"
+      - "`L-BFGS-B`"
+      - "`SLSQP`"
+      - Aucune des trois
+    reponses: [2]
+    explication: |
+      `BFGS` n'accepte pas de contrainte et `L-BFGS-B` accepte seulement des bornes. `SLSQP` accepte les deux.
+  - id: s-opt-succes
+    etape: scipy-contraintes
+    type: vraifaux
+    enonce: Si `res.success` vaut `True`, la solution trouvée est forcément le minimum global.
+    reponse: false
+    explication: |
+      Faux : le critère d'arrêt est satisfait, rien de plus. L'arrêt peut être prématuré, ou le minimum seulement local.
+  - id: s-opt-kkt
+    etape: scipy-contraintes
+    type: numerique
+    enonce: "Deux actifs non corrélés ont des variances $0{,}09$ et $0{,}03$. Quel est le poids du premier dans le portefeuille de variance minimale, de somme $1$ ?"
+    reponse: 0.25
+    tolerance: 0.001
+    explication: |
+      $\Sigma w$ doit avoir ses deux coordonnées égales : $0{,}09w_1 = 0{,}03(1 - w_1)$, donc $w_1 = \frac{0{,}03}{0{,}12} = 0{,}25$.
+  - id: s-opt-gauss
+    etape: calibration
+    type: numerique
+    enonce: "Modèle $h(t, \\theta) = \\theta t$, données $(1 \\ ; \\ 2)$ et $(2 \\ ; \\ 3)$, départ $\\theta_0 = 0$. Que vaut $\\theta$ après un pas de Gauss-Newton ?"
+    reponse: 1.6
+    tolerance: 0.001
+    explication: |
+      $J = (1, 2)$ et $r = (2, 3)$, donc $\delta = \frac{1 \times 2 + 2 \times 3}{1 + 4} = 1{,}6$. Le modèle est linéaire : c'est déjà le minimum.
+  - id: s-opt-depart
+    etape: calibration
+    type: vraifaux
+    enonce: Dans une calibration non linéaire, le point de départ peut changer la solution obtenue.
+    reponse: true
+    explication: |
+      Vrai : la somme des carrés n'est en général pas convexe. L'algorithme peut s'arrêter dans une autre région.
+  - id: s-opt-residus
+    etape: calibration
+    type: qcm
+    enonce: Que faut-il fournir à `least_squares` ?
+    choix:
+      - Une fonction qui renvoie le vecteur des résidus, et un point de départ
+      - La somme des carrés déjà calculée
+      - Seulement les données
+      - La hessienne de la somme des carrés
+    reponses: [0]
+    explication: |
+      `least_squares` élève lui-même les résidus au carré et les additionne.

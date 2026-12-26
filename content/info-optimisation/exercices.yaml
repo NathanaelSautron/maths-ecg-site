@@ -1,0 +1,183 @@
+exercices:
+  - id: ex-opt-pas
+    palier: 1
+    minutes: 18
+    titre: Trois pas sur une parabole
+    enonce: |
+      Soit $f(x) = (x - 3)^2$ sur $\R$. On applique la descente de gradient depuis $x_0 = 0$, avec un pas $\rho > 0$.
+      1. Montrer que $x_{k+1} - 3 = (1 - 2\rho)(x_k - 3)$.
+      2. Calculer $x_1$ et $x_2$ pour $\rho = 0{,}25$, puis pour $\rho = 0{,}75$. Comparer.
+      3. Pour quels pas la suite converge-t-elle vers $3$ ? Que se passe-t-il pour $\rho = 0{,}5$ et pour $\rho = 1$ ?
+      4. Avec $\rho = 0{,}25$, combien d'étapes faut-il pour que $|x_k - 3| \leqslant 10^{-6}$ ?
+    indices:
+      - |
+        $f'(x) = 2(x - 3)$. Retranche $3$ à la relation de récurrence.
+      - |
+        $x_k - 3$ est une suite géométrique.
+      - |
+        Résous $3 \times 0{,}5^k \leqslant 10^{-6}$ avec le logarithme.
+    correction: |
+      1. $x_{k+1} = x_k - 2\rho(x_k - 3)$, donc $x_{k+1} - 3 = (1 - 2\rho)(x_k - 3)$.
+      2. Pour $\rho = 0{,}25$, l'écart à $3$ est multiplié par $0{,}5$ : $x_1 = 1{,}5$ et $x_2 = 2{,}25$. Pour $\rho = 0{,}75$, il est multiplié par $-0{,}5$ : $x_1 = 4{,}5$ et $x_2 = 2{,}25$. La vitesse est la même, mais la seconde suite oscille autour de $3$.
+      3. $x_k - 3 = (1 - 2\rho)^k \times (-3)$. La suite converge vers $3$ si et seulement si $|1 - 2\rho| < 1$, donc si $0 < \rho < 1$. C'est la condition $\rho < \frac{2}{L}$ avec $L = f'' = 2$. Pour $\rho = 0{,}5$, $x_1 = 3$ : le minimum est atteint en une étape. Pour $\rho = 1$, le facteur vaut $-1$ : la suite alterne entre $6$ et $0$.
+      4. On veut $3 \times 0{,}5^k \leqslant 10^{-6}$, donc
+         $$k \geqslant \frac{\ln(3 \times 10^6)}{\ln 2} \approx 21{,}5.$$
+         Il faut $22$ étapes.
+    bareme:
+      - critere: Relation de récurrence
+        points: 2
+      - critere: Calculs et comparaison
+        points: 2.5
+      - critere: Condition de convergence et cas particuliers
+        points: 3.5
+      - critere: Nombre d'étapes
+        points: 2
+    etapes: [descente]
+
+  - id: ex-opt-scipy
+    palier: 2
+    minutes: 26
+    titre: Trois erreurs dans un programme d'allocation
+    enonce: |
+      On cherche le portefeuille de variance minimale parmi trois actifs, avec $\sum w_i = 1$, $w_i \geqslant 0$ et au moins $30\,\%$ d'actions, c'est-à-dire $w_1 + w_2 \geqslant 0{,}3$. La matrice $\Sigma$ est celle du cours. Un stagiaire écrit, avec une matrice journalière :
+
+      ```python
+      import numpy as np
+      from scipy.optimize import minimize
+
+      Sigma_jour = np.array([[0.09, 0.048, 0], [0.048, 0.04, 0], [0, 0, 0.01]]) / 252
+      cons = [{'type': 'eq', 'fun': lambda w: np.sum(w)},
+              {'type': 'ineq', 'fun': lambda w: 0.3 - w[0] - w[1]}]
+      res = minimize(lambda w: np.dot(w, np.dot(Sigma_jour, w)), np.ones(3) / 3,
+                     method='SLSQP', bounds=[(0, 1)] * 3, constraints=cons)
+      ```
+
+      1. Trouver les trois erreurs ou imprudences et les corriger.
+      2. Sans la contrainte sur les actions, vérifier avec les conditions KKT que $w = (0 \ ; \ 0{,}2 \ ; \ 0{,}8)$ est optimal.
+      3. Avec cette contrainte, montrer que $w = (0 \ ; \ 0{,}3 \ ; \ 0{,}7)$ est optimal. On pourra écrire le lagrangien avec un multiplicateur $\eta \geqslant 0$ pour $0{,}3 - w_1 - w_2 \leqslant 0$.
+      4. Combien coûte la contrainte, en volatilité ?
+    indices:
+      - |
+        Une contrainte d'égalité est de la forme `fun(w) = 0`, une contrainte `'ineq'` de la forme `fun(w) >= 0`.
+      - |
+        Le terme $2\Sigma w$ se calcule à la main.
+      - |
+        Pour OBL, seul $\lambda$ intervient ; pour BBB, $\lambda$ et $\eta$ ; pour AAA, $\lambda$, $\eta$ et $\nu_1$.
+    correction: |
+      1. Première erreur : la somme doit valoir $1$, donc `np.sum(w) - 1`. Deuxième erreur : le signe de l'inégalité est inversé ; il faut `w[0] + w[1] - 0.3`. Troisième point : l'objectif journalier et son gradient sont si petits que la baisse prévue au premier pas passe sous la tolérance par défaut, $10^{-6}$ : l'algorithme s'arrête au départ. On multiplie l'objectif par une grande constante, par exemple $25\,200$, ce qui ne change pas le minimiseur.
+      2. $\Sigma w = (0{,}048 \times 0{,}2 \ ; \ 0{,}04 \times 0{,}2 \ ; \ 0{,}01 \times 0{,}8) = (0{,}0096 \ ; \ 0{,}008 \ ; \ 0{,}008)$. La stationnarité s'écrit $2(\Sigma w)_i + \lambda - \nu_i = 0$. Pour BBB et OBL, détenus, $\nu_i = 0$ et $\lambda = -0{,}016$ : c'est cohérent. Pour AAA, $\nu_1 = 0{,}0192 - 0{,}016 = 0{,}0032 \geqslant 0$. Le point est admissible et toutes les conditions KKT sont vérifiées. L'objectif est convexe et les contraintes sont affines : c'est un minimum global.
+      3. Le point est admissible : somme $1$, coordonnées positives, $w_1 + w_2 = 0{,}3$. On a $\Sigma w = (0{,}0144 \ ; \ 0{,}012 \ ; \ 0{,}007)$. Les conditions sont :
+         - OBL : $0{,}014 + \lambda = 0$, donc $\lambda = -0{,}014$ ;
+         - BBB : $0{,}024 + \lambda - \eta = 0$, donc $\eta = 0{,}010 \geqslant 0$ ;
+         - AAA : $0{,}0288 + \lambda - \eta - \nu_1 = 0$, donc $\nu_1 = 0{,}0048 \geqslant 0$.
+
+         La complémentarité est vérifiée : $w_1 = 0$ et la contrainte sur les actions est saturée. Le problème est convexe, donc $w$ est un minimum global.
+      4. La variance vaut $0{,}04 \times 0{,}09 + 0{,}01 \times 0{,}49 = 0{,}0085$, donc une volatilité de $9{,}22\,\%$, contre $8{,}94\,\%$. La contrainte coûte environ $0{,}28$ point de volatilité.
+    bareme:
+      - critere: Trois corrections
+        points: 3
+      - critere: Vérification KKT sans la contrainte
+        points: 2.5
+      - critere: Vérification KKT avec la contrainte
+        points: 3
+      - critere: Coût en volatilité
+        points: 1.5
+    etapes: [scipy-contraintes]
+
+  - id: ex-opt-quadratique
+    palier: 3
+    minutes: 38
+    titre: Le meilleur pas pour une fonction quadratique
+    origine: type concours
+    enonce: |
+      Soit $Q$ une matrice symétrique réelle d'ordre $n$, de valeurs propres $0 < m = \lambda_1 \leqslant \dots \leqslant \lambda_n = L$, et $b \in \R^n$. On pose $f(x) = \frac{1}{2}x^\top Qx - b^\top x$ et $x_{k+1} = x_k - \rho\nabla f(x_k)$, avec $\rho \in \R$.
+      1. Calculer $\nabla f(x)$. Montrer que $f$ a un unique point critique $x^*$ et que c'est un minimum global strict.
+      2. On note $e_k = x_k - x^*$. Montrer que $e_k = (I_n - \rho Q)^ke_0$.
+      3. Montrer que $x_k \to x^*$ pour tout $x_0$ si et seulement si $0 < \rho < \frac{2}{L}$.
+      4. On pose $q(\rho) = \max_i |1 - \rho\lambda_i|$. Montrer que $\|e_{k+1}\| \leqslant q(\rho)\|e_k\|$, puis que $q$ est minimale en $\rho = \frac{2}{m + L}$, où elle vaut $\frac{\kappa - 1}{\kappa + 1}$ avec $\kappa = \frac{L}{m}$.
+      5. Pour $\kappa = 100$, estimer le nombre d'étapes qui garantit de diviser l'erreur par $10^6$.
+    indices:
+      - |
+        Développe $f(x^* + h)$.
+      - |
+        Théorème spectral : décompose $e_0$ dans une base orthonormée de vecteurs propres de $Q$.
+      - |
+        $q(\rho) = \max(|1 - \rho m|, |1 - \rho L|)$. Minore-la par une combinaison bien choisie.
+    correction: |
+      1. $\nabla f(x) = Qx - b$, car $Q$ est symétrique. $0$ n'est pas valeur propre de $Q$, donc $Q$ est inversible et $x^* = Q^{-1}b$ est l'unique point critique. Pour $h \in \R^n$,
+         $$f(x^* + h) = f(x^*) + \langle Qx^* - b, h\rangle + \frac{1}{2}h^\top Qh = f(x^*) + \frac{1}{2}h^\top Qh \geqslant f(x^*) + \frac{m}{2}\|h\|^2.$$
+         C'est un minimum global strict.
+      2. Comme $b = Qx^*$, $e_{k+1} = e_k - \rho(Qx_k - Qx^*) = (I_n - \rho Q)e_k$. On conclut par récurrence.
+      3. Soit $(u_1, \dots, u_n)$ une base orthonormée de vecteurs propres de $Q$, avec $Qu_i = \lambda_iu_i$ (théorème spectral). Si $e_0 = \sum_i c_iu_i$, alors $e_k = \sum_i (1 - \rho\lambda_i)^kc_iu_i$.
+
+         Si $0 < \rho < \frac{2}{L}$, alors $0 < \rho\lambda_i < 2$ pour tout $i$, donc $|1 - \rho\lambda_i| < 1$ et $e_k \to 0$.
+
+         Réciproquement, supposons la convergence pour tout $x_0$. En prenant $e_0 = u_n$, on a $(1 - \rho L)^k \to 0$, donc $|1 - \rho L| < 1$, soit $0 < \rho < \frac{2}{L}$.
+      4. Par le théorème de Pythagore, si $e_k = \sum_i d_iu_i$,
+         $$\|e_{k+1}\|^2 = \sum_i (1 - \rho\lambda_i)^2d_i^2 \leqslant q(\rho)^2\|e_k\|^2.$$
+         La fonction $\lambda \mapsto |1 - \rho\lambda|$ est convexe : son maximum sur $[m, L]$ est atteint en une extrémité. Donc $q(\rho) = \max(|1 - \rho m|, |1 - \rho L|)$.
+
+         Pour tout $\rho$, $q(\rho) \geqslant 1 - \rho m$ et $q(\rho) \geqslant \rho L - 1$. On multiplie la première inégalité par $L$, la seconde par $m$, et on additionne : $(L + m)q(\rho) \geqslant L - m$. Donc $q(\rho) \geqslant \frac{L - m}{L + m} = \frac{\kappa - 1}{\kappa + 1}$. Pour $\rho = \frac{2}{m + L}$, $1 - \rho m = \frac{L - m}{L + m}$ et $1 - \rho L = -\frac{L - m}{L + m}$ : la borne est atteinte.
+      5. $q = \frac{99}{101}$. On veut $q^k \leqslant 10^{-6}$, donc $k \geqslant \frac{6\ln 10}{\ln(101/99)} \approx 690{,}8$, soit $691$ étapes. En ramenant les variables à la même échelle, on peut souvent réduire $\kappa$, et ce nombre chute.
+    bareme:
+      - critere: Gradient, point critique et minimum
+        points: 2
+      - critere: Expression de l'erreur
+        points: 1.5
+      - critere: Condition nécessaire et suffisante
+        points: 2.5
+      - critere: Majoration et pas optimal
+        points: 3
+      - critere: Application numérique
+        points: 1
+    etapes: [descente]
+
+  - id: ex-opt-frontiere
+    palier: 4
+    minutes: 45
+    titre: Frontière contrainte et calibration
+    origine: type concours
+    enonce: |
+      **Partie A.** On garde la matrice $\Sigma$ du cours. Les rendements espérés (probabilité historique) sont $\mu = (0{,}09 \ ; \ 0{,}06 \ ; \ 0{,}03)$. $V(r)$ est la variance minimale pour un rendement $r$, sans vente à découvert.
+      1. Montrer que $V$ est convexe sur $[0{,}03 \ ; \ 0{,}09]$. On admet que le minimum est toujours atteint.
+      2. Pour $r = 0{,}06$, montrer que les portefeuilles admissibles s'écrivent $w = (a, \ 1 - 2a, \ a)$ avec $a \in \left[0, \frac{1}{2}\right]$. En déduire $w$ optimal et $V(0{,}06)$.
+      3. Même question pour $r = 0{,}08$. Quelle contrainte est active ?
+
+      **Partie B.** Un modèle donne le prix d'un zéro-coupon de maturité $t$ : $h(t, \theta) = e^{-\theta t}$. On observe $0{,}96$ pour $t = 1$ et $0{,}90$ pour $t = 2$.
+
+      4. Écrire le pas de Gauss-Newton pour un seul paramètre $\theta$.
+      5. Calculer le premier pas depuis $\theta_0 = 0$, puis la somme des carrés avant et après.
+      6. Un collègue préfère une régression linéaire sur $\ln h$. Quel $\theta$ obtient-il ? Pourquoi les deux méthodes ne donnent-elles pas la même réponse ?
+    indices:
+      - |
+        Si $w$ convient pour $r$ et $w'$ pour $r'$, que dire de $tw + (1 - t)w'$ ?
+      - |
+        Élimine deux inconnues grâce aux deux égalités, puis étudie un trinôme en $a$.
+      - |
+        Avec un seul paramètre, $J$ est une colonne : $\delta = \frac{\sum_i J_ir_i}{\sum_i J_i^2}$.
+    correction: |
+      1. Soit $r, r' \in [0{,}03 \ ; \ 0{,}09]$, $w$ et $w'$ des portefeuilles optimaux associés, et $t \in [0, 1]$. Le portefeuille $w'' = tw + (1 - t)w'$ a pour somme $1$, ses poids sont positifs et son rendement est $tr + (1 - t)r'$ : il est admissible pour ce rendement. Comme $\Sigma$ est positive, $w \mapsto w^\top\Sigma w$ est convexe. Donc
+         $$V(tr + (1 - t)r') \leqslant w''^\top\Sigma w'' \leqslant tV(r) + (1 - t)V(r').$$
+      2. Notons $w = (a, b, c)$. En divisant la contrainte de rendement par $0{,}03$ : $3a + 2b + c = 2$ et $a + b + c = 1$. Par différence, $2a + b = 1$, donc $b = 1 - 2a$, puis $c = a$. Les poids sont positifs si et seulement si $0 \leqslant a \leqslant \frac{1}{2}$. La variance est
+         $$0{,}09a^2 + 0{,}04(1 - 2a)^2 + 0{,}01a^2 + 0{,}096a(1 - 2a) = 0{,}068a^2 - 0{,}064a + 0{,}04.$$
+         Ce trinôme est minimal en $a = \frac{0{,}064}{0{,}136} = \frac{8}{17} \approx 0{,}471$, qui est dans l'intervalle. Donc $w = \left(\frac{8}{17}, \frac{1}{17}, \frac{8}{17}\right)$ et $V(0{,}06) = 0{,}04 - \frac{0{,}064^2}{4 \times 0{,}068} \approx 0{,}02494$, soit une volatilité de $15{,}8\,\%$. À rendement égal, le portefeuille $100\,\%$ BBB a une volatilité de $20\,\%$.
+      3. $3a + 2b + c = \frac{8}{3}$ et $a + b + c = 1$ donnent $b = \frac{5}{3} - 2a$ et $c = a - \frac{2}{3}$, avec $a \in \left[\frac{2}{3}, \frac{5}{6}\right]$. La variance est
+         $$0{,}09a^2 + 0{,}04\left(\tfrac{5}{3} - 2a\right)^2 + 0{,}01\left(a - \tfrac{2}{3}\right)^2 + 0{,}096a\left(\tfrac{5}{3} - 2a\right) = 0{,}068a^2 - 0{,}12a + C,$$
+         où $C$ est une constante. Le sommet, $a = \frac{0{,}12}{0{,}136} \approx 0{,}882$, dépasse $\frac{5}{6}$ : la variance décroît sur l'intervalle. Le minimum est en $a = \frac{5}{6}$ : $w = \left(\frac{5}{6}, 0, \frac{1}{6}\right)$. La contrainte $w_2 \geqslant 0$ est active. $V(0{,}08) = 0{,}09 \times \frac{25}{36} + 0{,}01 \times \frac{1}{36} \approx 0{,}0628$, soit une volatilité de $25{,}1\,\%$.
+      4. $J_i = -t_ie^{-\theta t_i}$ et $r_i = y_i - e^{-\theta t_i}$. Le pas est $\delta = \frac{\sum_i J_ir_i}{\sum_i J_i^2}$.
+      5. En $\theta_0 = 0$ : $J = (-1, -2)$ et $r = (-0{,}04 \ ; \ -0{,}10)$. Donc $\delta = \frac{0{,}04 + 0{,}20}{1 + 4} = 0{,}048$ et $\theta_1 = 0{,}048$. Avant : $S(0) = 0{,}0016 + 0{,}01 = 0{,}0116$. Après : $e^{-0{,}048} \approx 0{,}95313$ et $e^{-0{,}096} \approx 0{,}90846$, donc $S(0{,}048) \approx 0{,}00687^2 + 0{,}00846^2 \approx 0{,}000119$. En poursuivant, on trouve $\theta \approx 0{,}0501$.
+      6. Le modèle devient $-\ln h = \theta t$, une droite passant par l'origine. Les moindres carrés donnent
+         $$\theta = \frac{-\ln(0{,}96) - 2\ln(0{,}90)}{1 + 4} \approx \frac{0{,}04082 + 0{,}21072}{5} \approx 0{,}0503.$$
+         Les deux méthodes ne minimisent pas la même quantité : la première mesure des écarts de **prix**, la seconde des écarts de **logarithmes**. Elles coïncident si l'ajustement est parfait ; sinon, elles diffèrent en général. Le choix dépend de ce que l'on veut reproduire.
+    bareme:
+      - critere: Convexité de la frontière
+        points: 2
+      - critere: Portefeuille optimal pour $r = 0{,}06$
+        points: 2
+      - critere: Portefeuille optimal pour $r = 0{,}08$ et contrainte active
+        points: 2
+      - critere: Gauss-Newton, formule et premier pas
+        points: 2.5
+      - critere: Comparaison avec la régression sur les logarithmes
+        points: 1.5
+    etapes: [scipy-contraintes, calibration]

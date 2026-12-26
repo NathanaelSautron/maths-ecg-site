@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-opt-descente
+    type: formule
+    recto: Itération de la descente de gradient à pas fixe ?
+    verso: |
+      $x_{k+1} = x_k - \rho\nabla f(x_k)$, avec $\rho > 0$.
+  - id: fc-opt-seuil
+    type: hypotheses
+    recto: "Cas quadratique : pour quels pas y a-t-il convergence depuis tout départ ?"
+    verso: |
+      $0 < \rho < \frac{2}{L}$, où $L$ est la plus grande valeur propre de $Q$, supposée symétrique à valeurs propres strictement positives.
+  - id: fc-opt-meilleur
+    type: formule
+    recto: Meilleur pas fixe et vitesse, dans le cas quadratique ?
+    verso: |
+      $\rho = \frac{2}{m + L}$ (celui qui minimise le facteur garanti). L'erreur est multipliée par au plus $\frac{\kappa - 1}{\kappa + 1}$ à chaque étape, avec $\kappa = \frac{L}{m}$.
+  - id: fc-opt-armijo
+    type: formule
+    recto: Condition d'Armijo ?
+    verso: |
+      $f(x - tg) \leqslant f(x) - \alpha t\|g\|^2$ avec $g = \nabla f(x)$. Tant qu'elle est fausse, on divise $t$ par $2$.
+  - id: fc-opt-methodes
+    type: methode
+    recto: Quelle méthode de `minimize` choisir ?
+    verso: |
+      Sans contrainte : `BFGS`. Bornes seulement : `L-BFGS-B`. Égalités et inégalités : `SLSQP`.
+  - id: fc-opt-signe
+    type: hypotheses
+    recto: "Que signifie une contrainte `'ineq'` dans `scipy` ?"
+    verso: |
+      `fun(x) >= 0`. C'est l'inverse de la convention KKT $g(x) \leqslant 0$.
+  - id: fc-opt-succes
+    type: methode
+    recto: "`res.success` vaut `True` : que reste-t-il à vérifier ?"
+    verso: |
+      Les contraintes, les conditions KKT, d'autres points de départ, et l'échelle de l'objectif par rapport à `ftol`.
+  - id: fc-opt-kkt
+    type: formule
+    recto: Contrôler un portefeuille de variance minimale avec $w_i \geqslant 0$ ?
+    verso: |
+      $w$ est admissible (somme $1$, poids positifs), et $(\Sigma w)_i$ est le même pour tous les actifs détenus, et au moins aussi grand pour les actifs écartés.
+  - id: fc-opt-gauss
+    type: formule
+    recto: Pas de Gauss-Newton ?
+    verso: |
+      $J^\top J\,\delta = J^\top r$, avec $r_i = y_i - h(t_i, \theta)$ et $J$ de rang $p$. Puis $\theta \leftarrow \theta + \delta$.
+  - id: fc-opt-calibration
+    type: methode
+    recto: Précautions pour une calibration non linéaire ?
+    verso: |
+      Départ raisonnable, plusieurs essais, bornes sur les paramètres, tracé de la courbe ajustée. $S$ n'est en général pas convexe.

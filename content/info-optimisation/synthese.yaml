@@ -1,0 +1,22 @@
+resume: "On descend le long du gradient avec un pas ni trop grand ni trop petit. Avec des contraintes, on pose bien le problème, puis on contrôle la solution."
+sections:
+  - titre: Descente à pas fixe
+    statut: demontre
+    contenu: |
+      Cas quadratique ($Q$ symétrique, valeurs propres strictement positives, de $m$ à $L$) : convergence depuis tout départ si et seulement si $0 < \rho < \frac{2}{L}$. Pas qui minimise le facteur garanti : $\frac{2}{m + L}$. Cas général (gradient $L$-lipschitzien, $f$ minorée, $0 < \rho < \frac{2}{L}$) : $\nabla f(x_k) \to 0$.
+  - titre: Recherche linéaire
+    statut: demontre
+    contenu: |
+      Armijo : diviser $t$ par $2$ jusqu'à $f(x - tg) \leqslant f(x) - \alpha t\|g\|^2$. La boucle s'arrête toujours si $g \neq 0$.
+  - titre: "scipy.optimize"
+    statut: simplifie
+    contenu: |
+      `L-BFGS-B` pour des bornes, `SLSQP` pour des contraintes, avec `'ineq'` : `fun(x) >= 0`. Mettre l'objectif à l'échelle, ne pas se fier à `success` seul.
+  - titre: Contrôle par KKT
+    statut: demontre
+    contenu: |
+      Problème convexe : un point admissible qui vérifie KKT est un minimum global (preuve au chapitre 7.3).
+  - titre: Calibration
+    statut: simplifie
+    contenu: |
+      Gauss-Newton : $J^\top J\,\delta = J^\top r$. Un seul pas suffit si le modèle est linéaire. Sinon, plusieurs départs et des bornes.

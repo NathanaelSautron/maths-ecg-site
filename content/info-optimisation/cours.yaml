@@ -1,0 +1,211 @@
+rappelECT: |
+  **En 5 minutes.** Pour minimiser une fonction dérivable $f$ sur un intervalle ouvert, on cherche les points où $f'(x) = 0$, puis on étudie le signe de $f'$. Quand $f$ est convexe, un point critique est un minimum global.
+
+  Avec plusieurs variables, $f'$ devient le **gradient** $\nabla f$, vecteur des dérivées partielles. Il indique la direction de plus forte montée.
+
+  Souvent, l'équation $\nabla f(x) = 0$ n'a pas de solution explicite, ou il y a des contraintes. On calcule alors une suite de points qui s'approche du minimum.
+
+  **Périmètre.** Tout ce chapitre dépasse le programme ECG : il applique les chapitres 4.2 (extrema) et 7.3 (conditions KKT) à des calculs réels.
+
+etapes:
+  - id: descente
+    titre: Descente de gradient à pas fixe
+    viz: descente-gradient
+    intuition: |
+      Tu es sur une montagne, dans le brouillard. Tu sens seulement la pente sous tes pieds. Tu fais un pas dans la direction de plus forte descente, puis tu recommences. Des pas trop petits : tu avances à peine. Des pas trop grands : tu sautes par-dessus la vallée.
+    exemple: |
+      $f(x, y) = \frac{1}{2}(x^2 + 9y^2)$, donc $\nabla f(x, y) = (x, 9y)$. On part de $(9, 1)$, où $f = 45$, avec un pas $\rho = 0{,}2$ :
+      - $x$ est multiplié par $1 - 0{,}2 = 0{,}8$ à chaque étape ;
+      - $y$ est multiplié par $1 - 1{,}8 = -0{,}8$ : il change de signe à chaque étape.
+
+      On obtient $(7{,}2 \ ; \ -0{,}8)$ avec $f = 28{,}8$, puis $(5{,}76 \ ; \ 0{,}64)$. Avec $\rho = 0{,}25$, $y$ est multiplié par $-1{,}25$ : la suite **diverge**.
+    enonce: |
+      **Algorithme.** $x_0$ donné, puis $x_{k+1} = x_k - \rho\nabla f(x_k)$, avec un pas $\rho > 0$.
+
+      **Théorème 1 (cas quadratique).** Soit $f(x) = \frac{1}{2}x^\top Qx - b^\top x$, où $Q$ est symétrique, de plus petite valeur propre $m > 0$ et de plus grande valeur propre $L$. Alors $f$ a un unique minimum $x^* = Q^{-1}b$, et la suite converge vers $x^*$ pour **tout** point de départ si et seulement si
+      $$0 < \rho < \frac{2}{L}.$$
+      Le meilleur pas, dans le pire des cas, est $\rho = \frac{2}{m + L}$. L'erreur est alors multipliée à chaque étape par au plus $\frac{\kappa - 1}{\kappa + 1}$, où $\kappa = \frac{L}{m}$ est le **conditionnement**. La preuve est faite dans l'exercice 3.
+
+      **Théorème 2 (cas général).** Soit $f$ de classe $\mathcal{C}^1$ sur $\R^n$, minorée, dont le gradient vérifie $\|\nabla f(x) - \nabla f(y)\| \leqslant L\|x - y\|$ pour tous $x, y$, avec $L > 0$. Si $0 < \rho < \frac{2}{L}$, alors $f(x_k)$ décroît et $\nabla f(x_k) \to 0$.
+
+      **Preuve.** Pour $x, h \in \R^n$, la dérivée de $t \mapsto f(x + th)$ est $\langle \nabla f(x + th), h\rangle$. Donc, avec l'inégalité de Cauchy-Schwarz,
+      $$f(x + h) - f(x) - \langle \nabla f(x), h\rangle = \int_0^1 \langle \nabla f(x + th) - \nabla f(x), h\rangle\,dt \leqslant \int_0^1 Lt\|h\|^2\,dt = \frac{L}{2}\|h\|^2.$$
+      Avec $h = -\rho\nabla f(x_k)$ :
+      $$f(x_{k+1}) \leqslant f(x_k) - \rho\left(1 - \frac{\rho L}{2}\right)\|\nabla f(x_k)\|^2.$$
+      La parenthèse est strictement positive : $f(x_k)$ décroît. Elle est minorée, donc elle converge, et $f(x_k) - f(x_{k+1}) \to 0$. D'où $\nabla f(x_k) \to 0$. $\square$
+    piege: |
+      $\nabla f(x_k) \to 0$ ne garantit pas un minimum **global**. Si $f$ n'est pas convexe, la suite peut s'approcher d'un minimum local. Elle peut même ne pas converger. Et si les variables ont des échelles très différentes, $\kappa$ est grand et la descente devient très lente.
+    question:
+      id: q-opt-pas
+      type: numerique
+      enonce: Pour $f(x, y) = \frac{1}{2}(2x^2 + 8y^2)$, quel est le meilleur pas fixe, au sens du théorème 1 ?
+      reponse: 0.2
+      tolerance: 0.001
+      explication: |
+        $Q$ est diagonale, de valeurs propres $m = 2$ et $L = 8$. Le meilleur pas est $\frac{2}{2 + 8} = 0{,}2$.
+
+  - id: recherche-lineaire
+    titre: Recherche linéaire
+    intuition: |
+      En pratique, on ne connaît pas $L$. On essaie un grand pas. S'il ne fait pas assez baisser $f$, on le divise par deux, et ainsi de suite. À chaque étape, l'algorithme choisit donc son pas tout seul.
+    exemple: |
+      $f(x) = x^2$ en $x_0 = 1$, avec $\alpha = 0{,}25$ et un premier essai $t = 1$. On a $f'(1) = 2$.
+      - $t = 1$ : on arrive en $-1$, où $f = 1$. Il fallait au plus $1 - 0{,}25 \times 1 \times 4 = 0$ : refusé.
+      - $t = 0{,}5$ : on arrive en $0$, où $f = 0$. Il fallait au plus $1 - 0{,}25 \times 0{,}5 \times 4 = 0{,}5$ : accepté.
+    enonce: |
+      **Règle d'Armijo.** On fixe $\alpha \in \left]0, \frac{1}{2}\right]$ et un premier pas $t_0 > 0$. En $x$, avec $g = \nabla f(x) \neq 0$, on divise $t$ par $2$ tant que la condition suivante est fausse :
+      $$f(x - tg) \leqslant f(x) - \alpha t\|g\|^2.$$
+
+      **La boucle s'arrête toujours.** En effet, $f(x - tg) = f(x) - t\|g\|^2 + o(t)$ quand $t \to 0$. Donc
+      $$\frac{f(x) - f(x - tg)}{t\|g\|^2} \underset{t \to 0^+}{\longrightarrow} 1 > \alpha,$$
+      et la condition est vraie dès que $t$ est assez petit. $\square$
+
+      **Avec des contraintes simples.** Si l'on sait projeter sur l'ensemble admissible, on peut projeter après chaque pas : c'est la descente de gradient **projetée**, présentée au chapitre 7.3. L'étape suivante utilise plutôt un solveur.
+
+      **Critère d'arrêt.** On arrête la descente quand $\|\nabla f(x_k)\|$ est inférieur à une tolérance, avec un nombre maximal d'itérations par sécurité.
+
+      ```python
+      import numpy as np
+
+      def descente(f, grad, x, alpha=0.25, eps=1e-8, nmax=10000):
+          k = 0
+          g = grad(x)
+          while np.dot(g, g) > eps ** 2 and k < nmax:
+              t = 1
+              while f(x - t * g) > f(x) - alpha * t * np.dot(g, g):
+                  t = t / 2
+              x = x - t * g
+              g = grad(x)
+              k = k + 1
+          return x, k
+      ```
+    piege: |
+      Exiger seulement $f(x_{k+1}) < f(x_k)$ ne suffit pas : les baisses peuvent devenir si petites que la suite s'arrête loin du minimum. La condition d'Armijo impose une baisse **proportionnelle** au pas.
+
+      Attention aussi aux arrondis : très près du minimum, la baisse demandée peut être plus petite que la précision des flottants. On évite donc une tolérance trop sévère.
+    question:
+      id: q-opt-armijo
+      type: qcm
+      enonce: Que fait la recherche linéaire quand la condition d'Armijo n'est pas vérifiée ?
+      choix:
+        - Elle change la direction de descente
+        - Elle arrête l'algorithme
+        - Elle réduit le pas, puis teste à nouveau
+        - Elle augmente le pas
+      reponses: [2]
+      explication: |
+        La direction reste $-\nabla f(x)$. Seul le pas est divisé par $2$, jusqu'à ce que la baisse soit suffisante.
+
+  - id: scipy-contraintes
+    titre: "scipy.optimize.minimize et portefeuilles sous contraintes"
+    intuition: |
+      `minimize` contient des méthodes plus rapides que la descente simple. On lui donne une fonction, un point de départ, des bornes et des contraintes. Ton travail consiste surtout à bien **poser** le problème, puis à **contrôler** la réponse.
+    exemple: |
+      **Portefeuille de variance minimale sans vente à découvert** (matrice $\Sigma$ de l'exemple de finance) :
+
+      ```python
+      import numpy as np
+      from scipy.optimize import minimize
+
+      Sigma = np.array([[0.09, 0.048, 0], [0.048, 0.04, 0], [0, 0, 0.01]])
+
+      def variance(w):
+          return 100 * np.dot(w, np.dot(Sigma, w))    # échelle : évite un arrêt prématuré
+
+      somme = {'type': 'eq', 'fun': lambda w: np.sum(w) - 1}
+      res = minimize(variance, np.ones(3) / 3, method='SLSQP',
+                     bounds=[(0, 1)] * 3, constraints=[somme])
+      print(res.success, res.x)        # True, environ [0, 0.2, 0.8]
+      ```
+    enonce: |
+      **Quelle méthode ?**
+
+      | Problème | Méthode | Ce qu'elle accepte |
+      |---|---|---|
+      | Sans contrainte | `BFGS` | ni bornes, ni contraintes |
+      | Bornes seulement | `L-BFGS-B` | $a_i \leqslant x_i \leqslant b_i$, nombreuses variables |
+      | Égalités, inégalités, bornes | `SLSQP` | problèmes réguliers de taille modérée |
+
+      **Convention de signe.** Une contrainte `'type': 'ineq'` signifie `fun(x) >= 0`. C'est l'**inverse** de la convention $g_j(x) \leqslant 0$ du chapitre 7.3.
+
+      **Frontière efficiente sous contrainte.** Pour un rendement cible $r$, on résout
+      $$V(r) = \min_w w^\top\Sigma w \qquad \text{sous} \qquad \sum_i w_i = 1, \quad \mu^\top w = r, \quad w_i \geqslant 0.$$
+      On recommence pour plusieurs valeurs de $r$, comprises entre $\min_i \mu_i$ et $\max_i \mu_i$. La **frontière efficiente** ne garde que les rendements $r$ supérieurs ou égaux à celui du portefeuille de variance minimale.
+
+      **Contrôle par KKT.** $\Sigma$ est symétrique positive et les contraintes sont affines, donc le problème est convexe : un point admissible qui vérifie les conditions KKT est un minimum **global** (chapitre 7.3). Pour la variance minimale, un portefeuille $w$ **admissible** est optimal si les nombres $(\Sigma w)_i$ sont égaux pour tous les actifs détenus, et au moins aussi grands pour les actifs écartés.
+
+      En effet, le lagrangien est $w^\top\Sigma w + \lambda\left(\sum_i w_i - 1\right) - \sum_i \nu_iw_i$. Soit $c$ la valeur commune des $(\Sigma w)_i$ pour les actifs détenus. On pose $\lambda = -2c$ et $\nu_i = 2(\Sigma w)_i - 2c$. Alors $2(\Sigma w)_i + \lambda - \nu_i = 0$, $\nu_i \geqslant 0$ et $\nu_iw_i = 0$ : KKT est vérifié. $\square$
+
+      Ici, $\Sigma w = (0{,}0096 \ ; \ 0{,}008 \ ; \ 0{,}008)$ : le contrôle réussit.
+    piege: |
+      `res.success` vaut `True` quand le critère d'arrêt est atteint, **pas** quand le minimum est trouvé. Si l'objectif et son gradient sont très petits (variances journalières), `SLSQP` peut s'arrêter au point de départ. Mets l'objectif à l'échelle de $1$, change de point de départ et contrôle les conditions KKT.
+    question:
+      id: q-opt-ineq
+      type: qcm
+      enonce: "On veut imposer $w_1 + w_2 \\leqslant 0{,}4$ avec `SLSQP`. Quelle fonction faut-il donner à une contrainte de type `'ineq'` ?"
+      choix:
+        - "`lambda w: 0.4 - w[0] - w[1]`"
+        - "`lambda w: w[0] + w[1] - 0.4`"
+        - "`lambda w: w[0] + w[1] <= 0.4`"
+        - "`lambda w: w[0] + w[1]`"
+      reponses: [0]
+      explication: |
+        La fonction doit être positive ou nulle quand la contrainte est respectée : $0{,}4 - w_1 - w_2 \geqslant 0$.
+
+  - id: calibration
+    titre: Calibration par moindres carrés non linéaires
+    intuition: |
+      Calibrer, c'est régler les paramètres d'un modèle pour que ses prix ou ses taux collent aux observations. Si le modèle était linéaire en ses paramètres, ce serait une régression. Sinon, on le remplace près du point courant par son approximation linéaire, on résout la régression, et on recommence.
+    exemple: |
+      Une courbe de taux (en $\%$) est modélisée par $h(T) = a + b\,e^{-cT}$ : $a$ est le taux long, $a + b$ le taux court, $c$ la vitesse de passage de l'un à l'autre.
+
+      ```python
+      import numpy as np
+      from scipy.optimize import least_squares
+
+      T = np.array([0.5, 1, 2, 3, 5, 7, 10, 20])
+      taux = np.array([2.10, 2.24, 2.48, 2.66, 2.93, 3.09, 3.21, 3.31])
+
+      def residus(p):
+          return p[0] + p[1] * np.exp(-p[2] * T) - taux
+
+      res = least_squares(residus, [3, -1, 1])
+      print(res.x)                          # environ [3.322, -1.391, 0.251]
+      print(np.max(np.abs(residus(res.x)))) # environ 0.008
+      ```
+
+      Le plus grand écart est d'environ $0{,}8$ point de base.
+    enonce: |
+      **Problème.** Données $(t_i, y_i)$ pour $1 \leqslant i \leqslant n$, modèle $h(t, \theta)$ avec $\theta \in \R^p$. On minimise
+      $$S(\theta) = \sum_{i=1}^n \big(y_i - h(t_i, \theta)\big)^2 = \|r(\theta)\|^2, \qquad r_i(\theta) = y_i - h(t_i, \theta).$$
+
+      **Algorithme de Gauss-Newton.** Soit $J$ la matrice de coefficients $J_{ij} = \frac{\partial h}{\partial \theta_j}(t_i, \theta)$. Près de $\theta$, $h(t_i, \theta + \delta) \approx h(t_i, \theta) + (J\delta)_i$. On minimise donc $\|r - J\delta\|^2$ : c'est une régression linéaire. Si $J$ est de rang $p$, sa solution est donnée par les équations normales
+      $$J^\top J\,\delta = J^\top r,$$
+      puis on remplace $\theta$ par $\theta + \delta$.
+
+      **Lien avec la descente.** $\nabla S(\theta) = -2J^\top r$. Si $\delta \neq 0$, alors
+      $$\langle \nabla S(\theta), \delta\rangle = -2\,\delta^\top J^\top J\,\delta = -2\|J\delta\|^2 < 0 :$$
+      $\delta$ est une direction de descente. Un pas entier peut toutefois être trop grand. `least_squares` contrôle donc la longueur du pas.
+    piege: |
+      $S$ n'est en général pas convexe. Avec le départ $c = -1$ au lieu de $c = 1$, le même programme renvoie des valeurs énormes, de l'ordre de $a \approx -6\,000$ et $b \approx 6\,000$ : l'ajustement est presque une droite, et les paramètres n'ont aucun sens. Choisis un départ raisonnable, essaies-en plusieurs, impose des bornes, et regarde la courbe obtenue.
+    question:
+      id: q-opt-gn
+      type: vraifaux
+      enonce: Si le modèle $h$ est linéaire en $\theta$ et si $J$ est de rang $p$, un seul pas de Gauss-Newton donne le minimum de $S$, quel que soit le point de départ.
+      reponse: true
+      explication: |
+        Vrai : l'approximation linéaire est alors exacte. Le pas résout directement la régression.
+
+methodes:
+  - id: m-opt-poser
+    si: On te demande de résoudre numériquement un problème avec contraintes.
+    alors: |
+      1) Écris un **minimum**, quitte à changer le signe. 2) Mets l'objectif à l'échelle de $1$. 3) Traduis les bornes par `bounds`, les égalités par `'eq'`, les inégalités par `'ineq'` sous la forme `fun(x) >= 0`. 4) Donne un départ raisonnable.
+  - id: m-opt-controler
+    si: Un solveur vient de te donner une solution.
+    alors: |
+      Vérifie les contraintes, teste deux ou trois autres départs, contrôle les conditions KKT, et compare à un cas dont tu connais la réponse exacte. Ne te contente pas de `success`.
+  - id: m-opt-diverge
+    si: Ta descente de gradient diverge ou n'avance pas.
+    alors: |
+      Elle diverge : réduis le pas ou utilise la règle d'Armijo. Elle zigzague ou avance lentement : ramène les variables à des échelles comparables. Et vérifie ton gradient avec un taux d'accroissement.

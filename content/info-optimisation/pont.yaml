@@ -1,0 +1,15 @@
+pont:
+  titre: L'optimisation numérique dans les métiers de la finance
+  sections:
+    - titre: "L'optimiseur amplifie les erreurs d'estimation"
+      contenu: |
+        Un portefeuille optimisé tend à surpondérer les actifs dont le rendement est surestimé et le risque sous-estimé. Une petite erreur sur $\mu$ peut bouleverser les poids. Les remèdes usuels : poids positifs, plafonds par actif, réduction de $\Sigma$ vers une matrice plus simple. Imposer $w_i \geqslant 0$ améliore souvent la stabilité, même quand la vente à découvert est permise.
+    - titre: "Calibrer un modèle d'options"
+      contenu: |
+        On cherche les paramètres qui rapprochent les prix du modèle des prix de marché. Ces paramètres décrivent la probabilité **risque-neutre**, pas la fréquence historique des événements. On vérifie leur stabilité d'un jour à l'autre : des paramètres qui sautent alors que les prix bougent peu signalent un problème mal posé.
+    - titre: "De la descente de gradient à l'apprentissage automatique"
+      contenu: |
+        Entraîner un réseau de neurones, c'est minimiser une erreur moyenne sur des millions de données. Calculer le gradient complet coûterait trop cher : on l'estime à chaque étape sur un petit échantillon tiré au hasard. C'est la descente de gradient **stochastique**. Le choix du pas, appelé taux d'apprentissage, y est aussi délicat que dans ce chapitre.
+    - titre: "Pourquoi les méthodes quasi-Newton vont plus vite"
+      contenu: |
+        La méthode de Newton utilise la hessienne : $x_{k+1} = x_k - \nabla^2f(x_k)^{-1}\nabla f(x_k)$. Sur une fonction quadratique strictement convexe, elle trouve le minimum en une étape, quel que soit le conditionnement. `BFGS` évite de calculer la hessienne : il en construit une approximation à partir des gradients successifs. `L-BFGS-B` n'en garde qu'un résumé en mémoire, ce qui convient aux problèmes à très nombreuses variables.

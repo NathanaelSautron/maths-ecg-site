@@ -1,0 +1,198 @@
+code:
+  - id: opt-descente
+    langage: python
+    horsProgramme: true
+    titre: "Descente de gradient avec recherche linéaire"
+    consigne: |
+      Complète la boucle qui divise le pas par $2$ tant que la condition d'Armijo est fausse, puis la mise à jour de `x`. On teste sur une fonction quadratique dont le minimum est connu.
+    code: |
+      import numpy as np
+
+      def descente(f, grad, x, alpha=0.25, eps=1e-6, nmax=5000):
+          k = 0
+          g = grad(x)
+          while np.dot(g, g) > eps ** 2 and k < nmax:
+              t = 1
+              # À COMPLÉTER : diviser t par 2 tant que f(x - t g) > f(x) - alpha t ||g||^2
+              # À COMPLÉTER : mettre à jour x
+              g = grad(x)
+              k = k + 1
+          return x, k
+
+      Q = np.array([[1, 0], [0, 9]])
+      b = np.array([2, 9])
+
+      def f(x):
+          return 0.5 * np.dot(x, np.dot(Q, x)) - np.dot(b, x)
+
+      def grad(x):
+          return np.dot(Q, x) - b
+
+      print(descente(f, grad, np.array([9.0, 3.0])))
+    solution: |
+      import numpy as np
+
+      def descente(f, grad, x, alpha=0.25, eps=1e-6, nmax=5000):
+          k = 0
+          g = grad(x)
+          while np.dot(g, g) > eps ** 2 and k < nmax:
+              t = 1
+              while f(x - t * g) > f(x) - alpha * t * np.dot(g, g):
+                  t = t / 2
+              x = x - t * g
+              g = grad(x)
+              k = k + 1
+          return x, k
+
+      Q = np.array([[1, 0], [0, 9]])
+      b = np.array([2, 9])
+
+      def f(x):
+          return 0.5 * np.dot(x, np.dot(Q, x)) - np.dot(b, x)
+
+      def grad(x):
+          return np.dot(Q, x) - b
+
+      print(descente(f, grad, np.array([9.0, 3.0])))
+    test: |
+      _x, _k = descente(f, grad, np.array([9.0, 3.0]))
+      assert np.max(np.abs(_x - np.array([2, 1]))) < 1e-5, "Le minimum est la solution de Qx = b, c'est-à-dire (2, 1)."
+      assert _k < 500, "Le pas doit rester assez grand : divise-le par 2 seulement si nécessaire."
+      _x, _k = descente(lambda x: np.sum(np.exp(x) - x), lambda x: np.exp(x) - 1, np.array([1.5, -2.0]))
+      assert np.max(np.abs(_x)) < 1e-5, "La fonction doit aussi marcher pour une fonction non quadratique."
+
+  - id: opt-frontiere
+    langage: python
+    horsProgramme: true
+    titre: "Frontière efficiente sans vente à découvert"
+    consigne: |
+      Complète les contraintes de `portefeuille(r)`, qui renvoie les poids de variance minimale pour un rendement espéré `r`, avec des poids positifs. Attention à l'échelle : l'objectif et la contrainte de rendement sont multipliés par $100$.
+    code: |
+      import numpy as np
+      from scipy.optimize import minimize
+      import matplotlib.pyplot as plt
+
+      Sigma = np.array([[0.09, 0.048, 0], [0.048, 0.04, 0], [0, 0, 0.01]])
+      mu = np.array([0.09, 0.06, 0.03])
+
+      def variance(w):
+          return np.dot(w, np.dot(Sigma, w))
+
+      def portefeuille(r):
+          cons = [
+              # À COMPLÉTER : somme des poids égale à 1
+              # À COMPLÉTER : rendement espéré égal à r, multiplié par 100
+          ]
+          res = minimize(lambda w: 100 * variance(w), np.ones(3) / 3, method='SLSQP',
+                         bounds=[(0, 1)] * 3, constraints=cons, options={'ftol': 1e-10})
+          return res.x
+
+      rendements = np.linspace(0.036, 0.085, 25)
+      vols = np.zeros(25)
+      for k in range(25):
+          vols[k] = np.sqrt(variance(portefeuille(rendements[k])))
+      print(np.round(portefeuille(0.06), 4))
+
+      plt.plot(100 * vols, 100 * rendements)
+      plt.xlabel("Volatilité (%)")
+      plt.ylabel("Rendement espéré (%)")
+      plt.title("Frontière efficiente, poids positifs")
+      plt.show()
+    solution: |
+      import numpy as np
+      from scipy.optimize import minimize
+      import matplotlib.pyplot as plt
+
+      Sigma = np.array([[0.09, 0.048, 0], [0.048, 0.04, 0], [0, 0, 0.01]])
+      mu = np.array([0.09, 0.06, 0.03])
+
+      def variance(w):
+          return np.dot(w, np.dot(Sigma, w))
+
+      def portefeuille(r):
+          cons = [
+              {'type': 'eq', 'fun': lambda w: np.sum(w) - 1},
+              {'type': 'eq', 'fun': lambda w: 100 * (np.dot(mu, w) - r)},
+          ]
+          res = minimize(lambda w: 100 * variance(w), np.ones(3) / 3, method='SLSQP',
+                         bounds=[(0, 1)] * 3, constraints=cons, options={'ftol': 1e-10})
+          return res.x
+
+      rendements = np.linspace(0.036, 0.085, 25)
+      vols = np.zeros(25)
+      for k in range(25):
+          vols[k] = np.sqrt(variance(portefeuille(rendements[k])))
+      print(np.round(portefeuille(0.06), 4))
+
+      plt.plot(100 * vols, 100 * rendements)
+      plt.xlabel("Volatilité (%)")
+      plt.ylabel("Rendement espéré (%)")
+      plt.title("Frontière efficiente, poids positifs")
+      plt.show()
+    test: |
+      _w = portefeuille(0.06)
+      assert abs(np.sum(_w) - 1) < 1e-6, "La somme des poids doit valoir 1."
+      assert abs(np.dot(mu, _w) - 0.06) < 1e-6, "Le rendement espéré doit valoir r."
+      assert np.max(np.abs(_w - np.array([8, 1, 8]) / 17)) < 1e-3, "Compare avec la solution exacte de l'exercice 4 : (8/17, 1/17, 8/17)."
+      assert np.max(np.abs(portefeuille(0.08) - np.array([5 / 6, 0, 1 / 6]))) < 1e-3, "Pour r = 8 %, BBB doit être écarté."
+
+  - id: opt-calibration
+    langage: python
+    horsProgramme: true
+    titre: "Calibrer une courbe de taux"
+    consigne: |
+      Écris la fonction `residus(p)` du modèle $h(T) = a + b\,e^{-cT}$, avec `p = [a, b, c]`, puis calibre-la. Interprète le taux long $a$ et le taux court $a + b$.
+    code: |
+      import numpy as np
+      from scipy.optimize import least_squares
+      import matplotlib.pyplot as plt
+
+      T = np.array([0.5, 1, 2, 3, 5, 7, 10, 20])
+      taux = np.array([2.10, 2.24, 2.48, 2.66, 2.93, 3.09, 3.21, 3.31])
+
+      def modele(p, T):
+          # À COMPLÉTER : a + b exp(-c T)
+          return p[0] + 0 * T
+
+      def residus(p):
+          # À COMPLÉTER : modèle moins observations
+          return np.zeros(len(T))
+
+      res = least_squares(residus, [3, -1, 1])
+      print(np.round(res.x, 3))
+
+      x = np.linspace(0, 25, 200)
+      plt.plot(T, taux, 'o', label="Taux observés")
+      plt.plot(x, modele(res.x, x), label="Modèle calibré")
+      plt.xlabel("Maturité (années)")
+      plt.ylabel("Taux (%)")
+      plt.legend()
+      plt.show()
+    solution: |
+      import numpy as np
+      from scipy.optimize import least_squares
+      import matplotlib.pyplot as plt
+
+      T = np.array([0.5, 1, 2, 3, 5, 7, 10, 20])
+      taux = np.array([2.10, 2.24, 2.48, 2.66, 2.93, 3.09, 3.21, 3.31])
+
+      def modele(p, T):
+          return p[0] + p[1] * np.exp(-p[2] * T)
+
+      def residus(p):
+          return modele(p, T) - taux
+
+      res = least_squares(residus, [3, -1, 1])
+      print(np.round(res.x, 3))
+
+      x = np.linspace(0, 25, 200)
+      plt.plot(T, taux, 'o', label="Taux observés")
+      plt.plot(x, modele(res.x, x), label="Modèle calibré")
+      plt.xlabel("Maturité (années)")
+      plt.ylabel("Taux (%)")
+      plt.legend()
+      plt.show()
+    test: |
+      assert np.allclose(modele([3, -1, 0], np.array([1.0, 2.0])), 2), "Avec c = 0, le modèle vaut a + b."
+      assert np.max(np.abs(residus(res.x))) < 0.01, "Tous les écarts doivent être inférieurs à un point de base."
+      assert abs(res.x[0] - 3.322) < 0.01 and abs(res.x[2] - 0.251) < 0.01, "Pars de [3, -1, 1] et vérifie le signe dans l'exponentielle."

@@ -50,5 +50,6 @@ export const VIZ_IDS = [
   'volatilite-glissante',
   'jointure-tables',
   'parcours-graphe',
+  'descente-gradient',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

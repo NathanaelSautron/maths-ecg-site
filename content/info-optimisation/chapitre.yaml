@@ -1,0 +1,36 @@
+id: info-optimisation
+titre: Optimisation numérique en Python
+ect: nouveau
+prerequis: [info-numpy, hessienne-extrema, kkt-prog-quadratique]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - Gradient et extrema (prolongement du programme)
+    - Descente de gradient, scipy.optimize et moindres carrés non linéaires (au-delà du programme)
+manuel: []
+objectif:
+  savoirFaire:
+    - Programmer une descente de gradient et choisir son pas
+    - Résoudre un problème avec contraintes grâce à `scipy.optimize.minimize`
+    - Contrôler une solution numérique avec les conditions KKT
+    - Calibrer un modèle par moindres carrés non linéaires
+finance:
+  titre: Le portefeuille le moins risqué, sans vente à découvert
+  probleme: |
+    Trois actifs : AAA et BBB (deux actions) et OBL (une obligation). Volatilités annuelles : $30\,\%$, $20\,\%$ et $10\,\%$. Corrélation $0{,}8$ entre AAA et BBB, nulle ailleurs. La matrice de covariance est
+    $$\Sigma = \begin{pmatrix}0{,}09&0{,}048&0\\0{,}048&0{,}04&0\\0&0&0{,}01\end{pmatrix}.$$
+
+    1. Quel portefeuille de somme $1$ a la plus petite variance, si les ventes à découvert sont permises ?
+    2. Et si l'on impose $w_i \geqslant 0$ ?
+    3. Un collègue programme la question 2 avec des variances journalières et obtient $\left(\frac{1}{3}, \frac{1}{3}, \frac{1}{3}\right)$, exactement son point de départ. Le programme annonce pourtant un succès. Que s'est-il passé ?
+  resolution: |
+    1. La solution est proportionnelle à $\Sigma^{-1}\mathbf{1}$ : $w \approx (-0{,}049 \ ; \ 0{,}257 \ ; \ 0{,}792)$, de volatilité $8{,}90\,\%$. AAA est vendu à découvert pour couvrir BBB.
+    2. On trouve $w = (0 \ ; \ 0{,}2 \ ; \ 0{,}8)$, de volatilité $\sqrt{0{,}008} \approx 8{,}94\,\%$. AAA est écarté.
+    3. `SLSQP` s'arrête notamment quand la baisse qu'il **prévoit** pour le prochain pas, estimée avec le gradient, est inférieure à `ftol`, qui vaut $10^{-6}$ par défaut. Avec des variances journalières, le gradient est minuscule : la baisse prévue au départ est de l'ordre de $10^{-7}$ ou moins, alors que la baisse possible est d'environ $7 \times 10^{-5}$. Le remède est de **changer d'échelle**, par exemple en travaillant en $\%^2$. À défaut, il faut réduire fortement `ftol` : ici, $10^{-10}$ convient, $10^{-8}$ ne suffit pas.
+
+    **Limites.** $\Sigma$ est estimée sur des données historiques, donc incertaine. L'optimiseur prend ces chiffres pour exacts et amplifie leurs erreurs.
+visualisations:
+  - id: descente-gradient
+    titre: "Le bon pas de descente"
+    description: "Descente de gradient sur f(x, y) = (x² + Ly²)/2. Augmente le pas : la trajectoire converge, oscille, puis diverge. Compare avec le seuil 2/L."

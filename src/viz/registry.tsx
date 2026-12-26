@@ -50,6 +50,7 @@ import { NewtonDichotomie } from './NewtonDichotomie';
 import { VolatiliteGlissante } from './VolatiliteGlissante';
 import { JointureTables } from './JointureTables';
 import { ParcoursGraphe } from './ParcoursGraphe';
+import { DescenteGradient } from './DescenteGradient';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -103,6 +104,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'volatilite-glissante': VolatiliteGlissante,
   'jointure-tables': JointureTables,
   'parcours-graphe': ParcoursGraphe,
+  'descente-gradient': DescenteGradient,
 };
 
 export function Viz({ id }: { id: string }) {
