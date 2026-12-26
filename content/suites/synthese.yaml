@@ -2,12 +2,12 @@ resume: |
   Suites usuelles, théorèmes de convergence et étude des suites récurrentes $u_{n+1} = f(u_n)$, avec application directe aux annuités et à l'amortissement.
 sections:
   - titre: Suites explicites usuelles
-    statut: demontre
+    statut: admis
     contenu: |
       - **Arithmétique** ($u_{n+1} = u_n + r$) : $u_n = u_0 + n r$.
       - **Géométrique** ($u_{n+1} = q u_n$) : $u_n = u_0 q^n$ ; converge vers $0$ si $|q| < 1$, vers $u_0$ si $q = 1$, diverge sinon (si $u_0 \neq 0$).
       - **Arithmético-géométrique** ($u_{n+1} = a u_n + b$, $a \neq 1$) : avec le point fixe $\ell = \frac{b}{1 - a}$, $(u_n - \ell)$ est géométrique de raison $a$, d'où $u_n = \ell + a^n (u_0 - \ell)$.
-      - **Récurrente linéaire d'ordre 2** ($u_{n+2} = a u_{n+1} + b u_n$) : résoudre $r^2 - ar - b = 0$ :
+      - **Récurrente linéaire d'ordre 2** ($u_{n+2} = a u_{n+1} + b u_n$, $b \neq 0$) : résoudre $r^2 - ar - b = 0$, de discriminant $\Delta = a^2 + 4b$ (cas $\Delta < 0$ non traité ici) ; $\lambda, \mu$ sont fixés par $u_0$ et $u_1$ :
         - si $\Delta > 0$ (racines $r_1 \neq r_2$) : $u_n = \lambda r_1^n + \mu r_2^n$ ;
         - si $\Delta = 0$ (racine double $r_0$) : $u_n = (\lambda + \mu n) r_0^n$.
   - titre: Théorèmes de convergence
@@ -17,13 +17,13 @@ sections:
       - **Encadrement (gendarmes)** : si $v_n \leqslant u_n \leqslant w_n$ à partir d'un rang et $v_n, w_n \to \ell$, alors $u_n \to \ell$.
       - **Suites adjacentes** : si $(u_n)$ est croissante, $(v_n)$ décroissante et $v_n - u_n \to 0$, alors elles convergent vers la même limite $\ell$ avec $u_n \leqslant \ell \leqslant v_n$.
   - titre: Suites récurrentes $u_{n+1} = f(u_n)$
-    statut: demontre
+    statut: admis
     contenu: |
       - Si $I$ est stable par $f$ ($f(I) \subset I$) et $u_0 \in I$, alors $\forall n \in \N,\ u_n \in I$.
-      - Si $f$ est croissante sur $I$, la monotonie de $(u_n)$ est déterminée par le signe de $u_1 - u_0$.
-      - Si $u_n \to \ell \in I$ et $f$ est continue en $\ell$, alors $f(\ell) = \ell$ (théorème du point fixe).
+      - Si de plus $f$ est croissante sur $I$, $(u_n)$ est monotone : croissante si $u_1 \geqslant u_0$, décroissante si $u_1 \leqslant u_0$ (démontré par récurrence).
+      - Si $u_n \to \ell \in I$ et $f$ est continue en $\ell$, alors $f(\ell) = \ell$ (théorème du point fixe). L'existence d'un point fixe ne prouve pas la convergence.
   - titre: Application financière — annuités constantes
     statut: simplifie
     contenu: |
-      Pour un emprunt $C_0$ remboursé en $N$ mensualités constantes $m$ au taux périodique $t > 0$ (sans frais ni défaut) :
+      Pour un emprunt $C_0 > 0$ soldé ($C_N = 0$) en $N \in \N^*$ mensualités constantes $m$ au taux mensuel fixe $t > 0$ (sans frais, défaut ni remboursement anticipé), pour $0 \leqslant n \leqslant N-1$ :
       $$C_{n+1} = (1+t)C_n - m, \qquad m = \frac{C_0\,t}{1 - (1+t)^{-N}}.$$

@@ -74,9 +74,10 @@ Dernière mise à jour : 26 décembre 2026 — Étape C terminée : 50 chapitres
 ## Limites connues / doutes
 - Python dans le **fichier unique** : nécessite internet (Pyodide chargé depuis GitHub Pages puis jsDelivr).
 - Le texte officiel du programme de mathématiques **approfondies** n'est pas dans les sources (seulement celui des appliquées) : le périmètre et les semestres annoncés n'ont pas pu être recoupés avec lui.
-- Les fiches de synthèse des 5 premiers chapitres (0.1, 0.2, 0.3, 0.6, 0.8) ont été vérifiées par SymPy sur les formules clés, sans passage séparé par `verificateur-maths`.
+- Les fiches de synthèse des 5 premiers chapitres ont été relues par `verificateur-maths` le 26/12/2026 : 3 erreurs, 7 imprécisions et 12 statuts « démontré » corrigés.
+- Notions résumées dans une fiche mais pas développées dans le cours : récurrences double et forte, coefficients binomiaux (0.1) ; multiplicité et Taylor (0.2) ; rang et Gauss-Jordan (0.6).
 - Les visualisations des 14 derniers chapitres ont été regardées en thème clair (grand écran) et en thème sombre (390 px), dans leur état initial. Sur téléphone, les graduations des graphiques sont petites.
 - Un échec intermittent des tests de parcours a été vu une fois le 26/12/2026, sans cause trouvée.
 
 ## Prochaine étape
-L'étape C est terminée. Pistes : relecture des 5 premières fiches de synthèse par `verificateur-maths`, graduations plus lisibles sur téléphone.
+L'étape C est terminée. Pistes : compléter les cours 0.1, 0.2 et 0.6 avec les notions citées ci-dessus, graduations plus lisibles sur téléphone.

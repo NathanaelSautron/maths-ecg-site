@@ -2,30 +2,31 @@ resume: |
   L'essentiel de la logique, de la récurrence et du calcul de sommes finies, à mobiliser sans hésitation dans tous les chapitres suivants.
 sections:
   - titre: Logique, implications et quantificateurs
-    statut: demontre
+    statut: admis
     contenu: |
       - **Négation** : $\neg(P \implies Q) \equiv (P \text{ et } \neg Q)$ ; $\neg(\forall x \in E,\ P(x)) \equiv (\exists x \in E,\ \neg P(x))$.
       - **Contraposée** : $(P \implies Q) \equiv (\neg Q \implies \neg P)$.
       - **Absurde** : pour montrer $P$, on suppose $\neg P$ et on obtient une contradiction.
-      - L'ordre des quantificateurs compte : $\exists y \forall x$ est plus fort que $\forall x \exists y$.
+      - L'ordre des quantificateurs compte : $(\exists y,\ \forall x,\ P(x,y)) \implies (\forall x,\ \exists y,\ P(x,y))$, mais la réciproque est fausse en général.
   - titre: Principes de récurrence
     statut: admis
     contenu: |
       Pour montrer $\forall n \geqslant n_0,\ \mathcal{P}(n)$ :
       1. **Initialisation** : vérifier $\mathcal{P}(n_0)$ (ou $\mathcal{P}(n_0)$ et $\mathcal{P}(n_0+1)$ en récurrence double).
-      2. **Hérédité** : fixer $n \geqslant n_0$, supposer $\mathcal{P}(n)$ (simple), $\mathcal{P}(n)$ et $\mathcal{P}(n+1)$ (double), ou $\forall k \in \llbracket n_0, n \rrbracket,\ \mathcal{P}(k)$ (forte), puis prouver $\mathcal{P}(n+1)$.
+      2. **Hérédité** : fixer $n \geqslant n_0$, supposer $\mathcal{P}(n)$ (simple), $\mathcal{P}(n)$ et $\mathcal{P}(n+1)$ (double), ou $\forall k \in \llbracket n_0, n \rrbracket,\ \mathcal{P}(k)$ (forte), puis prouver $\mathcal{P}(n+1)$ (simple ou forte) ou $\mathcal{P}(n+2)$ (double).
       3. **Conclusion** : conclure pour tout $n \geqslant n_0$.
   - titre: Sommes usuelles et manipulations
-    statut: demontre
+    statut: admis
     contenu: |
+      Démontrées dans les exercices : la somme des cubes et la somme géométrique. Les autres formules sont admises ici. On suppose $m \leqslant n$.
       - **Linéarité** : $\displaystyle \sum_{k=m}^n (\alpha u_k + \beta v_k) = \alpha \sum_{k=m}^n u_k + \beta \sum_{k=m}^n v_k$ ; nombre de termes $= n - m + 1$.
       - **Sommes de référence** ($n \in \N^*$) :
         $$\sum_{k=1}^n k = \frac{n(n+1)}{2}, \qquad \sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}, \qquad \sum_{k=1}^n k^3 = \left(\frac{n(n+1)}{2}\right)^2.$$
       - **Somme géométrique** : pour $q \neq 1$, $\displaystyle \sum_{k=0}^n q^k = \frac{1 - q^{n+1}}{1 - q}$ (et $n + 1$ si $q = 1$).
       - **Télescopage** : $\displaystyle \sum_{k=m}^n (u_{k+1} - u_k) = u_{n+1} - u_m$.
   - titre: Coefficients binomiaux et binôme de Newton
-    statut: demontre
+    statut: admis
     contenu: |
-      - Pour $0 \leqslant k \leqslant n$ : $\displaystyle \binom{n}{k} = \frac{n!}{k!(n-k)!} = \binom{n}{n-k}$, et relation de Pascal $\displaystyle \binom{n}{k} + \binom{n}{k+1} = \binom{n+1}{k+1}$.
+      - Pour $0 \leqslant k \leqslant n$ : $\displaystyle \binom{n}{k} = \frac{n!}{k!(n-k)!} = \binom{n}{n-k}$, et, pour $0 \leqslant k \leqslant n-1$, relation de Pascal $\displaystyle \binom{n}{k} + \binom{n}{k+1} = \binom{n+1}{k+1}$.
       - **Formule du binôme** : pour tous $a, b \in \R$ et $n \in \N$,
         $$(a + b)^n = \sum_{k=0}^n \binom{n}{k} a^k b^{n-k}, \qquad \sum_{k=0}^n \binom{n}{k} = 2^n.$$
