@@ -1,0 +1,16 @@
+pont:
+  titre: Le calcul numérique sur un bureau de marché
+  sections:
+    - titre: "Pourquoi inverser un prix ?"
+      contenu: |
+        Les opérateurs ne comparent pas directement les prix d'obligations de coupons ou de maturités différents : ils comparent leurs **taux actuariels**. De même, les options se comparent par leur **volatilité implicite**. Dans les deux cas, il faut résoudre une équation sans solution explicite, parfois des milliers de fois par seconde. La vitesse de Newton devient alors utile.
+    - titre: "Volatilité implicite et volatilité historique"
+      contenu: |
+        La volatilité implicite est déduite d'un prix : elle relève du monde **risque-neutre**. La volatilité **historique** se mesure sur les rendements passés. Les deux diffèrent en général. Si le modèle de Black-Scholes était exact, la volatilité implicite serait la même pour tous les prix d'exercice. En pratique, elle dessine un « sourire » : c'est un signe des limites du modèle (chapitre 8.6).
+    - titre: "Ordre de grandeur et gestion d'actifs"
+      contenu: |
+        Une matrice de covariance de $n$ actifs a $\frac{n(n + 1)}{2}$ coefficients distincts : $1\,275$ pour $50$ actifs, $125\,250$ pour $500$. La calculer demande de l'ordre de $n^2T$ opérations pour $T$ dates. Doubler l'univers d'investissement quadruple donc le travail, et il faut aussi beaucoup plus de données pour que l'estimation soit fiable.
+    - titre: Newton et l'entraînement des modèles
+      horsProgramme: true
+      contenu: |
+        En un minimum intérieur d'une fonction dérivable $g$, $g'(x) = 0$. Si $g$ est convexe, cette condition suffit. Newton utilise alors $g''$, ou la matrice hessienne en plusieurs variables. Pour un modèle à des millions de paramètres, cette matrice est bien trop grande : on se contente de la descente de gradient, qui demande plus d'étapes, mais dont chaque étape coûte bien moins cher (chapitre 9.8).

@@ -1,0 +1,167 @@
+exercices:
+  - id: ex-al-trace
+    palier: 1
+    minutes: 15
+    titre: Exécuter un algorithme à la main
+    enonce: |
+      1. On applique la fonction `recherche` du cours à `L = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]` et `x = 23`. Donner les valeurs successives de `g`, `d` et `m`, puis le résultat.
+      2. Même question avec `x = 40`. Combien de passages dans la boucle ?
+      3. On trie `[5, 2, 4, 1]` par insertion. Donner l'état de la liste après chaque insertion et le nombre total de décalages d'éléments.
+    indices:
+      - |
+        `m = (g + d) // 2` : c'est une division entière.
+      - |
+        Pour `x = 40`, continue jusqu'à `g > d`.
+      - |
+        À l'insertion de $1$, les trois éléments déjà placés sont décalés.
+    correction: |
+      1. Premier passage : `g = 0`, `d = 9`, `m = 4`, `L[4] = 16 < 23`, donc `g = 5`. Deuxième : `d = 9`, `m = 7`, `L[7] = 56 > 23`, donc `d = 6`. Troisième : `g = 5`, `d = 6`, `m = 5`, `L[5] = 23`. La fonction renvoie `5`.
+      2. (`g`, `d`, `m`) vaut successivement $(0, 9, 4)$, $(5, 9, 7)$, $(5, 6, 5)$, puis $(6, 6, 6)$. Comme `L[6] = 38 < 40`, `g = 7 > d = 6` : la boucle s'arrête après $4$ passages et la fonction renvoie `-1`. C'est le maximum possible : $\lfloor \log_2 10 \rfloor + 1 = 4$.
+      3. Insertion de $2$ : `[2, 5, 4, 1]`, $1$ décalage. Insertion de $4$ : `[2, 4, 5, 1]`, $1$ décalage. Insertion de $1$ : `[1, 2, 4, 5]`, $3$ décalages. Total : $5$ décalages, soit le nombre de paires mal ordonnées de la liste de départ.
+    bareme:
+      - critere: Trace de la recherche réussie
+        points: 3.5
+      - critere: Trace de la recherche infructueuse et nombre de passages
+        points: 3
+      - critere: Tri par insertion et décalages
+        points: 3.5
+    etapes: [recherche-tris]
+
+  - id: ex-al-ytm
+    palier: 2
+    minutes: 24
+    titre: Taux actuariel par dichotomie et par Newton
+    enonce: |
+      On reprend $P(y) = \sum_{k=1}^5 \frac{3}{(1 + y)^k} + \frac{100}{(1 + y)^5}$ et $f(y) = P(y) - 95$ sur $\R_+$. On note $\alpha$ l'unique zéro de $f$.
+      1. Montrer que $P(0{,}03) = 100$. En déduire que $\alpha > 0{,}03$.
+      2. Montrer que $f$ est décroissante et convexe. En déduire que la suite de Newton partant de $y_0 = 0{,}03$ est croissante et converge vers $\alpha$.
+      3. Calculer $y_1$, sachant que $P'(0{,}03) \approx -457{,}97$.
+      4. Écrire une fonction Python `dichotomie(f, a, b, eps)`, pour une fonction $f$ continue et strictement décroissante avec $f(a) > 0 > f(b)$. Combien d'étapes fait-elle sur $[0\,;\,0{,}2]$ avec `eps = 1e-6` ?
+    indices:
+      - |
+        Somme géométrique : $\sum_{k=1}^5 \frac{1}{(1 + y)^k} = \frac{1 - (1 + y)^{-5}}{y}$.
+      - |
+        Chaque terme $y \mapsto (1 + y)^{-k}$ est décroissant et convexe sur $\R_+$.
+      - |
+        La boucle continue tant que `b - a > eps`. Si `f(m) > 0`, la solution est à droite de `m`.
+    correction: |
+      1. Pour $y = 0{,}03$ : $3 \times \frac{1 - 1{,}03^{-5}}{0{,}03} + 100 \times 1{,}03^{-5} = 100(1 - 1{,}03^{-5}) + 100 \times 1{,}03^{-5} = 100$. L'obligation cote au pair quand son taux égale son coupon. Comme $P(\alpha) = 95 < P(0{,}03)$ et que $P$ est strictement décroissante (somme de fonctions strictement décroissantes), $\alpha > 0{,}03$.
+      2. Pour $k \geqslant 1$, $y \mapsto (1 + y)^{-k}$ a pour dérivée $-k(1 + y)^{-k-1} < 0$ et pour dérivée seconde $k(k + 1)(1 + y)^{-k-2} > 0$. $f$ est une combinaison à coefficients positifs de ces fonctions, à une constante près : $f' < 0$ et $f'' > 0$. De plus $f$ est de classe $\mathcal{C}^2$ et $y_0 = 0{,}03 \leqslant \alpha$. Le théorème du cours s'applique : la suite de Newton est croissante et converge vers $\alpha$.
+      3. $y_1 = 0{,}03 - \frac{f(0{,}03)}{f'(0{,}03)} = 0{,}03 + \frac{5}{457{,}97} \approx 0{,}040918$, soit $4{,}09\,\%$.
+      4. Comme $f$ est décroissante, $f(m) > 0$ signifie que $m < \alpha$.
+
+      ```python
+      def dichotomie(f, a, b, eps):
+          while b - a > eps:
+              m = (a + b) / 2
+              if f(m) > 0:
+                  a = m
+              else:
+                  b = m
+          return (a + b) / 2
+      ```
+
+      Après $n$ étapes, `b - a` vaut $\frac{0{,}2}{2^n}$. La boucle s'arrête dès que $2^n \geqslant 200\,000$. Or $2^{17} = 131\,072$ et $2^{18} = 262\,144$ : elle fait $18$ étapes.
+    bareme:
+      - critere: Prix au pair et position de $\alpha$
+        points: 2
+      - critere: Décroissance, convexité et application du théorème
+        points: 3
+      - critere: Première étape de Newton
+        points: 1.5
+      - critere: Programme correct et nombre d'étapes
+        points: 3.5
+    etapes: [zeros-fonctions]
+
+  - id: ex-al-puissance
+    palier: 3
+    minutes: 30
+    titre: Exponentiation rapide et capitalisation
+    origine: type concours
+    enonce: |
+      *Cet exercice utilise la récursivité, un complément au programme.* On veut calculer $x^n$ pour $x$ réel et $n \in \N$, par exemple pour capitaliser un rendement journalier sur $n$ jours.
+
+      ```python
+      def puissance(x, n):
+          if n == 0:
+              return 1
+          if n % 2 == 0:
+              y = puissance(x, n // 2)
+              return y * y
+          return x * puissance(x, n - 1)
+      ```
+
+      1. Donner la suite des appels et le résultat de `puissance(3, 5)`.
+      2. Montrer que la fonction se termine et renvoie $x^n$ pour tout $n \in \N$.
+      3. Soit $C(n)$ le nombre de multiplications effectuées. Donner $C(0)$ et exprimer $C(2k)$ (pour $k \geqslant 1$) et $C(2k + 1)$ (pour $k \geqslant 0$) en fonction de $C(k)$ ou de $C(2k)$.
+      4. Montrer que, pour tout $n \geqslant 1$, $C(n) \leqslant 2\log_2(n) + 1$.
+      5. Calculer $C(1\,000)$ et comparer avec la méthode qui multiplie $1\,000$ fois.
+    indices:
+      - |
+        $5$ est impair, puis $4$ est pair, puis $2$, puis $1$, puis $0$.
+      - |
+        Récurrence **forte** : l'appel se fait toujours sur un entier strictement plus petit.
+      - |
+        Pour $n = 2k + 1$ avec $k \geqslant 1$, $C(n) = 2 + C(k)$. Applique l'hypothèse à $k \leqslant \frac n2$.
+    correction: |
+      1. Appels : $n = 5, 4, 2, 1, 0$. En remontant : $1$, puis $3 \times 1 = 3$, puis $3^2 = 9$, puis $9^2 = 81$, puis $3 \times 81 = 243 = 3^5$.
+      2. Si $n \geqslant 1$, l'appel se fait sur $n / 2 < n$ (cas pair) ou sur $n - 1 < n$ : l'argument est un entier naturel qui diminue strictement, donc on atteint $0$. Correction, par récurrence forte : pour $n = 0$, la fonction renvoie $1 = x^0$. Soit $n \geqslant 1$ et supposons le résultat vrai pour tout entier strictement inférieur. Si $n = 2k$, la fonction renvoie $(x^k)^2 = x^n$. Si $n$ est impair, elle renvoie $x \times x^{n-1} = x^n$.
+      3. $C(0) = 0$. Pour $k \geqslant 1$, $C(2k) = C(k) + 1$. Pour $k \geqslant 0$, $C(2k + 1) = C(2k) + 1$.
+      4. Récurrence forte sur $n \geqslant 1$. Pour $n = 1$ : $C(1) = C(0) + 1 = 1 = 2\log_2 1 + 1$. Soit $n \geqslant 2$, et $k = \lfloor \frac n2 \rfloor \geqslant 1$. Dans tous les cas, $C(n) \leqslant C(k) + 2$. Comme $1 \leqslant k < n$ et $k \leqslant \frac n2$, l'hypothèse de récurrence donne
+         $$C(n) \leqslant 2\log_2(k) + 1 + 2 \leqslant 2\left(\log_2(n) - 1\right) + 3 = 2\log_2(n) + 1.$$
+      5. Appels successifs : $1\,000, 500, 250, 125, 124, 62, 31, 30, 15, 14, 7, 6, 3, 2, 1, 0$. Il y a $15$ passages d'un appel au suivant, donc $C(1\,000) = 15$ multiplications, contre $1\,000$ avec une boucle simple partant de $1$. La borne donne $2\log_2(1\,000) + 1 \approx 20{,}9$.
+    bareme:
+      - critere: Trace et résultat
+        points: 1.5
+      - critere: Terminaison et correction par récurrence forte
+        points: 3
+      - critere: Relations sur $C$
+        points: 1.5
+      - critere: Majoration logarithmique
+        points: 2.5
+      - critere: Calcul de $C(1\,000)$
+        points: 1.5
+    etapes: [recursivite, complexite]
+
+  - id: ex-al-heron
+    palier: 4
+    minutes: 38
+    titre: De la méthode de Héron à la volatilité implicite
+    origine: type concours
+    enonce: |
+      **Partie A.** Soit $a > 0$ et $f(x) = x^2 - a$ sur $]0, +\infty[$. On applique la méthode de Newton à partir d'un réel $x_0 > 0$.
+      1. Montrer que $x_{n+1} = \frac12\left(x_n + \frac{a}{x_n}\right)$ et que la suite est bien définie, à termes strictement positifs.
+      2. On pose $q_n = \frac{x_n - \sqrt a}{x_n + \sqrt a}$. Montrer que $q_{n+1} = q_n^2$, puis que $q_n = q_0^{2^n}$.
+      3. En déduire que $(x_n)$ converge vers $\sqrt a$ pour **tout** $x_0 > 0$.
+      4. Pour $a = 2$ et $x_0 = 2$, calculer $x_1$, $x_2$ et $x_3$. Comparer $x_3$ à $\sqrt2 \approx 1{,}414214$.
+
+      **Partie B (au-delà du programme).** Dans le modèle de Black-Scholes, sans dividende et avec $S, K, T > 0$, le prix $C(\sigma)$ d'un call européen est une fonction continue et strictement croissante de la volatilité $\sigma \in {]0, +\infty[}$. Elle tend vers $c_0 = \max(S - Ke^{-rT}, 0)$ quand $\sigma \to 0$ et vers $S$ quand $\sigma \to +\infty$. On observe un prix de marché $c$.
+
+      5. À quelle condition sur $c$ existe-t-il une volatilité $\sigma$ telle que $C(\sigma) = c$ ? Est-elle unique ? On l'appelle **volatilité implicite**.
+      6. Décrire un algorithme sûr pour la calculer, quand on ne connaît pas de borne supérieure à l'avance. Pourquoi ne pas utiliser Newton seul ?
+    indices:
+      - |
+        $x_{n+1} \pm \sqrt a = \frac{x_n^2 + a \pm 2x_n\sqrt a}{2x_n}$ : reconnais un carré.
+      - |
+        $|q_0| < 1$ car $x_0 > 0$. Exprime ensuite $x_n$ en fonction de $q_n$.
+      - |
+        Pour trouver une borne supérieure, double $\sigma$ jusqu'à ce que $C(\sigma) > c$.
+    correction: |
+      1. $x_n - \frac{x_n^2 - a}{2x_n} = \frac{x_n^2 + a}{2x_n} = \frac12\left(x_n + \frac{a}{x_n}\right)$. Si $x_n > 0$, ce nombre est bien défini et strictement positif : par récurrence, toute la suite l'est.
+      2. $x_{n+1} - \sqrt a = \frac{(x_n - \sqrt a)^2}{2x_n}$ et $x_{n+1} + \sqrt a = \frac{(x_n + \sqrt a)^2}{2x_n} > 0$. Le quotient donne $q_{n+1} = q_n^2$. Par récurrence, $q_n = q_0^{2^n}$ : c'est vrai pour $n = 0$, et $q_{n+1} = \left(q_0^{2^n}\right)^2 = q_0^{2^{n+1}}$.
+      3. Comme $x_0 > 0$ et $\sqrt a > 0$, $|x_0 - \sqrt a| < x_0 + \sqrt a$, donc $|q_0| < 1$ et $q_n \to 0$. Or $x_n(1 - q_n) = \sqrt a(1 + q_n)$, et $q_n \neq 1$ puisque $|q_n| < 1$. Donc $x_n = \sqrt a\,\frac{1 + q_n}{1 - q_n} \to \sqrt a$.
+      4. $x_1 = \frac12(2 + 1) = 1{,}5$ ; $x_2 = \frac12\left(\frac32 + \frac43\right) = \frac{17}{12} \approx 1{,}416667$ ; $x_3 = \frac12\left(\frac{17}{12} + \frac{24}{17}\right) = \frac{577}{408} \approx 1{,}414216$. L'erreur est déjà d'environ $2 \times 10^{-6}$ après trois étapes.
+      5. $C$ est continue et strictement croissante sur l'intervalle $]0, +\infty[$ : elle réalise une bijection sur $]c_0, S[$. Une volatilité implicite existe si et seulement si $c_0 < c < S$, et elle est alors unique. Un prix hors de cet intervalle créerait une opportunité d'arbitrage, ou révèle une donnée fausse.
+      6. Algorithme : on part de $\sigma = 0{,}2$ et l'on double $\sigma$ tant que $C(\sigma) \leqslant c$. Cela se termine, car $C(\sigma) \to S > c$. On obtient $b$ avec $C(b) > c$. On applique alors la dichotomie entre $0$ et $b$, en évaluant $C$ seulement aux milieux, qui sont strictement positifs. Newton seul est risqué : très loin de la monnaie ou près de l'échéance, la dérivée $C'(\sigma)$ (le véga) est presque nulle, et l'étape $\frac{C(\sigma) - c}{C'(\sigma)}$ peut envoyer $\sigma$ très loin, voire hors de $]0, +\infty[$.
+    bareme:
+      - critere: Relation de récurrence et positivité
+        points: 1.5
+      - critere: Suite $(q_n)$ et convergence pour tout départ
+        points: 3
+      - critere: Calcul des trois termes
+        points: 1.5
+      - critere: Existence et unicité de la volatilité implicite
+        points: 2
+      - critere: Algorithme sûr et critique de Newton
+        points: 2
+    etapes: [zeros-fonctions, complexite]

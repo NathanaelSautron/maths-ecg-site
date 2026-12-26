@@ -46,5 +46,6 @@ export const VIZ_IDS = [
   'integrale-riemann',
   'portrait-phase',
   'bayes-population',
+  'newton-dichotomie',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

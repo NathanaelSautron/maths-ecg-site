@@ -1,0 +1,209 @@
+code:
+  - id: py-al-ytm
+    langage: python
+    titre: Taux actuariel, dichotomie contre Newton
+    consigne: |
+      Complète `newton(f, fprime, x, eps)`. La boucle s'arrête quand deux termes successifs sont proches à `eps` près. Elle renvoie la solution et le nombre d'étapes. On la compare à la dichotomie pour l'obligation du cours.
+    code: |
+      def f(y):
+          S = 100 / (1 + y)**5
+          for k in range(1, 6):
+              S = S + 3 / (1 + y)**k
+          return S - 95
+
+      def fprime(y):
+          S = -500 / (1 + y)**6
+          for k in range(1, 6):
+              S = S - 3 * k / (1 + y)**(k + 1)
+          return S
+
+      def dichotomie(f, a, b, eps):
+          etapes = 0
+          while b - a > eps:
+              m = (a + b) / 2
+              if f(m) > 0:   # f est décroissante
+                  a = m
+              else:
+                  b = m
+              etapes = etapes + 1
+          return (a + b) / 2, etapes
+
+      def newton(f, fprime, x, eps):
+          etapes = 0
+          ecart = 1
+          while ecart > eps and etapes < 50:
+              # À COMPLÉTER : calculer le terme suivant
+              suivant = x
+              ecart = abs(suivant - x)
+              x = suivant
+              etapes = etapes + 1
+          return x, etapes
+
+      print("Dichotomie :", dichotomie(f, 0, 0.2, 1e-10))
+      print("Newton     :", newton(f, fprime, 0.03, 1e-10))
+    solution: |
+      def f(y):
+          S = 100 / (1 + y)**5
+          for k in range(1, 6):
+              S = S + 3 / (1 + y)**k
+          return S - 95
+
+      def fprime(y):
+          S = -500 / (1 + y)**6
+          for k in range(1, 6):
+              S = S - 3 * k / (1 + y)**(k + 1)
+          return S
+
+      def dichotomie(f, a, b, eps):
+          etapes = 0
+          while b - a > eps:
+              m = (a + b) / 2
+              if f(m) > 0:   # f est décroissante
+                  a = m
+              else:
+                  b = m
+              etapes = etapes + 1
+          return (a + b) / 2, etapes
+
+      def newton(f, fprime, x, eps):
+          etapes = 0
+          ecart = 1
+          while ecart > eps and etapes < 50:
+              suivant = x - f(x) / fprime(x)
+              ecart = abs(suivant - x)
+              x = suivant
+              etapes = etapes + 1
+          return x, etapes
+
+      print("Dichotomie :", dichotomie(f, 0, 0.2, 1e-10))
+      print("Newton     :", newton(f, fprime, 0.03, 1e-10))
+    test: |
+      y, n = newton(f, fprime, 0.03, 1e-10)
+      z, p = dichotomie(f, 0, 0.2, 1e-10)
+      assert abs(y - 0.0412715) < 1e-6, "le taux actuariel vaut environ 4,127 %"
+      assert abs(y - z) < 1e-9 and n <= 6 and p == 31
+      assert dichotomie(f, 0, 0.2, 1e-6)[1] == 18
+
+  - id: py-al-tri
+    langage: python
+    titre: Trier puis chercher
+    consigne: |
+      Complète `tri_insertion(L)`, qui renvoie une **nouvelle** liste triée. Pour chaque élément `x`, on recule la position `j` tant que l'élément précédent est plus grand que `x`. La recherche dichotomique, fournie, s'applique ensuite à la liste triée.
+    code: |
+      def tri_insertion(L):
+          T = L[:]           # copie : on ne modifie pas L
+          for i in range(1, len(T)):
+              x = T[i]
+              j = i
+              # À COMPLÉTER : décaler vers la droite les éléments plus grands que x
+              T[j] = x
+          return T
+
+      def recherche(L, x):
+          g, d = 0, len(L) - 1
+          while g <= d:
+              m = (g + d) // 2
+              if L[m] == x:
+                  return m
+              elif L[m] < x:
+                  g = m + 1
+              else:
+                  d = m - 1
+          return -1
+
+      prix = [101.2, 99.8, 100.5, 98.7, 102.1, 100.1]
+      tries = tri_insertion(prix)
+      print(tries)
+      print("Position de 100.5 :", recherche(tries, 100.5))
+    solution: |
+      def tri_insertion(L):
+          T = L[:]           # copie : on ne modifie pas L
+          for i in range(1, len(T)):
+              x = T[i]
+              j = i
+              while j > 0 and T[j - 1] > x:
+                  T[j] = T[j - 1]
+                  j = j - 1
+              T[j] = x
+          return T
+
+      def recherche(L, x):
+          g, d = 0, len(L) - 1
+          while g <= d:
+              m = (g + d) // 2
+              if L[m] == x:
+                  return m
+              elif L[m] < x:
+                  g = m + 1
+              else:
+                  d = m - 1
+          return -1
+
+      prix = [101.2, 99.8, 100.5, 98.7, 102.1, 100.1]
+      tries = tri_insertion(prix)
+      print(tries)
+      print("Position de 100.5 :", recherche(tries, 100.5))
+    test: |
+      assert tries == [98.7, 99.8, 100.1, 100.5, 101.2, 102.1]
+      assert prix[0] == 101.2, "la liste de départ ne doit pas changer"
+      assert tri_insertion([]) == [] and tri_insertion([3, 1, 3, 2]) == [1, 2, 3, 3]
+      assert recherche(tries, 100.5) == 3 and recherche(tries, 100.0) == -1
+
+  - id: py-al-volatilite
+    langage: python
+    horsProgramme: true
+    titre: Volatilité implicite par dichotomie
+    consigne: |
+      Complète `vol_implicite(c)` : double d'abord la borne `b` tant que `call(b) <= c`, puis applique la dichotomie. On suppose $c_0 < c < S$, avec $c_0 = \max(S - Ke^{-rT}, 0)$ : sinon, il n'y a pas de solution et la première boucle ne se terminerait pas. La fonction `erf` donne la fonction de répartition de la loi normale : $\Phi(x) = \frac{1 + \mathrm{erf}(x/\sqrt2)}{2}$.
+    code: |
+      from math import erf, exp, log, sqrt
+
+      S, K, T, r = 100, 105, 1, 0.02
+
+      def Phi(x):
+          return (1 + erf(x / sqrt(2))) / 2
+
+      def call(sigma):
+          d1 = (log(S / K) + (r + sigma**2 / 2) * T) / (sigma * sqrt(T))
+          d2 = d1 - sigma * sqrt(T)
+          return S * Phi(d1) - K * exp(-r * T) * Phi(d2)
+
+      def vol_implicite(c):
+          a, b = 0, 0.2
+          # À COMPLÉTER : agrandir b, puis dichotomie jusqu'à b - a <= 1e-8
+          return b
+
+      print("Prix pour une volatilité de 22 % :", call(0.22))
+      for c in [5, 7.5, 20, 60]:
+          print("Prix", c, "-> volatilité implicite", vol_implicite(c))
+    solution: |
+      from math import erf, exp, log, sqrt
+
+      S, K, T, r = 100, 105, 1, 0.02
+
+      def Phi(x):
+          return (1 + erf(x / sqrt(2))) / 2
+
+      def call(sigma):
+          d1 = (log(S / K) + (r + sigma**2 / 2) * T) / (sigma * sqrt(T))
+          d2 = d1 - sigma * sqrt(T)
+          return S * Phi(d1) - K * exp(-r * T) * Phi(d2)
+
+      def vol_implicite(c):
+          a, b = 0, 0.2
+          while call(b) <= c:
+              b = 2 * b
+          while b - a > 1e-8:
+              m = (a + b) / 2
+              if call(m) < c:
+                  a = m
+              else:
+                  b = m
+          return (a + b) / 2
+
+      print("Prix pour une volatilité de 22 % :", call(0.22))
+      for c in [5, 7.5, 20, 60]:
+          print("Prix", c, "-> volatilité implicite", vol_implicite(c))
+    test: |
+      for s in [0.05, 0.22, 0.9, 2.5]:
+          assert abs(vol_implicite(call(s)) - s) < 1e-6, "on doit retrouver la volatilité de départ"

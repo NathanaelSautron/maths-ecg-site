@@ -1,0 +1,19 @@
+resume: "Un algorithme se juge sur trois points : il se termine, il est correct, et son coût reste raisonnable. La dichotomie est sûre, Newton est rapide."
+sections:
+  - titre: Recherche et tris
+    statut: simplifie
+    contenu: |
+      Recherche dichotomique (liste triée) : au plus $\lfloor \log_2 n \rfloor + 1$ passages. Tri par insertion ou par sélection : $\frac{n(n - 1)}{2}$ comparaisons au pire. Tri fusion : $O(n\log n)$ (admis).
+  - titre: "Équation f(x) = 0"
+    statut: demontre
+    contenu: |
+      - Dichotomie : $f$ continue, changement de signe, majorant de l'erreur divisé par $2$ à chaque étape.
+      - Newton : $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$. Convergence démontrée pour $f$ de classe $\mathcal{C}^2$, $f' < 0$, $f'' \geqslant 0$ et un départ à gauche du zéro.
+  - titre: Récursivité
+    statut: simplifie
+    contenu: |
+      Cas de base, argument strictement décroissant, correction par récurrence. Attention à la taille de la pile et aux calculs répétés (Fibonacci).
+  - titre: Complexité
+    statut: simplifie
+    contenu: |
+      $O(\log n)$, $O(n)$, $O(n\log n)$, $O(n^2)$, $O(2^n)$. Boucles successives : on ajoute. Boucles imbriquées : on multiplie.

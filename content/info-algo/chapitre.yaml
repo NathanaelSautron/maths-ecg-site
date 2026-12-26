@@ -1,0 +1,36 @@
+id: info-algo
+titre: Algorithmique et méthodes numériques
+ect: partiel
+prerequis: [info-python, fonctions]
+programme:
+  annee: 1
+  semestres: [1, 2]
+  rubriques:
+    - Recherche dans une liste
+    - Résolution approchée d'une équation par dichotomie
+    - Tris, méthode de Newton, récursivité et complexité (compléments)
+manuel: []
+objectif:
+  savoirFaire:
+    - Écrire une recherche dichotomique et un tri, et justifier qu'ils sont corrects
+    - Résoudre $f(x) = 0$ par dichotomie, avec une précision garantie
+    - Appliquer la méthode de Newton et connaître les conditions de sa convergence
+    - Écrire une fonction récursive qui se termine, et estimer le coût d'un algorithme
+finance:
+  titre: Retrouver le rendement d'une obligation à partir de son prix
+  probleme: |
+    Une obligation de nominal $100$ EUR verse un coupon de $3$ EUR par an pendant $5$ ans. Elle cote $95$ EUR. Son **taux actuariel** $y$ vérifie
+    $$P(y) = \sum_{k=1}^5 \frac{3}{(1 + y)^k} + \frac{100}{(1 + y)^5} = 95.$$
+    1. Pourquoi cette équation a-t-elle une unique solution positive ?
+    2. Combien d'étapes de dichotomie faut-il, en partant de $[0\,;\,0{,}2]$, pour que l'intervalle ait une longueur d'au plus $10^{-6}$ ?
+    3. Combien d'étapes suffisent à la méthode de Newton pour une erreur d'au plus $10^{-6}$, en partant de $3\,\%$ ?
+  resolution: |
+    1. $P$ est continue et strictement décroissante sur $\R_+$, avec $P(0) = 115$ et $P(y) \to 0$ en $+\infty$. Comme $0 < 95 < 115$, le théorème de la bijection donne une unique solution $y > 0$.
+    2. Après $n$ étapes, l'intervalle a pour longueur $\frac{0{,}2}{2^n}$. On veut $\frac{0{,}2}{2^n} \leqslant 10^{-6}$, soit $n \geqslant \log_2(200\,000) \approx 17{,}6$ : il faut $18$ étapes. (En prenant le milieu de l'intervalle, l'erreur est déjà inférieure à $10^{-6}$ après $17$ étapes.)
+    3. En partant de $y_0 = 3\,\%$, Newton donne $4{,}092\,\%$, puis $4{,}1271\,\%$, puis $4{,}12715\,\%$. **Deux** étapes suffisent : l'erreur est alors d'environ $3{,}5 \times 10^{-7}$. La troisième la ramène sous $10^{-12}$.
+
+    **Limite** : ce rendement n'est atteint que si l'on garde l'obligation jusqu'à l'échéance, sans défaut, et si l'on replace chaque coupon au même taux.
+visualisations:
+  - id: newton-dichotomie
+    titre: "Dichotomie ou Newton : deux façons de trouver un taux"
+    description: "On cherche le taux où le prix vaut $95$ EUR. Avance étape par étape et compare la vitesse des deux méthodes. Ici, la dichotomie part de $[0\\,;\\,12\\,\\%]$."

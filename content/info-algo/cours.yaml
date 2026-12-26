@@ -1,0 +1,188 @@
+rappelECT: |
+  **En 5 minutes.** Tu sais écrire une boucle `for`, une boucle `while` et une fonction. Tu as sans doute déjà vu la dichotomie. Trois questions guideront tout le chapitre :
+  1. L'algorithme **se termine**-t-il ?
+  2. Le résultat est-il **correct** ?
+  3. **Combien** d'opérations demande-t-il ?
+
+  Ces questions ont des réponses mathématiques : une démonstration, pas quelques essais.
+
+  **Périmètre.** Recherche dans une liste et dichotomie sont au programme. Les tris, la méthode de Newton, la notation $O$ et la récursivité sont traités ici comme des compléments, ainsi que les preuves de terminaison et de correction.
+
+etapes:
+  - id: recherche-tris
+    titre: Rechercher et trier
+    intuition: |
+      Dans un dictionnaire papier, tu n'essaies pas les pages une par une : tu ouvres au milieu, puis tu élimines une moitié. Cette idée, la **dichotomie**, ne marche que si les données sont **triées**. Trier coûte cher une fois, mais rend toutes les recherches suivantes très rapides.
+    exemple: |
+      **Recherche dichotomique dans une liste triée.**
+
+      ```python
+      def recherche(L, x):
+          g, d = 0, len(L) - 1
+          while g <= d:
+              m = (g + d) // 2
+              if L[m] == x:
+                  return m
+              elif L[m] < x:
+                  g = m + 1
+              else:
+                  d = m - 1
+          return -1
+      ```
+
+      Avec un million de valeurs triées, $20$ passages dans la boucle suffisent, contre un million au pire pour une recherche linéaire.
+    enonce: |
+      **Correction par invariant.** Un **invariant** est une propriété vraie avant la boucle, conservée par chaque passage, et qui donne le résultat à la sortie. Pour `recherche` : « si `x` est dans `L`, l'un de ses indices est entre `g` et `d` ». Il est conservé : si `L[m] < x`, tous les indices jusqu'à `m` sont exclus, car `L` est triée ; de même de l'autre côté si `L[m] > x`. À la sortie, `g > d` : aucun indice n'est possible, donc `x` est absent.
+
+      **Terminaison.** La quantité `d - g + 1` est un entier qui diminue strictement à chaque passage. La boucle s'arrête donc.
+
+      **Coût.** À chaque passage, le nombre de candidats est au moins divisé par $2$. Pour une liste de $n \geqslant 1$ éléments, il y a au plus $\lfloor \log_2 n \rfloor + 1$ passages.
+
+      **Tris usuels.**
+
+      | Tri | Principe | Comparaisons au pire |
+      |---|---|---|
+      | Sélection | placer le minimum du reste en tête | $\frac{n(n - 1)}{2}$ |
+      | Insertion | insérer chaque élément dans la partie déjà triée | $\frac{n(n - 1)}{2}$ |
+      | Fusion | trier deux moitiés, puis les fusionner | au plus $n\lceil \log_2 n \rceil$ (admis) |
+
+      Le tri par insertion est rapide si la liste est presque triée : $n - 1$ comparaisons quand elle l'est déjà.
+    piege: |
+      Une recherche dichotomique dans une liste **non triée** peut renvoyer un résultat faux, sans message d'erreur. Autre piège : écrire `g = m` au lieu de `g = m + 1` peut créer une boucle infinie.
+    question:
+      id: q-al-recherche
+      type: numerique
+      enonce: Combien de passages dans la boucle une recherche dichotomique fait-elle, au pire, dans une liste triée de $1\,000$ éléments ?
+      reponse: 10
+      tolerance: 0
+      explication: |
+        $2^9 = 512 \leqslant 1\,000 < 1\,024 = 2^{10}$, donc $\lfloor \log_2 1\,000 \rfloor + 1 = 9 + 1 = 10$.
+
+  - id: zeros-fonctions
+    titre: "Résoudre f(x) = 0 : dichotomie et méthode de Newton"
+    viz: newton-dichotomie
+    intuition: |
+      La dichotomie enferme la solution dans un intervalle de plus en plus petit : lente, mais sûre. La méthode de Newton suit la tangente jusqu'à l'axe : très rapide près de la solution, mais elle peut partir n'importe où si le départ est mauvais.
+    exemple: |
+      **Taux actuariel, départ $y_0 = 3\,\%$.** Ici $f(y) = P(y) - 95$. À $3\,\%$, l'obligation vaut $100$, donc $f(y_0) = 5$, et $f'(y_0) \approx -457{,}97$. La première étape donne
+      $$y_1 = 0{,}03 - \frac{5}{-457{,}97} \approx 0{,}040918.$$
+      Ensuite $y_2 \approx 0{,}0412712$ et $y_3 \approx 0{,}0412715$. Le nombre de chiffres exacts double environ à chaque étape.
+    enonce: |
+      **Dichotomie.** Soit $f$ continue sur $[a, b]$ avec $f(a)f(b) < 0$. À chaque étape, on calcule $f(m)$ au milieu $m$. Si $f(m) = 0$, on a trouvé une solution. Sinon, on garde la seule moitié où $f$ change de signe : elle contient une solution d'après le théorème des valeurs intermédiaires. Par récurrence, après $n$ étapes, une solution se trouve dans un intervalle de longueur $\frac{b - a}{2^n}$. Son milieu en est donc proche à $\frac{b - a}{2^{n+1}}$ près.
+
+      **Méthode de Newton (complément).** Pour $f$ dérivable, $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$ : c'est l'abscisse où la tangente en $x_n$ coupe l'axe.
+
+      **Théorème (cas décroissant et convexe).** Soit $f$ de classe $\mathcal{C}^2$ sur un intervalle $I$, avec $f' < 0$ et $f'' \geqslant 0$, et $\alpha \in I$ tel que $f(\alpha) = 0$. Si $x_0 \in I$ et $x_0 \leqslant \alpha$, alors la suite de Newton est croissante, converge vers $\alpha$, et
+      $$0 \leqslant \alpha - x_{n+1} \leqslant \frac{M}{2m}\,(\alpha - x_n)^2, \qquad M = \max_{[x_0, \alpha]} f'', \quad m = \min_{[x_0, \alpha]} |f'|.$$
+
+      *Preuve.* Supposons $x_n \in [x_0, \alpha]$. Alors $f(x_n) \geqslant 0$ et $f'(x_n) < 0$, donc $x_{n+1} \geqslant x_n$. L'inégalité de convexité au point $\alpha$, $f(\alpha) \geqslant f(x_n) + f'(x_n)(\alpha - x_n)$, donne $0 \geqslant f(x_n) + f'(x_n)(\alpha - x_n)$. En divisant par $f'(x_n) < 0$ : $\alpha \geqslant x_n - \frac{f(x_n)}{f'(x_n)} = x_{n+1}$. La suite est croissante et majorée : elle converge vers un réel $\ell \in [x_0, \alpha]$. En passant à la limite, $\ell = \ell - \frac{f(\ell)}{f'(\ell)}$, donc $f(\ell) = 0$ et $\ell = \alpha$, car $f$ est strictement décroissante.
+
+      Pour l'erreur, l'égalité de Taylor-Lagrange à l'ordre $2$ (admise) donne $c$ entre $x_n$ et $\alpha$ tel que $0 = f(x_n) + f'(x_n)(\alpha - x_n) + \frac{f''(c)}{2}(\alpha - x_n)^2$. On divise par $f'(x_n)$ : $\alpha - x_{n+1} = \frac{f''(c)}{2|f'(x_n)|}(\alpha - x_n)^2$. $\square$
+
+      Pour les autres cas (croissante, concave), on se ramène à celui-ci par symétrie, en choisissant le bon côté de départ.
+    piege: |
+      Newton peut échouer si $f'(x_n)$ est proche de $0$ ou si le départ est trop loin. Exemple : pour $f(x) = x^3 - 2x + 2$ et $x_0 = 0$, on obtient $x_1 = 1$, puis $x_2 = 0$, et ainsi de suite sans jamais converger. En pratique, on combine les deux : Newton, avec un retour à la dichotomie s'il sort de l'intervalle.
+    question:
+      id: q-al-newton
+      type: numerique
+      enonce: On applique la méthode de Newton à $f(x) = x^2 - 5$ en partant de $x_0 = 2$. Que vaut $x_1$ ?
+      reponse: 2.25
+      tolerance: 0.0001
+      explication: |
+        $x_1 = 2 - \frac{4 - 5}{4} = 2{,}25$. (Et $\sqrt5 \approx 2{,}236$.)
+
+  - id: recursivite
+    titre: Récursivité
+    intuition: |
+      Une fonction **récursive** s'appelle elle-même sur un problème plus petit. C'est la version informatique de la récurrence : un cas de base, et un passage du petit au grand. L'ordinateur empile les appels en attente, puis les résout en remontant.
+    exemple: |
+      ```python
+      def factorielle(n):
+          if n == 0:
+              return 1
+          return n * factorielle(n - 1)
+      ```
+
+      `factorielle(3)` attend `factorielle(2)`, qui attend `factorielle(1)`, qui attend `factorielle(0)`. Puis on remonte : $1$, $1$, $2$, $6$. La pile a contenu jusqu'à $4$ appels.
+    enonce: |
+      **Terminaison.** Une fonction récursive se termine s'il existe une quantité entière positive qui diminue strictement à chaque appel, et si les cas où elle ne peut plus diminuer sont des cas de base.
+
+      **Correction.** On la démontre par récurrence sur cette quantité.
+
+      **Pile d'appels.** Chaque appel en attente occupe de la mémoire. Python refuse par défaut d'empiler plus de $1\,000$ appels environ (`RecursionError`). Une version **itérative**, avec une boucle, évite ce problème.
+
+      **Appels multiples.** Avec $F_0 = 0$, $F_1 = 1$ et $F_n = F_{n-1} + F_{n-2}$, la traduction directe recalcule sans cesse les mêmes valeurs. Le nombre $A_n$ d'appels vérifie $A_0 = A_1 = 1$ et $A_n = 1 + A_{n-1} + A_{n-2}$, d'où $A_n = 2F_{n+1} - 1$ par récurrence, car $1 + (2F_n - 1) + (2F_{n-1} - 1) = 2F_{n+1} - 1$. Pour $n = 30$, cela fait $2\,692\,537$ appels, contre $29$ additions avec une boucle. La **mémoïsation**, qui garde les résultats dans un dictionnaire, corrige ce défaut.
+    piege: |
+      Sans cas de base, ou avec un cas de base jamais atteint, la récursion ne s'arrête pas. Avec `if n == 0`, l'appel `factorielle(-1)` ou `factorielle(2.5)` passe à côté de $0$ et finit en `RecursionError`.
+    question:
+      id: q-al-recursif
+      type: qcm
+      enonce: |
+        Que renvoie `mystere(5)` ?
+
+        ```python
+        def mystere(n):
+            if n <= 0:
+                return 0
+            return n + mystere(n - 2)
+        ```
+      choix:
+        - "`15`"
+        - "`9`"
+        - "`8`"
+        - "Une erreur : la fonction ne s'arrête pas"
+      reponses: [1]
+      explication: |
+        $5 + 3 + 1 + 0 = 9$. L'appel `mystere(-1)` renvoie $0$ grâce au test `n <= 0`.
+
+  - id: complexite
+    titre: Complexité d'un algorithme
+    intuition: |
+      Chronométrer un programme dépend de l'ordinateur. On compte plutôt les opérations en fonction de la taille $n$ des données, et l'on retient l'ordre de grandeur. Doubler $n$ ajoute une étape à une dichotomie, double le temps d'une recherche linéaire et quadruple celui d'un tri par insertion.
+    exemple: |
+      Avec $10^8$ opérations par seconde et $n = 10^6$ données :
+
+      | Coût | Nombre d'opérations | Durée |
+      |---|---|---|
+      | $\log_2 n$ | $20$ | instantané |
+      | $n$ | $10^6$ | $0{,}01$ s |
+      | $n\log_2 n$ | $2 \times 10^7$ | $0{,}2$ s |
+      | $n^2$ | $10^{12}$ | près de $3$ heures |
+    enonce: |
+      **Notation (complément).** On écrit $u_n = O(v_n)$, avec $v_n > 0$, s'il existe une constante $K$ telle que $|u_n| \leqslant K v_n$ à partir d'un certain rang. Le coût $3n^2 + 5n$ est donc $O(n^2)$.
+
+      **Coûts courants**, du plus rapide au plus lent :
+      $$O(1),\quad O(\log n),\quad O(n),\quad O(n\log n),\quad O(n^2),\quad O(2^n).$$
+
+      **Compter.** Deux boucles **successives** : les coûts s'ajoutent. Deux boucles **imbriquées** : les coûts se multiplient. Un appel récursif se traduit par une suite récurrente.
+
+      **Coût en mémoire.** On compte aussi la place occupée : $O(1)$ pour une somme calculée au fil de l'eau, $O(n)$ si l'on stocke toutes les valeurs ou si $n$ appels récursifs s'empilent.
+    piege: |
+      $O$ donne un **majorant** : écrire qu'une recherche linéaire est en $O(n^2)$ est vrai, mais inutile. Et l'ordre de grandeur cache les constantes : pour une petite liste, un tri par insertion est souvent plus rapide qu'un tri fusion.
+    question:
+      id: q-al-complexite
+      type: qcm
+      enonce: |
+        On compare toutes les paires d'une liste de $n$ prix, avec deux boucles imbriquées. Quel est l'ordre de grandeur du nombre de comparaisons ?
+      choix:
+        - $n$
+        - $\log_2 n$
+        - $2^n$
+        - $n^2$
+      reponses: [3]
+      explication: |
+        Il y a $\frac{n(n - 1)}{2}$ paires, qui est un $O(n^2)$.
+
+methodes:
+  - id: m-al-choix
+    si: Tu dois résoudre $f(x) = 0$ numériquement.
+    alors: |
+      1) Prouve l'existence et l'unicité (théorème de la bijection). 2) Trouve $a$ et $b$ avec $f(a)f(b) < 0$. 3) Dichotomie si tu veux une garantie simple. 4) Newton si $f'$ est facile à calculer et si tu as un bon départ, par exemple après quelques étapes de dichotomie.
+  - id: m-al-boucle
+    si: On te demande de justifier une boucle `while`.
+    alors: |
+      Terminaison : exhibe un entier positif qui diminue strictement. Correction : énonce un invariant, vérifie-le au départ, montre qu'il est conservé, puis lis-le à la sortie.
+  - id: m-al-recursif
+    si: Tu dois écrire une fonction récursive.
+    alors: |
+      1) Écris le cas de base **en premier**. 2) Exprime le résultat en fonction d'un problème strictement plus petit. 3) Vérifie que tous les appels arrivent à un cas de base. 4) Si le même calcul revient plusieurs fois, mémorise ou passe à une boucle.

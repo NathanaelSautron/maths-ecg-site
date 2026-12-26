@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-al-dicho-liste
+    type: hypotheses
+    recto: Condition pour utiliser une recherche dichotomique dans une liste, et coût ?
+    verso: |
+      La liste doit être **triée**. Au plus $\lfloor \log_2 n \rfloor + 1$ passages dans la boucle.
+  - id: fc-al-invariant
+    type: definition
+    recto: Qu'est-ce qu'un invariant de boucle ?
+    verso: |
+      Une propriété vraie avant la boucle, conservée à chaque passage, et qui donne la correction du résultat à la sortie.
+  - id: fc-al-terminaison
+    type: methode
+    recto: Comment prouver qu'une boucle `while` ou une récursion se termine ?
+    verso: |
+      Trouver un entier positif qui diminue **strictement** à chaque passage ou à chaque appel.
+  - id: fc-al-dicho-f
+    type: hypotheses
+    recto: Dichotomie pour $f(x) = 0$, hypothèses et précision ?
+    verso: |
+      $f$ continue sur $[a, b]$ et $f(a)f(b) < 0$. Après $n$ étapes, l'intervalle a pour longueur $\frac{b - a}{2^n}$.
+  - id: fc-al-newton
+    type: formule
+    recto: Formule de la méthode de Newton ?
+    verso: |
+      $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$ : zéro de la tangente en $x_n$.
+  - id: fc-al-newton-vitesse
+    type: hypotheses
+    recto: Quand Newton converge-t-elle très vite, et quand échoue-t-elle ?
+    verso: |
+      Près d'un zéro où $f' \neq 0$, avec $f$ de classe $\mathcal{C}^2$, l'erreur est majorée par une constante fois le **carré** de la précédente. Elle peut échouer avec un mauvais départ ou une dérivée presque nulle.
+  - id: fc-al-recursion
+    type: methode
+    recto: Deux ingrédients d'une fonction récursive correcte ?
+    verso: |
+      Un **cas de base**, et un appel sur un problème **strictement plus petit** qui finit par l'atteindre.
+  - id: fc-al-tris
+    type: formule
+    recto: Coût au pire du tri par insertion et du tri fusion ?
+    verso: |
+      Insertion : $\frac{n(n - 1)}{2}$ comparaisons, en $O(n^2)$. Fusion : $O(n\log n)$.
+  - id: fc-al-grando
+    type: definition
+    recto: Que signifie $u_n = O(v_n)$ ?
+    verso: |
+      Il existe $K$ tel que $|u_n| \leqslant K v_n$ à partir d'un certain rang (avec $v_n > 0$). C'est un majorant.
+  - id: fc-al-puissance
+    type: methode
+    recto: Principe de l'exponentiation rapide ?
+    verso: |
+      $x^{2k} = (x^k)^2$ et $x^{2k+1} = x \times x^{2k}$. Au plus $2\log_2 n + 1$ multiplications pour $n \geqslant 1$.
