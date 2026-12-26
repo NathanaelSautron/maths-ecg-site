@@ -48,6 +48,7 @@ import { PortraitPhase } from './PortraitPhase';
 import { BayesPopulation } from './BayesPopulation';
 import { NewtonDichotomie } from './NewtonDichotomie';
 import { VolatiliteGlissante } from './VolatiliteGlissante';
+import { JointureTables } from './JointureTables';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -99,6 +100,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'bayes-population': BayesPopulation,
   'newton-dichotomie': NewtonDichotomie,
   'volatilite-glissante': VolatiliteGlissante,
+  'jointure-tables': JointureTables,
 };
 
 export function Viz({ id }: { id: string }) {

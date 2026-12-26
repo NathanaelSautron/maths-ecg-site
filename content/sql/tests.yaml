@@ -1,0 +1,151 @@
+entree:
+  - id: e-sql-table
+    type: qcm
+    enonce: Dans une table, que représente une ligne ?
+    choix:
+      - Un type de donnée
+      - Un enregistrement
+      - Un attribut
+      - Une base de données
+    reponses: [1]
+    explication: |
+      Une ligne décrit un objet, par exemple un ordre. Les colonnes sont ses attributs.
+  - id: e-sql-et
+    type: vraifaux
+    enonce: La condition « A et B » est vraie dès que l'une des deux est vraie.
+    reponse: false
+    explication: |
+      Faux : c'est « A ou B » qui est vraie dans ce cas.
+  - id: e-sql-union
+    type: numerique
+    enonce: On associe chaque élément d'un ensemble de $4$ éléments à chaque élément d'un ensemble de $5$ éléments. Combien de couples obtient-on ?
+    reponse: 20
+    tolerance: 0
+    explication: |
+      $4 \times 5 = 20$.
+  - id: e-sql-montant
+    type: numerique
+    enonce: Un ordre porte sur $-40$ titres (une vente) à $80$ EUR. Quel est son montant, quantité $\times$ prix, en EUR ?
+    reponse: -3200
+    tolerance: 0
+    explication: |
+      $-40 \times 80 = -3\,200$.
+  - id: e-sql-moyenne
+    type: numerique
+    enonce: Trois cours valent $10$, $20$ et « inconnu ». Quelle est la moyenne des cours **connus** ?
+    reponse: 15
+    tolerance: 0
+    explication: |
+      $\frac{10 + 20}{2} = 15$. Diviser par $3$ reviendrait à remplacer l'inconnu par $0$.
+
+sortie:
+  - id: s-sql-cle
+    etape: modele-selection
+    type: qcm
+    enonce: Une table `clients` contient les colonnes `id_client`, `nom`, `ville`. Quelle colonne convient comme clé primaire ?
+    choix:
+      - "`nom`"
+      - "`ville`"
+      - "`id_client`"
+      - "N'importe laquelle"
+    reponses: [2]
+    explication: |
+      Deux clients peuvent avoir le même nom ou la même ville. L'identifiant est unique par construction.
+  - id: s-sql-delete
+    etape: modele-selection
+    type: vraifaux
+    enonce: La commande `DELETE FROM ordres;` ne supprime rien, car aucune condition n'est donnée.
+    reponse: false
+    explication: |
+      Faux : sans `WHERE`, elle supprime toutes les lignes.
+  - id: s-sql-filtre
+    etape: modele-selection
+    type: numerique
+    enonce: Sur la base du chapitre, combien de lignes renvoie `SELECT nom FROM titres WHERE cloture < 80` ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      AAA ($53$), BBB ($78$) et CCC ($20$). CDS, de clôture `NULL`, n'est pas renvoyé.
+  - id: s-sql-inner
+    etape: jointures
+    type: numerique
+    enonce: "La clé X apparaît $2$ fois à gauche et $3$ fois à droite. La clé Y apparaît $4$ fois à gauche et jamais à droite. Combien de lignes produit `INNER JOIN` ?"
+    reponse: 6
+    tolerance: 0
+    explication: |
+      $2 \times 3 + 4 \times 0 = 6$.
+  - id: s-sql-left
+    etape: jointures
+    type: numerique
+    enonce: "Mêmes données : la clé X apparaît $2$ fois à gauche et $3$ fois à droite, la clé Y $4$ fois à gauche et jamais à droite. Combien de lignes produit `LEFT JOIN` ?"
+    reponse: 10
+    tolerance: 0
+    explication: |
+      $2 \times 3 + 4 \times 1 = 10$ : les $4$ lignes de clé Y sont gardées, complétées par `NULL`.
+  - id: s-sql-unique
+    etape: jointures
+    type: vraifaux
+    enonce: Si la clé de jointure est une clé primaire de la table de droite, une jointure interne ne peut pas produire plus de lignes que la table de gauche.
+    reponse: true
+    explication: |
+      Vrai : chaque ligne de gauche trouve au plus un partenaire.
+  - id: s-sql-groupes
+    etape: agregats
+    type: numerique
+    enonce: Sur la base du chapitre, combien de lignes renvoie `SELECT id_titre, COUNT(*) FROM ordres GROUP BY id_titre` ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      Une ligne par titre échangé : $1$, $2$, $3$ et $4$. Le titre $5$ n'apparaît dans aucun ordre.
+  - id: s-sql-where
+    etape: agregats
+    type: qcm
+    enonce: On veut le montant total des achats par portefeuille, seulement s'il dépasse $5\,000$. Où placer les conditions ?
+    choix:
+      - Les deux dans `WHERE`
+      - Les deux dans `HAVING`
+      - "`quantite > 0` dans `HAVING`, le seuil dans `WHERE`"
+      - "`quantite > 0` dans `WHERE`, le seuil dans `HAVING`"
+    reponses: [3]
+    explication: |
+      La première condition porte sur les ordres, la seconde sur la somme de chaque groupe.
+  - id: s-sql-avg
+    etape: agregats
+    type: numerique
+    enonce: Une colonne contient $10$, $30$, `NULL` et $20$. Que renvoie `AVG` sur cette colonne ?
+    reponse: 20
+    tolerance: 0
+    explication: |
+      `AVG` ignore `NULL` : $\frac{10 + 30 + 20}{3} = 20$.
+  - id: s-sql-null
+    etape: sous-requetes-pieges
+    type: qcm
+    enonce: Quelle condition garde les titres sans cours de clôture ?
+    choix:
+      - "`WHERE cloture IS NULL`"
+      - "`WHERE cloture = NULL`"
+      - "`WHERE cloture = 0`"
+      - "`WHERE NOT cloture`"
+    reponses: [0]
+    explication: |
+      `NULL` se teste avec `IS NULL`. Les autres conditions ne sont jamais vraies pour une valeur `NULL`.
+  - id: s-sql-fan
+    etape: sous-requetes-pieges
+    type: numerique
+    enonce: Un portefeuille a $4$ ordres et $3$ versements. On joint les deux tables sur `id_pf`, puis on somme les versements. Par combien leur total est-il multiplié ?
+    reponse: 4
+    tolerance: 0
+    explication: |
+      Chaque versement apparaît une fois par ordre.
+  - id: s-sql-notin
+    etape: sous-requetes-pieges
+    type: qcm
+    enonce: Que vaut la condition `5 NOT IN (1, 2, NULL)` ?
+    choix:
+      - Vrai
+      - Inconnu
+      - Faux
+      - Elle provoque une erreur
+    reponses: [1]
+    explication: |
+      $5 \neq 1$ et $5 \neq 2$ sont vrais, mais la comparaison avec `NULL` est inconnue : l'ensemble est inconnu.

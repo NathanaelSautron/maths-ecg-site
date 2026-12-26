@@ -1,0 +1,188 @@
+code:
+  - id: sql-selection
+    langage: sql
+    titre: "Sélectionner les gros ordres"
+    consigne: |
+      Écris une requête qui renvoie l'identifiant et le **montant** (`quantite * prix`) des ordres d'**achat** dont le montant est d'au moins $2\,600$ EUR, du plus grand au plus petit. Les tables sont décrites au début du cours.
+    code: |
+      -- À COMPLÉTER
+      SELECT id_ordre, quantite * prix AS montant
+      FROM ordres;
+    solution: |
+      SELECT id_ordre, quantite * prix AS montant
+      FROM ordres
+      WHERE quantite > 0 AND quantite * prix >= 2600
+      ORDER BY montant DESC;
+    test: |
+      CREATE TABLE portefeuilles (id_pf INTEGER PRIMARY KEY, nom TEXT, gerant TEXT);
+      CREATE TABLE titres (id_titre INTEGER PRIMARY KEY, nom TEXT, classe TEXT, cloture REAL);
+      CREATE TABLE ordres (
+        id_ordre INTEGER PRIMARY KEY,
+        id_pf INTEGER,
+        id_titre INTEGER,
+        jour TEXT,
+        quantite INTEGER,
+        prix REAL,
+        FOREIGN KEY (id_pf) REFERENCES portefeuilles(id_pf),
+        FOREIGN KEY (id_titre) REFERENCES titres(id_titre)
+      );
+      INSERT INTO portefeuilles VALUES (1, 'Croissance', 'Lina'), (2, 'Prudent', 'Omar'), (3, 'Climat', 'Lina');
+      INSERT INTO titres VALUES (1, 'AAA', 'action', 53), (2, 'BBB', 'action', 78), (3, 'OBL', 'obligation', 985), (4, 'CDS', 'credit', NULL), (5, 'CCC', 'action', 20);
+      INSERT INTO ordres VALUES
+        (1, 1, 1, '2026-01-05', 100, 50),
+        (2, 1, 2, '2026-01-05', -40, 80),
+        (3, 2, 3, '2026-01-06', 10, 980),
+        (4, 1, 1, '2026-01-07', 50, 52),
+        (5, 2, 3, '2026-01-08', -4, 990),
+        (6, 2, 4, '2026-01-08', 20, 100);
+    attendu:
+      - [3, 9800]
+      - [1, 5000]
+      - [4, 2600]
+
+  - id: sql-jointure
+    langage: sql
+    titre: "Les ordres avec leurs noms"
+    consigne: |
+      Renvoie, pour chaque ordre du gérant Omar, le nom du titre, le jour et la quantité, dans l'ordre des identifiants d'ordre.
+    code: |
+      -- À COMPLÉTER : ajouter la jointure avec portefeuilles et la condition
+      SELECT t.nom, o.jour, o.quantite
+      FROM ordres AS o
+      INNER JOIN titres AS t ON o.id_titre = t.id_titre
+      ORDER BY o.id_ordre;
+    solution: |
+      SELECT t.nom, o.jour, o.quantite
+      FROM ordres AS o
+      INNER JOIN titres AS t ON o.id_titre = t.id_titre
+      INNER JOIN portefeuilles AS p ON o.id_pf = p.id_pf
+      WHERE p.gerant = 'Omar'
+      ORDER BY o.id_ordre;
+    test: |
+      CREATE TABLE portefeuilles (id_pf INTEGER PRIMARY KEY, nom TEXT, gerant TEXT);
+      CREATE TABLE titres (id_titre INTEGER PRIMARY KEY, nom TEXT, classe TEXT, cloture REAL);
+      CREATE TABLE ordres (
+        id_ordre INTEGER PRIMARY KEY,
+        id_pf INTEGER,
+        id_titre INTEGER,
+        jour TEXT,
+        quantite INTEGER,
+        prix REAL,
+        FOREIGN KEY (id_pf) REFERENCES portefeuilles(id_pf),
+        FOREIGN KEY (id_titre) REFERENCES titres(id_titre)
+      );
+      INSERT INTO portefeuilles VALUES (1, 'Croissance', 'Lina'), (2, 'Prudent', 'Omar'), (3, 'Climat', 'Lina');
+      INSERT INTO titres VALUES (1, 'AAA', 'action', 53), (2, 'BBB', 'action', 78), (3, 'OBL', 'obligation', 985), (4, 'CDS', 'credit', NULL), (5, 'CCC', 'action', 20);
+      INSERT INTO ordres VALUES
+        (1, 1, 1, '2026-01-05', 100, 50),
+        (2, 1, 2, '2026-01-05', -40, 80),
+        (3, 2, 3, '2026-01-06', 10, 980),
+        (4, 1, 1, '2026-01-07', 50, 52),
+        (5, 2, 3, '2026-01-08', -4, 990),
+        (6, 2, 4, '2026-01-08', 20, 100);
+    attendu:
+      - ["OBL", "2026-01-06", 10]
+      - ["OBL", "2026-01-08", -4]
+      - ["CDS", "2026-01-08", 20]
+
+  - id: sql-resultat
+    langage: sql
+    horsProgramme: true
+    titre: "Résultat par portefeuille, sans oublier personne"
+    consigne: |
+      Renvoie une ligne par portefeuille, **y compris** ceux sans ordre : nom, résultat $\sum q(c - p)$ et nombre d'ordres dont le cours manque. Trie par `id_pf`. Le résultat d'un portefeuille sans ordre vaut $0$. Attention : un résultat n'est fiable que si le nombre de cours manquants vaut $0$.
+    code: |
+      -- À COMPLÉTER : Climat doit apparaître, avec un résultat de 0
+      SELECT p.nom,
+             SUM(o.quantite * (t.cloture - o.prix)) AS resultat,
+             COUNT(*) - COUNT(t.cloture) AS non_valorises
+      FROM portefeuilles AS p
+      INNER JOIN ordres AS o ON p.id_pf = o.id_pf
+      INNER JOIN titres AS t ON o.id_titre = t.id_titre
+      GROUP BY p.id_pf, p.nom
+      ORDER BY p.id_pf;
+    solution: |
+      SELECT p.nom,
+             COALESCE(SUM(o.quantite * (t.cloture - o.prix)), 0) AS resultat,
+             COUNT(o.id_ordre) - COUNT(t.cloture) AS non_valorises
+      FROM portefeuilles AS p
+      LEFT JOIN ordres AS o ON p.id_pf = o.id_pf
+      LEFT JOIN titres AS t ON o.id_titre = t.id_titre
+      GROUP BY p.id_pf, p.nom
+      ORDER BY p.id_pf;
+    test: |
+      CREATE TABLE portefeuilles (id_pf INTEGER PRIMARY KEY, nom TEXT, gerant TEXT);
+      CREATE TABLE titres (id_titre INTEGER PRIMARY KEY, nom TEXT, classe TEXT, cloture REAL);
+      CREATE TABLE ordres (
+        id_ordre INTEGER PRIMARY KEY,
+        id_pf INTEGER,
+        id_titre INTEGER,
+        jour TEXT,
+        quantite INTEGER,
+        prix REAL,
+        FOREIGN KEY (id_pf) REFERENCES portefeuilles(id_pf),
+        FOREIGN KEY (id_titre) REFERENCES titres(id_titre)
+      );
+      INSERT INTO portefeuilles VALUES (1, 'Croissance', 'Lina'), (2, 'Prudent', 'Omar'), (3, 'Climat', 'Lina');
+      INSERT INTO titres VALUES (1, 'AAA', 'action', 53), (2, 'BBB', 'action', 78), (3, 'OBL', 'obligation', 985), (4, 'CDS', 'credit', NULL), (5, 'CCC', 'action', 20);
+      INSERT INTO ordres VALUES
+        (1, 1, 1, '2026-01-05', 100, 50),
+        (2, 1, 2, '2026-01-05', -40, 80),
+        (3, 2, 3, '2026-01-06', 10, 980),
+        (4, 1, 1, '2026-01-07', 50, 52),
+        (5, 2, 3, '2026-01-08', -4, 990),
+        (6, 2, 4, '2026-01-08', 20, 100);
+    attendu:
+      - ["Croissance", 430, 0]
+      - ["Prudent", 70, 1]
+      - ["Climat", 0, 0]
+
+  - id: sql-doublons
+    langage: sql
+    horsProgramme: true
+    titre: "Réparer un rapport qui compte double"
+    consigne: |
+      La table `versements(id_versement, id_pf, montant)` contient plusieurs versements par portefeuille. La requête ci-dessous multiplie les totaux. Corrige-la en agrégeant chaque table séparément. Colonnes attendues : `id_pf`, `investi`, `verse`, triées par `id_pf`.
+    code: |
+      -- À CORRIGER
+      SELECT o.id_pf, SUM(o.quantite * o.prix) AS investi, SUM(v.montant) AS verse
+      FROM ordres AS o
+      INNER JOIN versements AS v ON o.id_pf = v.id_pf
+      GROUP BY o.id_pf
+      ORDER BY o.id_pf;
+    solution: |
+      SELECT i.id_pf, i.investi, w.verse
+      FROM (SELECT id_pf, SUM(quantite * prix) AS investi
+            FROM ordres GROUP BY id_pf) AS i
+      INNER JOIN (SELECT id_pf, SUM(montant) AS verse
+                  FROM versements GROUP BY id_pf) AS w
+        ON i.id_pf = w.id_pf
+      ORDER BY i.id_pf;
+    test: |
+      CREATE TABLE portefeuilles (id_pf INTEGER PRIMARY KEY, nom TEXT, gerant TEXT);
+      CREATE TABLE titres (id_titre INTEGER PRIMARY KEY, nom TEXT, classe TEXT, cloture REAL);
+      CREATE TABLE ordres (
+        id_ordre INTEGER PRIMARY KEY,
+        id_pf INTEGER,
+        id_titre INTEGER,
+        jour TEXT,
+        quantite INTEGER,
+        prix REAL,
+        FOREIGN KEY (id_pf) REFERENCES portefeuilles(id_pf),
+        FOREIGN KEY (id_titre) REFERENCES titres(id_titre)
+      );
+      INSERT INTO portefeuilles VALUES (1, 'Croissance', 'Lina'), (2, 'Prudent', 'Omar'), (3, 'Climat', 'Lina');
+      INSERT INTO titres VALUES (1, 'AAA', 'action', 53), (2, 'BBB', 'action', 78), (3, 'OBL', 'obligation', 985), (4, 'CDS', 'credit', NULL), (5, 'CCC', 'action', 20);
+      INSERT INTO ordres VALUES
+        (1, 1, 1, '2026-01-05', 100, 50),
+        (2, 1, 2, '2026-01-05', -40, 80),
+        (3, 2, 3, '2026-01-06', 10, 980),
+        (4, 1, 1, '2026-01-07', 50, 52),
+        (5, 2, 3, '2026-01-08', -4, 990),
+        (6, 2, 4, '2026-01-08', 20, 100);
+      CREATE TABLE versements (id_versement INTEGER PRIMARY KEY, id_pf INTEGER, montant REAL);
+      INSERT INTO versements VALUES (1, 1, 3000), (2, 1, 2000), (3, 2, 10000);
+    attendu:
+      - [1, 4400, 5000]
+      - [2, 7840, 10000]
+

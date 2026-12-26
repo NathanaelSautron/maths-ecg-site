@@ -1,0 +1,237 @@
+rappelECT: |
+  **En 5 minutes.** Tu connais peut-être déjà `SELECT … FROM … WHERE …`. Une base relationnelle est un ensemble de **tables**. Chaque ligne est un enregistrement, chaque colonne un attribut. On n'explique pas à l'ordinateur **comment** chercher : on décrit **ce que** l'on veut.
+
+  Tout le chapitre utilise la même base :
+
+  - `portefeuilles(id_pf, nom, gerant)` ;
+  - `titres(id_titre, nom, classe, cloture)` ;
+  - `ordres(id_ordre, id_pf, id_titre, jour, quantite, prix)`.
+
+  | id_pf | nom | gerant |
+  |---|---|---|
+  | 1 | Croissance | Lina |
+  | 2 | Prudent | Omar |
+  | 3 | Climat | Lina |
+
+  | id_titre | nom | classe | cloture |
+  |---|---|---|---|
+  | 1 | AAA | action | 53 |
+  | 2 | BBB | action | 78 |
+  | 3 | OBL | obligation | 985 |
+  | 4 | CDS | credit | NULL |
+  | 5 | CCC | action | 20 |
+
+  | id_ordre | id_pf | id_titre | jour | quantite | prix |
+  |---|---|---|---|---|---|
+  | 1 | 1 | 1 | 2026-01-05 | 100 | 50 |
+  | 2 | 1 | 2 | 2026-01-05 | -40 | 80 |
+  | 3 | 2 | 3 | 2026-01-06 | 10 | 980 |
+  | 4 | 1 | 1 | 2026-01-07 | 50 | 52 |
+  | 5 | 2 | 3 | 2026-01-08 | -4 | 990 |
+  | 6 | 2 | 4 | 2026-01-08 | 20 | 100 |
+
+  **Périmètre** (mathématiques appliquées, 2e année). Exigibles : `SELECT`, `WHERE`, `INNER JOIN`, `INSERT`, `UPDATE`, `DELETE`, `CREATE TABLE`. Autorisés mais non exigibles : les fonctions d'agrégation, `ORDER BY`, `DISTINCT` et les opérateurs ensemblistes. Compléments, absents du programme : `GROUP BY`, `HAVING`, `LIMIT`, `LEFT JOIN`, les sous-requêtes et le traitement de `NULL`.
+
+etapes:
+  - id: modele-selection
+    titre: Modèle relationnel et sélection
+    intuition: |
+      Au lieu de recopier le nom et la classe d'un titre à chaque ordre, on lui donne un **numéro**, et l'on écrit ce numéro dans l'ordre. Une information n'est stockée qu'à un seul endroit : si un nom change, on ne corrige qu'une ligne.
+    exemple: |
+      ```sql
+      SELECT nom, cloture
+      FROM titres
+      WHERE classe = 'action' AND cloture > 50;
+      ```
+
+      Résultat : (AAA, 53) et (BBB, 78). CCC est une action, mais sa clôture vaut 20.
+
+      ```sql
+      SELECT DISTINCT classe FROM titres;            -- action, obligation, credit
+      SELECT nom, cloture FROM titres
+      ORDER BY cloture DESC LIMIT 2;                 -- OBL 985, puis BBB 78
+      ```
+    enonce: |
+      **Clé primaire** (`PRIMARY KEY`) : attribut (ou groupe d'attributs) dont la valeur, unique et jamais `NULL`, identifie **une seule** ligne. **Clé étrangère** (`FOREIGN KEY`) : attribut qui renvoie à la clé primaire d'une autre table. Ici, `ordres.id_pf` renvoie à `portefeuilles.id_pf`.
+
+      **Interroger.** L'ordre d'écriture est imposé :
+
+      ```sql
+      SELECT colonnes FROM table WHERE condition ORDER BY colonne;
+      ```
+
+      `WHERE` choisit les **lignes** (sélection), `SELECT` choisit les **colonnes** (projection). Comparaisons : `=`, `<>`, `<`, `<=`, `>`, `>=`, reliées par `AND`, `OR`, `NOT`.
+
+      **Modifier.**
+
+      ```sql
+      INSERT INTO titres VALUES (6, 'DDD', 'action', 12);
+      UPDATE titres SET cloture = 54 WHERE id_titre = 1;
+      DELETE FROM titres WHERE id_titre = 6;
+      ```
+
+      **Créer.**
+
+      ```sql
+      CREATE TABLE versements (
+        id_versement INTEGER PRIMARY KEY,
+        id_pf INTEGER,
+        montant REAL,
+        FOREIGN KEY (id_pf) REFERENCES portefeuilles(id_pf)
+      );
+      ```
+
+      SQLite, utilisé ici, ne contrôle les clés étrangères qu'après la commande `PRAGMA foreign_keys = ON;`. Sans elle, un ordre peut renvoyer à un portefeuille inexistant.
+    piege: |
+      `UPDATE` et `DELETE` **sans** `WHERE` modifient ou effacent **toutes** les lignes. Teste d'abord la condition avec un `SELECT`. Et sans `ORDER BY`, l'ordre des lignes d'un résultat n'est jamais garanti, même s'il paraît stable.
+    question:
+      id: q-sql-select
+      type: numerique
+      enonce: Combien de lignes renvoie `SELECT id_ordre FROM ordres WHERE quantite > 0 AND prix >= 100` sur la base du chapitre ?
+      reponse: 2
+      tolerance: 0
+      explication: |
+        Les ordres $3$ (OBL à $980$) et $6$ (CDS à $100$). L'ordre $5$ est une vente.
+
+  - id: jointures
+    titre: Jointures
+    viz: jointure-tables
+    intuition: |
+      Une jointure recolle des informations réparties dans plusieurs tables. Pour chaque ligne de gauche, on cherche les lignes de droite qui ont la même clé. La jointure **interne** ne garde que les lignes qui ont trouvé un partenaire. La jointure **à gauche** garde aussi les autres, complétées par `NULL`.
+    exemple: |
+      **Les ordres du gérant Omar, avec les noms.**
+
+      ```sql
+      SELECT p.nom, t.nom, o.quantite
+      FROM ordres AS o
+      INNER JOIN portefeuilles AS p ON o.id_pf = p.id_pf
+      INNER JOIN titres AS t ON o.id_titre = t.id_titre
+      WHERE p.gerant = 'Omar';
+      ```
+
+      Résultat : (Prudent, OBL, 10), (Prudent, OBL, -4), (Prudent, CDS, 20).
+    enonce: |
+      **Jointure interne.** `A INNER JOIN B ON A.cle = B.cle` renvoie tous les couples de lignes qui vérifient la condition.
+
+      **Jointure à gauche (complément).** `A LEFT JOIN B ON …` ajoute les lignes de `A` sans partenaire, avec `NULL` dans les colonnes de `B`.
+
+      **Nombre de lignes.** Si la valeur $k$ de la clé (non `NULL`) apparaît $a_k$ fois dans `A` et $b_k$ fois dans `B` :
+      $$\text{INNER JOIN} : \sum_k a_kb_k \qquad\qquad \text{LEFT JOIN} : a_0 + \sum_{k \,:\, a_k \geqslant 1} a_k\max(b_k, 1),$$
+      où $a_0$ est le nombre de lignes de `A` dont la clé vaut `NULL`.
+
+      **Preuve.** Chacune des $a_k$ lignes de gauche de clé $k$ rencontre les $b_k$ lignes de droite de même clé : cela fait $a_kb_k$ lignes. `LEFT JOIN` garde en plus, une fois chacune, les lignes de gauche sans partenaire : celles pour lesquelles $b_k = 0$, et celles de clé `NULL`, puisque `NULL` n'est égal à rien. $\square$
+
+      Si la clé est **primaire** dans `B`, alors $b_k \leqslant 1$ : la jointure ne crée jamais de doublon.
+
+      **Chercher les absents.** Les titres jamais échangés :
+
+      ```sql
+      SELECT t.nom FROM titres AS t
+      LEFT JOIN ordres AS o ON t.id_titre = o.id_titre
+      WHERE o.id_ordre IS NULL;      -- CCC
+      ```
+    piege: |
+      Une **comparaison** portant sur la table de droite et placée dans `WHERE` annule l'effet du `LEFT JOIN` (seul un test comme `IS NULL` garde ces lignes) : `WHERE o.quantite > 0` élimine les lignes complétées par `NULL`. Pour les garder, on met la condition dans `ON`.
+    question:
+      id: q-sql-left
+      type: numerique
+      enonce: Combien de lignes renvoie `SELECT * FROM portefeuilles AS p LEFT JOIN ordres AS o ON p.id_pf = o.id_pf` ?
+      reponse: 7
+      tolerance: 0
+      explication: |
+        $3$ ordres pour Croissance, $3$ pour Prudent, et une ligne complétée par `NULL` pour Climat, qui n'a aucun ordre : $3 + 3 + 1 = 7$.
+
+  - id: agregats
+    titre: Agrégations, GROUP BY et HAVING
+    intuition: |
+      Une fonction d'agrégation résume plusieurs lignes en un nombre. `GROUP BY` fait ce résumé paquet par paquet. `WHERE` filtre les lignes **avant** la formation des paquets, `HAVING` filtre les paquets **après** le calcul.
+    exemple: |
+      ```sql
+      SELECT id_titre, SUM(quantite) AS position
+      FROM ordres
+      GROUP BY id_titre
+      HAVING SUM(quantite) > 0;
+      ```
+
+      Résultat : (1, 150), (3, 6), (4, 20). Le titre 2 a une position de $-40$ : son groupe est écarté.
+
+      Avec `WHERE quantite > 0` à la place de `HAVING`, le titre 3 donnerait $10$ au lieu de $6$ : la vente aurait été retirée **avant** la somme.
+    enonce: |
+      **Fonctions** : `COUNT(*)`, `COUNT(colonne)`, `SUM`, `AVG`, `MIN`, `MAX`.
+
+      **Ordre logique d'exécution** :
+      $$\texttt{FROM/JOIN} \to \texttt{WHERE} \to \texttt{GROUP BY} \to \texttt{HAVING} \to \texttt{SELECT} \to \texttt{ORDER BY} \to \texttt{LIMIT}.$$
+
+      **Règle.** Avec `GROUP BY`, chaque colonne du `SELECT` doit être soit une colonne de groupement, soit une fonction d'agrégation.
+
+      **Agrégats et `NULL`.** `COUNT(*)` compte toutes les lignes ; `COUNT(colonne)`, `SUM`, `AVG`, `MIN` et `MAX` ignorent les `NULL`. S'il ne reste aucune valeur, `SUM`, `AVG`, `MIN` et `MAX` renvoient `NULL`, et non $0$. Sur la base : `COUNT(*)` vaut $5$ dans `titres`, `COUNT(cloture)` vaut $4$, et `AVG(cloture)` vaut $\frac{53 + 78 + 985 + 20}{4} = 284$.
+    piege: |
+      SQLite accepte une colonne ni groupée ni agrégée, et renvoie alors, en général, la valeur d'une ligne **quelconque** du groupe. La plupart des autres systèmes refusent la requête. Écris toujours des requêtes conformes à la règle.
+    question:
+      id: q-sql-having
+      type: qcm
+      enonce: On veut les portefeuilles qui ont passé au moins $3$ ordres. Quelle clause faut-il ajouter à `SELECT id_pf FROM ordres GROUP BY id_pf` ?
+      choix:
+        - "`WHERE COUNT(*) >= 3`"
+        - "`ORDER BY COUNT(*) >= 3`"
+        - "`HAVING COUNT(*) >= 3`"
+        - "`LIMIT 3`"
+      reponses: [2]
+      explication: |
+        Le nombre d'ordres n'est connu qu'après le groupement : la condition porte sur les groupes. `ORDER BY` trie sans filtrer, et `LIMIT 3` garde trois lignes au plus : sur cette base, ils donnent les mêmes portefeuilles par hasard.
+
+  - id: sous-requetes-pieges
+    titre: Sous-requêtes, valeurs NULL et doublons
+    intuition: |
+      Une sous-requête est une requête dont le résultat sert dans une autre. `NULL` signifie « inconnu ». Comparer un nombre à une valeur inconnue ne donne ni vrai ni faux, mais « inconnu » : la ligne n'est pas gardée.
+    exemple: |
+      **Titres au-dessus du cours moyen** ($284$) :
+
+      ```sql
+      SELECT nom FROM titres
+      WHERE cloture > (SELECT AVG(cloture) FROM titres);     -- OBL
+      ```
+
+      **Ordres du dernier jour d'échange de chaque titre** (sous-requête corrélée ; il peut y en avoir plusieurs par titre) :
+
+      ```sql
+      SELECT o.id_titre, o.jour, o.prix FROM ordres AS o
+      WHERE o.jour = (SELECT MAX(x.jour) FROM ordres AS x
+                      WHERE x.id_titre = o.id_titre);
+      ```
+    enonce: |
+      **Logique à trois valeurs.** Toute comparaison avec `NULL` par `=`, `<>`, `<` ou `>` donne « inconnu », même `NULL = NULL`. On teste avec `IS NULL` ou `IS NOT NULL`. `WHERE` ne garde que les lignes où la condition est **vraie**.
+      - `WHERE cloture <> 53` renvoie BBB, OBL et CCC, mais **pas** CDS.
+      - `COALESCE(x, 0)` remplace `NULL` par $0$ : à réserver aux cas où « absent » signifie vraiment « zéro ».
+
+      **`NOT IN` et `NULL`.** Si la sous-requête renvoie au moins un `NULL`, `x NOT IN (…)` n'est jamais vrai, et le résultat est vide. On préfère `NOT EXISTS`, ou un `LEFT JOIN` suivi de `IS NULL`.
+
+      **Doublons après jointure.** Joindre deux tables de détail à un même portefeuille produit tous les couples. Avec $3$ ordres et $2$ versements, on obtient $6$ lignes : la somme des ordres est multipliée par $2$, celle des versements par $3$. Le remède : agréger **chaque** table séparément, puis joindre les totaux.
+    piege: |
+      `DISTINCT` n'est pas un remède aux doublons d'une jointure : il masque le symptôme. `SUM(DISTINCT montant)` compterait une seule fois deux versements différents de même montant. Il faut corriger la jointure.
+    question:
+      id: q-sql-null
+      type: qcm
+      enonce: Que renvoie `SELECT nom FROM titres WHERE cloture = NULL` ?
+      choix:
+        - Aucune ligne
+        - CDS
+        - Tous les titres sauf CDS
+        - Une erreur de syntaxe
+      reponses: [0]
+      explication: |
+        La comparaison donne « inconnu » pour toutes les lignes. Il faut écrire `WHERE cloture IS NULL`.
+
+methodes:
+  - id: m-sql-ecrire
+    si: On te demande d'écrire une requête à partir d'une phrase.
+    alors: |
+      1) Quelles tables contiennent l'information ? `FROM` et `JOIN`. 2) Quelles lignes garder ? `WHERE`. 3) Un résultat par quoi ? `GROUP BY`. 4) Une condition sur ces groupes ? `HAVING`. 5) Quelles colonnes afficher ? `SELECT`. 6) Dans quel ordre ? `ORDER BY`.
+  - id: m-sql-controle
+    si: Tu viens d'ajouter une jointure à une requête.
+    alors: |
+      Compare `COUNT(*)` avant et après. Plus de lignes : la clé n'est pas unique à droite. Moins de lignes : des clés n'ont pas de partenaire. Puis compte les `NULL` dans les colonnes utiles.
+  - id: m-sql-absents
+    si: On te demande les éléments qui n'apparaissent **pas** dans une autre table.
+    alors: |
+      `LEFT JOIN` puis `WHERE cle_de_droite IS NULL`, ou `NOT EXISTS`. Évite `NOT IN` si la colonne peut contenir `NULL`.

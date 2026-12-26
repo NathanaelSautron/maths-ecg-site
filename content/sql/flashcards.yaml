@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-sql-cles
+    type: definition
+    recto: Clé primaire et clé étrangère ?
+    verso: |
+      Primaire : unique et jamais `NULL`, elle identifie **une seule** ligne de sa table. Étrangère : renvoie à la clé primaire d'une autre table.
+  - id: fc-sql-ordre
+    type: methode
+    recto: Ordre d'écriture des clauses d'une requête ?
+    verso: |
+      `SELECT`, `FROM`, `JOIN … ON`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`.
+  - id: fc-sql-inner
+    type: definition
+    recto: Différence entre `INNER JOIN` et `LEFT JOIN` ?
+    verso: |
+      `INNER` : seulement les lignes avec un partenaire. `LEFT` : aussi les lignes de gauche sans partenaire, complétées par `NULL`.
+  - id: fc-sql-lignes
+    type: formule
+    recto: Nombre de lignes d'une jointure interne ?
+    verso: |
+      $\sum_k a_kb_k$, où la clé $k$ (non `NULL`) apparaît $a_k$ fois à gauche et $b_k$ fois à droite.
+  - id: fc-sql-having
+    type: methode
+    recto: "`WHERE` ou `HAVING` ?"
+    verso: |
+      `WHERE` filtre les **lignes** avant le groupement. `HAVING` filtre les **groupes** après le calcul des agrégats.
+  - id: fc-sql-count
+    type: definition
+    recto: Différence entre `COUNT(*)` et `COUNT(colonne)` ?
+    verso: |
+      `COUNT(*)` compte toutes les lignes. `COUNT(colonne)` ignore celles où la colonne vaut `NULL`.
+  - id: fc-sql-null
+    type: hypotheses
+    recto: Comment tester une valeur manquante, et pourquoi ?
+    verso: |
+      `IS NULL`. Une comparaison comme `= NULL` donne « inconnu », jamais vrai.
+  - id: fc-sql-notin
+    type: hypotheses
+    recto: Quand `NOT IN (sous-requête)` donne-t-il un résultat vide inattendu ?
+    verso: |
+      Quand la sous-requête renvoie au moins un `NULL`. On préfère `NOT EXISTS` ou `LEFT JOIN … IS NULL`.
+  - id: fc-sql-double
+    type: methode
+    recto: Comment éviter de multiplier les totaux en joignant deux tables de détail ?
+    verso: |
+      Agréger chaque table séparément (une ligne par clé), puis joindre les totaux.
+  - id: fc-sql-modifier
+    type: methode
+    recto: Précaution avant un `UPDATE` ou un `DELETE` ?
+    verso: |
+      Écrire la clause `WHERE` et la tester d'abord avec un `SELECT`. Sans `WHERE`, toutes les lignes sont touchées.

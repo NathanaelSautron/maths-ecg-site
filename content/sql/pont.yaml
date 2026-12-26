@@ -1,0 +1,23 @@
+pont:
+  titre: Les bases de données derrière chaque chiffre
+  sections:
+    - titre: "Du front office au rapport de risque"
+      contenu: |
+        Une opération de marché traverse plusieurs systèmes : saisie de l'ordre, valorisation, comptabilité, risque. Chacun a ses tables et ses identifiants. Une grande partie du travail quotidien d'un analyste consiste à les rapprocher par des jointures et à expliquer les écarts. Les contrôles les plus utiles sont simples : nombre de lignes, totaux, valeurs manquantes.
+    - titre: "La table de référence et l'histoire"
+      contenu: |
+        La classe ou la note de crédit d'un titre change dans le temps. Si l'on ne garde que la valeur actuelle, une étude du passé utilise une information **future** : c'est un biais d'anticipation (chapitre 9.5). Les bases sérieuses stockent donc des périodes de validité, avec une date de début et une date de fin, et la jointure porte aussi sur la date.
+    - titre: "SQL ou pandas ?"
+      contenu: |
+        | Opération | SQL | pandas |
+        |---|---|---|
+        | Filtrer | `WHERE` | `df[condition]` |
+        | Grouper | `GROUP BY` | `groupby` |
+        | Joindre | `JOIN … ON` | `merge` |
+        | Trier | `ORDER BY` | `sort_values` |
+
+        On filtre et on agrège en SQL, au plus près des données volumineuses. On poursuit en Python pour les statistiques, les graphiques et les modèles.
+    - titre: Index et vitesse des requêtes
+      horsProgramme: true
+      contenu: |
+        Sans aide, la base lit toute la table pour trouver une ligne : un coût en $O(n)$. Un **index** garde les valeurs d'une colonne dans une structure triée. La recherche devient de l'ordre de $\log n$, comme la dichotomie du chapitre 9.2. En échange, chaque insertion coûte un peu plus cher, car il faut mettre l'index à jour.

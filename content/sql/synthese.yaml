@@ -1,0 +1,18 @@
+resume: "On choisit les tables, on joint, on filtre, on groupe. Puis on contrôle : nombre de lignes, valeurs NULL, doublons."
+sections:
+  - titre: Modèle relationnel
+    statut: simplifie
+    contenu: |
+      Une information, un seul endroit. Clé primaire : identifie une ligne. Clé étrangère : relie deux tables.
+  - titre: Requête type
+    statut: simplifie
+    contenu: |
+      `SELECT … FROM … JOIN … ON … WHERE … GROUP BY … HAVING … ORDER BY …`. `WHERE` agit avant le groupement, `HAVING` après.
+  - titre: Jointures
+    statut: demontre
+    contenu: |
+      Interne : $\sum_k a_kb_k$ lignes, sur les clés non `NULL`. À gauche : $a_0 + \sum_{k : a_k \geqslant 1} a_k\max(b_k, 1)$, où $a_0$ compte les lignes de gauche de clé `NULL`. Avec une clé primaire à droite, aucun doublon.
+  - titre: Pièges
+    statut: admis
+    contenu: |
+      `NULL` : tester avec `IS NULL` ; les agrégats l'ignorent ; `NOT IN` devient vide. Joindre deux tables de détail multiplie les totaux : agréger avant de joindre.

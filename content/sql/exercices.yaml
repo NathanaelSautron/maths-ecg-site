@@ -1,0 +1,243 @@
+exercices:
+  - id: ex-sql-lecture
+    palier: 1
+    minutes: 15
+    titre: Lire et écrire des requêtes simples
+    enonce: |
+      On utilise la base du chapitre.
+      1. Écrire une requête qui renvoie le jour et le prix de tous les achats (quantité positive) du portefeuille $1$. Donner le résultat.
+      2. Que renvoie `SELECT nom FROM titres WHERE classe <> 'action' OR cloture < 30` ?
+      3. Écrire les commandes qui ajoutent le titre DDD (numéro $6$, action, clôture $12$), puis corrigent sa clôture en $13$, puis le suppriment.
+      4. Pourquoi `id_titre` est-il une bonne clé primaire pour `titres`, alors que `classe` ne peut pas l'être ?
+    indices:
+      - |
+        Deux conditions reliées par `AND`.
+      - |
+        Avec `OR`, une ligne est gardée si **au moins une** des conditions est vraie.
+      - |
+        `INSERT INTO … VALUES`, `UPDATE … SET … WHERE`, `DELETE FROM … WHERE`.
+    correction: |
+      1. Requête :
+
+      ```sql
+      SELECT jour, prix FROM ordres WHERE id_pf = 1 AND quantite > 0;
+      ```
+
+      Résultat : (2026-01-05, 50) et (2026-01-07, 52).
+
+      2. OBL et CDS ne sont pas des actions, et CCC a une clôture de $20 < 30$. La requête renvoie OBL, CDS et CCC. Pour CDS, la seconde condition est « inconnue », mais la première est vraie, ce qui suffit avec `OR`.
+
+      3. Commandes :
+
+      ```sql
+      INSERT INTO titres VALUES (6, 'DDD', 'action', 12);
+      UPDATE titres SET cloture = 13 WHERE id_titre = 6;
+      DELETE FROM titres WHERE id_titre = 6;
+      ```
+
+      4. Chaque titre a un numéro différent : `id_titre` identifie une seule ligne. Trois titres ont la classe « action » : `classe` ne permet pas de les distinguer.
+    bareme:
+      - critere: Requête et résultat
+        points: 2.5
+      - critere: Effet de `OR`, y compris pour la valeur `NULL`
+        points: 2.5
+      - critere: Trois commandes de modification avec `WHERE`
+        points: 3
+      - critere: Rôle de la clé primaire
+        points: 2
+    etapes: [modele-selection]
+
+  - id: ex-sql-montants
+    palier: 2
+    minutes: 22
+    titre: Tableau de bord par portefeuille
+    enonce: |
+      Le **montant** d'un ordre est quantité $\times$ prix.
+      1. Écrire une requête qui renvoie, pour chaque portefeuille ayant passé au moins un ordre, son nom, son nombre d'ordres et le montant total. Donner le résultat.
+      2. Modifier la requête pour que le portefeuille « Climat », sans aucun ordre, apparaisse avec $0$ ordre et un montant de $0$.
+      3. Pourquoi faut-il écrire `COUNT(o.id_ordre)` et non `COUNT(*)` à la question 2 ?
+      4. Écrire une requête qui renvoie les classes d'actifs dont le montant total d'**achats** dépasse $7\,000$ EUR.
+    indices:
+      - |
+        `INNER JOIN` entre `portefeuilles` et `ordres`, puis `GROUP BY p.id_pf, p.nom`.
+      - |
+        `LEFT JOIN`, et `COALESCE` pour remplacer la somme `NULL`.
+      - |
+        La condition « achat » porte sur les lignes, la condition « dépasse $7\,000$ » sur les groupes.
+    correction: |
+      1. Requête :
+
+      ```sql
+      SELECT p.nom, COUNT(*) AS nb, SUM(o.quantite * o.prix) AS montant
+      FROM portefeuilles AS p
+      INNER JOIN ordres AS o ON p.id_pf = o.id_pf
+      GROUP BY p.id_pf, p.nom;
+      ```
+
+      Croissance : $5\,000 - 3\,200 + 2\,600 = 4\,400$, avec $3$ ordres. Prudent : $9\,800 - 3\,960 + 2\,000 = 7\,840$, avec $3$ ordres.
+
+      2. Requête :
+
+      ```sql
+      SELECT p.nom, COUNT(o.id_ordre) AS nb,
+             COALESCE(SUM(o.quantite * o.prix), 0) AS montant
+      FROM portefeuilles AS p
+      LEFT JOIN ordres AS o ON p.id_pf = o.id_pf
+      GROUP BY p.id_pf, p.nom;
+      ```
+
+      3. Pour Climat, le `LEFT JOIN` produit **une** ligne, dont les colonnes de `ordres` valent `NULL`. `COUNT(*)` compterait cette ligne et afficherait $1$. `COUNT(o.id_ordre)` ignore les `NULL` et donne $0$.
+
+      4. Requête :
+
+      ```sql
+      SELECT t.classe, SUM(o.quantite * o.prix) AS achats
+      FROM ordres AS o
+      INNER JOIN titres AS t ON o.id_titre = t.id_titre
+      WHERE o.quantite > 0
+      GROUP BY t.classe
+      HAVING SUM(o.quantite * o.prix) > 7000;
+      ```
+
+      Achats : actions $5\,000 + 2\,600 = 7\,600$, obligations $9\,800$, crédit $2\,000$. La requête renvoie donc les actions et les obligations.
+    bareme:
+      - critere: Jointure, groupement et résultat
+        points: 3
+      - critere: Jointure à gauche et `COALESCE`
+        points: 2.5
+      - critere: Explication de `COUNT`
+        points: 1.5
+      - critere: Répartition correcte entre `WHERE` et `HAVING`
+        points: 3
+    etapes: [jointures, agregats]
+
+  - id: ex-sql-doublons
+    palier: 3
+    minutes: 28
+    titre: Un rapport qui multiplie les versements
+    origine: type concours
+    enonce: |
+      On ajoute la table `versements(id_versement, id_pf, montant)`, qui contient $(1, 1, 3\,000)$, $(2, 1, 2\,000)$ et $(3, 2, 10\,000)$. Un stagiaire écrit :
+
+      ```sql
+      SELECT o.id_pf, SUM(o.quantite * o.prix) AS investi, SUM(v.montant) AS verse
+      FROM ordres AS o
+      INNER JOIN versements AS v ON o.id_pf = v.id_pf
+      GROUP BY o.id_pf;
+      ```
+
+      1. Combien de lignes la jointure produit-elle pour chaque portefeuille, avant le groupement ?
+      2. Quels totaux obtient-on ? Quels sont les bons ?
+      3. Plus généralement, un portefeuille a $a \geqslant 1$ ordres et $b \geqslant 1$ versements. Montrer que `investi` est multiplié par $b$ et `verse` par $a$.
+      4. `SUM(DISTINCT v.montant)` corrigerait-il l'erreur sur ces données ? Et en général ?
+      5. Écrire une requête correcte.
+    indices:
+      - |
+        Chaque ordre rencontre chaque versement du même portefeuille.
+      - |
+        Écris la somme sur les couples $(i, j)$ comme une somme double.
+      - |
+        Deux sous-requêtes dans le `FROM`, chacune avec son `GROUP BY`.
+    correction: |
+      1. Portefeuille $1$ : $3 \times 2 = 6$ lignes. Portefeuille $2$ : $3 \times 1 = 3$ lignes. Le portefeuille $3$ n'a ni ordre ni versement.
+      2. Portefeuille $1$ : investi $2 \times 4\,400 = 8\,800$ et versé $3 \times 5\,000 = 15\,000$. Portefeuille $2$ : investi $7\,840$ et versé $3 \times 10\,000 = 30\,000$. Les bons totaux sont $(4\,400\,;\,5\,000)$ et $(7\,840\,;\,10\,000)$.
+      3. Notons $m_1, \dots, m_a$ les montants des ordres et $w_1, \dots, w_b$ ceux des versements. La jointure contient une ligne par couple $(i, j)$. Donc
+         $$\texttt{investi} = \sum_{i=1}^a\sum_{j=1}^b m_i = b\sum_{i=1}^a m_i, \qquad \texttt{verse} = \sum_{i=1}^a\sum_{j=1}^b w_j = a\sum_{j=1}^b w_j.$$
+      4. Ici, les versements du portefeuille $1$ sont différents ($3\,000$ et $2\,000$) : `SUM(DISTINCT v.montant)` donnerait $5\,000$, et $10\,000$ pour le portefeuille $2$. Le résultat serait juste par chance. Avec deux versements de $2\,000$, il n'en compterait qu'un. Ce n'est donc pas une correction, et `investi` resterait faux.
+      5. On agrège chaque table avant de joindre :
+
+      ```sql
+      SELECT i.id_pf, i.investi, w.verse
+      FROM (SELECT id_pf, SUM(quantite * prix) AS investi
+            FROM ordres GROUP BY id_pf) AS i
+      INNER JOIN (SELECT id_pf, SUM(montant) AS verse
+                  FROM versements GROUP BY id_pf) AS w
+        ON i.id_pf = w.id_pf;
+      ```
+
+      Dans chaque sous-requête, `id_pf` est unique : la jointure ne crée plus de doublon. Cette requête ne garde que les portefeuilles qui ont des ordres **et** des versements. Pour n'en perdre aucun, on part de `portefeuilles` et on fait deux `LEFT JOIN`.
+    bareme:
+      - critere: Nombre de lignes de la jointure
+        points: 1.5
+      - critere: Totaux faux et totaux justes
+        points: 2
+      - critere: Preuve générale par somme double
+        points: 2.5
+      - critere: Critique de `DISTINCT`
+        points: 1.5
+      - critere: Requête correcte
+        points: 2.5
+    etapes: [jointures, sous-requetes-pieges]
+
+  - id: ex-sql-risque
+    palier: 4
+    minutes: 38
+    titre: Contrôler les positions d'un desk
+    origine: type concours
+    enonce: |
+      On utilise la base du chapitre. La **position** d'un portefeuille sur un titre est la somme de ses quantités.
+      1. Écrire une requête qui renvoie, pour chaque couple (portefeuille, titre) échangé, la position et sa valeur au cours de clôture. Donner le résultat.
+      2. Quel est le résultat (gain ou perte) de chaque portefeuille ? Montrer que la somme, ordre par ordre, de $q(c - p)$ est égale à la valeur de la position moins le montant total payé.
+      3. Le cours de CDS est `NULL`. Écrire une requête qui renvoie, pour chaque portefeuille, son résultat **et** le nombre d'ordres non valorisés.
+      4. Écrire une requête qui renvoie les titres dont la dernière date d'échange est antérieure au `'2026-01-08'`. Attention aux titres jamais échangés : doivent-ils apparaître ? Traiter les deux cas.
+      5. Un collègue cherche les titres jamais échangés avec `WHERE id_titre NOT IN (SELECT id_titre FROM ordres)`. Que se passe-t-il si un ordre est enregistré par erreur avec un `id_titre` égal à `NULL` ?
+    indices:
+      - |
+        `GROUP BY o.id_pf, o.id_titre`. La clôture est la même pour toutes les lignes d'un groupe.
+      - |
+        `COUNT(*) - COUNT(t.cloture)` compte les lignes dont la clôture est `NULL`.
+      - |
+        `HAVING MAX(o.jour) < '2026-01-08'`. Avec un `LEFT JOIN`, `MAX` vaut `NULL` pour un titre jamais échangé.
+    correction: |
+      1. Requête :
+
+      ```sql
+      SELECT o.id_pf, t.nom, SUM(o.quantite) AS position,
+             SUM(o.quantite) * t.cloture AS valeur
+      FROM ordres AS o
+      INNER JOIN titres AS t ON o.id_titre = t.id_titre
+      GROUP BY o.id_pf, t.id_titre, t.nom, t.cloture;
+      ```
+
+      Résultat : ($1$, AAA, $150$, $7\,950$), ($1$, BBB, $-40$, $-3\,120$), ($2$, OBL, $6$, $5\,910$), ($2$, CDS, $20$, `NULL`).
+
+      2. Pour un titre de clôture $c$ et des ordres $(q_i, p_i)$, $\sum_i q_i(c - p_i) = c\sum_i q_i - \sum_i q_ip_i$ : c'est la valeur de la position moins le montant payé. Croissance : $(7\,950 - 7\,600) + (-3\,120 + 3\,200) = 350 + 80 = 430$. Prudent, hors CDS : $5\,910 - 5\,840 = 70$. Le résultat sur CDS est inconnu.
+
+      3. Requête :
+
+      ```sql
+      SELECT p.nom, SUM(o.quantite * (t.cloture - o.prix)) AS resultat,
+             COUNT(*) - COUNT(t.cloture) AS non_valorises
+      FROM ordres AS o
+      INNER JOIN titres AS t ON o.id_titre = t.id_titre
+      INNER JOIN portefeuilles AS p ON o.id_pf = p.id_pf
+      GROUP BY p.id_pf, p.nom;
+      ```
+
+      Résultat : (Croissance, $430$, $0$) et (Prudent, $70$, $1$). Le lecteur voit que le second chiffre est incomplet.
+
+      4. Sans les titres jamais échangés :
+
+      ```sql
+      SELECT t.nom, MAX(o.jour) AS dernier
+      FROM titres AS t
+      INNER JOIN ordres AS o ON t.id_titre = o.id_titre
+      GROUP BY t.id_titre, t.nom
+      HAVING MAX(o.jour) < '2026-01-08';
+      ```
+
+      On obtient AAA ($2026$-$01$-$07$) et BBB ($2026$-$01$-$05$). Pour inclure CCC, on utilise `LEFT JOIN` et `HAVING MAX(o.jour) < '2026-01-08' OR MAX(o.jour) IS NULL`. L'énoncé étant ambigu, le bon réflexe est de poser la question ou d'écrire son choix. Les dates au format année-mois-jour se comparent correctement comme du texte.
+
+      5. Pour CCC, la condition devient « $5$ différent de $1$, de $2$, de $3$, de $4$ **et** de `NULL` ». La dernière comparaison est inconnue, donc la condition n'est jamais vraie : la requête renvoie un résultat **vide**. Pour tous les autres titres, elle est fausse. On utilise plutôt `NOT EXISTS`, ou un `LEFT JOIN` avec `IS NULL`.
+    bareme:
+      - critere: Positions et valeurs
+        points: 2.5
+      - critere: Résultats et démonstration de l'égalité
+        points: 2
+      - critere: Résultat accompagné du nombre d'ordres non valorisés
+        points: 2
+      - critere: Dernière date, dans les deux cas
+        points: 2
+      - critere: Piège de `NOT IN` avec `NULL`
+        points: 1.5
+    etapes: [agregats, sous-requetes-pieges]

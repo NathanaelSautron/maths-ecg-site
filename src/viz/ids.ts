@@ -48,5 +48,6 @@ export const VIZ_IDS = [
   'bayes-population',
   'newton-dichotomie',
   'volatilite-glissante',
+  'jointure-tables',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

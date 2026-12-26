@@ -5,11 +5,18 @@ import { executerPython, type Resultat } from '../lib/pyodide';
 import { executerSql, type ResultatSql } from '../lib/sql';
 import { majChapitre } from '../store/progress';
 
+/** Compare un résultat SQL au résultat attendu, ligne par ligne (tolérance pour les réels). */
+function memesLignes(a: unknown[][], b: unknown[][]): boolean {
+  const egal = (x: unknown, y: unknown) => (typeof x === 'number' && typeof y === 'number' ? Math.abs(x - y) < 1e-9 * Math.max(1, Math.abs(y)) : x === y);
+  return a.length === b.length && a.every((l, i) => l.length === b[i].length && l.every((v, k) => egal(v, b[i][k])));
+}
+
 export function CodeRunner({ chapitre, bloc }: { chapitre: string; bloc: CodeBloc }) {
   const [code, setCode] = useState(bloc.code);
   const [etat, setEtat] = useState<string | null>(null);
   const [py, setPy] = useState<Resultat | null>(null);
   const [sql, setSql] = useState<ResultatSql | null>(null);
+  const [sqlOk, setSqlOk] = useState<boolean | null>(null);
   const [voirSolution, setVoirSolution] = useState(false);
 
   const lancer = async () => {
@@ -22,7 +29,11 @@ export function CodeRunner({ chapitre, bloc }: { chapitre: string; bloc: CodeBlo
         if (r.testOk) majChapitre(chapitre, (c) => ({ ...c, code: { ...c.code, [bloc.id]: true } }));
       } else {
         setEtat('Chargement de SQLite…');
-        setSql(await executerSql(bloc.test ?? '', code));
+        const r = await executerSql(bloc.test ?? '', code);
+        const juste = !('erreur' in r) && !!bloc.attendu && memesLignes(r.lignes, bloc.attendu);
+        setSql(r);
+        setSqlOk(bloc.attendu ? juste : null);
+        if (juste) majChapitre(chapitre, (c) => ({ ...c, code: { ...c.code, [bloc.id]: true } }));
       }
     } catch (e) {
       setPy({ sortie: '', erreur: (e as Error).message, images: [], testOk: null });
@@ -86,9 +97,13 @@ export function CodeRunner({ chapitre, bloc }: { chapitre: string; bloc: CodeBlo
         </>
       )}
       {sql && (
-        <div className="code-out" role="status">
-          {'erreur' in sql ? <span className="err">{sql.erreur}</span> : [sql.colonnes.join(' | '), ...sql.lignes.map((l) => l.join(' | '))].join('\n')}
-        </div>
+        <>
+          <div className="code-out" role="status" data-testid="sortie-sql">
+            {'erreur' in sql ? <span className="err">{sql.erreur}</span> : [sql.colonnes.join(' | '), ...sql.lignes.map((l) => l.map((v) => v ?? 'NULL').join(' | '))].join('\n')}
+          </div>
+          {sqlOk === true && <div className="callout ok"><p>Le résultat est celui attendu.</p></div>}
+          {sqlOk === false && <div className="callout err"><p>Ce n’est pas le résultat attendu. Vérifie les lignes, les colonnes et leur ordre.</p></div>}
+        </>
       )}
       {voirSolution && <pre className="code-out">{bloc.solution}</pre>}
     </article>

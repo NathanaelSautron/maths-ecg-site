@@ -1,0 +1,43 @@
+id: sql
+titre: Bases de données et SQL
+ect: partiel
+prerequis: []
+programme:
+  annee: 2
+  semestres: [3]
+  rubriques:
+    - Modèle relationnel, clés primaires et étrangères (appliquées, 2e année)
+    - Requêtes SELECT, WHERE, INNER JOIN, INSERT, UPDATE, DELETE et CREATE TABLE
+    - Agrégats et tri (commandes non exigibles) ; GROUP BY, HAVING, LEFT JOIN, sous-requêtes et NULL (compléments)
+manuel: []
+objectif:
+  savoirFaire:
+    - Lire un schéma relationnel et choisir ses clés
+    - Écrire une requête avec sélection, projection et jointures
+    - Calculer un indicateur par groupe
+    - Repérer les erreurs silencieuses dues à `NULL` et aux doublons
+finance:
+  titre: Quel est le résultat de chaque portefeuille ?
+  probleme: |
+    Une société de gestion enregistre ses ordres dans une base. Chaque ordre indique le portefeuille, le titre, la quantité (négative pour une vente) et le prix. La table des titres donne le cours de clôture.
+
+    1. Le portefeuille « Croissance » a acheté $100$ AAA à $50$, vendu $40$ BBB à $80$ et acheté $50$ AAA à $52$. Les clôtures sont $53$ (AAA) et $78$ (BBB). Quel est son résultat ?
+    2. Quelle requête calcule le résultat de tous les portefeuilles d'un coup ?
+    3. Le cours du titre CDS manque (`NULL`). Que devient le résultat du portefeuille qui en détient ?
+  resolution: |
+    1. Chaque ordre rapporte quantité $\times$ (clôture $-$ prix) : $100 \times 3 + (-40) \times (-2) + 50 \times 1 = 300 + 80 + 50 = 430$ EUR.
+    2. On joint les ordres et les titres, puis on groupe par portefeuille :
+
+       ```sql
+       SELECT o.id_pf, SUM(o.quantite * (t.cloture - o.prix)) AS resultat
+       FROM ordres AS o
+       INNER JOIN titres AS t ON o.id_titre = t.id_titre
+       GROUP BY o.id_pf;
+       ```
+    3. Tout calcul arithmétique avec `NULL` donne `NULL`, et `SUM` ignore les `NULL`. Le portefeuille « Prudent » affiche donc $70$ EUR, comme si la ligne CDS n'existait pas. Aucune erreur n'apparaît. Il faut compter les cours manquants à côté du résultat.
+
+    **Leçon** : une requête peut s'exécuter sans erreur et donner un chiffre incomplet. **Limites** : ce résultat est calculé au cours de clôture, avec des positions nulles au départ, sans frais ni coupons.
+visualisations:
+  - id: jointure-tables
+    titre: "Ce que garde une jointure"
+    description: "Compare la jointure interne et la jointure à gauche. Ajoute ensuite un doublon dans la table des cours et observe le nombre de lignes. Ici, CDS est absent de la table des cours ; dans la base du chapitre, il y figure avec un cours NULL."
