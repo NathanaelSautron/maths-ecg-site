@@ -1,0 +1,37 @@
+id: integration
+titre: Intégration sur un segment
+ect: partiel
+prerequis: [fonctions]
+programme:
+  annee: 1
+  semestres: [2]
+  rubriques:
+    - Intégrale d'une fonction continue sur un segment, propriétés
+    - Primitives et fonctions définies par une intégrale
+    - Intégration par parties et changement de variable
+    - Sommes de Riemann
+manuel: []
+objectif:
+  savoirFaire:
+    - Calculer une intégrale par primitive, par parties ou par changement de variable
+    - Encadrer une intégrale et étudier une suite d'intégrales
+    - Dériver une fonction définie par une intégrale
+    - Reconnaître une somme de Riemann et majorer l'erreur de la méthode des rectangles
+finance:
+  titre: Actualiser un flux versé en continu
+  probleme: |
+    Un parc immobilier rapporte $12$ millions d'euros par an, versés de façon continue pendant $10$ ans. Le taux continu est constant : $r = 3\,\%$. Un euro reçu à la date $t$ vaut donc $e^{-rt}$ euro aujourd'hui.
+    1. Quelle est la valeur actuelle de ces loyers ?
+    2. Et si le taux instantané varie avec le temps, $t \mapsto f(t)$ ?
+  resolution: |
+    1. Entre $t$ et $t + \mathrm{d}t$, le parc rapporte $12\,\mathrm{d}t$, qui vaut $12e^{-0{,}03t}\,\mathrm{d}t$ aujourd'hui. On additionne en continu :
+       $$V = \int_0^{10} 12e^{-0{,}03t}\,\mathrm{d}t = \left[-\frac{12}{0{,}03}e^{-0{,}03t}\right]_0^{10} = 400\left(1 - e^{-0{,}3}\right) \approx 103{,}67 \text{ millions}.$$
+       C'est moins que $120$ millions, la somme brute des loyers.
+    2. Le facteur d'actualisation devient $P(T) = \exp\left(-\int_0^T f(t)\,\mathrm{d}t\right)$. Le taux moyen $\frac1T\int_0^T f(t)\,\mathrm{d}t$ est la **valeur moyenne** de $f$ : c'est le taux zéro-coupon continu d'échéance $T$.
+
+    **Limite** : ce calcul suppose des loyers certains et une courbe des taux connue aujourd'hui. Il ignore les impayés et l'incertitude sur les taux futurs.
+visualisations:
+  - id: sommes-riemann
+    titre: "Sommes de Riemann : l'aire par des rectangles"
+    description: |
+      Augmente le nombre $n$ de rectangles et compare les méthodes. Avec le flux actualisé, l'erreur est divisée par $2$ environ quand $n$ double avec les rectangles à gauche, et par $4$ au milieu. Avec $\sqrt t$, le facteur au milieu n'est que de $2{,}8$ environ, car la dérivée n'est pas bornée près de $0$.

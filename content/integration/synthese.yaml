@@ -1,0 +1,19 @@
+resume: "Une intégrale se calcule par primitive, par parties ou par changement de variable. Quand on ne sait pas la calculer, on l'encadre, on la dérive par rapport à ses bornes, ou on l'approche par des rectangles."
+sections:
+  - titre: Définition et propriétés
+    statut: simplifie
+    contenu: |
+      $\int_a^b f = F(b) - F(a)$ : l'existence d'une primitive de toute fonction continue est admise. Linéarité, Chasles, croissance ($a \leqslant b$). $f$ continue, positive et d'intégrale nulle sur $[a, b]$ ($a < b$) : $f = 0$.
+  - titre: Fonctions définies par une intégrale
+    statut: demontre
+    contenu: |
+      $\left(\int_{u(x)}^{v(x)} f\right)' = v'f(v) - u'f(u)$, obtenu en écrivant $F \circ v - F \circ u$.
+  - titre: Techniques de calcul
+    statut: demontre
+    contenu: |
+      - Par parties : $\int_a^b u'v = [uv]_a^b - \int_a^b uv'$, avec $u, v$ de classe $\mathcal{C}^1$.
+      - Changement de variable : fonction, élément différentiel et bornes changent ensemble.
+  - titre: Sommes de Riemann
+    statut: simplifie
+    contenu: |
+      $\frac{b - a}{n}\sum_{k=0}^{n-1} f\left(a + k\frac{b - a}{n}\right) \to \int_a^b f$ : admis pour $f$ continue, démontré pour $f$ de classe $\mathcal{C}^1$, avec une erreur d'au plus $\frac{M(b - a)^2}{2n}$.

@@ -42,5 +42,6 @@ export const VIZ_IDS = [
   'black-scholes-grecques',
   'delta-hedging-pnl',
   'jensen-convexite',
+  'sommes-riemann',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

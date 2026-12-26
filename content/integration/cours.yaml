@@ -1,0 +1,165 @@
+rappelECT: |
+  **En 5 minutes.** Tu sais déjà calculer $\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$ quand tu connais une primitive $F$ de $f$. Les formes à reconnaître immédiatement :
+  - $\int u'u^\alpha = \frac{u^{\alpha+1}}{\alpha + 1}$ si $\alpha \neq -1$ (avec $u > 0$ si $\alpha$ n'est pas un entier naturel) ;
+  - $\int \frac{u'}{u} = \ln|u|$ sur un intervalle où $u$ ne s'annule pas ;
+  - $\int u'e^u = e^u$.
+
+  Ce qui change en approfondies : le changement de variable, la primitive $\arctan$, les fonctions définies par une intégrale et les sommes de Riemann, qui relient sommes et intégrales.
+
+etapes:
+  - id: integrale-segment
+    titre: Intégrale d'une fonction continue et propriétés
+    intuition: |
+      Pour une fonction positive, l'intégrale mesure l'aire sous la courbe. Pour une fonction de signe quelconque, les aires sous l'axe comptent négativement. En finance, l'intégrale additionne un flux continu : un débit fois une durée, tranche de temps après tranche de temps.
+    exemple: |
+      **Valeur moyenne d'un taux.** Le taux instantané est $f(t) = 0{,}02 + 0{,}01\,(1 - e^{-t/2})$ : il part de $2\,\%$ et monte vers $3\,\%$. Sa valeur moyenne sur $5$ ans est
+      $$\frac15\int_0^5 f(t)\,\mathrm{d}t = \frac15\left(0{,}03 \times 5 - 0{,}02\left(1 - e^{-5/2}\right)\right) \approx 2{,}63\,\%.$$
+      Le facteur d'actualisation à $5$ ans vaut donc $P(5) \approx e^{-0{,}1316} \approx 0{,}8767$.
+    enonce: |
+      **Définition.** Toute fonction $f$ continue sur un intervalle $I$ admet des primitives sur $I$ (admis). Pour $a, b \in I$ et $F$ une primitive de $f$ :
+      $$\int_a^b f(t)\,\mathrm{d}t = F(b) - F(a),$$
+      nombre qui ne dépend pas de la primitive choisie, car deux primitives sur un intervalle diffèrent d'une constante.
+
+      **Propriétés**, pour $f$ et $g$ continues sur $I$, $a, b, c \in I$, $\lambda \in \R$ :
+      - linéarité : $\int_a^b (\lambda f + g) = \lambda\int_a^b f + \int_a^b g$ ;
+      - Chasles : $\int_a^b f = \int_a^c f + \int_c^b f$ ;
+      - positivité : si $a \leqslant b$ et $f \geqslant 0$ sur $[a, b]$, alors $\int_a^b f \geqslant 0$ ;
+      - croissance : si $a \leqslant b$ et $f \leqslant g$ sur $[a, b]$, alors $\int_a^b f \leqslant \int_a^b g$ ;
+      - valeur absolue : si $a \leqslant b$, alors $\left|\int_a^b f\right| \leqslant \int_a^b |f|$ ;
+      - cas d'égalité : si $a < b$, $f$ est **continue** et **positive** sur $[a, b]$, et $\int_a^b f = 0$, alors $f$ est nulle sur $[a, b]$.
+
+      Linéarité et Chasles se lisent sur les primitives. La positivité vient de ce que $F$ est croissante si $f \geqslant 0$. La croissance et la valeur absolue s'en déduisent.
+
+      *Preuve du cas d'égalité.* Une primitive $F$ est croissante sur $[a, b]$ puisque $F' = f \geqslant 0$. Or $F(b) = F(a)$, donc $F$ est constante et $f = F' = 0$. $\square$
+
+      **Valeur moyenne** de $f$ sur $[a, b]$ ($a < b$) : $\mu = \frac{1}{b - a}\int_a^b f$. Comme $f$ est continue, il existe $c \in [a, b]$ tel que $f(c) = \mu$ : ce sont les accroissements finis appliqués à une primitive $F$.
+    piege: |
+      La croissance de l'intégrale exige des bornes **dans le bon sens** ($a \leqslant b$). Et pour conclure que $f$ est nulle, il faut les deux hypothèses : continue **et** de signe constant. $\int_{-1}^1 x\,\mathrm{d}x = 0$, pourtant $x \mapsto x$ n'est pas nulle.
+    question:
+      id: q-int-moyenne
+      type: numerique
+      enonce: Quelle est la valeur moyenne de $x \mapsto x^2$ sur $[0, 3]$ ?
+      reponse: 3
+      tolerance: 0
+      explication: |
+        $\frac13\int_0^3 x^2\,\mathrm{d}x = \frac13 \times \frac{27}{3} = 3$.
+
+  - id: theoreme-fondamental
+    titre: Théorème fondamental et fonctions définies par une intégrale
+    intuition: |
+      Remplis une cuve avec un débit $f(t)$. Le volume accumulé est une intégrale, et la vitesse de remplissage à l'instant $x$ est exactement le débit $f(x)$. Dériver défait donc ce que l'intégration a fait.
+    exemple: |
+      Soit $H(x) = \int_x^{x^2} \frac{\mathrm{d}t}{1 + t^4}$ pour $x \in \R$. La fonction $f : t \mapsto \frac{1}{1 + t^4}$ est continue sur $\R$ : elle y admet une primitive $F$. Alors $H(x) = F(x^2) - F(x)$, et par composition
+      $$H'(x) = 2x\,f(x^2) - f(x) = \frac{2x}{1 + x^8} - \frac{1}{1 + x^4}.$$
+      On a dérivé $H$ sans savoir calculer $F$.
+    enonce: |
+      **Théorème fondamental de l'analyse.** Soit $f$ continue sur un intervalle $I$ et $a \in I$. La fonction
+      $$\Phi : x \mapsto \int_a^x f(t)\,\mathrm{d}t$$
+      est de classe $\mathcal{C}^1$ sur $I$, avec $\Phi' = f$. C'est l'**unique** primitive de $f$ qui s'annule en $a$.
+
+      *Preuve.* Soit $F$ une primitive de $f$ (existence admise). Alors $\Phi = F - F(a)$, donc $\Phi' = f$ est continue et $\Phi(a) = 0$. L'unicité vient de ce que deux primitives sur un intervalle diffèrent d'une constante. $\square$
+
+      **Bornes variables.** Si $f$ est continue sur un intervalle $I$ et si $u, v$ sont dérivables sur un intervalle $J$, à valeurs dans $I$, alors $H(x) = \int_{u(x)}^{v(x)} f(t)\,\mathrm{d}t$ est dérivable sur $J$ et
+      $$H'(x) = v'(x)\,f(v(x)) - u'(x)\,f(u(x)).$$
+      *Preuve.* $H = F \circ v - F \circ u$ : on dérive par composition. $\square$
+
+      | $f(x)$ | Une primitive | Intervalle |
+      |---|---|---|
+      | $x^\alpha$, $\alpha \neq -1$ | $\frac{x^{\alpha+1}}{\alpha + 1}$ | $\R_+^*$ (ou $\R$ si $\alpha \in \N$) |
+      | $\frac1x$ | $\ln\lvert x\rvert$ | $\R_+^*$ ou $\R_-^*$ |
+      | $e^{ax}$, $a \neq 0$ | $\frac1ae^{ax}$ | $\R$ |
+      | $\frac{1}{1 + x^2}$ | $\arctan x$ | $\R$ |
+      | $\cos x$ ; $\sin x$ | $\sin x$ ; $-\cos x$ | $\R$ |
+    piege: |
+      Il n'est **pas** nécessaire de connaître une primitive pour dériver. Et n'oublie pas les facteurs $u'$ et $v'$ : la dérivée de $\int_0^{2x} f$ est $2f(2x)$, pas $f(2x)$.
+    question:
+      id: q-int-borne
+      type: numerique
+      enonce: Soit $H(x) = \int_0^{2x} e^{-t^2}\,\mathrm{d}t$. Que vaut $H'(0)$ ?
+      reponse: 2
+      tolerance: 0
+      explication: |
+        $H'(x) = 2e^{-(2x)^2} = 2e^{-4x^2}$, donc $H'(0) = 2$.
+
+  - id: ipp-changement
+    titre: Intégration par parties et changement de variable
+    intuition: |
+      L'intégration par parties est la dérivée d'un produit lue à l'envers : elle déplace la dérivée d'un facteur sur l'autre. Le changement de variable est la dérivée d'une composée lue à l'envers : on mesure la même aire avec une autre graduation de l'axe.
+    exemple: |
+      - **Par parties.** $\int_1^2 \ln x\,\mathrm{d}x$ : on pose $u(x) = x$ et $v(x) = \ln x$, de classe $\mathcal{C}^1$ sur $[1, 2]$. Alors
+        $$\int_1^2 \ln x\,\mathrm{d}x = \left[x\ln x\right]_1^2 - \int_1^2 x \times \frac1x\,\mathrm{d}x = 2\ln 2 - 1 \approx 0{,}386.$$
+      - **Changement de variable.** $\int_0^1 \frac{\mathrm{d}x}{1 + e^x}$ : on pose $x = \ln t$, soit $t = e^x$ et $\mathrm{d}x = \frac{\mathrm{d}t}{t}$. $\ln$ est de classe $\mathcal{C}^1$ sur $[1, e]$ et l'intégrande est continue sur $[0, 1]$. Quand $x$ va de $0$ à $1$, $t$ va de $1$ à $e$. Donc
+        $$\int_0^1 \frac{\mathrm{d}x}{1 + e^x} = \int_1^e \frac{\mathrm{d}t}{t(1 + t)} = \int_1^e\left(\frac1t - \frac{1}{1 + t}\right)\mathrm{d}t = 1 - \ln\frac{1 + e}{2} \approx 0{,}380.$$
+    enonce: |
+      **Intégration par parties.** Si $u$ et $v$ sont de classe $\mathcal{C}^1$ sur $[a, b]$ :
+      $$\int_a^b u'(x)v(x)\,\mathrm{d}x = \bigl[u(x)v(x)\bigr]_a^b - \int_a^b u(x)v'(x)\,\mathrm{d}x.$$
+
+      *Preuve.* $(uv)' = u'v + uv'$ est continue : on l'intègre entre $a$ et $b$. $\square$
+
+      **Changement de variable.** Soit $\varphi$ de classe $\mathcal{C}^1$ sur $[\alpha, \beta]$ et $f$ continue sur l'intervalle $\varphi([\alpha, \beta])$. Alors
+      $$\int_\alpha^\beta f(\varphi(t))\,\varphi'(t)\,\mathrm{d}t = \int_{\varphi(\alpha)}^{\varphi(\beta)} f(x)\,\mathrm{d}x.$$
+
+      *Preuve.* Si $F$ est une primitive de $f$, alors $F \circ \varphi$ est une primitive de $(f \circ \varphi) \times \varphi'$, et les deux membres valent $F(\varphi(\beta)) - F(\varphi(\alpha))$. $\square$
+
+      **Parité.** Soit $f$ continue sur $[-a, a]$. Si $f$ est paire, $\int_{-a}^a f = 2\int_0^a f$. Si $f$ est impaire, $\int_{-a}^a f = 0$. On le voit avec le changement de variable $t = -x$ sur $[-a, 0]$.
+    piege: |
+      Trois choses changent ensemble : la fonction, l'élément $\mathrm{d}x$ **et les bornes**. Oublier les bornes est l'erreur la plus fréquente. En copie, écris aussi l'hypothèse « de classe $\mathcal{C}^1$ sur $[a, b]$ » avant chaque calcul.
+    question:
+      id: q-int-ipp
+      type: numerique
+      enonce: Que vaut $\int_0^1 x\,e^x\,\mathrm{d}x$ ?
+      reponse: 1
+      tolerance: 0
+      explication: |
+        Par parties avec $u'(x) = e^x$ et $v(x) = x$ : $[xe^x]_0^1 - \int_0^1 e^x\,\mathrm{d}x = e - (e - 1) = 1$.
+
+  - id: sommes-riemann-cours
+    titre: Sommes de Riemann et encadrement d'intégrales
+    viz: sommes-riemann
+    intuition: |
+      Découpe l'aire en $n$ rectangles de même largeur. Plus ils sont fins, plus leur total approche l'intégrale. Lue dans un sens, l'idée permet de **calculer** une intégrale avec un ordinateur. Lue dans l'autre, elle donne la **limite d'une somme**.
+    exemple: |
+      **Limite de $S_n = \sum_{k=1}^n \frac{1}{n + k}$.** On factorise par $\frac1n$ :
+      $$S_n = \frac1n\sum_{k=1}^n \frac{1}{1 + \frac kn} \xrightarrow[n \to +\infty]{} \int_0^1 \frac{\mathrm{d}x}{1 + x} = \ln 2 \approx 0{,}6931,$$
+      car $x \mapsto \frac{1}{1 + x}$ est continue sur $[0, 1]$. Numériquement, $S_{10} \approx 0{,}6688$ et $S_{1000} \approx 0{,}6929$.
+    enonce: |
+      **Théorème.** Soit $f$ **continue** sur $[a, b]$. Alors
+      $$\frac{b - a}{n}\sum_{k=0}^{n-1} f\!\left(a + k\frac{b - a}{n}\right) \xrightarrow[n \to +\infty]{} \int_a^b f(t)\,\mathrm{d}t,$$
+      et de même avec la somme de $k = 1$ à $n$. Ce résultat est admis pour $f$ continue. On le démontre ici pour $f$ de classe $\mathcal{C}^1$, avec une majoration de l'erreur.
+
+      **Erreur des rectangles à gauche.** Si $f$ est de classe $\mathcal{C}^1$ sur $[a, b]$ et $|f'| \leqslant M$, alors
+      $$\left|\int_a^b f(t)\,\mathrm{d}t - \frac{b - a}{n}\sum_{k=0}^{n-1} f(x_k)\right| \leqslant \frac{M(b - a)^2}{2n}, \qquad x_k = a + k\frac{b - a}{n}.$$
+
+      *Preuve.* Sur $[x_k, x_{k+1}]$, l'inégalité des accroissements finis donne $|f(t) - f(x_k)| \leqslant M(t - x_k)$. En intégrant, avec $h = \frac{b - a}{n}$,
+      $$\left|\int_{x_k}^{x_{k+1}} f(t)\,\mathrm{d}t - h\,f(x_k)\right| \leqslant M\int_{x_k}^{x_{k+1}} (t - x_k)\,\mathrm{d}t = \frac{Mh^2}{2}.$$
+      On additionne les $n$ majorations : $n \times \frac{Mh^2}{2} = \frac{M(b - a)^2}{2n}$. La somme de $k = 1$ à $n$ (rectangles à droite) diffère de celle-ci de $\frac{b - a}{n}(f(b) - f(a)) \to 0$ : elle a la même limite. $\square$
+
+      **Comparaison somme-intégrale.** Si $f$ est continue et **décroissante** sur $[k, k + 1]$, alors $f(k + 1) \leqslant \int_k^{k+1} f(t)\,\mathrm{d}t \leqslant f(k)$ : on intègre $f(k + 1) \leqslant f(t) \leqslant f(k)$ sur un intervalle de longueur $1$.
+    piege: |
+      Il faut un facteur $\frac1n$ **devant** la somme et une fonction de $\frac kn$ seul **dedans**. Avec $\sum_{k=1}^n \frac{1}{n^2 + k^2}$, on factorise : $\frac{1}{n^2} \sum \frac{1}{1 + (k/n)^2}$. C'est donc $\frac1n$ fois une somme de Riemann : la limite est $0$, et c'est $n$ fois cette somme qui tend vers $\frac{\pi}{4}$.
+    question:
+      id: q-int-riemann
+      type: numerique
+      enonce: Que vaut $\lim_{n \to +\infty} \frac{1}{n^3}\sum_{k=1}^n k^2$ ? (Donne une valeur décimale à $0{,}001$ près.)
+      reponse: 0.3333
+      tolerance: 0.001
+      explication: |
+        $\frac{1}{n^3}\sum k^2 = \frac1n\sum\left(\frac kn\right)^2 \to \int_0^1 x^2\,\mathrm{d}x = \frac13$.
+
+methodes:
+  - id: m-int-choisir
+    si: On te demande de calculer une intégrale et tu ne vois pas de primitive.
+    alors: |
+      Cherche dans cet ordre : 1) une forme $u'g(u)$ ; 2) une simplification algébrique (décomposer une fraction, développer) ; 3) une intégration par parties si tu as un produit polynôme $\times$ ($\exp$, $\ln$, trigonométrique) ; 4) un changement de variable, souvent $t = e^x$, $t = \sqrt x$ ou celui de l'énoncé.
+  - id: m-int-suite
+    si: On te demande d'étudier une suite $I_n = \int_a^b f_n(t)\,\mathrm{d}t$.
+    alors: |
+      Limite : encadre $f_n$ sur $[a, b]$, puis intègre l'encadrement. Monotonie : étudie le signe de $f_{n+1} - f_n$. Relation de récurrence : intégration par parties. Ne passe jamais la limite « sous l'intégrale » sans justification.
+  - id: m-int-riemann
+    si: Tu cherches la limite d'une somme dont le nombre de termes dépend de $n$.
+    alors: |
+      Fais apparaître $\frac1n\sum f\left(\frac kn\right)$, identifie $f$, vérifie qu'elle est continue sur $[0, 1]$, puis conclus avec $\int_0^1 f$.
+  - id: m-int-fonction
+    si: On te donne une fonction définie par une intégrale à bornes variables.
+    alors: |
+      1) Domaine : l'intégrande est continue sur un intervalle qui contient les deux bornes. 2) Écris $H = F \circ v - F \circ u$ avec $F$ une primitive. 3) Dérive. 4) Pour les limites, encadre l'intégrande entre les bornes.

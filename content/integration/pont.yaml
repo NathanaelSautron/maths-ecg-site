@@ -1,0 +1,18 @@
+pont:
+  titre: L'intégrale, une addition continue
+  sections:
+    - titre: "Rente continue et rente annuelle"
+      contenu: |
+        Le chapitre 0.3 actualise des flux annuels avec une somme géométrique. L'intégrale en est la version continue : une somme de Riemann dont le pas de temps tend vers $0$. Pour un flux de $c$ par an pendant $T$ années au taux continu $r > 0$, la valeur est
+        $$\int_0^T c\,e^{-rt}\,\mathrm{d}t = \frac cr\left(1 - e^{-rT}\right).$$
+        Quand $T \to +\infty$, elle tend vers $\frac cr$ : c'est la valeur d'une rente perpétuelle, et la première intégrale généralisée du chapitre 3.3.
+    - titre: "Taux instantané, taux zéro-coupon"
+      contenu: |
+        Le taux zéro-coupon est la moyenne du taux instantané entre aujourd'hui et l'échéance. Il réagit donc avec retard : si le taux instantané est au-dessus de la moyenne, la courbe zéro-coupon monte. Un marché ne cote pas $f$ directement. On la reconstruit à partir de prix observés à quelques échéances, et le résultat dépend de la méthode d'interpolation choisie.
+    - titre: "Densité, espérance et prix d'option"
+      contenu: |
+        Pour une variable à densité, une probabilité est une intégrale (chapitre 5.1). Le prix d'une option européenne est l'intégrale actualisée du paiement contre la densité **risque-neutre** du cours final (chapitre 8.6). La même intégrale contre la densité **historique** donne un paiement moyen attendu (actualisé), pas un prix d'arbitrage.
+    - titre: Pourquoi Monte-Carlo prend le relais
+      horsProgramme: true
+      contenu: |
+        Avec des rectangles, une grille de $100$ points par dimension demande $100^d$ évaluations pour une intégrale de $d$ variables. C'est impossible dès que $d$ dépasse quelques unités. La méthode de Monte-Carlo a une erreur de l'ordre de $\frac{1}{\sqrt N}$ dans toute dimension, sous réserve d'une variance finie (chapitre 9.4).

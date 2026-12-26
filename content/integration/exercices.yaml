@@ -1,0 +1,148 @@
+exercices:
+  - id: ex-int-calculs
+    palier: 1
+    minutes: 15
+    titre: Quatre calculs, quatre techniques
+    enonce: |
+      Calculer les intégrales suivantes.
+      1. $A = \int_0^1 \frac{x}{1 + x^2}\,\mathrm{d}x$ et $B = \int_0^1 \frac{\mathrm{d}x}{1 + x^2}$.
+      2. $C = \int_1^e x^2\ln x\,\mathrm{d}x$.
+      3. $D = \int_0^4 \frac{\mathrm{d}x}{1 + \sqrt x}$, avec le changement de variable $x = t^2$.
+    indices:
+      - |
+        Pour $A$, reconnais $\frac{u'}{u}$ à un facteur près. $B$ est une primitive usuelle.
+      - |
+        Pour $C$, dérive $\ln x$ et intègre $x^2$.
+      - |
+        Pour $D$, $\mathrm{d}x = 2t\,\mathrm{d}t$ et $t$ va de $0$ à $2$. Puis $\frac{t}{1 + t} = 1 - \frac{1}{1 + t}$.
+    correction: |
+      1. $A = \frac12\left[\ln(1 + x^2)\right]_0^1 = \frac{\ln 2}{2} \approx 0{,}347$. $B = [\arctan x]_0^1 = \frac{\pi}{4} \approx 0{,}785$.
+      2. On pose $v(x) = \ln x$ et $u(x) = \frac{x^3}{3}$, de classe $\mathcal{C}^1$ sur $[1, e]$ :
+         $$C = \left[\frac{x^3}{3}\ln x\right]_1^e - \int_1^e \frac{x^2}{3}\,\mathrm{d}x = \frac{e^3}{3} - \frac{e^3 - 1}{9} = \frac{2e^3 + 1}{9} \approx 4{,}575.$$
+      3. $\varphi : t \mapsto t^2$ est de classe $\mathcal{C}^1$ sur $[0, 2]$, avec $\varphi(0) = 0$ et $\varphi(2) = 4$, et $x \mapsto \frac{1}{1 + \sqrt x}$ est continue sur $[0, 4]$. Comme $\sqrt{t^2} = t$ pour $t \geqslant 0$,
+         $$D = \int_0^2 \frac{2t}{1 + t}\,\mathrm{d}t = 2\int_0^2\left(1 - \frac{1}{1 + t}\right)\mathrm{d}t = 2(2 - \ln 3) = 4 - 2\ln 3 \approx 1{,}803.$$
+    bareme:
+      - critere: $A$ et $B$
+        points: 3
+      - critere: Intégration par parties avec hypothèses, valeur de $C$
+        points: 3.5
+      - critere: Changement de variable complet (fonction, élément, bornes), valeur de $D$
+        points: 3.5
+    etapes: [theoreme-fondamental, ipp-changement]
+
+  - id: ex-int-courbe
+    palier: 2
+    minutes: 22
+    titre: Du taux instantané au prix d'une obligation zéro-coupon
+    enonce: |
+      Le taux instantané observé aujourd'hui pour la date $t \geqslant 0$ est $f(t) = 0{,}03 - 0{,}01\,e^{-t/2}$. Un zéro-coupon qui verse $1$ euro à la date $T$ vaut $P(T) = \exp\left(-\int_0^T f(t)\,\mathrm{d}t\right)$. Pour $T > 0$, on note $R(T) = \frac1T\int_0^T f(t)\,\mathrm{d}t$ le taux zéro-coupon continu.
+      1. Calculer $\int_0^T f(t)\,\mathrm{d}t$, puis donner $P(10)$ et $R(10)$.
+      2. Justifier que $P$ est dérivable sur $\R_+$, et montrer que $f(T) = -\frac{P'(T)}{P(T)}$.
+      3. Montrer que $R(T) \leqslant f(T)$ pour tout $T > 0$, sans calcul explicite. En déduire que $R$ est croissante sur $\R_+^*$.
+      4. Déterminer la limite de $R$ en $+\infty$.
+    indices:
+      - |
+        Une primitive de $e^{-t/2}$ est $-2e^{-t/2}$.
+      - |
+        $T \mapsto \int_0^T f$ est la primitive de $f$ qui s'annule en $0$.
+      - |
+        $f$ est croissante : que peux-tu dire de $f(t)$ quand $t \leqslant T$ ? Ensuite, dérive $R(T) = \frac{\Phi(T)}{T}$.
+    correction: |
+      1. $\int_0^T f(t)\,\mathrm{d}t = \left[0{,}03t + 0{,}02e^{-t/2}\right]_0^T = 0{,}03T - 0{,}02\left(1 - e^{-T/2}\right)$. Pour $T = 10$ : $0{,}3 - 0{,}02(1 - e^{-5}) \approx 0{,}28013$. Donc $P(10) \approx 0{,}7557$ et $R(10) \approx 2{,}80\,\%$.
+      2. $f$ est continue sur $\R_+$. Par le théorème fondamental, $\Phi(T) = \int_0^T f(t)\,\mathrm{d}t$ est de classe $\mathcal{C}^1$ sur $\R_+$, avec $\Phi' = f$. Par composition, $P = e^{-\Phi}$ est dérivable et $P'(T) = -f(T)P(T)$. Comme $P(T) > 0$, on a bien $f(T) = -\frac{P'(T)}{P(T)}$.
+      3. $f'(t) = 0{,}005e^{-t/2} > 0$ : $f$ est croissante. Pour $t \in [0, T]$, $f(t) \leqslant f(T)$. Par croissance de l'intégrale ($0 \leqslant T$), $\int_0^T f(t)\,\mathrm{d}t \leqslant T f(T)$, donc $R(T) \leqslant f(T)$. Alors
+         $$R'(T) = \frac{T f(T) - \Phi(T)}{T^2} = \frac{f(T) - R(T)}{T} \geqslant 0,$$
+         donc $R$ est croissante sur l'intervalle $\R_+^*$. Quand les taux instantanés montent, le taux moyen monte aussi, mais avec retard.
+      4. $R(T) = 0{,}03 - \frac{0{,}02(1 - e^{-T/2})}{T} \to 0{,}03$, car $0 \leqslant 1 - e^{-T/2} \leqslant 1$. Le taux zéro-coupon tend vers $3\,\%$.
+    bareme:
+      - critere: Intégrale, $P(10)$ et $R(10)$
+        points: 3
+      - critere: Dérivabilité par le théorème fondamental et relation avec $P'$
+        points: 2.5
+      - critere: Inégalité par croissance de l'intégrale, puis signe de $R'$
+        points: 3
+      - critere: Limite
+        points: 1.5
+    etapes: [integrale-segment, theoreme-fondamental]
+
+  - id: ex-int-suite
+    palier: 3
+    minutes: 30
+    titre: Une suite d'intégrales et le nombre e
+    origine: type concours
+    enonce: |
+      Pour tout $n \in \N$, on pose $I_n = \int_0^1 x^n e^{1 - x}\,\mathrm{d}x$.
+      1. Calculer $I_0$. Montrer que, pour tout $n \in \N$, $\frac{1}{n + 1} \leqslant I_n \leqslant \frac{e}{n + 1}$. En déduire $\lim_{n \to +\infty} I_n$.
+      2. Montrer que, pour tout $n \in \N$, $I_{n+1} = (n + 1)I_n - 1$.
+      3. En déduire que $(n + 1)I_n \to 1$, puis un équivalent de $I_n$.
+      4. Montrer que, pour tout $n \in \N$, $e = \sum_{k=0}^n \frac{1}{k!} + \frac{I_n}{n!}$. Retrouver ainsi la somme de la série $\sum \frac{1}{k!}$.
+    indices:
+      - |
+        Pour $x \in [0, 1]$, $1 \leqslant e^{1 - x} \leqslant e$. Multiplie par $x^n \geqslant 0$ et intègre.
+      - |
+        Intègre par parties dans $I_{n+1}$, avec $v(x) = x^{n+1}$ et $u(x) = -e^{1 - x}$.
+      - |
+        Pour la question 4, raisonne par récurrence et divise la relation de la question 2 par $(n + 1)!$.
+    correction: |
+      1. $I_0 = \left[-e^{1 - x}\right]_0^1 = e - 1$. Pour $x \in [0, 1]$, $0 \leqslant 1 - x \leqslant 1$, donc $1 \leqslant e^{1 - x} \leqslant e$ et $x^n \leqslant x^ne^{1 - x} \leqslant e\,x^n$. Par croissance de l'intégrale et $\int_0^1 x^n\,\mathrm{d}x = \frac{1}{n + 1}$, on obtient l'encadrement. Par encadrement, $I_n \to 0$.
+      2. Les fonctions $x \mapsto x^{n+1}$ et $x \mapsto -e^{1 - x}$ sont de classe $\mathcal{C}^1$ sur $[0, 1]$. Par parties :
+         $$I_{n+1} = \left[-x^{n+1}e^{1 - x}\right]_0^1 + (n + 1)\int_0^1 x^ne^{1 - x}\,\mathrm{d}x = -1 + (n + 1)I_n.$$
+      3. $(n + 1)I_n = 1 + I_{n+1} \to 1$. Donc $I_n \sim \frac{1}{n + 1} \sim \frac1n$.
+      4. **Initialisation** : pour $n = 0$, $\frac{1}{0!} + \frac{I_0}{0!} = 1 + e - 1 = e$. **Hérédité** : supposons l'égalité au rang $n$. D'après la question 2, $\frac{I_{n+1}}{(n + 1)!} = \frac{I_n}{n!} - \frac{1}{(n + 1)!}$. Donc
+         $$\sum_{k=0}^{n+1} \frac{1}{k!} + \frac{I_{n+1}}{(n + 1)!} = \sum_{k=0}^n \frac{1}{k!} + \frac{I_n}{n!} = e.$$
+         Comme $0 \leqslant \frac{I_n}{n!} \leqslant I_n \to 0$, les sommes partielles convergent vers $e$ : la série converge et $\sum_{k=0}^{+\infty} \frac{1}{k!} = e$.
+    bareme:
+      - critere: $I_0$, encadrement et limite
+        points: 3
+      - critere: Relation de récurrence par parties
+        points: 2.5
+      - critere: Équivalent de $I_n$
+        points: 1.5
+      - critere: Récurrence et somme de la série
+        points: 3
+    etapes: [integrale-segment, ipp-changement]
+
+  - id: ex-int-fonction
+    palier: 4
+    minutes: 38
+    titre: Étude d'une fonction définie par une intégrale
+    origine: type concours
+    enonce: |
+      Pour tout $x > 0$, on pose $G(x) = \int_x^{2x} \frac{e^{-t}}{t}\,\mathrm{d}t$.
+      1. Justifier que $G$ est bien définie et dérivable sur $\R_+^*$, et calculer $G'(x)$. En déduire les variations de $G$.
+      2. Montrer que, pour tout $x > 0$, $e^{-2x}\ln 2 \leqslant G(x) \leqslant e^{-x}\ln 2$. En déduire les limites de $G$ en $0^+$ et en $+\infty$.
+      3. On prolonge $G$ par continuité en $0$. Montrer que ce prolongement est de classe $\mathcal{C}^1$ sur $\R_+$ et préciser $G'(0)$.
+      4. Montrer que l'équation $G(x) = \frac12$ admet une unique solution $\alpha$ dans $\R_+^*$.
+      5. Pour approcher $G(x)$, on utilise $n$ rectangles à gauche sur $[x, 2x]$. Montrer que l'erreur commise est inférieure ou égale à $\frac{(1 + x)e^{-x}}{2n}$. Combien de rectangles suffisent pour garantir une erreur d'au plus $10^{-3}$ quand $x = 1$ ?
+    indices:
+      - |
+        $f : t \mapsto \frac{e^{-t}}{t}$ est continue sur $]0, +\infty[$ : introduis une primitive $F$.
+      - |
+        Sur $[x, 2x]$, encadre seulement $e^{-t}$, et garde $\frac1t$.
+      - |
+        $f'(t) = -\frac{(1 + t)e^{-t}}{t^2}$. Montre que $|f'|$ est décroissante pour majorer sur $[x, 2x]$ par $|f'(x)|$.
+    correction: |
+      1. $f : t \mapsto \frac{e^{-t}}{t}$ est continue sur l'intervalle $]0, +\infty[$. Elle y admet une primitive $F$, de classe $\mathcal{C}^1$. Pour $x > 0$, $x$ et $2x$ sont dans $]0, +\infty[$, donc $G(x) = F(2x) - F(x)$ est bien définie, et dérivable par composition :
+         $$G'(x) = 2\,\frac{e^{-2x}}{2x} - \frac{e^{-x}}{x} = \frac{e^{-2x} - e^{-x}}{x} < 0,$$
+         car $-2x < -x$. $G$ est strictement décroissante sur $\R_+^*$.
+      2. Pour $t \in [x, 2x]$, $e^{-2x} \leqslant e^{-t} \leqslant e^{-x}$. On multiplie par $\frac1t > 0$ et on intègre ($x \leqslant 2x$), avec $\int_x^{2x} \frac{\mathrm{d}t}{t} = \ln(2x) - \ln x = \ln 2$. D'où l'encadrement. Quand $x \to 0^+$, les deux membres extrêmes tendent vers $\ln 2$, donc $G(x) \to \ln 2$. Quand $x \to +\infty$, ils tendent vers $0$, donc $G(x) \to 0$.
+      3. On pose $G(0) = \ln 2$ : $G$ est continue sur $\R_+$. Elle est de classe $\mathcal{C}^1$ sur $\R_+^*$, car $G'$ y est continue. De plus
+         $$G'(x) = \frac{e^{-2x} - 1}{x} - \frac{e^{-x} - 1}{x} \xrightarrow[x \to 0^+]{} -2 - (-1) = -1,$$
+         car ce sont les taux d'accroissement en $0$ de $x \mapsto e^{-2x}$ et de $x \mapsto e^{-x}$, de dérivées $-2$ et $-1$ en $0$.
+         Par le théorème de prolongement de classe $\mathcal{C}^1$, $G$ est de classe $\mathcal{C}^1$ sur $\R_+$ et $G'(0) = -1$.
+      4. $G$ est continue et strictement décroissante sur l'intervalle $]0, +\infty[$, de limites $\ln 2$ en $0^+$ et $0$ en $+\infty$. Elle réalise une bijection de $]0, +\infty[$ sur $]0, \ln 2[$. Comme $0 < \frac12 < \ln 2 \approx 0{,}693$, il existe un unique $\alpha > 0$ tel que $G(\alpha) = \frac12$. Numériquement, $\alpha \approx 0{,}228$.
+      5. $f$ est de classe $\mathcal{C}^1$ sur $[x, 2x]$ et $f'(t) = \frac{-te^{-t} - e^{-t}}{t^2} = -\frac{(1 + t)e^{-t}}{t^2}$. On a $|f'(t)| = \left(\frac{1}{t^2} + \frac1t\right)e^{-t}$ : produit de deux fonctions positives décroissantes, c'est une fonction décroissante. Donc sur $[x, 2x]$, $|f'| \leqslant M = \frac{(1 + x)e^{-x}}{x^2}$. La longueur de l'intervalle est $x$, donc l'erreur est au plus
+         $$\frac{M x^2}{2n} = \frac{(1 + x)e^{-x}}{2n}.$$
+         Pour $x = 1$, cette majoration vaut $\frac{e^{-1}}{n}$. Il suffit que $n \geqslant 1\,000\,e^{-1} \approx 367{,}9$, soit $n = 368$ rectangles.
+    bareme:
+      - critere: Définition, dérivée et variations
+        points: 2.5
+      - critere: Encadrement et limites
+        points: 2
+      - critere: Prolongement de classe $\mathcal{C}^1$ avec toutes les hypothèses
+        points: 2
+      - critere: Théorème de la bijection
+        points: 1
+      - critere: Majoration de l'erreur et nombre de rectangles
+        points: 2.5
+    etapes: [theoreme-fondamental, sommes-riemann-cours]

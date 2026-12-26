@@ -1,0 +1,163 @@
+code:
+  - id: py-int-rectangles
+    langage: python
+    titre: Rectangles à gauche et au milieu
+    consigne: |
+      Complète `milieu(f, a, b, n)` : même méthode que `gauche`, mais on évalue $f$ au milieu de chaque petit intervalle. On compare les erreurs sur la valeur actuelle des loyers, $400(1 - e^{-0{,}3})$.
+    code: |
+      import numpy as np
+
+      def loyers(t):
+          return 12 * np.exp(-0.03 * t)
+
+      def gauche(f, a, b, n):
+          h = (b - a) / n
+          S = 0
+          for k in range(n):
+              S = S + f(a + k * h)
+          return h * S
+
+      def milieu(f, a, b, n):
+          h = (b - a) / n
+          S = 0
+          # À COMPLÉTER
+          return h * S
+
+      exact = 400 * (1 - np.exp(-0.3))
+      print("Valeur exacte :", exact)
+      for n in [10, 20, 40, 80]:
+          print(n, "erreur à gauche :", gauche(loyers, 0, 10, n) - exact,
+                " au milieu :", milieu(loyers, 0, 10, n) - exact)
+    solution: |
+      import numpy as np
+
+      def loyers(t):
+          return 12 * np.exp(-0.03 * t)
+
+      def gauche(f, a, b, n):
+          h = (b - a) / n
+          S = 0
+          for k in range(n):
+              S = S + f(a + k * h)
+          return h * S
+
+      def milieu(f, a, b, n):
+          h = (b - a) / n
+          S = 0
+          for k in range(n):
+              S = S + f(a + (k + 0.5) * h)
+          return h * S
+
+      exact = 400 * (1 - np.exp(-0.3))
+      print("Valeur exacte :", exact)
+      for n in [10, 20, 40, 80]:
+          print(n, "erreur à gauche :", gauche(loyers, 0, 10, n) - exact,
+                " au milieu :", milieu(loyers, 0, 10, n) - exact)
+    test: |
+      assert abs(exact - 103.6727) < 1e-3
+      for n in [10, 20, 40]:
+          assert abs(gauche(loyers, 0, 10, n) - exact) <= 0.36 * 100 / (2 * n), "majoration du cours"
+          r = (milieu(loyers, 0, 10, n) - exact) / (milieu(loyers, 0, 10, 2 * n) - exact)
+          assert 3.9 < r < 4.1, "au milieu, l'erreur est divisée par 4 environ quand n double"
+
+  - id: py-int-instable
+    langage: python
+    titre: Une récurrence juste, un calcul faux
+    consigne: |
+      La relation $I_{n+1} = (n + 1)I_n - 1$ de l'exercice sur le nombre $e$ est exacte, mais l'ordinateur arrondit $I_0 = e - 1$. Cette petite erreur est multipliée par $1 \times 2 \times \dots \times n = n!$. Complète `recurrence_inverse(n, N)` : on part de $I_N \approx 0$, avec $N$ grand, puis on **descend** avec $I_k = \frac{1 + I_{k+1}}{k + 1}$. L'erreur est cette fois divisée à chaque étape.
+    code: |
+      import numpy as np
+
+      def recurrence_directe(n):
+          I = np.exp(1) - 1
+          for k in range(n):
+              I = (k + 1) * I - 1
+          return I
+
+      def recurrence_inverse(n, N):
+          I = 0
+          # À COMPLÉTER : k va de N-1 à n en décroissant
+          return I
+
+      for n in [5, 10, 15, 20, 25]:
+          print(n, "directe :", recurrence_directe(n), " inverse :", recurrence_inverse(n, n + 20))
+    solution: |
+      import numpy as np
+
+      def recurrence_directe(n):
+          I = np.exp(1) - 1
+          for k in range(n):
+              I = (k + 1) * I - 1
+          return I
+
+      def recurrence_inverse(n, N):
+          I = 0
+          for k in range(N - 1, n - 1, -1):
+              I = (1 + I) / (k + 1)
+          return I
+
+      for n in [5, 10, 15, 20, 25]:
+          print(n, "directe :", recurrence_directe(n), " inverse :", recurrence_inverse(n, n + 20))
+    test: |
+      assert abs(recurrence_inverse(0, 30) - (np.exp(1) - 1)) < 1e-12
+      for n in [5, 10, 15, 20, 25]:
+          v = recurrence_inverse(n, n + 20)
+          assert 1 / (n + 1) <= v <= np.exp(1) / (n + 1), "l'encadrement du cours doit être respecté"
+      assert abs(recurrence_directe(25)) > 1000, "la récurrence directe explose"
+
+  - id: py-int-courbe
+    langage: python
+    titre: Du taux instantané à la courbe zéro-coupon
+    consigne: |
+      Complète la boucle : `Phi[k + 1]` s'obtient en ajoutant à `Phi[k]` l'aire du rectangle au milieu de $[t_k, t_{k+1}]$. On trace ensuite $f$ et le taux moyen $R(T) = \frac1T\int_0^T f(t)\,\mathrm{d}t$.
+    code: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def f(t):
+          return 0.03 - 0.01 * np.exp(-t / 2)
+
+      n = 300
+      T = np.linspace(0, 30, n + 1)
+      h = 30 / n
+      Phi = np.zeros(n + 1)
+      for k in range(n):
+          # À COMPLÉTER
+          Phi[k + 1] = Phi[k]
+
+      P = np.exp(-Phi)
+      R = Phi[1:] / T[1:]
+      plt.plot(T, 100 * f(T), label="taux instantané f")
+      plt.plot(T[1:], 100 * R, label="taux zéro-coupon R")
+      plt.xlabel("Échéance (années)")
+      plt.ylabel("Taux (%)")
+      plt.legend()
+      plt.show()
+      print("P(10) =", P[100], " R(10) =", R[99])
+    solution: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def f(t):
+          return 0.03 - 0.01 * np.exp(-t / 2)
+
+      n = 300
+      T = np.linspace(0, 30, n + 1)
+      h = 30 / n
+      Phi = np.zeros(n + 1)
+      for k in range(n):
+          Phi[k + 1] = Phi[k] + h * f(T[k] + h / 2)
+
+      P = np.exp(-Phi)
+      R = Phi[1:] / T[1:]
+      plt.plot(T, 100 * f(T), label="taux instantané f")
+      plt.plot(T[1:], 100 * R, label="taux zéro-coupon R")
+      plt.xlabel("Échéance (années)")
+      plt.ylabel("Taux (%)")
+      plt.legend()
+      plt.show()
+      print("P(10) =", P[100], " R(10) =", R[99])
+    test: |
+      assert abs(P[100] - np.exp(-(0.3 - 0.02 * (1 - np.exp(-5))))) < 1e-5, "P(10) doit valoir environ 0,7557"
+      assert np.all(R <= f(T[1:]) + 1e-9), "R(T) <= f(T) quand f est croissante"
+      assert np.all(R[1:] >= R[:-1]), "R doit être croissante"

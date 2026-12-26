@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-int-fondamental
+    type: hypotheses
+    recto: Théorème fondamental de l'analyse ?
+    verso: |
+      Si $f$ est **continue** sur un intervalle $I$ et $a \in I$, $x \mapsto \int_a^x f(t)\,\mathrm{d}t$ est de classe $\mathcal{C}^1$ sur $I$, de dérivée $f$. C'est l'unique primitive de $f$ nulle en $a$.
+  - id: fc-int-bornes
+    type: formule
+    recto: Dérivée de $H(x) = \int_{u(x)}^{v(x)} f(t)\,\mathrm{d}t$ ?
+    verso: |
+      $H'(x) = v'(x)f(v(x)) - u'(x)f(u(x))$, avec $f$ continue et $u, v$ dérivables.
+  - id: fc-int-nulle
+    type: hypotheses
+    recto: Quand $\int_a^b f = 0$ entraîne-t-il $f = 0$ sur $[a, b]$ ?
+    verso: |
+      Quand $a < b$ et que $f$ est **continue** et **de signe constant** sur $[a, b]$.
+  - id: fc-int-ipp
+    type: formule
+    recto: Formule d'intégration par parties, avec hypothèses ?
+    verso: |
+      $u, v$ de classe $\mathcal{C}^1$ sur $[a, b]$ : $\int_a^b u'v = [uv]_a^b - \int_a^b uv'$.
+  - id: fc-int-chgt
+    type: formule
+    recto: Formule de changement de variable, avec hypothèses ?
+    verso: |
+      $\varphi$ de classe $\mathcal{C}^1$ sur $[\alpha, \beta]$, $f$ continue sur $\varphi([\alpha, \beta])$ : $\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,\mathrm{d}t = \int_{\varphi(\alpha)}^{\varphi(\beta)} f(x)\,\mathrm{d}x$.
+  - id: fc-int-riemann
+    type: formule
+    recto: Limite de $\frac1n\sum_{k=1}^n f\left(\frac kn\right)$ ?
+    verso: |
+      $\int_0^1 f(x)\,\mathrm{d}x$, si $f$ est continue sur $[0, 1]$.
+  - id: fc-int-erreur
+    type: formule
+    recto: Majoration de l'erreur des rectangles à gauche ?
+    verso: |
+      $\frac{M(b - a)^2}{2n}$ si $f$ est de classe $\mathcal{C}^1$ sur $[a, b]$ et $|f'| \leqslant M$.
+  - id: fc-int-moyenne
+    type: definition
+    recto: Valeur moyenne d'une fonction continue sur $[a, b]$ ?
+    verso: |
+      $\frac{1}{b - a}\int_a^b f(t)\,\mathrm{d}t$, avec $a < b$. Elle est atteinte en au moins un point de $[a, b]$.
+  - id: fc-int-suite
+    type: methode
+    recto: Comment trouver la limite d'une suite $\int_a^b f_n$ ?
+    verso: |
+      Encadrer $f_n$ sur $[a, b]$ et intégrer l'encadrement. Une relation de récurrence s'obtient par parties. On ne passe pas la limite sous l'intégrale sans justification.
+  - id: fc-int-rente
+    type: formule
+    recto: Valeur actuelle d'un flux continu $c$ par an pendant $T$ ans, au taux continu $r > 0$ ?
+    verso: |
+      $\int_0^T ce^{-rt}\,\mathrm{d}t = \frac cr\left(1 - e^{-rT}\right)$.

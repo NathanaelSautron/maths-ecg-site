@@ -1,0 +1,155 @@
+entree:
+  - id: e-int-prim
+    type: qcm
+    enonce: Quelle fonction est une primitive de $x \mapsto e^{3x}$ sur $\R$ ?
+    choix:
+      - $3e^{3x}$
+      - $\frac13e^{3x}$
+      - $e^{3x}$
+      - $\frac{e^{3x+1}}{3x + 1}$
+    reponses: [1]
+    explication: |
+      La dérivée de $\frac13e^{3x}$ est $e^{3x}$.
+  - id: e-int-calcul
+    type: numerique
+    enonce: Que vaut $\int_1^3 2x\,\mathrm{d}x$ ?
+    reponse: 8
+    tolerance: 0
+    explication: |
+      $[x^2]_1^3 = 9 - 1 = 8$.
+  - id: e-int-ln
+    type: qcm
+    enonce: Que vaut $\int_1^e \frac{\mathrm{d}x}{x}$ ?
+    choix:
+      - $e - 1$
+      - $0$
+      - $1$
+      - $\frac1e$
+    reponses: [2]
+    explication: |
+      $[\ln x]_1^e = 1 - 0 = 1$.
+  - id: e-int-chasles
+    type: numerique
+    enonce: Soit $f$ continue sur $[0, 6]$. On sait que $\int_0^2 f = 5$ et $\int_0^6 f = 12$. Que vaut $\int_2^6 f$ ?
+    reponse: 7
+    tolerance: 0
+    explication: |
+      Par la relation de Chasles, $12 - 5 = 7$.
+  - id: e-int-signe
+    type: vraifaux
+    enonce: Soit $f$ continue sur $[0, 1]$. Si $\int_0^1 f(x)\,\mathrm{d}x \geqslant 0$, alors $f$ est positive sur $[0, 1]$.
+    reponse: false
+    explication: |
+      Faux : la réciproque de la positivité n'est pas vraie. Par exemple, $f(x) = x - \frac14$ a pour intégrale $\frac14$, mais $f(0) < 0$.
+
+sortie:
+  - id: s-int-nulle
+    etape: integrale-segment
+    type: vraifaux
+    enonce: Si $f$ est continue sur $[0, 1]$ et $\int_0^1 f(x)^2\,\mathrm{d}x = 0$, alors $f$ est nulle sur $[0, 1]$.
+    reponse: true
+    explication: |
+      Vrai : $f^2$ est continue, positive et d'intégrale nulle, donc $f^2 = 0$.
+  - id: s-int-moyenne
+    etape: integrale-segment
+    type: numerique
+    enonce: Le taux instantané est $f(t) = 0{,}01 + 0{,}004\,t$. Quel est le taux moyen sur $[0, 10]$, en pourcentage ?
+    reponse: 3
+    tolerance: 0.001
+    explication: |
+      $\frac{1}{10}\left(0{,}1 + 0{,}004 \times 50\right) = \frac{0{,}3}{10} = 0{,}03$, soit $3\,\%$.
+  - id: s-int-croissance
+    etape: integrale-segment
+    type: qcm
+    enonce: Soit $I_n = \int_0^1 \frac{x^n}{1 + x}\,\mathrm{d}x$. Quel encadrement est vrai pour tout $n \in \N$ ?
+    choix:
+      - $\frac{1}{n + 1} \leqslant I_n \leqslant \frac{2}{n + 1}$
+      - $0 \leqslant I_n \leqslant \frac{1}{2(n + 1)}$
+      - $1 \leqslant I_n \leqslant 2$
+      - $\frac{1}{2(n + 1)} \leqslant I_n \leqslant \frac{1}{n + 1}$
+    reponses: [3]
+    explication: |
+      Pour $x \in [0, 1]$, $\frac12 \leqslant \frac{1}{1 + x} \leqslant 1$. On multiplie par $x^n \geqslant 0$ et on intègre.
+  - id: s-int-borne
+    etape: theoreme-fondamental
+    type: qcm
+    enonce: Soit $H(x) = \int_x^1 \ln(1 + t^2)\,\mathrm{d}t$. Que vaut $H'(x)$ ?
+    choix:
+      - $-\ln(1 + x^2)$
+      - $\ln(1 + x^2)$
+      - $\ln 2 - \ln(1 + x^2)$
+      - $-\frac{2x}{1 + x^2}$
+    reponses: [0]
+    explication: |
+      $H(x) = F(1) - F(x)$, donc $H'(x) = -f(x)$.
+  - id: s-int-borne2
+    etape: theoreme-fondamental
+    type: numerique
+    enonce: Soit $H(x) = \int_0^{x^3} \frac{\mathrm{d}t}{1 + t^2}$. Que vaut $H'(1)$ ?
+    reponse: 1.5
+    tolerance: 0.001
+    explication: |
+      $H'(x) = \frac{3x^2}{1 + x^6}$, donc $H'(1) = \frac32$.
+  - id: s-int-primitive
+    etape: theoreme-fondamental
+    type: vraifaux
+    enonce: Pour dériver $x \mapsto \int_0^x e^{t^2}\,\mathrm{d}t$, il faut d'abord exprimer une primitive de $e^{t^2}$ avec les fonctions usuelles.
+    reponse: false
+    explication: |
+      Faux. L'intégrande est continue : la dérivée est directement $e^{x^2}$.
+  - id: s-int-ipp
+    etape: ipp-changement
+    type: numerique
+    enonce: Que vaut $\int_1^e \ln x\,\mathrm{d}x$ ?
+    reponse: 1
+    tolerance: 0
+    explication: |
+      Par parties : $[x\ln x]_1^e - \int_1^e 1\,\mathrm{d}x = e - (e - 1) = 1$.
+  - id: s-int-chgt
+    etape: ipp-changement
+    type: qcm
+    enonce: Avec le changement de variable $t = e^x$, que devient $\int_0^{\ln 2} \frac{\mathrm{d}x}{e^x + 1}$ ?
+    choix:
+      - $\int_0^{\ln 2} \frac{\mathrm{d}t}{t + 1}$
+      - $\int_1^2 \frac{\mathrm{d}t}{t + 1}$
+      - $\int_1^2 \frac{\mathrm{d}t}{t(t + 1)}$
+      - $\int_0^{\ln 2} \frac{\mathrm{d}t}{t(t + 1)}$
+    reponses: [2]
+    explication: |
+      $\mathrm{d}x = \frac{\mathrm{d}t}{t}$ et les bornes deviennent $e^0 = 1$ et $e^{\ln 2} = 2$.
+  - id: s-int-parite
+    etape: ipp-changement
+    type: numerique
+    enonce: Que vaut $\int_{-2}^2 \left(x^3e^{-x^2} + 3x^2\right)\mathrm{d}x$ ?
+    reponse: 16
+    tolerance: 0
+    explication: |
+      Le premier terme est impair : son intégrale est nulle. Le second donne $[x^3]_{-2}^2 = 8 + 8 = 16$.
+  - id: s-int-riemann
+    etape: sommes-riemann-cours
+    type: qcm
+    enonce: Quelle est la limite de $\sum_{k=1}^n \frac{n}{n^2 + k^2}$ quand $n \to +\infty$ ?
+    choix:
+      - $\ln 2$
+      - $\frac{\pi}{4}$
+      - $0$
+      - $+\infty$
+    reponses: [1]
+    explication: |
+      C'est $\frac1n\sum\frac{1}{1 + (k/n)^2}$, qui tend vers $\int_0^1 \frac{\mathrm{d}x}{1 + x^2} = \arctan 1 = \frac{\pi}{4}$.
+  - id: s-int-erreur
+    etape: sommes-riemann-cours
+    type: numerique
+    enonce: Soit $f$ de classe $\mathcal{C}^1$ sur $[0, 2]$ avec $|f'| \leqslant 5$. D'après la majoration du cours, combien de rectangles à gauche suffisent au minimum pour garantir une erreur d'au plus $0{,}01$ ?
+    reponse: 1000
+    tolerance: 0
+    explication: |
+      $\frac{M(b - a)^2}{2n} = \frac{5 \times 4}{2n} = \frac{10}{n} \leqslant 0{,}01$ si et seulement si $n \geqslant 1\,000$.
+  - id: s-int-rente
+    etape: integrale-segment
+    type: numerique
+    enonce: Un flux continu de $20$ EUR par an est versé pendant $5$ ans, au taux continu de $4\,\%$. Quelle est sa valeur actuelle, en EUR, à $0{,}01$ près ?
+    reponse: 90.63
+    tolerance: 0.011
+    explication: |
+      $\frac{20}{0{,}04}\left(1 - e^{-0{,}2}\right) = 500 \times 0{,}181269 \approx 90{,}63$ EUR.
