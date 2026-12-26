@@ -1,0 +1,145 @@
+entree:
+  - id: e-gr-produit
+    type: numerique
+    enonce: "Soit $A = \\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}$. Que vaut le coefficient $(2, 2)$ de $A^2$ ?"
+    reponse: 2
+    tolerance: 0
+    explication: |
+      $1 \times 1 + 1 \times 1 = 2$.
+  - id: e-gr-identite
+    type: vraifaux
+    enonce: Pour toute matrice carrée $A$ d'ordre $n$, $A^0 = I_n$.
+    reponse: true
+    explication: |
+      C'est la convention, utile pour les chemins de longueur $0$.
+  - id: e-gr-dico
+    type: qcm
+    enonce: "Avec `d = {'x': [1, 4], 'y': []}`, que vaut `len(d['x'])` ?"
+    choix:
+      - "`1`"
+      - "`2`"
+      - "`4`"
+      - Une erreur
+    reponses: [1]
+    explication: |
+      `d['x']` est la liste `[1, 4]`, de longueur $2$.
+  - id: e-gr-stochastique
+    type: numerique
+    enonce: "La première ligne d'une matrice de transition est $(0{,}7 \\ ; \\ 0{,}1 \\ ; \\ x)$. Que vaut $x$ ?"
+    reponse: 0.2
+    tolerance: 0.001
+    explication: |
+      Chaque ligne a pour somme $1$ : $x = 1 - 0{,}8 = 0{,}2$.
+  - id: e-gr-log
+    type: vraifaux
+    enonce: Pour $a > 0$ et $b > 0$, $ab > 1$ si et seulement si $\ln a + \ln b > 0$.
+    reponse: true
+    explication: |
+      $\ln(ab) = \ln a + \ln b$, et $\ln$ est strictement croissante avec $\ln 1 = 0$.
+
+sortie:
+  - id: s-gr-degres
+    etape: graphes-matrices
+    type: numerique
+    enonce: Un graphe non orienté simple a $6$ sommets, de degrés $3, 3, 4, 3, 3, 2$. Combien a-t-il d'arêtes ?
+    reponse: 9
+    tolerance: 0
+    explication: |
+      $\frac{3 + 3 + 4 + 3 + 3 + 2}{2} = \frac{18}{2} = 9$.
+  - id: s-gr-complet
+    etape: graphes-matrices
+    type: numerique
+    enonce: Un graphe non orienté est complet s'il a toutes les arêtes possibles. Combien d'arêtes pour $8$ sommets ?
+    reponse: 28
+    tolerance: 0
+    explication: |
+      $\binom{8}{2} = 28$.
+  - id: s-gr-carre
+    etape: graphes-matrices
+    type: numerique
+    enonce: Dans le graphe complet à $5$ sommets, combien y a-t-il de chemins de longueur $2$ d'un sommet à un **autre** sommet donné ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      Il faut choisir le sommet intermédiaire, différent des deux extrémités : $5 - 2 = 3$ choix.
+  - id: s-gr-marquage
+    etape: parcours
+    type: qcm
+    enonce: À quoi sert de noter les sommets déjà vus dans un parcours ?
+    choix:
+      - À trier les sommets
+      - À calculer les coûts
+      - À éviter de tourner sans fin dans un cycle
+      - À rendre le graphe connexe
+    reponses: [2]
+    explication: |
+      Sans marquage, un cycle serait parcouru indéfiniment.
+  - id: s-gr-bfs
+    etape: parcours
+    type: numerique
+    enonce: "Graphe non orienté d'arêtes $12$, $13$, $24$, $35$, $45$, $56$. Quelle est la distance, en nombre d'arêtes, du sommet $1$ au sommet $6$ ?"
+    reponse: 3
+    tolerance: 0
+    explication: |
+      Niveau $1$ : $2$ et $3$. Niveau $2$ : $4$ et $5$. Niveau $3$ : $6$, par $1 - 3 - 5 - 6$.
+  - id: s-gr-cout
+    etape: parcours
+    type: vraifaux
+    enonce: Avec des listes d'adjacence et un marquage en temps constant, le parcours en largeur d'un graphe à $n$ sommets et $m$ arcs coûte $O(n + m)$.
+    reponse: true
+    explication: |
+      Vrai : chaque sommet entre au plus une fois dans la file, et chaque arc est examiné au plus une fois.
+  - id: s-gr-dij
+    etape: dijkstra
+    type: numerique
+    enonce: "Arcs : $A \\to B$ : $3$ ; $A \\to C$ : $1$ ; $C \\to B$ : $1$ ; $B \\to D$ : $2$ ; $C \\to D$ : $4$. Quel est le coût minimal de $A$ à $D$ ?"
+    reponse: 4
+    tolerance: 0
+    explication: |
+      $A \to C \to B \to D$ : $1 + 1 + 2 = 4$. Les autres chemins coûtent $5$.
+  - id: s-gr-choix
+    etape: dijkstra
+    type: qcm
+    enonce: Quel sommet Dijkstra fixe-t-il à chaque étape ?
+    choix:
+      - Le sommet non fixé de plus petite distance provisoire
+      - Le voisin le plus proche du dernier sommet fixé
+      - Le sommet de plus grand degré
+      - Un sommet non fixé quelconque
+    reponses: [0]
+    explication: |
+      On compare **tous** les sommets non fixés, pas seulement les voisins du dernier.
+  - id: s-gr-negatif
+    etape: dijkstra
+    type: vraifaux
+    enonce: Si certains poids sont négatifs, il suffit d'ajouter une même constante à tous les poids, puis d'appliquer Dijkstra, pour trouver le bon chemin.
+    reponse: false
+    explication: |
+      Faux : un chemin à $r$ arcs est augmenté de $r$ fois la constante. Le classement entre chemins de longueurs différentes peut changer.
+  - id: s-gr-absorbant
+    etape: markov
+    type: vraifaux
+    enonce: Une chaîne de Markov qui a au moins deux états, dont un absorbant, n'est pas irréductible.
+    reponse: true
+    explication: |
+      Vrai : depuis l'état absorbant, aucun autre état n'est accessible. Il forme une classe à lui seul.
+  - id: s-gr-defaut
+    etape: markov
+    type: numerique
+    enonce: Avec la matrice de notes du cours, quelle est la probabilité d'être en défaut au plus tard dans $2$ ans en partant de la note $C$ ?
+    reponse: 0.45
+    tolerance: 0.001
+    explication: |
+      $(P^2)_{CD} = 0{,}5 \times 0{,}3 + 0{,}3 \times 1 = 0{,}15 + 0{,}30 = 0{,}45$. Les autres chemins sont impossibles, car on ne passe pas directement de $B$ à $D$.
+  - id: s-gr-stationnaire
+    etape: markov
+    type: qcm
+    enonce: Une chaîne de Markov finie a deux classes fermées. Que peut-on dire de ses lois stationnaires ?
+    choix:
+      - Il n'y en a aucune
+      - Il y en a plusieurs
+      - Il y en a exactement une
+      - On ne peut rien dire
+    reponses: [1]
+    explication: |
+      Une chaîne finie en a toujours au moins une, et elle est unique seulement s'il y a une seule classe fermée. Ici, il y en a même une infinité.

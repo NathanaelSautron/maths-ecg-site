@@ -1,0 +1,219 @@
+rappelECT: |
+  **En 5 minutes.** Un seul outil connu suffit : le **produit matriciel**, $(AB)_{ij} = \sum_k A_{ik}B_{kj}$.
+
+  La dernière étape utilise aussi les **chaînes de Markov** (nouveau, détaillé au chapitre 5.4). Un système passe d'un état à un autre au hasard ; $P_{ij}$ est la probabilité de passer de $i$ à $j$ en une étape. Chaque ligne de $P$ a pour somme $1$, et $(P^n)_{ij}$ est la probabilité d'aller de $i$ à $j$ en $n$ étapes.
+
+  **Graphe fil rouge** du chapitre, non orienté, avec des coûts sur les arêtes :
+
+  | Arête | AB | AC | AF | BC | BD | CD | CE | DE | EF |
+  |---|---|---|---|---|---|---|---|---|---|
+  | Coût | 4 | 1 | 6 | 2 | 1 | 5 | 8 | 3 | 2 |
+
+  **Périmètre.** La matrice d'adjacence, les degrés, la connexité, les listes d'adjacence et l'algorithme de Dijkstra figurent au programme de mathématiques appliquées de 1re année. Les chaînes de Markov et leurs états stables relèvent de la 2e année. Les parcours en largeur et en profondeur, les classes de communication, le critère d'unicité de la loi stationnaire, l'algorithme de Bellman-Ford et l'arbitrage de change sont des compléments.
+
+etapes:
+  - id: graphes-matrices
+    titre: Représenter un graphe et compter des chemins
+    intuition: |
+      Un graphe est un ensemble de points reliés par des traits ou des flèches. Pour un ordinateur, deux codages : un **tableau** de $0$ et de $1$, ou, pour chaque sommet, la **liste** de ses voisins. Le tableau permet de calculer ; la liste évite de stocker les zéros.
+    exemple: |
+      **Graphe orienté** d'arcs $1 \to 2$, $1 \to 3$, $2 \to 3$, $3 \to 1$, $3 \to 4$ :
+      $$A = \begin{pmatrix}0&1&1&0\\0&0&1&0\\1&0&0&1\\0&0&0&0\end{pmatrix}, \qquad A^2 = \begin{pmatrix}1&0&1&1\\1&0&0&1\\0&1&1&0\\0&0&0&0\end{pmatrix}.$$
+      $(A^2)_{14} = 1$ : un seul chemin de longueur $2$ de $1$ vers $4$, le chemin $1 \to 3 \to 4$.
+
+      En Python, avec des listes d'adjacence :
+
+      ```python
+      voisins = {1: [2, 3], 2: [3], 3: [1, 4], 4: []}
+      ```
+    enonce: |
+      **Vocabulaire.** Un graphe a des **sommets**, reliés par des **arêtes** (sans sens) ou des **arcs** (avec un sens). Deux sommets reliés sont **adjacents**. Une suite de sommets reliés de proche en proche est une **chaîne**, ou un **chemin** si le graphe est orienté ; sa **longueur** est son nombre d'arêtes ou d'arcs. Le graphe est **simple** s'il n'a ni boucle (arc d'un sommet vers lui-même), ni arête ou arc en double.
+
+      **Matrice d'adjacence** d'un graphe simple à $n$ sommets : $A_{ij} = 1$ s'il existe un arc de $i$ vers $j$ (une arête, si le graphe n'est pas orienté), et $A_{ij} = 0$ sinon. Si le graphe n'est pas orienté, $A$ est symétrique.
+
+      **Théorème (nombre de chemins).** Pour tout $d \in \N$, $(A^d)_{ij}$ est le nombre de chemins de longueur $d$ de $i$ vers $j$. Un chemin peut repasser par un même sommet.
+
+      **Preuve.** Par récurrence. Pour $d = 0$, $A^0 = I_n$ : le seul chemin de longueur $0$ va de $i$ à $i$. Si le résultat est vrai au rang $d$, un chemin de longueur $d + 1$ de $i$ vers $j$ est formé d'un chemin de longueur $d$ de $i$ vers un sommet $k$, puis d'un arc $k \to j$. On en compte $\sum_k (A^d)_{ik}A_{kj} = (A^{d+1})_{ij}$. $\square$
+
+      **Connexité.** Un graphe non orienté est **connexe** si deux sommets quelconques sont toujours reliés par une chaîne. Pour un graphe orienté, on demande un chemin de tout sommet vers tout autre (on dit aussi **fortement connexe**).
+
+      **Critère.** Un graphe à $n$ sommets est connexe (en ce sens) si et seulement si tous les coefficients de $I_n + A + \dots + A^{n-1}$ sont strictement positifs. La preuve est faite dans l'exercice 3.
+
+      **Degrés** (graphe non orienté simple, à $m$ arêtes). Le degré $\deg(i)$ est le nombre de voisins de $i$. **Formule d'Euler**, dite des poignées de main : $\sum_i \deg(i) = 2m$, car chaque arête est comptée une fois à chacune de ses deux extrémités.
+    piege: |
+      $(A^d)_{ij}$ compte les chemins de longueur **exactement** $d$. Pour « au plus $d$ », il faut additionner $I_n + A + \dots + A^d$. Et un chemin de longueur $d$ traverse $d$ arcs, donc $d + 1$ sommets.
+    question:
+      id: q-gr-chemins
+      type: numerique
+      enonce: Pour le graphe orienté de l'exemple, combien y a-t-il de chemins de longueur $3$ du sommet $1$ vers lui-même ?
+      reponse: 1
+      tolerance: 0
+      explication: |
+        $(A^3)_{11} = \sum_k (A^2)_{1k}A_{k1} = (A^2)_{13} \times A_{31} = 1 \times 1 = 1$. C'est la boucle $1 \to 2 \to 3 \to 1$.
+
+  - id: parcours
+    titre: Parcours en largeur et en profondeur
+    viz: parcours-graphe
+    intuition: |
+      Pour savoir quels sommets sont accessibles, on explore de proche en proche en notant les sommets déjà vus. **En largeur**, on avance par cercles : d'abord les voisins, puis les voisins des voisins. **En profondeur**, on suit un chemin aussi loin que possible, puis on revient en arrière.
+    exemple: |
+      Sur le graphe fil rouge, depuis A, en prenant les voisins dans l'ordre alphabétique :
+      - largeur : A, puis B, C, F, puis D, E ;
+      - profondeur : A, B, C, D, E, F.
+
+      Les distances en **nombre d'arêtes** sont $0$ pour A, $1$ pour B, C et F, $2$ pour D et E.
+    enonce: |
+      **Parcours en largeur (BFS).** On garde une **file** : premier entré, premier sorti.
+
+      ```python
+      def largeur(voisins, depart):
+          distance = {depart: 0}
+          file = [depart]
+          i = 0
+          while i < len(file):
+              s = file[i]
+              i = i + 1
+              for v in voisins[s]:
+                  if v not in distance:
+                      distance[v] = distance[s] + 1
+                      file.append(v)
+          return distance
+      ```
+
+      **Parcours en profondeur (DFS).** La récursivité gère les retours en arrière.
+
+      ```python
+      def profondeur(voisins, s, vus):
+          vus.append(s)
+          for v in voisins[s]:
+              if v not in vus:
+                  profondeur(voisins, v, vus)
+          return vus
+      ```
+
+      **Propriétés.** Les deux parcours visitent exactement les sommets accessibles depuis le départ. Le parcours en largeur donne en plus la distance en nombre d'arcs.
+
+      **Preuve pour l'accessibilité.** Un sommet visité est accessible, car on y arrive en suivant des arcs. Réciproquement, supposons un sommet accessible non visité. Sur un chemin qui y mène depuis le départ, soit $v$ le premier sommet non visité. Celui qui le précède a été visité, et la boucle sur ses voisins aurait alors ajouté $v$ : contradiction. $\square$
+
+      **Preuve pour les distances (largeur).** Montrons par récurrence sur $k$ que les sommets à distance $k$ entrent tous dans la file avec la valeur $k$, après tous ceux à distance $k - 1$ et avant tous ceux à distance $k + 1$. C'est vrai pour le départ. Supposons-le jusqu'au rang $k$. Un sommet $v$ à distance $k + 1$ est voisin d'un sommet à distance $k$, et d'aucun sommet plus proche. Il est donc ajouté pendant le traitement des sommets à distance $k$, avec la valeur $k + 1$. $\square$
+
+      **Coût.** Avec des listes d'adjacence, chaque sommet et chaque arc sont examinés un nombre borné de fois : $O(n + m)$ opérations, si le test « déjà vu » est en temps constant (c'est le cas en moyenne avec un dictionnaire, comme dans `largeur`). Notre fonction `profondeur` cherche dans une liste : plus simple, mais plus lente sur un grand graphe. Avec une matrice d'adjacence et un marquage en temps constant : $O(n^2)$.
+    piege: |
+      On marque un sommet **au moment où il entre** dans la file, pas quand il en sort. Sinon, il peut y entrer plusieurs fois. Et sans marquage, un cycle provoque une boucle infinie.
+    question:
+      id: q-gr-largeur
+      type: qcm
+      enonce: Que calcule le parcours en largeur, sur un graphe dont les arêtes portent des coûts ?
+      choix:
+        - Le chemin de coût minimal
+        - Le nombre de cycles
+        - Le chemin de coût maximal
+        - Le nombre minimal d'arêtes jusqu'à chaque sommet
+      reponses: [3]
+      explication: |
+        Le parcours en largeur ignore les coûts. De A à E, il trouve $2$ arêtes : par C (coût $9$) ou par F (coût $8$). Le chemin le moins cher coûte $7$.
+
+  - id: dijkstra
+    titre: Algorithme de Dijkstra
+    intuition: |
+      On verse de l'eau au départ ; elle avance le long des arêtes, et le coût est un temps de trajet. Le premier sommet atteint l'est par le chemin le plus rapide. L'algorithme simule ce front : à chaque étape, on **fixe** le sommet non traité le plus proche, puis on regarde s'il améliore la distance de ses voisins.
+    exemple: |
+      Sur le graphe fil rouge, depuis A. Chaque ligne donne les distances provisoires **après** traitement du sommet fixé.
+
+      | Sommet fixé | A | B | C | D | E | F |
+      |---|---|---|---|---|---|---|
+      | A | **0** | 4 | 1 | ∞ | ∞ | 6 |
+      | C | | 3 | **1** | 6 | 9 | 6 |
+      | B | | **3** | | 4 | 9 | 6 |
+      | D | | | | **4** | 7 | 6 |
+      | F | | | | | 7 | **6** |
+      | E | | | | | **7** | |
+
+      Le chemin de A à E de coût minimal est A – C – B – D – E, de coût $1 + 2 + 1 + 3 = 7$. On le lit à l'envers, en notant pour chaque sommet son prédécesseur.
+    enonce: |
+      **Hypothèse indispensable** : tous les poids sont **positifs ou nuls**.
+
+      ```python
+      def dijkstra(graphe, depart):
+          infini = float('inf')
+          dist = {}
+          for s in graphe:
+              dist[s] = infini
+          dist[depart] = 0
+          restants = list(graphe)
+          while len(restants) > 0:
+              s = restants[0]
+              for x in restants:
+                  if dist[x] < dist[s]:
+                      s = x
+              restants.remove(s)
+              for v in graphe[s]:
+                  if dist[s] + graphe[s][v] < dist[v]:
+                      dist[v] = dist[s] + graphe[s][v]
+          return dist
+      ```
+
+      **Théorème.** À la fin, `dist[s]` est le coût minimal d'un chemin du départ à $s$ ($+\infty$ si $s$ n'est pas accessible).
+
+      **Preuve.** Notons $\delta(s)$ le vrai coût minimal. Une distance provisoire finie est toujours le coût d'un chemin réel, donc $\text{dist}[s] \geqslant \delta(s)$. Supposons qu'un sommet soit fixé avec $\text{dist}[s] > \delta(s)$, et prenons le **premier** dans ce cas. Ce n'est pas le départ. Sur un chemin de coût minimal vers $s$, soit $y$ le premier sommet non encore fixé juste avant ce choix, et $x$ celui qui le précède. Le sommet $x$ a été fixé avec la bonne valeur, puis $y$ a été mis à jour. Comme le début d'un chemin de coût minimal est lui-même de coût minimal, $\text{dist}[y] \leqslant \delta(x) + w_{xy} = \delta(y)$. Les poids étant positifs, $\delta(y) \leqslant \delta(s) < \text{dist}[s]$, donc $\text{dist}[y] < \text{dist}[s]$. Si $y = s$, c'est absurde. Sinon, l'algorithme aurait choisi $y$ avant $s$ : contradiction. $\square$
+
+      **Coût** de cette version : $O(n^2)$ opérations, car on cherche $n$ fois un minimum parmi $n$ sommets au plus (graphe simple).
+    piege: |
+      Avec un poids négatif, le résultat peut être faux. Arcs $A \to B$ : $2$ ; $A \to C$ : $3$ ; $C \to B$ : $-2$ ; $B \to D$ : $1$. Dijkstra fixe B à $2$ et en déduit $3$ pour D. Or $A \to C \to B \to D$ coûte $2$. La distance de B est corrigée trop tard : B a déjà été traité. Ajouter une même constante à tous les poids ne répare rien : cela pénalise les chemins qui ont beaucoup d'arcs.
+    question:
+      id: q-gr-dijkstra
+      type: numerique
+      enonce: Dans le graphe fil rouge, le coût de l'arête EF passe de $2$ à $0{,}5$. Quel est le nouveau coût minimal de A à E ?
+      reponse: 6.5
+      tolerance: 0.001
+      explication: |
+        Par F, le coût devient $6 + 0{,}5 = 6{,}5 < 7$. Les chemins sans l'arête EF coûtent toujours au moins $7$.
+
+  - id: markov
+    titre: Graphe d'une chaîne de Markov
+    intuition: |
+      Avant tout calcul, le graphe d'une chaîne de Markov dit ce qui est **possible** : quels états peut-on atteindre, et desquels peut-on revenir ? Les probabilités disent ensuite à quelle vitesse. Les parcours des étapes précédentes répondent à la première question.
+    exemple: |
+      Notes de crédit $A$, $B$, $C$ et défaut $D$, avec des probabilités **historiques** annuelles :
+      $$P = \begin{pmatrix}0{,}9&0{,}1&0&0\\0{,}1&0{,}8&0{,}1&0\\0&0{,}2&0{,}5&0{,}3\\0&0&0&1\end{pmatrix}.$$
+      Les états $A$, $B$ et $C$ communiquent entre eux. Le défaut est accessible depuis tous, mais on n'en sort jamais : il est **absorbant**. Deux classes : $\{A, B, C\}$ et $\{D\}$.
+
+      Le chemin le plus court de $A$ à $D$ a $3$ arcs. La probabilité de défaut en $3$ ans au plus, depuis $A$, est donc celle du seul chemin $A \to B \to C \to D$ : $0{,}1 \times 0{,}1 \times 0{,}3 = 0{,}003$.
+    enonce: |
+      Soit une chaîne de Markov homogène à $N$ états, de matrice de transition $P$. Son **graphe** contient l'arc $i \to j$ si $P_{ij} > 0$.
+
+      **Accessibilité.** L'état $j$ est accessible depuis $i$ s'il existe $n \geqslant 0$ tel que $(P^n)_{ij} > 0$, c'est-à-dire s'il existe un chemin de $i$ vers $j$ dans le graphe.
+
+      **Preuve.** Pour $n = 0$, $P^0 = I_N$ correspond au chemin de longueur $0$. Pour $n \geqslant 1$, $(P^n)_{ij} = \sum P_{ik_1}P_{k_1k_2}\cdots P_{k_{n-1}j}$, somme de termes positifs ou nuls. Elle est strictement positive si et seulement si un terme l'est, donc si un chemin de longueur $n$ existe. $\square$
+
+      **Classes de communication.** $i$ et $j$ **communiquent** si chacun est accessible depuis l'autre. C'est une relation d'équivalence ; elle partage les états en **classes**. Une classe est **fermée** si aucun arc n'en sort. La chaîne est **irréductible** s'il n'y a qu'une classe.
+
+      **Propriété.** Une chaîne finie a toujours au moins une classe fermée.
+
+      **Preuve.** Sinon, de chaque classe on pourrait passer à une autre, indéfiniment. Comme les classes sont en nombre fini, on reviendrait dans une classe déjà quittée. Ses états communiqueraient alors avec ceux des classes traversées, ce qui contredit le fait que les classes sont distinctes. $\square$
+
+      **Loi stationnaire (admis).** Une chaîne finie a toujours au moins une loi stationnaire. Elle est unique si et seulement s'il n'y a qu'**une** classe fermée. L'unicité ne suffit pas pour que la loi de $X_n$ converge.
+    piege: |
+      Un graphe d'états connexe quand on oublie le sens des flèches ne suffit pas : l'accessibilité dépend du **sens**. Ici, $D$ est accessible depuis $A$, mais $A$ ne l'est pas depuis $D$.
+    question:
+      id: q-gr-classes
+      type: numerique
+      enonce: "Une chaîne à $5$ états a pour arcs (hors boucles) : $1 \\to 2$, $2 \\to 1$, $3 \\to 4$, $4 \\to 3$, $5 \\to 1$, $5 \\to 3$. Combien y a-t-il de classes **fermées** ?"
+      reponse: 2
+      tolerance: 0
+      explication: |
+        Les classes sont $\{1, 2\}$, $\{3, 4\}$ et $\{5\}$. On peut sortir de $\{5\}$, mais pas des deux autres. Il y a donc plusieurs lois stationnaires.
+
+methodes:
+  - id: m-gr-puissance
+    si: On te demande un nombre de chemins de longueur donnée.
+    alors: |
+      Écris la matrice d'adjacence $A$, calcule $A^d$ et lis le coefficient $(i, j)$. Pour un seul couple, calcule seulement la ligne $i$ : si $e_i$ est la $i$-ème ligne de $I_n$, calcule $e_iA$, puis $(e_iA)A$, etc.
+  - id: m-gr-dijkstra
+    si: On te demande un plus court chemin à la main.
+    alors: |
+      Vérifie que les poids sont positifs. Fais un tableau : une ligne par sommet fixé, une colonne par sommet. À chaque ligne, fixe le plus petit non fixé et mets à jour ses voisins. Note les prédécesseurs, puis remonte depuis l'arrivée.
+  - id: m-gr-markov
+    si: On te demande le comportement à long terme d'une chaîne de Markov finie.
+    alors: |
+      Dessine le graphe, repère les classes et les classes fermées. Une seule classe fermée : la loi stationnaire est unique. Un état absorbant accessible depuis tous les autres : la chaîne y finit avec probabilité $1$.

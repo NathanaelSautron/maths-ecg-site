@@ -1,0 +1,173 @@
+exercices:
+  - id: ex-gr-lecture
+    palier: 1
+    minutes: 18
+    titre: Dessin, matrice et degrés
+    enonce: |
+      On considère le graphe non orienté de sommets $1, 2, 3, 4$ et d'arêtes $12$, $13$, $23$, $34$.
+      1. Écrire sa matrice d'adjacence $A$ et ses listes d'adjacence.
+      2. Calculer $A^2$. Que représentent ses coefficients diagonaux ?
+      3. Vérifier la formule des poignées de main.
+      4. Peut-on organiser un tournoi où chacun des $7$ participants joue exactement $3$ matchs contre des adversaires différents ?
+    indices:
+      - |
+        La matrice est symétrique, avec une diagonale nulle.
+      - |
+        Un chemin de longueur $2$ de $i$ vers $i$ est un aller-retour vers un voisin.
+      - |
+        Quelle est la parité de la somme des degrés ?
+    correction: |
+      1. $$A = \begin{pmatrix}0&1&1&0\\1&0&1&0\\1&1&0&1\\0&0&1&0\end{pmatrix}.$$
+         Listes : $1 : [2, 3]$ ; $2 : [1, 3]$ ; $3 : [1, 2, 4]$ ; $4 : [3]$.
+      2. $$A^2 = \begin{pmatrix}2&1&1&1\\1&2&1&1\\1&1&3&0\\1&1&0&1\end{pmatrix}.$$
+         Le coefficient $(A^2)_{ii}$ compte les allers-retours de $i$ vers un voisin : c'est le **degré** de $i$.
+      3. $2 + 2 + 3 + 1 = 8 = 2 \times 4$, et il y a bien $4$ arêtes.
+      4. Les participants sont les sommets, les matchs sont les arêtes. La somme des degrés serait $7 \times 3 = 21$. Or elle vaut $2m$, un nombre pair. C'est impossible.
+    bareme:
+      - critere: Matrice et listes d'adjacence
+        points: 2.5
+      - critere: Calcul de $A^2$ et interprétation de la diagonale
+        points: 3
+      - critere: Vérification de la formule
+        points: 1.5
+      - critere: Argument de parité
+        points: 3
+    etapes: [graphes-matrices]
+
+  - id: ex-gr-dijkstra
+    palier: 2
+    minutes: 25
+    titre: Acheminer un ordre au moindre coût
+    enonce: |
+      Un ordre peut passer par plusieurs plateformes. Les arcs, orientés, portent des frais en points de base : $S \to P$ : $2$ ; $S \to Q$ : $5$ ; $P \to Q$ : $2$ ; $P \to R$ : $7$ ; $Q \to R$ : $1$ ; $Q \to T$ : $8$ ; $R \to T$ : $3$.
+      1. Appliquer l'algorithme de Dijkstra depuis $S$. Présenter un tableau.
+      2. Donner le chemin de coût minimal de $S$ à $T$.
+      3. Quel chemin de $S$ à $T$ a le moins d'arcs ? Quel est son coût ?
+      4. Une remise ramène le coût de $Q \to T$ à $c \geqslant 0$. Pour quelles valeurs de $c$ le chemin optimal change-t-il strictement ?
+    indices:
+      - |
+        À chaque ligne, fixe le sommet non fixé de plus petite distance provisoire.
+      - |
+        Note le prédécesseur à chaque amélioration.
+      - |
+        Le meilleur chemin qui finit par $Q \to T$ coûte $\delta(Q) + c$.
+    correction: |
+      1. Les poids sont positifs : l'algorithme s'applique.
+
+      | Sommet fixé | S | P | Q | R | T |
+      |---|---|---|---|---|---|
+      | S | **0** | 2 (S) | 5 (S) | ∞ | ∞ |
+      | P | | **2** | 4 (P) | 9 (P) | ∞ |
+      | Q | | | **4** | 5 (Q) | 12 (Q) |
+      | R | | | | **5** | 8 (R) |
+      | T | | | | | **8** |
+
+      2. On remonte : $T \leftarrow R \leftarrow Q \leftarrow P \leftarrow S$. Le chemin est $S \to P \to Q \to R \to T$, de coût $2 + 2 + 1 + 3 = 8$ points de base.
+      3. $S \to Q \to T$ n'a que $2$ arcs, et aucun arc ne va directement de $S$ à $T$. C'est le seul chemin à $2$ arcs. Son coût est $5 + 8 = 13$.
+      4. Un chemin vers $T$ finit par $R \to T$ ou par $Q \to T$. Les distances de $P$, $Q$ et $R$ ne dépendent pas de $c$, car $T$ n'a aucun arc sortant. Le coût minimal est donc $\min(5 + 3, \ 4 + c)$. Le chemin $S \to P \to Q \to T$ devient strictement meilleur si $4 + c < 8$, donc si $c < 4$. Pour $c = 4$, les deux chemins sont à égalité.
+    bareme:
+      - critere: Tableau de Dijkstra
+        points: 4
+      - critere: Chemin reconstruit et coût
+        points: 2
+      - critere: Chemin avec le moins d'arcs
+        points: 1.5
+      - critere: Seuil justifié
+        points: 2.5
+    etapes: [parcours, dijkstra]
+
+  - id: ex-gr-connexite
+    palier: 3
+    minutes: 35
+    titre: Matrices, connexité et triangles
+    origine: type concours
+    enonce: |
+      Soit $G$ un graphe à $n \geqslant 2$ sommets, de matrice d'adjacence $A$, et $S = I_n + A + \dots + A^{n-1}$.
+      1. Montrer que s'il existe un chemin de $i$ vers $j$, alors il en existe un de longueur au plus $n - 1$.
+      2. En déduire que $G$ est (fortement) connexe si et seulement si tous les coefficients de $S$ sont strictement positifs.
+      3. Montrer que cette condition équivaut à : tous les coefficients de $(I_n + A)^{n-1}$ sont strictement positifs.
+      4. On suppose $G$ non orienté et simple. Montrer que le nombre de triangles de $G$ est $\frac{1}{6}\operatorname{tr}(A^3)$.
+      5. Application au graphe d'arêtes $12$, $13$, $23$, $34$.
+    indices:
+      - |
+        Un chemin trop long repasse par un sommet : on peut supprimer la boucle.
+      - |
+        $I_n$ et $A$ commutent : formule du binôme.
+      - |
+        Combien de chemins fermés de longueur $3$ parcourent un même triangle ?
+    correction: |
+      1. Prenons un chemin de $i$ vers $j$ de longueur $d$ **minimale**. S'il passait deux fois par un même sommet, on pourrait supprimer la partie comprise entre ces deux passages et obtenir un chemin plus court. Ses $d + 1$ sommets sont donc distincts, d'où $d + 1 \leqslant n$.
+      2. $S_{ij} = \sum_{d=0}^{n-1}(A^d)_{ij}$ est le nombre de chemins de longueur au plus $n - 1$ de $i$ vers $j$. Si $S_{ij} > 0$ pour tous $i, j$, un tel chemin existe toujours : $G$ est connexe. Réciproquement, si $G$ est connexe, la question 1 donne un chemin de longueur au plus $n - 1$ entre $i$ et $j$, donc $S_{ij} \geqslant 1$.
+      3. $I_n$ et $A$ commutent. La formule du binôme donne
+         $$(I_n + A)^{n-1} = \sum_{d=0}^{n-1}\binom{n-1}{d}A^d.$$
+         Les coefficients des matrices $A^d$ sont positifs ou nuls et les coefficients binomiaux sont strictement positifs. Le coefficient $(i, j)$ de cette somme est donc strictement positif si et seulement si l'un des $(A^d)_{ij}$ l'est, donc si et seulement si $S_{ij} > 0$.
+      4. $\operatorname{tr}(A^3) = \sum_i (A^3)_{ii}$ compte les chemins fermés $i \to j \to k \to i$. Comme le graphe n'a pas de boucle, $i$, $j$, $k$ sont deux à deux distincts : ce sont les sommets d'un triangle. Chaque triangle est compté $6$ fois : $3$ choix du départ et $2$ sens de parcours.
+      5. Avec $A^2$ de l'exercice 1, $(A^3)_{ii} = \sum_k (A^2)_{ik}A_{ki}$. On trouve $(A^3)_{11} = 1 + 1 = 2$, $(A^3)_{22} = 1 + 1 = 2$, $(A^3)_{33} = 1 + 1 + 0 = 2$ et $(A^3)_{44} = 0$. La trace vaut $6$ : un seul triangle, $123$.
+    bareme:
+      - critere: Réduction à un chemin sans répétition
+        points: 2.5
+      - critere: Équivalence avec la connexité
+        points: 2.5
+      - critere: Binôme et positivité
+        points: 2
+      - critere: Comptage des triangles
+        points: 2
+      - critere: Application
+        points: 1
+    etapes: [graphes-matrices]
+
+  - id: ex-gr-credit
+    palier: 4
+    minutes: 42
+    titre: Défaut inévitable et arbitrage de change
+    origine: type concours
+    enonce: |
+      **Partie A.** On reprend la chaîne de notes $A$, $B$, $C$, $D$ du cours, de matrice $P$ (probabilités historiques, supposées constantes).
+      1. Déterminer les classes, et dire lesquelles sont fermées. En déduire l'unique loi stationnaire, en citant le résultat utilisé.
+      2. Calculer la probabilité qu'une entreprise notée $B$ soit en défaut au plus tard dans $3$ ans, en énumérant les chemins.
+      3. Notons $m = \min_i (P^3)_{iD}$, le minimum étant pris sur $i \in \{A, B, C\}$. Montrer que $m = 0{,}003$. Montrer que la probabilité de survie après $3k$ années est au plus $(1 - m)^k$. Conclure.
+
+      **Partie B.** Soit des devises $1, \dots, N$ et des taux $t_{ij} > 0$ : une unité de $i$ donne $t_{ij}$ unités de $j$, sans frais. On affecte à l'arc $i \to j$ le poids $w_{ij} = -\ln t_{ij}$.
+
+      4. Montrer qu'une boucle de conversions est gagnante si et seulement si son poids total est strictement négatif.
+      5. On suppose qu'il existe des réels $V_i > 0$ tels que $t_{ij} = \frac{V_i}{V_j}$ pour tous $i, j$. Montrer qu'aucune boucle n'est gagnante. Interpréter $V_i$.
+      6. Pour la boucle EUR → USD → JPY → EUR de facteur $1{,}023$, on prélève une proportion $c \in [0, 1[$ à chaque conversion. À partir de quelle valeur de $c$ la boucle n'est-elle plus gagnante ?
+    indices:
+      - |
+        Le défaut est absorbant : être en défaut au plus tard à la date $3$, c'est être dans l'état $D$ à la date $3$.
+      - |
+        Au bout de chaque bloc de $3$ ans, la probabilité d'être en défaut est au moins $m$, quel que soit l'état de départ.
+      - |
+        Le long d'une boucle, le produit des $\frac{V_i}{V_j}$ se simplifie.
+    correction: |
+      1. $A \leftrightarrow B$ et $B \leftrightarrow C$, donc $\{A, B, C\}$ est une classe. Elle n'est pas fermée, car $C \to D$. De $D$, on ne sort pas : $\{D\}$ est une classe fermée, la seule. D'après le résultat admis, la loi stationnaire est unique. La loi certaine en $D$, $\pi = (0, 0, 0, 1)$, vérifie $\pi P = \pi$ : c'est elle.
+      2. Comme $D$ est absorbant, la probabilité cherchée est $(P^3)_{BD}$. Les chemins de longueur $3$ de $B$ à $D$ sont :
+         - $B \to C \to D \to D$ : $0{,}1 \times 0{,}3 \times 1 = 0{,}03$ ;
+         - $B \to B \to C \to D$ : $0{,}8 \times 0{,}1 \times 0{,}3 = 0{,}024$ ;
+         - $B \to C \to C \to D$ : $0{,}1 \times 0{,}5 \times 0{,}3 = 0{,}015$.
+
+         Total : $0{,}069$, soit $6{,}9\,\%$.
+      3. Le cours donne $(P^3)_{AD} = 0{,}003$, et la question 2 donne $(P^3)_{BD} = 0{,}069$. De plus, $(P^3)_{CD} \geqslant P_{CD}P_{DD}P_{DD} = 0{,}3$. Donc $m = 0{,}003$.
+
+         Notons $s_k$ la probabilité de survie après $3k$ années, l'état initial étant fixé parmi $A$, $B$, $C$. Si l'entreprise a survécu à la date $3k$, elle est dans l'un des états $A$, $B$, $C$. Par la propriété de Markov, elle fait défaut au cours des $3$ années suivantes avec une probabilité au moins $m$. La formule des probabilités totales donne $s_{k+1} \leqslant (1 - m)s_k$. Comme $s_0 = 1$, une récurrence immédiate donne $s_k \leqslant (1 - m)^k$.
+
+         Puisque $0 \leqslant 1 - m < 1$, $s_k \to 0$. La probabilité de survie est décroissante en temps, donc elle tend vers $0$ : le défaut finit par arriver avec probabilité $1$. C'est une conséquence du modèle (probabilités constantes sur un horizon infini), pas une prévision.
+      4. Pour une boucle $i_0 \to i_1 \to \dots \to i_r = i_0$, une unité de $i_0$ devient $\prod_{l=0}^{r-1} t_{i_li_{l+1}}$. La boucle est gagnante si ce produit dépasse strictement $1$. En prenant $-\ln$, strictement décroissante, cela équivaut à $\sum_l w_{i_li_{l+1}} < 0$.
+      5. Le produit est $\prod_{l=0}^{r-1} \frac{V_{i_l}}{V_{i_{l+1}}} = \frac{V_{i_0}}{V_{i_r}} = 1$. Aucune boucle n'est gagnante, ni perdante. $V_i$ est la valeur d'une unité de la devise $i$ dans une unité de compte commune : des taux cohérents viennent d'un seul système de prix.
+      6. Le facteur devient $1{,}023(1 - c)^3$. La boucle n'est plus gagnante si $1{,}023(1 - c)^3 \leqslant 1$, donc si
+         $$c \geqslant 1 - 1{,}023^{-1/3} \approx 0{,}0076.$$
+         Des frais d'environ $0{,}76\,\%$ par conversion suffisent à annuler ce gain de $2{,}3\,\%$.
+    bareme:
+      - critere: Classes et loi stationnaire
+        points: 1.5
+      - critere: Probabilité de défaut par énumération
+        points: 1.5
+      - critere: Majoration de la survie et conclusion
+        points: 2.5
+      - critere: Équivalence avec un poids négatif
+        points: 1.5
+      - critere: Taux cohérents et interprétation
+        points: 1.5
+      - critere: Seuil de frais
+        points: 1.5
+    etapes: [dijkstra, markov]

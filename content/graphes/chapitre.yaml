@@ -1,0 +1,36 @@
+id: graphes
+titre: Graphes, parcours et plus courts chemins
+ect: nouveau
+prerequis: [matrices, info-python]
+programme:
+  annee: 1
+  semestres: [1, 2]
+  rubriques:
+    - Graphes, matrice d'adjacence, chaînes, connexité, degrés (appliquées, 1re année)
+    - Listes d'adjacence et algorithme de Dijkstra (appliquées, 1re année, informatique)
+    - Parcours en largeur et en profondeur, classes de communication, Bellman-Ford (compléments)
+manuel: []
+objectif:
+  savoirFaire:
+    - Passer d'un dessin à une matrice ou à des listes d'adjacence
+    - Compter des chemins avec les puissances d'une matrice
+    - Parcourir un graphe et appliquer l'algorithme de Dijkstra
+    - Lire la structure d'une chaîne de Markov sur son graphe
+finance:
+  titre: Une boucle de change rapporte-t-elle de l'argent ?
+  probleme: |
+    Une banque affiche trois taux : $1$ EUR donne $1{,}10$ USD, $1$ USD donne $150$ JPY et $1$ JPY donne $0{,}0062$ EUR.
+
+    1. On part de $1\,000\,000$ EUR et on fait le tour EUR → USD → JPY → EUR. Combien récupère-t-on ?
+    2. Comment transformer la recherche d'une boucle gagnante en problème de plus court chemin ?
+    3. Pourquoi l'algorithme de Dijkstra ne convient-il pas ici ?
+  resolution: |
+    1. Le facteur du tour est $1{,}10 \times 150 \times 0{,}0062 = 1{,}023$. On récupère $1\,023\,000$ EUR, soit un gain de $23\,000$ EUR avant frais.
+    2. Chaque devise est un sommet. L'arc de $i$ vers $j$, de taux $t_{ij}$, reçoit le poids $-\ln t_{ij}$. Le long d'une boucle, la somme des poids vaut $-\ln$ du produit des taux. La boucle est gagnante si et seulement si cette somme est **strictement négative**. Ici, $-\ln(1{,}023) \approx -0{,}0227$.
+    3. Certains poids sont négatifs : $-\ln(1{,}10) < 0$. Dijkstra suppose des poids positifs. On utilise l'algorithme de Bellman-Ford, qui repère les cycles de poids négatif.
+
+    **Limites.** Les taux sont supposés simultanés et valables pour ce montant. En pratique, l'écart entre prix d'achat et prix de vente, les frais et le délai d'exécution absorbent presque toujours de tels écarts.
+visualisations:
+  - id: parcours-graphe
+    titre: "Trois façons d'explorer un graphe"
+    description: "Avance pas à pas depuis A : en largeur, en profondeur, puis avec Dijkstra. Compare l'ordre de visite et le chemin trouvé vers E."

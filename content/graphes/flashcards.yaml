@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-gr-adjacence
+    type: definition
+    recto: Matrice d'adjacence d'un graphe simple ?
+    verso: |
+      $A_{ij} = 1$ s'il existe un arc de $i$ vers $j$, $0$ sinon. Elle est symétrique si le graphe n'est pas orienté.
+  - id: fc-gr-puissance
+    type: formule
+    recto: Que compte $(A^d)_{ij}$ ?
+    verso: |
+      Le nombre de chemins de longueur exactement $d$ de $i$ vers $j$, répétitions de sommets permises.
+  - id: fc-gr-connexe
+    type: formule
+    recto: Critère matriciel de connexité pour $n$ sommets ?
+    verso: |
+      Tous les coefficients de $I_n + A + \dots + A^{n-1}$ sont strictement positifs.
+  - id: fc-gr-poignees
+    type: formule
+    recto: Formule des poignées de main ?
+    verso: |
+      Graphe non orienté simple à $m$ arêtes : $\sum_i \deg(i) = 2m$. La somme des degrés est donc paire.
+  - id: fc-gr-bfs
+    type: methode
+    recto: Que donne un parcours en largeur, et avec quelle structure ?
+    verso: |
+      Les sommets accessibles et leur distance **en nombre d'arcs**. Il utilise une file.
+  - id: fc-gr-dfs
+    type: methode
+    recto: Principe du parcours en profondeur ?
+    verso: |
+      Suivre un chemin tant qu'il reste un voisin non vu, puis revenir en arrière. S'écrit naturellement en récursif.
+  - id: fc-gr-dijkstra
+    type: hypotheses
+    recto: Hypothèse de l'algorithme de Dijkstra ?
+    verso: |
+      Tous les poids sont positifs ou nuls. Sinon, un sommet peut être fixé trop tôt.
+  - id: fc-gr-etape
+    type: methode
+    recto: Une étape de Dijkstra ?
+    verso: |
+      Fixer le sommet non fixé de plus petite distance provisoire, puis tester pour chaque voisin $v$ si $\text{dist}[s] + w_{sv} < \text{dist}[v]$.
+  - id: fc-gr-classe
+    type: definition
+    recto: Classe de communication fermée ?
+    verso: |
+      Ensemble d'états tous accessibles les uns depuis les autres, d'où aucun arc ne sort. Un état absorbant forme une classe fermée à lui seul.
+  - id: fc-gr-arbitrage
+    type: formule
+    recto: Quel poids mettre sur un arc de change pour détecter un arbitrage ?
+    verso: |
+      $w_{ij} = -\ln t_{ij}$. Boucle gagnante (sans frais) si et seulement si son poids total est strictement négatif.

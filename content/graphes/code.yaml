@@ -1,0 +1,190 @@
+code:
+  - id: gr-puissances
+    langage: python
+    titre: "Compter des chemins et tester la connexité"
+    consigne: |
+      Complète `chemins(A, d)`, qui renvoie $A^d$, et `connexe(A)`, qui teste si tous les coefficients de $I_n + A + \dots + A^{n-1}$ sont strictement positifs.
+    code: |
+      import numpy as np
+
+      def chemins(A, d):
+          M = np.eye(len(A))
+          # À COMPLÉTER : multiplier d fois par A
+          return M
+
+      def connexe(A):
+          n = len(A)
+          S = np.eye(n)
+          # À COMPLÉTER : ajouter A, A^2, ..., A^(n-1)
+          return np.min(S) > 0
+
+      A = np.array([[0, 1, 1, 0], [0, 0, 1, 0], [1, 0, 0, 1], [0, 0, 0, 0]])
+      print(chemins(A, 3))
+      print(connexe(A))
+    solution: |
+      import numpy as np
+
+      def chemins(A, d):
+          M = np.eye(len(A))
+          for k in range(d):
+              M = np.dot(M, A)
+          return M
+
+      def connexe(A):
+          n = len(A)
+          S = np.eye(n)
+          for d in range(1, n):
+              S = S + chemins(A, d)
+          return np.min(S) > 0
+
+      A = np.array([[0, 1, 1, 0], [0, 0, 1, 0], [1, 0, 0, 1], [0, 0, 0, 0]])
+      print(chemins(A, 3))
+      print(connexe(A))
+    test: |
+      _A = np.array([[0, 1, 1, 0], [0, 0, 1, 0], [1, 0, 0, 1], [0, 0, 0, 0]])
+      assert np.allclose(chemins(_A, 0), np.eye(4)), "Il y a un seul chemin de longueur 0 : rester sur place."
+      assert np.allclose(chemins(_A, 3), np.array([[1, 1, 1, 1], [0, 1, 1, 0], [1, 0, 1, 1], [0, 0, 0, 0]])), "Multiplie d fois par A avec np.dot."
+      assert not connexe(_A), "Du sommet 4, on ne peut aller nulle part."
+      _C = np.array([[0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [1, 0, 0, 0]])
+      assert connexe(_C), "Un cycle est connexe : il faut aller jusqu'à la puissance n - 1."
+
+  - id: gr-dijkstra
+    langage: python
+    titre: "Dijkstra avec le chemin"
+    consigne: |
+      Complète la mise à jour des distances **et** des prédécesseurs, puis la reconstruction du chemin. Le graphe est un dictionnaire de dictionnaires : `graphe['A']['B']` est le coût de A à B.
+    code: |
+      graphe = {
+          'A': {'B': 4, 'C': 1, 'F': 6},
+          'B': {'A': 4, 'C': 2, 'D': 1},
+          'C': {'A': 1, 'B': 2, 'D': 5, 'E': 8},
+          'D': {'B': 1, 'C': 5, 'E': 3},
+          'E': {'C': 8, 'D': 3, 'F': 2},
+          'F': {'A': 6, 'E': 2},
+      }
+
+      def dijkstra(graphe, depart):
+          dist = {}
+          pred = {}
+          for s in graphe:
+              dist[s] = float('inf')
+              pred[s] = None
+          dist[depart] = 0
+          restants = list(graphe)
+          while len(restants) > 0:
+              s = restants[0]
+              for x in restants:
+                  if dist[x] < dist[s]:
+                      s = x
+              restants.remove(s)
+              for v in graphe[s]:
+                  # À COMPLÉTER : si passer par s est moins cher, mettre à jour dist[v] et pred[v]
+                  pass
+          return dist, pred
+
+      def chemin(pred, arrivee):
+          L = [arrivee]
+          # À COMPLÉTER : remonter les prédécesseurs, puis retourner la liste dans le bon ordre
+          return L
+
+      dist, pred = dijkstra(graphe, 'A')
+      print(dist)
+      print(chemin(pred, 'E'))
+    solution: |
+      graphe = {
+          'A': {'B': 4, 'C': 1, 'F': 6},
+          'B': {'A': 4, 'C': 2, 'D': 1},
+          'C': {'A': 1, 'B': 2, 'D': 5, 'E': 8},
+          'D': {'B': 1, 'C': 5, 'E': 3},
+          'E': {'C': 8, 'D': 3, 'F': 2},
+          'F': {'A': 6, 'E': 2},
+      }
+
+      def dijkstra(graphe, depart):
+          dist = {}
+          pred = {}
+          for s in graphe:
+              dist[s] = float('inf')
+              pred[s] = None
+          dist[depart] = 0
+          restants = list(graphe)
+          while len(restants) > 0:
+              s = restants[0]
+              for x in restants:
+                  if dist[x] < dist[s]:
+                      s = x
+              restants.remove(s)
+              for v in graphe[s]:
+                  if dist[s] + graphe[s][v] < dist[v]:
+                      dist[v] = dist[s] + graphe[s][v]
+                      pred[v] = s
+          return dist, pred
+
+      def chemin(pred, arrivee):
+          L = [arrivee]
+          while pred[L[0]] is not None:
+              L = [pred[L[0]]] + L
+          return L
+
+      dist, pred = dijkstra(graphe, 'A')
+      print(dist)
+      print(chemin(pred, 'E'))
+    test: |
+      _d, _p = dijkstra(graphe, 'A')
+      assert _d == {'A': 0, 'B': 3, 'C': 1, 'D': 4, 'E': 7, 'F': 6}, "Compare dist[s] + graphe[s][v] à dist[v]."
+      assert chemin(_p, 'E') == ['A', 'C', 'B', 'D', 'E'], "Remonte de E jusqu'au départ, dont le prédécesseur est None."
+      _g = {'S': {'P': 2, 'Q': 5}, 'P': {'Q': 2, 'R': 7}, 'Q': {'R': 1, 'T': 8}, 'R': {'T': 3}, 'T': {}}
+      _d, _p = dijkstra(_g, 'S')
+      assert _d['T'] == 8 and chemin(_p, 'T') == ['S', 'P', 'Q', 'R', 'T'], "Teste aussi sur le graphe de l'exercice 2."
+
+  - id: gr-arbitrage
+    langage: python
+    horsProgramme: true
+    titre: "Détecter un arbitrage de change (Bellman-Ford)"
+    consigne: |
+      Bellman-Ford accepte les poids négatifs : on examine **tous** les arcs, $n$ fois de suite. En partant d'une distance $0$ en chaque sommet, si une amélioration est encore possible au $n$-ième passage, il existe un cycle de poids négatif, donc une boucle gagnante. Complète la fonction.
+    code: |
+      import numpy as np
+
+      def arbitrage(T):
+          """T[i, j] : unités de j obtenues pour une unité de i."""
+          n = len(T)
+          W = -np.log(T)
+          dist = np.zeros(n)
+          for passage in range(n):
+              change = False
+              for i in range(n):
+                  for j in range(n):
+                      # À COMPLÉTER : améliorer dist[j] en passant par i (marge de 1e-12)
+                      pass
+          return change
+
+      # EUR, USD, JPY
+      T = np.array([[1, 1.10, 160], [0.90, 1, 150], [0.0062, 0.0066, 1]])
+      print(arbitrage(T))
+    solution: |
+      import numpy as np
+
+      def arbitrage(T):
+          """T[i, j] : unités de j obtenues pour une unité de i."""
+          n = len(T)
+          W = -np.log(T)
+          dist = np.zeros(n)
+          for passage in range(n):
+              change = False
+              for i in range(n):
+                  for j in range(n):
+                      if dist[i] + W[i, j] < dist[j] - 1e-12:
+                          dist[j] = dist[i] + W[i, j]
+                          change = True
+          return change
+
+      # EUR, USD, JPY
+      T = np.array([[1, 1.10, 160], [0.90, 1, 150], [0.0062, 0.0066, 1]])
+      print(arbitrage(T))
+    test: |
+      assert arbitrage(np.array([[1, 1.10, 160], [0.90, 1, 150], [0.0062, 0.0066, 1]])), "La boucle EUR, USD, JPY, EUR a un facteur de 1,023."
+      _V = np.array([1.0, 0.9, 0.006])
+      _T = np.array([[_V[i] / _V[j] for j in range(3)] for i in range(3)])
+      assert not arbitrage(_T), "Des taux cohérents ne permettent aucun arbitrage."
+      assert not arbitrage(0.99 * _T + 0.01 * np.eye(3)), "Avec des frais, il n'y a pas d'arbitrage non plus."

@@ -49,5 +49,6 @@ export const VIZ_IDS = [
   'newton-dichotomie',
   'volatilite-glissante',
   'jointure-tables',
+  'parcours-graphe',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

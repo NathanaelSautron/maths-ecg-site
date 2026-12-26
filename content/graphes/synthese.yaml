@@ -1,0 +1,22 @@
+resume: "On code un graphe par une matrice ou des listes. Les puissances comptent les chemins, les parcours donnent l'accessibilité, Dijkstra les coûts minimaux."
+sections:
+  - titre: Matrice d'adjacence
+    statut: demontre
+    contenu: |
+      $(A^d)_{ij}$ : nombre de chemins de longueur $d$. Connexe $\iff I_n + A + \dots + A^{n-1} > 0$ coefficient par coefficient. $\sum_i \deg(i) = 2m$.
+  - titre: Parcours
+    statut: demontre
+    contenu: |
+      Largeur : file, distances en nombre d'arcs. Profondeur : récursivité. Coût $O(n + m)$ avec des listes et un marquage en temps constant.
+  - titre: Dijkstra
+    statut: demontre
+    contenu: |
+      Poids **positifs**. On fixe le plus proche, on met à jour ses voisins. Version simple : $O(n^2)$.
+  - titre: Accessibilité et classes d'une chaîne de Markov
+    statut: demontre
+    contenu: |
+      $j$ accessible depuis $i \iff$ il existe un chemin dans le graphe. Toute chaîne finie a au moins une classe fermée.
+  - titre: Loi stationnaire
+    statut: admis
+    contenu: |
+      Pour une chaîne finie, elle existe toujours. Elle est unique si et seulement s'il y a une seule classe fermée. Cela ne garantit pas la convergence de la loi de $X_n$.

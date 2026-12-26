@@ -1,0 +1,16 @@
+pont:
+  titre: Les graphes sur les marchés
+  sections:
+    - titre: "Réseau d'expositions entre banques"
+      contenu: |
+        Chaque banque est un sommet, chaque prêt un arc pondéré. La faillite d'un emprunteur touche ses prêteurs, puis peut-être leurs propres prêteurs. Une banque peut être petite par la taille mais importante par sa position. Deux mesures simples : la **centralité de degré** (nombre de liens, souvent divisé par $n - 1$) et la **centralité d'intermédiarité** (part des plus courts chemins entre deux autres sommets qui passent par le sommet étudié).
+    - titre: "Matrices de migration de crédit"
+      contenu: |
+        Les agences publient des fréquences de passage d'une note à l'autre : ce sont des probabilités **historiques**. Pour valoriser un produit de crédit, on utilise des probabilités **risque-neutres**, calées sur les prix. De plus, l'hypothèse de Markov est discutable : une entreprise récemment dégradée a, dans les données, plus de risques de l'être à nouveau.
+    - titre: "Arbre couvrant et corrélations"
+      horsProgramme: true
+      contenu: |
+        À partir d'une matrice de corrélation $\rho$, on définit une distance $d_{ij} = \sqrt{2(1 - \rho_{ij})}$. En gardant les $n - 1$ liens les plus courts qui relient toutes les actions sans former de cycle, on obtient un **arbre couvrant minimal**. Il fait souvent apparaître les secteurs. Comme les corrélations estimées sont bruitées, sa forme change avec la période choisie.
+    - titre: "Arbres binomiaux et coût de calcul"
+      contenu: |
+        L'arbre d'évaluation d'une option (chapitre 8.5) est un graphe orienté sans cycle. S'il est recombinant, il a $\frac{(n+1)(n+2)}{2}$ nœuds pour $n$ périodes, au lieu de $2^{n+1} - 1$. Le calcul à rebours traite chaque nœud une seule fois, alors que le nombre de trajectoires reste $2^n$.
