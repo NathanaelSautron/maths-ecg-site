@@ -1,11 +1,12 @@
-import raw from './generated/content.json';
-import type { Carte, CarteChapitre, Chapitre, Diagnostic, ModuleCarte, Tag } from './content/schema';
+import raw from './generated/index.json';
+import type { Carte, CarteChapitre, ChapitreIndex, Diagnostic, ModuleCarte, Tag } from './content/schema';
 
-const data = raw as unknown as { carte: Carte; chapitres: Chapitre[]; diagnostic: Diagnostic };
+const data = raw as unknown as { carte: Carte; chapitres: ChapitreIndex[]; diagnostic: Diagnostic };
 
 export const carte = data.carte;
 export const modules: ModuleCarte[] = data.carte.modules;
 export const chapitresCarte: CarteChapitre[] = data.carte.chapitres;
+/** Chapitres rédigés, version légère ; les textes se chargent avec `src/charge.ts`. */
 export const chapitres = data.chapitres;
 export const diagnostic = data.diagnostic;
 

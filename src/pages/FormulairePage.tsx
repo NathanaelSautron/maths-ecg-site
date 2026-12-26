@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { use, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ALL_TAGS, TAG_LABELS, chapitres, moduleById, modules, planifieById } from '../data';
+import { chargerSyntheses } from '../charge';
+import { ALL_TAGS, TAG_LABELS, chapitres as redigees, moduleById, modules, planifieById } from '../data';
 import type { Tag } from '../content/schema';
 import { Html } from '../components/Html';
 
@@ -11,6 +12,8 @@ const STATUT_LABEL = {
 } as const;
 
 export function FormulairePage() {
+  const syntheses = use(chargerSyntheses());
+  const chapitres = useMemo(() => redigees.map((ch, i) => ({ meta: ch.meta, synthese: syntheses[i].synthese })), [syntheses]);
   const [recherche, setRecherche] = useState('');
   const [filtreModule, setFiltreModule] = useState<string>('tous');
   const [filtreTag, setFiltreTag] = useState<string>('tous');
@@ -34,7 +37,7 @@ export function FormulairePage() {
       }
       return true;
     });
-  }, [recherche, filtreModule, filtreTag]);
+  }, [chapitres, recherche, filtreModule, filtreTag]);
 
   return (
     <div className="page">

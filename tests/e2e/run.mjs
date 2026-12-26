@@ -261,17 +261,37 @@ try {
   });
   await etape('thème sombre et clavier', async () => {
     await page.goto(BASE + '#/chapitre/va-discretes?onglet=cours');
+    await page.getByRole('heading', { name: ch.etapes[0].titre }).waitFor();
     await page.getByRole('button', { name: 'Changer de thème' }).first().click();
     attendre((await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'thème');
     if (SCREENS) await page.screenshot({ path: join(SCREENS, 'cours-sombre.png') });
     await page.keyboard.press('Tab');
     attendre(await page.evaluate(() => document.activeElement && document.activeElement !== document.body), 'focus clavier');
   });
+  await etape('chargement à la demande : l’accueil ne charge aucun chapitre, un chapitre charge le sien, une panne est signalée', async () => {
+    const q = await navigateur.newPage();
+    const vus = [];
+    q.on('request', (r) => vus.push(r.url().split('/').pop()));
+    await q.goto(BASE);
+    await q.getByRole('heading', { name: /Chapitres rédigés/ }).waitFor();
+    const deChapitre = () => vus.filter((u) => chapitres.some((c) => u.startsWith(c.meta.id + '-') && u.endsWith('.js')));
+    attendre(deChapitre().length === 0, `accueil : ${deChapitre().join(', ')}`);
+    await q.goto(BASE + '#/chapitre/va-discretes?onglet=cours');
+    await q.getByRole('heading', { name: ch.etapes[0].titre }).waitFor();
+    attendre(deChapitre().length === 1, `chapitre : ${deChapitre().join(', ')}`);
+    await q.route(/\/graphes-[^/]*\.js$/, (r) => r.abort());
+    await q.goto(BASE + '#/chapitre/graphes');
+    await q.getByRole('heading', { name: 'Page non chargée' }).waitFor();
+    await q.goto(BASE + '#/programme');
+    await q.getByRole('heading', { name: 'Page non chargée' }).waitFor({ state: 'detached' });
+    await q.close();
+  });
   await etape('mobile (390 px) : pas de débordement horizontal', async () => {
     const m = await navigateur.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
     for (const url of ['', '#/programme', '#/formulaire', '#/diagnostic', '#/flashcards', '#/carnet', '#/tableau', '#/chapitre/va-discretes?onglet=cours', '#/chapitre/va-discretes?onglet=viz']) {
       await m.goto(BASE + url);
       await m.waitForTimeout(300);
+      await m.getByText('Chargement…', { exact: true }).waitFor({ state: 'detached' });
       const largeur = await m.evaluate(() => document.documentElement.scrollWidth);
       attendre(largeur <= 392, `${url || 'accueil'} : largeur ${largeur}`);
     }

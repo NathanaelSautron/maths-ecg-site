@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { use, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { chargerChapitre } from '../charge';
 import { TAG_LABELS, chapitreById, moduleById, planifieById } from '../data';
 import type { Chapitre, Question, Tag } from '../content/schema';
 import { Html } from '../components/Html';
@@ -56,7 +57,7 @@ function useMinuteur() {
 
 export function ChapterPage() {
   const { id = '' } = useParams();
-  const ch = chapitreById(id);
+  const ch = chapitreById(id) ? use(chargerChapitre(id)) : undefined;
   const plan = planifieById(id);
   const mod = plan ? moduleById(plan.module) : undefined;
   const [params, setParams] = useSearchParams();

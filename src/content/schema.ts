@@ -199,6 +199,14 @@ export const ChapitreSchema = z
   });
 
 export type Chapitre = z.output<typeof ChapitreSchema>;
+/** Version légère d'un chapitre : ce que les pages générales affichent sans charger les textes. */
+export type ChapitreIndex = {
+  meta: Pick<Chapitre['meta'], 'id' | 'numero' | 'titre'>;
+  etapes: Pick<Chapitre['etapes'][number], 'id' | 'titre'>[];
+  exercices: Pick<Chapitre['exercices'][number], 'id' | 'titre' | 'palier' | 'minutes'>[];
+  code: Pick<Chapitre['code'][number], 'id' | 'titre'>[];
+  flashcards: Pick<Chapitre['flashcards'][number], 'id' | 'type'>[];
+};
 export type ChapitreMeta = Chapitre['meta'];
 export type Etape = Chapitre['etapes'][number];
 export type Exercice = Chapitre['exercices'][number];

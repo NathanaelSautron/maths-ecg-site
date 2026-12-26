@@ -1,12 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { carte, chapitres, diagnostic } from '../../src/data';
+import { readFileSync } from 'node:fs';
+import { carte, chapitres as index, diagnostic } from '../../src/data';
 import { corriger, type Reponse } from '../../src/lib/grading';
-import type { Question } from '../../src/content/schema';
+import type { Chapitre, Question } from '../../src/content/schema';
+
+const lire = (f: string) => JSON.parse(readFileSync(`src/generated/${f}.json`, 'utf8'));
+const chapitres: Chapitre[] = lire('content').chapitres;
 
 const bonne = (q: Question): Reponse =>
   q.type === 'qcm' ? { choix: q.reponses } : q.type === 'numerique' ? { valeur: String(q.reponse) } : { bool: q.reponse };
 
 describe('contenu compilé', () => {
+  it('les fichiers chargés à la demande correspondent au contenu complet, dans le même ordre', () => {
+    const ids = chapitres.map((c) => c.meta.id);
+    expect(index.map((c) => c.meta.id)).toEqual(ids);
+    expect(lire('flashcards')).toEqual(chapitres.map((c) => ({ id: c.meta.id, flashcards: c.flashcards })));
+    expect(lire('syntheses')).toEqual(chapitres.map((c) => ({ id: c.meta.id, synthese: c.synthese })));
+    for (const c of chapitres) expect(lire(`chapitres/${c.meta.id}`)).toEqual(c);
+  });
+
   it('la carte contient les 10 modules et 50 chapitres avec sommaires, étiquettes et prérequis valides', () => {
     expect(carte.modules).toHaveLength(10);
     expect(carte.chapitres).toHaveLength(50);

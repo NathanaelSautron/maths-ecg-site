@@ -3,10 +3,10 @@
  *   npx tsx scripts/build-content.ts              → valide tout et écrit le JSON
  *   npx tsx scripts/build-content.ts --check <f>  → valide seulement le chapitre contenant <f> (hook PostToolUse)
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { parse } from 'yaml';
-import { CarteSchema, ChapitreSchema, DiagnosticSchema, type Carte, type Chapitre, type Diagnostic } from '../src/content/schema';
+import { CarteSchema, ChapitreSchema, DiagnosticSchema, type Carte, type Chapitre, type ChapitreIndex, type Diagnostic } from '../src/content/schema';
 import { VIZ_IDS } from '../src/viz/ids';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -92,6 +92,17 @@ function chapterDirs(): string[] {
     .filter((d) => statSync(d).isDirectory() && existsSync(join(d, 'chapitre.yaml')));
 }
 
+/** Ce dont les pages générales ont besoin (titres, identifiants, paliers), sans les textes rendus. */
+function versIndex(c: Chapitre): ChapitreIndex {
+  return {
+    meta: { id: c.meta.id, numero: c.meta.numero, titre: c.meta.titre },
+    etapes: c.etapes.map(({ id, titre }) => ({ id, titre })),
+    exercices: c.exercices.map(({ id, titre, palier, minutes }) => ({ id, titre, palier, minutes })),
+    code: c.code.map(({ id, titre }) => ({ id, titre })),
+    flashcards: c.flashcards.map(({ id, type }) => ({ id, type })),
+  };
+}
+
 function main() {
   const args = process.argv.slice(2);
   const carte = loadCarte();
@@ -117,7 +128,16 @@ function main() {
     .sort((a, b) => (ordre.get(a.meta.id) ?? 999) - (ordre.get(b.meta.id) ?? 999));
   const out = join(ROOT, 'src', 'generated');
   mkdirSync(out, { recursive: true });
+  // Contenu complet : tests, contrôle du code et fichier unique.
   writeFileSync(join(out, 'content.json'), JSON.stringify({ carte, chapitres, diagnostic }));
+  // Site GitHub Pages : un index léger chargé d'emblée, puis un fichier par chapitre chargé à la demande.
+  writeFileSync(join(out, 'index.json'), JSON.stringify({ carte, chapitres: chapitres.map(versIndex), diagnostic }));
+  writeFileSync(join(out, 'flashcards.json'), JSON.stringify(chapitres.map((c) => ({ id: c.meta.id, flashcards: c.flashcards }))));
+  writeFileSync(join(out, 'syntheses.json'), JSON.stringify(chapitres.map((c) => ({ id: c.meta.id, synthese: c.synthese }))));
+  const parChapitre = join(out, 'chapitres');
+  rmSync(parChapitre, { recursive: true, force: true });
+  mkdirSync(parChapitre);
+  for (const c of chapitres) writeFileSync(join(parChapitre, `${c.meta.id}.json`), JSON.stringify(c));
   console.log(`Contenu valide : ${chapitres.length} chapitre(s) rédigé(s) sur ${carte.chapitres.length} (${carte.modules.length} modules), diagnostic (${diagnostic.questions.length} questions).`);
 }
 

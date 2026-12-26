@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { use, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fsrs, Rating, type Grade } from 'ts-fsrs';
-import { chapitres, planifieById } from '../data';
+import { chargerFlashcards } from '../charge';
+import { chapitres as rediges, planifieById } from '../data';
 import { Html } from '../components/Html';
 import { versCard, versEtat } from '../components/Flashcards';
 import { ajouterMinutes, majCarte, useProgress } from '../store/progress';
@@ -24,13 +25,15 @@ const TYPES = {
 type TypeCarte = keyof typeof TYPES;
 
 export function FlashcardsPage() {
+  const textes = use(chargerFlashcards());
+  const chapitres = useMemo(() => rediges.map((ch, i) => ({ meta: ch.meta, flashcards: textes[i].flashcards })), [textes]);
   const p = useProgress();
   const [filtreChap, setFiltreChap] = useState<string>('tous');
   const [filtreType, setFiltreType] = useState<string>('tous');
   const [sessionId, setSessionId] = useState(0);
   const [now, setNow] = useState(() => new Date());
 
-  const toutes = useMemo(() => toutesLesCartes(p, chapitres, now), [p, now]);
+  const toutes = useMemo(() => toutesLesCartes(p, chapitres, now), [p, chapitres, now]);
   const filtrees = useMemo(
     () =>
       toutes.filter(

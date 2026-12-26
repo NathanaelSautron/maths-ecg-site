@@ -1,6 +1,6 @@
 # Avancement
 
-Dernière mise à jour : 20 décembre 2026 — Étape B livrée et déployée sur GitHub Pages (`NathanaelSautron/maths-ecg-site`).
+Dernière mise à jour : 26 décembre 2026 — Étape C terminée : 50 chapitres rédigés, vérifiés et en ligne.
 
 ## Étapes du projet
 | Étape | État |
@@ -63,17 +63,20 @@ Dernière mise à jour : 20 décembre 2026 — Étape B livrée et déployée su
 | `sql` | 9.6 | ✅ | ✅ 46/46 (2 formulations de cours corrigées, 7 précisions apportées) | ✅ sql.js dans Chromium (4 requêtes) | Module 9 · viz `jointure-tables` + fiche synthèse |
 | `graphes` | 9.7 | ✅ | ✅ 43/43 (0 écart de valeur, 1 contre-exemple corrigé, 7 précisions apportées) | ✅ CPython (3 blocs) | Module 9 · viz `parcours-graphe` + fiche synthèse |
 | `info-optimisation` | 9.8 | ✅ | ✅ 43/43 (0 écart de valeur, 2 explications corrigées, 8 précisions apportées) | ✅ CPython (3 blocs) | Module 9 · viz `descente-gradient` + fiche synthèse |
-| — | — | — | — | — | Les 50 chapitres sont rédigés |
 
-## Ce qui marche (exécuté le 20/12/2026)
-- `npm run check` : 5 chapitres + 5 fiches de synthèse + carte 50 chapitres/10 modules + diagnostic validés (Zod + KaTeX), 14 blocs Python exécutés/compilés (CPython), types TypeScript, tests unitaires (y compris import d'une ancienne sauvegarde JSON v1 sous `mecg_progress_v1`), build Pages, build fichier unique, `check:source` (0 fichier suivi dans `source/`, 65 766 suites de 12 mots contrôlées).
-- `npm run e2e -- --screens` : 23/23 réussis dans Chromium (Accueil, Diagnostic, Programme 50 chapitres + recherche/filtres + chapitre à venir, 12 onglets dont Fiche de synthèse, Formulaire général, 5 chapitres + visualisations, carnet d'erreurs, Python Pyodide, flashcards FSRS, tableau de bord par module/étiquette, export/import, thème sombre, mobile 390 px, fichier unique hors ligne).
-- Déploiement GitHub Pages vert sur `NathanaelSautron/maths-ecg-site` (`https://nathanaelsautron.github.io/maths-ecg-site/` → HTTP 200).
+## Ce qui marche (exécuté le 26/12/2026)
+- `npm run check` : 50 chapitres et 50 fiches de synthèse, carte, diagnostic (Zod + KaTeX), blocs de code exécutés en CPython, types, 26 tests unitaires, build Pages, build fichier unique, `check:source`.
+- Tests de parcours : 24/24 dans Chromium, dont le chargement à la demande et le fichier unique.
+- Les 144 blocs Python du site passent leurs tests avec le Pyodide du site (exécuté sous Node). Les 4 blocs SQL passent dans Chromium, sur le site et dans le fichier unique.
+- **Chargement à la demande** : `src/data.ts` ne contient qu'un index léger ; `src/charge.ts` charge les textes d'un chapitre, les flashcards ou les synthèses quand on ouvre la page. Premier chargement du JavaScript : environ 0,2 Mo compressé au lieu de 3,1 Mo. Le fichier unique reste autonome (environ 53 Mo).
+- Les blocs SQL comparent maintenant le résultat de la requête au résultat attendu et enregistrent la réussite.
 
 ## Limites connues / doutes
 - Python dans le **fichier unique** : nécessite internet (Pyodide chargé depuis GitHub Pages puis jsDelivr).
-- Les 5 fiches de synthèse ajoutées à l'Étape B ont été vérifiées par SymPy sur les formules clés ; elles n'ont pas encore fait l'objet d'un passage séparé par `verificateur-maths`.
+- Le texte officiel du programme de mathématiques **approfondies** n'est pas dans les sources (seulement celui des appliquées) : le périmètre et les semestres annoncés n'ont pas pu être recoupés avec lui.
+- Les fiches de synthèse des 5 premiers chapitres (0.1, 0.2, 0.3, 0.6, 0.8) ont été vérifiées par SymPy sur les formules clés, sans passage séparé par `verificateur-maths`.
+- Les visualisations des 14 derniers chapitres ont été regardées en thème clair (grand écran) et en thème sombre (390 px), dans leur état initial. Sur téléphone, les graduations des graphiques sont petites.
+- Un échec intermittent des tests de parcours a été vu une fois le 26/12/2026, sans cause trouvée.
 
-## Prochaine étape (Étape C)
-1. Rédiger `9.1 info-python` puis `9.3 info-numpy` (prérequis informatiques avant le Module 2).
-2. Enchaîner sur le Module 1 (`1.1 espaces-vectoriels`, `1.2 applications-lineaires`, `1.3 sommes-directes-trace`, `1.4 diagonalisation`), puis Modules 2, 4, 5, 6, 7, 8 (Module 3 au besoin, Module 0 en fiches courtes).
+## Prochaine étape
+L'étape C est terminée. Pistes : relecture des 5 premières fiches de synthèse par `verificateur-maths`, graduations plus lisibles sur téléphone.

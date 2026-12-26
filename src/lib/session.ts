@@ -1,21 +1,27 @@
-import type { Chapitre, Exercice, Flashcard } from '../content/schema';
+import type { ChapitreIndex } from '../content/schema';
 import { planifieById } from '../data';
 import type { CarnetEntree, Progress } from '../store/progress';
 import { chapitreValide, statutChapitre } from './statut';
 
-export type CarteAvecChapitre = {
+type CarteIndex = ChapitreIndex['flashcards'][number];
+
+export type CarteAvecChapitre<C extends CarteIndex = CarteIndex> = {
   chapitreId: string;
   chapitreCode: string;
   chapitreTitre: string;
-  carte: Flashcard;
+  carte: C;
   estNouvelle: boolean;
   estDue: boolean;
   due?: string;
 };
 
 /** Liste toutes les flashcards de tous les chapitres rédigés, avec leur état FSRS. */
-export function toutesLesCartes(p: Progress, chapitres: Chapitre[], maintenant = new Date()): CarteAvecChapitre[] {
-  const out: CarteAvecChapitre[] = [];
+export function toutesLesCartes<C extends CarteIndex>(
+  p: Progress,
+  chapitres: { meta: ChapitreIndex['meta']; flashcards: C[] }[],
+  maintenant = new Date(),
+): CarteAvecChapitre<C>[] {
+  const out: CarteAvecChapitre<C>[] = [];
   for (const ch of chapitres) {
     const code = planifieById(ch.meta.id)?.code ?? String(ch.meta.numero ?? '');
     for (const c of ch.flashcards) {
@@ -46,7 +52,7 @@ export function carnetDuJour(p: Progress, maintenant = new Date()): CarnetEntree
 export type ActionReprise =
   | { kind: 'entree'; chapitreId: string; chapitreTitre: string }
   | { kind: 'etape'; chapitreId: string; chapitreTitre: string; etapeIndex: number; etapeTitre: string; faites: number; total: number }
-  | { kind: 'exercice'; chapitreId: string; chapitreTitre: string; exercice: Exercice }
+  | { kind: 'exercice'; chapitreId: string; chapitreTitre: string; exercice: ChapitreIndex['exercices'][number] }
   | { kind: 'code'; chapitreId: string; chapitreTitre: string; blocId: string; blocTitre: string }
   | { kind: 'sortie'; chapitreId: string; chapitreTitre: string };
 
@@ -54,13 +60,13 @@ export type AccueilData = {
   diagnosticAFaire: boolean;
   flashcardsDues: CarteAvecChapitre[];
   carnetDus: CarnetEntree[];
-  reprendre: { chapitre: Chapitre; action: ActionReprise } | null;
+  reprendre: { chapitre: ChapitreIndex; action: ActionReprise } | null;
 };
 
 /** Construit les données d'accueil sans planning : reprendre, révisions dues et exploration libre. */
 export function construireAccueil(
   p: Progress,
-  chapitres: Chapitre[],
+  chapitres: ChapitreIndex[],
   maintenant = new Date(),
 ): AccueilData {
   const cartes = toutesLesCartes(p, chapitres, maintenant);
@@ -71,7 +77,7 @@ export function construireAccueil(
   const candidats = chapitres.filter((ch) => !chapitreValide(p, ch.meta.id));
   const chapitreActif = candidats.find((ch) => statutChapitre(p, ch.meta.id) === 'en-cours') ?? candidats[0] ?? null;
 
-  let reprendre: { chapitre: Chapitre; action: ActionReprise } | null = null;
+  let reprendre: { chapitre: ChapitreIndex; action: ActionReprise } | null = null;
   if (chapitreActif) {
     const id = chapitreActif.meta.id;
     const titre = chapitreActif.meta.titre;
