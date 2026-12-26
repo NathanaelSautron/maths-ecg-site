@@ -153,3 +153,11 @@ sortie:
     reponses: [0]
     explication: |
       L'erreur standard du quantile est environ $\frac{1}{f(q_\alpha)}\sqrt{\frac{\alpha(1 - \alpha)}{n}}$ : elle est grande quand $f(q_\alpha)$ est petite (résultat admis, hors programme ECG).
+  - id: s-sim-cauchy
+    etape: inversion
+    type: numerique
+    enonce: On simule une loi de Cauchy par $X = \tan\left(\pi\left(U - \frac12\right)\right)$. Quelle valeur donne le tirage $U = 0{,}75$ ?
+    reponse: 1
+    tolerance: 0.001
+    explication: |
+      $X = \tan\frac{\pi}{4} = 1$. C'est cohérent : $F(1) = \frac12 + \frac1\pi \times \frac{\pi}{4} = \frac34$.

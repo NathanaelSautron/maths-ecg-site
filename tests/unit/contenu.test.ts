@@ -20,6 +20,21 @@ describe('contenu compilé', () => {
     for (const c of chapitres) expect(lire(`chapitres/${c.meta.id}`)).toEqual(c);
   });
 
+  it('les titres sont du texte simple : une formule entre $ s’y afficherait telle quelle', () => {
+    const titres: string[] = [];
+    const parcourir = (x: unknown): void => {
+      if (Array.isArray(x)) x.forEach(parcourir);
+      else if (x && typeof x === 'object')
+        for (const [k, v] of Object.entries(x)) {
+          if (k === 'titre' && typeof v === 'string') titres.push(v);
+          else parcourir(v);
+        }
+    };
+    parcourir(chapitres);
+    expect(titres.length).toBeGreaterThan(500);
+    expect(titres.filter((t) => /[$\\]/.test(t))).toEqual([]);
+  });
+
   it('des semestres sont annoncés seulement pour les chapitres au programme', () => {
     for (const c of chapitres) {
       const { tags } = carte.chapitres.find((x) => x.id === c.meta.id)!;

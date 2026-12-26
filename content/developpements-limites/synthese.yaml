@@ -5,6 +5,10 @@ sections:
     contenu: |
       - $f \sim_a g \iff f - g = o_a(g)$. Autorisé : produit, quotient, puissance fixe, signe. **Interdit** : somme d'équivalents et composition par $\exp/\ln$.
       - En $+\infty$ ($\alpha, \beta > 0, a > 1$) : $(\ln n)^\beta \ll n^\alpha \ll a^n \ll n! \ll n^n$.
+  - titre: Formule de Leibniz
+    statut: demontre
+    contenu: |
+      Si $f$ et $g$ sont $n$ fois dérivables : $(fg)^{(n)} = \sum_{k=0}^n \binom nk f^{(k)}g^{(n-k)}$. Un polynôme de degré au plus $n$ a une dérivée $(n+1)$-ième nulle.
   - titre: Les trois formules de Taylor
     statut: demontre
     contenu: |

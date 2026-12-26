@@ -124,3 +124,10 @@ sortie:
     enonce: "Pour une obligation zéro-coupon $P(y) = 100 e^{-T y}$ ($P''(y) > 0$), l'approximation linéaire par la duration seule (ordre 1) sous-estime toujours le vrai prix après un choc de taux $\\Delta y \\neq 0$."
     reponse: true
     explication: "Vrai : $P$ est strictement convexe ($P'' > 0$), donc la courbe est toujours strictement au-dessus de sa tangente !"
+  - id: s-dl-leibniz
+    etape: derivees-successives
+    type: numerique
+    enonce: "Soit $f(x) = x^2e^x$. Que vaut $f^{(10)}(0)$ ?"
+    reponse: 90
+    tolerance: 0
+    explication: "En $0$, seul le terme où $x^2$ est dérivé deux fois est non nul : $\\binom{10}{2} \\times 2 \\times e^0 = 45 \\times 2 = 90$."

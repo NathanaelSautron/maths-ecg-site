@@ -153,3 +153,22 @@ sortie:
     reponses: [2]
     explication: |
       $\exp$ est convexe, donc $e^{\E(X)} \leqslant \E(e^X)$. La dernière affirmation est fausse si $X$ est négative.
+  - id: s-fct-image-segment
+    etape: image-segment-partie-entiere
+    type: qcm
+    enonce: Quelle est l'image du segment $[-1, 2]$ par la fonction $x \mapsto x^2$ ?
+    choix:
+      - $[1, 4]$
+      - $[0, 4]$
+      - $[-1, 4]$
+      - $[0, 2]$
+    reponses: [1]
+    explication: |
+      La fonction est continue, son minimum est $0$ (en $0$) et son maximum est $4$ (en $2$). Les valeurs aux bornes, $1$ et $4$, ne suffisent pas.
+  - id: s-fct-addition
+    etape: formules-addition
+    type: vraifaux
+    enonce: Pour tout réel $x$, $\sin\left(x + \frac{\pi}{2}\right) = \cos x$.
+    reponse: true
+    explication: |
+      $\sin x\cos\frac{\pi}{2} + \cos x\sin\frac{\pi}{2} = \cos x$.

@@ -16,7 +16,7 @@ sections:
       - **Limite monotone** : toute suite croissante majorée (resp. décroissante minorée) converge dans $\R$.
       - **Encadrement (gendarmes)** : si $v_n \leqslant u_n \leqslant w_n$ à partir d'un rang et $v_n, w_n \to \ell$, alors $u_n \to \ell$.
       - **Suites adjacentes** : si $(u_n)$ est croissante, $(v_n)$ décroissante et $v_n - u_n \to 0$, alors elles convergent vers la même limite $\ell$ avec $u_n \leqslant \ell \leqslant v_n$.
-  - titre: Suites récurrentes $u_{n+1} = f(u_n)$
+  - titre: Suites récurrentes uₙ₊₁ = f(uₙ)
     statut: admis
     contenu: |
       - Si $I$ est stable par $f$ ($f(I) \subset I$) et $u_0 \in I$, alors $\forall n \in \N,\ u_n \in I$.

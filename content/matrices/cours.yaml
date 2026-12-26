@@ -56,6 +56,8 @@ etapes:
         - la **matrice identité** $I_n$ si $a_{i,i} = 1$ pour tout $i$ et $a_{i,j} = 0$ pour tout $i \neq j$ (notation de Kronecker $\delta_{i,j}$).
       - **Transposée** : pour $A = (a_{i,j}) \in \mathcal{M}_{n,p}(\R)$, sa transposée est la matrice ${}^t A \in \mathcal{M}_{p,n}(\R)$ dont le coefficient $(i, j)$ vaut $a_{j,i}$. On a ${}^t({}^t A) = A$, ${}^t(A + B) = {}^t A + {}^t B$ et ${}^t(\lambda A) = \lambda\,{}^t A$.
       - **Matrice symétrique** : une matrice **carrée** $A \in \mathcal{M}_n(\R)$ est symétrique si et seulement si ${}^t A = A$.
+      - **Matrice antisymétrique** : une matrice carrée $A$ est antisymétrique si ${}^t A = -A$. Sa diagonale est alors nulle, car $a_{i,i} = -a_{i,i}$.
+      - **Décomposition (démontrée)** : toute matrice carrée $A$ s'écrit de façon unique $A = S + T$ avec $S$ symétrique et $T$ antisymétrique : $S = \frac12(A + {}^t A)$ et $T = \frac12(A - {}^t A)$. En effet, ces deux matrices conviennent. Réciproquement, si $A = S + T$, alors ${}^t A = S - T$, et on retrouve ces deux expressions par demi-somme et demi-différence. Exemple : $\begin{pmatrix} 1 & 4 \\ 2 & 3 \end{pmatrix} = \begin{pmatrix} 1 & 3 \\ 3 & 3 \end{pmatrix} + \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$.
     piege: |
       Dans $a_{i,j}$, le premier indice $i$ désigne toujours la **ligne** et le second $j$ la **colonne** (moyen mnémotechnique : « Li-Co »). De plus, une matrice rectangulaire ($n \neq p$) ne peut jamais être symétrique, car $A \in \mathcal{M}_{n,p}(\R)$ et ${}^t A \in \mathcal{M}_{p,n}(\R)$ n'ont même pas la même taille.
     question:
@@ -144,7 +146,7 @@ etapes:
       explication: "Pour $n = 5$, $(A^5)_{1,2} = 3 \\times 5 = 15$."
 
   - id: ecriture-inversibilite
-    titre: "Écriture matricielle $AX = Y$ et matrices inversibles"
+    titre: "Écriture matricielle AX = Y et matrices inversibles"
     intuition: |
       Tout système linéaire se résume en une seule équation matricielle : $AX = Y$. Si la matrice carrée $A$ possède une « matrice inverse » $A^{-1}$ telle que $A^{-1}A = I_n$, alors résoudre le système devient immédiat : on multiplie à gauche par $A^{-1}$ pour obtenir l'unique solution $X = A^{-1}Y$.
     exemple: |
@@ -182,7 +184,7 @@ etapes:
       explication: "L'inverse d'un produit inverse l'ordre : $(AB)^{-1} = B^{-1}A^{-1}$. De plus, ${}^t A \\, {}^t(A^{-1}) = {}^t(A^{-1}A) = {}^t I_n = I_n$, donc $({}^t A)^{-1} = {}^t(A^{-1})$. En revanche, la somme ne passe pas à l'inverse."
 
   - id: methodes-inversion
-    titre: "Inverser une matrice : système $AX = Y$, polynôme annulateur, triangulaire"
+    titre: "Inverser une matrice : système AX = Y, polynôme annulateur, triangulaire"
     intuition: |
       En pratique, on dispose de trois méthodes efficaces pour prouver qu'une matrice carrée $A$ est inversible et trouver $A^{-1}$ : résoudre le système $AX = Y$ d'inconnue $X$ en fonction de $Y$, exploiter une relation algébrique vérifiée par $A$ (polynôme annulateur), ou inspecter la diagonale si $A$ est triangulaire.
     exemple: |
@@ -230,6 +232,7 @@ etapes:
 
       - $\operatorname{rg}(A) \leqslant \min(n, p)$, car il y a au plus un pivot par ligne et par colonne.
       - Une matrice carrée $A \in \mathcal{M}_n(\R)$ est inversible si et seulement si $\operatorname{rg}(A) = n$ (admis ici).
+      - **Une matrice et sa transposée ont même rang** : $\operatorname{rg}({}^t A) = \operatorname{rg}(A)$ (admis, comme dans le programme). On peut donc calculer le rang avec les lignes ou avec les colonnes. Par exemple, $\begin{pmatrix} 1 & 2 & 5 \\ 2 & 4 & 10 \end{pmatrix}$ est de rang $1$ : ses lignes sont proportionnelles, et ses colonnes aussi.
 
       **Méthode de Gauss-Jordan.** On écrit $(A \mid I_n)$ et on applique des opérations élémentaires aux **lignes entières**, jusqu'à obtenir $I_n$ à gauche. On lit alors $(I_n \mid A^{-1})$. Si une ligne nulle apparaît à gauche, $A$ n'est pas inversible.
 
@@ -245,7 +248,7 @@ etapes:
       explication: "$L_2 - 2L_1$ donne une ligne nulle et $L_3 - L_1 = (0, -2, -2)$. Il reste deux pivots."
 
   - id: determinant-2x2
-    titre: "Déterminant et inverse d'une matrice $2 \\times 2$"
+    titre: "Déterminant et inverse d'une matrice 2 × 2"
     intuition: |
       Pour une matrice $2 \times 2$, un seul nombre — son **déterminant** $ad - bc$ — décide immédiatement si la matrice est inversible et donne son inverse en une ligne. En finance, c'est exactement ce critère qui dit si un marché à deux états permet de répliquer n'importe quel actif dérivé.
     exemple: |

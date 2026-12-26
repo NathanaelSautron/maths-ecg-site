@@ -10,6 +10,8 @@ sections:
       $F$ continue, strictement croissante de $I$ sur $]0, 1[$ et $U \hookrightarrow \mathcal{U}(]0, 1[)$ : $\P(F^{-1}(U) \leqslant x) = \P(U \leqslant F(x)) = F(x)$.
       - $\mathcal{E}(\lambda)$ : $-\frac{1}{\lambda}\ln(1 - U)$.
       - Densité $2x$ sur $[0, 1]$ : $\sqrt{U}$.
+      - Cauchy : $\tan\left(\pi\left(U - \frac12\right)\right)$, loi sans espérance, et dont la moyenne empirique ne se stabilise pas (admis).
+      - $\Phi(x)$ se calcule avec `sp.ndtr(x)` (`scipy.special`).
       - Loi discrète : comparer $U$ aux probabilités cumulées.
   - titre: Estimateur Monte-Carlo
     statut: demontre

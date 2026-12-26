@@ -62,6 +62,39 @@ exercices:
       - critere: "Argument de somme directe $2 + 1 = 3$ (diagonalisabilité + spectre complet) et $J^k = 3^{k-1} J$"
         points: 4
 
+  - id: ex-diag-moyenne-puissances
+    palier: 2
+    titre: Transition moyenne sur trois ans
+    minutes: 15
+    enonce: |
+      Un modèle à deux régimes, calme et agité, a pour matrice de transition annuelle $M = \begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$. La colonne $j$ donne les probabilités d'arrivée en partant du régime $j$ (probabilités historiques, supposées constantes). On pose $B = \frac13(M + M^2 + M^3)$ : c'est la matrice de transition moyenne sur les horizons de $1$, $2$ et $3$ ans.
+      1. Vérifier que $u = {}^t(2, 1)$ et $v = {}^t(1, -1)$ sont des vecteurs propres de $M$.
+      2. Sans calculer $M^2$ ni $M^3$, déterminer les valeurs propres de $B$ et une base de vecteurs propres.
+      3. En déduire $B$. Interpréter son premier coefficient.
+      4. Vrai ou faux : si $\mu$ est valeur propre réelle de $Q(A)$, il existe une valeur propre réelle $\lambda$ de $A$ telle que $\mu = Q(\lambda)$.
+    indices:
+      - Calcule $Mu$ et $Mv$, puis compare avec $u$ et $v$.
+      - Écris $B = Q(M)$ avec $Q(X) = \frac13(X + X^2 + X^3)$.
+      - |
+        Pour la question 3, décompose les vecteurs de la base canonique : ${}^t(1, 0) = \frac13(u + v)$ et ${}^t(0, 1) = \frac13(u - 2v)$.
+    correction: |
+      1. $Mu = {}^t(1{,}8 + 0{,}2\,;\ 0{,}2 + 0{,}8) = {}^t(2, 1) = u$ et $Mv = {}^t(0{,}9 - 0{,}2\,;\ 0{,}1 - 0{,}8) = {}^t(0{,}7\,;\ -0{,}7) = 0{,}7v$. Ces vecteurs sont non nuls : ils sont propres pour les valeurs propres $1$ et $0{,}7$.
+      2. On a $B = Q(M)$ avec $Q(X) = \frac13(X + X^2 + X^3)$. Donc $Bu = Q(1)u$ et $Bv = Q(0{,}7)v$, avec $Q(1) = 1$ et $Q(0{,}7) = \frac{0{,}7 + 0{,}49 + 0{,}343}{3} = 0{,}511$. Les vecteurs $u$ et $v$ ne sont pas colinéaires : $(u, v)$ est une base de $\R^2$ formée de vecteurs propres de $B$. Ainsi $\operatorname{Sp}(B) = \{1\,;\ 0{,}511\}$.
+      3. Les colonnes de $B$ sont les images des vecteurs de la base canonique :
+         $$B\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \frac13(u + 0{,}511v) = \begin{pmatrix} 0{,}837 \\ 0{,}163 \end{pmatrix}, \qquad B\begin{pmatrix} 0 \\ 1 \end{pmatrix} = \frac13(u - 1{,}022v) = \begin{pmatrix} 0{,}326 \\ 0{,}674 \end{pmatrix}.$$
+         Donc $B = \begin{pmatrix} 0{,}837 & 0{,}326 \\ 0{,}163 & 0{,}674 \end{pmatrix}$, et la somme de chaque colonne vaut $1$. En partant du régime calme, la probabilité d'être en régime calme, moyennée sur les horizons de $1$, $2$ et $3$ ans, est de $83{,}7\,\%$.
+      4. **Faux.** Pour $A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ et $Q(X) = X^2$, $Q(A) = -I_2$ admet la valeur propre $-1$. Or $\lambda^2 = -1$ n'a pas de solution réelle. L'affirmation est vraie si $A$ est diagonalisable.
+    bareme:
+      - critere: Vecteurs propres de $M$ vérifiés et non nuls
+        points: 2
+      - critere: Écriture $B = Q(M)$ et valeurs propres $1$ et $0{,}511$
+        points: 3
+      - critere: Matrice $B$ exacte et interprétation
+        points: 3
+      - critere: Contre-exemple justifié
+        points: 2
+    etapes: [elements-propres-polynome, criteres-diag]
+
   - id: ex-diag-polynome-annul
     palier: 3
     titre: Matrice non diagonalisable et calcul de A^n par polynôme annulateur

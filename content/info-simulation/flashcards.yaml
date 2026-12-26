@@ -49,3 +49,8 @@ flashcards:
     recto: Sous quelle probabilité simule-t-on pour une VaR ? Pour le prix d'une option ?
     verso: |
       VaR : probabilité **historique** (ce qui peut arriver). Prix d'option : probabilité **risque-neutre** (coût de la couverture).
+  - id: fc-sim-cauchy
+    type: methode
+    recto: Comment simuler une loi de Cauchy, et pourquoi sa moyenne empirique ne se stabilise-t-elle pas ?
+    verso: |
+      $X = \tan\left(\pi\left(U - \frac12\right)\right)$ avec $U$ uniforme sur $]0, 1[$. Cette loi n'admet pas d'espérance : la loi des grands nombres ne s'applique pas. Et la moyenne de $n$ tirages indépendants suit encore la même loi de Cauchy (admis).

@@ -65,15 +65,15 @@ Dernière mise à jour : 26 décembre 2026 — Étape C terminée : 50 chapitres
 | `info-optimisation` | 9.8 | ✅ | ✅ 43/43 (0 écart de valeur, 2 explications corrigées, 8 précisions apportées) | ✅ CPython (3 blocs) | Module 9 · viz `descente-gradient` + fiche synthèse |
 
 ## Ce qui marche (exécuté le 26/12/2026)
-- `npm run check` : 50 chapitres et 50 fiches de synthèse, carte, diagnostic (Zod + KaTeX), blocs de code exécutés en CPython, types, 27 tests unitaires, build Pages, build fichier unique, `check:source`.
+- `npm run check` : 50 chapitres et 50 fiches de synthèse, carte, diagnostic (Zod + KaTeX), blocs de code exécutés en CPython, types, 28 tests unitaires, build Pages, build fichier unique, `check:source`.
 - Tests de parcours : 24/24 dans Chromium, dont le chargement à la demande et le fichier unique.
-- Les 144 blocs Python du site passent leurs tests avec le Pyodide du site (exécuté sous Node). Les 4 blocs SQL passent dans Chromium, sur le site et dans le fichier unique.
+- Les 145 blocs Python du site passent leurs tests avec le Pyodide du site (exécuté sous Node). Les 4 blocs SQL passent dans Chromium, sur le site et dans le fichier unique.
 - **Chargement à la demande** : `src/data.ts` ne contient qu'un index léger ; `src/charge.ts` charge les textes d'un chapitre, les flashcards ou les synthèses quand on ouvre la page. Premier chargement du JavaScript : environ 0,2 Mo compressé au lieu de 3,1 Mo. Le fichier unique reste autonome (environ 53 Mo).
 - Les blocs SQL comparent maintenant le résultat de la requête au résultat attendu et enregistrent la réussite.
 
 ## Limites connues / doutes
 - Python dans le **fichier unique** : nécessite internet (Pyodide chargé depuis GitHub Pages puis jsDelivr).
-- Périmètre et semestres recoupés le 26/12/2026 avec le programme de mathématiques **approfondies**, lu sur des copies en ligne du texte officiel (extraction automatique). Étiquettes corrigées ; une dizaine de notions manquent encore : liste dans `docs/cadrage-programme.md`, section 2.
+- Périmètre et semestres recoupés le 26/12/2026 avec le programme de mathématiques **approfondies**, lu sur des copies en ligne du texte officiel (extraction automatique). Étiquettes corrigées et notions manquantes ajoutées dans 8 chapitres (`verificateur-maths` : 23/23 résultats retrouvés, 8 formulations reprises) ; détail dans `docs/cadrage-programme.md`, section 2.
 - Les fiches de synthèse des 5 premiers chapitres ont été relues par `verificateur-maths` le 26/12/2026 : 3 erreurs, 7 imprécisions et 12 statuts « démontré » corrigés.
 - Les visualisations des 14 derniers chapitres ont été regardées en thème clair (grand écran) et en thème sombre (390 px), dans leur état initial. Sur téléphone, les graduations des graphiques sont petites.
 - Un échec intermittent des tests de parcours a été vu une fois le 26/12/2026, sans cause trouvée.

@@ -56,6 +56,38 @@ exercices:
       - critere: Calcul de $\P(S_{100} \geqslant 0{,}20)$
         points: 3
 
+  - id: ex-conv-image-continue
+    palier: 2
+    minutes: 18
+    titre: D'un rendement à un prix, et limites du passage par une fonction
+    enonce: |
+      Soit $(Z_n)$ une suite telle que $Z_n \xrightarrow{\mathcal{L}} Z$, avec $Z \sim \mathcal{N}(0, 1)$. On modélise un cours final par $S_n = 100\,e^{0{,}2Z_n}$ EUR.
+      1. Montrer que $(S_n)$ converge en loi et préciser la limite $S$.
+      2. En déduire la limite de $\P(S_n \leqslant 110)$. On donne $\ln(1{,}1) \approx 0{,}0953$ et $\Phi(0{,}477) \approx 0{,}683$.
+      3. Soit $(V_n)$ une suite de variables positives telle que $V_n \xrightarrow{\P} V$. Montrer que $\sqrt{V_n} \xrightarrow{\P} \sqrt{V}$. On admet que $V$ est positive.
+      4. Soit $D(x) = 1$ si $x > 100$ et $D(x) = 0$ sinon (gain d'une option digitale). Peut-on appliquer le théorème à $D$ ? Donner une suite $(x_n)$ de réels qui converge vers $100$ et telle que $D(x_n)$ ne tend pas vers $D(100)$.
+    indices:
+      - Écris $S_n = f(Z_n)$ et vérifie la continuité de $f$ sur $\R$.
+      - "$[S \\leqslant 110] = [Z \\leqslant \\frac{\\ln 1{,}1}{0{,}2}]$. Vérifie aussi que la fonction de répartition de $S$ est continue en $110$."
+      - La fonction racine n'est définie que sur $\R_+$. Cherche une fonction continue sur $\R$ tout entier qui coïncide avec elle sur $\R_+$.
+    correction: |
+      1. La fonction $f : x \mapsto 100\,e^{0{,}2x}$ est continue sur $\R$. Donc $S_n = f(Z_n) \xrightarrow{\mathcal{L}} S = 100\,e^{0{,}2Z}$.
+      2. Pour $x > 0$, $F_S(x) = \P\left(Z \leqslant \frac{\ln(x/100)}{0{,}2}\right) = \Phi\left(\frac{\ln(x/100)}{0{,}2}\right)$, donc $F_S$ est continue en $110$. Ainsi $\P(S_n \leqslant 110) \to \Phi\left(\frac{\ln 1{,}1}{0{,}2}\right) \approx \Phi(0{,}477) \approx 0{,}683$.
+      3. On pose $g(x) = \sqrt{|x|}$. Cette fonction est continue sur $\R$, donc $g(V_n) \xrightarrow{\P} g(V)$. Comme $V_n \geqslant 0$ et $V \geqslant 0$, $g(V_n) = \sqrt{V_n}$ et $g(V) = \sqrt{V}$.
+      4. Non : $D$ n'est pas continue en $100$, donc le théorème de cours ne s'applique pas. Avec $x_n = 100 + \frac1n$, $x_n \to 100$ et $D(x_n) = 1$ pour tout $n \geqslant 1$, alors que $D(100) = 0$.
+
+      *Remarque de modélisation.* Le modèle log-normal sous-estime en général la fréquence des variations extrêmes.
+    bareme:
+      - critere: Continuité citée et limite en loi de $S_n$
+        points: 2
+      - critere: Continuité de $F_S$ en $110$ et valeur $0{,}683$
+        points: 3
+      - critere: Prolongement continu $\sqrt{|x|}$ et conclusion
+        points: 3
+      - critere: Discontinuité et contre-exemple
+        points: 2
+    etapes: [image-continue]
+
   - id: ex-conv-approximations
     palier: 3
     minutes: 20

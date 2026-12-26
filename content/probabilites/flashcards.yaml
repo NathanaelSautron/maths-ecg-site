@@ -49,3 +49,8 @@ flashcards:
     recto: Réflexe pour calculer la probabilité d'un « au moins un » ?
     verso: |
       Passer au contraire. Pour $n$ événements mutuellement indépendants de probabilité $p$ : $1 - (1 - p)^n$.
+  - id: fc-pb-crible
+    type: formule
+    recto: Formule du crible pour $\Prob(A \cup B \cup C)$ ?
+    verso: |
+      $\Prob(A) + \Prob(B) + \Prob(C) - \Prob(A \cap B) - \Prob(A \cap C) - \Prob(B \cap C) + \Prob(A \cap B \cap C)$.

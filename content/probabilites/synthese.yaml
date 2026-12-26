@@ -4,6 +4,10 @@ sections:
     statut: demontre
     contenu: |
       Suite croissante : $\Prob(\bigcup A_n) = \lim \Prob(A_n)$. Suite décroissante : $\Prob(\bigcap B_n) = \lim \Prob(B_n)$. Négligeable signifie de probabilité nulle, pas impossible.
+  - titre: Formule du crible
+    statut: demontre
+    contenu: |
+      $\Prob(A \cup B \cup C)$ : on ajoute les trois probabilités, on retire les trois intersections deux à deux, on rajoute $\Prob(A \cap B \cap C)$.
   - titre: Conditionnement
     statut: simplifie
     contenu: |

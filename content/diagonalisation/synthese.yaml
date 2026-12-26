@@ -12,6 +12,7 @@ sections:
     contenu: |
       - **Somme directe** : pour des valeurs propres deux à deux distinctes $\lambda_1, \dots, \lambda_p$, $\bigoplus_{i=1}^p E_{\lambda_i}(f) \subset E$, donc $\sum \dim E_{\lambda_i}(f) \leqslant n$ et $|\operatorname{Sp}(f)| \leqslant n$.
       - **Polynôme annulateur** : si $P(A) = 0$ ($P \neq 0$), alors **$\operatorname{Sp}(A) \subset \{\text{racines de } P\}$** (réciproque fausse).
+      - **Polynôme en $f$** : si $f(x) = \lambda x$, alors $Q(f)(x) = Q(\lambda)x$. Si $f$ est diagonalisable, $\operatorname{Sp}(Q(f)) = \{Q(\lambda) \mid \lambda \in \operatorname{Sp}(f)\}$.
       - **Division euclidienne** : si $X^n = P(X) Q_n(X) + R_n(X)$ et $P(A) = 0$, alors $A^n = R_n(A)$ (même si $A$ n'est pas diagonalisable).
   - titre: Critères de diagonalisabilité
     statut: demontre

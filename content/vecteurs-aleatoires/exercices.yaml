@@ -107,6 +107,40 @@ exercices:
       - critere: "Application directe de la formule de l'espérance totale"
         points: 2
 
+  - id: ex-va-deux-succes
+    palier: 3
+    minutes: 20
+    titre: Attendre deux jours de baisse consécutifs
+    enonce: |
+      On suppose que chaque jour, indépendamment des autres, un indice baisse avec la probabilité $p \in {]0, 1[}$. On note $q = 1 - p$ et $T$ le numéro du jour où, pour la première fois, l'indice vient de baisser deux jours de suite. **On admet que $T$ est une variable aléatoire à valeurs dans $\N$ (presque sûrement) et qu'elle admet une espérance.**
+
+      On note $A_1$ : « le jour 1 n'est pas une baisse », $A_2$ : « le jour 1 est une baisse, le jour 2 non » et $A_3$ : « les jours 1 et 2 sont des baisses ».
+      1. Montrer que $(A_1, A_2, A_3)$ est un système complet d'événements et donner leurs probabilités.
+      2. Justifier que $\E(T \mid A_1) = 1 + \E(T)$, puis donner $\E(T \mid A_2)$ et $\E(T \mid A_3)$.
+      3. En déduire que $\E(T) = \frac{1 + p}{p^2}$.
+      4. Calculer $\E(T)$ pour $p = \frac12$, puis pour $p = 0{,}1$ (si l'on ne compte que les fortes baisses). Que penser de l'hypothèse d'indépendance ?
+    indices:
+      - Distingue les cas selon les résultats des deux premiers jours.
+      - Sachant $A_1$, tout recommence à partir du jour 2, avec un jour déjà écoulé.
+      - "Applique la formule de l'espérance totale, puis isole $\\E(T)$. Le coefficient $1 - q - pq$ se simplifie en $p^2$."
+    correction: |
+      1. Le jour 1 est une baisse ou non. S'il l'est, le jour 2 est une baisse ou non. Les trois événements sont donc deux à deux incompatibles et leur union est $\Omega$. Par indépendance, $\P(A_1) = q$, $\P(A_2) = pq$ et $\P(A_3) = p^2$. Ces probabilités sont non nulles et leur somme vaut $q + p(q + p) = 1$.
+      2. Sachant $A_1$, le jour 1 ne sert à rien. Les jours suivants sont indépendants du jour 1 et suivent les mêmes lois. Donc, pour tout $k \geqslant 2$, $\P_{A_1}(T = k) = \P(T = k - 1)$ : sachant $A_1$, $T$ a la loi de $1 + T$, d'où $\E(T \mid A_1) = 1 + \E(T)$. De même, sachant $A_2$, deux jours sont écoulés et tout recommence : $\E(T \mid A_2) = 2 + \E(T)$. Sachant $A_3$, $T = 2$, donc $\E(T \mid A_3) = 2$.
+      3. $T$ admet une espérance (admis). La formule de l'espérance totale donne
+         $$\E(T) = q(1 + \E(T)) + pq(2 + \E(T)) + 2p^2.$$
+         Donc $(1 - q - pq)\,\E(T) = q + 2pq + 2p^2 = q + 2p(q + p) = q + 2p = 1 + p$. Or $1 - q - pq = p - pq = p(1 - q) = p^2 \neq 0$. Ainsi $\E(T) = \frac{1 + p}{p^2}$.
+      4. Pour $p = \frac12$ : $\E(T) = \frac{3/2}{1/4} = 6$ jours. Pour $p = 0{,}1$ : $\E(T) = \frac{1{,}1}{0{,}01} = 110$ jours. La valeur $p = 0{,}1$ convient par exemple à une « forte baisse ». Or les fortes baisses arrivent souvent en grappes, car la volatilité persiste. L'indépendance est donc discutable, et le modèle peut alors surestimer l'attente.
+    bareme:
+      - critere: Système complet et probabilités
+        points: 2
+      - critere: Les trois espérances conditionnelles, justifiées
+        points: 3
+      - critere: Formule de l'espérance totale, existence citée et résolution
+        points: 3
+      - critere: Applications numériques et critique du modèle
+        points: 2
+    etapes: [esperance-evenement]
+
   - id: ex-va-facteur-concours
     palier: 4
     minutes: 25

@@ -17,6 +17,7 @@ sections:
     contenu: |
       - $X_n \xrightarrow{\mathcal{L}} X \iff F_{X_n}(x) \to F_X(x)$ en tout point de continuité de $F_X$.
       - $X_n \xrightarrow{\P} X \implies X_n \xrightarrow{\mathcal{L}} X$ (réciproque vraie si la limite est constante).
+      - **Image continue** *(admis)* : si $f$ est continue sur $\R$, $X_n \xrightarrow{\P} X \implies f(X_n) \xrightarrow{\P} f(X)$, et de même en loi. Rien n'est garanti pour les espérances.
       - **TLC** *(admis)* : si $(X_n)$ i.i.d. de moyenne $m$ et variance $\sigma^2 \in ]0, +\infty[$, alors $\frac{S_n - nm}{\sigma\sqrt{n}} = \frac{\bar{X}_n - m}{\sigma/\sqrt{n}} \xrightarrow{\mathcal{L}} \mathcal{N}(0, 1)$.
   - titre: Approximations de lois usuelles et usage Monte-Carlo
     statut: simplifie

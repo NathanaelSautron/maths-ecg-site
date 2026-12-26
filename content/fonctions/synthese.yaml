@@ -4,8 +4,14 @@ sections:
     statut: admis
     contenu: |
       - Continue sur un segment : bornée, et les bornes sont atteintes.
+      - Image d'un segment par une fonction continue : le segment $[\min f\,;\ \max f]$.
       - TVI : existence. Bijection (continue + strictement monotone sur un intervalle) : existence **et** unicité.
       - $(f^{-1})'(y) = \frac{1}{f'(f^{-1}(y))}$ si $f'(f^{-1}(y)) \neq 0$.
+  - titre: Partie entière et formules d'addition
+    statut: demontre
+    contenu: |
+      - $\lfloor x \rfloor \in \mathbb{Z}$ et $\lfloor x \rfloor \leqslant x < \lfloor x \rfloor + 1$. Discontinue en chaque entier.
+      - $\cos(a + b) = \cos a\cos b - \sin a\sin b$ et $\sin(a + b) = \sin a\cos b + \cos a\sin b$.
   - titre: Arctangente
     statut: demontre
     contenu: |

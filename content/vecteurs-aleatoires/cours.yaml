@@ -99,6 +99,35 @@ etapes:
       explication: |
         Par la formule de l'espérance totale : $\E(R) = 0{,}7 \times 6 + 0{,}3 \times (-4) = 4{,}2 - 1{,}2 = 3\,\%$.
 
+  - id: esperance-evenement
+    titre: Espérance sachant un événement
+    intuition: |
+      On peut conditionner par n'importe quel événement $A$, pas seulement par $[X = x]$ : « il y a eu une perte », « le premier essai a échoué ». On garde les issues de $A$, on recalcule les probabilités avec $\P_A$, puis on fait la moyenne.
+    exemple: |
+      On lance un dé équilibré, de résultat $X$. Sachant $A$ : « $X$ est pair », les valeurs $2$, $4$ et $6$ ont chacune la probabilité $\frac13$, donc $\E(X \mid A) = 4$. De même $\E(X \mid \overline{A}) = \frac{1 + 3 + 5}{3} = 3$. On retrouve $\E(X) = \frac12 \times 4 + \frac12 \times 3 = 3{,}5$.
+    enonce: |
+      Soit $X$ une variable aléatoire discrète et $A$ un événement tel que $\P(A) \neq 0$.
+      - **Définition.** L'espérance de $X$ sachant $A$ est l'espérance de $X$ pour la probabilité $\P_A$, si elle existe :
+        $$\E(X \mid A) = \sum_{x \in X(\Omega)} x\,\P_A(X = x).$$
+        Si $X(\Omega)$ est infini, la série doit converger **absolument**. C'est le cas dès que $X$ admet une espérance, car $\P_A(X = x) \leqslant \frac{\P(X = x)}{\P(A)}$. Le programme note aussi cette espérance $\E(X / A)$.
+      - **Formule de l'espérance totale** *(démontrée ici si $X(\Omega)$ et le système sont finis, admise sinon)*. Soit $(A_n)$ un système complet d'événements de probabilités non nulles. $X$ admet une espérance si et seulement si toutes les $\E(X \mid A_n)$ existent et la série $\sum \E(|X| \mid A_n)\,\P(A_n)$ converge. Alors
+        $$\E(X) = \sum_{n} \E(X \mid A_n)\,\P(A_n).$$
+
+      *Preuve (cas fini).* Par la formule des probabilités totales, $\P(X = x) = \sum_n \P(A_n)\P_{A_n}(X = x)$. Donc $\E(X) = \sum_x x\sum_n \P(A_n)\P_{A_n}(X = x) = \sum_n \P(A_n)\sum_x x\,\P_{A_n}(X = x)$, en échangeant deux sommes finies. $\square$
+
+      Avec $A_n = [Y = y_n]$, on retrouve la formule de l'étape précédente (en échangeant les rôles de $X$ et $Y$).
+    piege: |
+      Ne confonds pas $\E(X \mid A)$ et $\E(X\mathbf{1}_A)$, où $\mathbf{1}_A$ vaut $1$ si $A$ est réalisé et $0$ sinon : si $X$ admet une espérance, $\E(X \mid A) = \frac{\E(X\mathbf{1}_A)}{\P(A)}$. Et dans un cas infini, justifie que l'espérance existe **avant** d'écrire une équation du type $\E(X) = 1 + q\,\E(X)$.
+    question:
+      id: q-va-esp-evenement
+      type: numerique
+      enonce: |
+        La perte $L$ d'un prêt vaut $0$, $10$ ou $50$ kEUR avec les probabilités $0{,}9$, $0{,}08$ et $0{,}02$. Que vaut $\E(L \mid L > 0)$, en kEUR ?
+      reponse: 18
+      tolerance: 0.001
+      explication: |
+        $\P(L > 0) = 0{,}1$, donc sachant $[L > 0]$ les probabilités sont $0{,}8$ et $0{,}2$ : $\E(L \mid L > 0) = 0{,}8 \times 10 + 0{,}2 \times 50 = 18$. Sans condition, $\E(L) = 1{,}8$.
+
 methodes:
   - id: m-va-conjointe
     si: "on te donne la loi conjointe d'un couple discret $(X, Y)$"

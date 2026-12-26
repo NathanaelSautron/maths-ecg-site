@@ -1,7 +1,7 @@
 resume: |
   Degré, division euclidienne, racines et factorisation dans $\R[X]$ : outils directs pour les polynômes annulateurs et le calcul actuariel.
 sections:
-  - titre: Degré et opérations dans $\R[X]$
+  - titre: Degré et opérations dans ℝ[X]
     statut: admis
     contenu: |
       - Convention : $\deg(0) = -\infty$. Pour $P, Q \in \R[X]$ :
@@ -23,7 +23,7 @@ sections:
         $$P(a) = P'(a) = \dots = P^{(m-1)}(a) = 0.$$
         La multiplicité est exactement $m$ si, de plus, $P^{(m)}(a) \neq 0$.
       - **Formule de Taylor pour les polynômes** (degré $\leqslant n$) : $\displaystyle P(X) = \sum_{k=0}^n \frac{P^{(k)}(a)}{k!}(X - a)^k$.
-  - titre: Factorisation dans $\R[X]$
+  - titre: Factorisation dans ℝ[X]
     statut: admis
     contenu: |
       - Tout polynôme non constant de $\R[X]$ se factorise en produit de facteurs de degré $1$ et de trinômes de degré $2$ à discriminant $\Delta < 0$.

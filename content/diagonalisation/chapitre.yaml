@@ -6,7 +6,7 @@ programme:
   rubriques:
     - Valeurs propres, vecteurs propres et sous-espaces propres
     - Somme directe de sous-espaces propres
-    - Polynômes d'endomorphismes et polynômes annulateurs
+    - Polynômes d'endomorphismes, polynômes annulateurs et éléments propres de Q(f)
     - Critères de diagonalisation, calcul de A^n et suites récurrentes vectorielles
 manuel:
   - source: manuel-2

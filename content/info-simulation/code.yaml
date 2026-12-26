@@ -60,6 +60,58 @@ code:
       assert abs(np.mean(notes == 1) - 0.3) < 0.015
       assert abs(np.mean(notes == 2) - 0.2) < 0.015
 
+  - id: py-sim-cauchy
+    langage: python
+    titre: Loi de Cauchy par inversion et fonction Φ avec ndtr
+    consigne: |
+      1. Complète `simule_cauchy(n, rng)` par la méthode d'inversion : $F(x) = \frac12 + \frac1\pi\arctan x$. La fonction `np.tan` est donnée ici : elle ne fait pas partie des commandes exigibles.
+      2. Complète `proba_normale(a, b)`, qui renvoie $\P(a \leqslant Z \leqslant b)$ pour $Z \hookrightarrow \mathcal{N}(0, 1)$. Utilise `sp.ndtr`, qui calcule $\Phi$.
+
+      Observe ensuite les moyennes : celles de la loi normale se stabilisent, celles de la loi de Cauchy non.
+    code: |
+      import numpy as np
+      import scipy.special as sp
+
+      def simule_cauchy(n, rng):
+          u = rng.random(n)
+          # À COMPLÉTER : inverser F
+          return u
+
+      def proba_normale(a, b):
+          # À COMPLÉTER : différence de deux valeurs de Phi
+          return 0.0
+
+      rng = np.random.default_rng(42)
+      x = simule_cauchy(100000, rng)
+      z = rng.normal(0, 1, 100000)
+      for n in [100, 1000, 10000, 100000]:
+          print(n, "| moyenne Cauchy :", np.mean(x[:n]), "| moyenne normale :", np.mean(z[:n]))
+      print("Fréquence de |X| <= 1 :", np.mean(np.abs(x) <= 1), "(théorie : 0.5)")
+      print("P(|Z| <= 1.96) :", proba_normale(-1.96, 1.96))
+    solution: |
+      import numpy as np
+      import scipy.special as sp
+
+      def simule_cauchy(n, rng):
+          u = rng.random(n)
+          return np.tan(np.pi * (u - 0.5))
+
+      def proba_normale(a, b):
+          return sp.ndtr(b) - sp.ndtr(a)
+
+      rng = np.random.default_rng(42)
+      x = simule_cauchy(100000, rng)
+      z = rng.normal(0, 1, 100000)
+      for n in [100, 1000, 10000, 100000]:
+          print(n, "| moyenne Cauchy :", np.mean(x[:n]), "| moyenne normale :", np.mean(z[:n]))
+      print("Fréquence de |X| <= 1 :", np.mean(np.abs(x) <= 1), "(théorie : 0.5)")
+      print("P(|Z| <= 1.96) :", proba_normale(-1.96, 1.96))
+    test: |
+      assert abs(np.mean(x <= 0) - 0.5) < 0.01, "la loi de Cauchy est symétrique"
+      assert abs(np.mean(np.abs(x) <= 1) - 0.5) < 0.01, "P(|X| <= 1) doit être proche de 1/2"
+      assert abs(np.mean(x > 10) - (0.5 - np.arctan(10) / np.pi)) < 0.003, "la queue de distribution n'est pas la bonne"
+      assert abs(proba_normale(-1.96, 1.96) - 0.95) < 0.0001, "P(|Z| <= 1.96) vaut environ 0.95"
+
   - id: py-sim-call
     langage: python
     titre: Prix d'un call par Monte-Carlo avec intervalle de confiance

@@ -39,3 +39,7 @@ flashcards:
     type: methode
     recto: "Comment obtenir l'asymptote oblique en $+\\infty$ et la position relative par DL ?"
     verso: "Poser $u = 1/x \\to 0^+$ et écrire $f(x) = a x + b + \\frac{c}{x^p} + o(1/x^p)$ : $y = ax + b$ est l'asymptote et le signe de $c/x^p$ donne la position."
+  - id: fc-dl-leibniz
+    type: formule
+    recto: "Formule de Leibniz pour $(fg)^{(n)}$ ?"
+    verso: "$(fg)^{(n)} = \\sum_{k=0}^n \\binom nk f^{(k)}g^{(n-k)}$, si $f$ et $g$ sont $n$ fois dérivables. Rapide quand un facteur est un polynôme : ses dérivées finissent par s'annuler."

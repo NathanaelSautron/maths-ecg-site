@@ -49,3 +49,18 @@ flashcards:
     recto: Croissances comparées en $+\infty$ et en $0^+$ ($\alpha, \beta > 0$) ?
     verso: |
       $\frac{(\ln x)^\beta}{x^\alpha} \to 0$ et $\frac{x^\alpha}{e^{\beta x}} \to 0$ en $+\infty$ ; $x^\alpha|\ln x|^\beta \to 0$ en $0^+$.
+  - id: fc-fct-image-segment
+    type: hypotheses
+    recto: Que peut-on dire de l'image d'un segment $[a, b]$ par une fonction continue ?
+    verso: |
+      C'est le segment $\left[\min_{[a, b]} f\,;\ \max_{[a, b]} f\right]$. Ce n'est pas toujours le segment d'extrémités $f(a)$ et $f(b)$ : dresse le tableau de variations.
+  - id: fc-fct-partie-entiere
+    type: definition
+    recto: Définition de $\lfloor x \rfloor$ et encadrement utile pour les limites ?
+    verso: |
+      L'unique entier $n$ tel que $n \leqslant x < n + 1$. Donc $x - 1 < \lfloor x \rfloor \leqslant x$. Exemple : $\lfloor -1{,}5 \rfloor = -2$.
+  - id: fc-fct-addition
+    type: formule
+    recto: Formules de $\cos(a + b)$ et $\sin(a + b)$ ?
+    verso: |
+      $\cos(a + b) = \cos a\cos b - \sin a\sin b$ et $\sin(a + b) = \sin a\cos b + \cos a\sin b$.

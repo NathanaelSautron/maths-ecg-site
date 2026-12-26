@@ -5,6 +5,7 @@ programme:
   semestres: [2]
   rubriques:
     - "Négligeabilité (o), domination (O, complément) et équivalence (~) au voisinage d'un point ou de l'infini"
+    - "Dérivées successives, classe C^n et formule de Leibniz"
     - "Formules de Taylor-Young, Taylor-Lagrange et Taylor avec reste intégral"
     - "Développements limités usuels en 0 et opérations (somme, produit ; composition et intégration : compléments)"
     - "Applications : limites, position par rapport à la tangente et asymptotes"

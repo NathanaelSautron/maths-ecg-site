@@ -5,8 +5,8 @@ prerequis: [suites]
 programme:
   semestres: [1, 2]
   rubriques:
-    - Limites, continuité, théorème des valeurs intermédiaires et théorème de la bijection
-    - Fonctions usuelles, dont la fonction arctangente
+    - Limites, continuité, théorème des valeurs intermédiaires, image d'un segment et théorème de la bijection
+    - Fonctions usuelles, dont l'arctangente et la partie entière, formules de cos(a + b) et sin(a + b)
     - Dérivation, théorème de Rolle et accroissements finis, classe des fonctions
     - Convexité et étude complète d'une fonction
 manuel: []

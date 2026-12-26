@@ -145,3 +145,11 @@ sortie:
     tolerance: 0
     explication: |
       L'ordre compte et il n'y a pas de répétition : $8 \times 7 = 56$.
+  - id: s-pb-crible
+    etape: crible
+    type: numerique
+    enonce: On donne $\Prob(A) = 0{,}5$, $\Prob(B) = 0{,}4$, $\Prob(C) = 0{,}3$, $\Prob(A \cap B) = 0{,}2$, $\Prob(A \cap C) = 0{,}1$, $\Prob(B \cap C) = 0{,}1$ et $\Prob(A \cap B \cap C) = 0{,}05$. Que vaut $\Prob(A \cup B \cup C)$ ?
+    reponse: 0.85
+    tolerance: 0.0001
+    explication: |
+      $1{,}2 - 0{,}4 + 0{,}05 = 0{,}85$.

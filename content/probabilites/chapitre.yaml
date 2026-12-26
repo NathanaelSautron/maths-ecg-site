@@ -6,6 +6,7 @@ programme:
   semestres: [1, 2]
   rubriques:
     - Espace probabilisé, événements négligeables et théorème de la limite monotone
+    - Formule du crible pour deux et trois événements
     - Probabilité conditionnelle, probabilités composées et totales, formule de Bayes
     - Indépendance d'événements
     - Dénombrement utile

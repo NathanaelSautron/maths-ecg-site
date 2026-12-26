@@ -19,6 +19,7 @@ sections:
     statut: demontre
     contenu: |
       - **Cas discret** : $\E(Y \mid X = x) = \sum_y y\,\P_{[X=x]}(Y = y)$, et **espérance totale** *(démontré en cas fini, admis en dénombrable)* : $\E(Y) = \sum_x \P(X = x)\,\E(Y \mid X = x) = \E(\E(Y \mid X))$.
+      - **Sachant un événement** $A$ de probabilité non nulle : $\E(X \mid A) = \sum_x x\,\P_A(X = x)$ (convergence absolue). Pour un système complet $(A_n)$ de probabilités non nulles, si $X$ admet une espérance *(formule démontrée en cas fini, admise sinon)* : $\E(X) = \sum_n \E(X \mid A_n)\,\P(A_n)$.
       - *(Au-delà)* Dans $L^2$, $\E(Y \mid X)$ est la projection orthogonale de $Y$ (meilleure prévision quadratique).
   - titre: Application finance (CAPM et diversification)
     statut: simplifie

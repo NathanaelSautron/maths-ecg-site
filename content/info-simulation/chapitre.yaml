@@ -5,7 +5,7 @@ programme:
   semestres: [3, 4]
   rubriques:
     - Simulation de variables aléatoires discrètes et à densité
-    - Méthode d'inversion de la fonction de répartition
+    - Méthode d'inversion de la fonction de répartition (lois exponentielle et de Cauchy)
     - Méthode de Monte-Carlo, intervalle de confiance asymptotique
     - "Illustration de la loi faible des grands nombres et du théorème limite central"
 manuel: []

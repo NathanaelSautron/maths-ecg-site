@@ -53,6 +53,39 @@ exercices:
       - critere: $\mathrm{DL}_3(0)$ exact de $\frac{1}{1 + x + x^2} = 1 - x + x^3 + o(x^3)$
         points: 4
 
+  - id: ex-dl-leibniz
+    palier: 2
+    minutes: 15
+    titre: Formule de Leibniz et développement limité
+    enonce: |
+      Soit $f(x) = (x^2 + 1)e^{-x}$ pour $x \in \R$.
+      1. Donner la dérivée $k$-ième de $x \mapsto e^{-x}$ pour $k \in \N$.
+      2. Montrer que, pour tout $n \in \N$, $f^{(n)}(x) = (-1)^n\left(x^2 - 2nx + n^2 - n + 1\right)e^{-x}$.
+      3. En déduire $f^{(n)}(0)$, puis le développement limité de $f$ en $0$ à l'ordre $3$ avec la formule de Taylor-Young.
+      4. Retrouver ce développement par un produit de développements limités.
+    indices:
+      - Les dérivées de $x^2 + 1$ sont $2x$, puis $2$, puis $0$.
+      - Dans la formule de Leibniz, seuls les termes $k = 0$, $1$ et $2$ restent pour $n \geqslant 2$. Traite $n = 0$ et $n = 1$ à part.
+      - Le coefficient de $x^k$ dans la formule de Taylor-Young est $\frac{f^{(k)}(0)}{k!}$.
+    correction: |
+      1. Par récurrence immédiate, la dérivée $k$-ième de $e^{-x}$ est $(-1)^ke^{-x}$.
+      2. $f$ est le produit de deux fonctions de classe $\mathcal{C}^\infty$ sur $\R$. Pour $n \geqslant 2$, la formule de Leibniz donne
+         $$f^{(n)}(x) = (x^2 + 1)(-1)^ne^{-x} + n \times 2x \times (-1)^{n-1}e^{-x} + \frac{n(n-1)}{2} \times 2 \times (-1)^{n-2}e^{-x}.$$
+         Comme $(-1)^{n-1} = -(-1)^n$ et $(-1)^{n-2} = (-1)^n$, on obtient $f^{(n)}(x) = (-1)^n\left(x^2 + 1 - 2nx + n(n - 1)\right)e^{-x}$. Pour $n = 0$, la formule donne $(x^2 + 1)e^{-x} = f(x)$. Pour $n = 1$, elle donne $-(x^2 - 2x + 1)e^{-x}$, qui est bien $f'(x) = (2x - x^2 - 1)e^{-x}$.
+      3. $f^{(n)}(0) = (-1)^n(n^2 - n + 1)$, donc $f(0) = 1$, $f'(0) = -1$, $f''(0) = 3$ et $f^{(3)}(0) = -7$. Comme $f$ est de classe $\mathcal{C}^3$ sur $\R$, la formule de Taylor-Young donne
+         $$f(x) = 1 - x + \frac32x^2 - \frac76x^3 + o(x^3).$$
+      4. $(1 + x^2)\left(1 - x + \frac{x^2}{2} - \frac{x^3}{6} + o(x^3)\right) = 1 - x + \left(\frac12 + 1\right)x^2 + \left(-\frac16 - 1\right)x^3 + o(x^3)$. On retrouve le même développement.
+    bareme:
+      - critere: Dérivées de $e^{-x}$
+        points: 1
+      - critere: Formule de Leibniz appliquée, cas $n = 0$ et $n = 1$ traités
+        points: 4
+      - critere: Développement limité par Taylor-Young, hypothèse citée
+        points: 3
+      - critere: Vérification par produit
+        points: 2
+    etapes: [derivees-successives, formules-taylor, dl-usuels-operations]
+
   - id: ex-dl-taylor-lagrange
     palier: 3
     minutes: 15

@@ -84,6 +84,35 @@ etapes:
       explication: |
         $Z_n = \frac{\bar{X}_n - m}{\sigma / \sqrt{n}} = \frac{\sqrt{n}}{\sigma}(\bar{X}_n - m) = \frac{\sqrt{n}}{4}(\bar{X}_n - m)$.
 
+  - id: image-continue
+    titre: Convergence de f(Xₙ) pour une fonction continue
+    intuition: |
+      Si $X_n$ se rapproche de $X$, une fonction continue transporte cette proximité : $f(X_n)$ se rapproche de $f(X)$. C'est utile en finance, car un prix ou un gain est souvent une fonction continue d'un rendement.
+    exemple: |
+      Soit $Z_n \xrightarrow{\mathcal{L}} Z$ avec $Z \sim \mathcal{N}(0, 1)$, par exemple grâce au TLC.
+      - La fonction $x \mapsto x^2$ est continue sur $\R$, donc $Z_n^2 \xrightarrow{\mathcal{L}} Z^2$. Pour tout $x \geqslant 0$, $\P(Z_n^2 \leqslant x) \to \P(-\sqrt{x} \leqslant Z \leqslant \sqrt{x}) = 2\Phi(\sqrt{x}) - 1$.
+      - La fonction $x \mapsto e^x$ est continue sur $\R$, donc $e^{Z_n} \xrightarrow{\mathcal{L}} e^Z$ : la limite est une loi log-normale.
+    enonce: |
+      Soit $f : \R \to \R$ une fonction **continue sur $\R$**.
+      - **Convergence en probabilité** *(admis)* : si $X_n \xrightarrow{\P} X$, alors $f(X_n) \xrightarrow{\P} f(X)$.
+      - **Convergence en loi** *(admis)* : si $X_n \xrightarrow{\mathcal{L}} X$, alors $f(X_n) \xrightarrow{\mathcal{L}} f(X)$.
+
+      Ici, la limite $X$ peut être aléatoire. Le cas d'une limite constante a été vu avec la loi des grands nombres.
+
+      **Un cas facile à démontrer.** S'il existe $k > 0$ tel que $|f(x) - f(y)| \leqslant k|x - y|$ pour tous réels $x, y$, alors $[|f(X_n) - f(X)| \geqslant \varepsilon] \subset [|X_n - X| \geqslant \frac{\varepsilon}{k}]$ pour tout $\varepsilon > 0$. La probabilité du premier événement est donc majorée par celle du second, qui tend vers $0$.
+    piege: |
+      - Sans continuité, le résultat tombe. Soit $f(x) = 1$ si $x > 0$ et $f(x) = 0$ sinon. Soit $X_n$ la variable certaine égale à $\frac1n$. Alors $X_n \xrightarrow{\P} 0$, mais $f(X_n) = 1$ pour tout $n \geqslant 1$, alors que $f(0) = 0$.
+      - Ces théorèmes ne disent rien des **espérances**. Si $\P(X_n = n) = \frac1n$ et $\P(X_n = 0) = 1 - \frac1n$, alors $X_n \xrightarrow{\P} 0$, mais $\E(X_n) = 1$ pour tout $n \geqslant 1$.
+    question:
+      id: q-conv-image
+      type: numerique
+      enonce: |
+        On suppose $Z_n \xrightarrow{\mathcal{L}} Z$ avec $Z \sim \mathcal{N}(0, 1)$. Vers quelle valeur tend $\P(e^{Z_n} \leqslant 1)$ ?
+      reponse: 0.5
+      tolerance: 0.001
+      explication: |
+        $e^{Z_n} \xrightarrow{\mathcal{L}} e^Z$, dont la fonction de répartition est continue. La limite est $\P(e^Z \leqslant 1) = \P(Z \leqslant 0) = 0{,}5$.
+
   - id: approximations-usuelles
     titre: Approximations de lois usuelles et limites pratiques
     intuition: |

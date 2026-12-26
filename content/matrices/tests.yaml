@@ -163,3 +163,17 @@ sortie:
     tolerance: 0
     explication: "$L_3 - L_1 = (0, 1, m - 1)$, puis on retire $L_2$ : $(0, 0, m - 4)$. Le rang vaut $2$ si $m = 4$, et $3$ sinon."
     etape: rang-gauss-jordan
+  - id: s-mat-antisym
+    type: numerique
+    enonce: "On écrit $\\begin{pmatrix} 2 & 7 \\\\ 1 & 5 \\end{pmatrix} = S + T$, avec $S$ symétrique et $T$ antisymétrique. Que vaut le coefficient $(1, 2)$ de $T$ ?"
+    reponse: 3
+    tolerance: 0
+    explication: "$T = \\frac12(A - {}^t A)$, donc $t_{1,2} = \\frac{7 - 1}{2} = 3$."
+    etape: matrices-vocabulaire
+  - id: s-mat-rang-transposee
+    type: numerique
+    enonce: "Une matrice $A \\in \\mathcal{M}_{5,3}(\\R)$ a pour rang $2$. Quel est le rang de ${}^t A$ ?"
+    reponse: 2
+    tolerance: 0
+    explication: "Une matrice et sa transposée ont le même rang (résultat admis), même si elles n'ont pas la même taille."
+    etape: rang-gauss-jordan

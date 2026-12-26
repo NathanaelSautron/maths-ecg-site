@@ -24,6 +24,37 @@ etapes:
       explication: |
         Faux ! On n'additionne jamais des équivalents (d'ailleurs aucune fonction non identiquement nulle près de $0$ n'est équivalente à $0$). Un DL à l'ordre 2 donne $(e^x - 1) - \ln(1 + x) = x^2 + o(x^2) \sim_0 x^2$.
 
+  - id: derivees-successives
+    titre: Dérivées successives et formule de Leibniz
+    intuition: |
+      Dériver $n$ fois un produit $fg$, c'est répartir les $n$ dérivations entre $f$ et $g$. Il y a $\binom nk$ façons d'en donner $k$ à $f$ : on retrouve la forme du binôme de Newton. La formule est très rapide quand l'un des facteurs est un polynôme, car ses dérivées finissent par s'annuler.
+    exemple: |
+      Soit $h(x) = x^2e^{2x}$. Le polynôme $x^2$ a pour dérivées $2x$, $2$, puis $0$. La dérivée $k$-ième de $e^{2x}$ est $2^ke^{2x}$. Pour $n \geqslant 2$, il ne reste que trois termes :
+      $$h^{(n)}(x) = x^2\,2^ne^{2x} + n \times 2x \times 2^{n-1}e^{2x} + \frac{n(n-1)}{2} \times 2 \times 2^{n-2}e^{2x} = 2^{n-2}\left(4x^2 + 4nx + n(n-1)\right)e^{2x}.$$
+    enonce: |
+      Soient $I$ un intervalle et $n \in \N$. On note $f^{(0)} = f$ et $f^{(k+1)} = (f^{(k)})'$.
+      - $f$ est de classe $\mathcal{C}^n$ sur $I$ si elle est $n$ fois dérivable et si $f^{(n)}$ est continue. Elle est de classe $\mathcal{C}^\infty$ si elle est de classe $\mathcal{C}^n$ pour tout $n$.
+      - Sommes, produits, quotients (dénominateur non nul) et composées de fonctions de classe $\mathcal{C}^n$ sont de classe $\mathcal{C}^n$ (admis).
+      - Si $P$ est un polynôme de degré au plus $n$, alors $P^{(n+1)} = 0$.
+
+      **Formule de Leibniz (démontrée).** Si $f$ et $g$ sont $n$ fois dérivables sur $I$, alors $fg$ l'est aussi et
+      $$(fg)^{(n)} = \sum_{k=0}^n \binom nk f^{(k)}g^{(n-k)}.$$
+
+      *Preuve par récurrence.* Pour $n = 0$, les deux membres valent $fg$. Supposons la formule vraie au rang $n$, avec $f$ et $g$ dérivables $n + 1$ fois. On dérive chaque terme :
+      $$(fg)^{(n+1)} = \sum_{k=0}^n \binom nk f^{(k+1)}g^{(n-k)} + \sum_{k=0}^n \binom nk f^{(k)}g^{(n+1-k)}.$$
+      On remplace $k$ par $k - 1$ dans la première somme. Pour $1 \leqslant k \leqslant n$, le coefficient de $f^{(k)}g^{(n+1-k)}$ est $\binom{n}{k-1} + \binom nk = \binom{n+1}{k}$ (relation de Pascal, chapitre 0.1). Les termes extrêmes, $fg^{(n+1)}$ et $f^{(n+1)}g$, ont pour coefficient $1$. C'est la formule au rang $n + 1$. $\square$
+    piege: |
+      $(fg)^{(n)}$ n'est pas $f^{(n)}g^{(n)}$. Et n'oublie pas les coefficients binomiaux : $(fg)'' = f''g + 2f'g' + fg''$.
+    question:
+      id: q-dl-leibniz
+      type: numerique
+      enonce: |
+        Soit $f(x) = xe^x$. Que vaut $f^{(3)}(0)$ ?
+      reponse: 3
+      tolerance: 0
+      explication: |
+        Par Leibniz, $f^{(3)}(x) = xe^x + 3 \times 1 \times e^x = (x + 3)e^x$, donc $f^{(3)}(0) = 3$.
+
   - id: formules-taylor
     titre: Formules de Taylor-Young, Taylor-Lagrange et reste intégral
     intuition: |

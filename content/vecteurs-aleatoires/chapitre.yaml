@@ -7,7 +7,7 @@ programme:
     - "Couples discrets : loi conjointe, lois marginales, lois conditionnelles et indépendance"
     - "Vecteurs aléatoires, indépendance mutuelle et lemme des coalitions"
     - "Covariance, corrélation linéaire, inégalité de Cauchy-Schwarz et variance d'une somme"
-    - "Espérance conditionnelle et formule de l'espérance totale (cas discret au programme ; cas continu Au-delà)"
+    - "Espérance conditionnelle, sachant une valeur ou un événement, et formule de l'espérance totale (cas discret au programme ; cas continu Au-delà)"
 manuel:
   - source: complements
     chapitre: Chapitre 6

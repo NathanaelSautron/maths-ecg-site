@@ -129,3 +129,12 @@ sortie:
     tolerance: 0.001
     explication: |
       Le vecteur propre associé à $\lambda_1 = 1$ de somme $1$ vérifie $-0{,}2 p + 0{,}3(1 - p) = 0 \implies 0{,}5 p = 0{,}3 \implies p_\infty = 0{,}6$.
+  - id: s-diag-polynome-f
+    etape: elements-propres-polynome
+    type: numerique
+    enonce: |
+      Une matrice $A \in \mathcal{M}_2(\R)$ a pour valeurs propres $1$ et $4$. Quelle est l'unique valeur propre de $A^2 - 5A + 6I_2$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      $A$ a deux valeurs propres distinctes, donc elle est diagonalisable. Les valeurs propres de $Q(A)$ sont $Q(1) = 1 - 5 + 6 = 2$ et $Q(4) = 16 - 20 + 6 = 2$. Elles sont égales : $Q(A) = 2I_2$.

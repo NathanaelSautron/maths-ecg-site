@@ -64,3 +64,9 @@ flashcards:
       Comment s'exprime le bêta d'un actif $R_i$ par rapport au marché $R_M$ en termes de covariance et de corrélation ?
     verso: |
       $$\beta_i = \frac{\operatorname{Cov}(R_i, R_M)}{\V(R_M)} = \rho(R_i, R_M)\,\frac{\sigma(R_i)}{\sigma(R_M)}.$$
+  - id: fc-va-esp-evenement
+    type: definition
+    recto: |
+      Espérance de $X$ (discrète) sachant un événement $A$ de probabilité non nulle ?
+    verso: |
+      $\E(X \mid A) = \sum_x x\,\P_A(X = x)$, sous réserve de convergence absolue. Avec un système complet $(A_n)$ de probabilités non nulles, si $X$ admet une espérance : $\E(X) = \sum_n \E(X \mid A_n)\P(A_n)$.

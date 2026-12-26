@@ -53,7 +53,7 @@ etapes:
       explication: "$\\sum_{k=0}^{+\\infty} \\left(\\tfrac13\\right)^k = \\frac{1}{1-1/3} = \\frac32$, donc $c \\times \\frac32 = 1$ et $c = \\frac23$. Les $c(1/3)^k$ sont bien positifs."
 
   - id: loi-image
-    titre: "Loi de $Y = g(X)$"
+    titre: "Loi de Y = g(X)"
     intuition: |
       Si l'on connaît la loi de $X$, on obtient celle de $Y = g(X)$ en **regroupant** les valeurs de $X$ qui donnent la même valeur de $Y$.
     exemple: |

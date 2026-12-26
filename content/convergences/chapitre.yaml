@@ -7,6 +7,7 @@ programme:
     - "Inégalités de Markov et de Bienaymé-Tchebychev"
     - "Convergence en probabilité et loi faible des grands nombres"
     - "Convergence en loi et théorème limite central (TLC)"
+    - "Convergence de f(X_n) pour une fonction continue f"
     - "Approximations de lois usuelles (binomiale → Poisson / normale) et limites pratiques"
 manuel:
   - source: manuel-2

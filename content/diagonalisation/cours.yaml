@@ -88,6 +88,32 @@ etapes:
       explication: |
         Les racines de $X^2 - 3X + 2$ sont $1$ et $2$, donc $\operatorname{Sp}(A) \subset \{1, 2\}$ et $0 \notin \operatorname{Sp}(A)$ ($A$ inversible, $A \cdot \frac{1}{2}(3I_3 - A) = I_3$). En revanche $A = I_3$ vérifie l'équation avec $\operatorname{Sp}(A) = \{1\}$ seulement : $2$ n'est pas forcément valeur propre.
 
+  - id: elements-propres-polynome
+    titre: Éléments propres de Q(f)
+    intuition: |
+      Sur un vecteur propre, $f$ se comporte comme une simple multiplication par $\lambda$. Appliquer un polynôme en $f$ revient donc à appliquer ce polynôme au **nombre** $\lambda$. Une valeur propre de $f$ en fournit une pour $f^2$, $f^{10}$ ou $f^3 - 2f$, sans nouveau calcul de matrice.
+    exemple: |
+      La matrice $A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}$ a pour valeurs propres $2$ et $3$, avec les vecteurs propres ${}^t(1, 1)$ et ${}^t(2, 1)$. Avec $Q(X) = X^2 - 3X + 1$, on a $Q(2) = -1$ et $Q(3) = 1$. Donc $-1$ et $1$ sont valeurs propres de $Q(A)$, avec les **mêmes** vecteurs propres. Vérification : $Q(A) = A^2 - 3A + I_2 = \begin{pmatrix} 3 & -4 \\ 2 & -3 \end{pmatrix}$ envoie bien ${}^t(1, 1)$ sur ${}^t(-1, -1)$ et ${}^t(2, 1)$ sur lui-même.
+    enonce: |
+      **Théorème (démontré).** Soient $f \in \mathcal{L}(E)$ et $Q \in \R[X]$. Si $f(x) = \lambda x$, alors $Q(f)(x) = Q(\lambda)x$. Par conséquent :
+      - si $\lambda \in \operatorname{Sp}(f)$, alors $Q(\lambda) \in \operatorname{Sp}(Q(f))$ ;
+      - $E_\lambda(f) \subset E_{Q(\lambda)}(Q(f))$.
+
+      *Preuve.* Par récurrence, $f^k(x) = \lambda^k x$ pour tout $k \in \N$ : c'est vrai pour $k = 0$, et $f^{k+1}(x) = f(\lambda^k x) = \lambda^k f(x) = \lambda^{k+1}x$. Si $Q = \sum_{k=0}^d a_kX^k$, alors $Q(f)(x) = \sum_{k=0}^d a_k\lambda^k x = Q(\lambda)x$. Pour un vecteur propre, $x \neq 0_E$ : $Q(\lambda)$ est donc bien une valeur propre de $Q(f)$. $\square$
+
+      **Cas diagonalisable (démontré).** Si $A = PDP^{-1}$ avec $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$, alors $Q(A) = P\operatorname{diag}(Q(\lambda_1), \dots, Q(\lambda_n))P^{-1}$. Dans ce cas, $\operatorname{Sp}(Q(A)) = \{Q(\lambda_1), \dots, Q(\lambda_n)\}$ : on obtient **toutes** les valeurs propres. En effet, $A^k = PD^kP^{-1}$ pour tout $k \in \N$, donc $Q(A) = PQ(D)P^{-1}$ par combinaison linéaire. $Q(A)$ est ainsi semblable à la matrice diagonale $Q(D)$, dont les valeurs propres sont les coefficients diagonaux.
+    piege: |
+      L'inclusion $E_\lambda(f) \subset E_{Q(\lambda)}(Q(f))$ peut être stricte. Pour $A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$, $A^2 = I_2$ : tout vecteur non nul est propre pour $A^2$, pas pour $A$. Et si $A$ n'est pas diagonalisable, $Q(A)$ peut avoir d'autres valeurs propres réelles : $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ n'en a aucune, mais $R^2 = -I_2$ admet $-1$.
+    question:
+      id: q-diag-polynome-f
+      type: numerique
+      enonce: |
+        Soit $x$ un vecteur propre de $f$ associé à la valeur propre $-2$. À quelle valeur propre de $g = f^3 - f + \operatorname{id}_E$ le vecteur $x$ est-il associé ?
+      reponse: -5
+      tolerance: 0
+      explication: |
+        $Q(X) = X^3 - X + 1$ et $Q(-2) = -8 + 2 + 1 = -5$. Le terme constant devient $1 \times \operatorname{id}_E$ dans $Q(f)$.
+
   - id: criteres-diag
     titre: Critères de diagonalisabilité et applications
     intuition: |

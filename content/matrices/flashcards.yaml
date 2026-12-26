@@ -78,3 +78,7 @@ flashcards:
     type: methode
     recto: "Méthode de Gauss-Jordan pour inverser $A$ ?"
     verso: "Transformer $(A \\mid I_n)$ en $(I_n \\mid A^{-1})$ par des opérations sur les **lignes** seulement. Une ligne nulle à gauche : $A$ n'est pas inversible."
+  - id: fc-mat-antisymetrique
+    type: definition
+    recto: "Matrice antisymétrique : définition, et que dire de sa diagonale ?"
+    verso: "$A$ est carrée et ${}^t A = -A$. Sa diagonale est nulle, car $a_{i,i} = -a_{i,i}$."

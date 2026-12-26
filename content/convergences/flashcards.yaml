@@ -39,3 +39,9 @@ flashcards:
     type: methode
     recto: "Comment évolue l'erreur d'un estimateur Monte-Carlo $\\bar{X}_n$ avec le nombre de simulations $n$ ?"
     verso: "L'écart-type vaut $\\sigma/\\sqrt{n}$ : pour diviser l'erreur par $10$, il faut multiplier $n$ par $100$."
+  - id: fc-conv-image-continue
+    type: hypotheses
+    recto: |
+      À quelle condition $X_n \to X$ entraîne-t-il $f(X_n) \to f(X)$, en probabilité ou en loi ?
+    verso: |
+      Il suffit que $f$ soit **continue sur $\R$** (résultats admis). Cela ne donne pas la convergence des espérances.

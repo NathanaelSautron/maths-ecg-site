@@ -68,6 +68,41 @@ exercices:
         points: 1.5
     etapes: [totales-bayes, conditionnement]
 
+  - id: ex-pb-crible-prets
+    palier: 2
+    minutes: 15
+    titre: Défauts dans un portefeuille de trois prêts
+    enonce: |
+      Un portefeuille contient trois prêts. On note $D_i$ l'événement « le prêt $i$ fait défaut dans l'année ». Les probabilités historiques estimées sont $\Prob(D_1) = 0{,}05$, $\Prob(D_2) = 0{,}04$, $\Prob(D_3) = 0{,}03$, puis $\Prob(D_1 \cap D_2) = 0{,}01$, $\Prob(D_1 \cap D_3) = 0{,}008$, $\Prob(D_2 \cap D_3) = 0{,}006$ et $\Prob(D_1 \cap D_2 \cap D_3) = 0{,}003$.
+      1. Calculer la probabilité qu'il y ait au moins un défaut.
+      2. Calculer la probabilité que seul le prêt 1 fasse défaut.
+      3. Calculer la probabilité qu'il y ait au moins deux défauts.
+      4. Reprendre les questions 1 et 3 en gardant $\Prob(D_1)$, $\Prob(D_2)$ et $\Prob(D_3)$, mais en supposant les défauts mutuellement indépendants. Commenter.
+    indices:
+      - "Question 1 : c'est la formule du crible pour trois événements."
+      - "Question 2 : $D_1 \\cap \\overline{D_2} \\cap \\overline{D_3} = D_1 \\setminus (D_2 \\cup D_3)$. Calcule $\\Prob(D_1 \\cap (D_2 \\cup D_3))$ par le crible."
+      - "Question 3 : applique le crible aux trois événements $D_1 \\cap D_2$, $D_1 \\cap D_3$ et $D_2 \\cap D_3$. Leurs intersections deux à deux valent toutes $D_1 \\cap D_2 \\cap D_3$."
+    correction: |
+      1. Par la formule du crible,
+         $$\Prob(D_1 \cup D_2 \cup D_3) = 0{,}12 - (0{,}01 + 0{,}008 + 0{,}006) + 0{,}003 = 0{,}099.$$
+      2. $\Prob(D_1 \cap (D_2 \cup D_3)) = \Prob(D_1 \cap D_2) + \Prob(D_1 \cap D_3) - \Prob(D_1 \cap D_2 \cap D_3) = 0{,}015$. Donc la probabilité cherchée est $0{,}05 - 0{,}015 = 0{,}035$.
+      3. « Au moins deux défauts » est l'union de $D_1 \cap D_2$, $D_1 \cap D_3$ et $D_2 \cap D_3$. Les trois intersections deux à deux et l'intersection des trois sont égales à $D_1 \cap D_2 \cap D_3$. Le crible donne $0{,}024 - 3 \times 0{,}003 + 0{,}003 = 0{,}018$.
+      4. Avec l'indépendance mutuelle, la probabilité d'au moins un défaut est
+         $$1 - 0{,}95 \times 0{,}96 \times 0{,}97 = 1 - 0{,}88464 = 0{,}11536.$$
+         Les intersections deux à deux ont pour probabilités $0{,}002$, $0{,}0015$ et $0{,}0012$, et l'intersection des trois $0{,}00006$. La probabilité d'au moins deux défauts vaut $0{,}0047 - 2 \times 0{,}00006 = 0{,}00458$.
+
+      L'indépendance augmente un peu la probabilité d'au moins un défaut, mais elle divise par près de $4$ celle d'au moins deux défauts. Supposer l'indépendance sous-estime donc fortement ici le risque de défauts **simultanés**.
+    bareme:
+      - critere: Crible à trois événements, valeur $0{,}099$
+        points: 3
+      - critere: Défaut du seul prêt 1, valeur $0{,}035$
+        points: 2
+      - critere: Au moins deux défauts, valeur $0{,}018$, justifiée
+        points: 3
+      - critere: Cas indépendant et commentaire
+        points: 2
+    etapes: [crible, independance-denombrement]
+
   - id: ex-pb-course
     palier: 3
     minutes: 28

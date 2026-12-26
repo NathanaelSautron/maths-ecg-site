@@ -117,7 +117,7 @@ etapes:
       explication: "L'hérédité est bien vraie car $4^{n+1} + 1 = 4(4^n + 1) - 3$, donc si $3$ divise $4^n + 1$, alors $3$ divise $4^{n+1} + 1$. Mais l'initialisation échoue ($4^0 + 1 = 2$ n'est pas multiple de $3$), donc $\\mathcal{P}(n)$ est en fait fausse pour tout $n$."
 
   - id: sommes-produits
-    titre: "Sommes $\\sum$, produits $\\prod$, télescopage et sommes doubles"
+    titre: "Sommes Σ, produits Π, télescopage et sommes doubles"
     intuition: |
       Les symboles $\sum$ et $\prod$ compactent une addition ou une multiplication de nombreux termes. Comme un compteur de boucle `for`, l'indice est une variable **muette** : on peut le renommer ou le décaler pour faire apparaître des annulations en cascade (télescopage) ou des formules connues.
     exemple: |
@@ -196,7 +196,7 @@ etapes:
       explication: "Le terme est $\\binom{4}{2}x^2 \\times 2^2$, donc le coefficient vaut $6 \\times 4 = 24$."
 
   - id: ensembles
-    titre: "Ensembles, parties $\\mathcal{P}(E)$, opérations et produit cartésien"
+    titre: "Ensembles, parties P(E), opérations et produit cartésien"
     intuition: |
       Les opérations sur les ensembles sont le miroir exact des connecteurs logiques : la réunion correspond au « ou », l'intersection au « et », le complémentaire à la négation. Quant au produit cartésien $\R^n$, c'est simplement l'espace des listes ordonnées de $n$ réels, comme les pondérations d'un portefeuille de $n$ actifs.
     exemple: |

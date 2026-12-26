@@ -146,3 +146,12 @@ sortie:
     tolerance: 0.01
     explication: |
       $\beta_i = \rho \frac{\sigma_i}{\sigma_M} = 0{,}75 \times \frac{20}{10} = 1{,}5$.
+  - id: s-va-esp-evenement
+    etape: esperance-evenement
+    type: numerique
+    enonce: |
+      On lance un dé équilibré, de résultat $X$. Que vaut $\E(X \mid X \geqslant 3)$ ?
+    reponse: 4.5
+    tolerance: 0.001
+    explication: |
+      Sachant $[X \geqslant 3]$, $X$ est uniforme sur $\{3, 4, 5, 6\}$ : la moyenne vaut $\frac{3 + 4 + 5 + 6}{4} = 4{,}5$.

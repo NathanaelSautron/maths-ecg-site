@@ -128,3 +128,14 @@ sortie:
       - "Loi de Poisson $\\mathcal{P}(1)$"
     reponses: [2]
     explication: "Pour $x \\geqslant 0$, $F_{Y_n}(x) = 1 - (1 - x/n)^n \\to 1 - e^{-x}$, fonction de répartition de $\\mathcal{E}(1)$."
+  - id: s-conv-image-continue
+    etape: image-continue
+    type: qcm
+    enonce: "On suppose $X_n \\xrightarrow{\\mathcal{L}} X$. Pour quelles fonctions $f$ le théorème du cours donne-t-il $f(X_n) \\xrightarrow{\\mathcal{L}} f(X)$ ? (plusieurs réponses)"
+    choix:
+      - "$f(x) = \\max(x - 1, 0)$"
+      - "$f(x) = \\lfloor x \\rfloor$"
+      - "$f(x) = \\cos x$"
+      - "$f(x) = 1$ si $x \\geqslant 0$, $f(x) = 0$ sinon"
+    reponses: [0, 2]
+    explication: "Il faut une fonction continue sur $\\R$ : c'est le cas de $\\max(x - 1, 0)$ et de $\\cos$. La partie entière et l'indicatrice ont des sauts."

@@ -23,7 +23,7 @@ pont:
 
         - **Probabilité historique vs risque-neutre** : pour des flux incertains (actions, options), on ne peut pas actualiser les flux futurs avec les probabilités réelles (historiques) au taux sans risque. Le principe d'absence d'arbitrage conduit à définir une **probabilité risque-neutre**, outil de calcul de prix, distincte de la probabilité historique qui mesure le risque réel.
         - **Limites du modèle** : les raisonnements par l'absurde sur l'arbitrage supposent l'absence de frais de transaction, une liquidité parfaite, un même taux d'emprunt et de prêt, et la possibilité de vendre à découvert sans contrainte. En pratique, de petits écarts de prix persistent tant qu'ils restent inférieurs aux frictions de marché.
-    - titre: "Ensembles $\\R^n$ et applications en machine learning"
+    - titre: "Ensembles ℝⁿ et applications en machine learning"
       horsProgramme: true
       contenu: |
         En apprentissage automatique, un client, une transaction ou une journée de marché est représenté par un vecteur $x = (x_1, \dots, x_d) \in \R^d$ (produit cartésien de $d$ variables explicatives). Un réseau de neurones profond n'est autre qu'une **composition d'applications** $f_L \circ \dots \circ f_2 \circ f_1$ de $\R^d$ dans $\R^p$. Quant à la fonction de coût sur $N$ observations, c'est une somme $\frac{1}{N} \sum_{i=1}^{N} \ell\big(f(x_i), y_i\big)$ qu'on minimise numériquement.

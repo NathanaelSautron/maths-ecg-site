@@ -46,6 +46,32 @@ etapes:
       explication: |
         $\Prob(\text{au moins un succès en } n \text{ essais}) = 1 - (1 - p)^n \to 1$, par limite monotone. L'événement est presque sûr.
 
+  - id: crible
+    titre: Formule du crible pour deux et trois événements
+    intuition: |
+      Pour mesurer une union, on additionne les probabilités. Mais les zones communes sont alors comptées plusieurs fois : on les retire. Avec trois événements, on a trop retiré la zone commune aux trois : on la rajoute.
+    exemple: |
+      On choisit au hasard un entier entre $1$ et $60$. Soient $A$, $B$ et $C$ les événements « il est divisible par $2$ », « par $3$ » et « par $5$ ». Il y a $30$, $20$ et $12$ entiers favorables. Il y en a $10$ divisibles par $6$, $6$ par $10$, $4$ par $15$ et $2$ par $30$. Donc
+      $$\Prob(A \cup B \cup C) = \frac{30 + 20 + 12 - 10 - 6 - 4 + 2}{60} = \frac{44}{60} = \frac{11}{15}.$$
+    enonce: |
+      **Formule du crible, ou de Poincaré (démontrée).** Pour tous événements $A$, $B$ et $C$ :
+      - $\Prob(A \cup B) = \Prob(A) + \Prob(B) - \Prob(A \cap B)$ ;
+      - $\Prob(A \cup B \cup C) = \Prob(A) + \Prob(B) + \Prob(C) - \Prob(A \cap B) - \Prob(A \cap C) - \Prob(B \cap C) + \Prob(A \cap B \cap C)$.
+
+      *Preuve.* $A \cup B$ est l'union disjointe de $A$ et de $B \setminus A$, et $\Prob(B \setminus A) = \Prob(B) - \Prob(A \cap B)$ : on obtient la première formule. On l'applique à $A \cup B$ et $C$ :
+      $$\Prob(A \cup B \cup C) = \Prob(A \cup B) + \Prob(C) - \Prob((A \cap C) \cup (B \cap C)).$$
+      Une dernière application donne $\Prob((A \cap C) \cup (B \cap C)) = \Prob(A \cap C) + \Prob(B \cap C) - \Prob(A \cap B \cap C)$. On remplace, et on obtient le résultat. $\square$
+    piege: |
+      N'oublie pas de rajouter la triple intersection, avec un signe $+$. Et si les événements sont **mutuellement indépendants**, passe plutôt par le contraire : $\Prob(A \cup B \cup C) = 1 - \Prob(\overline{A})\Prob(\overline{B})\Prob(\overline{C})$.
+    question:
+      id: q-pb-crible
+      type: numerique
+      enonce: Trois événements ont chacun la probabilité $0{,}1$. Deux d'entre eux se produisent ensemble avec la probabilité $0{,}03$, quelle que soit la paire, et les trois ensemble avec la probabilité $0{,}01$. Quelle est la probabilité qu'au moins un se produise ?
+      reponse: 0.22
+      tolerance: 0.0001
+      explication: |
+        $3 \times 0{,}1 - 3 \times 0{,}03 + 0{,}01 = 0{,}22$.
+
   - id: conditionnement
     titre: Probabilité conditionnelle et probabilités composées
     intuition: |

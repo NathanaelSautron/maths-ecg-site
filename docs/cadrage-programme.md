@@ -18,12 +18,7 @@ Vérification des modules 1 à 6 par rapport à l'annexe 2 (approfondies) et aux
 ### Contrôle du 26 décembre 2026
 Arrêté du 5 janvier 2021 (NOR ESRS2035776A), publié sur education.gouv.fr. L'annexe 2 a été lue sur des copies en ligne du texte officiel, car le fichier du ministère n'était lisible que jusqu'à l'annexe 1. Lecture par extraction automatique : en cas de doute sur une ligne, revenir au PDF officiel.
 
-Notions du programme encore absentes des cours, ou seulement partielles :
-- **Semestre 1** : formule du crible pour trois événements ; $\cos(a+b)$ et $\sin(a+b)$ ; fonction partie entière ; image d'un segment par une fonction continue ; matrices antisymétriques (vues seulement en exercice).
-- **Semestre 2** : formule de Leibniz ; égalité du rang d'une matrice et de sa transposée.
-- **Semestre 3** : éléments propres de $Q(f)$ pour un polynôme $Q$ ; espérance conditionnelle sachant un événement quelconque (le cours ne traite que $[X = x]$).
-- **Semestre 4** : convergence de $f(X_n)$ vers $f(X)$ pour $f$ continue, en probabilité quand la limite $X$ est aléatoire (le cours ne traite que la limite constante) et en loi.
-- **Travaux pratiques Python** : simulation de la loi de Cauchy par inversion ; fonction `ndtr` de `scipy.special`.
+Les notions qui manquaient ont été ajoutées le même jour : formule du crible à trois événements (0.7) ; image d'un segment, partie entière, $\cos(a+b)$ et $\sin(a+b)$ (0.4) ; matrices antisymétriques et rang de la transposée (0.6) ; formule de Leibniz (3.1) ; éléments propres de $Q(f)$ (1.4) ; espérance sachant un événement (5.2) ; convergence de $f(X_n)$ (6.1) ; loi de Cauchy et `ndtr` (9.4).
 
 ## 3. Carte des 10 modules (50 chapitres)
 La référence exécutable est `content/carte.yaml` :
