@@ -1,0 +1,188 @@
+rappelECT: |
+  **En 3 minutes.**
+  - Un **call** donne le droit d'acheter l'action au prix $K$ : il verse $(S_T - K)_+ = \max(S_T - K, 0)$. Un **put** donne le droit de la vendre : il verse $(K - S_T)_+$.
+  - Une option **européenne** s'exerce à l'échéance $T$ seulement, une **américaine** à tout moment jusqu'à $T$.
+  - Placer $1$ EUR pendant une période au taux $i$ donne $1 + i$. Une somme $x$ reçue dans une période vaut donc $\frac{x}{1 + i}$ aujourd'hui.
+  - Si $N \hookrightarrow \mathcal{B}(n, p)$, alors $\P(N = k) = \binom{n}{k}p^k(1 - p)^{n - k}$ pour $k \in \llbracket 0, n \rrbracket$.
+
+etapes:
+  - id: aoa-une-periode
+    titre: Arbitrage, réplication et probabilité risque-neutre sur une période
+    intuition: |
+      Deux paniers qui contiendront toujours la même chose demain doivent coûter le même prix aujourd'hui. Sinon, on achète le moins cher, on vend le plus cher et on garde la différence sans risque : c'est un **arbitrage**. Pour donner un prix à une option, on fabrique donc un panier d'actions et de cash qui la copie.
+    exemple: |
+      Avec $S_0 = 100$, $u = 1{,}2$, $d = 0{,}9$, $i = 2\,\%$ et un call de prix d'exercice $K = 100$ :
+      $$q = \frac{1{,}02 - 0{,}9}{1{,}2 - 0{,}9} = 0{,}4, \qquad C_0 = \frac{0{,}4 \times 20 + 0{,}6 \times 0}{1{,}02} \approx 7{,}84 \text{ EUR}.$$
+      On retrouve le coût du portefeuille répliquant : $\frac23 \times 100 - 58{,}82$.
+    enonce: |
+      **Modèle.** Sur une période, l'action passe de $S_0 > 0$ à $uS_0$ ou à $dS_0$ avec $0 < d < u$, chacun des deux scénarios ayant une probabilité historique strictement positive. Le cash rapporte le taux $i > -1$. Pas de coûts, pas de dividende, quantités réelles quelconques.
+
+      **Arbitrage** : portefeuille de coût initial nul, dont la valeur finale est toujours $\geqslant 0$ et strictement positive dans au moins un scénario.
+
+      **Théorème 1 (démontré).** Il n'y a pas d'arbitrage si et seulement si $d < 1 + i < u$.
+
+      *Preuve.* Un portefeuille de coût nul contient $\Delta$ actions financées par un emprunt $\Delta S_0$. Sa valeur finale est $\Delta S_0(u - 1 - i)$ ou $\Delta S_0(d - 1 - i)$. Si $d < 1 + i < u$ et $\Delta \neq 0$, ces deux nombres sont de signes stricts opposés : aucun arbitrage. Si $1 + i \leqslant d$, prendre $\Delta = 1$ donne un arbitrage. Si $1 + i \geqslant u$, prendre $\Delta = -1$ en donne un. $\square$
+
+      **Théorème 2 (démontré).** On suppose $d < 1 + i < u$. Soit une option qui verse $V_u$ en cas de hausse et $V_d$ en cas de baisse. Il existe un unique portefeuille répliquant :
+      $$\Delta = \frac{V_u - V_d}{(u - d)S_0}, \qquad B = \frac{uV_d - dV_u}{(u - d)(1 + i)},$$
+      et le seul prix sans arbitrage de l'option est
+      $$V_0 = \Delta S_0 + B = \frac{q\,V_u + (1 - q)V_d}{1 + i}, \qquad q = \frac{1 + i - d}{u - d} \in {]0, 1[}.$$
+
+      *Preuve.* On résout le système linéaire $\Delta uS_0 + (1 + i)B = V_u$ et $\Delta dS_0 + (1 + i)B = V_d$, de déterminant $(1 + i)(u - d)S_0 \neq 0$, puis on regroupe les termes en $V_u$ et $V_d$. Si l'option cotait plus que $V_0$, on la vendrait et on achèterait le portefeuille répliquant : gain sans risque. Si elle cotait moins, on ferait l'inverse. Au prix $V_0$, l'option équivaut à un portefeuille d'actions et de cash : par le théorème 1, aucun arbitrage n'apparaît. $\square$
+
+      Le nombre $q$ s'interprète comme une probabilité de hausse. La probabilité $\mathbb{Q}$ associée est dite **risque-neutre**, car $\E_{\mathbb{Q}}(S_1) = (1 + i)S_0$ : sous $\mathbb{Q}$, l'action rapporte en moyenne le taux sans risque.
+    piege: |
+      $q$ n'est **pas** la probabilité réelle de hausse. C'est un outil de calcul, imposé par $u$, $d$ et $i$. La probabilité historique $p$ sert à mesurer un risque ou à prévoir un rendement, jamais à donner le prix d'une option répliquable.
+    question:
+      id: q-bin-q
+      type: numerique
+      enonce: Une action vaut $50$ EUR et vaudra $60$ EUR ou $45$ EUR dans une période. Le taux sans risque de la période est $5\,\%$. Que vaut la probabilité risque-neutre de hausse $q$ ?
+      reponse: 0.5
+      tolerance: 0.001
+      explication: |
+        $u = 1{,}2$ et $d = 0{,}9$, donc $q = \frac{1{,}05 - 0{,}9}{1{,}2 - 0{,}9} = \frac{0{,}15}{0{,}30} = 0{,}5$. Vérification : $0{,}5 \times 60 + 0{,}5 \times 45 = 52{,}5 = 1{,}05 \times 50$.
+
+  - id: crr-multi-periodes
+    titre: Modèle de Cox-Ross-Rubinstein et récurrence rétrograde
+    viz: arbre-binomial
+    intuition: |
+      Une année avec deux scénarios, c'est trop pauvre. On découpe donc l'échéance en $n$ petites périodes. L'arbre **se recombine** : une hausse puis une baisse mène au même cours qu'une baisse puis une hausse. Il n'a donc que $n + 1$ cours finaux, au lieu de $2^n$. On connaît la valeur de l'option à la fin, et on remonte l'arbre de droite à gauche.
+    exemple: |
+      **Deux périodes**, $S_0 = 100$, $u = 1{,}2$, $d = 0{,}9$, $i = 2\,\%$ par période, call de prix d'exercice $K = 100$. Les cours finaux sont $144$, $108$ et $81$, et les gains $44$, $8$ et $0$. Avec $q = 0{,}4$ :
+      - après une hausse : $\frac{0{,}4 \times 44 + 0{,}6 \times 8}{1{,}02} \approx 21{,}96$ ;
+      - après une baisse : $\frac{0{,}4 \times 8 + 0{,}6 \times 0}{1{,}02} \approx 3{,}14$ ;
+      - à l'origine : $\frac{0{,}4 \times 21{,}96 + 0{,}6 \times 3{,}14}{1{,}02} \approx 10{,}46$ EUR.
+
+      Le vendeur détient d'abord $\Delta_0 = \frac{21{,}96 - 3{,}14}{120 - 90} \approx 0{,}63$ action. Après une hausse, il passe à $1$ action, après une baisse à $\frac{8}{27} \approx 0{,}30$.
+    enonce: |
+      On suppose $d < 1 + i < u$ et on note $S_{k,j} = S_0\,u^j d^{k-j}$ le cours après $k$ périodes dont $j$ hausses ($0 \leqslant j \leqslant k \leqslant n$).
+
+      **Récurrence rétrograde (démontrée, en appliquant le théorème 2 à chaque nœud).** Pour une option européenne de gain final $g(S_n)$ :
+      $$V_{n,j} = g(S_{n,j}), \qquad V_{k,j} = \frac{q\,V_{k+1,j+1} + (1 - q)V_{k+1,j}}{1 + i}.$$
+
+      **Formule fermée (se démontre par récurrence sur $n$).** Sous $\mathbb{Q}$, les hausses sont indépendantes de probabilité $q$. Leur nombre $J_n$ suit $\mathcal{B}(n, q)$, et
+      $$V_0 = \frac{\E_{\mathbb{Q}}(g(S_n))}{(1 + i)^n} = \frac{1}{(1 + i)^n}\sum_{j=0}^n \binom{n}{j}q^j(1 - q)^{n-j}\,g(S_0u^jd^{n-j}).$$
+
+      **Prix actualisé.** Sous $\mathbb{Q}$, $\left(\frac{S_k}{(1 + i)^k}\right)$ est une martingale (chapitre 7.5), donc $\E_{\mathbb{Q}}(S_k) = (1 + i)^k S_0$.
+
+      **Paramètres CRR.** Pour une volatilité annuelle $\sigma > 0$, un taux continu $r$ et une échéance $T$, on pose $\delta = \frac{T}{n}$, $u = e^{\sigma\sqrt{\delta}}$, $d = \frac{1}{u}$ et $1 + i = e^{r\delta}$. La condition d'absence d'arbitrage s'écrit $|r|\sqrt{\delta} < \sigma$ : elle est vraie dès que $n$ est assez grand. Quand $n \to +\infty$, le prix du call converge vers la formule de Black-Scholes *(admis, chapitre 8.6)*.
+    piege: |
+      Ne confonds pas taux annuel et taux de période. Avec $r = 2\,\%$ par an et $n = 50$ pas sur un an, on actualise à chaque nœud par $e^{-0{,}02/50}$, pas par $e^{-0{,}02}$. Autre surprise : le prix CRR **oscille** autour de sa limite selon la parité de $n$. Pour $S_0 = K = 100$, $r = 2\,\%$, $\sigma = 20\,\%$ et $T = 1$, on trouve $8{,}896$ avec $n = 100$ et $8{,}935$ avec $n = 101$, pour une limite de $8{,}916$.
+    question:
+      id: q-bin-deux
+      type: numerique
+      enonce: Dans un arbre à deux périodes, $q = 0{,}5$ et $i = 0$. Une option européenne verse $16$ après deux hausses, $4$ après une hausse et une baisse, et $0$ après deux baisses. Quel est son prix ?
+      reponse: 6
+      tolerance: 0.001
+      explication: |
+        $V_0 = 0{,}25 \times 16 + 2 \times 0{,}25 \times 4 + 0{,}25 \times 0 = 4 + 2 = 6$. Le scénario mixte compte deux fois : hausse-baisse et baisse-hausse.
+
+  - id: americaines-chemin
+    titre: Options américaines et options dépendantes du chemin
+    intuition: |
+      Avec une option américaine, tu te poses à chaque nœud une question simple : « est-ce que j'encaisse maintenant, ou est-ce que j'attends ? ». On garde le plus grand des deux montants. L'arbre résout ce problème en une ligne de code de plus.
+    exemple: |
+      **Put de prix d'exercice $104$**, même arbre à deux périodes ($S_0 = 100$, $u = 1{,}2$, $d = 0{,}9$, $i = 2\,\%$, $q = 0{,}4$). Les gains finaux sont $0$, $0$ et $23$.
+      - Après une baisse ($S = 90$) : attendre vaut $\frac{0{,}6 \times 23}{1{,}02} \approx 13{,}53$, exercer rapporte $104 - 90 = 14$. On **exerce**.
+      - À l'origine : le put américain vaut $\frac{0{,}6 \times 14}{1{,}02} \approx 8{,}24$ EUR (exercer tout de suite ne rapporterait que $4$).
+      - Le put européen, lui, vaut $\frac{0{,}6 \times 13{,}53}{1{,}02} \approx 7{,}96$ EUR. Le droit d'exercer plus tôt vaut donc environ $0{,}28$ EUR.
+    enonce: |
+      **Option américaine de gain $g$** *(récurrence admise : c'est le principe de la programmation dynamique)* :
+      $$V_{n,j} = g(S_{n,j}), \qquad V_{k,j} = \max\!\left(g(S_{k,j})\,,\ \frac{q\,V_{k+1,j+1} + (1 - q)V_{k+1,j}}{1 + i}\right).$$
+
+      **Conséquences (démontrées).**
+      - Une option américaine vaut toujours au moins autant que l'européenne de mêmes caractéristiques (récurrence immédiate sur l'arbre).
+      - **Call sans dividende et $i \geqslant 0$** : il n'est jamais strictement avantageux de l'exercer avant l'échéance. Les calls américain et européen ont le même prix (exercice de palier 4).
+
+      **Option dépendante du chemin.** Son gain dépend de toute la trajectoire $(S_1, \dots, S_n)$. Exemple : le **call asiatique**, qui verse $(\overline{S} - K)_+$ avec $\overline{S} = \frac{1}{n}\sum_{k=1}^n S_k$. Les chemins hausse-baisse et baisse-hausse ne donnent plus le même gain : il faut examiner $2^n$ chemins. Au-delà d'une vingtaine de pas, on préfère Monte-Carlo.
+    piege: |
+      Pour un put américain, comparer « exercer » et « attendre » **à chaque nœud**, pas seulement à l'origine. Et n'applique pas le résultat du call au put : quand le taux est positif, encaisser $K$ plus tôt rapporte des intérêts, donc l'exercice anticipé du put peut être optimal.
+    question:
+      id: q-bin-americaine
+      type: numerique
+      enonce: À un nœud de l'arbre, un put américain de prix d'exercice $60$ porte sur une action qui cote $48$. La valeur d'attente (espérance risque-neutre actualisée) est $11{,}20$. Quelle est la valeur de l'option à ce nœud ?
+      reponse: 12
+      tolerance: 0.001
+      explication: |
+        Exercer rapporte $60 - 48 = 12 > 11{,}20$ : on exerce, et la valeur au nœud est $\max(12\,;\,11{,}20) = 12$.
+
+  - id: monte-carlo-risque-neutre
+    titre: Valorisation Monte-Carlo sous la probabilité risque-neutre
+    intuition: |
+      Le prix est une espérance, et une espérance s'estime par une moyenne (chapitre 9.4). On simule des trajectoires **comme si** l'action rapportait le taux sans risque, on calcule le gain de chacune, on actualise et on moyenne.
+    exemple: |
+      **Call asiatique** sur $12$ relevés mensuels, $S_0 = K = 100$, $r = 2\,\%$, $\sigma = 20\,\%$, $T = 1$. Une simulation d'un million de trajectoires donne environ $5{,}38$ EUR, avec une marge à $95\,\%$ de $0{,}02$ EUR. C'est moins cher que le call européen ($8{,}92$ EUR) : la moyenne des cours fluctue moins que le cours final.
+    enonce: |
+      On admet le modèle de Black-Scholes sous $\mathbb{Q}$ (chapitre 8.6). Pour des dates $t_k = k\delta$, avec $\delta = \frac{T}{m}$ :
+      $$S_{t_{k+1}} = S_{t_k}\exp\!\left(\left(r - \tfrac{\sigma^2}{2}\right)\delta + \sigma\sqrt{\delta}\,Z_{k+1}\right), \qquad Z_1, \dots, Z_m \text{ indépendantes de loi } \mathcal{N}(0, 1).$$
+
+      **Algorithme.**
+      1. Simuler $n$ trajectoires indépendantes.
+      2. Calculer les gains actualisés $Y_i = e^{-rT}g(\text{trajectoire } i)$.
+      3. Prix estimé : $\overline{Y}_n$. Intervalle de confiance asymptotique à $95\,\%$ : $\left[\overline{Y}_n \pm 1{,}96\,\frac{s_n}{\sqrt{n}}\right]$, où $s_n$ est l'écart-type empirique des $Y_i$, valable si $Y$ admet une variance non nulle.
+
+      Pour un gain qui ne dépend que de $S_T$, un seul pas suffit : la formule de simulation est **exacte**, sans erreur de discrétisation. Pour une option à relevés mensuels, on simule exactement aux dates de relevé.
+    piege: |
+      Simuler avec le rendement espéré historique $\mu$ au lieu de $r$ donne un prix faux. Test de contrôle à faire systématiquement : la moyenne de $e^{-rT}S_T$ sur tes trajectoires doit être proche de $S_0$.
+    question:
+      id: q-bin-derive
+      type: qcm
+      enonce: Une action a un rendement espéré historique de $8\,\%$, le taux sans risque est $2\,\%$ et la volatilité $20\,\%$. Pour valoriser un call d'échéance $1$ an, on simule $S_1 = S_0\exp(a + 0{,}2Z)$. Que vaut $a$ ?
+      choix:
+        - $0{,}08$
+        - $0{,}06$
+        - $0{,}02$
+        - $0$
+      reponses: [3]
+      explication: |
+        Sous la probabilité risque-neutre, $a = r - \frac{\sigma^2}{2} = 0{,}02 - \frac{0{,}04}{2} = 0$. Le rendement historique de $8\,\%$ n'intervient pas.
+
+  - id: reduction-variance
+    titre: "Réduire la variance : variables antithétiques et variable de contrôle"
+    intuition: |
+      Diviser l'erreur par $10$ en simulant $100$ fois plus coûte cher. Deux astuces rendent chaque simulation plus informative. **Antithétique** : à chaque tirage $Z$, on associe son opposé $-Z$, et les erreurs se compensent en partie. **Contrôle** : on simule en même temps une quantité dont on connaît déjà l'espérance, et on corrige le résultat avec l'erreur observée dessus.
+    exemple: |
+      Pour le call $S_0 = K = 100$, $r = 2\,\%$, $\sigma = 20\,\%$, $T = 1$, un calcul d'intégrales donne :
+      - variance d'un gain actualisé : $\V(Y) \approx 190{,}4$ ;
+      - **antithétique** : corrélation entre $Y(Z)$ et $Y(-Z)$ d'environ $-0{,}418$. Une paire a une variance de $\frac{190{,}4}{2}(1 - 0{,}418) \approx 55{,}4$, contre $95{,}2$ pour deux tirages indépendants : gain d'un facteur $1{,}72$ ;
+      - **contrôle** par $X = e^{-rT}S_T$ : corrélation d'environ $0{,}905$, donc variance multipliée par $1 - 0{,}905^2 \approx 0{,}181$, soit un gain d'un facteur $5{,}5$.
+    enonce: |
+      Soit $Y$ une variable admettant une variance $\sigma_Y^2 > 0$, dont on veut estimer l'espérance.
+
+      **Variables antithétiques (démontré).** Soit $Y = h(Z)$ avec $Z \hookrightarrow \mathcal{N}(0, 1)$, et $Y' = h(-Z)$. Comme $-Z$ a la même loi que $Z$, $A = \frac{Y + Y'}{2}$ vérifie $\E(A) = \E(Y)$ et
+      $$\V(A) = \frac{\sigma_Y^2}{2}(1 + \rho), \qquad \rho = \rho(Y, Y').$$
+      À nombre de calculs égal, on gagne si et seulement si $\rho < 0$. C'est le cas dès que $h$ est monotone et non constante (inégalité large démontrée en exercice).
+
+      **Variable de contrôle (démontré).** Soit $X$ une variable de variance $\sigma_X^2 > 0$ dont l'espérance est **connue**. Pour $b \in \R$, on pose $Y_b = Y - b(X - \E(X))$. Alors $\E(Y_b) = \E(Y)$ et $\V(Y_b)$ est minimale pour
+      $$b^* = \frac{\Cov(X, Y)}{\V(X)}, \qquad \V(Y_{b^*}) = \sigma_Y^2\,(1 - \rho(X, Y)^2).$$
+      C'est exactement la pente de la régression linéaire de $Y$ sur $X$ (chapitre 6.3).
+
+      En pratique, on estime $b^*$ sur l'échantillon. Cela introduit un biais, négligeable devant l'erreur standard quand $n$ est grand *(admis)*.
+    piege: |
+      Avec des variables antithétiques, $Y_i$ et $Y'_i$ ne sont **pas** indépendantes. L'erreur standard se calcule donc sur les $n$ moyennes de paires $A_i$, pas sur les $2n$ valeurs mélangées.
+    question:
+      id: q-bin-controle
+      type: numerique
+      enonce: Une variable de contrôle a une corrélation de $0{,}8$ avec le gain simulé. Par combien multiplie-t-elle la variance de l'estimateur (avec $b = b^*$) ?
+      reponse: 0.36
+      tolerance: 0.001
+      explication: |
+        Le facteur est $1 - \rho^2 = 1 - 0{,}64 = 0{,}36$.
+
+methodes:
+  - id: m-bin-repliquer
+    si: On te demande le prix d'une option sur une période.
+    alors: |
+      1) Vérifie $d < 1 + i < u$. 2) Calcule les gains $V_u$ et $V_d$. 3) Donne $\Delta = \frac{V_u - V_d}{(u - d)S_0}$ et déduis $B$ de l'équation du scénario de baisse. 4) Prix : $\Delta S_0 + B$. Contrôle avec $\frac{qV_u + (1 - q)V_d}{1 + i}$.
+  - id: m-bin-arbre
+    si: On te donne un arbre à plusieurs périodes.
+    alors: |
+      Écris les cours, puis les gains de la dernière colonne. Remonte colonne par colonne avec $\frac{qV^{\text{haut}} + (1 - q)V^{\text{bas}}}{1 + i}$. Pour une option américaine, prends à chaque nœud le maximum avec le gain immédiat.
+  - id: m-bin-parite
+    si: Tu connais le prix du call européen et tu veux celui du put de mêmes caractéristiques.
+    alors: |
+      Applique la parité $C_0 - P_0 = S_0 - \frac{K}{(1 + i)^n}$, conséquence de $(x)_+ - (-x)_+ = x$ et de $\E_{\mathbb{Q}}(S_n) = (1 + i)^nS_0$ (action sans dividende).
+  - id: m-bin-reduction
+    si: La marge d'erreur Monte-Carlo est trop grande.
+    alors: |
+      Cherche d'abord une variable de contrôle très corrélée au gain et d'espérance connue (le cours actualisé, d'espérance $S_0$ sans dividende, est toujours disponible, mais son efficacité dépend de sa corrélation avec le gain). Sinon, utilise $Z$ et $-Z$ si le gain est monotone en $Z$. N'augmente $n$ qu'ensuite.

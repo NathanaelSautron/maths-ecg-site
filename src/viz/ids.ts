@@ -38,5 +38,6 @@ export const VIZ_IDS = [
   'sml-alpha-beta',
   'var-expected-shortfall',
   'monte-carlo-convergence',
+  'arbre-binomial',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

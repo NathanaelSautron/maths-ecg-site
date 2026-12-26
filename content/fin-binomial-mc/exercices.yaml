@@ -1,0 +1,163 @@
+exercices:
+  - id: ex-bin-une-periode
+    palier: 1
+    minutes: 12
+    titre: Répliquer un call et un put sur une période
+    enonce: |
+      Une action vaut $50$ EUR. Dans une période, elle vaudra $55$ EUR ou $47{,}50$ EUR. Le taux sans risque de la période est $1\,\%$.
+      1. Vérifier l'absence d'opportunité d'arbitrage et calculer la probabilité risque-neutre $q$ de hausse.
+      2. Déterminer le portefeuille répliquant d'un call européen de prix d'exercice $50$ EUR, puis son prix.
+      3. Calculer le prix du put européen de même prix d'exercice et vérifier la parité call-put.
+    indices:
+      - |
+        Commence par écrire $u = \frac{55}{50}$ et $d = \frac{47{,}5}{50}$, puis compare-les à $1 + i$.
+      - |
+        Le call verse $5$ EUR ou $0$ EUR. Résous $55\Delta + 1{,}01B = 5$ et $47{,}5\Delta + 1{,}01B = 0$.
+      - |
+        La parité s'écrit $C_0 - P_0 = S_0 - \frac{K}{1 + i}$.
+    correction: |
+      1. On a $u = 1{,}1$, $d = 0{,}95$ et $1 + i = 1{,}01$, donc $d < 1 + i < u$ : il n'y a pas d'arbitrage. De plus $q = \frac{1{,}01 - 0{,}95}{1{,}1 - 0{,}95} = \frac{0{,}06}{0{,}15} = 0{,}4$.
+      2. Le call verse $5$ EUR en cas de hausse et $0$ sinon. Par différence des deux équations, $7{,}5\,\Delta = 5$, donc $\Delta = \frac{2}{3}$. Puis $B = -\frac{47{,}5 \times \frac23}{1{,}01} \approx -31{,}353$ EUR. Le prix est
+         $$C_0 = \frac{2}{3} \times 50 - 31{,}353 \approx 1{,}980 \text{ EUR}.$$
+         Contrôle : $\frac{0{,}4 \times 5}{1{,}01} \approx 1{,}980$.
+      3. Le put verse $0$ ou $2{,}50$ EUR, donc $P_0 = \frac{0{,}6 \times 2{,}5}{1{,}01} \approx 1{,}485$ EUR. Parité : $C_0 - P_0 \approx 0{,}495$ et $50 - \frac{50}{1{,}01} \approx 0{,}495$. Les deux membres coïncident.
+    bareme:
+      - critere: Condition $d < 1 + i < u$ vérifiée et $q = 0{,}4$
+        points: 3
+      - critere: Portefeuille répliquant ($\Delta = \frac23$, $B \approx -31{,}35$) et prix $1{,}98$ EUR
+        points: 4
+      - critere: Prix du put $1{,}485$ EUR et parité vérifiée
+        points: 3
+    etapes: [aoa-une-periode]
+
+  - id: ex-bin-put-americain
+    palier: 2
+    minutes: 18
+    titre: Put américain dans un arbre à deux périodes
+    enonce: |
+      Une action vaut $S_0 = 80$ EUR. À chaque période, elle est multipliée par $u = 1{,}25$ ou par $d = 0{,}8$. Le taux sans risque est $5\,\%$ par période.
+      1. Construire l'arbre des cours et calculer $q$.
+      2. Calculer le prix du put européen d'échéance deux périodes et de prix d'exercice $K = 90$ EUR.
+      3. Calculer le prix du put américain de mêmes caractéristiques. À quels nœuds l'exercice anticipé est-il optimal ?
+      4. Combien vaut le droit d'exercer avant l'échéance ?
+    indices:
+      - |
+        $ud = 1$ : l'arbre revient à $80$ après une hausse et une baisse.
+      - |
+        $q = \frac{1{,}05 - 0{,}8}{0{,}45} = \frac{5}{9}$. Commence par les gains de la dernière date.
+      - |
+        Après une baisse, compare $90 - 64 = 26$ avec la valeur d'attente.
+    correction: |
+      1. Les cours sont $80$, puis $100$ et $64$, puis $125$, $80$ et $51{,}20$ EUR. Comme $0{,}8 < 1{,}05 < 1{,}25$, il n'y a pas d'arbitrage et $q = \frac{0{,}25}{0{,}45} = \frac{5}{9}$.
+      2. Les gains finaux sont $0$, $10$ et $38{,}80$ EUR. Par récurrence rétrograde :
+         - après une hausse : $\frac{\frac{4}{9} \times 10}{1{,}05} \approx 4{,}233$ ;
+         - après une baisse : $\frac{\frac{5}{9} \times 10 + \frac{4}{9} \times 38{,}8}{1{,}05} = \frac{22{,}8}{1{,}05} \approx 21{,}714$ ;
+         - à l'origine : $\frac{\frac{5}{9} \times 4{,}233 + \frac{4}{9} \times 21{,}714}{1{,}05} \approx 11{,}431$ EUR.
+      3. On compare à chaque nœud avec le gain immédiat.
+         - Après une hausse ($S = 100$) : gain immédiat nul, on attend, valeur $4{,}233$.
+         - Après une baisse ($S = 64$) : gain immédiat $26 > 21{,}714$, on **exerce**, valeur $26$.
+         - À l'origine : valeur d'attente $\frac{\frac{5}{9} \times 4{,}233 + \frac{4}{9} \times 26}{1{,}05} \approx 13{,}245$, supérieure au gain immédiat $10$. On attend.
+
+         Le put américain vaut environ $13{,}24$ EUR, et le seul exercice anticipé optimal a lieu après une baisse à la première période.
+      4. Le droit d'exercice anticipé vaut $13{,}245 - 11{,}431 \approx 1{,}81$ EUR.
+    bareme:
+      - critere: Arbre complet et $q = \frac59$
+        points: 2
+      - critere: Récurrence rétrograde et put européen à $11{,}43$ EUR
+        points: 3
+      - critere: Comparaison à chaque nœud et put américain à $13{,}24$ EUR
+        points: 4
+      - critere: Prime d'exercice anticipé de $1{,}81$ EUR
+        points: 1
+    etapes: [crr-multi-periodes, americaines-chemin]
+
+  - id: ex-bin-reduction
+    palier: 3
+    minutes: 30
+    titre: Pourquoi les variables antithétiques et de contrôle fonctionnent
+    enonce: |
+      Soit $h : \R \to \R$ une fonction croissante telle que $h(Z)$ admette une variance, où $Z \hookrightarrow \mathcal{N}(0, 1)$. On pose $Y = h(Z)$, $Y' = h(-Z)$ et on note $\sigma_Y^2 = \V(Y)$.
+      1. Montrer que $\E\left(\frac{Y + Y'}{2}\right) = \E(Y)$ et exprimer $\V\left(\frac{Y + Y'}{2}\right)$ en fonction de $\sigma_Y^2$ et de $\Cov(Y, Y')$.
+      2. Soit $Z_1$ et $Z_2$ deux variables indépendantes de même loi que $Z$. Déterminer le signe de $D = (h(Z_1) - h(Z_2))(h(-Z_1) - h(-Z_2))$.
+      3. Montrer que $\E(D) = 2\Cov(Y, Y')$. Conclure.
+      4. Soit $X$ une variable de variance non nulle et d'espérance connue. Déterminer le réel $b$ qui minimise $\V(Y - b(X - \E(X)))$ et la valeur du minimum.
+      5. Application : $\V(Y) = 190{,}4$, $\V(X) = 408{,}1$ et $\Cov(X, Y) = 252{,}2$. Calculer $b^*$, puis le facteur de réduction de la variance. À précision égale, par combien divise-t-on le nombre de simulations ?
+    indices:
+      - |
+        $-Z$ a la même loi que $Z$, donc $Y'$ a la même espérance et la même variance que $Y$.
+      - |
+        Si $Z_1 \geqslant Z_2$, alors $h(Z_1) \geqslant h(Z_2)$ et $h(-Z_1) \leqslant h(-Z_2)$. Développe ensuite $D$ et prends l'espérance.
+      - |
+        $\V(Y - bX) = b^2\V(X) - 2b\Cov(X, Y) + \V(Y)$ est un trinôme du second degré en $b$.
+    correction: |
+      1. Par symétrie de la loi normale centrée, $-Z$ suit la même loi que $Z$. Donc $Y'$ a la même loi que $Y$ : $\E(Y') = \E(Y)$ et $\V(Y') = \sigma_Y^2$. Par linéarité, $\E\left(\frac{Y + Y'}{2}\right) = \E(Y)$. Comme $Y$ et $Y'$ admettent une variance, leur covariance existe et
+         $$\V\left(\frac{Y + Y'}{2}\right) = \frac{1}{4}\left(2\sigma_Y^2 + 2\Cov(Y, Y')\right) = \frac{\sigma_Y^2 + \Cov(Y, Y')}{2}.$$
+      2. Si $Z_1 \geqslant Z_2$, la croissance de $h$ donne $h(Z_1) - h(Z_2) \geqslant 0$. Comme $-Z_1 \leqslant -Z_2$, elle donne aussi $h(-Z_1) - h(-Z_2) \leqslant 0$. Donc $D \leqslant 0$. Le cas $Z_1 \leqslant Z_2$ est symétrique. Ainsi $D \leqslant 0$ toujours.
+      3. On développe : $D = h(Z_1)h(-Z_1) + h(Z_2)h(-Z_2) - h(Z_1)h(-Z_2) - h(Z_2)h(-Z_1)$. Tous ces produits de variables admettant une variance ont une espérance. Les deux premiers ont pour espérance $\E(YY')$. Par **indépendance** de $Z_1$ et $Z_2$, les deux derniers ont pour espérance $\E(Y)\E(Y')$. Donc
+         $$\E(D) = 2\E(YY') - 2\E(Y)\E(Y') = 2\Cov(Y, Y').$$
+         Comme $D \leqslant 0$, $\Cov(Y, Y') \leqslant 0$ par positivité de l'espérance. D'où $\V\left(\frac{Y + Y'}{2}\right) \leqslant \frac{\sigma_Y^2}{2}$ : la paire antithétique fait toujours au moins aussi bien que deux tirages indépendants.
+      4. Ajouter une constante ne change pas la variance, donc on minimise $f(b) = b^2\V(X) - 2b\Cov(X, Y) + \V(Y)$. Comme $\V(X) > 0$, ce trinôme admet un unique minimum en $b^* = \frac{\Cov(X, Y)}{\V(X)}$, et
+         $$f(b^*) = \V(Y) - \frac{\Cov(X, Y)^2}{\V(X)}.$$
+         Si de plus $\V(Y) > 0$, on obtient $f(b^*) = \V(Y)(1 - \rho(X, Y)^2)$.
+      5. $b^* = \frac{252{,}2}{408{,}1} \approx 0{,}618$ et $\rho^2 = \frac{252{,}2^2}{408{,}1 \times 190{,}4} \approx 0{,}8186$. La variance est multipliée par $1 - \rho^2 \approx 0{,}181$. À précision égale, on divise donc le nombre de simulations par $\frac{1}{0{,}181} \approx 5{,}5$.
+    bareme:
+      - critere: Espérance et variance de la moyenne de la paire
+        points: 2
+      - critere: Signe de $D$ justifié par la croissance de $h$
+        points: 2
+      - critere: Calcul de $\E(D)$ avec l'indépendance, et conclusion sur la covariance
+        points: 2.5
+      - critere: Trinôme en $b$, valeur $b^*$ et minimum
+        points: 2
+      - critere: Application numérique ($0{,}618$ et facteur $5{,}5$)
+        points: 1.5
+    etapes: [reduction-variance]
+
+  - id: ex-bin-call-americain
+    palier: 4
+    minutes: 40
+    titre: Un call américain sans dividende ne s'exerce pas avant l'échéance
+    origine: type concours
+    enonce: |
+      On considère le modèle de Cox-Ross-Rubinstein à $n$ périodes ($n \in \N^*$), avec $0 < d < 1 + i < u$ et $i \geqslant 0$. Sous la probabilité risque-neutre $\mathbb{Q}$, on a $S_k = S_0\,u^{J_k}d^{k - J_k}$, où $J_k$ est le nombre de hausses sur les $k$ premières périodes et $q = \frac{1 + i - d}{u - d}$. L'action ne verse pas de dividende.
+      1. Donner la loi de $J_n$ sous $\mathbb{Q}$. En déduire, par le théorème de transfert et la formule du binôme, que $\E_{\mathbb{Q}}(S_n) = (1 + i)^nS_0$.
+      2. On note $C_0$ et $P_0$ les prix du call et du put européens de prix d'exercice $K > 0$ et d'échéance $n$. Établir la parité $C_0 - P_0 = S_0 - \frac{K}{(1 + i)^n}$.
+      3. En déduire que $C_0 \geqslant \left(S_0 - \frac{K}{(1 + i)^n}\right)_+$.
+      4. En appliquant ce résultat à une date $k < n$, montrer que la valeur du call européen à cette date vérifie $C_k \geqslant (S_k - K)_+$.
+      5. Montrer par récurrence descendante que le call américain et le call européen ont la même valeur à chaque nœud.
+      6. L'argument s'adapte-t-il au put ? Justifier avec $i > 0$ et un cours très proche de $0$.
+    indices:
+      - |
+        $\E_{\mathbb{Q}}(S_n) = S_0\sum_{j=0}^n \binom{n}{j}(qu)^j((1 - q)d)^{n - j}$. Que vaut $qu + (1 - q)d$ ?
+      - |
+        Pour tout réel $x$, $(x)_+ - (-x)_+ = x$. Applique-le à $x = S_n - K$.
+      - |
+        Pour la question 5, l'hypothèse de récurrence dit que la valeur d'attente du call américain à la date $k$ est exactement $C_k$.
+    correction: |
+      1. Sous $\mathbb{Q}$, les $n$ mouvements sont indépendants, chacun étant une hausse avec probabilité $q$ : $J_n \hookrightarrow \mathcal{B}(n, q)$. Par le théorème de transfert (univers fini, l'espérance existe),
+         $$\E_{\mathbb{Q}}(S_n) = S_0\sum_{j=0}^n \binom{n}{j}(qu)^j\bigl((1 - q)d\bigr)^{n - j} = S_0\bigl(qu + (1 - q)d\bigr)^n.$$
+         Or $qu + (1 - q)d = d + q(u - d) = d + (1 + i - d) = 1 + i$. Donc $\E_{\mathbb{Q}}(S_n) = (1 + i)^nS_0$.
+      2. Pour tout $x \in \R$, $(x)_+ - (-x)_+ = x$. Avec $x = S_n - K$, on obtient $(S_n - K)_+ - (K - S_n)_+ = S_n - K$. On prend l'espérance sous $\mathbb{Q}$ et on divise par $(1 + i)^n$ :
+         $$C_0 - P_0 = \frac{\E_{\mathbb{Q}}(S_n) - K}{(1 + i)^n} = S_0 - \frac{K}{(1 + i)^n}.$$
+      3. $P_0$ est l'espérance actualisée d'une variable positive, donc $P_0 \geqslant 0$ et $C_0 \geqslant S_0 - \frac{K}{(1 + i)^n}$. De même $C_0 \geqslant 0$. Donc $C_0$ est supérieur au plus grand de ces deux nombres.
+      4. À la date $k$, dans un nœud de cours $S_k$, le reste de l'arbre est un modèle CRR à $n - k$ périodes issu de $S_k$. La question 3 donne $C_k \geqslant \left(S_k - \frac{K}{(1 + i)^{n - k}}\right)_+$. Comme $i \geqslant 0$, $\frac{K}{(1 + i)^{n - k}} \leqslant K$. La fonction $x \mapsto (x)_+$ est croissante, donc $C_k \geqslant (S_k - K)_+$.
+      5. On note $A_k$ la valeur du call américain à la date $k$. Montrons que $A_k = C_k$ en tout nœud, pour $k$ allant de $n$ à $0$.
+         - *Initialisation* : $A_n = (S_n - K)_+ = C_n$.
+         - *Hérédité* : supposons $A_{k+1} = C_{k+1}$ en tout nœud, avec $0 \leqslant k < n$. La valeur d'attente du call américain est l'espérance risque-neutre actualisée de $A_{k+1} = C_{k+1}$, c'est-à-dire $C_k$. Donc $A_k = \max((S_k - K)_+, C_k) = C_k$ d'après la question 4.
+
+         Par récurrence, les deux options ont la même valeur à chaque nœud. Exercer avant l'échéance n'est donc jamais strictement avantageux.
+      6. Non. Pour le put, la même méthode donne $P_k \geqslant \left(\frac{K}{(1 + i)^{n - k}} - S_k\right)_+$, et cette fois $\frac{K}{(1 + i)^{n - k}} < K$ lorsque $i > 0$ et $k < n$ : la minoration ne suffit plus. Et de fait, comme $(K - S_n)_+ \leqslant K$, on a $P_k \leqslant \frac{K}{(1 + i)^{n - k}} < K$. Si $S_k$ est assez proche de $0$, le gain immédiat $K - S_k$ dépasse $P_k$ : exercer tout de suite est préférable à la détention du put européen. Le put américain vaut alors strictement plus que l'européen à ce nœud.
+    bareme:
+      - critere: Loi binomiale, transfert et $\E_{\mathbb{Q}}(S_n) = (1 + i)^nS_0$
+        points: 2
+      - critere: Parité call-put démontrée
+        points: 1.5
+      - critere: Minoration de $C_0$ avec la partie positive
+        points: 1
+      - critere: Passage à la date $k$ et rôle de l'hypothèse $i \geqslant 0$
+        points: 1.5
+      - critere: Récurrence descendante complète
+        points: 2.5
+      - critere: Majoration du put par $\frac{K}{(1+i)^{n-k}}$ et conclusion
+        points: 1.5
+    etapes: [crr-multi-periodes, americaines-chemin]

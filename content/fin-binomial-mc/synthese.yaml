@@ -1,0 +1,23 @@
+resume: "Le prix d'une option est le coût de sa réplication. On le calcule comme une espérance actualisée sous la probabilité risque-neutre : exactement par un arbre, ou approximativement par simulation."
+sections:
+  - titre: Une période
+    statut: demontre
+    contenu: |
+      Absence d'arbitrage : $d < 1 + i < u$. Alors $q = \frac{1 + i - d}{u - d}$, $\Delta = \frac{V_u - V_d}{(u - d)S_0}$ et $V_0 = \frac{qV_u + (1 - q)V_d}{1 + i}$. La probabilité historique n'intervient pas.
+  - titre: Modèle CRR à n périodes
+    statut: demontre
+    contenu: |
+      $S_{k,j} = S_0u^jd^{k-j}$, récurrence rétrograde depuis l'échéance, et $V_0 = \frac{\E_{\mathbb{Q}}(g(S_n))}{(1 + i)^n}$ avec $J_n \hookrightarrow \mathcal{B}(n, q)$. Parité : $C_0 - P_0 = S_0 - \frac{K}{(1 + i)^n}$. En pratique, $u = e^{\sigma\sqrt{\delta}} = \frac1d$ et $1 + i = e^{r\delta}$.
+  - titre: Options américaines
+    statut: admis
+    contenu: |
+      À chaque nœud : maximum entre le gain immédiat et la valeur d'attente. Sans dividende et avec $i \geqslant 0$, le call américain vaut le call européen (démontré en exercice). C'est faux en général pour le put quand $i > 0$.
+  - titre: Monte-Carlo risque-neutre
+    statut: simplifie
+    contenu: |
+      Simuler avec la dérive $r - \frac{\sigma^2}{2}$, actualiser, moyenner, donner $\pm 1{,}96\,\frac{s_n}{\sqrt{n}}$ ($s_n$ : écart-type empirique des gains). Contrôle : la moyenne de $e^{-rT}S_T$ doit être proche de $S_0$.
+  - titre: Réduction de variance
+    statut: demontre
+    contenu: |
+      - Antithétique : $\V = \frac{\sigma_Y^2}{2}(1 + \rho)$ par paire, utile si $\rho < 0$.
+      - Contrôle : $Y - b^*(X - \E(X))$ avec $b^* = \frac{\Cov(X, Y)}{\V(X)}$, variance multipliée par $1 - \rho^2$.

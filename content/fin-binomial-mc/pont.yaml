@@ -1,0 +1,22 @@
+pont:
+  titre: De l'arbre à la salle de marché
+  sections:
+    - titre: Historique ou risque-neutre, deux métiers
+      horsProgramme: true
+      contenu: |
+        Le vendeur d'options raisonne sous $\mathbb{Q}$ : il cherche le coût de la réplication. Le gérant de portefeuille et le gestionnaire de risques raisonnent sous la probabilité historique $\P$ : ils cherchent un rendement espéré et des scénarios de perte. Un même desk utilise donc deux simulateurs différents pour une même action, qui ne diffèrent que par la dérive.
+    - titre: Arbre ou Monte-Carlo
+      horsProgramme: true
+      contenu: |
+        - **Arbre** : idéal pour l'exercice anticipé et une seule source de risque. Son coût est de l'ordre de $\frac{n^2}{2}$ opérations.
+        - **Monte-Carlo** : idéal pour les gains dépendant du chemin ou de nombreux actifs. L'exercice anticipé y est plus délicat : il faut estimer la valeur d'attente par régression (méthode de Longstaff-Schwartz).
+    - titre: Limites du modèle
+      horsProgramme: true
+      contenu: |
+        - La réplication parfaite suppose un marché sans coûts de transaction, une liquidité illimitée et un emprunt au taux sans risque.
+        - Dès qu'il y a **trois** scénarios possibles sur une période (un saut, par exemple), l'action et le cash ne suffisent plus à répliquer une option quelconque. Le marché est dit incomplet et le prix sans arbitrage n'est en général plus unique.
+        - Les accroissements sont supposés indépendants, de volatilité constante. Les données montrent des grappes de volatilité et des queues épaisses (chapitre 7.6).
+    - titre: "Lien avec l'IA : programmation dynamique"
+      horsProgramme: true
+      contenu: |
+        La formule « valeur = maximum entre encaisser et attendre » est une **équation de Bellman**. L'apprentissage par renforcement résout le même type d'équation, mais sans connaître les probabilités de transition : il les remplace par des simulations et approche la valeur d'attente par un réseau de neurones ou une régression.

@@ -1,0 +1,162 @@
+code:
+  - id: py-bin-crr
+    langage: python
+    titre: Arbre CRR pour options européennes et américaines
+    consigne: |
+      Complète `prix_crr(S0, K, r, sigma, T, n, option, americaine)` : calcule $u$, $d$, $q$, les gains de la dernière colonne, puis remonte l'arbre. Indice $j$ = nombre de hausses. Pour une option américaine, prends à chaque date le maximum avec le gain immédiat.
+    code: |
+      import numpy as np
+
+      def gain(S, K, option):
+          if option == "call":
+              return np.maximum(S - K, 0)
+          return np.maximum(K - S, 0)
+
+      def prix_crr(S0, K, r, sigma, T, n, option, americaine):
+          delta = T / n
+          u = np.exp(sigma * np.sqrt(delta))
+          d = 1 / u
+          # À COMPLÉTER : probabilité risque-neutre q, puis récurrence rétrograde
+          return 0.0
+
+      call = prix_crr(100, 100, 0.02, 0.2, 1, 500, "call", False)
+      put_eu = prix_crr(100, 100, 0.02, 0.2, 1, 500, "put", False)
+      put_am = prix_crr(100, 100, 0.02, 0.2, 1, 500, "put", True)
+      print(f"Call : {call:.4f} | put européen : {put_eu:.4f} | put américain : {put_am:.4f}")
+    solution: |
+      import numpy as np
+
+      def gain(S, K, option):
+          if option == "call":
+              return np.maximum(S - K, 0)
+          return np.maximum(K - S, 0)
+
+      def prix_crr(S0, K, r, sigma, T, n, option, americaine):
+          delta = T / n
+          u = np.exp(sigma * np.sqrt(delta))
+          d = 1 / u
+          q = (np.exp(r * delta) - d) / (u - d)
+          j = np.arange(n + 1)
+          V = gain(S0 * u**(2.0 * j - n), K, option)
+          for k in range(n - 1, -1, -1):
+              V = np.exp(-r * delta) * (q * V[1:] + (1 - q) * V[:-1])
+              if americaine:
+                  j = np.arange(k + 1)
+                  V = np.maximum(V, gain(S0 * u**(2.0 * j - k), K, option))
+          return V[0]
+
+      call = prix_crr(100, 100, 0.02, 0.2, 1, 500, "call", False)
+      put_eu = prix_crr(100, 100, 0.02, 0.2, 1, 500, "put", False)
+      put_am = prix_crr(100, 100, 0.02, 0.2, 1, 500, "put", True)
+      print(f"Call : {call:.4f} | put européen : {put_eu:.4f} | put américain : {put_am:.4f}")
+    test: |
+      assert abs(call - 8.9121) < 1e-3, "call attendu : 8,9121"
+      assert abs(call - put_eu - (100 - 100 * np.exp(-0.02))) < 1e-8, "la parité call-put doit être vérifiée"
+      assert abs(put_am - 7.1086) < 1e-3, "put américain attendu : 7,1086"
+      call_am = prix_crr(100, 100, 0.02, 0.2, 1, 500, "call", True)
+      assert abs(call_am - call) < 1e-9, "sans dividende, call américain = call européen"
+
+  - id: py-bin-asiatique
+    langage: python
+    titre: Call asiatique par Monte-Carlo
+    consigne: |
+      Complète `call_asiatique(S0, K, r, sigma, T, m, n, rng)` : simule $n$ trajectoires aux $m$ dates de relevé sous la probabilité risque-neutre, puis renvoie le prix estimé et la marge d'erreur à $95\,\%$. Les cours aux dates $t_1, \dots, t_m$ s'obtiennent avec `np.cumsum(..., axis=1)` sur les log-rendements.
+    code: |
+      import numpy as np
+
+      def call_asiatique(S0, K, r, sigma, T, m, n, rng):
+          delta = T / m
+          Z = rng.normal(0, 1, (n, m))
+          # À COMPLÉTER : trajectoires S (n lignes, m colonnes), moyennes, gains actualisés
+          return 0.0, 0.0
+
+      rng = np.random.default_rng(2)
+      prix, marge = call_asiatique(100, 100, 0.02, 0.2, 1, 12, 100000, rng)
+      print(f"Call asiatique : {prix:.3f} EUR, à {marge:.3f} près (95 %)")
+    solution: |
+      import numpy as np
+
+      def call_asiatique(S0, K, r, sigma, T, m, n, rng):
+          delta = T / m
+          Z = rng.normal(0, 1, (n, m))
+          pas = (r - sigma**2 / 2) * delta + sigma * np.sqrt(delta) * Z
+          S = S0 * np.exp(np.cumsum(pas, axis=1))
+          moyennes = np.mean(S, axis=1)
+          y = np.exp(-r * T) * np.maximum(moyennes - K, 0)
+          return np.mean(y), 1.96 * np.std(y, ddof=1) / np.sqrt(n)
+
+      rng = np.random.default_rng(2)
+      prix, marge = call_asiatique(100, 100, 0.02, 0.2, 1, 12, 100000, rng)
+      print(f"Call asiatique : {prix:.3f} EUR, à {marge:.3f} près (95 %)")
+    test: |
+      assert abs(prix - 5.38) < 0.15, "le prix attendu est voisin de 5,38 EUR"
+      assert 0.04 < marge < 0.06, "la marge attendue est voisine de 0,05 EUR"
+
+  - id: py-bin-variance
+    langage: python
+    titre: Comparer trois estimateurs du même call
+    consigne: |
+      À partir du même nombre $n$ de tirages gaussiens utilisés, compare les erreurs standard :
+      1. `se_brut` : estimateur ordinaire sur $n$ tirages ;
+      2. `se_anti` : $n/2$ paires $(Z, -Z)$, avec l'erreur standard calculée sur les **moyennes de paires** ;
+      3. `se_ctrl` : variable de contrôle $X = e^{-rT}S_T$ avec le coefficient $b^*$ estimé.
+    code: |
+      import numpy as np
+
+      S0, K, r, sigma, T = 100, 100, 0.02, 0.2, 1
+      n = 100000
+      rng = np.random.default_rng(3)
+
+      def X_et_Y(z):
+          ST = S0 * np.exp((r - sigma**2 / 2) * T + sigma * np.sqrt(T) * z)
+          return np.exp(-r * T) * ST, np.exp(-r * T) * np.maximum(ST - K, 0)
+
+      z = rng.normal(0, 1, n)
+      x, y = X_et_Y(z)
+      prix_brut = np.mean(y)
+      se_brut = np.std(y, ddof=1) / np.sqrt(n)
+
+      # À COMPLÉTER : variables antithétiques avec z[:n // 2] et -z[:n // 2]
+      prix_anti, se_anti = 0.0, 1.0
+      # À COMPLÉTER : variable de contrôle, E(X) = S0
+      prix_ctrl, se_ctrl = 0.0, 1.0
+
+      print(f"Brut         : {prix_brut:.4f} (erreur standard {se_brut:.4f})")
+      print(f"Antithétique : {prix_anti:.4f} (erreur standard {se_anti:.4f})")
+      print(f"Contrôle     : {prix_ctrl:.4f} (erreur standard {se_ctrl:.4f})")
+    solution: |
+      import numpy as np
+
+      S0, K, r, sigma, T = 100, 100, 0.02, 0.2, 1
+      n = 100000
+      rng = np.random.default_rng(3)
+
+      def X_et_Y(z):
+          ST = S0 * np.exp((r - sigma**2 / 2) * T + sigma * np.sqrt(T) * z)
+          return np.exp(-r * T) * ST, np.exp(-r * T) * np.maximum(ST - K, 0)
+
+      z = rng.normal(0, 1, n)
+      x, y = X_et_Y(z)
+      prix_brut = np.mean(y)
+      se_brut = np.std(y, ddof=1) / np.sqrt(n)
+
+      z1 = z[:n // 2]
+      a = (X_et_Y(z1)[1] + X_et_Y(-z1)[1]) / 2
+      prix_anti = np.mean(a)
+      se_anti = np.std(a, ddof=1) / np.sqrt(n // 2)
+
+      C = np.cov(x, y)
+      b = C[0, 1] / C[0, 0]
+      c = y - b * (x - S0)
+      prix_ctrl = np.mean(c)
+      se_ctrl = np.std(c, ddof=1) / np.sqrt(n)
+
+      print(f"Brut         : {prix_brut:.4f} (erreur standard {se_brut:.4f})")
+      print(f"Antithétique : {prix_anti:.4f} (erreur standard {se_anti:.4f})")
+      print(f"Contrôle     : {prix_ctrl:.4f} (erreur standard {se_ctrl:.4f})")
+    test: |
+      exact = 8.916037
+      assert abs(prix_anti - exact) < 6 * 0.0333, "estimateur antithétique trop éloigné du prix exact"
+      assert abs(prix_ctrl - exact) < 6 * 0.0186, "estimateur de contrôle trop éloigné du prix exact"
+      assert abs((se_brut / se_anti)**2 - 1.72) < 0.15, "gain antithétique attendu : environ 1,72"
+      assert abs((se_brut / se_ctrl)**2 - 5.5) < 0.5, "gain de contrôle attendu : environ 5,5"

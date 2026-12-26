@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-bin-aoa
+    type: hypotheses
+    recto: Condition d'absence d'arbitrage dans le modèle à une période ?
+    verso: |
+      $d < 1 + i < u$. Si $1 + i \leqslant d$, on emprunte pour acheter l'action. Si $1 + i \geqslant u$, on vend l'action à découvert et on place le cash.
+  - id: fc-bin-q
+    type: formule
+    recto: Probabilité risque-neutre de hausse dans un arbre binomial ?
+    verso: |
+      $q = \frac{(1 + i) - d}{u - d}$. Elle vérifie $qu + (1 - q)d = 1 + i$.
+  - id: fc-bin-delta
+    type: formule
+    recto: Nombre d'actions du portefeuille répliquant sur une période ?
+    verso: |
+      $\Delta = \frac{V_u - V_d}{(u - d)S_0}$ : l'écart de valeur de l'option divisé par l'écart de cours de l'action.
+  - id: fc-bin-retro
+    type: methode
+    recto: Récurrence rétrograde pour une option européenne, puis américaine ?
+    verso: |
+      Européenne : $V = \frac{qV^{\text{haut}} + (1 - q)V^{\text{bas}}}{1 + i}$. Américaine : on prend le maximum entre ce nombre et le gain d'un exercice immédiat, à chaque nœud.
+  - id: fc-bin-fermee
+    type: formule
+    recto: Formule fermée du prix européen dans le modèle CRR à $n$ périodes ?
+    verso: |
+      $V_0 = \frac{1}{(1 + i)^n}\sum_{j=0}^n \binom{n}{j}q^j(1 - q)^{n - j}g(S_0u^jd^{n - j})$ : le nombre de hausses suit $\mathcal{B}(n, q)$ sous $\mathbb{Q}$.
+  - id: fc-bin-crr
+    type: formule
+    recto: Paramètres CRR pour une volatilité $\sigma$, un taux continu $r$ et un pas $\delta$ ?
+    verso: |
+      $u = e^{\sigma\sqrt{\delta}}$, $d = e^{-\sigma\sqrt{\delta}}$, $1 + i = e^{r\delta}$, $q = \frac{e^{r\delta} - d}{u - d}$.
+  - id: fc-bin-parite
+    type: formule
+    recto: Parité call-put (européennes, sans dividende, $n$ périodes) ?
+    verso: |
+      $C_0 - P_0 = S_0 - \frac{K}{(1 + i)^n}$.
+  - id: fc-bin-callam
+    type: hypotheses
+    recto: Quand un call américain vaut-il autant que le call européen ?
+    verso: |
+      Quand l'action ne verse pas de dividende et que le taux est positif ou nul. Pour le put, l'égalité peut tomber en défaut dès que $i > 0$.
+  - id: fc-bin-anti
+    type: formule
+    recto: Variance d'une moyenne de paire antithétique $\frac{Y + Y'}{2}$ ?
+    verso: |
+      $\frac{\sigma_Y^2}{2}(1 + \rho(Y, Y'))$. On gagne si $\rho < 0$, ce qui arrive quand $Y$ est une fonction monotone non constante de $Z$.
+  - id: fc-bin-controle
+    type: formule
+    recto: "Variable de contrôle : coefficient optimal et variance obtenue ?"
+    verso: |
+      $b^* = \frac{\Cov(X, Y)}{\V(X)}$ et la variance devient $\V(Y)(1 - \rho(X, Y)^2)$. Il faut connaître $\E(X)$.

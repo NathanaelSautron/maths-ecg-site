@@ -1,0 +1,34 @@
+id: fin-binomial-mc
+titre: Arbre binomial (CRR) et valorisation Monte-Carlo
+prerequis: [va-discretes, matrices, info-simulation, calcul-stochastique]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Finance : absence d'opportunité d'arbitrage, réplication et probabilité risque-neutre"
+    - "Finance : modèle binomial de Cox-Ross-Rubinstein, options européennes et américaines"
+    - "Finance : valorisation Monte-Carlo et réduction de variance"
+manuel: []
+objectif:
+  savoirFaire:
+    - Construire le portefeuille qui réplique une option sur une période et en déduire son prix
+    - Valoriser une option européenne ou américaine par récurrence rétrograde dans un arbre CRR
+    - Valoriser une option dépendante du chemin par Monte-Carlo, avec un intervalle de confiance
+    - Réduire la variance par variables antithétiques ou variable de contrôle, et mesurer le gain
+finance:
+  titre: Vendre une option sans parier sur la hausse
+  probleme: |
+    Une action vaut $100$ EUR. Dans un an, elle vaudra soit $120$ EUR, soit $90$ EUR. Le taux sans risque est de $2\,\%$ par an. Un client veut t'acheter un call de prix d'exercice $100$ EUR, qui versera donc $20$ EUR en cas de hausse et rien en cas de baisse.
+    1. Un analyste annonce $70\,\%$ de chances de hausse et propose le prix $\frac{0{,}7 \times 20}{1{,}02} \approx 13{,}73$ EUR. A-t-il raison ?
+    2. À quel prix peux-tu vendre ce call sans prendre aucun risque ?
+  resolution: |
+    1. L'analyste a tort. Le call peut être copié pour $7{,}84$ EUR (calcul en 2). S'il l'achète $13{,}73$ EUR, tu encaisses $13{,}73 - 7{,}84 = 5{,}89$ EUR **sans risque**. La probabilité historique de hausse n'intervient pas dans le prix : elle est déjà reflétée dans le cours de l'action.
+    2. Cherche un portefeuille de $\Delta$ actions et $B$ euros placés au taux sans risque qui verse **exactement** la même chose que le call :
+       $$\begin{cases} 120\,\Delta + 1{,}02\,B = 20 \\ 90\,\Delta + 1{,}02\,B = 0 \end{cases} \iff \Delta = \frac{20}{30} = \frac{2}{3}, \quad B = -\frac{60}{1{,}02} \approx -58{,}82.$$
+       Ce portefeuille coûte $\frac{2}{3} \times 100 - 58{,}82 \approx 7{,}84$ EUR. Tu vends le call $7{,}84$ EUR, tu empruntes $58{,}82$ EUR, tu achètes $\frac23$ d'action, et ta position finale est nulle dans **les deux** scénarios.
+
+    **Limites** : le raisonnement suppose deux scénarios seulement, aucun coût de transaction et la possibilité d'emprunter et de vendre à découvert librement.
+visualisations:
+  - id: arbre-binomial
+    titre: "Arbre de Cox-Ross-Rubinstein : prix de l'action et de l'option"
+    description: "À chaque nœud : le cours de l'action en haut, la valeur de l'option en bas. Les nœuds cerclés de rouge sont ceux où l'exercice anticipé d'une option américaine est optimal."

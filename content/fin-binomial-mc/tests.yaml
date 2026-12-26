@@ -1,0 +1,147 @@
+entree:
+  - id: e-bin-payoff
+    type: numerique
+    enonce: Un put de prix d'exercice $90$ EUR arrive à échéance alors que l'action cote $72$ EUR. Combien verse-t-il, en EUR ?
+    reponse: 18
+    tolerance: 0
+    explication: |
+      $(K - S_T)_+ = 90 - 72 = 18$ EUR.
+  - id: e-bin-actu
+    type: numerique
+    enonce: Quelle est la valeur aujourd'hui de $110{,}25$ EUR reçus dans deux ans, au taux annuel de $5\,\%$ ?
+    reponse: 100
+    tolerance: 0.01
+    explication: |
+      $\frac{110{,}25}{1{,}05^2} = \frac{110{,}25}{1{,}1025} = 100$ EUR.
+  - id: e-bin-binom
+    type: numerique
+    enonce: Soit $N \hookrightarrow \mathcal{B}(3\,;\,0{,}5)$. Que vaut $\P(N = 2)$ ?
+    reponse: 0.375
+    tolerance: 0.001
+    explication: |
+      $\binom{3}{2} \times 0{,}5^3 = \frac{3}{8} = 0{,}375$.
+  - id: e-bin-se
+    type: qcm
+    enonce: On moyenne $n$ gains simulés indépendants, d'écart-type $s$. Quelle est la marge d'erreur asymptotique à $95\,\%$ ?
+    choix:
+      - $1{,}96\,s$
+      - $1{,}96\,\frac{s}{n}$
+      - $1{,}96\,\frac{s}{\sqrt{n}}$
+      - $\frac{s^2}{n}$
+    reponses: [2]
+    explication: |
+      L'écart-type de la moyenne est $\frac{s}{\sqrt{n}}$, que l'on multiplie par le quantile $1{,}96$.
+  - id: e-bin-varsomme
+    type: vraifaux
+    enonce: Pour deux variables admettant une variance, $\V(X + Y) = \V(X) + \V(Y)$ même si elles sont corrélées.
+    reponse: false
+    explication: |
+      Faux. $\V(X + Y) = \V(X) + \V(Y) + 2\Cov(X, Y)$.
+
+sortie:
+  - id: s-bin-arbitrage
+    etape: aoa-une-periode
+    type: qcm
+    enonce: Une action est multipliée par $1{,}10$ ou par $1{,}03$ sur une période, et le taux sans risque est $2\,\%$. Que peut-on dire ?
+    choix:
+      - Il n'y a pas d'arbitrage, car $1{,}02 < 1{,}10$
+      - Il y a un arbitrage, qui consiste à emprunter pour acheter l'action
+      - Il y a un arbitrage, qui consiste à vendre l'action à découvert
+      - On ne peut rien dire sans la probabilité de hausse
+    reponses: [1]
+    explication: |
+      Ici $1 + i = 1{,}02 < d = 1{,}03$ : l'action rapporte toujours plus que l'emprunt ne coûte.
+  - id: s-bin-delta
+    etape: aoa-une-periode
+    type: numerique
+    enonce: Une action à $100$ EUR vaudra $130$ ou $80$ EUR. Combien d'actions contient le portefeuille répliquant d'un call de prix d'exercice $105$ EUR ?
+    reponse: 0.5
+    tolerance: 0.001
+    explication: |
+      $\Delta = \frac{25 - 0}{130 - 80} = 0{,}5$.
+  - id: s-bin-proba
+    etape: aoa-une-periode
+    type: vraifaux
+    enonce: Dans le modèle binomial à une période, si la probabilité historique de hausse augmente alors que $S_0$, $u$, $d$ et $i$ ne changent pas, le prix du call augmente.
+    reponse: false
+    explication: |
+      Faux. Le prix est le coût de la réplication, qui ne dépend que de $S_0$, $u$, $d$, $i$ et des gains.
+  - id: s-bin-deux-periodes
+    etape: crr-multi-periodes
+    type: numerique
+    enonce: Arbre à deux périodes avec $S_0 = 100$, $u = 1{,}2$, $d = 0{,}8$ et $i = 0$. Quel est le prix du call européen de prix d'exercice $100$ EUR ?
+    reponse: 11
+    tolerance: 0.001
+    explication: |
+      $q = \frac{1 - 0{,}8}{0{,}4} = 0{,}5$. Les cours finaux sont $144$, $96$ et $64$ : seul le premier paie, $44$. Prix : $0{,}25 \times 44 = 11$.
+  - id: s-bin-noeuds
+    etape: crr-multi-periodes
+    type: numerique
+    enonce: Combien de cours finaux distincts possède un arbre recombinant à $50$ périodes (avec $0 < d < u$) ?
+    reponse: 51
+    tolerance: 0
+    explication: |
+      Le cours final ne dépend que du nombre de hausses, de $0$ à $50$ : il y a $51$ valeurs.
+  - id: s-bin-parite
+    etape: crr-multi-periodes
+    type: numerique
+    enonce: Le taux est nul, $S_0 = 100$ et $K = 95$. Le call européen vaut $12$ EUR. Que vaut le put européen de mêmes caractéristiques, en EUR (action sans dividende) ?
+    reponse: 7
+    tolerance: 0.001
+    explication: |
+      $P_0 = C_0 - S_0 + K = 12 - 100 + 95 = 7$ EUR.
+  - id: s-bin-am-eu
+    etape: americaines-chemin
+    type: vraifaux
+    enonce: Une option américaine vaut toujours au moins autant que l'option européenne de mêmes caractéristiques.
+    reponse: true
+    explication: |
+      Vrai. Le détenteur peut toujours choisir d'attendre l'échéance, donc il a au moins les mêmes droits.
+  - id: s-bin-asiat
+    etape: americaines-chemin
+    type: numerique
+    enonce: Sur le chemin hausse puis baisse, une action vaut $100$, puis $120$, puis $108$. Combien verse un call asiatique de prix d'exercice $100$ portant sur la moyenne des **deux** derniers cours ?
+    reponse: 14
+    tolerance: 0.001
+    explication: |
+      La moyenne vaut $\frac{120 + 108}{2} = 114$, donc le gain est $14$. Sur le chemin baisse puis hausse ($90$ puis $108$), la moyenne serait $99$ et le gain nul.
+  - id: s-bin-controle-sim
+    etape: monte-carlo-risque-neutre
+    type: qcm
+    enonce: Quel contrôle permet de détecter une erreur de dérive dans une simulation risque-neutre (action sans dividende) ?
+    choix:
+      - Vérifier que la moyenne de $S_T$ est proche de $S_0$
+      - Vérifier que la moyenne de $e^{-rT}S_T$ est proche de $S_0$
+      - Vérifier que la médiane de $S_T$ est proche de $K$
+      - Vérifier que l'écart-type des gains est nul
+    reponses: [1]
+    explication: |
+      Sous $\mathbb{Q}$, le cours actualisé est une martingale : $\E_{\mathbb{Q}}(e^{-rT}S_T) = S_0$.
+  - id: s-bin-anti
+    etape: reduction-variance
+    type: numerique
+    enonce: Un gain a une variance de $100$. La corrélation entre les deux termes d'une paire antithétique est $-0{,}6$. Quelle est la variance de la moyenne d'une paire ?
+    reponse: 20
+    tolerance: 0.001
+    explication: |
+      $\frac{100}{2}(1 - 0{,}6) = 20$, contre $50$ pour deux tirages indépendants.
+  - id: s-bin-facteur
+    etape: reduction-variance
+    type: numerique
+    enonce: Une variable de contrôle a une corrélation de $0{,}95$ avec le gain. Par combien divise-t-elle la variance (arrondir à l'unité) ?
+    reponse: 10
+    tolerance: 0.3
+    explication: |
+      $\frac{1}{1 - 0{,}95^2} = \frac{1}{0{,}0975} \approx 10{,}3$, soit environ $10$.
+  - id: s-bin-anti-se
+    etape: reduction-variance
+    type: qcm
+    enonce: On utilise $5\,000$ paires antithétiques $(Y_i, Y'_i)$. Comment calculer l'erreur standard ?
+    choix:
+      - À partir de l'écart-type des $10\,000$ valeurs, divisé par $\sqrt{10\,000}$
+      - À partir de l'écart-type des $Y_i$ seuls, divisé par $5\,000$
+      - Elle est nulle, car les erreurs se compensent
+      - À partir de l'écart-type des $5\,000$ moyennes de paires, divisé par $\sqrt{5\,000}$
+    reponses: [3]
+    explication: |
+      Les deux termes d'une paire sont dépendants. Seules les $5\,000$ moyennes de paires sont indépendantes entre elles.

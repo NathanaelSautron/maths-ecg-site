@@ -38,6 +38,7 @@ import { FrontiereMarkowitz } from './FrontiereMarkowitz';
 import { SmlAlphaBeta } from './SmlAlphaBeta';
 import { VarExpectedShortfall } from './VarExpectedShortfall';
 import { MonteCarloConvergence } from './MonteCarloConvergence';
+import { ArbreBinomial } from './ArbreBinomial';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -79,6 +80,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'sml-alpha-beta': SmlAlphaBeta,
   'var-expected-shortfall': VarExpectedShortfall,
   'monte-carlo-convergence': MonteCarloConvergence,
+  'arbre-binomial': ArbreBinomial,
 };
 
 export function Viz({ id }: { id: string }) {
