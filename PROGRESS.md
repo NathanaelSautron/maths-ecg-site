@@ -7,9 +7,9 @@ Dernière mise à jour : 20 décembre 2026 — Étape B livrée et déployée su
 |---|---|
 | Étape A. Audit BO 2021 Annexe 2 et carte détaillée (10 modules, 50 chapitres) | ✅ validé (`docs/cadrage-programme.md`) |
 | Étape B. Suppression complète du calendrier, Accueil libre, Programme (50 sommaires), Formulaire général, 5 fiches de synthèse | ✅ livré, testé et déployé |
-| Étape C. Rédaction des chapitres (un commit par chapitre) | 🔄 42 / 50 rédigés et vérifiés (Modules 1, 2, 4, 5, 6, 7, 8 complets ; Module 0 : 7/8 ; Module 3 : 2/4 ; Module 9 : 3/8) |
+| Étape C. Rédaction des chapitres (un commit par chapitre) | 🔄 43 / 50 rédigés et vérifiés (Modules 1, 2, 4, 5, 6, 7, 8 complets ; Module 0 : 7/8 ; Module 3 : 3/4 ; Module 9 : 3/8) |
 
-## Chapitres rédigés (42 / 50) + Diagnostic
+## Chapitres rédigés (43 / 50) + Diagnostic
 | Contenu | Code | Rédigé | Vérifié (`verificateur-maths`) | Code exécuté | Notes |
 |---|---|---|---|---|---|
 | diagnostic initial (25 questions) | — | ✅ | ✅ 25/25 (SymPy, Python 3, SQLite3) | ✅ | 7 blocs, conseille seulement les notions à revoir |
@@ -55,7 +55,8 @@ Dernière mise à jour : 20 décembre 2026 — Étape B livrée et déployée su
 | `fin-structures-couverture` | 8.7 | ✅ | ✅ 27/27 (0 écart, 8 précisions apportées) | ✅ CPython (3 blocs) | Module 8 · viz `delta-hedging-pnl` + fiche synthèse |
 | `fonctions` | 0.4 | ✅ | ✅ 40/40 (0 écart de valeur, 14 précisions apportées) | ✅ CPython (3 blocs) | Module 0 · viz `jensen-convexite` + fiche synthèse |
 | `integration` | 0.5 | ✅ | ✅ 40/40 (0 écart de valeur, 9 précisions apportées) | ✅ CPython (3 blocs) | Module 0 · viz `sommes-riemann` + fiche synthèse |
-| 8 autres chapitres | — | À venir | — | — | Sommaires détaillés visibles sur `#/programme` |
+| `integrales-generalisees` | 3.3 | ✅ | ✅ 43/43 (0 écart de valeur, 14 précisions apportées) | ✅ CPython (3 blocs) | Module 3 · viz `integrale-riemann` + fiche synthèse |
+| 7 autres chapitres | — | À venir | — | — | Sommaires détaillés visibles sur `#/programme` |
 
 ## Ce qui marche (exécuté le 20/12/2026)
 - `npm run check` : 5 chapitres + 5 fiches de synthèse + carte 50 chapitres/10 modules + diagnostic validés (Zod + KaTeX), 14 blocs Python exécutés/compilés (CPython), types TypeScript, tests unitaires (y compris import d'une ancienne sauvegarde JSON v1 sous `mecg_progress_v1`), build Pages, build fichier unique, `check:source` (0 fichier suivi dans `source/`, 65 766 suites de 12 mots contrôlées).

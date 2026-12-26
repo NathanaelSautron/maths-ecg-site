@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-ig-def
+    type: definition
+    recto: Que signifie « $\int_a^{+\infty} f$ converge », pour $f$ continue sur $[a, +\infty[$ ?
+    verso: |
+      $x \mapsto \int_a^x f(t)\,\mathrm{d}t$ admet une limite **finie** en $+\infty$. Cette limite est la valeur de l'intégrale.
+  - id: fc-ig-riemann
+    type: formule
+    recto: Convergence de $\int_1^{+\infty} \frac{\mathrm{d}t}{t^\alpha}$ et de $\int_0^1 \frac{\mathrm{d}t}{t^\alpha}$ ?
+    verso: |
+      En $+\infty$ : si et seulement si $\alpha > 1$. En $0$ : si et seulement si $\alpha < 1$.
+  - id: fc-ig-criteres
+    type: hypotheses
+    recto: Règles de comparaison des intégrales, avec hypothèses ?
+    verso: |
+      $f$ et $g$ continues et **positives** sur $[a, b[$. Si $f \leqslant g$ ou $f = o(g)$ en $b$, la convergence de $\int g$ entraîne celle de $\int f$. Si $f \sim g$ en $b$, même nature.
+  - id: fc-ig-deux
+    type: methode
+    recto: Que faire si les deux bornes posent problème ?
+    verso: |
+      Couper en un point $c$ et étudier **séparément** les deux intégrales. Il faut que les deux convergent.
+  - id: fc-ig-absolue
+    type: definition
+    recto: Convergence absolue, et lien avec la convergence ?
+    verso: |
+      $\int_a^b |f|$ converge. Cela entraîne la convergence de $\int_a^b f$. La réciproque est fausse, par exemple pour $\int_1^{+\infty} \frac{\sin t}{t}\,\mathrm{d}t$.
+  - id: fc-ig-ipp
+    type: methode
+    recto: Comment intégrer par parties sur $[a, +\infty[$ ?
+    verso: |
+      Écrire la formule sur un segment $[a, A]$, avec des fonctions de classe $\mathcal{C}^1$, puis faire tendre $A$ vers $+\infty$, en vérifiant que le crochet et l'intégrale restante ont une limite finie.
+  - id: fc-ig-chgt
+    type: hypotheses
+    recto: Hypothèses du changement de variable sur un intervalle quelconque ?
+    verso: |
+      $\varphi$ de classe $\mathcal{C}^1$ et **strictement monotone** sur $]\alpha, \beta[$, et $f$ continue sur l'intervalle ouvert image. Les intégrales sont de même nature, et égales si elles convergent.
+  - id: fc-ig-gamma
+    type: formule
+    recto: Fonction Gamma, relation fonctionnelle et valeurs ?
+    verso: |
+      $\Gamma(x) = \int_0^{+\infty} t^{x-1}e^{-t}\,\mathrm{d}t$ pour $x > 0$. $\Gamma(x + 1) = x\Gamma(x)$, $\Gamma(n + 1) = n!$, $\Gamma\left(\frac12\right) = \sqrt\pi$.
+  - id: fc-ig-gauss
+    type: formule
+    recto: Intégrale de Gauss ?
+    verso: |
+      $\int_{-\infty}^{+\infty} e^{-t^2/2}\,\mathrm{d}t = \sqrt{2\pi}$ (admis).
+  - id: fc-ig-gordon
+    type: formule
+    recto: Valeur d'un dividende continu $D_0e^{gt}$ versé pour toujours, au taux continu $r$ ?
+    verso: |
+      $\frac{D_0}{r - g}$ si $r > g$. Sinon, l'intégrale diverge (pour $D_0 > 0$).

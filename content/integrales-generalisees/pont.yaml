@@ -1,0 +1,16 @@
+pont:
+  titre: Horizons infinis, crédit et extrêmes
+  sections:
+    - titre: "Valeur terminale : la convergence ne suffit pas"
+      contenu: |
+        Dans l'évaluation d'une entreprise, la **valeur terminale** est l'intégrale des flux au-delà de l'horizon de prévision. Sa convergence exige $r > g$. Mais sa sensibilité est forte : dans $V = \frac{D_0}{r - g}$, on a $\frac{\partial V}{\partial g} = \frac{D_0}{(r - g)^2}$. Avec $D_0 = 4$ et $r - g = 5\,\%$, un dixième de point de plus sur $g$ ajoute environ $1{,}60$ EUR à une valeur de $80$ EUR.
+    - titre: "Densités, espérances et prix"
+      contenu: |
+        Une densité est une fonction positive d'intégrale $1$ sur $\R$ : c'est déjà une intégrale généralisée (chapitre 5.1). Le prix d'un call dans le modèle de Black-Scholes est $e^{-rT}\int_K^{+\infty} (s - K)g(s)\,\mathrm{d}s$, où $g$ est la densité **risque-neutre** du cours final (chapitre 8.6). Pour estimer la probabilité réelle d'une perte, on utilise la densité **historique**.
+    - titre: "Quand la variance n'existe pas"
+      contenu: |
+        Si une densité se comporte comme $\frac{C}{x^{\alpha + 1}}$ en $+\infty$, le moment d'ordre $k > 0$ de la queue converge si et seulement si $\alpha > k$. Beaucoup d'études de rendements journaliers d'actions trouvent un exposant $\alpha$ voisin de $3$ : la variance existe, mais pas le moment d'ordre $4$. Le kurtosis empirique ne se stabilise alors jamais. Cet exposant est une estimation, qui dépend de la période et de la méthode.
+    - titre: "Transformée de Laplace"
+      horsProgramme: true
+      contenu: |
+        L'intégrale $L(r) = \int_0^{+\infty} e^{-rt}c(t)\,\mathrm{d}t$ associe à une chronique de flux $c$ sa valeur actuelle en fonction du taux $r$. C'est la transformée de Laplace de $c$, un outil central pour les équations différentielles et les processus à sauts.

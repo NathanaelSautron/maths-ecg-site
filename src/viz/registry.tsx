@@ -43,6 +43,7 @@ import { BlackScholesGrecques } from './BlackScholesGrecques';
 import { DeltaHedgingPnl } from './DeltaHedgingPnl';
 import { JensenConvexite } from './JensenConvexite';
 import { SommesRiemann } from './SommesRiemann';
+import { IntegraleRiemann } from './IntegraleRiemann';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -89,6 +90,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'delta-hedging-pnl': DeltaHedgingPnl,
   'jensen-convexite': JensenConvexite,
   'sommes-riemann': SommesRiemann,
+  'integrale-riemann': IntegraleRiemann,
 };
 
 export function Viz({ id }: { id: string }) {

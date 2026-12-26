@@ -1,0 +1,24 @@
+resume: "On coupe aux bornes problématiques, on compare aux fonctions de référence quand la fonction est positive, et on calcule toujours sur un segment avant de passer à la limite."
+sections:
+  - titre: Références
+    statut: demontre
+    contenu: |
+      $\int_1^{+\infty} \frac{\mathrm{d}t}{t^\alpha}$ converge $\iff \alpha > 1$. $\int_0^1 \frac{\mathrm{d}t}{t^\alpha}$ converge $\iff \alpha < 1$. $\int_0^{+\infty} e^{-at}\,\mathrm{d}t = \frac1a$ si $a > 0$.
+  - titre: Comparaison (fonctions positives)
+    statut: demontre
+    contenu: |
+      $f \leqslant g$ ou $f = o(g)$ : la convergence de $\int g$ entraîne celle de $\int f$. $f \sim g$ : même nature. Pour un signe quelconque, étudier $|f|$.
+  - titre: Techniques
+    statut: simplifie
+    contenu: |
+      - Par parties : sur un segment, puis limite.
+      - Changement de variable : $\varphi$ de classe $\mathcal{C}^1$ et strictement monotone, $f$ continue sur l'intervalle ouvert image (admis).
+      - Ne jamais séparer une intégrale convergente en deux intégrales divergentes.
+  - titre: Fonction Gamma
+    statut: simplifie
+    contenu: |
+      Convergence si et seulement si $x > 0$, $\Gamma(x + 1) = x\Gamma(x)$, $\Gamma(n + 1) = n!$ (démontrés). $\Gamma\left(\frac12\right) = \sqrt\pi$ repose sur l'intégrale de Gauss, admise.
+  - titre: Finance
+    statut: demontre
+    contenu: |
+      Rente perpétuelle continue : $\frac cr$. Dividende croissant : $\frac{D_0}{r - g}$ si $r > g$. Rente avec défaut d'intensité constante : $\frac{c}{r + \lambda}$.

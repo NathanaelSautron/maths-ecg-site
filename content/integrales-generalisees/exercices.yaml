@@ -1,0 +1,163 @@
+exercices:
+  - id: ex-ig-calculs
+    palier: 1
+    minutes: 15
+    titre: Convergence et valeur
+    enonce: |
+      Montrer que chaque intégrale converge et calculer sa valeur.
+      1. $A = \int_0^{+\infty} te^{-2t}\,\mathrm{d}t$.
+      2. $B = \int_1^{+\infty} \frac{\mathrm{d}t}{t(t + 1)}$.
+      3. $C = \int_0^{+\infty} \frac{\mathrm{d}t}{1 + t^2}$.
+      4. $D = \int_0^1 \frac{\ln t}{\sqrt t}\,\mathrm{d}t$.
+    indices:
+      - |
+        Travaille toujours sur un segment, $[0, x]$, $[1, x]$ ou $[\varepsilon, 1]$, puis passe à la limite.
+      - |
+        $\frac{1}{t(t + 1)} = \frac1t - \frac{1}{t + 1}$, mais garde les deux logarithmes ensemble.
+      - |
+        Pour $D$, intègre $\frac{1}{\sqrt t}$ en $2\sqrt t$ et dérive $\ln t$.
+    correction: |
+      1. Soit $x > 0$. Par parties, avec $t \mapsto t$ et $t \mapsto -\frac12e^{-2t}$ de classe $\mathcal{C}^1$ sur $[0, x]$ :
+         $$\int_0^x te^{-2t}\,\mathrm{d}t = -\frac x2e^{-2x} + \frac12\int_0^x e^{-2t}\,\mathrm{d}t = -\frac x2e^{-2x} + \frac{1 - e^{-2x}}{4} \xrightarrow[x \to +\infty]{} \frac14.$$
+         Donc $A$ converge et $A = \frac14$.
+      2. $\frac{1}{t(t + 1)} = \frac{(t + 1) - t}{t(t + 1)} = \frac1t - \frac{1}{t + 1}$. Pour $x \geqslant 1$, $\int_1^x \left(\frac1t - \frac{1}{t + 1}\right)\mathrm{d}t = \left[\ln\frac{t}{t + 1}\right]_1^x = \ln\frac{x}{x + 1} + \ln 2 \to \ln 2$. Donc $B$ converge et $B = \ln 2$.
+      3. $\int_0^x \frac{\mathrm{d}t}{1 + t^2} = \arctan x \to \frac{\pi}{2}$. Donc $C$ converge et $C = \frac{\pi}{2}$.
+      4. L'intégrande est continue sur $]0, 1]$. Pour $\varepsilon \in {]0, 1]}$, par parties sur $[\varepsilon, 1]$ :
+         $$\int_\varepsilon^1 \frac{\ln t}{\sqrt t}\,\mathrm{d}t = \left[2\sqrt t\ln t\right]_\varepsilon^1 - \int_\varepsilon^1 \frac{2}{\sqrt t}\,\mathrm{d}t = -2\sqrt\varepsilon\ln\varepsilon - 4 + 4\sqrt\varepsilon \xrightarrow[\varepsilon \to 0]{} -4,$$
+         par croissances comparées. Donc $D$ converge et $D = -4$.
+    bareme:
+      - critere: $A$ par parties sur un segment
+        points: 2.5
+      - critere: $B$ sans séparer deux intégrales divergentes
+        points: 2.5
+      - critere: $C$ avec la limite d'arctangente
+        points: 2
+      - critere: $D$ avec la borne $0$ et la croissance comparée
+        points: 3
+    etapes: [convergence, absolue-techniques]
+
+  - id: ex-ig-defaut
+    palier: 2
+    minutes: 22
+    titre: Une rente interrompue par un défaut
+    enonce: |
+      Un emprunteur verse une rente continue de $c$ EUR par an jusqu'à son défaut, qui survient à une date aléatoire $T$. On suppose que, sous la probabilité utilisée pour évaluer la rente, $T \hookrightarrow \mathcal{E}(\lambda)$ avec $\lambda > 0$. Après le défaut, plus rien n'est versé. Le taux continu est constant, $r > 0$.
+      1. Montrer que la valeur actuelle des versements est $V = \frac cr\left(1 - e^{-rT}\right)$.
+      2. Montrer que $e^{-rT}$ admet une espérance et la calculer.
+      3. En déduire que $\E(V) = \frac{c}{r + \lambda}$. Interpréter.
+      4. Calculer $\E(V)$ pour $c = 5$, $r = 3\,\%$ et $\lambda = 2\,\%$, et comparer à la rente sans défaut.
+      5. Quelle est la limite de ce modèle ?
+    indices:
+      - |
+        Pour $T$ donné, on actualise un flux continu entre $0$ et $T$.
+      - |
+        Théorème de transfert : $\E(e^{-rT}) = \int_0^{+\infty} e^{-rt}\lambda e^{-\lambda t}\,\mathrm{d}t$.
+      - |
+        Linéarité de l'espérance, puis simplifie $1 - \frac{\lambda}{r + \lambda}$.
+    correction: |
+      1. $V = \int_0^T ce^{-rt}\,\mathrm{d}t = \left[-\frac cre^{-rt}\right]_0^T = \frac cr\left(1 - e^{-rT}\right)$.
+      2. Par le théorème de transfert, $e^{-rT}$ admet une espérance si et seulement si $\int_0^{+\infty} e^{-rt}\lambda e^{-\lambda t}\,\mathrm{d}t$ converge absolument. L'intégrande est positive, et $\lambda\int_0^{+\infty} e^{-(r + \lambda)t}\,\mathrm{d}t$ converge car $r + \lambda > 0$. Donc l'espérance existe et $\E(e^{-rT}) = \frac{\lambda}{r + \lambda}$.
+      3. Par linéarité, $\E(V) = \frac cr\left(1 - \frac{\lambda}{r + \lambda}\right) = \frac cr \times \frac{r}{r + \lambda} = \frac{c}{r + \lambda}$. Le risque de défaut agit comme une hausse du taux d'actualisation : $r + \lambda$ au lieu de $r$. L'intensité $\lambda$ joue le rôle d'une **prime de crédit**.
+      4. $\E(V) = \frac{5}{0{,}05} = 100$ EUR, contre $\frac{5}{0{,}03} \approx 166{,}67$ EUR sans défaut.
+      5. L'intensité $\lambda$ est supposée constante, et rien n'est récupéré après le défaut. En réalité, le risque varie avec la conjoncture et une partie de la créance est souvent récupérée. De plus, l'intensité **risque-neutre** déduite des prix de marché diffère de l'intensité **historique** estimée sur les défauts passés : pour un prix, c'est la première qu'on utilise.
+    bareme:
+      - critere: Valeur actuelle à $T$ fixé
+        points: 1.5
+      - critere: Existence puis calcul de $\E(e^{-rT})$
+        points: 3.5
+      - critere: Formule $\frac{c}{r + \lambda}$ et interprétation
+        points: 2.5
+      - critere: Application numérique
+        points: 1
+      - critere: Limites, dont historique et risque-neutre
+        points: 1.5
+    etapes: [convergence, fonction-gamma]
+
+  - id: ex-ig-gamma
+    palier: 3
+    minutes: 32
+    titre: Fonction Gamma et moments de la loi normale
+    origine: type concours
+    enonce: |
+      On rappelle que $\int_{-\infty}^{+\infty} e^{-t^2/2}\,\mathrm{d}t = \sqrt{2\pi}$ et que $\Gamma(x) = \int_0^{+\infty} t^{x-1}e^{-t}\,\mathrm{d}t$ converge pour tout $x > 0$.
+      1. Démontrer que, pour tout $x > 0$, $\Gamma(x + 1) = x\,\Gamma(x)$.
+      2. À l'aide du changement de variable $t = \frac{u^2}{2}$, montrer que $\Gamma\left(\frac12\right) = \sqrt\pi$.
+      3. Montrer que, pour tout $n \in \N$, $\Gamma\left(n + \frac12\right) = \frac{(2n)!}{4^n\,n!}\sqrt\pi$.
+      4. Soit $X \hookrightarrow \mathcal{N}(0, 1)$ et $n \in \N$. Montrer que $X$ admet un moment d'ordre $2n$ et que $\E(X^{2n}) = \frac{(2n)!}{2^n\,n!}$.
+      5. En déduire $\E(X^4)$. Le **kurtosis** d'une variable centrée réduite est son moment d'ordre $4$. Un historique de rendements centrés réduits a un kurtosis de $8$ : que peut-on dire du modèle normal ?
+    indices:
+      - |
+        Intègre par parties sur $[\varepsilon, A]$, avec $u(t) = -e^{-t}$ et $v(t) = t^x$.
+      - |
+        $u \mapsto \frac{u^2}{2}$ est de classe $\mathcal{C}^1$ et strictement croissante sur $]0, +\infty[$, et $\mathrm{d}t = u\,\mathrm{d}u$.
+      - |
+        Pour la question 4, utilise la parité, puis le même changement de variable qu'à la question 2.
+    correction: |
+      1. Soit $x > 0$ et $0 < \varepsilon < A$. Les fonctions $t \mapsto t^x$ et $t \mapsto -e^{-t}$ sont de classe $\mathcal{C}^1$ sur $[\varepsilon, A]$ :
+         $$\int_\varepsilon^A t^xe^{-t}\,\mathrm{d}t = \varepsilon^xe^{-\varepsilon} - A^xe^{-A} + x\int_\varepsilon^A t^{x-1}e^{-t}\,\mathrm{d}t.$$
+         Quand $\varepsilon \to 0$, $\varepsilon^xe^{-\varepsilon} \to 0$ car $x > 0$. Quand $A \to +\infty$, $A^xe^{-A} \to 0$. Les deux intégrales convergent, donc $\Gamma(x + 1) = x\Gamma(x)$.
+      2. $\varphi : u \mapsto \frac{u^2}{2}$ est de classe $\mathcal{C}^1$, strictement croissante sur $]0, +\infty[$, de limites $0$ et $+\infty$. Comme $\Gamma\left(\frac12\right)$ converge,
+         $$\Gamma\left(\tfrac12\right) = \int_0^{+\infty} t^{-1/2}e^{-t}\,\mathrm{d}t = \int_0^{+\infty} \frac{\sqrt2}{u}e^{-u^2/2}\,u\,\mathrm{d}u = \sqrt2\int_0^{+\infty} e^{-u^2/2}\,\mathrm{d}u.$$
+         Par parité, cette dernière intégrale vaut $\frac{\sqrt{2\pi}}{2}$. Donc $\Gamma\left(\frac12\right) = \sqrt2 \times \frac{\sqrt{2\pi}}{2} = \sqrt\pi$.
+      3. Récurrence sur $n$. Pour $n = 0$, $\frac{0!}{1 \times 0!}\sqrt\pi = \sqrt\pi$. Supposons la formule vraie au rang $n$. Alors
+         $$\Gamma\left(n + \tfrac32\right) = \left(n + \tfrac12\right)\Gamma\left(n + \tfrac12\right) = \frac{2n + 1}{2} \times \frac{(2n)!}{4^nn!}\sqrt\pi = \frac{(2n + 1)!}{2 \times 4^nn!}\sqrt\pi.$$
+         On multiplie en haut et en bas par $2n + 2 = 2(n + 1)$ : on obtient $\frac{(2n + 2)!}{4^{n+1}(n + 1)!}\sqrt\pi$, la formule au rang $n + 1$.
+      4. $t \mapsto t^{2n}e^{-t^2/2}$ est continue, positive et paire sur $\R$, et négligeable devant $\frac{1}{t^2}$ en $+\infty$ : son intégrale sur $\R$ converge, donc $\E(X^{2n})$ existe. Par parité et avec $s = \frac{u^2}{2}$, soit $u = \sqrt{2s}$ et $u\,\mathrm{d}u = \mathrm{d}s$ :
+         $$\E(X^{2n}) = \frac{2}{\sqrt{2\pi}}\int_0^{+\infty} u^{2n}e^{-u^2/2}\,\mathrm{d}u = \frac{2}{\sqrt{2\pi}}\int_0^{+\infty} (2s)^{n - 1/2}e^{-s}\,\mathrm{d}s = \frac{2^n}{\sqrt\pi}\,\Gamma\left(n + \tfrac12\right).$$
+         Avec la question 3, $\E(X^{2n}) = \frac{2^n(2n)!}{4^nn!} = \frac{(2n)!}{2^nn!}$.
+      5. $\E(X^4) = \frac{4!}{2^2 \times 2!} = 3$. Un kurtosis de $8$ est bien supérieur à $3$ : les rendements extrêmes pèsent beaucoup plus que ne le prévoit la loi normale. Le modèle normal sous-estime donc le risque de fortes pertes. Un test statistique reste nécessaire pour conclure, car le kurtosis empirique est très instable.
+    bareme:
+      - critere: Équation fonctionnelle, avec segment et limites aux deux bornes
+        points: 2.5
+      - critere: $\Gamma\left(\frac12\right)$ avec les hypothèses du changement de variable
+        points: 2
+      - critere: Récurrence
+        points: 1.5
+      - critere: Existence et calcul des moments
+        points: 2.5
+      - critere: Kurtosis et critique du modèle normal
+        points: 1.5
+    etapes: [absolue-techniques, fonction-gamma]
+
+  - id: ex-ig-queues
+    palier: 4
+    minutes: 38
+    titre: Espérance, fonction de survie et queues épaisses
+    origine: type concours
+    enonce: |
+      Soit $X$ une variable aléatoire positive, qui représente une perte. Elle admet une densité $f$ nulle sur $]-\infty, 0[$ et **continue sur $[0, +\infty[$**. On note $F$ sa fonction de répartition et $S = 1 - F$ sa fonction de survie.
+      1. Montrer que, pour tout $A > 0$, $\int_0^A xf(x)\,\mathrm{d}x = \int_0^A S(x)\,\mathrm{d}x - A\,S(A)$.
+      2. On suppose que $X$ admet une espérance. Montrer que $0 \leqslant A\,S(A) \leqslant \int_A^{+\infty} xf(x)\,\mathrm{d}x$. En déduire que $\int_0^{+\infty} S(x)\,\mathrm{d}x$ converge et vaut $\E(X)$.
+      3. Réciproquement, montrer que si $\int_0^{+\infty} S(x)\,\mathrm{d}x$ converge, alors $X$ admet une espérance.
+      4. **Perte à queue épaisse.** Soit $\alpha > 0$. On suppose que $S(x) = \frac{1}{(1 + x)^\alpha}$ pour $x \geqslant 0$. Vérifier que $X$ admet une densité de la forme voulue. Pour quelles valeurs de $\alpha$ la perte a-t-elle une espérance ? La calculer.
+      5. On suppose $\alpha > 1$. Pour un seuil $u \geqslant 0$, l'**excès moyen** est $e(u) = \frac{1}{S(u)}\int_u^{+\infty} S(x)\,\mathrm{d}x$. Calculer $e(u)$. Comparer à celui d'une perte de loi $\mathcal{E}(\lambda)$ et interpréter.
+    indices:
+      - |
+        $S$ est de classe $\mathcal{C}^1$ sur $[0, +\infty[$, avec $S' = -f$.
+      - |
+        $A\,S(A) = A\int_A^{+\infty} f(x)\,\mathrm{d}x$, et $A \leqslant x$ sur $[A, +\infty[$.
+      - |
+        Pour la réciproque, $A \mapsto \int_0^A xf(x)\,\mathrm{d}x$ est croissante : montre qu'elle est majorée.
+    correction: |
+      1. $f$ est continue sur $[0, +\infty[$, donc $F(x) = \int_0^x f$ y est de classe $\mathcal{C}^1$ et $S' = -f$. Par parties, avec $x \mapsto x$ et $S$ de classe $\mathcal{C}^1$ sur $[0, A]$ :
+         $$\int_0^A xf(x)\,\mathrm{d}x = \bigl[-xS(x)\bigr]_0^A + \int_0^A S(x)\,\mathrm{d}x = \int_0^A S(x)\,\mathrm{d}x - A\,S(A).$$
+      2. $S(A) = \Prob(X > A) = \int_A^{+\infty} f(x)\,\mathrm{d}x \geqslant 0$. Pour $x \geqslant A$, $Af(x) \leqslant xf(x)$. Comme $\int_0^{+\infty} xf(x)\,\mathrm{d}x$ converge, on obtient $0 \leqslant A\,S(A) \leqslant \int_A^{+\infty} xf(x)\,\mathrm{d}x$. Ce majorant est le reste d'une intégrale convergente : il tend vers $0$ quand $A \to +\infty$. Donc $A\,S(A) \to 0$ et, d'après la question 1,
+         $$\int_0^A S(x)\,\mathrm{d}x = \int_0^A xf(x)\,\mathrm{d}x + A\,S(A) \to \E(X).$$
+      3. Comme $A\,S(A) \geqslant 0$, la question 1 donne $\int_0^A xf(x)\,\mathrm{d}x \leqslant \int_0^A S(x)\,\mathrm{d}x \leqslant \int_0^{+\infty} S(x)\,\mathrm{d}x$. La fonction $A \mapsto \int_0^A xf(x)\,\mathrm{d}x$ est croissante ($xf(x) \geqslant 0$) et majorée : elle converge. L'intégrande étant positive, la convergence est absolue et $X$ admet une espérance.
+      4. $F(x) = 1 - (1 + x)^{-\alpha}$ pour $x \geqslant 0$ et $F(x) = 0$ pour $x < 0$. $F$ est continue sur $\R$ (en $0$, $F(0) = 0$), et de classe $\mathcal{C}^1$ sauf en $0$ : $X$ est à densité, avec $f(x) = \frac{\alpha}{(1 + x)^{\alpha + 1}}$ pour $x \geqslant 0$, continue sur $[0, +\infty[$. D'après 2 et 3, $X$ admet une espérance si et seulement si $\int_0^{+\infty} \frac{\mathrm{d}x}{(1 + x)^\alpha}$ converge. Comme $\frac{1}{(1 + x)^\alpha} \sim \frac{1}{x^\alpha}$ en $+\infty$, c'est équivalent à $\alpha > 1$. Alors
+         $$\E(X) = \left[\frac{(1 + x)^{1 - \alpha}}{1 - \alpha}\right]_0^{+\infty} = \frac{1}{\alpha - 1}.$$
+      5. $\int_u^{+\infty} \frac{\mathrm{d}x}{(1 + x)^\alpha} = \frac{(1 + u)^{1 - \alpha}}{\alpha - 1}$, donc $e(u) = \frac{1 + u}{\alpha - 1}$. Pour la loi exponentielle, $S(x) = e^{-\lambda x}$ et $e(u) = \frac{e^{-\lambda u}/\lambda}{e^{-\lambda u}} = \frac1\lambda$, constant : c'est l'absence de mémoire.
+
+         Avec une queue épaisse, l'excès moyen **augmente** avec le seuil : quand une grande perte dépasse le seuil, elle le dépasse de beaucoup. Pour $\alpha \leqslant 1$, l'espérance n'existe même pas, et la moyenne d'un historique de pertes ne converge vers aucune valeur finie. C'est pourquoi un modèle à queue fine peut sous-estimer gravement les pertes extrêmes.
+    bareme:
+      - critere: Intégration par parties justifiée
+        points: 1.5
+      - critere: Encadrement de $A\,S(A)$ et conclusion
+        points: 2.5
+      - critere: Réciproque par fonction croissante majorée
+        points: 1.5
+      - critere: Densité, condition $\alpha > 1$ et espérance
+        points: 2.5
+      - critere: Excès moyen, comparaison et interprétation
+        points: 2
+    etapes: [references-comparaison, absolue-techniques]

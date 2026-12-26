@@ -1,0 +1,38 @@
+id: integrales-generalisees
+titre: Intégrales généralisées
+ect: nouveau
+prerequis: [integration, developpements-limites]
+programme:
+  annee: 1
+  semestres: [2]
+  rubriques:
+    - Intégration sur un intervalle quelconque, convergence et divergence
+    - Intégrales de référence et règles de comparaison pour les fonctions positives
+    - Convergence absolue, intégration par parties et changement de variable
+    - Fonction Gamma et loi gamma (complément 2e année)
+manuel: []
+objectif:
+  savoirFaire:
+    - Repérer les bornes problématiques et étudier la convergence d'une intégrale
+    - Comparer une fonction positive à une fonction de référence (négligeabilité, équivalent)
+    - Intégrer par parties ou changer de variable sur un intervalle quelconque sans écrire de forme divergente
+    - Utiliser la fonction Gamma pour calculer des moments de lois continues
+finance:
+  titre: Combien vaut un dividende versé pour toujours ?
+  probleme: |
+    Une action verse un dividende continu, au rythme de $4$ EUR par an aujourd'hui. Ce rythme croît au taux continu $g = 2\,\%$. L'investisseur exige un rendement continu $r = 7\,\%$.
+    1. L'action est supposée verser ce dividende indéfiniment. Sa valeur est-elle finie ?
+    2. Quelle part de cette valeur provient des dividendes versés après $20$ ans ?
+    3. Que se passe-t-il si $g$ se rapproche de $r$ ?
+  resolution: |
+    1. Pour un horizon $A > 0$, la valeur des dividendes est
+       $$V(A) = \int_0^A 4e^{0{,}02t}e^{-0{,}07t}\,\mathrm{d}t = \frac{4}{0{,}05}\left(1 - e^{-0{,}05A}\right) \xrightarrow[A \to +\infty]{} 80 \text{ EUR}.$$
+       L'intégrale $\int_0^{+\infty} 4e^{-0{,}05t}\,\mathrm{d}t$ **converge** : une somme infinie de flux a une valeur finie. En général, on trouve $V = \frac{D_0}{r - g}$ si $r > g$.
+    2. $\int_{20}^{+\infty} 4e^{-0{,}05t}\,\mathrm{d}t = 80e^{-1} \approx 29{,}43$ EUR, soit $36{,}8\,\%$ du total.
+    3. Avec $g = 3\,\%$, la valeur passe déjà à $100$ EUR. Si $g \geqslant r$, l'intégrale diverge et la formule n'a plus de sens.
+
+    **Limite** : une petite erreur sur $g$ change fortement le prix, et une croissance constante pour toujours n'est pas réaliste. Ce modèle donne un ordre de grandeur, pas un prix de marché.
+visualisations:
+  - id: integrale-riemann
+    titre: "Une aire infinie en longueur, finie ou non en surface"
+    description: "La courbe donne l'aire partielle sous $t \\mapsto t^{-\\alpha}$ en fonction de la borne. Fais varier $\\alpha$ et repousse la borne : l'aire se stabilise-t-elle ?"

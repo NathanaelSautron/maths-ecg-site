@@ -1,0 +1,161 @@
+rappelECT: |
+  **En 5 minutes.** En ECT, tu as calculé $\int_0^{+\infty} \lambda e^{-\lambda t}\,\mathrm{d}t = 1$ pour la loi exponentielle. La recette n'a pas changé : on intègre jusqu'à une borne finie $A$, **puis** on fait tendre $A$ vers l'infini.
+
+  Deux réflexes du chapitre 3.1 vont servir sans arrêt :
+  - $f(t) = o(g(t))$ signifie que $\frac{f(t)}{g(t)} \to 0$ (avec $g$ non nulle au voisinage) ;
+  - $f(t) \sim g(t)$ signifie que $\frac{f(t)}{g(t)} \to 1$.
+
+  Ce qui change en approfondies : on étudie la convergence **sans calculer**, comme pour les séries, et on traite aussi les fonctions qui explosent en un point.
+
+etapes:
+  - id: convergence
+    titre: Définition et convergence
+    intuition: |
+      Sur un segment, une fonction continue a toujours une intégrale. Si l'intervalle est infini, ou si la fonction explose à une borne, on s'arrête juste avant l'endroit gênant, on calcule, puis on s'en approche. Si le résultat se stabilise, l'intégrale **converge**.
+    exemple: |
+      - Pour $r > 0$ : $\int_0^A e^{-rt}\,\mathrm{d}t = \frac{1 - e^{-rA}}{r} \to \frac1r$. L'intégrale $\int_0^{+\infty} e^{-rt}\,\mathrm{d}t$ converge et vaut $\frac1r$ : c'est la valeur d'un euro par an versé en continu pour toujours.
+      - En $0$ : pour $\varepsilon \in {]0, 1]}$, $\int_\varepsilon^1 \ln t\,\mathrm{d}t = [t\ln t - t]_\varepsilon^1 = -1 - \varepsilon\ln\varepsilon + \varepsilon \to -1$. Donc $\int_0^1 \ln t\,\mathrm{d}t$ converge et vaut $-1$.
+      - $\int_0^A \cos t\,\mathrm{d}t = \sin A$ n'a pas de limite en $+\infty$ : l'intégrale $\int_0^{+\infty} \cos t\,\mathrm{d}t$ **diverge**, sans tendre vers l'infini.
+    enonce: |
+      **Une borne problématique.** Soit $f$ continue sur $[a, b[$, avec $b \in \R$ ou $b = +\infty$. On dit que $\int_a^b f(t)\,\mathrm{d}t$ **converge** si $x \mapsto \int_a^x f(t)\,\mathrm{d}t$ admet une limite **finie** quand $x \to b$. Cette limite est alors la valeur de l'intégrale. Sinon, l'intégrale **diverge**. Définition analogue sur $]a, b]$.
+
+      **Deux bornes problématiques.** Si $f$ est continue sur $]a, b[$, $\int_a^b f$ converge si, pour un $c \in {]a, b[}$, les **deux** intégrales $\int_a^c f$ et $\int_c^b f$ convergent. Alors $\int_a^b f = \int_a^c f + \int_c^b f$, et le choix de $c$ n'a pas d'importance.
+
+      **Faux problème.** Si $b \in \R$ et si $f$, continue sur $[a, b[$, admet une limite finie en $b$, alors $\int_a^b f$ converge : c'est l'intégrale sur le segment $[a, b]$ de la fonction prolongée par continuité.
+
+      **Propriétés.** Linéarité (pour des intégrales convergentes), relation de Chasles, positivité et croissance s'étendent aux intégrales convergentes. Si $f$ est continue, positive sur $[a, b[$ et $\int_a^b f = 0$, alors $f = 0$ sur $[a, b[$.
+    piege: |
+      Une limite nulle en $+\infty$ ne suffit pas : $\frac1t \to 0$, mais $\int_1^{+\infty} \frac{\mathrm{d}t}{t}$ diverge. Et sur $\R$, étudie **séparément** les deux bornes : $\int_{-A}^A t\,\mathrm{d}t = 0$ pour tout $A$, pourtant $\int_{-\infty}^{+\infty} t\,\mathrm{d}t$ diverge.
+    question:
+      id: q-ig-exp
+      type: numerique
+      enonce: Que vaut $\int_0^{+\infty} 3e^{-0{,}05t}\,\mathrm{d}t$ ?
+      reponse: 60
+      tolerance: 0
+      explication: |
+        $\frac{3}{0{,}05} = 60$. C'est la valeur d'une rente continue de $3$ EUR par an au taux continu de $5\,\%$.
+
+  - id: references-comparaison
+    titre: Intégrales de référence et comparaison des fonctions positives
+    viz: integrale-riemann
+    intuition: |
+      Si $f$ est positive, l'aire accumulée ne peut qu'augmenter : elle converge ou part vers $+\infty$. Il suffit alors de comparer $f$ à une fonction connue. En $+\infty$, il faut décroître **assez vite** : par exemple comme $\frac{1}{t^{1{,}5}}$, alors que $\frac1t$ est déjà trop lent. En $0$, il faut exploser **assez lentement** : par exemple comme $\frac{1}{\sqrt t}$, alors que $\frac1t$ est déjà trop fort.
+    exemple: |
+      - $\int_1^{+\infty} \frac{\sqrt t}{t^2 + 1}\,\mathrm{d}t$ : l'intégrande est continue et positive, équivalente à $\frac{1}{t^{3/2}}$ en $+\infty$. Comme $\frac32 > 1$, l'intégrale converge.
+      - $\int_0^{+\infty} e^{-t^2}\,\mathrm{d}t$ : seul $+\infty$ pose problème. $t^2e^{-t^2} \to 0$, donc $e^{-t^2} = o\left(\frac{1}{t^2}\right)$ et l'intégrale converge.
+      - $\int_0^1 \frac{\mathrm{d}t}{\sqrt t} = \lim_{\varepsilon \to 0}\left(2 - 2\sqrt\varepsilon\right) = 2$ converge, alors que $\int_0^1 \frac{\mathrm{d}t}{t}$ diverge.
+    enonce: |
+      **Intégrales de référence.**
+
+      | Intégrale | Converge si et seulement si | Valeur |
+      |---|---|---|
+      | $\int_1^{+\infty} \frac{\mathrm{d}t}{t^\alpha}$ | $\alpha > 1$ | $\frac{1}{\alpha - 1}$ |
+      | $\int_0^1 \frac{\mathrm{d}t}{t^\alpha}$ | $\alpha < 1$ | $\frac{1}{1 - \alpha}$ |
+      | $\int_0^{+\infty} e^{-at}\,\mathrm{d}t$ | $a > 0$ | $\frac1a$ |
+
+      *Preuve pour la première.* Si $\alpha \neq 1$, $\int_1^A t^{-\alpha}\,\mathrm{d}t = \frac{A^{1-\alpha} - 1}{1 - \alpha}$, qui tend vers $\frac{1}{\alpha - 1}$ si $\alpha > 1$ et vers $+\infty$ si $\alpha < 1$. Si $\alpha = 1$, on obtient $\ln A \to +\infty$. $\square$
+
+      *Pour les deux autres.* $\int_\varepsilon^1 t^{-\alpha}\,\mathrm{d}t = \frac{1 - \varepsilon^{1-\alpha}}{1 - \alpha}$ si $\alpha \neq 1$, et $-\ln\varepsilon$ si $\alpha = 1$ : la limite en $0^+$ est finie si et seulement si $\alpha < 1$. Et $\int_0^A e^{-at}\,\mathrm{d}t = \frac{1 - e^{-aA}}{a} \to \frac1a$ si $a > 0$, alors que $e^{-at} \geqslant 1$ si $a \leqslant 0$, d'où la divergence. $\square$
+
+      **Comparaison.** Soit $f$ et $g$ continues et **positives** sur $[a, b[$.
+      1. Si $f \leqslant g$ et si $\int_a^b g$ converge, alors $\int_a^b f$ converge et $\int_a^b f \leqslant \int_a^b g$.
+      2. Si $f(t) = o(g(t))$ quand $t \to b$ et si $\int_a^b g$ converge, alors $\int_a^b f$ converge.
+      3. Si $f(t) \sim g(t)$ quand $t \to b$, les deux intégrales sont **de même nature**.
+
+      *Preuve du point 1.* $x \mapsto \int_a^x f$ est croissante car $f \geqslant 0$, et majorée par $\int_a^b g$. Elle admet donc une limite finie. $\square$ Les points 2 et 3 s'y ramènent : au voisinage de $b$, $f \leqslant g$ dans le premier cas, $\frac12g \leqslant f \leqslant 2g$ dans le second.
+
+      **Comparaison série-intégrale.** Si $f$ est continue, positive et décroissante sur $[1, +\infty[$, alors $\int_1^{+\infty} f(t)\,\mathrm{d}t$ et $\sum f(n)$ sont de même nature. En effet, $f(n + 1) \leqslant \int_n^{n+1} f(t)\,\mathrm{d}t \leqslant f(n)$ : on somme ces inégalités et on compare des suites croissantes.
+    piege: |
+      Les critères exigent des fonctions **de signe constant** au voisinage de la borne. Et les conditions s'inversent entre $0$ et $+\infty$ : $\int_0^{+\infty} \frac{\mathrm{d}t}{t^\alpha}$ ne converge pour **aucun** $\alpha$. Enfin, deux intégrales de même nature n'ont pas forcément la même valeur.
+
+      Être négligeable devant $\frac1t$ ne suffit pas non plus : $\frac{1}{t\ln t} = o\left(\frac1t\right)$ en $+\infty$, mais $\int_2^A \frac{\mathrm{d}t}{t\ln t} = \ln(\ln A) - \ln(\ln 2) \to +\infty$. Compare toujours à $\frac{1}{t^\alpha}$ avec $\alpha > 1$ (en $0$, avec $\alpha < 1$).
+    question:
+      id: q-ig-nature
+      type: qcm
+      multiple: true
+      enonce: Quelles intégrales convergent ?
+      choix:
+        - $\int_1^{+\infty} \frac{\mathrm{d}t}{t\sqrt t}$
+        - $\int_1^{+\infty} \frac{\mathrm{d}t}{\sqrt t}$
+        - $\int_0^1 \frac{\mathrm{d}t}{t^2}$
+        - $\int_0^1 \frac{\mathrm{d}t}{t^{1/3}}$
+      reponses: [0, 3]
+      explication: |
+        En $+\infty$, il faut $\alpha > 1$ : $\frac32$ convient, $\frac12$ non. En $0$, il faut $\alpha < 1$ : $\frac13$ convient, $2$ non.
+
+  - id: absolue-techniques
+    titre: Convergence absolue, intégration par parties et changement de variable
+    intuition: |
+      Quand $f$ change de signe, on étudie d'abord $|f|$, qui est positive. Si l'aire totale est finie, les compensations ne peuvent que la réduire. Pour les calculs, on garde les techniques du chapitre 0.5, avec une règle de prudence : on travaille sur un segment, puis on passe à la limite.
+    exemple: |
+      **Calcul de $\int_0^{+\infty} te^{-rt}\,\mathrm{d}t$, avec $r > 0$.** Pour $A > 0$, on intègre par parties avec des fonctions de classe $\mathcal{C}^1$ sur $[0, A]$ :
+      $$\int_0^A te^{-rt}\,\mathrm{d}t = \left[-\frac{t}{r}e^{-rt}\right]_0^A + \frac1r\int_0^A e^{-rt}\,\mathrm{d}t = -\frac Are^{-rA} + \frac{1 - e^{-rA}}{r^2} \xrightarrow[A \to +\infty]{} \frac{1}{r^2}.$$
+      L'intégrale converge et vaut $\frac{1}{r^2}$. Conséquence : la date moyenne des flux d'une rente perpétuelle continue, pondérée par leur valeur actuelle, est $\frac{1/r^2}{1/r} = \frac1r$. À $4\,\%$, elle vaut $25$ ans : c'est la duration de la rente.
+    enonce: |
+      **Convergence absolue.** $\int_a^b f$ **converge absolument** si $\int_a^b |f|$ converge. Alors $\int_a^b f$ converge et $\left|\int_a^b f\right| \leqslant \int_a^b |f|$.
+
+      *Preuve de la convergence.* $0 \leqslant f + |f| \leqslant 2|f|$, donc $\int_a^b (f + |f|)$ converge par comparaison. Par différence, $\int_a^b f$ converge. L'inégalité vient de $-|f| \leqslant f \leqslant |f|$ et de la croissance de l'intégrale. $\square$
+
+      **Règle de comparaison.** Si $f(t) = o(g(t))$ en $b$, avec $g \geqslant 0$ et $\int_a^b g$ convergente, alors $\int_a^b f$ converge absolument.
+
+      **Intégration par parties.** Soit $u, v$ de classe $\mathcal{C}^1$ sur $[a, b[$. On l'écrit sur $[a, x]$ :
+      $$\int_a^x u'v = u(x)v(x) - u(a)v(a) - \int_a^x uv',$$
+      puis on fait tendre $x$ vers $b$. Si $uv$ a une limite **finie** en $b$, les intégrales $\int_a^b u'v$ et $\int_a^b uv'$ sont de même nature.
+
+      **Changement de variable (admis).** Soit $\varphi$ de classe $\mathcal{C}^1$ et **strictement monotone** sur $]\alpha, \beta[$, de limites $a$ en $\alpha$ et $b$ en $\beta$, et $f$ continue sur l'intervalle ouvert d'extrémités $a$ et $b$. Alors $\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,\mathrm{d}t$ et $\int_a^b f(x)\,\mathrm{d}x$ sont de même nature, et égales si elles convergent.
+    piege: |
+      N'écris jamais $\int_1^{+\infty}\left(\frac1t - \frac{1}{t + 1}\right)\mathrm{d}t = \int_1^{+\infty}\frac{\mathrm{d}t}{t} - \int_1^{+\infty}\frac{\mathrm{d}t}{t + 1}$ : à droite, les deux intégrales divergent. Calcule d'abord sur $[1, A]$ : $\ln\frac{A}{A + 1} + \ln 2 \to \ln 2$.
+
+      Une intégrale peut aussi converger **sans** converger absolument. C'est le cas de $\int_1^{+\infty} \frac{\sin t}{t}\,\mathrm{d}t$ (admis).
+    question:
+      id: q-ig-ln
+      type: numerique
+      enonce: Que vaut $\int_1^{+\infty} \frac{\ln t}{t^2}\,\mathrm{d}t$ ?
+      reponse: 1
+      tolerance: 0
+      explication: |
+        Sur $[1, A]$, par parties : $\left[-\frac{\ln t}{t}\right]_1^A + \int_1^A \frac{\mathrm{d}t}{t^2} = -\frac{\ln A}{A} + 1 - \frac1A \to 1$.
+
+  - id: fonction-gamma
+    titre: Fonction Gamma et lois continues
+    intuition: |
+      La fonction Gamma prolonge la factorielle aux réels strictement positifs. Elle apparaît dès qu'on intègre une puissance contre une exponentielle, donc dans les moments des lois exponentielle et normale.
+    exemple: |
+      **Moments de la loi exponentielle.** Soit $X \hookrightarrow \mathcal{E}(\lambda)$, avec $\lambda > 0$. Pour $n \in \N$, le changement de variable $u = \lambda t$ donne
+      $$\E(X^n) = \int_0^{+\infty} t^n\lambda e^{-\lambda t}\,\mathrm{d}t = \frac{1}{\lambda^n}\int_0^{+\infty} u^ne^{-u}\,\mathrm{d}u = \frac{\Gamma(n + 1)}{\lambda^n} = \frac{n!}{\lambda^n}.$$
+      On retrouve $\E(X) = \frac1\lambda$ et $\V(X) = \frac{2}{\lambda^2} - \frac{1}{\lambda^2} = \frac{1}{\lambda^2}$.
+    enonce: |
+      **Définition.** Pour $x > 0$, $\Gamma(x) = \int_0^{+\infty} t^{x-1}e^{-t}\,\mathrm{d}t$. L'intégrale converge **si et seulement si** $x > 0$.
+
+      *Preuve.* L'intégrande est continue et positive sur $]0, +\infty[$. En $0$, elle est équivalente à $t^{x-1} = \frac{1}{t^{1-x}}$ : convergence si et seulement si $1 - x < 1$, donc $x > 0$. En $+\infty$, $t^2 \times t^{x-1}e^{-t} \to 0$, donc elle est négligeable devant $\frac{1}{t^2}$ : convergence pour tout $x$. $\square$
+
+      **Propriétés.**
+      - $\Gamma(1) = 1$ et, pour $x > 0$, $\Gamma(x + 1) = x\,\Gamma(x)$ (démontré dans l'exercice de palier 3).
+      - Pour $n \in \N$, $\Gamma(n + 1) = n!$, par récurrence à partir de $\Gamma(1) = 1$.
+      - $\Gamma\left(\frac12\right) = \sqrt\pi$. Ce résultat vient de l'**intégrale de Gauss** (admise) : $\int_{-\infty}^{+\infty} e^{-t^2/2}\,\mathrm{d}t = \sqrt{2\pi}$.
+
+      **Loi gamma (complément 2e année).** Pour $\nu > 0$, la fonction $f(t) = \frac{1}{\Gamma(\nu)}t^{\nu - 1}e^{-t}$ pour $t > 0$, nulle pour $t \leqslant 0$, est une densité : celle de la loi $\gamma(\nu)$. Son espérance et sa variance valent $\nu$. En effet, si $X \hookrightarrow \gamma(\nu)$, alors $\E(X) = \frac{\Gamma(\nu + 1)}{\Gamma(\nu)} = \nu$ et $\E(X^2) = \frac{\Gamma(\nu + 2)}{\Gamma(\nu)} = \nu(\nu + 1)$, donc $\V(X) = \nu$.
+    piege: |
+      Attention au décalage : $\Gamma(n) = (n - 1)!$, donc $\Gamma(5) = 24$ et non $120$. Et la relation $\Gamma(x + 1) = x\Gamma(x)$ se démontre par parties sur un segment $[\varepsilon, A]$ : si $x < 1$, la borne $0$ pose aussi problème.
+    question:
+      id: q-ig-gamma
+      type: numerique
+      enonce: Que vaut $\int_0^{+\infty} t^4e^{-t}\,\mathrm{d}t$ ?
+      reponse: 24
+      tolerance: 0
+      explication: |
+        $\Gamma(5) = 4! = 24$.
+
+methodes:
+  - id: m-ig-etude
+    si: On te demande d'étudier la nature d'une intégrale.
+    alors: |
+      1) Où $f$ est-elle continue ? Liste les bornes problématiques. 2) Traite chaque borne séparément. 3) Vérifie le signe de $f$. 4) Compare à $\frac{1}{t^\alpha}$ : équivalent d'abord, sinon étudie la limite de $t^\alpha f(t)$ avec $\alpha = 2$ ou $\frac32$ en $+\infty$, et $\alpha = \frac12$ en $0$.
+  - id: m-ig-calcul
+    si: On te demande de prouver la convergence **et** de calculer la valeur.
+    alors: |
+      Calcule directement $\int_a^x f$ sur un segment, avec une primitive ou par parties, puis passe à la limite. Une limite finie prouve la convergence : inutile de la montrer avant.
+  - id: m-ig-moment
+    si: On te demande l'existence d'une espérance pour une densité $f$.
+    alors: |
+      Étudie la convergence **absolue** de $\int_{-\infty}^{+\infty} tf(t)\,\mathrm{d}t$, borne par borne. Pour un polynôme fois une exponentielle, ramène-toi à $\Gamma$ par un changement de variable affine.

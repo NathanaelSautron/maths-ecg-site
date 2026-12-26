@@ -1,0 +1,155 @@
+entree:
+  - id: e-ig-prim
+    type: numerique
+    enonce: Que vaut $\int_1^2 \frac{\mathrm{d}t}{t^2}$ ?
+    reponse: 0.5
+    tolerance: 0.001
+    explication: |
+      $\left[-\frac1t\right]_1^2 = -\frac12 + 1 = \frac12$.
+  - id: e-ig-limite
+    type: qcm
+    enonce: Quelle est la limite de $te^{-t}$ quand $t \to +\infty$ ?
+    choix:
+      - $+\infty$
+      - $1$
+      - $0$
+      - $e$
+    reponses: [2]
+    explication: |
+      Par croissances comparées, l'exponentielle l'emporte.
+  - id: e-ig-equiv
+    type: qcm
+    enonce: Quel est un équivalent de $\frac{t + 1}{t^3 + 2}$ en $+\infty$ ?
+    choix:
+      - $\frac{1}{t^2}$
+      - $\frac1t$
+      - $\frac12$
+      - $\frac{1}{t^3}$
+    reponses: [0]
+    explication: |
+      On garde les termes dominants : $\frac{t}{t^3} = \frac{1}{t^2}$.
+  - id: e-ig-segment
+    type: vraifaux
+    enonce: Toute fonction continue sur un segment $[a, b]$ y admet une intégrale.
+    reponse: true
+    explication: |
+      Vrai. Les questions de convergence n'apparaissent que si l'intervalle n'est pas un segment.
+  - id: e-ig-expo
+    type: numerique
+    enonce: Soit $X \hookrightarrow \mathcal{E}(0{,}5)$. Que vaut $\E(X)$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      $\E(X) = \frac1\lambda = 2$.
+
+sortie:
+  - id: s-ig-def
+    etape: convergence
+    type: vraifaux
+    enonce: Si $f$ est continue sur $[0, +\infty[$ et $f(t) \to 0$ en $+\infty$, alors $\int_0^{+\infty} f(t)\,\mathrm{d}t$ converge.
+    reponse: false
+    explication: |
+      Faux. $f(t) = \frac{1}{1 + t}$ tend vers $0$, mais $\int_0^A f = \ln(1 + A) \to +\infty$.
+  - id: s-ig-gordon
+    etape: convergence
+    type: numerique
+    enonce: Une action verse un dividende continu, au rythme de $3$ EUR par an aujourd'hui, croissant au taux continu de $1\,\%$. Le rendement exigé est de $7\,\%$. Quelle est sa valeur, en EUR ?
+    reponse: 50
+    tolerance: 0
+    explication: |
+      $\frac{3}{0{,}07 - 0{,}01} = \frac{3}{0{,}06} = 50$ EUR.
+  - id: s-ig-bornes
+    etape: convergence
+    type: qcm
+    enonce: Combien de bornes problématiques faut-il étudier pour $\int_0^{+\infty} \frac{e^{-t}}{\sqrt t}\,\mathrm{d}t$ ?
+    choix:
+      - Aucune
+      - Une seule, $+\infty$
+      - Une seule, $0$
+      - Deux, $0$ et $+\infty$
+    reponses: [3]
+    explication: |
+      L'intégrande explose en $0^+$, et l'intervalle est infini. Les deux convergent ici, et l'intégrale vaut $\Gamma\left(\frac12\right) = \sqrt\pi$.
+  - id: s-ig-alpha
+    etape: references-comparaison
+    type: numerique
+    enonce: Que vaut $\int_1^{+\infty} \frac{\mathrm{d}t}{t^5}$ ?
+    reponse: 0.25
+    tolerance: 0.001
+    explication: |
+      $\frac{1}{\alpha - 1} = \frac14$.
+  - id: s-ig-comp
+    etape: references-comparaison
+    type: qcm
+    enonce: Quelle est la nature de $\int_1^{+\infty} \frac{2t + 1}{t^2 + 3}\,\mathrm{d}t$ ?
+    choix:
+      - Convergente, car l'intégrande tend vers $0$
+      - Divergente, car l'intégrande est positive et équivalente à $\frac2t$
+      - Convergente, car l'intégrande est équivalente à $\frac{1}{t^2}$
+      - On ne peut pas conclure
+    reponses: [1]
+    explication: |
+      $\frac{2t + 1}{t^2 + 3} \sim \frac2t$, positif, et $\int_1^{+\infty} \frac{\mathrm{d}t}{t}$ diverge.
+  - id: s-ig-zero
+    etape: references-comparaison
+    type: vraifaux
+    enonce: Il existe un réel $\alpha$ tel que $\int_0^{+\infty} \frac{\mathrm{d}t}{t^\alpha}$ converge.
+    reponse: false
+    explication: |
+      Faux : il faudrait à la fois $\alpha < 1$ (en $0$) et $\alpha > 1$ (en $+\infty$).
+  - id: s-ig-abs
+    etape: absolue-techniques
+    type: qcm
+    enonce: Que peut-on dire de $\int_1^{+\infty} \frac{\cos t}{t^2}\,\mathrm{d}t$ ?
+    choix:
+      - Elle diverge, car $\cos$ n'a pas de limite en $+\infty$
+      - Elle converge, mais pas absolument
+      - Elle converge absolument
+      - Elle vaut $0$ par symétrie
+    reponses: [2]
+    explication: |
+      $\left|\frac{\cos t}{t^2}\right| \leqslant \frac{1}{t^2}$, dont l'intégrale converge.
+  - id: s-ig-ipp
+    etape: absolue-techniques
+    type: numerique
+    enonce: Que vaut $\int_0^{+\infty} te^{-0{,}1t}\,\mathrm{d}t$ ?
+    reponse: 100
+    tolerance: 0
+    explication: |
+      $\frac{1}{r^2} = \frac{1}{0{,}01} = 100$.
+  - id: s-ig-separer
+    etape: absolue-techniques
+    type: numerique
+    enonce: Que vaut $\int_0^{+\infty} \left(\frac{1}{t + 1} - \frac{1}{t + 4}\right)\mathrm{d}t$, à $0{,}001$ près ?
+    reponse: 1.3863
+    tolerance: 0.001
+    explication: |
+      Sur $[0, A]$ : $\ln\frac{A + 1}{A + 4} - \ln\frac14 \to \ln 4 \approx 1{,}386$.
+  - id: s-ig-gamma
+    etape: fonction-gamma
+    type: numerique
+    enonce: Que vaut $\int_0^{+\infty} t^3e^{-2t}\,\mathrm{d}t$ ?
+    reponse: 0.375
+    tolerance: 0.001
+    explication: |
+      Avec $u = 2t$ : $\frac{\Gamma(4)}{2^4} = \frac{6}{16} = 0{,}375$.
+  - id: s-ig-gamma-dom
+    etape: fonction-gamma
+    type: qcm
+    enonce: Pour quels réels $x$ l'intégrale $\int_0^{+\infty} t^{x-1}e^{-t}\,\mathrm{d}t$ converge-t-elle ?
+    choix:
+      - $x > 0$
+      - $x > 1$
+      - $x \geqslant 0$
+      - Tout $x \in \R$
+    reponses: [0]
+    explication: |
+      En $0$, l'intégrande équivaut à $\frac{1}{t^{1-x}}$ : il faut $1 - x < 1$. En $+\infty$, il n'y a aucune condition.
+  - id: s-ig-moment
+    etape: fonction-gamma
+    type: numerique
+    enonce: Soit $X \hookrightarrow \mathcal{E}(2)$. Que vaut $\E(X^3)$ ?
+    reponse: 0.75
+    tolerance: 0.001
+    explication: |
+      $\frac{3!}{2^3} = \frac68 = 0{,}75$.

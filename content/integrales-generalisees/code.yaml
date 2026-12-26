@@ -1,0 +1,137 @@
+code:
+  - id: py-ig-partielles
+    langage: python
+    titre: Voir une convergence, ou une divergence lente
+    consigne: |
+      Complète `integrale(f, a, b, n)` avec la méthode des rectangles au milieu. Le programme calcule $\int_1^A \frac{\mathrm{d}t}{t^\alpha}$ pour des bornes $A$ de plus en plus grandes. Attention : l'ordinateur ne prouve jamais une convergence. $\int_1^A \frac{\mathrm{d}t}{t} = \ln A$ augmente si lentement qu'on pourrait croire qu'elle se stabilise.
+    code: |
+      import numpy as np
+
+      def integrale(f, a, b, n):
+          h = (b - a) / n
+          t = a + (np.arange(0, n) + 0.5) * h
+          # À COMPLÉTER
+          return 0.0
+
+      def carre(t):
+          return 1 / t**2
+
+      def inverse(t):
+          return 1 / t
+
+      for A in [10, 100, 1000]:
+          print("A =", A, " alpha = 2 :", integrale(carre, 1, A, 200000),
+                " alpha = 1 :", integrale(inverse, 1, A, 200000))
+    solution: |
+      import numpy as np
+
+      def integrale(f, a, b, n):
+          h = (b - a) / n
+          t = a + (np.arange(0, n) + 0.5) * h
+          return h * np.sum(f(t))
+
+      def carre(t):
+          return 1 / t**2
+
+      def inverse(t):
+          return 1 / t
+
+      for A in [10, 100, 1000]:
+          print("A =", A, " alpha = 2 :", integrale(carre, 1, A, 200000),
+                " alpha = 1 :", integrale(inverse, 1, A, 200000))
+    test: |
+      for A in [10, 100, 1000]:
+          assert abs(integrale(carre, 1, A, 200000) - (1 - 1 / A)) < 1e-4
+          assert abs(integrale(inverse, 1, A, 200000) - np.log(A)) < 1e-4
+
+  - id: py-ig-gamma
+    langage: python
+    titre: Approcher la fonction Gamma
+    consigne: |
+      Complète `gamma(x)` : approche $\int_0^{50} t^{x-1}e^{-t}\,\mathrm{d}t$ avec $n$ rectangles au milieu. On néglige la queue après $50$, minuscule pour les valeurs de $x$ testées. On vérifie ensuite $\Gamma(x + 1) = x\,\Gamma(x)$ et $\Gamma(n + 1) = n!$.
+    code: |
+      import numpy as np
+
+      def gamma(x):
+          n = 200000
+          h = 50 / n
+          t = (np.arange(0, n) + 0.5) * h
+          # À COMPLÉTER
+          return 1.0
+
+      for n in [1, 2, 3, 4, 5]:
+          print("Gamma(", n + 1, ") =", gamma(n + 1))
+      print("Gamma(3.5) =", gamma(3.5), " et 2.5 * Gamma(2.5) =", 2.5 * gamma(2.5))
+      print("Gamma(2.5) =", gamma(2.5), " valeur exacte :", 3 / 4 * np.sqrt(np.pi))
+    solution: |
+      import numpy as np
+
+      def gamma(x):
+          n = 200000
+          h = 50 / n
+          t = (np.arange(0, n) + 0.5) * h
+          return h * np.sum(t**(x - 1) * np.exp(-t))
+
+      for n in [1, 2, 3, 4, 5]:
+          print("Gamma(", n + 1, ") =", gamma(n + 1))
+      print("Gamma(3.5) =", gamma(3.5), " et 2.5 * Gamma(2.5) =", 2.5 * gamma(2.5))
+      print("Gamma(2.5) =", gamma(2.5), " valeur exacte :", 3 / 4 * np.sqrt(np.pi))
+    test: |
+      f = 1
+      for n in range(1, 7):
+          f = f * n
+          assert abs(gamma(n + 1) - f) < 1e-3 * f, "Gamma(n+1) = n!"
+      assert abs(gamma(3.5) - 2.5 * gamma(2.5)) < 1e-4
+      assert abs(gamma(2.5) - 0.75 * np.sqrt(np.pi)) < 1e-4
+
+  - id: py-ig-queues
+    langage: python
+    titre: Moyenne empirique et queue épaisse
+    consigne: |
+      Pour $S(x) = (1 + x)^{-\alpha}$, l'inversion donne $X = U^{-1/\alpha} - 1$, où $U$ suit la loi uniforme sur $]0, 1]$. Complète `simuler(alpha, n)`. Compare les moyennes empiriques pour $\alpha = 3$ (espérance $\frac12$) et $\alpha = 0{,}8$ (pas d'espérance).
+    code: |
+      import numpy as np
+      import numpy.random as rd
+      import matplotlib.pyplot as plt
+
+      def simuler(alpha, n):
+          U = 1 - rd.random(n)   # dans ]0, 1]
+          # À COMPLÉTER
+          return U
+
+      n = 20000
+      rangs = np.arange(1, n + 1)
+      for alpha in [3, 0.8]:
+          X = simuler(alpha, n)
+          moyennes = np.cumsum(X) / rangs
+          plt.plot(rangs, moyennes, label="alpha = " + str(alpha))
+          print("alpha =", alpha, " moyenne sur", n, "tirages :", moyennes[-1])
+      plt.yscale("log")
+      plt.xlabel("Nombre de tirages")
+      plt.legend()
+      plt.show()
+    solution: |
+      import numpy as np
+      import numpy.random as rd
+      import matplotlib.pyplot as plt
+
+      def simuler(alpha, n):
+          U = 1 - rd.random(n)   # dans ]0, 1]
+          return U**(-1 / alpha) - 1
+
+      n = 20000
+      rangs = np.arange(1, n + 1)
+      for alpha in [3, 0.8]:
+          X = simuler(alpha, n)
+          moyennes = np.cumsum(X) / rangs
+          plt.plot(rangs, moyennes, label="alpha = " + str(alpha))
+          print("alpha =", alpha, " moyenne sur", n, "tirages :", moyennes[-1])
+      plt.yscale("log")
+      plt.xlabel("Nombre de tirages")
+      plt.legend()
+      plt.show()
+    test: |
+      Y = simuler(3, 200000)
+      assert np.all(Y >= 0)
+      assert abs(np.mean(Y > 1) - 1 / 8) < 0.01, "P(X > 1) = 2**(-3)"
+      assert abs(np.mean(Y) - 0.5) < 0.05, "l'espérance vaut 1/(alpha-1) = 0,5"
