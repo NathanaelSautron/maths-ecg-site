@@ -15,7 +15,7 @@ sections:
       - Pour une matrice $2 \times 2$, $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ est inversible $\iff ad - bc \neq 0$, et
         $$A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
       - **Opérations élémentaires sur les lignes** ($L_i \leftrightarrow L_j$, $L_i \leftarrow \lambda L_i$ avec $\lambda \neq 0$, $L_i \leftarrow L_i + \lambda L_j$ avec $i \neq j$) : appliquées à la fois à $A$ et à $Y$, elles préservent l'ensemble des solutions de $AX = Y$ ; elles préservent aussi le rang de $A$.
-      - Si la réduction de Gauss-Jordan transforme $(A \mid I_n)$ en $(I_n \mid B)$, alors $A$ est inversible et $B = A^{-1}$.
+      - Si la réduction de Gauss-Jordan transforme $(A \mid I_n)$ en $(I_n \mid B)$, alors $A$ est inversible et $B = A^{-1}$ (preuve dans le cours).
   - titre: Systèmes linéaires et rang
     statut: admis
     contenu: |

@@ -132,7 +132,7 @@ etapes:
 
       - **Notations** : $\displaystyle\sum_{k=p}^{n} u_k = u_p + \dots + u_n$ et $\displaystyle\prod_{k=p}^{n} u_k = u_p \times \dots \times u_n$ comportent **$n - p + 1$ termes** (en particulier $\displaystyle\sum_{k=p}^{n} 1 = n - p + 1$). Plus généralement, pour un sous-ensemble fini $A$ de $\N$ ou $\N^2$, $\displaystyle\sum_{\alpha \in A} u_\alpha$ somme $u_\alpha$ sur tous les indices $\alpha$ de $A$.
       - **Linéarité** : $\displaystyle\sum_{k=p}^{n} (\lambda u_k + v_k) = \lambda \sum_{k=p}^{n} u_k + \sum_{k=p}^{n} v_k$. Pour un produit : $\displaystyle\prod_{k=p}^{n} (\lambda u_k) = \lambda^{n-p+1} \prod_{k=p}^{n} u_k$.
-      - **Formules usuelles** (démontrées par récurrence pour $n \in \N^*$, et pour $q \neq 1$ dans la somme géométrique) :
+      - **Formules usuelles** (les deux premières se prouvent par récurrence pour $n \in \N^*$ ; la troisième suppose $q \neq 1$ et se prouve en multipliant la somme par $1 - q$, ce qui la rend télescopique) :
         $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}, \qquad \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}, \qquad \sum_{k=0}^{n} q^k = \frac{1 - q^{n+1}}{1 - q}.$$
       - **Changement d'indice** : par translation ($j = k + a$) ou renversement ($j = n - k$), on ajuste **à la fois** les bornes et l'expression sommée.
       - **Télescopage** : $\displaystyle\sum_{k=p}^{n} (a_{k+1} - a_k) = a_{n+1} - a_p$ et, si les $a_k$ sont non nuls, $\displaystyle\prod_{k=p}^{n} \frac{a_{k+1}}{a_k} = \frac{a_{n+1}}{a_p}$.
@@ -153,6 +153,47 @@ etapes:
       tolerance: 0
       explication: "La somme commence à $k = 0$ (il y a $6$ termes) : $2 \\sum_{k=0}^{5} k + \\sum_{k=0}^{5} 1 = 2 \\times \\frac{5 \\times 6}{2} + 6 = 30 + 6 = 36$ (somme des 6 premiers impairs : $6^2 = 36$)."
     viz: sommes-recurrence
+
+  - id: recurrences-binome
+    titre: "Récurrences double et forte, binôme de Newton"
+    intuition: |
+      Parfois, un domino ne tombe que si les **deux** précédents sont tombés (récurrence double), ou même **tous** les précédents (récurrence forte). Quant au binôme de Newton, il développe $(a + b)^n$ sans multiplier $n$ parenthèses : chaque coefficient compte de combien de façons un terme apparaît.
+    exemple: |
+      **Récurrence double.** Soit $u_0 = 2$, $u_1 = 5$ et $u_{n+2} = 5u_{n+1} - 6u_n$. Montrons que $u_n = 2^n + 3^n$. C'est vrai pour $n = 0$ et $n = 1$. Si c'est vrai aux rangs $n$ et $n + 1$, alors
+      $$u_{n+2} = 5(2^{n+1} + 3^{n+1}) - 6(2^n + 3^n) = (10 - 6)2^n + (15 - 6)3^n = 2^{n+2} + 3^{n+2}.$$
+
+      **Récurrence forte.** Tout entier $n \geqslant 2$ a un diviseur premier. Soit $n \geqslant 2$ ; supposons le résultat vrai pour tous les entiers de $\llbracket 2, n - 1 \rrbracket$. Si $n$ est premier (c'est le cas de $n = 2$, qui sert d'initialisation), il convient. Sinon, $n = ab$ avec $2 \leqslant a < n$ : $a$ a un diviseur premier, qui divise aussi $n$.
+
+      **Binôme.** $(1 + r)^3 = 1 + 3r + 3r^2 + r^3$. Pour $r = 10\,\%$ : $1 + 0{,}3 + 0{,}03 + 0{,}001 = 1{,}331$. Les deux derniers termes sont les intérêts des intérêts.
+    enonce: |
+      **Récurrence double.** Si $\mathcal{P}(n_0)$ et $\mathcal{P}(n_0 + 1)$ sont vraies, et si pour tout $n \geqslant n_0$, « $\mathcal{P}(n)$ et $\mathcal{P}(n + 1)$ » entraîne $\mathcal{P}(n + 2)$, alors $\mathcal{P}(n)$ est vraie pour tout $n \geqslant n_0$.
+
+      **Récurrence forte.** Si $\mathcal{P}(n_0)$ est vraie, et si pour tout $n \geqslant n_0$, « $\mathcal{P}(n_0), \dots, \mathcal{P}(n)$ » entraîne $\mathcal{P}(n + 1)$, alors $\mathcal{P}(n)$ est vraie pour tout $n \geqslant n_0$.
+
+      **Preuve.** On applique la récurrence simple à « $\mathcal{P}(n)$ et $\mathcal{P}(n + 1)$ » dans le premier cas, à « $\mathcal{P}(n_0), \dots, \mathcal{P}(n)$ sont toutes vraies » dans le second. $\square$
+
+      **Coefficients binomiaux.** Pour $0 \leqslant k \leqslant n$, $\displaystyle\binom{n}{k} = \frac{n!}{k!(n - k)!}$. C'est le nombre de façons de choisir $k$ objets parmi $n$ (admis ici). La formule donne aussitôt $\displaystyle\binom{n}{k} = \binom{n}{n - k}$.
+
+      **Relation de Pascal.** Pour $0 \leqslant k \leqslant n - 1$, $\displaystyle\binom{n}{k} + \binom{n}{k + 1} = \binom{n + 1}{k + 1}$.
+
+      **Preuve.** On réduit au même dénominateur :
+      $$\frac{n!}{k!(n - k)!} + \frac{n!}{(k + 1)!(n - k - 1)!} = \frac{n!\,\big((k + 1) + (n - k)\big)}{(k + 1)!(n - k)!} = \frac{(n + 1)!}{(k + 1)!(n - k)!}. \qquad \square$$
+
+      **Formule du binôme.** Pour tous $a, b \in \R$ et $n \in \N$, avec la convention $x^0 = 1$,
+      $$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n - k}.$$
+
+      **Preuve.** Par récurrence. Pour $n = 0$, les deux membres valent $1$. Si la formule est vraie au rang $n$, on la multiplie par $(a + b)$. Pour $1 \leqslant k \leqslant n$, le terme en $a^kb^{n + 1 - k}$ vient de $a \times a^{k-1}b^{n-k+1}$ et de $b \times a^kb^{n-k}$. Son coefficient est $\binom{n}{k - 1} + \binom{n}{k} = \binom{n + 1}{k}$ par la relation de Pascal. Les termes $a^{n+1}$ et $b^{n+1}$ ont pour coefficient $1$. $\square$
+
+      Avec $a = b = 1$ : $\displaystyle\sum_{k=0}^{n} \binom{n}{k} = 2^n$.
+    piege: |
+      En récurrence double, on vérifie **deux** rangs au départ et l'on prouve $\mathcal{P}(n + 2)$. Et $(a + b)^n$ n'est pas $a^n + b^n$ : pour $n = 2$, on oublierait $2ab$.
+    question:
+      id: q-rais-binome
+      type: numerique
+      enonce: "Quel est le coefficient de $x^2$ dans le développement de $(x + 2)^4$ ?"
+      reponse: 24
+      tolerance: 0
+      explication: "Le terme est $\\binom{4}{2}x^2 \\times 2^2$, donc le coefficient vaut $6 \\times 4 = 24$."
 
   - id: ensembles
     titre: "Ensembles, parties $\\mathcal{P}(E)$, opérations et produit cartésien"

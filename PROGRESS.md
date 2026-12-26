@@ -13,10 +13,10 @@ Dernière mise à jour : 26 décembre 2026 — Étape C terminée : 50 chapitres
 | Contenu | Code | Rédigé | Vérifié (`verificateur-maths`) | Code exécuté | Notes |
 |---|---|---|---|---|---|
 | diagnostic initial (25 questions) | — | ✅ | ✅ 25/25 (SymPy, Python 3, SQLite3) | ✅ | 7 blocs, conseille seulement les notions à revoir |
-| `raisonnement` | 0.1 | ✅ | ✅ 37/37 + synthèse SymPy | ✅ CPython | Module 0 · viz `sommes-recurrence` + fiche synthèse |
-| `polynomes` | 0.2 | ✅ | ✅ 57/57 + synthèse SymPy | ✅ CPython | Module 0 · viz `polynome-racines` + fiche synthèse |
+| `raisonnement` | 0.1 | ✅ | ✅ 37/37 + ajouts 13/13 + synthèse SymPy | ✅ CPython | Module 0 · viz `sommes-recurrence` + fiche synthèse |
+| `polynomes` | 0.2 | ✅ | ✅ 57/57 + ajouts 11/11 + synthèse SymPy | ✅ CPython | Module 0 · viz `polynome-racines` + fiche synthèse |
 | `suites` | 0.3 | ✅ | ✅ 52/52 + synthèse SymPy | ✅ CPython | Module 0 · viz `suites-recurrentes` + fiche synthèse |
-| `matrices` | 0.6 | ✅ | ✅ 63/63 + synthèse SymPy | ✅ CPython | Module 0 · viz `replication-matrice` + fiche synthèse |
+| `matrices` | 0.6 | ✅ | ✅ 63/63 + ajouts 11/11 + synthèse SymPy | ✅ CPython | Module 0 · viz `replication-matrice` + fiche synthèse |
 | `va-discretes` | 0.8 | ✅ | ✅ 55/56 puis 12/12 + synthèse SymPy | ✅ CPython + Pyodide | Module 0 · viz `lois-discretes` + `pertes-credit` + fiche synthèse |
 | `espaces-vectoriels` | 1.1 | ✅ | ✅ 38/38 (0 écart) | ✅ CPython (3 blocs) | Module 1 · viz `base-plan` + fiche synthèse |
 | `applications-lineaires` | 1.2 | ✅ | ✅ 36/36 (0 écart) | ✅ CPython (3 blocs) | Module 1 · viz `application-lineaire` + fiche synthèse |
@@ -75,9 +75,8 @@ Dernière mise à jour : 26 décembre 2026 — Étape C terminée : 50 chapitres
 - Python dans le **fichier unique** : nécessite internet (Pyodide chargé depuis GitHub Pages puis jsDelivr).
 - Le texte officiel du programme de mathématiques **approfondies** n'est pas dans les sources (seulement celui des appliquées) : le périmètre et les semestres annoncés n'ont pas pu être recoupés avec lui.
 - Les fiches de synthèse des 5 premiers chapitres ont été relues par `verificateur-maths` le 26/12/2026 : 3 erreurs, 7 imprécisions et 12 statuts « démontré » corrigés.
-- Notions résumées dans une fiche mais pas développées dans le cours : récurrences double et forte, coefficients binomiaux (0.1) ; multiplicité et Taylor (0.2) ; rang et Gauss-Jordan (0.6).
 - Les visualisations des 14 derniers chapitres ont été regardées en thème clair (grand écran) et en thème sombre (390 px), dans leur état initial. Sur téléphone, les graduations des graphiques sont petites.
 - Un échec intermittent des tests de parcours a été vu une fois le 26/12/2026, sans cause trouvée.
 
 ## Prochaine étape
-L'étape C est terminée. Pistes : compléter les cours 0.1, 0.2 et 0.6 avec les notions citées ci-dessus, graduations plus lisibles sur téléphone.
+L'étape C est terminée. Pistes : graduations plus lisibles sur téléphone.

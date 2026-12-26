@@ -44,7 +44,7 @@ etapes:
       Soit $P \in \R[x]$ et $a \in \R$.
 
       - On dit que $a$ est une **racine** de $P$ si $P(a) = 0$.
-      - **Factorisation par $(x - a)$** (admis) : $a$ est racine de $P$ **si et seulement si** il existe $Q \in \R[x]$ tel que
+      - **Factorisation par $(x - a)$** (admis ici, démontré à l'étape « Multiplicité d'une racine et formule de Taylor ») : $a$ est racine de $P$ **si et seulement si** il existe $Q \in \R[x]$ tel que
         $$\forall x \in \R, \quad P(x) = (x - a)Q(x).$$
         Lorsque $P \neq 0$, on a alors $\deg(Q) = \deg(P) - 1$.
       - **Extension à $k$ racines distinctes** : si $a_1, \dots, a_k$ sont $k$ racines **deux à deux distinctes** de $P$, alors il existe $Q \in \R[x]$ tel que $P(x) = (x - a_1)\cdots(x - a_k)Q(x)$.
@@ -92,6 +92,41 @@ etapes:
       reponse: 13
       tolerance: 0
       explication: "Le reste de la division de $A(x)$ par $(x - 2)$ est la constante $A(2) = 3 \\times 8 - 2 \\times 4 + 2 - 5 = 24 - 8 + 2 - 5 = 13$."
+
+  - id: multiplicite-taylor
+    titre: Multiplicité d'une racine et formule de Taylor
+    intuition: |
+      Une racine peut « compter plusieurs fois » : en $x = 1$, $(x - 1)^2$ touche l'axe sans le traverser, alors que $x - 1$ le traverse. Les dérivées mesurent ce contact : plus il y a de dérivées successives nulles en $a$ (à partir de $P'$), plus la racine est multiple.
+    exemple: |
+      Soit $P(x) = x^3 - 4x^2 + 5x - 2$. On a $P(1) = 0$ ; $P'(x) = 3x^2 - 8x + 5$, donc $P'(1) = 0$ ; $P''(x) = 6x - 8$, donc $P''(1) = -2 \neq 0$. Ainsi $1$ est racine de multiplicité $2$.
+
+      Formule de Taylor en $1$ : $P(x) = \frac{-2}{2!}(x - 1)^2 + \frac{6}{3!}(x - 1)^3 = (x - 1)^2(x - 2)$.
+    enonce: |
+      **Définition.** Soit $P$ un polynôme non nul et $m \in \N^*$. Le réel $a$ est racine de **multiplicité** $m$ si $(x - a)^m$ divise $P$ mais $(x - a)^{m+1}$ ne le divise pas. La racine est **simple** si $m = 1$, **double** si $m = 2$.
+
+      **Formule de Taylor pour les polynômes.** Si $P \in \R_n[x]$ et $a \in \R$, alors
+      $$P(x) = \sum_{k=0}^{n} \frac{P^{(k)}(a)}{k!}(x - a)^k.$$
+
+      **Preuve.** En développant, $h \mapsto P(a + h)$ est un polynôme en $h$ de degré au plus $n$ : $P(a + h) = \sum_{k=0}^{n} c_kh^k$. On dérive $k$ fois par rapport à $h$, puis on prend $h = 0$ : $P^{(k)}(a) = k!\,c_k$. On conclut avec $h = x - a$. $\square$
+
+      **Critère.** $(x - a)^m$ divise $P$ si et seulement si $P(a) = P'(a) = \dots = P^{(m-1)}(a) = 0$. Donc $a$ est racine de multiplicité **exactement** $m$ si et seulement si, de plus, $P^{(m)}(a) \neq 0$.
+
+      **Preuve.** On regroupe les termes de Taylor de degré au moins $m$ :
+      $$P(x) = (x - a)^mQ(x) + R(x), \qquad R(x) = \sum_{k=0}^{m-1} \frac{P^{(k)}(a)}{k!}(x - a)^k.$$
+      Comme $\deg R < m$, $R$ est le reste de la division euclidienne de $P$ par $(x - a)^m$ (unicité, admise plus haut). La divisibilité équivaut à $R = 0$. Les $(x - a)^k$ étant de degrés distincts, cela équivaut à la nullité de tous les coefficients de $R$. $\square$
+
+      **Factorisation dans $\R[x]$ (admis).** Tout polynôme non constant est le produit d'une constante, de facteurs $(x - a)^m$ et de puissances de trinômes $x^2 + px + q$ à discriminant strictement négatif.
+
+      Pour une fonction qui n'est pas un polynôme, il faut ajouter un reste : c'est l'objet du chapitre 3.1.
+    piege: |
+      $P'(a) = 0$ ne suffit pas pour que $a$ soit racine : il faut d'abord $P(a) = 0$. Et pour conclure à une multiplicité exactement égale à $m$, il faut vérifier que $P^{(m)}(a) \neq 0$.
+    question:
+      id: q-poly-multiplicite
+      type: numerique
+      enonce: "Quelle est la multiplicité de la racine $2$ du polynôme $P(x) = x^3 - 6x^2 + 12x - 8$ ?"
+      reponse: 3
+      tolerance: 0
+      explication: "$P(2) = 0$, $P'(2) = 12 - 24 + 12 = 0$, $P''(2) = 12 - 12 = 0$ et $P'''(2) = 6 \\neq 0$. D'ailleurs, $P(x) = (x - 2)^3$."
 
   - id: trinome-signe
     titre: "Trinôme du second degré : discriminant, factorisation et signe"

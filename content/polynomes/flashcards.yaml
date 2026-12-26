@@ -39,3 +39,11 @@ flashcards:
     type: methode
     recto: "Comment déterminer le signe des racines de $ax^2 + bx + c$ ($a \\neq 0$) à partir des coefficients ?"
     verso: "1) Si $ac < 0$ ($P < 0$) : automatiquement $\\Delta > 0$ et deux racines de **signes opposés**. 2) Si $c = 0$ : racines $0$ et $-\\frac{b}{a}$. 3) Si $ac > 0$ ($P > 0$) et $\\Delta \\geqslant 0$ : deux racines de **même signe**, celui de $S = -\\frac{b}{a}$."
+  - id: fc-poly-taylor
+    type: formule
+    recto: "Formule de Taylor pour $P \\in \\R_n[x]$ en $a$."
+    verso: "$\\displaystyle P(x) = \\sum_{k=0}^{n} \\frac{P^{(k)}(a)}{k!}(x - a)^k$ (égalité exacte, sans reste)."
+  - id: fc-poly-multiplicite
+    type: methode
+    recto: "Comment prouver que $a$ est racine de multiplicité exactement $m$ de $P$ ?"
+    verso: "Vérifier que $P(a) = P'(a) = \\dots = P^{(m-1)}(a) = 0$ **et** que $P^{(m)}(a) \\neq 0$."

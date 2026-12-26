@@ -15,11 +15,13 @@ sections:
       $$A = BQ + R \quad \text{et} \quad \deg R < \deg B.$$
       Cas particulier (démontré en évaluant en $a$) : le reste de la division de $P$ par $(X - a)$ vaut $P(a)$.
   - titre: Racines et multiplicité
-    statut: admis
+    statut: demontre
     contenu: |
+      Preuves dans le cours, à partir de l'unicité de la division euclidienne (admise).
       - $a \in \R$ est racine de $P \iff (X - a) \mid P$.
-      - $a$ est racine de multiplicité au moins $m \in \N^*$ si et seulement si $(X - a)^m \mid P$, ce qui équivaut à :
+      - Si $P \neq 0$, $a$ est racine de multiplicité au moins $m \in \N^*$ si et seulement si $(X - a)^m \mid P$, ce qui équivaut à :
         $$P(a) = P'(a) = \dots = P^{(m-1)}(a) = 0.$$
+        La multiplicité est exactement $m$ si, de plus, $P^{(m)}(a) \neq 0$.
       - **Formule de Taylor pour les polynômes** (degré $\leqslant n$) : $\displaystyle P(X) = \sum_{k=0}^n \frac{P^{(k)}(a)}{k!}(X - a)^k$.
   - titre: Factorisation dans $\R[X]$
     statut: admis

@@ -91,6 +91,32 @@ exercices:
       - { critere: "Q2 : $Q(x) = x^2 - x - 2$ et $R(x) = 2x + 7$ avec $\\deg(R) < \\deg(B)$ précisé", points: 4 }
       - { critere: "Q2 : vérification explicite de $BQ + R = A$", points: 2 }
 
+  - id: ex-poly-multiplicite
+    palier: 2
+    titre: Racine triple et racine double
+    minutes: 15
+    etapes: [multiplicite-taylor]
+    enonce: |
+      1. Soit $P(x) = x^4 - 5x^3 + 9x^2 - 7x + 2$. Montrer que $1$ est racine de $P$ et déterminer sa multiplicité.
+      2. Écrire la formule de Taylor de $P$ en $1$. En déduire la factorisation de $P$, puis son signe.
+      3. Déterminer les réels $a$ et $b$ tels que $(x - 1)^2$ divise $S(x) = x^3 + ax^2 + bx + 2$, puis factoriser $S$.
+    indices:
+      - "Calcule $P(1)$, $P'(1)$, $P''(1)$… jusqu'à la première valeur non nulle."
+      - "Les coefficients de Taylor sont $\\frac{P^{(k)}(1)}{k!}$. Factorise ensuite par $(x - 1)^3$."
+      - "Question 3 : traduis la divisibilité par $S(1) = 0$ et $S'(1) = 0$."
+    correction: |
+      **1.** $P(1) = 1 - 5 + 9 - 7 + 2 = 0$. $P'(x) = 4x^3 - 15x^2 + 18x - 7$, donc $P'(1) = 0$. $P''(x) = 12x^2 - 30x + 18$, donc $P''(1) = 0$. $P'''(x) = 24x - 30$, donc $P'''(1) = -6 \neq 0$. La multiplicité de $1$ est exactement $3$.
+
+      **2.** $P^{(4)}(1) = 24$. La formule de Taylor donne
+      $$P(x) = \frac{-6}{3!}(x - 1)^3 + \frac{24}{4!}(x - 1)^4 = -(x - 1)^3 + (x - 1)^4 = (x - 1)^3(x - 2).$$
+      $(x - 1)^3$ est du signe de $x - 1$. Donc $P(x) > 0$ si $x < 1$ ou $x > 2$, $P(x) < 0$ si $1 < x < 2$, et $P$ s'annule en $1$ et en $2$.
+
+      **3.** D'après le critère, $(x - 1)^2$ divise $S$ si et seulement si $S(1) = 0$ et $S'(1) = 0$, c'est-à-dire $a + b = -3$ et $2a + b = -3$. D'où $a = 0$ et $b = -3$. Alors $S(x) = x^3 - 3x + 2 = (x - 1)^2(x + 2)$ : le coefficient dominant est $1$ et le terme constant $2$ impose le dernier facteur.
+    bareme:
+      - { critere: "Q1 : dérivées successives en $1$ et multiplicité exacte", points: 3 }
+      - { critere: "Q2 : formule de Taylor, factorisation et signe", points: 4 }
+      - { critere: "Q3 : critère, système et factorisation", points: 3 }
+
   - id: ex-poly-obligation-parametre
     palier: 2
     titre: Obligation à 2 ans et trinôme à paramètre

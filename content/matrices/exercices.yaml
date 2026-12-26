@@ -128,6 +128,38 @@ exercices:
       - { critere: "Q3 : récurrence rédigée (initialisation à $n=0$, hérédité avec $A^2 = 3A - 2I_3$, conclusion)", points: 5 }
       - { critere: "Q4 : expression explicite exacte de $A^n$", points: 3 }
 
+  - id: ex-mat-gauss-jordan
+    palier: 2
+    titre: Gauss-Jordan, rang et titre redondant
+    minutes: 18
+    etapes: [rang-gauss-jordan, puissances-suites]
+    enonce: |
+      1. Inverser $B = \begin{pmatrix} 1 & 2 & 0 \\ 1 & 3 & 1 \\ 0 & 1 & 2 \end{pmatrix}$ par la méthode de Gauss-Jordan, puis vérifier.
+      2. Trois titres versent des flux dans trois scénarios. La ligne $i$ de $C_m = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 2 & 3 & m \end{pmatrix}$ donne les flux du titre $i$ (ici, les lignes sont les titres, pas les scénarios). Déterminer le rang de $C_m$ selon $m \in \R$. Que se passe-t-il financièrement pour $m = 4$ ?
+      3. Soit $N = \begin{pmatrix} 0 & 1 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$. Calculer $N^2$ et $N^3$, puis $(I_3 + N)^n$ pour $n \in \N$.
+    indices:
+      - "Question 1 : $L_2 \\leftarrow L_2 - L_1$, puis $L_3 \\leftarrow L_3 - L_2$, et on remonte."
+      - "Question 2 : élimine la première colonne, puis compare les deux dernières lignes."
+      - "Question 3 : $I_3$ et $N$ commutent. La formule du binôme a au plus trois termes non nuls."
+    correction: |
+      **1.** On part de $(B \mid I_3)$ :
+      $$\left(\begin{array}{ccc|ccc} 1 & 2 & 0 & 1 & 0 & 0 \\ 1 & 3 & 1 & 0 & 1 & 0 \\ 0 & 1 & 2 & 0 & 0 & 1 \end{array}\right) \longrightarrow \left(\begin{array}{ccc|ccc} 1 & 2 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & -1 & 1 & 0 \\ 0 & 0 & 1 & 1 & -1 & 1 \end{array}\right),$$
+      avec $L_2 \leftarrow L_2 - L_1$, puis $L_3 \leftarrow L_3 - L_2$. On remonte : $L_2 \leftarrow L_2 - L_3$, puis $L_1 \leftarrow L_1 - 2L_2$. On lit
+      $$B^{-1} = \begin{pmatrix} 5 & -4 & 2 \\ -2 & 2 & -1 \\ 1 & -1 & 1 \end{pmatrix}.$$
+      On vérifie que $BB^{-1} = I_3$. Par exemple, la première ligne donne $(5 - 4, \ -4 + 4, \ 2 - 2) = (1, 0, 0)$.
+
+      **2.** $L_2 \leftarrow L_2 - L_1$ donne $(0, 1, 2)$ et $L_3 \leftarrow L_3 - 2L_1$ donne $(0, 1, m - 2)$. Puis $L_3 \leftarrow L_3 - L_2$ donne $(0, 0, m - 4)$. Donc $\operatorname{rg}(C_m) = 3$ si $m \neq 4$, et $\operatorname{rg}(C_4) = 2$.
+
+      Pour $m = 4$, la troisième ligne est la somme des deux premières : le titre $3$ verse exactement les flux d'un titre $1$ et d'un titre $2$. Il est **redondant**. Sans arbitrage ni frais, son prix est la somme des deux autres prix. Les trois titres ne permettent plus de fabriquer n'importe quel flux.
+
+      **3.** $N^2 = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ et $N^3 = 0_3$. Comme $I_3N = NI_3$, la formule du binôme s'applique. Pour $n \geqslant 2$, les termes en $N^k$ avec $k \geqslant 3$ sont nuls :
+      $$(I_3 + N)^n = I_3 + nN + \frac{n(n-1)}{2}N^2 = \begin{pmatrix} 1 & n & \frac{n(n+1)}{2} \\ 0 & 1 & n \\ 0 & 0 & 1 \end{pmatrix}.$$
+      La formule reste vraie pour $n = 0$ et $n = 1$.
+    bareme:
+      - { critere: "Q1 : opérations sur les lignes entières, inverse et vérification", points: 4 }
+      - { critere: "Q2 : rang selon $m$ et interprétation du titre redondant", points: 3 }
+      - { critere: "Q3 : puissances de $N$, commutation et formule du binôme", points: 3 }
+
   - id: ex-leontief
     palier: 2
     titre: Tableau entrée-sortie de Léontief à deux secteurs

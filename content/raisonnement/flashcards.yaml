@@ -39,3 +39,11 @@ flashcards:
     type: formule
     recto: "Si $f : E \\to F$ et $g : F \\to G$ sont bijectives, que vaut $(g \\circ f)^{-1}$ ?"
     verso: "$g \\circ f$ est bijective et $(g \\circ f)^{-1} = f^{-1} \\circ g^{-1}$ (l'ordre s'inverse)."
+  - id: fc-rais-double-forte
+    type: methode
+    recto: "Récurrence double et récurrence forte : que suppose-t-on, que prouve-t-on ?"
+    verso: "Double : deux rangs vérifiés au départ, on suppose $\\mathcal{P}(n)$ et $\\mathcal{P}(n+1)$, on prouve $\\mathcal{P}(n+2)$. Forte : $\\mathcal{P}(n_0)$ vérifiée au départ, on suppose $\\mathcal{P}(n_0), \\dots, \\mathcal{P}(n)$, on prouve $\\mathcal{P}(n+1)$."
+  - id: fc-rais-binome
+    type: formule
+    recto: "Formule du binôme et relation de Pascal."
+    verso: "$\\displaystyle(a + b)^n = \\sum_{k=0}^{n} \\binom{n}{k}a^kb^{n-k}$ et, pour $0 \\leqslant k \\leqslant n - 1$, $\\displaystyle\\binom{n}{k} + \\binom{n}{k+1} = \\binom{n+1}{k+1}$."

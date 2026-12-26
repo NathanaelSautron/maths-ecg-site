@@ -131,6 +131,7 @@ etapes:
       - **Application aux suites récurrentes linéaires** : si une suite de vecteurs colonnes $(X_k)_{k \in \N}$ vérifie $X_{k+1} = A X_k$ pour tout $k \in \N$, alors par récurrence immédiate :
         $$\forall k \in \N, \qquad X_k = A^k X_0.$$
       - **Méthode au semestre 1** : on calcule $A^2, A^3$, on conjecture une formule et on la démontre **par récurrence**, ou l'on exploite une relation donnée par l'énoncé (polynôme annulateur, ou écriture $A = P D P^{-1}$ qui donne $A^k = P D^k P^{-1}$ par récurrence). La formule du binôme de Newton pour deux matrices qui commutent n'est pas exigible au premier semestre.
+      - **Binôme de Newton** : si $A, B \in \mathcal{M}_n(\R)$ vérifient $AB = BA$, alors pour tout $k \in \N$, $\displaystyle(A + B)^k = \sum_{j=0}^{k} \binom{k}{j}A^jB^{k-j}$. La preuve est celle du chapitre 0.1 : l'hypothèse $AB = BA$ permet de regrouper les termes. Ci-dessus, $A = I_2 + N$ avec $N = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}$ et $N^2 = 0_2$, donc $A^k = I_2 + kN$.
     piege: |
       Attention : pour une matrice non diagonale, on n'élève **pas** chaque coefficient à la puissance $n$ ! Avec $J = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, $J^2 = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix} \neq \begin{pmatrix} 1^2 & 1^2 \\ 1^2 & 1^2 \end{pmatrix}$. De même, $(AB)^n \neq A^n B^n$ si $A$ et $B$ ne commutent pas. En Python, `A ** 3` élève coefficient par coefficient et ne calcule **pas** $A^3$.
     question:
@@ -215,6 +216,34 @@ etapes:
       reponses: [0]
       explication: "On récrit $A(4I_n - A) = 3I_n$, soit $A \\cdot \\frac{1}{3}(4I_n - A) = I_n$. Comme $A$ est carrée, $A$ est inversible et $A^{-1} = \\frac{1}{3}(4I_n - A)$."
 
+  - id: rang-gauss-jordan
+    titre: Rang et méthode de Gauss-Jordan
+    intuition: |
+      Après un pivot de Gauss, certaines lignes deviennent nulles : elles répétaient une information déjà présente. Le **rang** compte les lignes qui restent. Si l'on poursuit le pivot jusqu'à obtenir l'identité, les opérations effectuées fabriquent l'inverse.
+    exemple: |
+      Inversons $A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$. On écrit $(A \mid I_3)$ et on agit sur les lignes entières :
+      $$\left(\begin{array}{ccc|ccc} 1 & 1 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 1 & 1 & 1 & 0 & 0 & 1 \end{array}\right) \xrightarrow{L_3 \leftarrow L_3 - L_1} \left(\begin{array}{ccc|ccc} 1 & 1 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 0 & 0 & 1 & -1 & 0 & 1 \end{array}\right).$$
+      Il y a trois pivots : $\operatorname{rg}(A) = 3$ et $A$ est inversible. On remonte avec $L_2 \leftarrow L_2 - L_3$, puis $L_1 \leftarrow L_1 - L_2$ :
+      $$\left(\begin{array}{ccc|ccc} 1 & 0 & 0 & 0 & -1 & 1 \\ 0 & 1 & 0 & 1 & 1 & -1 \\ 0 & 0 & 1 & -1 & 0 & 1 \end{array}\right), \qquad A^{-1} = \begin{pmatrix} 0 & -1 & 1 \\ 1 & 1 & -1 \\ -1 & 0 & 1 \end{pmatrix}.$$
+    enonce: |
+      **Rang.** Le rang de $A \in \mathcal{M}_{n,p}(\R)$, noté $\operatorname{rg}(A)$, est le nombre de lignes non nulles (de pivots) après échelonnement. Il ne dépend pas des opérations choisies (admis ici). Le chapitre 1.1 l'explique avec les familles de vecteurs, et le chapitre 1.2 énonce le théorème du rang.
+
+      - $\operatorname{rg}(A) \leqslant \min(n, p)$, car il y a au plus un pivot par ligne et par colonne.
+      - Une matrice carrée $A \in \mathcal{M}_n(\R)$ est inversible si et seulement si $\operatorname{rg}(A) = n$ (admis ici).
+
+      **Méthode de Gauss-Jordan.** On écrit $(A \mid I_n)$ et on applique des opérations élémentaires aux **lignes entières**, jusqu'à obtenir $I_n$ à gauche. On lit alors $(I_n \mid A^{-1})$. Si une ligne nulle apparaît à gauche, $A$ n'est pas inversible.
+
+      **Preuve.** Effectuer une opération sur les lignes de $M$ revient à multiplier $M$ à gauche par une matrice $E$, obtenue en appliquant la même opération à $I_n$ (admis ici). La suite des opérations revient donc à multiplier par une matrice $B = E_r \cdots E_1$. À gauche, $BA = I_n$ ; à droite, on lit $BI_n = B$. Comme $A$ est carrée, $BA = I_n$ donne $B = A^{-1}$. Réciproquement, si $A$ est inversible, $\operatorname{rg}(A) = n$ : il y a un pivot par colonne et l'on peut toujours remonter jusqu'à $I_n$. $\square$
+    piege: |
+      Pour calculer un inverse, n'utilise que des opérations sur les **lignes**. Mélanger lignes et colonnes donne en général un résultat faux. Et applique chaque opération aux deux blocs, sans en oublier un.
+    question:
+      id: q-mat-rang
+      type: numerique
+      enonce: "Quel est le rang de $\\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 1 & 0 & 1 \\end{pmatrix}$ ?"
+      reponse: 2
+      tolerance: 0
+      explication: "$L_2 - 2L_1$ donne une ligne nulle et $L_3 - L_1 = (0, -2, -2)$. Il reste deux pivots."
+
   - id: determinant-2x2
     titre: "Déterminant et inverse d'une matrice $2 \\times 2$"
     intuition: |
@@ -283,7 +312,7 @@ methodes:
       - **Taille $2 \times 2$** : je calcule $\det(A) = ad - bc$. S'il est non nul, j'applique $A^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.
       - **Polynôme annulateur** avec terme constant non nul : j'isole $I_n$, je factorise $A B = I_n$ et je conclus (matrice carrée $\implies A^{-1} = B$).
       - **Matrice triangulaire** : inversible si et seulement si aucun coefficient diagonal n'est nul ; on obtient $A^{-1}$ en résolvant $AX = Y$ par simple remontée.
-      - **Cas général ($3 \times 3$, etc.)** : je résous le système $AX = Y$ par pivot de Gauss ; si $X = BY$ de façon unique pour tout $Y$, alors $A^{-1} = B$.
+      - **Cas général ($3 \times 3$, etc.)** : je résous le système $AX = Y$ par pivot de Gauss, ou j'applique Gauss-Jordan à $(A \mid I_n)$ ; si $X = BY$ de façon unique pour tout $Y$, alors $A^{-1} = B$.
       Dans tous les cas, je contrôle rapidement $A A^{-1} = I_n$.
   - id: m-python-matrices
     si: "Je dois **manipuler des matrices en Python** (conforme à l'annexe ECG)."

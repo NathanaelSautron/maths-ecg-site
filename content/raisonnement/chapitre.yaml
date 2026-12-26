@@ -14,6 +14,7 @@ programme:
     - "Notations ∑ et ∏, formules des sommes des entiers et des carrés, télescopage, sommes doubles finies"
     - "Ensembles, parties P(E), opérations (∪, ∩, complémentaire), lois de De Morgan, produit cartésien ℝⁿ"
     - "Applications : composition, injection, surjection, bijection, application réciproque"
+    - "Récurrences double et forte, coefficients binomiaux et formule du binôme (complément aux appliquées)"
 manuel: []
 objectif:
   savoirFaire:

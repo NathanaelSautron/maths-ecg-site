@@ -155,3 +155,10 @@ sortie:
     reponses: [0]
     explication: "On vérifie $(f^{-1} \\circ g^{-1}) \\circ (g \\circ f) = f^{-1} \\circ \\mathrm{id}_F \\circ f = \\mathrm{id}_E$ et $(g \\circ f) \\circ (f^{-1} \\circ g^{-1}) = \\mathrm{id}_G$."
     etape: applications
+  - id: s-rais-binome
+    type: numerique
+    enonce: "Que vaut $\\displaystyle\\sum_{k=0}^{5} \\binom{5}{k}$ ?"
+    reponse: 32
+    tolerance: 0
+    explication: "C'est la formule du binôme avec $a = b = 1$ : $(1 + 1)^5 = 32$."
+    etape: recurrences-binome

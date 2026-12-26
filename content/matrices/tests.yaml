@@ -156,3 +156,10 @@ sortie:
     tolerance: 0.001
     explication: "De $1{,}1\\alpha + 130\\beta = 30$ et $1{,}1\\alpha + 90\\beta = 0$, on soustrait pour obtenir $40\\beta = 30$, soit $\\beta = \\frac{30}{40} = 0{,}75$."
     etape: determinant-2x2
+  - id: s-mat-rang
+    type: numerique
+    enonce: "Pour quelle valeur de $m$ la matrice $\\begin{pmatrix} 1 & 2 & 1 \\\\ 0 & 1 & 3 \\\\ 1 & 3 & m \\end{pmatrix}$ est-elle de rang $2$ ?"
+    reponse: 4
+    tolerance: 0
+    explication: "$L_3 - L_1 = (0, 1, m - 1)$, puis on retire $L_2$ : $(0, 0, m - 4)$. Le rang vaut $2$ si $m = 4$, et $3$ sinon."
+    etape: rang-gauss-jordan

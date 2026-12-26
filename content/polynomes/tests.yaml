@@ -133,3 +133,10 @@ sortie:
     reponses: [2]
     explication: "Ici $a = 5 > 0$ et $c = -7 < 0$, donc $ac < 0$ : automatiquement $\\Delta > 0$ et le produit des racines $\\frac{c}{a} = -\\frac75 < 0$, d'où deux racines réelles de signes strictement opposés."
     etape: somme-produit-signe
+  - id: s-poly-double
+    type: numerique
+    enonce: "Soit $P(x) = x^3 + ax + 16$, avec $a \\in \\R$. On sait que $2$ est racine double de $P$. Que vaut $a$ ?"
+    reponse: -12
+    tolerance: 0
+    explication: "$P'(2) = 12 + a = 0$, donc $a = -12$. On vérifie : $P(2) = 8 - 24 + 16 = 0$ et $P''(2) = 12 \\neq 0$."
+    etape: multiplicite-taylor

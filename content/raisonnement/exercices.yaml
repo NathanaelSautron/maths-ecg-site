@@ -117,6 +117,36 @@ exercices:
       - { critere: "Q2 : $3\\,025$ puis $3\\,025 - 100 = 2\\,925$ (borne $4$ correcte)", points: 3 }
       - { critere: "Q3 : initialisation à $n=0$ et hérédité rigoureuse avec $4q+1 \\in \\N$", points: 4 }
 
+  - id: ex-rais-binome
+    palier: 2
+    titre: Récurrence forte et binôme
+    minutes: 15
+    etapes: [recurrences-binome]
+    enonce: |
+      1. Soit $u_0 = 1$ et, pour tout $n \in \N$, $u_{n+1} = \displaystyle\sum_{k=0}^{n} u_k$. Montrer que $u_n = 2^{n-1}$ pour tout $n \in \N^*$.
+      2. Calculer $\displaystyle\sum_{k=0}^{n} \binom{n}{k}2^k$ pour $n \in \N$, puis $\displaystyle\sum_{k=0}^{n} (-1)^k\binom{n}{k}$ pour $n \in \N^*$.
+      3. Montrer que pour $r \geqslant 0$ et $n \in \N$, $(1 + r)^n \geqslant 1 + nr$. Interpréter pour un placement, puis comparer les deux membres pour $r = 5\,\%$ et $n = 10$.
+    indices:
+      - "Question 1 : $u_{n+1}$ dépend de **tous** les termes précédents, d'où une récurrence forte."
+      - "Question 2 : choisis $a$ et $b$ dans la formule du binôme."
+      - "Question 3 : garde seulement les termes $k = 0$ et $k = 1$ ; que dire du signe des autres ?"
+    correction: |
+      **1.** Pour $n \in \N^*$, notons $\mathcal{P}(n)$ : « $u_n = 2^{n-1}$ ».
+      - *Initialisation* : $u_1 = u_0 = 1 = 2^0$.
+      - *Hérédité* : soit $n \in \N^*$ tel que $\mathcal{P}(1), \dots, \mathcal{P}(n)$ soient vraies. Alors
+        $$u_{n+1} = u_0 + \sum_{k=1}^{n} 2^{k-1} = 1 + (2^n - 1) = 2^n.$$
+      - *Conclusion* : par récurrence forte, $u_n = 2^{n-1}$ pour tout $n \in \N^*$.
+
+      **2.** Avec $a = 2$ et $b = 1$ : $\displaystyle\sum_{k=0}^{n} \binom{n}{k}2^k = 3^n$. Avec $a = -1$ et $b = 1$ : $\displaystyle\sum_{k=0}^{n} (-1)^k\binom{n}{k} = 0^n = 0$, car $n \geqslant 1$.
+
+      **3.** Pour $n = 0$, les deux membres valent $1$. Pour $n \geqslant 1$, la formule du binôme donne
+      $$(1 + r)^n = 1 + nr + \sum_{k=2}^{n} \binom{n}{k}r^k \geqslant 1 + nr,$$
+      car $r \geqslant 0$ (la dernière somme est vide si $n = 1$). À taux positif, les intérêts composés rapportent au moins autant que les intérêts simples. Pour $r = 0{,}05$ et $n = 10$ : $1{,}05^{10} \approx 1{,}629$ contre $1{,}5$.
+    bareme:
+      - { critere: "Q1 : récurrence forte rédigée, hérédité à partir de tous les rangs", points: 4 }
+      - { critere: "Q2 : les deux sommes, avec le bon choix de $a$ et $b$", points: 3 }
+      - { critere: "Q3 : inégalité justifiée et interprétation chiffrée", points: 3 }
+
   - id: ex-somme-double-bijection
     palier: 3
     titre: Somme double triangulaire et composée de bijections

@@ -70,3 +70,11 @@ flashcards:
       On isole $I_n$ et on factorise par $A$ :
       $$A(3I_n - A) = 2I_n \implies A \cdot \frac{1}{2}(3I_n - A) = I_n.$$
       Comme $A$ est carrée, $A$ est inversible et $A^{-1} = \frac{1}{2}(3I_n - A)$.
+  - id: fc-mat-rang
+    type: definition
+    recto: "Rang d'une matrice : comment le calculer ? Quel lien avec l'inversibilité ?"
+    verso: "Nombre de pivots après échelonnement. $A \\in \\mathcal{M}_n(\\R)$ est inversible si et seulement si $\\operatorname{rg}(A) = n$."
+  - id: fc-mat-gauss-jordan
+    type: methode
+    recto: "Méthode de Gauss-Jordan pour inverser $A$ ?"
+    verso: "Transformer $(A \\mid I_n)$ en $(I_n \\mid A^{-1})$ par des opérations sur les **lignes** seulement. Une ligne nulle à gauche : $A$ n'est pas inversible."
