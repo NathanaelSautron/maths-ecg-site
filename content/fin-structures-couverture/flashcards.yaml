@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-st-garanti
+    type: formule
+    recto: Décomposition d'un produit à capital garanti de nominal $N$ et de participation $\alpha$ ?
+    verso: |
+      Un zéro-coupon de nominal $N$ et $\frac{\alpha N}{S_0}$ calls de prix d'exercice $S_0$.
+  - id: fc-st-participation
+    type: formule
+    recto: Participation d'équilibre d'un produit à capital garanti, sans marge ?
+    verso: |
+      $\alpha^* = \frac{S_0(1 - e^{-rT})}{C_0(K = S_0)}$ : budget d'options divisé par le prix des calls.
+  - id: fc-st-reverse
+    type: formule
+    recto: Décomposition d'un reverse convertible ?
+    verso: |
+      Zéro-coupon de nominal $N + c$ **moins** $\frac{N}{K}$ puts de prix d'exercice $K$. L'investisseur vend une assurance contre la baisse.
+  - id: fc-st-barriere
+    type: formule
+    recto: Relation entre options activante et désactivante ?
+    verso: |
+      Activante + désactivante = option européenne classique, à caractéristiques et règle d'observation identiques.
+  - id: fc-st-autocall
+    type: definition
+    recto: Qu'est-ce qu'un autocall ?
+    verso: |
+      Un produit remboursé par anticipation, avec coupon, à la première date d'observation où l'actif dépasse un niveau fixé. Sinon, le capital est rendu à l'échéance sauf si l'actif termine sous une barrière basse (version du cours).
+  - id: fc-st-gamma
+    type: formule
+    recto: Résultat d'un acheteur d'option couvert en Delta sur une durée $\delta$ ?
+    verso: |
+      $\frac12\Gamma S^2\left[\left(\frac{\delta S}{S}\right)^2 - \sigma^2\delta\right]$. Le vendeur reçoit l'opposé. Point mort : $|\delta S| = \sigma S\sqrt{\delta}$.
+  - id: fc-st-frequence
+    type: formule
+    recto: Comment l'erreur de couverture dépend-elle du nombre $N$ d'ajustements ?
+    verso: |
+      Son écart-type décroît en $\frac{1}{\sqrt{N}}$ (sans coûts et si la volatilité est la bonne). Couvrir $4$ fois plus souvent divise l'erreur par $2$.
+  - id: fc-st-vol
+    type: hypotheses
+    recto: À quelle condition un vendeur d'options couvert en Delta gagne-t-il en moyenne ?
+    verso: |
+      Quand la volatilité **réalisée** est inférieure à la volatilité à laquelle il a vendu l'option (hors coûts). La direction du cours n'intervient pas.
+  - id: fc-st-saut
+    type: methode
+    recto: Pourquoi un saut fait-il perdre un vendeur de call couvert en Delta, dans les deux sens ?
+    verso: |
+      Le prix du call est convexe en $S$ : la courbe est au-dessus de sa tangente, donc $V(S + J) - V(S) - \Delta J \geqslant 0$.
+  - id: fc-st-risques
+    type: definition
+    recto: Quatre risques qui subsistent malgré la couverture en Delta ?
+    verso: |
+      Coûts de transaction, sauts, risque de volatilité, risque de corrélation. L'investisseur supporte en plus le risque de défaut de l'émetteur.

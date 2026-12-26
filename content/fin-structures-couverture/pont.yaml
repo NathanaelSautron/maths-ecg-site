@@ -1,0 +1,24 @@
+pont:
+  titre: Du produit vendu au guichet au livre de risque de la banque
+  sections:
+    - titre: Lire une brochure commerciale en quatre questions
+      horsProgramme: true
+      contenu: |
+        1. **Quelles briques ?** Capital garanti : options achetées. Gros coupon : options vendues.
+        2. **Quelle juste valeur ?** L'écart avec le prix payé est la marge de l'émetteur.
+        3. **Sous quelle probabilité ?** Un scénario « neutre » de brochure n'est ni une prévision ni une probabilité risque-neutre.
+        4. **Qui peut faire défaut ?** Un produit structuré est une dette de l'émetteur. En 2008, des porteurs de produits « garantis » émis par Lehman Brothers ont subi des pertes lors de sa faillite.
+    - titre: Comment la banque gère un livre
+      horsProgramme: true
+      contenu: |
+        Elle ne couvre pas chaque produit séparément. Elle additionne les Delta, Gamma et Vega de milliers de positions, dont beaucoup se compensent, puis couvre le total. Elle surveille aussi des scénarios de crise, car les grecques ne décrivent que de petits mouvements.
+    - titre: "Limites du modèle utilisé ici"
+      horsProgramme: true
+      contenu: |
+        - Une volatilité constante valorise mal les barrières : leur prix dépend de tout le smile.
+        - Les dividendes, le coût de financement de la banque et son risque de défaut sont ignorés.
+        - Les accroissements sont supposés indépendants et gaussiens. Les krachs réels sont plus fréquents que dans le modèle, ce qui sous-estime la probabilité de franchir une barrière basse.
+    - titre: "Lien avec l'IA : apprendre à se couvrir"
+      horsProgramme: true
+      contenu: |
+        Le *deep hedging* remplace le Delta théorique par un réseau de neurones, entraîné sur des trajectoires simulées à minimiser une mesure de risque du résultat final, coûts compris. L'idée est séduisante, car elle intègre les frictions. Mais la stratégie apprise ne vaut que ce que valent les scénarios d'entraînement.

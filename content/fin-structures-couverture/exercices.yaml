@@ -1,0 +1,165 @@
+exercices:
+  - id: ex-st-capital-garanti
+    palier: 1
+    minutes: 12
+    titre: Fabriquer un produit à capital garanti
+    enonce: |
+      Une banque veut émettre un produit de nominal $1\,000$ EUR et d'échéance $4$ ans, qui garantit $100\,\%$ du capital et verse une part $\alpha$ de la hausse d'une action sans dividende. Le zéro-coupon de nominal $1\,000$ EUR et d'échéance $4$ ans coûte $900$ EUR. Un call à la monnaie à $4$ ans sur $1\,000$ EUR d'actions coûte $200$ EUR.
+      1. Écrire le remboursement comme une somme de briques simples.
+      2. Quelle participation $\alpha$ la banque peut-elle offrir sans marge ? Et avec une marge de $16$ EUR ?
+      3. La banque garantit finalement $90\,\%$ du capital seulement, sans marge, et verse toujours une part $\alpha$ de la hausse. Quelle est la nouvelle participation ?
+    indices:
+      - |
+        Écris le remboursement $1\,000 + \alpha \times 1\,000\left(\frac{S_4}{S_0} - 1\right)_+$.
+      - |
+        Le budget d'options est ce qui reste une fois le zéro-coupon payé, et la marge prélevée.
+      - |
+        Garantir $900$ EUR demande un zéro-coupon de nominal $900$ EUR, qui coûte $0{,}9 \times 900$ EUR.
+    correction: |
+      1. Le remboursement est $1\,000 + \alpha \times 1\,000\left(\frac{S_4}{S_0} - 1\right)_+$ : un zéro-coupon de nominal $1\,000$ EUR et une fraction $\alpha$ d'un call à la monnaie sur $1\,000$ EUR d'actions.
+      2. Sans marge, le budget d'options est $1\,000 - 900 = 100$ EUR, donc $\alpha = \frac{100}{200} = 50\,\%$. Avec $16$ EUR de marge, il est de $84$ EUR et $\alpha = \frac{84}{200} = 42\,\%$.
+      3. Le zéro-coupon de nominal $900$ EUR coûte $810$ EUR. Le budget est $190$ EUR, donc $\alpha = \frac{190}{200} = 95\,\%$. Accepter de risquer $10\,\%$ du capital fait presque doubler la participation.
+    bareme:
+      - critere: Décomposition en zéro-coupon et calls
+        points: 3
+      - critere: Participations de $50\,\%$ et $42\,\%$
+        points: 4
+      - critere: Garantie à $90\,\%$ et participation de $95\,\%$
+        points: 3
+    etapes: [capital-garanti]
+
+  - id: ex-st-reverse
+    palier: 2
+    minutes: 18
+    titre: "Reverse convertible : le juste coupon et le point mort"
+    enonce: |
+      On considère un reverse convertible de nominal $100$ EUR, d'échéance $1$ an, sur une action sans dividende cotant $S_0 = 100$ EUR. Le taux sans risque continu est $2\,\%$. Le prix d'exercice est $K = 90$ EUR, et le put européen correspondant vaut $4{,}616$ EUR (Black-Scholes, $\sigma = 25\,\%$).
+      1. Montrer que le remboursement s'écrit $100 + c - \frac{100}{90}(90 - S_1)_+$.
+      2. Calculer le coupon équitable $c^*$.
+      3. La banque propose $c = 5$ EUR. Quelle est sa marge aujourd'hui ?
+      4. Avec $c = 5$ EUR, au-dessous de quel cours final l'investisseur récupère-t-il moins que ses $100$ EUR ?
+      5. Un vendeur affirme : « l'action peut baisser de $10\,\%$ sans que vous perdiez ». Est-ce exact ? Que ne dit-il pas ?
+    indices:
+      - |
+        Distingue les cas $S_1 \geqslant 90$ et $S_1 < 90$.
+      - |
+        La juste valeur est $(100 + c)e^{-0{,}02} - \frac{100}{90} \times 4{,}616$.
+      - |
+        Pour $S_1 < 90$, résous $5 + 100 \times \frac{S_1}{90} < 100$.
+    correction: |
+      1. Si $S_1 \geqslant 90$, $(90 - S_1)_+ = 0$ et la formule donne $100 + c$. Si $S_1 < 90$, elle donne $100 + c - \frac{100}{90}(90 - S_1) = c + \frac{100}{90}S_1$. C'est bien le remboursement du produit dans les deux cas.
+      2. Sans arbitrage, $V_0 = (100 + c)e^{-0{,}02} - \frac{100}{90} \times 4{,}616 \approx (100 + c)e^{-0{,}02} - 5{,}129$. On résout $V_0 = 100$ :
+         $$c^* = 105{,}129\,e^{0{,}02} - 100 \approx 7{,}25 \text{ EUR}.$$
+      3. Avec $c = 5$, $V_0 \approx 105\,e^{-0{,}02} - 5{,}129 \approx 102{,}921 - 5{,}129 \approx 97{,}79$ EUR. La marge est d'environ $2{,}21$ EUR, soit $2{,}2\,\%$ pour un an.
+      4. Si $S_1 \geqslant 90$, il reçoit $105$ EUR. Si $S_1 < 90$, il perd lorsque $5 + \frac{100}{90}S_1 < 100$, c'est-à-dire $S_1 < 85{,}5$ EUR.
+      5. C'est exact : à $90$ EUR, il reçoit $105$ EUR. Il ne perd même du capital qu'en dessous de $85{,}5$ EUR. Mais le vendeur ne dit pas que la perte peut ensuite devenir très lourde ($S_1 = 45$ donne $55$ EUR), que le gain est plafonné à $5$ EUR, que la juste valeur est inférieure au prix payé, et que l'investisseur supporte le risque de défaut de la banque.
+    bareme:
+      - critere: Décomposition vérifiée dans les deux cas
+        points: 2
+      - critere: Coupon équitable d'environ $7{,}25$ EUR
+        points: 2.5
+      - critere: Marge d'environ $2{,}21$ EUR
+        points: 1.5
+      - critere: Seuil de perte à $85{,}5$ EUR
+        points: 2
+      - critere: Critique argumentée de l'argument commercial
+        points: 2
+    etapes: [reverse-convertible]
+
+  - id: ex-st-autocall-arbre
+    palier: 3
+    minutes: 28
+    titre: Un autocall dans un arbre à deux périodes
+    enonce: |
+      Une action sans dividende vaut $S_0 = 100$ EUR. À chaque période, elle est multipliée par $1{,}2$ ou par $0{,}8$. Le taux sans risque est $2\,\%$ par période. Un autocall de nominal $100$ EUR fonctionne ainsi :
+      - à la date $1$, si $S_1 \geqslant 100$, il rembourse $100 + c$ et s'arrête ;
+      - sinon, à la date $2$ : il rembourse $100 + 2c$ si $S_2 \geqslant 100$, $100$ si $70 \leqslant S_2 < 100$, et $S_2$ si $S_2 < 70$.
+
+      1. Calculer la probabilité risque-neutre $q$ de hausse et dresser la liste des scénarios avec leur remboursement.
+      2. Exprimer la valeur du produit en fonction de $c$ et déterminer le coupon équitable $c^*$.
+      3. On prend $c = c^*$. Combien d'actions la banque doit-elle détenir à la date $0$ pour se couvrir ?
+      4. Un investisseur pense que la probabilité **historique** de hausse est $0{,}65$ à chaque période, avec indépendance. Calculer sa probabilité de perte et l'espérance de son remboursement (sans actualiser). Pourquoi ce calcul ne contredit-il pas la question 2 ?
+    indices:
+      - |
+        Après une baisse, $S_1 = 80$ et $S_2$ vaut $96$ ou $64$ : le cas $S_2 \geqslant 100$ n'arrive jamais.
+      - |
+        $V_0 = \frac{q(100 + c)}{1{,}02} + \frac{(1 - q)(100q + 64(1 - q))}{1{,}02^2}$.
+      - |
+        Pour la couverture, calcule la valeur du produit aux deux nœuds de la date $1$, puis divise l'écart par $120 - 80$.
+    correction: |
+      1. $q = \frac{1{,}02 - 0{,}8}{1{,}2 - 0{,}8} = 0{,}55$. Les scénarios sont :
+         - hausse, de probabilité $0{,}55$ : remboursement $100 + c$ à la date $1$ ;
+         - baisse puis hausse ($S_2 = 96$), de probabilité $0{,}45 \times 0{,}55 = 0{,}2475$ : remboursement $100$ à la date $2$ ;
+         - deux baisses ($S_2 = 64$), de probabilité $0{,}45^2 = 0{,}2025$ : remboursement $64$ à la date $2$.
+      2. On actualise chaque remboursement **à sa date** :
+         $$V_0 = \frac{0{,}55\,(100 + c)}{1{,}02} + \frac{0{,}2475 \times 100 + 0{,}2025 \times 64}{1{,}0404} = \frac{0{,}55\,(100 + c)}{1{,}02} + \frac{37{,}71}{1{,}0404}.$$
+         Le second terme vaut environ $36{,}246$. L'équation $V_0 = 100$ donne $100 + c = \frac{1{,}02 \times 63{,}754}{0{,}55} \approx 118{,}24$, donc $c^* \approx 18{,}24$ EUR.
+      3. À la date $1$, le produit vaut $118{,}24$ EUR après une hausse, et $\frac{0{,}55 \times 100 + 0{,}45 \times 64}{1{,}02} = \frac{83{,}8}{1{,}02} \approx 82{,}16$ EUR après une baisse. La banque a vendu le produit : pour le répliquer, elle détient
+         $$\Delta_0 = \frac{118{,}24 - 82{,}16}{120 - 80} \approx 0{,}90 \text{ action par produit}.$$
+      4. La probabilité de perte est $0{,}35^2 = 0{,}1225$. L'espérance du remboursement est
+         $$0{,}65 \times 118{,}24 + 0{,}35 \times 0{,}65 \times 100 + 0{,}1225 \times 64 \approx 76{,}85 + 22{,}75 + 7{,}84 \approx 107{,}4 \text{ EUR}.$$
+         Il n'y a pas de contradiction. Le prix est le coût de la couverture, calculé sous $\mathbb{Q}$. L'espérance de $107{,}4$ EUR est calculée sous une probabilité historique supposée : l'écart avec le placement sans risque rémunère le risque pris par l'investisseur. Et si son estimation de $0{,}65$ est trop optimiste, cette rémunération disparaît.
+    bareme:
+      - critere: $q = 0{,}55$ et trois scénarios corrects
+        points: 2.5
+      - critere: Actualisation à la bonne date et $c^* \approx 18{,}24$ EUR
+        points: 3
+      - critere: Valeurs aux nœuds et couverture de $0{,}90$ action
+        points: 2
+      - critere: Probabilité de perte, espérance historique et interprétation
+        points: 2.5
+    etapes: [barrieres-autocall, couverture-discrete]
+
+  - id: ex-st-gamma-pnl
+    palier: 4
+    minutes: 40
+    titre: Le résultat d'un vendeur d'options, jour après jour
+    origine: type concours
+    enonce: |
+      Un trader vend une option et se couvre en Delta à $N$ dates régulières sur $[0, T]$, avec un pas $\delta = \frac{T}{N}$. On simplifie en supposant que $G = \Gamma S^2 > 0$ reste constant. Son résultat sur la $k$-ième période est
+      $$R_k = \frac{G}{2}\left(\sigma^2\delta - X_k^2\right), \qquad X_k = \sigma_r\sqrt{\delta}\,Z_k,$$
+      où $Z_1, \dots, Z_N$ sont indépendantes de loi $\mathcal{N}(0, 1)$, $\sigma > 0$ est la volatilité à laquelle il a vendu et $\sigma_r > 0$ la volatilité réellement observée. On admet que $\E(Z^4) = 3$ pour $Z \hookrightarrow \mathcal{N}(0, 1)$. Le résultat total est $B_N = \sum_{k=1}^N R_k$.
+      1. On suppose $\sigma_r = \sigma$. Calculer $\P(R_k > 0)$ en fonction de $\Phi$, puis une valeur approchée avec $\Phi(1) \approx 0{,}8413$. Le trader gagne-t-il plus souvent qu'il ne perd ?
+      2. Toujours avec $\sigma_r = \sigma$, calculer $\E(R_k)$ et $\V(R_k)$. Commenter avec la question 1.
+      3. En déduire $\E(B_N)$ et montrer que $\sigma(B_N) = \frac{G\sigma^2T}{\sqrt{2N}}$. Par combien faut-il multiplier la fréquence de couverture pour diviser le risque par $2$ ?
+      4. On revient au cas général. Calculer $\E(B_N)$. Interpréter son signe.
+      5. Montrer que $B_N$ converge en probabilité vers $\frac{G T}{2}(\sigma^2 - \sigma_r^2)$ quand $N \to +\infty$.
+      6. Application : $G = 196$, $T = 1$, $\sigma = 20\,\%$, $N = 252$. Calculer $\sigma(B_N)$ si $\sigma_r = 20\,\%$, puis $\E(B_N)$ si $\sigma_r = 25\,\%$.
+    indices:
+      - |
+        $R_k > 0 \iff Z_k^2 < 1$ lorsque $\sigma_r = \sigma$.
+      - |
+        $\V(Z^2) = \E(Z^4) - \E(Z^2)^2 = 2$. Factorise $R_k = \frac{G\sigma^2\delta}{2}(1 - Z_k^2)$.
+      - |
+        Pour la question 5, calcule $\E(B_N)$ et $\V(B_N)$ dans le cas général, puis applique l'inégalité de Bienaymé-Tchebychev.
+    correction: |
+      1. Si $\sigma_r = \sigma$, $R_k = \frac{G\sigma^2\delta}{2}(1 - Z_k^2)$ avec $\frac{G\sigma^2\delta}{2} > 0$. Donc $R_k > 0 \iff -1 < Z_k < 1$, et
+         $$\P(R_k > 0) = \Phi(1) - \Phi(-1) = 2\Phi(1) - 1 \approx 0{,}683.$$
+         Oui : il gagne environ deux jours sur trois.
+      2. $Z_k$ admet des moments d'ordre $2$ et $4$, donc $R_k$ admet une espérance et une variance. Comme $\E(Z_k^2) = 1$, $\E(R_k) = 0$. Et $\V(Z_k^2) = 3 - 1 = 2$, donc
+         $$\V(R_k) = \left(\frac{G\sigma^2\delta}{2}\right)^2 \times 2 = \frac{G^2\sigma^4\delta^2}{2}.$$
+         Il gagne souvent, mais son espérance est nulle : ses pertes sont plus rares et plus grosses. Sur une période, son gain est plafonné à $\frac{G\sigma^2\delta}{2}$, alors que sa perte n'est pas bornée.
+      3. Par linéarité, $\E(B_N) = 0$. Les $R_k$ sont fonctions des $Z_k$ indépendantes, donc indépendantes (lemme des coalitions), et
+         $$\V(B_N) = N\,\frac{G^2\sigma^4\delta^2}{2} = \frac{G^2\sigma^4T^2}{2N} \implies \sigma(B_N) = \frac{G\sigma^2T}{\sqrt{2N}}.$$
+         Pour diviser le risque par $2$, il faut se couvrir $4$ fois plus souvent.
+      4. Dans le cas général, $\E(X_k^2) = \sigma_r^2\delta$, donc $\E(R_k) = \frac{G\delta}{2}(\sigma^2 - \sigma_r^2)$ et
+         $$\E(B_N) = \frac{GT}{2}(\sigma^2 - \sigma_r^2).$$
+         Le vendeur gagne en moyenne si la volatilité réalisée est inférieure à celle qu'il a vendue, et perd sinon. La direction prise par l'action n'intervient pas.
+      5. $\V(R_k) = \frac{G^2}{4}\V(X_k^2) = \frac{G^2}{4} \times 2\sigma_r^4\delta^2$, donc par indépendance $\V(B_N) = \frac{G^2\sigma_r^4T^2}{2N}$. Soit $\varepsilon > 0$. $B_N$ admet une variance, et son espérance $\ell = \frac{GT}{2}(\sigma^2 - \sigma_r^2)$ ne dépend pas de $N$. L'inégalité de Bienaymé-Tchebychev donne
+         $$0 \leqslant \P(|B_N - \ell| \geqslant \varepsilon) \leqslant \frac{G^2\sigma_r^4T^2}{2N\varepsilon^2} \xrightarrow[N \to +\infty]{} 0.$$
+         Par encadrement, $B_N$ converge en probabilité vers $\ell$. La loi faible des grands nombres du cours ne s'applique pas directement, car la loi des $R_k$ dépend de $N$ à travers $\delta$. On peut toutefois l'appliquer aux $Z_k^2$, car $B_N = \frac{GT}{2}\left(\sigma^2 - \sigma_r^2\,\frac{1}{N}\sum_{k=1}^N Z_k^2\right)$.
+      6. Si $\sigma_r = 20\,\%$ : $\sigma(B_N) = \frac{196 \times 0{,}04}{\sqrt{504}} \approx 0{,}349$ EUR. Si $\sigma_r = 25\,\%$ : $\E(B_N) = 98 \times (0{,}04 - 0{,}0625) \approx -2{,}21$ EUR. L'erreur sur la volatilité pèse ici bien plus lourd que la discrétisation. Ces valeurs diffèrent un peu de celles du cours ($0{,}44$ et environ $-2$ EUR), car $G$ varie en réalité avec le cours et le temps.
+    bareme:
+      - critere: $\P(R_k > 0) \approx 0{,}683$
+        points: 1.5
+      - critere: Espérance nulle, variance, et commentaire sur l'asymétrie
+        points: 2
+      - critere: Écart-type de $B_N$ avec l'indépendance, et facteur $4$
+        points: 2
+      - critere: Espérance générale interprétée
+        points: 1.5
+      - critere: Convergence en probabilité par Bienaymé-Tchebychev
+        points: 2
+      - critere: Application numérique
+        points: 1
+    etapes: [couverture-discrete, risques-pratiques]

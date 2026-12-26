@@ -1,0 +1,198 @@
+rappelECT: |
+  **En 3 minutes.**
+  - Un **zéro-coupon** de nominal $N$ et d'échéance $T$ vaut $Ne^{-rT}$ (chapitre 8.1).
+  - Call et put européens de Black-Scholes : $C_0 = S_0\Phi(d_1) - Ke^{-rT}\Phi(d_2)$, et la parité $C_0 - P_0 = S_0 - Ke^{-rT}$ (chapitre 8.6).
+  - **Delta** : nombre d'actions qui neutralise l'effet d'ordre $1$. **Gamma** : dérivée seconde du prix, responsable de l'effet d'ordre $2$.
+
+  Tout ce chapitre repose sur une idée : **deux gains identiques à l'échéance ont le même prix aujourd'hui** (absence d'arbitrage).
+
+etapes:
+  - id: capital-garanti
+    titre: "Produit à capital garanti : un zéro-coupon et des calls"
+    intuition: |
+      Pour garantir $1\,000$ EUR dans cinq ans, la banque n'a pas besoin de mettre $1\,000$ EUR de côté : elle achète un zéro-coupon à $861$ EUR. Les $139$ EUR restants servent à acheter des options. Le « cadeau » de la hausse est donc financé par les intérêts auxquels **tu** renonces.
+    exemple: |
+      Nominal $1\,000$ EUR, $T = 5$, $r = 3\,\%$, $\sigma = 20\,\%$. Zéro-coupon : $860{,}71$ EUR. Budget d'options : $139{,}29$ EUR. Un call à la monnaie sur $1\,000$ EUR d'actions coûte $243{,}26$ EUR.
+
+      Participation sans marge : $\frac{139{,}29}{243{,}26} \approx 57{,}3\,\%$. Si la banque prélève $20$ EUR de frais, elle tombe à $\frac{119{,}29}{243{,}26} \approx 49{,}0\,\%$.
+    enonce: |
+      **Définition.** Un produit à **capital garanti** de nominal $N$, d'échéance $T$ et de taux de participation $\alpha \geqslant 0$ verse à l'échéance
+      $$N + \alpha N\left(\frac{S_T}{S_0} - 1\right)_+.$$
+
+      **Décomposition (démontrée).** Comme $N\left(\frac{S_T}{S_0} - 1\right)_+ = \frac{N}{S_0}(S_T - S_0)_+$, ce gain est celui d'un zéro-coupon de nominal $N$ et de $\frac{\alpha N}{S_0}$ calls de prix d'exercice $S_0$. Sans arbitrage, sa valeur est
+      $$V_0 = Ne^{-rT} + \frac{\alpha N}{S_0}\,C_0(K = S_0).$$
+
+      **Participation d'équilibre.** Le produit vaut exactement $N$ lorsque
+      $$\alpha^* = \frac{S_0\,(1 - e^{-rT})}{C_0(K = S_0)}.$$
+      Avec une marge $m$, exprimée en euros, on remplace $N(1 - e^{-rT})$ par $N(1 - e^{-rT}) - m$ dans le budget d'options.
+
+      **Hypothèses** : pas de défaut de l'émetteur, action sans dividende. Avec dividendes, le call est moins cher, mais tu ne touches pas ces dividendes.
+    piege: |
+      « Capital garanti » ne veut pas dire « sans risque ». La garantie ne vaut qu'à l'échéance (revendre plus tôt peut faire perdre de l'argent), elle dépend de la solidité de l'émetteur et elle ignore l'inflation.
+    question:
+      id: q-st-participation
+      type: numerique
+      enonce: Un zéro-coupon de nominal $100$ EUR coûte $88$ EUR. Un call à la monnaie sur $100$ EUR d'actions coûte $20$ EUR. Quelle participation, en $\%$, peut offrir un produit à capital garanti de $100$ EUR sans marge ?
+      reponse: 60
+      tolerance: 0.1
+      unite: "%"
+      explication: |
+        Budget d'options : $100 - 88 = 12$ EUR. Participation : $\frac{12}{20} = 60\,\%$.
+
+  - id: reverse-convertible
+    titre: "Reverse convertible : un gros coupon contre un put vendu"
+    intuition: |
+      Un coupon de $11\,\%$ quand le taux sans risque est à $2\,\%$, ce n'est pas un cadeau. En achetant ce produit, tu **vends** à la banque une assurance contre la baisse de l'action. Le coupon élevé est la prime de cette assurance.
+    exemple: |
+      Nominal $100$ EUR, $T = 1$, $r = 2\,\%$, $\sigma = 25\,\%$, $S_0 = K = 100$. Le put à la monnaie vaut $8{,}89$ EUR. Le coupon qui rend le produit équitable est
+      $$c = e^{0{,}02}\,(100 - 100\,e^{-0{,}02} + 8{,}89) \approx 11{,}09 \text{ EUR}.$$
+      Si l'action finit à $70$ EUR, l'investisseur reçoit $70 + 11{,}09 = 81{,}09$ EUR : le coupon n'a pas compensé la baisse. Si elle finit à $150$ EUR, il reçoit $111{,}09$ EUR : il ne profite pas de la hausse.
+    enonce: |
+      **Définition.** Un **reverse convertible** de nominal $N$, de coupon $c$ (en euros, versé à l'échéance) et de prix d'exercice $K$ rembourse
+      $$c + N \quad \text{si } S_T \geqslant K, \qquad c + N\frac{S_T}{K} \quad \text{si } S_T < K.$$
+
+      **Décomposition (démontrée).** Dans les deux cas, le gain s'écrit
+      $$c + N - \frac{N}{K}(K - S_T)_+.$$
+      L'investisseur détient un zéro-coupon de nominal $N + c$ et a **vendu** $\frac{N}{K}$ puts de prix d'exercice $K$. Donc
+      $$V_0 = (N + c)e^{-rT} - \frac{N}{K}P_0(K).$$
+
+      **Coupon équitable** ($V_0 = N$) : $c^* = e^{rT}\left(N - Ne^{-rT} + \frac{N}{K}P_0(K)\right)$.
+
+      Plus la volatilité est forte, plus le put est cher, donc plus le coupon est élevé. Un gros coupon signale un gros risque.
+    piege: |
+      Le gain maximal est plafonné à $c$, alors que la perte peut atteindre $N - c$. Comparer ce coupon à celui d'une obligation sans risque n'a pas de sens : il faut le comparer à la vente d'un put, ou à la détention de l'action.
+    question:
+      id: q-st-reverse
+      type: numerique
+      enonce: Un reverse convertible de nominal $1\,000$ EUR verse un coupon de $80$ EUR, avec $K = 50$ EUR. L'action termine à $40$ EUR. Combien l'investisseur reçoit-il au total, en EUR ?
+      reponse: 880
+      tolerance: 0.01
+      explication: |
+        $80 + 1\,000 \times \frac{40}{50} = 80 + 800 = 880$ EUR, soit une perte de $120$ EUR.
+
+  - id: barrieres-autocall
+    titre: Options à barrière et autocalls
+    intuition: |
+      Une option **à barrière** s'active ou se désactive si l'action touche un certain niveau. Ajouter une condition la rend moins chère. L'**autocall** combine ces idées : le produit se rembourse tout seul, avec un gain, dès que l'action est au-dessus de son niveau de départ à une date d'observation. Sinon il continue, et si l'action a trop baissé à la fin, la perte est pour toi.
+    exemple: |
+      **Autocall à $3$ ans**, nominal $100$ EUR, $S_0 = 100$, observations annuelles, coupon de $8$ EUR par an, barrière de protection à $60$ EUR observée à l'échéance seulement. Avec $r = 2\,\%$ et $\sigma = 25\,\%$, une simulation de $4$ millions de trajectoires sous $\mathbb{Q}$ donne :
+      - remboursement après $1$ an dans $48\,\%$ des cas, après $2$ ans dans $12\,\%$, après $3$ ans avec coupon dans $6\,\%$ ;
+      - capital rendu sans coupon dans $22\,\%$ des cas ;
+      - perte dans $12\,\%$ des cas, avec un remboursement moyen d'environ $48$ EUR dans ces scénarios ;
+      - juste valeur : environ $97{,}58$ EUR (à $0{,}02$ EUR près). Il faudrait un coupon d'environ $10{,}8$ EUR par an pour que le produit vaille $100$ EUR.
+    enonce: |
+      **Options à barrière.** Soit une barrière $H$ et un gain européen $g(S_T)$.
+      - **Désactivante** (*knock-out*) : le gain est versé seulement si la barrière n'a **pas** été touchée.
+      - **Activante** (*knock-in*) : le gain est versé seulement si la barrière a été touchée.
+
+      **Relation (démontrée).** À caractéristiques identiques et avec la même règle d'observation, exactement l'une des deux verse le gain. Donc
+      $$\text{activante} + \text{désactivante} = \text{option européenne classique}.$$
+
+      **Autocall (version simplifiée).** Dates d'observation $t_1 < \dots < t_m = T$, nominal $N$, coupon $c$ par période, protection $H < S_0$ :
+      1. à la première date $t_k$ où $S_{t_k} \geqslant S_0$, le produit rembourse $N + kc$ et s'arrête ;
+      2. si cela n'arrive jamais, il rembourse à l'échéance $N$ si $S_T \geqslant H$, et $N\frac{S_T}{S_0}$ si $S_T < H$.
+
+      **Valorisation Monte-Carlo** : on simule $S_{t_1}, \dots, S_{t_m}$ sous $\mathbb{Q}$, on repère la date $\tau$ de remboursement, on actualise avec $e^{-r\tau}$ et on moyenne. Attention : la date d'actualisation **change** d'une trajectoire à l'autre.
+    piege: |
+      À la barrière, le remboursement chute brutalement : à $60{,}01$ EUR tu récupères $100$ EUR, à $59{,}99$ EUR tu récupères $59{,}99$ EUR. Autre piège : le produit s'arrête quand tout va bien. Tu ne gardes donc longtemps que les mauvais scénarios.
+    question:
+      id: q-st-barriere
+      type: numerique
+      enonce: Un call européen vaut $8{,}92$ EUR. Le call désactivant de mêmes caractéristiques, avec une barrière basse, vaut $8{,}82$ EUR. Que vaut le call activant correspondant, en EUR ?
+      reponse: 0.1
+      tolerance: 0.001
+      explication: |
+        Activante + désactivante = classique, donc $8{,}92 - 8{,}82 = 0{,}10$ EUR.
+
+  - id: couverture-discrete
+    titre: Couverture en Delta à dates discrètes et Gamma
+    viz: delta-hedging-pnl
+    intuition: |
+      Black-Scholes suppose une couverture à chaque instant. En réalité, on ajuste une fois par jour ou par semaine. Entre deux ajustements, l'action bouge et l'option se courbe, alors que la couverture reste droite. L'écart entre la courbe et la droite est l'effet du Gamma. Le vendeur d'options le paie, et il est rémunéré par le temps qui passe.
+    exemple: |
+      Un vendeur encaisse $8{,}92$ EUR pour un call ($S_0 = K = 100$, $r = 2\,\%$, $\sigma = 20\,\%$, $T = 1$) et se couvre en Delta. Sur $100\,000$ trajectoires simulées, son résultat final a une moyenne proche de $0$ et un écart-type de :
+
+      | Couvertures par an | Écart-type simulé | Règle approchée |
+      |---|---|---|
+      | $12$ (mensuelle) | $1{,}94$ EUR | $2{,}00$ EUR |
+      | $52$ (hebdomadaire) | $0{,}96$ EUR | $0{,}96$ EUR |
+      | $252$ (quotidienne) | $0{,}44$ EUR | $0{,}44$ EUR |
+
+      Couvrir $21$ fois plus souvent divise l'erreur par $\sqrt{21} \approx 4{,}6$.
+    enonce: |
+      **Stratégie du vendeur** aux dates $t_k = k\delta$, $\delta = \frac{T}{N}$ : encaisser $C_0$, détenir $\Delta_k = \Phi(d_1(t_k, S_{t_k}))$ actions, placer ou emprunter le reste au taux $r$. L'**erreur de couverture** est la valeur finale du portefeuille moins $(S_T - K)_+$.
+
+      **Résultat sur un petit intervalle (dérivation simplifiée, Taylor à l'ordre 2).** Pour l'**acheteur** d'une option valorisée avec la volatilité $\sigma$ et couverte en Delta,
+      $$\text{résultat} \approx \frac{1}{2}\,\Gamma S^2\left[\left(\frac{\delta S}{S}\right)^2 - \sigma^2\delta\right].$$
+      Le vendeur reçoit l'opposé.
+
+      *Dérivation.* Taylor donne $\delta V \approx \Delta\,\delta S + \frac12\Gamma(\delta S)^2 + \Theta\,\delta$. La couverture annule $\Delta\,\delta S$ et son financement coûte $r(V - \Delta S)\delta$. L'équation de Black-Scholes s'écrit $\Theta - r(V - \Delta S) = -\frac12\sigma^2S^2\Gamma$. $\square$
+
+      **Conséquences.**
+      - Le vendeur gagne les jours calmes et perd les jours agités. Le point mort est $|\delta S| = \sigma S\sqrt{\delta}$.
+      - Si la volatilité réalisée dépasse la volatilité vendue, le vendeur perd **en moyenne**, même parfaitement discipliné.
+      - Si $\sigma$ est exacte, l'erreur est à peu près centrée et son écart-type décroît en $\frac{1}{\sqrt{N}}$. Pour une option proche de la monnaie, il vaut environ $\sqrt{\frac{\pi}{4}}\,\frac{\mathcal{V}\sigma}{\sqrt{N}}$ *(admis)*, où $\mathcal{V}$ est le Vega initial.
+    piege: |
+      Se couvrir en Delta ne rend pas insensible à la volatilité : cela transforme un pari sur la **direction** en un pari sur la **volatilité réalisée**. Un vendeur d'options couvert à $20\,\%$ de volatilité, alors que l'action bouge à $25\,\%$, perd en moyenne environ $2$ EUR par call dans l'exemple ci-dessus.
+    question:
+      id: q-st-gamma
+      type: numerique
+      enonce: Une action cote $50$ EUR et l'option a été vendue à une volatilité de $32\,\%$ par an. On compte $256$ jours de bourse. À partir de quelle variation quotidienne, en EUR et en valeur absolue, le vendeur couvert en Delta perd-il de l'argent ?
+      reponse: 1
+      tolerance: 0.001
+      explication: |
+        Point mort : $\sigma S\sqrt{\delta} = 0{,}32 \times 50 \times \frac{1}{\sqrt{256}} = 16 \times \frac{1}{16} = 1$ EUR.
+
+  - id: risques-pratiques
+    titre: "Ce que la théorie oublie : coûts, sauts, volatilité, corrélation"
+    intuition: |
+      La théorie dit « couvre-toi en continu ». La pratique répond : chaque ajustement coûte de l'argent. Couvrir trop souvent te ruine en frais, trop rarement te laisse exposé. Et il y a pire : la nuit où l'action ouvre à $-15\,\%$, aucune couverture n'a pu être ajustée.
+    exemple: |
+      Même vendeur de call, avec des coûts de $0{,}10\,\%$ du montant échangé à chaque ajustement (simulation de $100\,000$ trajectoires, coût du dénouement final compris) :
+
+      | Fréquence | Résultat moyen | Écart-type |
+      |---|---|---|
+      | $52$ par an | $-0{,}35$ EUR | $0{,}97$ EUR |
+      | $252$ par an | $-0{,}62$ EUR | $0{,}49$ EUR |
+
+      Couvrir chaque jour réduit le risque de moitié, mais coûte presque deux fois plus cher.
+    enonce: |
+      **Quatre risques que la couverture en Delta ne supprime pas.**
+      1. **Coûts de transaction.** Le volume échangé total croît à peu près comme $\sqrt{N}$ : quand $N \to +\infty$, les coûts proportionnels explosent. En pratique, on ajuste seulement quand le Delta s'écarte d'une bande de tolérance.
+      2. **Sauts.** Pour un saut $J$ instantané, le vendeur couvert en Delta perd exactement $V(S + J) - V(S) - \Delta J$. Pour un call ou un put, ce nombre est **positif ou nul** car le prix est convexe en $S$ *(démontré : la courbe est au-dessus de sa tangente)*. La perte est donc certaine, dans les deux sens.
+      3. **Risque de volatilité.** Si la volatilité implicite monte, la valeur de marché de l'option vendue augmente d'environ $\mathcal{V}\,\delta\sigma$. On s'en protège avec d'autres options, pas avec l'action.
+      4. **Risque de corrélation.** Beaucoup d'autocalls portent sur le **pire** de plusieurs actifs. Leur prix dépend de corrélations mal observables, qui augmentent souvent pendant les crises.
+
+      **Et pour l'investisseur** : risque de défaut de l'émetteur, liquidité faible à la revente, marge souvent peu visible (cherche les coûts dans la documentation du produit).
+    piege: |
+      Un historique de résultats réguliers ne prouve pas l'absence de risque. Vendre des options produit de petits gains fréquents et, rarement, une très grosse perte. La volatilité passée de cette stratégie sous-estime donc son danger : regarde l'Expected Shortfall et des scénarios de crise (chapitre 8.4).
+    question:
+      id: q-st-saut
+      type: qcm
+      enonce: Un trader a vendu un call et s'est couvert en Delta. L'action fait un saut brutal, à la hausse ou à la baisse, avant tout ajustement. Quel est son résultat ?
+      choix:
+        - Un gain si l'action baisse, une perte si elle monte
+        - Une perte dans les deux cas
+        - Un gain dans les deux cas
+        - Zéro, puisqu'il est couvert en Delta
+      reponses: [1]
+      explication: |
+        Le prix du call est une fonction strictement convexe du cours : $V(S + J) - V(S) - \Delta J > 0$ pour tout $J \neq 0$. C'est la perte du vendeur.
+
+methodes:
+  - id: m-st-decomposer
+    si: On te donne le gain d'un produit structuré et on te demande sa valeur.
+    alors: |
+      1) Trace le gain en fonction de $S_T$. 2) Repère les cassures de pente : chacune correspond à une option de ce prix d'exercice (un saut du gain, lui, demande une option binaire). 3) Écris le gain comme une somme de zéro-coupons, d'actions, de calls et de puts. 4) Vérifie l'égalité sur chaque intervalle. 5) Additionne les prix.
+  - id: m-st-marge
+    si: On te demande la marge cachée de l'émetteur.
+    alors: |
+      Calcule la juste valeur $V_0$ avec des paramètres de marché, puis la marge $N - V_0$. Divise par la durée pour la comparer à des frais annuels.
+  - id: m-st-autocall
+    si: On te demande de valoriser un autocall.
+    alors: |
+      Traite les dates dans l'ordre. À chaque date, sépare « remboursé maintenant » et « continue ». Dans un arbre, remonte depuis l'échéance en remplaçant la valeur par $N + kc$ dès que la condition est remplie. En simulation, garde un tableau booléen des trajectoires encore vivantes.
+  - id: m-st-gamma
+    si: On te demande si un vendeur d'options couvert en Delta a gagné ou perdu sur une journée.
+    alors: |
+      Compare $|\delta S|$ au point mort $\sigma S\sqrt{\delta}$. En dessous, il gagne. Au-dessus, il perd. Montant : $-\frac12\Gamma\left[(\delta S)^2 - \sigma^2S^2\delta\right]$ par option vendue.

@@ -1,0 +1,34 @@
+id: fin-structures-couverture
+titre: Produits structurés et couverture dynamique
+prerequis: [fin-obligations, fin-black-scholes, fin-var-es]
+programme:
+  annee: 2
+  semestres: [4]
+  rubriques:
+    - "Finance : décomposition d'un produit structuré en zéro-coupon et options"
+    - "Finance : options à barrière et autocalls, valorisation Monte-Carlo"
+    - "Finance : couverture en Delta à dates discrètes, erreur de réplication et risques pratiques"
+manuel: []
+objectif:
+  savoirFaire:
+    - Décomposer un produit à capital garanti ou un reverse convertible en briques simples et en déduire sa juste valeur
+    - Lire le mécanisme d'un autocall et l'évaluer par arbre ou par Monte-Carlo
+    - Simuler une couverture en Delta à dates discrètes et expliquer son erreur par le Gamma
+    - Identifier ce que la théorie oublie, des coûts de transaction aux sauts, et chiffrer l'ordre de grandeur
+finance:
+  titre: « 100 % du capital garanti et 50 % de la hausse » est-il un bon placement ?
+  probleme: |
+    Une banque te propose un produit de $1\,000$ EUR sur $5$ ans. À l'échéance, elle rembourse $1\,000$ EUR, plus $50\,\%$ de la hausse éventuelle d'une action sans dividende. On suppose un taux sans risque continu de $3\,\%$ et une volatilité de $20\,\%$. Dans le modèle de Black-Scholes, un call à la monnaie à $5$ ans sur $1\,000$ EUR d'actions vaut $243{,}26$ EUR.
+    1. De quelles briques financières ce produit est-il fait ?
+    2. Quelle est sa juste valeur, et quelle marge la banque prend-elle ?
+    3. Que se passe-t-il si les taux tombent à $1\,\%$ ?
+  resolution: |
+    1. Le remboursement est $1\,000 + 0{,}5 \times 1\,000 \times \left(\frac{S_5}{S_0} - 1\right)_+$. C'est un **zéro-coupon** de nominal $1\,000$ EUR et **la moitié d'un call** à la monnaie sur $1\,000$ EUR d'actions.
+    2. Le zéro-coupon vaut $1\,000\,e^{-0{,}15} \approx 860{,}71$ EUR. La moitié du call vaut $0{,}5 \times 243{,}26 = 121{,}63$ EUR. La juste valeur est donc d'environ $982{,}34$ EUR. Payé $1\,000$ EUR, le produit laisse à la banque une marge de $17{,}66$ EUR, soit $1{,}8\,\%$. Sans marge, elle pourrait offrir une participation de $\frac{139{,}29}{243{,}26} \approx 57\,\%$.
+    3. À $1\,\%$, le zéro-coupon coûte $951{,}23$ EUR. Il ne reste que $48{,}77$ EUR pour acheter des calls, qui valent alors $198{,}07$ EUR : la participation sans marge d'une nouvelle émission tombe à $25\,\%$. Émis avec $50\,\%$ de participation, le produit vaudrait environ $1\,050{,}26$ EUR : la banque le vendrait à perte. Un taux bas étouffe les produits à capital garanti.
+
+    **À ne pas oublier** : le capital n'est garanti qu'**à l'échéance** et **si la banque ne fait pas défaut**. Et récupérer $1\,000$ EUR dans $5$ ans, c'est perdre les intérêts et subir l'inflation.
+visualisations:
+  - id: delta-hedging-pnl
+    titre: "Résultat final d'un vendeur de call couvert en Delta"
+    description: "400 trajectoires simulées. Change la fréquence de couverture, la volatilité réellement observée et les coûts : l'erreur se resserre, se décale ou s'aggrave."

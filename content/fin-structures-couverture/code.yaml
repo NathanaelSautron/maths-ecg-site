@@ -1,0 +1,197 @@
+code:
+  - id: py-st-capital
+    langage: python
+    titre: Participation d'un produit à capital garanti selon le taux
+    horsProgramme: true
+    consigne: |
+      Complète `participation(r, sigma, T, garantie, marge)` : pour un nominal de $1$ EUR, une fraction `garantie` du capital est assurée par un zéro-coupon, la `marge` est prélevée, et le reste achète des calls à la monnaie. La fonction renvoie le taux de participation.
+    code: |
+      from math import erf, exp, sqrt
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def Phi(x):
+          return 0.5 * (1 + erf(x / sqrt(2)))
+
+      def call_monnaie(r, sigma, T):
+          # call de prix d'exercice S0, pour S0 = 1
+          d1 = (r + sigma**2 / 2) * sqrt(T) / sigma
+          return Phi(d1) - exp(-r * T) * Phi(d1 - sigma * sqrt(T))
+
+      def participation(r, sigma, T, garantie, marge):
+          # À COMPLÉTER : budget d'options divisé par le prix du call
+          return 0.0
+
+      taux = np.linspace(0.005, 0.06, 56)
+      alphas = [participation(r, 0.2, 5, 1, 0) for r in taux]
+      plt.plot(100 * taux, alphas)
+      plt.xlabel("Taux sans risque (%)")
+      plt.ylabel("Participation à la hausse")
+      plt.title("Capital garanti à 100 %, 5 ans, volatilité 20 %")
+      plt.grid(True)
+      plt.show()
+      print("À 3 %, sans marge :", round(participation(0.03, 0.2, 5, 1, 0), 4))
+    solution: |
+      from math import erf, exp, sqrt
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def Phi(x):
+          return 0.5 * (1 + erf(x / sqrt(2)))
+
+      def call_monnaie(r, sigma, T):
+          # call de prix d'exercice S0, pour S0 = 1
+          d1 = (r + sigma**2 / 2) * sqrt(T) / sigma
+          return Phi(d1) - exp(-r * T) * Phi(d1 - sigma * sqrt(T))
+
+      def participation(r, sigma, T, garantie, marge):
+          budget = 1 - garantie * exp(-r * T) - marge
+          return budget / call_monnaie(r, sigma, T)
+
+      taux = np.linspace(0.005, 0.06, 56)
+      alphas = [participation(r, 0.2, 5, 1, 0) for r in taux]
+      plt.plot(100 * taux, alphas)
+      plt.xlabel("Taux sans risque (%)")
+      plt.ylabel("Participation à la hausse")
+      plt.title("Capital garanti à 100 %, 5 ans, volatilité 20 %")
+      plt.grid(True)
+      plt.show()
+      print("À 3 %, sans marge :", round(participation(0.03, 0.2, 5, 1, 0), 4))
+    test: |
+      assert abs(participation(0.03, 0.2, 5, 1, 0) - 0.5726) < 1e-3, "57,3 % attendus à 3 %"
+      assert abs(participation(0.03, 0.2, 5, 1, 0.02) - 0.4904) < 1e-3, "49,0 % attendus avec 2 % de marge"
+      assert abs(participation(0.01, 0.2, 5, 1, 0) - 0.2462) < 1e-3, "24,6 % attendus à 1 %"
+      assert participation(0.03, 0.2, 5, 0.9, 0) > participation(0.03, 0.2, 5, 1, 0)
+
+  - id: py-st-autocall
+    langage: python
+    titre: Valoriser un autocall par Monte-Carlo
+    horsProgramme: true
+    consigne: |
+      Complète `autocall(c, n, rng)` pour l'autocall du cours : $3$ observations annuelles, nominal $100$, $S_0 = 100$, coupon $c$ par an, protection à $60$ observée à l'échéance. Le tableau booléen `vivant` indique les trajectoires pas encore remboursées. Renvoie le prix et la marge d'erreur à $95\,\%$.
+    code: |
+      import numpy as np
+
+      r, sigma = 0.02, 0.25
+
+      def autocall(c, n, rng):
+          Z = rng.normal(0, 1, (n, 3))
+          S = 100 * np.exp(np.cumsum(r - sigma**2 / 2 + sigma * Z, axis=1))
+          valeur = np.zeros(n)
+          vivant = np.ones(n, dtype=bool)
+          for k in range(3):
+              rembourse = vivant & (S[:, k] >= 100)
+              # À COMPLÉTER : valeur actualisée pour ces trajectoires, puis mise à jour de vivant
+          # À COMPLÉTER : trajectoires encore vivantes à l'échéance
+          return np.mean(valeur), 1.96 * np.std(valeur, ddof=1) / np.sqrt(n)
+
+      rng = np.random.default_rng(5)
+      prix, marge = autocall(8, 200000, rng)
+      print(f"Juste valeur : {prix:.2f} EUR, à {marge:.2f} près (95 %)")
+    solution: |
+      import numpy as np
+
+      r, sigma = 0.02, 0.25
+
+      def autocall(c, n, rng):
+          Z = rng.normal(0, 1, (n, 3))
+          S = 100 * np.exp(np.cumsum(r - sigma**2 / 2 + sigma * Z, axis=1))
+          valeur = np.zeros(n)
+          vivant = np.ones(n, dtype=bool)
+          for k in range(3):
+              rembourse = vivant & (S[:, k] >= 100)
+              valeur[rembourse] = (100 + (k + 1) * c) * np.exp(-r * (k + 1))
+              vivant = vivant & (S[:, k] < 100)
+          final = np.where(S[:, 2] >= 60, 100, S[:, 2])
+          valeur[vivant] = final[vivant] * np.exp(-3 * r)
+          return np.mean(valeur), 1.96 * np.std(valeur, ddof=1) / np.sqrt(n)
+
+      rng = np.random.default_rng(5)
+      prix, marge = autocall(8, 200000, rng)
+      print(f"Juste valeur : {prix:.2f} EUR, à {marge:.2f} près (95 %)")
+    test: |
+      assert abs(prix - 97.58) < 0.27, "juste valeur attendue : environ 97,58 EUR"
+      assert abs(marge - 0.088) < 0.01, "marge attendue : environ 0,09 EUR"
+      p0 = autocall(10.76, 200000, np.random.default_rng(6))[0]
+      assert abs(p0 - 100) < 0.3, "avec un coupon de 10,76 EUR, le produit vaut environ 100 EUR"
+
+  - id: py-st-hedge
+    langage: python
+    titre: Simuler une couverture en Delta à dates discrètes
+    horsProgramme: true
+    consigne: |
+      Un trader vend un call à la volatilité $\sigma = 20\,\%$ et se couvre $N$ fois par an. L'action évolue avec la volatilité réelle `vol_reelle`. Complète la boucle : à chaque date, calcule le nouveau Delta, finance l'achat d'actions avec le compte `cash` (en retirant le coût `cout` $\times$ montant échangé), puis fais courir les intérêts et avancer le cours.
+    code: |
+      from math import erf, exp, log, sqrt
+      import numpy as np
+
+      S0, K, r, sigma, T = 100, 100, 0.02, 0.2, 1
+
+      def Phi(x):
+          return 0.5 * (1 + erf(x / sqrt(2)))
+
+      Phi_vec = np.vectorize(Phi)
+
+      def erreur_couverture(N, M, vol_reelle, cout, rng):
+          d1 = (log(S0 / K) + (r + sigma**2 / 2) * T) / (sigma * sqrt(T))
+          prime = S0 * Phi(d1) - K * exp(-r * T) * Phi(d1 - sigma * sqrt(T))
+          dt = T / N
+          S = S0 * np.ones(M)
+          cash = prime * np.ones(M)
+          actions = np.zeros(M)
+          for k in range(N):
+              reste = T - k * dt
+              d1 = (np.log(S / K) + (r + sigma**2 / 2) * reste) / (sigma * np.sqrt(reste))
+              delta = Phi_vec(d1)
+              # À COMPLÉTER : mettre à jour cash et actions (achat de delta - actions)
+              cash = cash * exp(r * dt)
+              S = S * np.exp((r - vol_reelle**2 / 2) * dt + vol_reelle * sqrt(dt) * rng.normal(0, 1, M))
+          return cash + actions * S * (1 - cout) - np.maximum(S - K, 0)
+
+      rng = np.random.default_rng(1)
+      for N in [12, 52]:
+          e = erreur_couverture(N, 4000, 0.2, 0, rng)
+          print(f"N = {N:2d} : moyenne {np.mean(e):+.3f}, écart-type {np.std(e, ddof=1):.3f}")
+      e25 = erreur_couverture(52, 4000, 0.25, 0, rng)
+      print(f"Volatilité réelle 25 % : moyenne {np.mean(e25):+.3f}")
+    solution: |
+      from math import erf, exp, log, sqrt
+      import numpy as np
+
+      S0, K, r, sigma, T = 100, 100, 0.02, 0.2, 1
+
+      def Phi(x):
+          return 0.5 * (1 + erf(x / sqrt(2)))
+
+      Phi_vec = np.vectorize(Phi)
+
+      def erreur_couverture(N, M, vol_reelle, cout, rng):
+          d1 = (log(S0 / K) + (r + sigma**2 / 2) * T) / (sigma * sqrt(T))
+          prime = S0 * Phi(d1) - K * exp(-r * T) * Phi(d1 - sigma * sqrt(T))
+          dt = T / N
+          S = S0 * np.ones(M)
+          cash = prime * np.ones(M)
+          actions = np.zeros(M)
+          for k in range(N):
+              reste = T - k * dt
+              d1 = (np.log(S / K) + (r + sigma**2 / 2) * reste) / (sigma * np.sqrt(reste))
+              delta = Phi_vec(d1)
+              cash = cash - (delta - actions) * S - cout * np.abs(delta - actions) * S
+              actions = delta
+              cash = cash * exp(r * dt)
+              S = S * np.exp((r - vol_reelle**2 / 2) * dt + vol_reelle * sqrt(dt) * rng.normal(0, 1, M))
+          return cash + actions * S * (1 - cout) - np.maximum(S - K, 0)
+
+      rng = np.random.default_rng(1)
+      for N in [12, 52]:
+          e = erreur_couverture(N, 4000, 0.2, 0, rng)
+          print(f"N = {N:2d} : moyenne {np.mean(e):+.3f}, écart-type {np.std(e, ddof=1):.3f}")
+      e25 = erreur_couverture(52, 4000, 0.25, 0, rng)
+      print(f"Volatilité réelle 25 % : moyenne {np.mean(e25):+.3f}")
+    test: |
+      e12 = erreur_couverture(12, 4000, 0.2, 0, np.random.default_rng(2))
+      e52 = erreur_couverture(52, 4000, 0.2, 0, np.random.default_rng(3))
+      assert abs(np.mean(e52)) < 0.1, "l'erreur moyenne doit être proche de 0"
+      assert abs(np.std(e12) - 1.94) < 0.2, "écart-type attendu : environ 1,94 EUR"
+      assert abs(np.std(e52) - 0.96) < 0.12, "écart-type attendu : environ 0,96 EUR"
+      assert abs(np.mean(e25) + 2.0) < 0.2, "volatilité sous-estimée : perte moyenne d'environ 2 EUR"

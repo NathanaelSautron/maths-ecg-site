@@ -7,9 +7,9 @@ Dernière mise à jour : 20 décembre 2026 — Étape B livrée et déployée su
 |---|---|
 | Étape A. Audit BO 2021 Annexe 2 et carte détaillée (10 modules, 50 chapitres) | ✅ validé (`docs/cadrage-programme.md`) |
 | Étape B. Suppression complète du calendrier, Accueil libre, Programme (50 sommaires), Formulaire général, 5 fiches de synthèse | ✅ livré, testé et déployé |
-| Étape C. Rédaction des chapitres (un commit par chapitre) | 🔄 39 / 50 rédigés et vérifiés (Modules 1, 2, 4, 5, 6, 7 complets ; Module 0 : 5/8 ; Module 3 : 2/4 ; Module 8 : 6/7 ; Module 9 : 3/8) |
+| Étape C. Rédaction des chapitres (un commit par chapitre) | 🔄 40 / 50 rédigés et vérifiés (Modules 1, 2, 4, 5, 6, 7, 8 complets ; Module 0 : 5/8 ; Module 3 : 2/4 ; Module 9 : 3/8) |
 
-## Chapitres rédigés (39 / 50) + Diagnostic
+## Chapitres rédigés (40 / 50) + Diagnostic
 | Contenu | Code | Rédigé | Vérifié (`verificateur-maths`) | Code exécuté | Notes |
 |---|---|---|---|---|---|
 | diagnostic initial (25 questions) | — | ✅ | ✅ 25/25 (SymPy, Python 3, SQLite3) | ✅ | 7 blocs, conseille seulement les notions à revoir |
@@ -52,7 +52,8 @@ Dernière mise à jour : 20 décembre 2026 — Étape B livrée et déployée su
 | `info-simulation` | 9.4 | ✅ | ✅ 40/40 (0 écart de calcul, 2 formulations corrigées) | ✅ CPython (3 blocs) | Module 9 · viz `monte-carlo-convergence` + fiche synthèse |
 | `fin-binomial-mc` | 8.5 | ✅ | ✅ 27/27 (6 corrections de cours appliquées) | ✅ CPython (3 blocs) | Module 8 · viz `arbre-binomial` + fiche synthèse |
 | `fin-black-scholes` | 8.6 | ✅ | ✅ 40/41 puis écart d'arrondi corrigé, 7 formulations précisées | ✅ CPython (3 blocs) | Module 8 · viz `black-scholes-grecques` + fiche synthèse |
-| 11 autres chapitres | — | À venir | — | — | Sommaires détaillés visibles sur `#/programme` |
+| `fin-structures-couverture` | 8.7 | ✅ | ✅ 27/27 (0 écart, 8 précisions apportées) | ✅ CPython (3 blocs) | Module 8 · viz `delta-hedging-pnl` + fiche synthèse |
+| 10 autres chapitres | — | À venir | — | — | Sommaires détaillés visibles sur `#/programme` |
 
 ## Ce qui marche (exécuté le 20/12/2026)
 - `npm run check` : 5 chapitres + 5 fiches de synthèse + carte 50 chapitres/10 modules + diagnostic validés (Zod + KaTeX), 14 blocs Python exécutés/compilés (CPython), types TypeScript, tests unitaires (y compris import d'une ancienne sauvegarde JSON v1 sous `mecg_progress_v1`), build Pages, build fichier unique, `check:source` (0 fichier suivi dans `source/`, 65 766 suites de 12 mots contrôlées).

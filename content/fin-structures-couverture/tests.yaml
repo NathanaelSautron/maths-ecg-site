@@ -1,0 +1,147 @@
+entree:
+  - id: e-st-zc
+    type: numerique
+    enonce: Un zéro-coupon verse $100$ EUR dans un an. Le taux annuel (composition discrète) est $25\,\%$. Quel est son prix, en EUR ?
+    reponse: 80
+    tolerance: 0.01
+    explication: |
+      $\frac{100}{1{,}25} = 80$ EUR.
+  - id: e-st-put
+    type: numerique
+    enonce: Tu as **vendu** un put de prix d'exercice $60$ EUR, et l'action finit à $45$ EUR. Combien dois-tu verser, en EUR ?
+    reponse: 15
+    tolerance: 0
+    explication: |
+      Le put verse $(60 - 45)_+ = 15$ EUR à son détenteur. C'est le vendeur qui paie.
+  - id: e-st-gamma
+    type: qcm
+    enonce: Que mesure le Gamma d'une option ?
+    choix:
+      - La sensibilité du prix à la volatilité
+      - La sensibilité du prix au temps
+      - La sensibilité du Delta au cours de l'action
+      - La sensibilité du prix au taux
+    reponses: [2]
+    explication: |
+      $\Gamma = \frac{\partial\Delta}{\partial S} = \frac{\partial^2V}{\partial S^2}$.
+  - id: e-st-convexe
+    type: vraifaux
+    enonce: La courbe d'une fonction convexe dérivable est située au-dessus de chacune de ses tangentes.
+    reponse: true
+    explication: |
+      Vrai. C'est une caractérisation de la convexité pour une fonction dérivable.
+  - id: e-st-z2
+    type: numerique
+    enonce: Soit $Z \hookrightarrow \mathcal{N}(0, 1)$. Que vaut $\E(Z^2)$ ?
+    reponse: 1
+    tolerance: 0
+    explication: |
+      $\E(Z^2) = \V(Z) + \E(Z)^2 = 1 + 0 = 1$.
+
+sortie:
+  - id: s-st-budget
+    etape: capital-garanti
+    type: numerique
+    enonce: "Pour un nominal de $100$ EUR, le zéro-coupon vaut $92$ EUR et le call à la monnaie $16$ EUR. La banque prélève $2$ EUR de marge. Quelle participation, en $\\%$, offre-t-elle ?"
+    reponse: 37.5
+    tolerance: 0.1
+    unite: "%"
+    explication: |
+      Budget d'options : $100 - 92 - 2 = 6$ EUR. Participation : $\frac{6}{16} = 37{,}5\,\%$.
+  - id: s-st-taux
+    etape: capital-garanti
+    type: qcm
+    enonce: Pourquoi les produits à capital garanti offrent-ils une faible participation quand les taux sont très bas ?
+    choix:
+      - Parce que les calls deviennent gratuits
+      - Parce que la volatilité devient nulle
+      - Parce que la garantie ne coûte plus rien
+      - Parce que le zéro-coupon coûte presque tout le nominal
+    reponses: [3]
+    explication: |
+      Quand $r \to 0$, $Ne^{-rT} \to N$ : il ne reste presque rien pour acheter des options.
+  - id: s-st-garantie
+    etape: capital-garanti
+    type: vraifaux
+    enonce: Un produit « à capital garanti » protège l'investisseur même si l'émetteur (et son garant) fait défaut.
+    reponse: false
+    explication: |
+      Faux. La garantie est une promesse de l'émetteur : elle vaut ce que vaut sa solvabilité.
+  - id: s-st-coupon
+    etape: reverse-convertible
+    type: numerique
+    enonce: Le taux est nul. Un reverse convertible de nominal $100$ EUR a pour prix d'exercice $K = 100$ EUR, et le put correspondant vaut $9$ EUR. Quel est le coupon équitable, en EUR ?
+    reponse: 9
+    tolerance: 0.001
+    explication: |
+      Avec $r = 0$, $100 + c - 9 = 100$, donc $c = 9$ EUR : le coupon est exactement la prime du put vendu.
+  - id: s-st-position
+    etape: reverse-convertible
+    type: qcm
+    enonce: Quelle position en options prend l'acheteur d'un reverse convertible ?
+    choix:
+      - Il vend des puts
+      - Il achète des puts
+      - Il achète des calls
+      - Il ne prend aucune position en options
+    reponses: [0]
+    explication: |
+      Il encaisse un coupon élevé en échange du risque de baisse : c'est une vente de puts.
+  - id: s-st-inout
+    etape: barrieres-autocall
+    type: numerique
+    enonce: Un put désactivant vaut $2{,}30$ EUR et le put activant de mêmes caractéristiques $4{,}10$ EUR. Que vaut le put européen classique, en EUR ?
+    reponse: 6.4
+    tolerance: 0.001
+    explication: |
+      Leur somme : $2{,}30 + 4{,}10 = 6{,}40$ EUR.
+  - id: s-st-autocall-gain
+    etape: barrieres-autocall
+    type: numerique
+    enonce: "Autocall du cours : nominal $100$ EUR, coupon $8$ EUR par an, $S_0 = 100$, protection à $60$. Les cours observés sont $90$, puis $95$, puis $58$. Combien l'investisseur reçoit-il, en EUR ?"
+    reponse: 58
+    tolerance: 0.01
+    explication: |
+      Le cours n'a jamais atteint $100$ aux dates d'observation, et il finit sous $60$ : remboursement $100 \times \frac{58}{100} = 58$ EUR.
+  - id: s-st-actualisation
+    etape: barrieres-autocall
+    type: vraifaux
+    enonce: Pour valoriser un autocall par Monte-Carlo, on multiplie tous les remboursements par le même facteur $e^{-rT}$, où $T$ est l'échéance maximale.
+    reponse: false
+    explication: |
+      Faux. Chaque trajectoire s'actualise à sa propre date de remboursement $\tau$, avec $e^{-r\tau}$.
+  - id: s-st-pointmort
+    etape: couverture-discrete
+    type: numerique
+    enonce: Un trader vend une option à $16\,\%$ de volatilité et se couvre chaque jour ($256$ jours par an). L'action cote $200$ EUR. Quel est le mouvement quotidien de point mort, en EUR ?
+    reponse: 2
+    tolerance: 0.001
+    explication: |
+      $\sigma S\sqrt{\delta} = 0{,}16 \times 200 \times \frac{1}{16} = 2$ EUR.
+  - id: s-st-frequence
+    etape: couverture-discrete
+    type: numerique
+    enonce: Avec une couverture mensuelle ($12$ par an), l'erreur a un écart-type de $1{,}80$ EUR. Sans coûts, quel écart-type attend-on environ avec $108$ couvertures par an, en EUR ?
+    reponse: 0.6
+    tolerance: 0.005
+    explication: |
+      La fréquence est multipliée par $9$, donc l'écart-type est divisé par $\sqrt{9} = 3$.
+  - id: s-st-volrealisee
+    etape: couverture-discrete
+    type: qcm
+    enonce: Un trader vend un call à $20\,\%$ de volatilité implicite et se couvre en Delta. L'action monte de $30\,\%$, avec une volatilité réalisée de $12\,\%$. Quel résultat est le plus probable, hors coûts ?
+    choix:
+      - Une lourde perte, car l'action a beaucoup monté
+      - Un gain, car la volatilité réalisée est inférieure à celle vendue
+      - Exactement zéro, car il est couvert
+      - Une perte égale à la prime encaissée
+    reponses: [1]
+    explication: |
+      Une fois couvert en Delta, le trader dépend surtout de la volatilité réalisée, pas de la direction.
+  - id: s-st-couts
+    etape: risques-pratiques
+    type: vraifaux
+    enonce: En présence de coûts de transaction proportionnels, se couvrir de plus en plus souvent améliore toujours la situation du trader.
+    reponse: false
+    explication: |
+      Faux. L'erreur de couverture diminue, mais le volume échangé, donc les coûts, augmente. Il faut un compromis.

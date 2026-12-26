@@ -1,0 +1,19 @@
+resume: "Un produit structuré se démonte en briques dont on connaît le prix. Sa couverture en Delta n'est parfaite qu'en théorie : en pratique, le résultat dépend du Gamma, de la volatilité réalisée et des coûts."
+sections:
+  - titre: Décompositions
+    statut: demontre
+    contenu: |
+      - **Capital garanti** : $N + \alpha N\left(\frac{S_T}{S_0} - 1\right)_+$ = zéro-coupon + $\frac{\alpha N}{S_0}$ calls. $\alpha^* = \frac{S_0(1 - e^{-rT})}{C_0}$.
+      - **Reverse convertible** : $c + N - \frac{N}{K}(K - S_T)_+$ = zéro-coupon − $\frac{N}{K}$ puts. $c^* = e^{rT}\left(N - Ne^{-rT} + \frac{N}{K}P_0\right)$.
+      - **Barrières** : activante + désactivante = classique.
+  - titre: Autocall
+    statut: simplifie
+    contenu: |
+      Remboursement $N + kc$ à la première observation où $S_{t_k} \geqslant S_0$. Sinon, $N$ si $S_T \geqslant H$ et $N\frac{S_T}{S_0}$ si $S_T < H$. Monte-Carlo sous $\mathbb{Q}$, en actualisant chaque trajectoire à sa propre date de remboursement.
+  - titre: Couverture en Delta discrète
+    statut: simplifie
+    contenu: |
+      Résultat du vendeur sur une période : $-\frac12\Gamma S^2\left[\left(\frac{\delta S}{S}\right)^2 - \sigma^2\delta\right]$. Point mort $|\delta S| = \sigma S\sqrt{\delta}$. Écart-type de l'erreur totale en $\frac{1}{\sqrt{N}}$. Biais si la volatilité réalisée diffère de $\sigma$.
+  - titre: Risques résiduels
+    contenu: |
+      Coûts de transaction (croissants avec la fréquence), sauts (perte certaine pour le vendeur, par convexité), volatilité implicite (Vega), corrélation, défaut de l'émetteur, liquidité.

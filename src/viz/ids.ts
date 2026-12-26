@@ -40,5 +40,6 @@ export const VIZ_IDS = [
   'monte-carlo-convergence',
   'arbre-binomial',
   'black-scholes-grecques',
+  'delta-hedging-pnl',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

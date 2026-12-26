@@ -40,6 +40,7 @@ import { VarExpectedShortfall } from './VarExpectedShortfall';
 import { MonteCarloConvergence } from './MonteCarloConvergence';
 import { ArbreBinomial } from './ArbreBinomial';
 import { BlackScholesGrecques } from './BlackScholesGrecques';
+import { DeltaHedgingPnl } from './DeltaHedgingPnl';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -83,6 +84,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'monte-carlo-convergence': MonteCarloConvergence,
   'arbre-binomial': ArbreBinomial,
   'black-scholes-grecques': BlackScholesGrecques,
+  'delta-hedging-pnl': DeltaHedgingPnl,
 };
 
 export function Viz({ id }: { id: string }) {
