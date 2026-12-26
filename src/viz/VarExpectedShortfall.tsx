@@ -116,14 +116,14 @@ export function VarExpectedShortfall() {
       <div className="viz-ctrl" style={{ marginBottom: '0.5rem' }}>
         <button
           type="button"
-          className={dist === 'normal' ? 'btn-primary' : 'btn-ghost'}
+          className={dist === 'normal' ? 'btn primary' : 'btn'}
           onClick={() => setDist('normal')}
         >
           Normale N(0, 1)
         </button>
         <button
           type="button"
-          className={dist === 't5' ? 'btn-primary' : 'btn-ghost'}
+          className={dist === 't5' ? 'btn primary' : 'btn'}
           onClick={() => setDist('t5')}
         >
           Student t₅ (queues épaisses, σ=1)
@@ -132,18 +132,18 @@ export function VarExpectedShortfall() {
 
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Densité des pertes, VaR et Expected Shortfall">
         {/* Axes */}
-        <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--line)" strokeWidth={1} />
-        <line x1={xS(0)} y1={padT} x2={xS(0)} y2={H - padB} stroke="var(--line)" strokeWidth={1} strokeDasharray="2 2" />
+        <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--border)" strokeWidth={1} />
+        <line x1={xS(0)} y1={padT} x2={xS(0)} y2={H - padB} stroke="var(--border)" strokeWidth={1} strokeDasharray="2 2" />
 
         {/* Ticks X */}
         {[-4, -2, 0, 2, 4].map((x) => (
-          <text key={x} x={xS(x)} y={H - 10} fontSize="8.5" textAnchor="middle" fill="var(--ink-soft)">
+          <text key={x} x={xS(x)} y={H - 10} fontSize="8.5" textAnchor="middle" fill="var(--muted)">
             {x > 0 ? `+${x}σ` : `${x}σ`}
           </text>
         ))}
 
         {/* Queue de perte (1 - alpha) */}
-        <path d={tailPath} fill="var(--err)" opacity={0.28} />
+        <path d={tailPath} fill="var(--error)" opacity={0.28} />
 
         {/* Densité */}
         <path d={curvePath} fill="none" stroke="var(--accent)" strokeWidth={2} />
@@ -154,11 +154,11 @@ export function VarExpectedShortfall() {
           y1={padT + 14}
           x2={xS(varVal)}
           y2={H - padB}
-          stroke="var(--err)"
+          stroke="var(--error)"
           strokeWidth={1.6}
           strokeDasharray="4 2"
         />
-        <text x={xS(varVal) - 3} y={padT + 11} fontSize="8.5" textAnchor="end" fontWeight="600" fill="var(--err)">
+        <text x={xS(varVal) - 3} y={padT + 11} fontSize="8.5" textAnchor="end" fontWeight="600" fill="var(--error)">
           VaR = {varVal.toFixed(2)}σ
         </text>
 
@@ -168,7 +168,7 @@ export function VarExpectedShortfall() {
           y1={padT + 28}
           x2={xS(esVal)}
           y2={H - padB}
-          stroke="var(--ink)"
+          stroke="var(--fg)"
           strokeWidth={1.8}
         />
         <text
@@ -177,13 +177,13 @@ export function VarExpectedShortfall() {
           fontSize="8.5"
           textAnchor={xS(esVal) > W - 78 ? 'end' : 'start'}
           fontWeight="600"
-          fill="var(--ink)"
+          fill="var(--fg)"
         >
           ES = {esVal.toFixed(2)}σ
         </text>
 
         {/* Légende */}
-        <text x={padL + 2} y={13} fontSize="8.5" fill="var(--ink-soft)">
+        <text x={padL + 2} y={13} fontSize="8.5" fill="var(--muted)">
           Pertes L (à droite) · Aire rouge = 1 − α = {(100 - alphaPct).toFixed(1)} %
         </text>
       </svg>

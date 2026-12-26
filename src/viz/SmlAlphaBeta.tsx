@@ -29,7 +29,7 @@ export function SmlAlphaBeta() {
   const yS = (m: number) => padT + (1 - (m - mMin) / (mMax - mMin)) * (H - padT - padB);
 
   const smlEnd = RF + bMax * erp;
-  const alphaColor = alpha >= 0 ? 'var(--ok)' : 'var(--err)';
+  const alphaColor = alpha >= 0 ? 'var(--success)' : 'var(--error)';
 
   return (
     <div className="viz-box">
@@ -41,14 +41,14 @@ export function SmlAlphaBeta() {
         </defs>
 
         {/* Axes */}
-        <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--line)" strokeWidth={1} />
-        <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--line)" strokeWidth={1} />
+        <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--border)" strokeWidth={1} />
+        <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--border)" strokeWidth={1} />
 
         {/* Ticks Y */}
         {[0, 5, 10, 15, 20].map((pct) => (
           <g key={pct}>
-            <line x1={padL - 3} y1={yS(pct / 100)} x2={padL} y2={yS(pct / 100)} stroke="var(--line)" strokeWidth={1} />
-            <text x={padL - 6} y={yS(pct / 100) + 3} fontSize="8.5" textAnchor="end" fill="var(--ink-soft)">
+            <line x1={padL - 3} y1={yS(pct / 100)} x2={padL} y2={yS(pct / 100)} stroke="var(--border)" strokeWidth={1} />
+            <text x={padL - 6} y={yS(pct / 100) + 3} fontSize="8.5" textAnchor="end" fill="var(--muted)">
               {pct}%
             </text>
           </g>
@@ -56,7 +56,7 @@ export function SmlAlphaBeta() {
 
         {/* Ticks X */}
         {[0, 0.5, 1, 1.5, 2].map((b) => (
-          <text key={b} x={xS(b)} y={H - 10} fontSize="8.5" textAnchor="middle" fill="var(--ink-soft)">
+          <text key={b} x={xS(b)} y={H - 10} fontSize="8.5" textAnchor="middle" fill="var(--muted)">
             β={b.toFixed(1)}
           </text>
         ))}

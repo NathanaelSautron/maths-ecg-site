@@ -85,8 +85,8 @@ export function ObligationConvexite() {
         </defs>
 
         {/* Axes */}
-        <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--line)" strokeWidth={1} />
-        <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--line)" strokeWidth={1} />
+        <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--border)" strokeWidth={1} />
+        <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--border)" strokeWidth={1} />
 
         {/* Ticks Y */}
         {[0, 0.5, 1].map((frac) => {
@@ -94,8 +94,8 @@ export function ObligationConvexite() {
           const yy = yS(val);
           return (
             <g key={frac}>
-              <line x1={padL - 3} y1={yy} x2={padL} y2={yy} stroke="var(--line)" strokeWidth={1} />
-              <text x={padL - 6} y={yy + 3} fontSize="8.5" textAnchor="end" fill="var(--ink-soft)">
+              <line x1={padL - 3} y1={yy} x2={padL} y2={yy} stroke="var(--border)" strokeWidth={1} />
+              <text x={padL - 6} y={yy + 3} fontSize="8.5" textAnchor="end" fill="var(--muted)">
                 {val.toFixed(0)}
               </text>
             </g>
@@ -104,15 +104,15 @@ export function ObligationConvexite() {
 
         {/* Ticks X */}
         {[0, 3, 6, 9, 12].map((pct) => (
-          <text key={pct} x={xS(pct / 100)} y={H - 10} fontSize="8.5" textAnchor="middle" fill="var(--ink-soft)">
+          <text key={pct} x={xS(pct / 100)} y={H - 10} fontSize="8.5" textAnchor="middle" fill="var(--muted)">
             {pct}%
           </text>
         ))}
 
         {/* Courbes clippées */}
         <g clipPath="url(#bond-clip)">
-          <path d={toPath(linPts)} fill="none" stroke="var(--err)" strokeWidth={1.4} strokeDasharray="4 3" />
-          <path d={toPath(quadPts)} fill="none" stroke="var(--ok)" strokeWidth={1.6} strokeDasharray="2 2" />
+          <path d={toPath(linPts)} fill="none" stroke="var(--error)" strokeWidth={1.4} strokeDasharray="4 3" />
+          <path d={toPath(quadPts)} fill="none" stroke="var(--success)" strokeWidth={1.6} strokeDasharray="2 2" />
           <path d={toPath(exactPts)} fill="none" stroke="var(--accent)" strokeWidth={2.2} />
           <circle cx={xS(y0)} cy={yS(metrics.price)} r={4} fill="var(--accent)" />
         </g>
@@ -121,10 +121,10 @@ export function ObligationConvexite() {
         <text x={padL + 4} y={13} fontSize="8.5" fill="var(--accent)">
           — Prix exact P(y)
         </text>
-        <text x={padL + 100} y={13} fontSize="8.5" fill="var(--err)">
+        <text x={padL + 100} y={13} fontSize="8.5" fill="var(--error)">
           --- Tangente (Duration)
         </text>
-        <text x={padL + 215} y={13} fontSize="8.5" fill="var(--ok)">
+        <text x={padL + 215} y={13} fontSize="8.5" fill="var(--success)">
           ··· Ordre 2 (+ Convexité)
         </text>
       </svg>

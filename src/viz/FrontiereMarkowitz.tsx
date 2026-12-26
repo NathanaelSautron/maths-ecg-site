@@ -91,14 +91,14 @@ export function FrontiereMarkowitz() {
         </defs>
 
         {/* Axes */}
-        <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--line)" strokeWidth={1} />
-        <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--line)" strokeWidth={1} />
+        <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--border)" strokeWidth={1} />
+        <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--border)" strokeWidth={1} />
 
         {/* Ticks Y (rendement) */}
         {[0, 4, 8, 12, 16].map((pct) => (
           <g key={pct}>
-            <line x1={padL - 3} y1={yS(pct / 100)} x2={padL} y2={yS(pct / 100)} stroke="var(--line)" strokeWidth={1} />
-            <text x={padL - 6} y={yS(pct / 100) + 3} fontSize="8.5" textAnchor="end" fill="var(--ink-soft)">
+            <line x1={padL - 3} y1={yS(pct / 100)} x2={padL} y2={yS(pct / 100)} stroke="var(--border)" strokeWidth={1} />
+            <text x={padL - 6} y={yS(pct / 100) + 3} fontSize="8.5" textAnchor="end" fill="var(--muted)">
               {pct}%
             </text>
           </g>
@@ -106,14 +106,14 @@ export function FrontiereMarkowitz() {
 
         {/* Ticks X (volatilité) */}
         {[0, 7, 14, 21, 28].map((pct) => (
-          <text key={pct} x={xS(pct / 100)} y={H - 10} fontSize="8.5" textAnchor="middle" fill="var(--ink-soft)">
+          <text key={pct} x={xS(pct / 100)} y={H - 10} fontSize="8.5" textAnchor="middle" fill="var(--muted)">
             σ={pct}%
           </text>
         ))}
 
         <g clipPath="url(#mkw-clip)">
           {/* Branche inefficiente */}
-          <path d={toPath(lowerPts)} fill="none" stroke="var(--ink-soft)" strokeWidth={1.3} strokeDasharray="3 3" />
+          <path d={toPath(lowerPts)} fill="none" stroke="var(--muted)" strokeWidth={1.3} strokeDasharray="3 3" />
           {/* Frontière efficiente */}
           <path d={toPath(upperPts)} fill="none" stroke="var(--accent)" strokeWidth={2.2} />
           {/* CML */}
@@ -122,17 +122,17 @@ export function FrontiereMarkowitz() {
             y1={yS(rf)}
             x2={xS(sMax)}
             y2={yS(cmlEndM)}
-            stroke="var(--ok)"
+            stroke="var(--success)"
             strokeWidth={1.6}
             strokeDasharray="5 3"
           />
           {/* Actifs 1 et 2 */}
-          <circle cx={xS(SIG1)} cy={yS(MU1)} r={3.5} fill="var(--ink-soft)" />
-          <text x={xS(SIG1) + 5} y={yS(MU1) + 10} fontSize="8" fill="var(--ink-soft)">
+          <circle cx={xS(SIG1)} cy={yS(MU1)} r={3.5} fill="var(--muted)" />
+          <text x={xS(SIG1) + 5} y={yS(MU1) + 10} fontSize="8" fill="var(--muted)">
             A₁
           </text>
-          <circle cx={xS(SIG2)} cy={yS(MU2)} r={3.5} fill="var(--ink-soft)" />
-          <text x={xS(SIG2) + 5} y={yS(MU2) + 3} fontSize="8" fill="var(--ink-soft)">
+          <circle cx={xS(SIG2)} cy={yS(MU2)} r={3.5} fill="var(--muted)" />
+          <text x={xS(SIG2) + 5} y={yS(MU2) + 3} fontSize="8" fill="var(--muted)">
             A₂
           </text>
           {/* GMVP */}
@@ -141,20 +141,20 @@ export function FrontiereMarkowitz() {
             GMVP
           </text>
           {/* Tangent */}
-          <circle cx={xS(tan.sig)} cy={yS(tan.mu)} r={4.5} fill="var(--ok)" />
-          <text x={xS(tan.sig) + 6} y={yS(tan.mu) - 5} fontSize="8.5" fontWeight="600" fill="var(--ok)">
+          <circle cx={xS(tan.sig)} cy={yS(tan.mu)} r={4.5} fill="var(--success)" />
+          <text x={xS(tan.sig) + 6} y={yS(tan.mu) - 5} fontSize="8.5" fontWeight="600" fill="var(--success)">
             Tangent
           </text>
         </g>
 
         {/* Rf (hors clip pour ne pas couper le disque sur l'axe Y) */}
-        <circle cx={xS(0)} cy={yS(rf)} r={3.5} fill="var(--ok)" />
+        <circle cx={xS(0)} cy={yS(rf)} r={3.5} fill="var(--success)" />
 
         {/* Légende */}
         <text x={padL + 4} y={13} fontSize="8.5" fill="var(--accent)">
           — Frontière efficiente
         </text>
-        <text x={padL + 135} y={13} fontSize="8.5" fill="var(--ok)">
+        <text x={padL + 135} y={13} fontSize="8.5" fill="var(--success)">
           --- CML (Sharpe max = {sharpe.toFixed(2)})
         </text>
       </svg>

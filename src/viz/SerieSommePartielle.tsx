@@ -85,21 +85,21 @@ export function SerieSommePartielle() {
       <div className="viz-ctrl" style={{ marginBottom: '0.5rem' }}>
         <button
           type="button"
-          className={mode === 'geom' ? 'btn-primary' : 'btn-ghost'}
+          className={mode === 'geom' ? 'btn primary' : 'btn'}
           onClick={() => setMode('geom')}
         >
           Géométrique
         </button>
         <button
           type="button"
-          className={mode === 'riemann' ? 'btn-primary' : 'btn-ghost'}
+          className={mode === 'riemann' ? 'btn primary' : 'btn'}
           onClick={() => setMode('riemann')}
         >
           Riemann (1/n^α)
         </button>
         <button
           type="button"
-          className={mode === 'alternee' ? 'btn-primary' : 'btn-ghost'}
+          className={mode === 'alternee' ? 'btn primary' : 'btn'}
           onClick={() => setMode('alternee')}
         >
           Harmonique alternée
@@ -108,8 +108,8 @@ export function SerieSommePartielle() {
 
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Sommes partielles d'une série numérique">
         {/* Axes */}
-        <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--line)" strokeWidth={1} />
-        <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--line)" strokeWidth={1} />
+        <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--border)" strokeWidth={1} />
+        <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--border)" strokeWidth={1} />
 
         {/* Ticks Y */}
         {[0, 0.5, 1].map((frac) => {
@@ -117,8 +117,8 @@ export function SerieSommePartielle() {
           const y = yS(val);
           return (
             <g key={frac}>
-              <line x1={padL - 3} y1={y} x2={padL} y2={y} stroke="var(--line)" strokeWidth={1} />
-              <text x={padL - 6} y={y + 3} fontSize="8.5" textAnchor="end" fill="var(--ink-soft)">
+              <line x1={padL - 3} y1={y} x2={padL} y2={y} stroke="var(--border)" strokeWidth={1} />
+              <text x={padL - 6} y={y + 3} fontSize="8.5" textAnchor="end" fill="var(--muted)">
                 {val.toFixed(1)}
               </text>
             </g>
@@ -127,7 +127,7 @@ export function SerieSommePartielle() {
 
         {/* Ticks X */}
         {[1, 10, 20, 30].map((n) => (
-          <text key={n} x={xS(n - 1)} y={H - 10} fontSize="8.5" textAnchor="middle" fill="var(--ink-soft)">
+          <text key={n} x={xS(n - 1)} y={H - 10} fontSize="8.5" textAnchor="middle" fill="var(--muted)">
             n={n}
           </text>
         ))}
@@ -140,11 +140,11 @@ export function SerieSommePartielle() {
               y1={yS(limit)}
               x2={W - padR}
               y2={yS(limit)}
-              stroke="var(--ok)"
+              stroke="var(--success)"
               strokeWidth={1.3}
               strokeDasharray="4 3"
             />
-            <text x={W - padR - 2} y={Math.max(padT + 9, yS(limit) - 4)} fontSize="8.5" textAnchor="end" fill="var(--ok)">
+            <text x={W - padR - 2} y={Math.max(padT + 9, yS(limit) - 4)} fontSize="8.5" textAnchor="end" fill="var(--success)">
               S = {limit.toFixed(3)}
             </text>
           </g>
@@ -157,7 +157,7 @@ export function SerieSommePartielle() {
         ))}
 
         {/* Légende haute */}
-        <text x={padL + 4} y={13} fontSize="9" fill="var(--ink-soft)">
+        <text x={padL + 4} y={13} fontSize="9" fill="var(--muted)">
           {label}
         </text>
       </svg>

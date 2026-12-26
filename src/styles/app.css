@@ -177,6 +177,9 @@ html[data-theme='dark'] .btn.primary { color: #062018; }
 .viz-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; font-weight: 600; }
 .viz-controls input[type='range'] { width: 100%; accent-color: var(--accent); }
 .viz-controls select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+.viz-ctrl { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 10px; }
+.viz-ctrl label { display: flex; flex: 1 1 190px; flex-direction: column; gap: 4px; font-size: 13.5px; font-weight: 600; }
+.viz-ctrl input[type='range'] { width: 100%; accent-color: var(--accent); }
 .viz svg { width: 100%; height: auto; display: block; }
 .viz .bar { fill: color-mix(in srgb, var(--accent) 70%, transparent); }
 .viz .bar.tail { fill: color-mix(in srgb, var(--error) 70%, transparent); }

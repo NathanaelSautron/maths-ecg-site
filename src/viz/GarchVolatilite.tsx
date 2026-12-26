@@ -94,14 +94,14 @@ export function GarchVolatilite() {
     <div className="viz-box">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Rendements et volatilité conditionnelle GARCH(1,1)">
         {/* Panneau haut : rendements */}
-        <line x1={padL} y1={yR(0)} x2={W - padR} y2={yR(0)} stroke="var(--line)" strokeWidth={1} />
-        <line x1={padL} y1={topY0} x2={padL} y2={topY0 + topH} stroke="var(--line)" strokeWidth={1} />
+        <line x1={padL} y1={yR(0)} x2={W - padR} y2={yR(0)} stroke="var(--border)" strokeWidth={1} />
+        <line x1={padL} y1={topY0} x2={padL} y2={topY0 + topH} stroke="var(--border)" strokeWidth={1} />
         {[-6, 0, 6].map((p) => (
-          <text key={p} x={padL - 5} y={yR(p) + 3} fontSize="8.5" textAnchor="end" fill="var(--ink-soft)">
+          <text key={p} x={padL - 5} y={yR(p) + 3} fontSize="8.5" textAnchor="end" fill="var(--muted)">
             {p > 0 ? `+${p}%` : `${p}%`}
           </text>
         ))}
-        <text x={padL + 4} y={topY0 + 9} fontSize="8.5" fill="var(--ink-soft)">
+        <text x={padL + 4} y={topY0 + 9} fontSize="8.5" fill="var(--muted)">
           Rendements r_t et enveloppe ±2σ_t
         </text>
         <path d={upperBand} fill="none" stroke="var(--accent)" strokeWidth={1} strokeDasharray="3 2" opacity={0.75} />
@@ -116,7 +116,7 @@ export function GarchVolatilite() {
               y1={yR(0)}
               x2={x}
               y2={yR(pct)}
-              stroke={pct < 0 ? 'var(--err)' : 'var(--ok)'}
+              stroke={pct < 0 ? 'var(--error)' : 'var(--success)'}
               strokeWidth={1.6}
               opacity={0.85}
             />
@@ -124,10 +124,10 @@ export function GarchVolatilite() {
         })}
 
         {/* Panneau bas : volatilité conditionnelle annualisée */}
-        <line x1={padL} y1={botY0 + botH} x2={W - padR} y2={botY0 + botH} stroke="var(--line)" strokeWidth={1} />
-        <line x1={padL} y1={botY0} x2={padL} y2={botY0 + botH} stroke="var(--line)" strokeWidth={1} />
+        <line x1={padL} y1={botY0 + botH} x2={W - padR} y2={botY0 + botH} stroke="var(--border)" strokeWidth={1} />
+        <line x1={padL} y1={botY0} x2={padL} y2={botY0 + botH} stroke="var(--border)" strokeWidth={1} />
         {[0, Math.round(vMax / 2), vMax].map((v) => (
-          <text key={v} x={padL - 5} y={yV(v) + 3} fontSize="8.5" textAnchor="end" fill="var(--ink-soft)">
+          <text key={v} x={padL - 5} y={yV(v) + 3} fontSize="8.5" textAnchor="end" fill="var(--muted)">
             {v}%
           </text>
         ))}
@@ -136,11 +136,11 @@ export function GarchVolatilite() {
           y1={yV(annUncond)}
           x2={W - padR}
           y2={yV(annUncond)}
-          stroke="var(--ink-soft)"
+          stroke="var(--muted)"
           strokeWidth={1.2}
           strokeDasharray="4 3"
         />
-        <text x={W - padR - 2} y={yV(annUncond) - 3} fontSize="8" textAnchor="end" fill="var(--ink-soft)">
+        <text x={W - padR - 2} y={yV(annUncond) - 3} fontSize="8" textAnchor="end" fill="var(--muted)">
           σ̄ = {annUncond.toFixed(1)}%
         </text>
         <path d={volPath} fill="none" stroke="var(--accent)" strokeWidth={2} />
@@ -150,7 +150,7 @@ export function GarchVolatilite() {
 
         {/* Ticks temps */}
         {[0, 50, 100, 149].map((t) => (
-          <text key={t} x={xS(t)} y={H - 8} fontSize="8.5" textAnchor="middle" fill="var(--ink-soft)">
+          <text key={t} x={xS(t)} y={H - 8} fontSize="8.5" textAnchor="middle" fill="var(--muted)">
             t={t}
           </text>
         ))}
