@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-pd-loc
+    type: definition
+    recto: Différence entre `.loc` et `.iloc` ?
+    verso: |
+      `.loc` : par **étiquette**, borne de fin incluse. `.iloc` : par **position**, borne de fin exclue.
+  - id: fc-pd-nan
+    type: methode
+    recto: Compter, supprimer et combler les valeurs manquantes ?
+    verso: |
+      `df.isna().sum()`, `df.dropna()`, `df.ffill()`. Ne jamais remplacer un prix manquant par $0$, ni par une valeur future.
+  - id: fc-pd-filtre
+    type: methode
+    recto: Filtrer un tableau avec deux conditions ?
+    verso: |
+      `df[(cond1) & (cond2)]`, avec des parenthèses autour de chaque condition. `|` pour « ou », `~` pour « non ».
+  - id: fc-pd-merge
+    type: hypotheses
+    recto: Que vérifier avant et après une jointure ?
+    verso: |
+      Avant : la clé est unique à droite (`validate="many_to_one"`). Après : le nombre de lignes et le nombre de `NaN`. Une clé présente $p \geqslant 1$ fois à gauche et $q \geqslant 1$ fois à droite donne $pq$ lignes.
+  - id: fc-pd-rendements
+    type: formule
+    recto: Rendements arithmétique et logarithmique, et commandes ?
+    verso: |
+      $R_t = \frac{P_t}{P_{t-1}} - 1$ : `pct_change()`. $r_t = \ln\frac{P_t}{P_{t-1}}$ : `np.log(P).diff()`. Les $r_t$ s'additionnent dans le temps.
+  - id: fc-pd-annualiser
+    type: hypotheses
+    recto: Volatilité annualisée à partir de la volatilité journalière, et hypothèse ?
+    verso: |
+      $\sigma_{\text{an}} = \sigma_j\sqrt{252}$, si les rendements journaliers sont **non corrélés** et de même variance.
+  - id: fc-pd-ddof
+    type: definition
+    recto: Différence entre l'écart-type de pandas et celui de numpy ?
+    verso: |
+      `pandas` divise par $n - 1$, `numpy` par $n$ par défaut. Rapport : $\sqrt{\frac{n}{n - 1}}$.
+  - id: fc-pd-rolling
+    type: methode
+    recto: Volatilité glissante sur 60 jours, utilisable pour décider le lendemain ?
+    verso: |
+      `r.rolling(60).std() * np.sqrt(252)`, puis `.shift(1)` pour n'utiliser que le passé.
+  - id: fc-pd-beta
+    type: formule
+    recto: Bêta empirique et sa lecture ?
+    verso: |
+      $\hat\beta = \frac{\mathrm{cov}(x, y)}{s_x^2}$ : pente de la régression des rendements de l'actif sur ceux du marché. C'est aussi le ratio de couverture de variance minimale.
+  - id: fc-pd-biais
+    type: definition
+    recto: Biais du survivant et biais d'anticipation ?
+    verso: |
+      Survivant : la base oublie les titres ou fonds disparus. Anticipation : on utilise une information qui n'était pas encore connue à la date simulée.

@@ -1,0 +1,164 @@
+entree:
+  - id: e-pd-moyenne
+    type: numerique
+    enonce: Quelle est la moyenne de la série $2, 4, 9$ ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      $\frac{15}{3} = 5$.
+  - id: e-pd-rendement
+    type: numerique
+    enonce: Un cours passe de $80$ à $84$ EUR. Quel est son rendement arithmétique, en pourcentage ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      $\frac{84}{80} - 1 = 0{,}05$.
+  - id: e-pd-numpy
+    type: qcm
+    enonce: Que renvoie `np.array([1, 2, 3]) * 2` ?
+    choix:
+      - "`array([1, 2, 3, 1, 2, 3])`"
+      - "`array([2, 4, 6])`"
+      - "`12`"
+      - "Une erreur"
+    reponses: [1]
+    explication: |
+      Avec `numpy`, l'opération s'applique à chaque élément.
+  - id: e-pd-pente
+    type: qcm
+    enonce: Quelle est la pente de la droite des moindres carrés de $y$ en $x$ ?
+    choix:
+      - $\frac{\mathrm{cov}(x, y)}{s_y^2}$
+      - $\frac{s_y}{s_x}$
+      - $\mathrm{cov}(x, y)$
+      - $\frac{\mathrm{cov}(x, y)}{s_x^2}$
+    reponses: [3]
+    explication: |
+      On divise par la variance de la variable **explicative** $x$.
+  - id: e-pd-corr
+    type: vraifaux
+    enonce: Un coefficient de corrélation linéaire est toujours compris entre $-1$ et $1$.
+    reponse: true
+    explication: |
+      Vrai, d'après l'inégalité de Cauchy-Schwarz.
+
+sortie:
+  - id: s-pd-iloc
+    etape: dataframe
+    type: numerique
+    enonce: Un `DataFrame` a $10$ lignes. Combien de lignes contient `df.iloc[2:7]` ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      Positions $2, 3, 4, 5, 6$ : la borne $7$ est exclue.
+  - id: s-pd-zero
+    etape: dataframe
+    type: qcm
+    enonce: Un prix manque un jour. Quel traitement est le plus dangereux pour un calcul de volatilité ?
+    choix:
+      - Le remplacer par $0$
+      - Recopier le dernier prix connu
+      - Supprimer la date
+      - Vérifier la valeur dans une autre source
+    reponses: [0]
+    explication: |
+      Un prix nul crée un rendement de $-100\,\%$, puis un rendement infini.
+  - id: s-pd-align
+    etape: dataframe
+    type: qcm
+    enonce: |
+      On exécute :
+
+      ```python
+      a = pd.Series([1, 2], index=["x", "y"])
+      b = pd.Series([10, 20], index=["y", "z"])
+      c = a + b
+      ```
+
+      Que contient `c` ?
+    choix:
+      - "x : 11, y : 22"
+      - "Une erreur, car les index diffèrent"
+      - "x : NaN, y : 12, z : NaN"
+      - "x : 1, y : 12, z : 20"
+    reponses: [2]
+    explication: |
+      L'addition se fait par étiquette. Seule `y` est présente des deux côtés : $2 + 10 = 12$.
+  - id: s-pd-inner
+    etape: groupes-jointures
+    type: vraifaux
+    enonce: Une jointure interne (`how="inner"`) peut faire disparaître des lignes de la table de gauche sans message d'erreur.
+    reponse: true
+    explication: |
+      Vrai : toutes les lignes dont la clé est absente à droite sont éliminées.
+  - id: s-pd-rolling
+    etape: groupes-jointures
+    type: numerique
+    enonce: Une série contient $100$ valeurs, sans trou. Combien de valeurs non manquantes contient `s.rolling(20).mean()` ?
+    reponse: 81
+    tolerance: 0
+    explication: |
+      Les $19$ premières fenêtres sont incomplètes : $100 - 19 = 81$.
+  - id: s-pd-shift
+    etape: groupes-jointures
+    type: qcm
+    enonce: Un signal calculé avec la clôture du jour $t$ doit être appliqué à quel rendement dans un test de stratégie ?
+    choix:
+      - Celui du jour $t$
+      - Celui du jour $t - 1$
+      - N'importe lequel
+      - Celui du jour $t + 1$
+    reponses: [3]
+    explication: |
+      Le rendement du jour $t$ est déjà réalisé à la clôture : l'utiliser serait un biais d'anticipation.
+  - id: s-pd-log
+    etape: rendements
+    type: numerique
+    enonce: Les rendements logarithmiques de trois jours sont $0{,}02$, $-0{,}01$ et $0{,}03$. Quel est le rendement logarithmique total ?
+    reponse: 0.04
+    tolerance: 0.00001
+    explication: |
+      Ils s'additionnent : $0{,}02 - 0{,}01 + 0{,}03 = 0{,}04$.
+  - id: s-pd-compo
+    etape: rendements
+    type: numerique
+    enonce: Une action gagne $50\,\%$, puis perd $50\,\%$. Quel est son rendement arithmétique total, en pourcentage ?
+    reponse: -25
+    tolerance: 0
+    explication: |
+      $1{,}5 \times 0{,}5 = 0{,}75$, soit $-25\,\%$, alors que la moyenne des deux rendements est nulle.
+  - id: s-pd-vol
+    etape: rendements
+    type: numerique
+    enonce: Une volatilité annualisée vaut $16\,\%$. Quelle est la volatilité journalière correspondante, en pourcentage, à $0{,}01$ près (252 jours) ?
+    reponse: 1.01
+    tolerance: 0.011
+    explication: |
+      $\frac{16}{\sqrt{252}} \approx 1{,}008\,\%$.
+  - id: s-pd-convention
+    etape: beta-regression
+    type: vraifaux
+    enonce: Calculer un bêta avec `y.cov(x)` de pandas et `np.var(x)` de numpy donne exactement la pente de la régression.
+    reponse: false
+    explication: |
+      Faux. Les diviseurs $n - 1$ et $n$ ne se simplifient pas : le résultat est multiplié par $\frac{n}{n - 1}$.
+  - id: s-pd-r2
+    etape: beta-regression
+    type: numerique
+    enonce: La corrélation entre une action et le marché est $0{,}8$. Quelle part de la variance de l'action n'est pas expliquée par le marché, en pourcentage ?
+    reponse: 36
+    tolerance: 0.001
+    explication: |
+      $1 - R^2 = 1 - 0{,}64 = 0{,}36$.
+  - id: s-pd-couv
+    etape: beta-regression
+    type: qcm
+    enonce: Un gérant détient $200\,000$ EUR d'une action de bêta $1{,}5$. Quel montant d'indice doit-il vendre pour minimiser la variance de sa position ?
+    choix:
+      - $133\,333$ EUR
+      - $300\,000$ EUR
+      - $200\,000$ EUR
+      - $150\,000$ EUR
+    reponses: [1]
+    explication: |
+      $1{,}5 \times 200\,000 = 300\,000$ EUR. Le risque spécifique, lui, demeure.

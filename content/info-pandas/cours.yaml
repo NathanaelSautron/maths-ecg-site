@@ -1,0 +1,185 @@
+rappelECT: |
+  **En 5 minutes.** Tu connais déjà la moyenne, la variance, le nuage de points et la droite de régression. Tu as vu les tableaux `numpy` au chapitre 9.3. **pandas** ajoute deux choses essentielles : des **étiquettes** (dates, noms de colonnes) et la gestion des **valeurs manquantes**.
+
+  Dans tout le chapitre, on suppose les importations suivantes :
+
+  ```python
+  import numpy as np
+  import pandas as pd
+  ```
+
+  **Périmètre.** Lire un tableau et calculer des indicateurs avec pandas relève du programme de mathématiques appliquées, mais aucune commande pandas n'y est exigible. Tu en as peut-être déjà croisé quelques-unes en ECT. La sélection avec `.loc` et `.iloc`, les valeurs manquantes, les dates, `groupby`, `merge` et `rolling` sont des compléments, indispensables en finance.
+
+etapes:
+  - id: dataframe
+    titre: "DataFrame : charger, sélectionner, nettoyer"
+    intuition: |
+      Une `Series` est une colonne avec des étiquettes. Un `DataFrame` est un tableau de colonnes qui partagent les mêmes étiquettes de lignes, appelées **index**. Pour des prix, l'index est la date. Avant tout calcul, on regarde les données : combien de lignes, combien de trous, quels types ?
+    exemple: |
+      ```python
+      dates = pd.date_range("2026-01-05", periods=5)
+      prix = pd.DataFrame({"AAA": [100, 102, np.nan, 105, 101],
+                           "BBB": [50, 51, 51, 49, 50]}, index=dates)
+      prix.shape                       # (5, 2)
+      prix.isna().sum()                # AAA : 1, BBB : 0
+      prix.loc["2026-01-06", "BBB"]    # 51 : par étiquette
+      prix.iloc[0, 1]                  # 50 : par position
+      prix[prix["BBB"] > 50]           # lignes du 6 et du 7 janvier
+      propre = prix.ffill()            # le trou devient 102
+      ```
+
+      Un fichier se charge avec `pd.read_csv("prix.csv", index_col=0, parse_dates=True)`.
+    enonce: |
+      | But | Commande |
+      |---|---|
+      | Voir le début, les types, les indicateurs | `df.head()`, `df.dtypes`, `df.describe()` |
+      | Une colonne, plusieurs colonnes | `df["AAA"]`, `df[["AAA", "BBB"]]` |
+      | Par étiquette, par position | `df.loc[ligne, colonne]`, `df.iloc[i, j]` |
+      | Filtrer | `df[df["AAA"] > 100]` |
+      | Compter les trous | `df.isna().sum()` |
+      | Supprimer ou combler les trous | `df.dropna()`, `df.ffill()`, `df.fillna(0)` |
+
+      **Conditions multiples** : `df[(df["AAA"] > 100) & (df["BBB"] < 51)]`, avec des parenthèses et `&`, `|`, `~` au lieu de `and`, `or`, `not`.
+
+      **Tranches** : `df.loc["2026-01-05":"2026-01-07"]` **inclut** la dernière étiquette. `df.iloc[0:3]` **exclut** la position $3$.
+
+      **Alignement.** Une opération entre deux `Series` associe les valeurs de **même étiquette**, pas de même position. Une étiquette absente d'un côté donne `NaN`.
+    piege: |
+      Combler un trou n'est jamais neutre. Recopier le dernier prix (`ffill`) crée un faux rendement nul, puis un rendement de deux jours concentré sur un seul. Remplacer un **prix** manquant par $0$ est pire : on crée un krach fictif de $-100\,\%$. Et ne comble jamais avec une valeur **future** (`bfill`) dans un test de stratégie : tu utiliserais une information inconnue à cette date.
+    question:
+      id: q-pd-loc
+      type: qcm
+      enonce: Avec le tableau `prix` de l'exemple, combien de lignes contient `prix.loc["2026-01-06":"2026-01-08"]` ?
+      choix:
+        - "$2$"
+        - "$3$"
+        - "$4$"
+        - "Une erreur, car on utilise des dates"
+      reponses: [1]
+      explication: |
+        Avec `.loc`, la dernière étiquette est incluse : 6, 7 et 8 janvier.
+
+  - id: groupes-jointures
+    titre: Groupements, jointures et fenêtres glissantes
+    intuition: |
+      `groupby` découpe un tableau en paquets, calcule un indicateur par paquet, puis rassemble les résultats. `merge` rapproche deux tables grâce à une colonne commune. `rolling` fait glisser une fenêtre dans le temps et recalcule l'indicateur à chaque date.
+    exemple: |
+      ```python
+      ordres = pd.DataFrame({"desk": ["Actions", "Actions", "Taux", "Actions", "Taux"],
+                             "montant": [5000, -3200, 9800, 2600, -3960]})
+      ordres.groupby("desk")["montant"].sum()
+      # Actions    4400
+      # Taux       5840
+
+      s = pd.Series([1, 3, 5, 9])
+      s.rolling(3).mean()
+      # NaN, NaN, 3.0, 5.666667
+      ```
+
+      Les deux premières moyennes glissantes n'existent pas : la fenêtre de $3$ valeurs n'est pas encore pleine.
+    enonce: |
+      **Groupement.** `df.groupby("cle")["valeur"].agg(["count", "sum", "mean"])` donne une ligne par valeur de la clé.
+
+      **Jointure.** `gauche.merge(droite, on="cle", how=…)` :
+
+      | `how` | Lignes conservées |
+      |---|---|
+      | `"inner"` (par défaut) | clés présentes **des deux côtés** |
+      | `"left"` | toutes les lignes de gauche, avec `NaN` si la clé manque à droite |
+      | `"outer"` | toutes les clés, des deux côtés |
+
+      Si une clé apparaît $p \geqslant 1$ fois à gauche et $q \geqslant 1$ fois à droite, la jointure produit $p \times q$ lignes pour cette clé. L'option `validate="many_to_one"` provoque une erreur si la clé n'est pas unique à droite.
+
+      **Fenêtre glissante.** `s.rolling(n).mean()` et `s.rolling(n).std()` utilisent les $n$ dernières valeurs, **date courante comprise**. Un seul `NaN` dans la fenêtre donne `NaN`. Pour décider aujourd'hui avec les seules données d'hier, on ajoute `.shift(1)`.
+    piege: |
+      **Biais d'anticipation.** Si un signal calculé avec le prix de clôture du jour $t$ est appliqué au rendement du même jour $t$, la stratégie paraît excellente et ne vaut rien. Le signal du jour $t$ ne peut gagner que le rendement du jour $t + 1$.
+    question:
+      id: q-pd-merge
+      type: numerique
+      enonce: La table de gauche contient $3$ lignes de clé AAA et $2$ de clé BBB. Celle de droite contient $2$ lignes de clé AAA et $1$ de clé CCC. Combien de lignes produit une jointure à gauche (`how="left"`) ?
+      reponse: 8
+      tolerance: 0
+      explication: |
+        AAA : $3 \times 2 = 6$ lignes. BBB, absente à droite : ses $2$ lignes sont conservées avec `NaN`. CCC est ignorée. Total : $8$.
+
+  - id: rendements
+    titre: Des prix aux rendements et à la volatilité
+    viz: volatilite-glissante
+    intuition: |
+      Un prix de $53$ EUR ne se compare pas à un prix de $985$ EUR. Un rendement, si. C'est aussi une série plus stable dans le temps, donc plus facile à étudier. La volatilité mesure la dispersion des rendements : on la calcule par jour, puis on l'exprime par an pour comparer.
+    exemple: |
+      Prix : $100$, $102$, $102$, $105$, $101$. Rendements arithmétiques : $2\,\%$, $0$, $2{,}94\,\%$ et $-3{,}81\,\%$.
+      - Leur **somme** vaut $1{,}13\,\%$, alors que le vrai rendement total est $\frac{101}{100} - 1 = 1\,\%$.
+      - Les rendements logarithmiques s'additionnent exactement : leur somme est $\ln 1{,}01 \approx 0{,}995\,\%$, et $e^{0{,}00995} - 1 = 1\,\%$.
+    enonce: |
+      Pour des prix $P_0, \dots, P_n$ strictement positifs :
+      - rendement **arithmétique** : $R_t = \frac{P_t}{P_{t-1}} - 1$, obtenu par `prix.pct_change()` ;
+      - rendement **logarithmique** : $r_t = \ln\frac{P_t}{P_{t-1}} = \ln(1 + R_t)$, obtenu par `np.log(prix).diff()`.
+
+      **Dans le temps** : $\sum_{t=1}^n r_t = \ln\frac{P_n}{P_0}$ et $\prod_{t=1}^n (1 + R_t) = \frac{P_n}{P_0}$.
+      **Entre actifs** : sur une période, sans achat ni vente intermédiaire, le rendement arithmétique d'un portefeuille de poids initiaux $w_i$ (de somme $1$) est $\sum_i w_iR_i$. En effet, si $V_0$ est la valeur initiale, la valeur finale est $\sum_i w_iV_0(1 + R_i) = V_0\left(1 + \sum_i w_iR_i\right)$. Ce n'est pas vrai pour les rendements logarithmiques.
+
+      **Volatilité annualisée.** Si les rendements logarithmiques journaliers sont **non corrélés** et de même variance $\sigma_j^2$, la variance sur $252$ jours est $252\,\sigma_j^2$, donc
+      $$\sigma_{\text{an}} = \sigma_j\sqrt{252}.$$
+
+      **Écart-type : deux conventions.** `pandas` divise par $n - 1$. Cela rend l'estimateur de la **variance** sans biais, pour des observations non corrélées de même espérance et de même variance ; l'écart-type, lui, reste biaisé. `numpy` divise par $n$ par défaut. Le rapport des deux écarts-types est $\sqrt{\frac{n}{n - 1}}$.
+
+      **Corrélations.** `rendements.corr()` renvoie la matrice des coefficients de corrélation. On corrèle des **rendements**, pas des prix.
+    piege: |
+      Deux séries de prix qui montent ont presque toujours une forte corrélation, même sans aucun lien : c'est la tendance commune que l'on mesure. Autre piège : `prix.std()` ne mesure pas un risque de rendement. Il faut passer aux rendements d'abord.
+    question:
+      id: q-pd-annualiser
+      type: numerique
+      enonce: La volatilité journalière d'une action est de $1{,}2\,\%$. Quelle est sa volatilité annualisée, en pourcentage, à $0{,}01$ près (252 jours, rendements non corrélés) ?
+      reponse: 19.05
+      tolerance: 0.011
+      explication: |
+        $1{,}2 \times \sqrt{252} \approx 1{,}2 \times 15{,}8745 \approx 19{,}05\,\%$.
+
+  - id: beta-regression
+    titre: Bêta, régression et statistiques descriptives
+    intuition: |
+      Le bêta répond à la question : « quand le marché bouge de $1\,\%$, de combien bouge cette action en moyenne ? » C'est la pente de la droite de régression des rendements de l'action sur ceux du marché.
+    exemple: |
+      Rendements du marché (en %) : $-2, -1, 0, 1, 2$. Rendements de l'action : $-2{,}5\,;\ -1{,}5\,;\ 0{,}5\,;\ 1\,;\ 2{,}5$. Les deux moyennes sont nulles. Alors
+      $$\hat\beta = \frac{\sum x_iy_i}{\sum x_i^2} = \frac{5 + 1{,}5 + 0 + 1 + 5}{10} = 1{,}25, \qquad \hat\alpha = 0, \qquad R^2 = \frac{12{,}5^2}{10 \times 16} \approx 0{,}977.$$
+    enonce: |
+      Soit $x_t$ les rendements du marché, non tous égaux, et $y_t$ ceux de l'actif. La droite des moindres carrés $y = \hat\alpha + \hat\beta x$ vérifie (chapitre 6.3)
+      $$\hat\beta = \frac{\mathrm{cov}(x, y)}{s_x^2}, \qquad \hat\alpha = \bar y - \hat\beta\,\bar x, \qquad R^2 = \mathrm{corr}(x, y)^2 \quad (\text{si les } y_t \text{ ne sont pas tous égaux}).$$
+
+      En pandas :
+
+      ```python
+      beta = r["ACTION"].cov(r["MARCHE"]) / r["MARCHE"].var()
+      alpha = r["ACTION"].mean() - beta * r["MARCHE"].mean()
+      ```
+
+      Le programme divise la covariance et la variance par $n$, pandas par $n - 1$. Ces facteurs se simplifient : le bêta ne dépend pas de la convention, à condition d'utiliser la **même** pour la covariance et la variance.
+
+      **Lecture.** $R^2$ est la part de la variance de l'action expliquée par le marché. Le reste, $1 - R^2$, est la part de variance due au risque **spécifique**.
+
+      **Export.** `r.describe().to_csv("indicateurs.csv")` enregistre l'effectif, la moyenne, l'écart-type et les quartiles.
+    piege: |
+      Mélanger `np.var` (diviseur $n$) et `.cov()` de pandas (diviseur $n - 1$) fausse le bêta d'un facteur $\frac{n}{n - 1}$. Et un bêta estimé n'est pas une constante de la nature : il dépend de la période, de la fréquence des données et de l'indice choisi.
+    question:
+      id: q-pd-beta
+      type: numerique
+      enonce: "La covariance des rendements d'une action et du marché vaut $0{,}00018$, et la variance du marché $0{,}00015$. Que vaut le bêta estimé ?"
+      reponse: 1.2
+      tolerance: 0.001
+      explication: |
+        $\frac{0{,}00018}{0{,}00015} = 1{,}2$.
+
+methodes:
+  - id: m-pd-controle
+    si: Tu reçois un nouveau fichier de données.
+    alors: |
+      1) `shape`, `head()`, `dtypes`. 2) `isna().sum()`. 3) Doublons d'index : `df.index.duplicated().sum()`. 4) Valeurs extrêmes : `describe()`. 5) Un graphique. Seulement ensuite, les calculs.
+  - id: m-pd-jointure
+    si: Tu dois rapprocher deux tables.
+    alors: |
+      1) Quelle table doit garder toutes ses lignes ? Elle va à gauche, avec `how="left"`. 2) La clé est-elle unique à droite ? Ajoute `validate="many_to_one"`. 3) Compare le nombre de lignes avant et après. 4) Compte les `NaN`.
+  - id: m-pd-risque
+    si: Tu veux la volatilité ou le bêta d'un actif à partir de ses prix.
+    alors: |
+      1) Prix nettoyés, dates communes. 2) Rendements. 3) `dropna()`. 4) Indicateur journalier. 5) Annualisation par $\sqrt{252}$, en rappelant l'hypothèse de non-corrélation.

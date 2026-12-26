@@ -47,5 +47,6 @@ export const VIZ_IDS = [
   'portrait-phase',
   'bayes-population',
   'newton-dichotomie',
+  'volatilite-glissante',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

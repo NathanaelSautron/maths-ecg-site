@@ -1,0 +1,157 @@
+code:
+  - id: py-pd-nettoyage
+    langage: python
+    titre: Charger, nettoyer, calculer des rendements
+    consigne: |
+      Le texte `fichier` joue le rôle d'un fichier CSV. Complète trois lignes : `trous`, le nombre de valeurs manquantes par colonne ; `propre`, les prix dont les trous sont comblés par la dernière valeur connue ; `r`, les rendements arithmétiques sans la première ligne vide.
+    code: |
+      import io
+      import pandas as pd
+
+      fichier = """date,AAA,BBB
+      2026-01-05,100,50
+      2026-01-06,102,51
+      2026-01-07,,51
+      2026-01-08,105,49
+      2026-01-09,101,50
+      """
+
+      prix = pd.read_csv(io.StringIO(fichier), index_col=0, parse_dates=True)
+
+      # À COMPLÉTER
+      trous = 0
+      propre = prix
+      r = prix
+
+      print(trous)
+      print(propre)
+      print(r)
+    solution: |
+      import io
+      import pandas as pd
+
+      fichier = """date,AAA,BBB
+      2026-01-05,100,50
+      2026-01-06,102,51
+      2026-01-07,,51
+      2026-01-08,105,49
+      2026-01-09,101,50
+      """
+
+      prix = pd.read_csv(io.StringIO(fichier), index_col=0, parse_dates=True)
+
+      trous = prix.isna().sum()
+      propre = prix.ffill()
+      r = propre.pct_change().dropna()
+
+      print(trous)
+      print(propre)
+      print(r)
+    test: |
+      assert trous["AAA"] == 1 and trous["BBB"] == 0
+      assert propre.loc["2026-01-07", "AAA"] == 102
+      assert len(r) == 4, "4 rendements pour 5 prix"
+      assert abs((1 + r["AAA"]).prod() - 1.01) < 1e-12, "le produit des (1 + R) doit donner 101/100"
+      assert abs(r["BBB"].iloc[0] - 0.02) < 1e-12
+
+  - id: py-pd-jointure
+    langage: python
+    titre: Résultat latent par titre
+    consigne: |
+      Complète `positions` (quantité et montant totaux par titre, avec `groupby`), puis `table` (jointure **à gauche** avec les cours). Le programme calcule ensuite le résultat latent et compte les cours manquants.
+    code: |
+      import pandas as pd
+
+      ordres = pd.DataFrame({
+          "titre": ["AAA", "BBB", "OBL", "AAA", "OBL", "CDS"],
+          "quantite": [100, -40, 10, 50, -4, 20],
+          "prix": [50, 80, 980, 52, 990, 100]})
+      cours = pd.DataFrame({"titre": ["AAA", "BBB", "OBL"], "cloture": [53, 78, 985]})
+      ordres["montant"] = ordres["quantite"] * ordres["prix"]
+
+      # À COMPLÉTER
+      positions = ordres[["titre", "quantite", "montant"]]
+      table = positions.merge(cours, on="titre")
+
+      table["resultat"] = table["quantite"] * table["cloture"] - table["montant"]
+      print(table)
+      print("Cours manquants :", table["cloture"].isna().sum())
+      print("Total des titres valorisés :", table["resultat"].sum())
+    solution: |
+      import pandas as pd
+
+      ordres = pd.DataFrame({
+          "titre": ["AAA", "BBB", "OBL", "AAA", "OBL", "CDS"],
+          "quantite": [100, -40, 10, 50, -4, 20],
+          "prix": [50, 80, 980, 52, 990, 100]})
+      cours = pd.DataFrame({"titre": ["AAA", "BBB", "OBL"], "cloture": [53, 78, 985]})
+      ordres["montant"] = ordres["quantite"] * ordres["prix"]
+
+      positions = ordres.groupby("titre")[["quantite", "montant"]].sum().reset_index()
+      table = positions.merge(cours, on="titre", how="left", validate="many_to_one")
+
+      table["resultat"] = table["quantite"] * table["cloture"] - table["montant"]
+      print(table)
+      print("Cours manquants :", table["cloture"].isna().sum())
+      print("Total des titres valorisés :", table["resultat"].sum())
+    test: |
+      assert len(table) == 4, "une ligne par titre, CDS compris"
+      assert table["cloture"].isna().sum() == 1, "le cours de CDS manque et doit rester visible"
+      res = table.set_index("titre")["resultat"]
+      assert res["AAA"] == 350 and res["BBB"] == 80 and res["OBL"] == 70
+
+  - id: py-pd-beta
+    langage: python
+    titre: Bêta et volatilité glissante
+    consigne: |
+      On simule deux ans de rendements : le marché, et une action de vrai bêta $1{,}3$. Complète `beta` (avec `.cov` et `.var`) et `vol`, la volatilité **annualisée** de l'action sur une fenêtre glissante de $60$ jours.
+    code: |
+      import numpy as np
+      import pandas as pd
+      import matplotlib.pyplot as plt
+
+      gen = np.random.default_rng(1)
+      n = 504
+      marche = 0.0003 + 0.01 * gen.standard_normal(n)
+      action = 1.3 * marche + 0.008 * gen.standard_normal(n)
+      dates = pd.bdate_range("2024-01-02", periods=n)
+      r = pd.DataFrame({"MARCHE": marche, "ACTION": action}, index=dates)
+
+      # À COMPLÉTER
+      beta = 1.0
+      vol = r["ACTION"]
+
+      print("Bêta estimé :", beta)
+      print("Corrélations :")
+      print(r.corr())
+      plt.plot(vol)
+      plt.ylabel("Volatilité annualisée sur 60 jours")
+      plt.show()
+    solution: |
+      import numpy as np
+      import pandas as pd
+      import matplotlib.pyplot as plt
+
+      gen = np.random.default_rng(1)
+      n = 504
+      marche = 0.0003 + 0.01 * gen.standard_normal(n)
+      action = 1.3 * marche + 0.008 * gen.standard_normal(n)
+      dates = pd.bdate_range("2024-01-02", periods=n)
+      r = pd.DataFrame({"MARCHE": marche, "ACTION": action}, index=dates)
+
+      beta = r["ACTION"].cov(r["MARCHE"]) / r["MARCHE"].var()
+      vol = r["ACTION"].rolling(60).std() * np.sqrt(252)
+
+      print("Bêta estimé :", beta)
+      print("Corrélations :")
+      print(r.corr())
+      plt.plot(vol)
+      plt.ylabel("Volatilité annualisée sur 60 jours")
+      plt.show()
+    test: |
+      pente = np.polyfit(r["MARCHE"], r["ACTION"], 1)[0]
+      assert abs(beta - pente) < 1e-9, "le bêta est la pente de la régression"
+      assert abs(beta - 1.3) < 0.15, "l'estimation doit être proche du vrai bêta"
+      assert vol.isna().sum() == 59, "les 59 premières fenêtres sont incomplètes"
+      attendu = np.std(r["ACTION"].iloc[-60:], ddof=1) * np.sqrt(252)
+      assert abs(vol.iloc[-1] - attendu) < 1e-12

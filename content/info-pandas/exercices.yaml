@@ -1,0 +1,172 @@
+exercices:
+  - id: ex-pd-lecture
+    palier: 1
+    minutes: 16
+    titre: Prédire le résultat d'une commande
+    enonce: |
+      On définit le tableau suivant.
+
+      ```python
+      df = pd.DataFrame({"titre": ["AAA", "BBB", "AAA", "OBL"],
+                         "quantite": [100, -40, 50, 10],
+                         "prix": [50, 80, 52, 980]})
+      df["montant"] = df["quantite"] * df["prix"]
+      ```
+
+      1. Donner la colonne `montant`.
+      2. Que valent `df.loc[2, "prix"]`, `df.iloc[0, 1]` et `len(df[df["quantite"] > 0])` ?
+      3. Donner le résultat de `df.groupby("titre")["montant"].sum()`.
+      4. Pourquoi `df[df["quantite"] > 0 & df["prix"] > 60]` ne convient-il pas ? Écrire la version correcte et donner les lignes obtenues.
+    indices:
+      - |
+        L'index par défaut est $0, 1, 2, 3$. Avec `.iloc[0, 1]`, on veut la première ligne et la **deuxième** colonne.
+      - |
+        `groupby` regroupe les deux lignes AAA et trie les clés par ordre alphabétique.
+      - |
+        L'opérateur `&` est prioritaire sur `>`.
+    correction: |
+      1. $100 \times 50 = 5\,000$ ; $-40 \times 80 = -3\,200$ ; $50 \times 52 = 2\,600$ ; $10 \times 980 = 9\,800$.
+      2. `df.loc[2, "prix"]` vaut $52$ (ligne d'étiquette $2$). `df.iloc[0, 1]` vaut $100$ (première ligne, colonne `quantite`). Trois lignes ont une quantité positive : le résultat est $3$.
+      3. AAA : $5\,000 + 2\,600 = 7\,600$ ; BBB : $-3\,200$ ; OBL : $9\,800$.
+      4. `&` est évalué avant `>` : Python calcule d'abord `0 & df["prix"]`, puis obtient une double comparaison entre colonnes, ce qui provoque une erreur. Il faut des parenthèses : `df[(df["quantite"] > 0) & (df["prix"] > 60)]`. Seule la ligne OBL (étiquette $3$) convient.
+    bareme:
+      - critere: Colonne des montants
+        points: 2
+      - critere: Trois sélections correctes
+        points: 3
+      - critere: Groupement
+        points: 2.5
+      - critere: Priorité des opérateurs, correction et résultat
+        points: 2.5
+    etapes: [dataframe, groupes-jointures]
+
+  - id: ex-pd-trou
+    palier: 2
+    minutes: 22
+    titre: Un prix manquant et ses conséquences
+    enonce: |
+      Les cours d'une action sur cinq jours sont $100$, $102$, `NaN`, $105$, $101$. On compare deux traitements : **A**, recopier le dernier prix connu (`ffill`) ; **B**, supprimer la ligne manquante (`dropna`).
+      1. Calculer les rendements arithmétiques dans chaque cas.
+      2. Vérifier que le produit des $(1 + R_t)$ est le même dans les deux cas. Pourquoi ?
+      3. Calculer la moyenne des rendements dans chaque cas. Laquelle faut-il annualiser avec $252$ jours ? Discuter.
+      4. On remplace la valeur manquante par $0$. Que valent les deux rendements concernés ?
+      5. On calcule l'écart-type des quatre rendements du cas A avec `r.std()` puis avec `np.std`, après suppression du `NaN` initial. Quel est le rapport des deux résultats ?
+    indices:
+      - |
+        `pct_change()` donne `NaN` à la première date : il n'y a pas de prix précédent.
+      - |
+        Le produit est télescopique.
+      - |
+        `pandas` divise par $n - 1$, `numpy` par $n$, avec $n = 4$ rendements.
+    correction: |
+      1. Cas A, prix $100, 102, 102, 105, 101$ : $2\,\%$, $0$, $\frac{105}{102} - 1 \approx 2{,}941\,\%$, $\frac{101}{105} - 1 \approx -3{,}810\,\%$. Cas B, prix $100, 102, 105, 101$ : $2\,\%$, $2{,}941\,\%$, $-3{,}810\,\%$.
+      2. Les deux produits valent $\frac{101}{100} = 1{,}01$, car le produit $\prod \frac{P_t}{P_{t-1}}$ est télescopique : il ne dépend que du premier et du dernier prix.
+      3. La somme des rendements est la même, environ $1{,}132\,\%$. Moyenne A : $\frac{1{,}132}{4} \approx 0{,}283\,\%$. Moyenne B : $\frac{1{,}132}{3} \approx 0{,}377\,\%$. Le cas A donne bien une moyenne **par jour de bourse** : c'est elle que l'on multiplie par $252$. Dans le cas B, l'un des trois rendements couvre deux jours : la moyenne par jour est surestimée. En revanche, le rendement nul du cas A est fictif et perturbe la volatilité et les corrélations. Aucun traitement n'est parfait : il faut le signaler.
+      4. $\frac{0}{102} - 1 = -100\,\%$. Puis $\frac{105 - 0}{0}$ n'est pas défini : pandas renvoie `inf`. Tous les indicateurs calculés ensuite n'ont plus de sens.
+      5. Le rapport est $\sqrt{\frac{n}{n - 1}} = \sqrt{\frac43} \approx 1{,}155$. L'écart est important pour $n = 4$, mais négligeable pour $n = 252$, où il vaut environ $1{,}002$.
+    bareme:
+      - critere: Rendements dans les deux cas
+        points: 2.5
+      - critere: Produit télescopique
+        points: 1.5
+      - critere: Moyennes et discussion
+        points: 2.5
+      - critere: Remplacement par zéro
+        points: 1.5
+      - critere: Rapport des écarts-types
+        points: 2
+    etapes: [dataframe, rendements]
+
+  - id: ex-pd-annualisation
+    palier: 3
+    minutes: 30
+    titre: Quand la règle de la racine du temps se trompe
+    origine: type concours
+    enonce: |
+      On modélise les rendements logarithmiques journaliers par des variables $r_1, \dots, r_n$ de même espérance $\mu$ et de même variance $\sigma^2 > 0$. On pose $S_n = r_1 + \dots + r_n$.
+      1. On suppose les $r_t$ deux à deux non corrélés. Calculer $\V(S_n)$ et retrouver la règle $\sigma_{\text{an}} = \sigma\sqrt{252}$.
+      2. On suppose maintenant que $\Cov(r_t, r_{t+1}) = \rho\sigma^2$ pour tout $t$, et que $\Cov(r_s, r_t) = 0$ si $|s - t| \geqslant 2$. Montrer que $\V(S_n) = n\sigma^2\left(1 + 2\rho\,\frac{n - 1}{n}\right)$.
+      3. En déduire que $\rho \geqslant -\frac{n}{2(n - 1)}$ pour tout $n \geqslant 2$ pour lequel le modèle est valable, puis que $\rho \geqslant -\frac12$ s'il est valable pour tout $n$.
+      4. Un fonds investi en immobilier affiche $\sigma = 0{,}3\,\%$ par jour et $\rho = 0{,}4$, car ses actifs sont réévalués avec retard. Comparer la volatilité annuelle donnée par la règle usuelle et celle donnée par la question 2, avec $n = 252$.
+      5. Écrire les deux lignes de pandas qui estiment $\sigma$ et $\rho$ à partir d'une `Series` `r` de rendements.
+    indices:
+      - |
+        $\V\left(\sum r_t\right) = \sum \V(r_t) + 2\sum_{s < t} \Cov(r_s, r_t)$.
+      - |
+        Combien y a-t-il de couples $(t, t + 1)$ avec $1 \leqslant t \leqslant n - 1$ ?
+      - |
+        `r.shift(1)` décale la série d'un jour ; `r.autocorr(1)` calcule directement la corrélation.
+    correction: |
+      1. Les covariances sont nulles, donc $\V(S_n) = n\sigma^2$ et l'écart-type de $S_n$ est $\sigma\sqrt n$. Pour $n = 252$, c'est la règle annoncée.
+      2. Parmi les couples $s < t$, seuls les $n - 1$ couples $(t, t + 1)$ ont une covariance éventuellement non nulle, égale à $\rho\sigma^2$. Donc
+         $$\V(S_n) = n\sigma^2 + 2(n - 1)\rho\sigma^2 = n\sigma^2\left(1 + 2\rho\,\frac{n - 1}{n}\right).$$
+      3. Une variance est positive et $n\sigma^2 > 0$, donc $1 + 2\rho\,\frac{n - 1}{n} \geqslant 0$, soit $\rho \geqslant -\frac{n}{2(n - 1)}$. Si c'est vrai pour tout $n$, on passe à la limite : $\frac{n}{2(n - 1)} \to \frac12$, donc $\rho \geqslant -\frac12$.
+      4. Règle usuelle : $0{,}3 \times \sqrt{252} \approx 4{,}76\,\%$. Avec la corrélation : $1 + 2 \times 0{,}4 \times \frac{251}{252} \approx 1{,}7968$, donc $4{,}76 \times \sqrt{1{,}7968} \approx 6{,}38\,\%$. La règle usuelle sous-estime le risque d'un quart environ. C'est un défaut connu des actifs peu liquides : leurs prix lissés les font paraître plus sûrs qu'ils ne le sont.
+      5. En pandas :
+
+      ```python
+      sigma = r.std()
+      rho = r.corr(r.shift(1))
+      ```
+
+      On peut aussi écrire `r.autocorr(1)`. Les couples contenant le `NaN` créé par `shift` sont ignorés.
+    bareme:
+      - critere: Variance dans le cas non corrélé
+        points: 1.5
+      - critere: Décompte des covariances et formule
+        points: 2.5
+      - critere: Contrainte sur $\rho$ et passage à la limite
+        points: 2
+      - critere: Application numérique et interprétation
+        points: 2.5
+      - critere: Code pandas
+        points: 1.5
+    etapes: [rendements]
+
+  - id: ex-pd-couverture
+    palier: 4
+    minutes: 38
+    titre: Couvrir une action avec l'indice
+    origine: type concours
+    enonce: |
+      On observe $n \geqslant 2$ couples $(x_t, y_t)$ : rendements du marché et d'une action. On note $\bar x, \bar y$ les moyennes, $s_x^2 = \frac{1}{n - 1}\sum (x_t - \bar x)^2 > 0$, $s_y^2$ de même, avec $s_y^2 > 0$, et $c_{xy} = \frac{1}{n - 1}\sum (x_t - \bar x)(y_t - \bar y)$. Un gérant détient l'action et vend à découvert $h$ euros d'indice par euro d'action. Son rendement est $z_t = y_t - h x_t$.
+      1. Montrer que la variance empirique de $z$ est $V(h) = s_y^2 - 2h\,c_{xy} + h^2s_x^2$.
+      2. Montrer que $V$ est minimale en $h^* = \frac{c_{xy}}{s_x^2}$, et reconnaître ce nombre.
+      3. Montrer que $V(h^*) = s_y^2(1 - R^2)$, où $R^2 = \frac{c_{xy}^2}{s_x^2s_y^2}$. En déduire la réduction de volatilité obtenue. Application : $R^2 = 0{,}64$.
+      4. Avec les données du cours ($x = -2, -1, 0, 1, 2$ et $y = -2{,}5\,;\ -1{,}5\,;\ 0{,}5\,;\ 1\,;\ 2{,}5$, en %), calculer $h^*$, $s_y$ et l'écart-type de $z$.
+      5. Écrire une fonction pandas `couverture(r)` qui reçoit un `DataFrame` de colonnes `"ACTION"` et `"MARCHE"` et renvoie `h` et la volatilité couverte. Donner deux raisons pour lesquelles la couverture sera moins bonne en réalité.
+    indices:
+      - |
+        $z_t - \bar z = (y_t - \bar y) - h(x_t - \bar x)$. Développe le carré.
+      - |
+        $V$ est un trinôme en $h$, de coefficient dominant $s_x^2 > 0$.
+      - |
+        L'écart-type est multiplié par $\sqrt{1 - R^2}$.
+    correction: |
+      1. $\bar z = \bar y - h\bar x$, donc $z_t - \bar z = (y_t - \bar y) - h(x_t - \bar x)$. En élevant au carré, en sommant et en divisant par $n - 1$, on obtient $V(h) = s_y^2 - 2h\,c_{xy} + h^2s_x^2$.
+      2. $V(h) = s_x^2\left(h - \frac{c_{xy}}{s_x^2}\right)^2 + s_y^2 - \frac{c_{xy}^2}{s_x^2}$. Comme $s_x^2 > 0$, $V$ est minimale en $h^* = \frac{c_{xy}}{s_x^2}$ seulement. C'est la pente $\hat\beta$ de la droite de régression : pour couvrir l'action, on vend $\hat\beta$ euros d'indice par euro d'action.
+      3. $V(h^*) = s_y^2 - \frac{c_{xy}^2}{s_x^2} = s_y^2\left(1 - \frac{c_{xy}^2}{s_x^2s_y^2}\right) = s_y^2(1 - R^2)$. La volatilité est multipliée par $\sqrt{1 - R^2}$. Pour $R^2 = 0{,}64$, le facteur est $\sqrt{0{,}36} = 0{,}6$ : la volatilité ne baisse que de $40\,\%$. Le risque spécifique reste entier.
+      4. Les moyennes sont nulles. $c_{xy} = \frac{12{,}5}{4} = 3{,}125$ et $s_x^2 = \frac{10}{4} = 2{,}5$, donc $h^* = 1{,}25$. $s_y^2 = \frac{16}{4} = 4$, donc $s_y = 2\,\%$. $V(h^*) = 4 - \frac{3{,}125^2}{2{,}5} = 4 - 3{,}90625 = 0{,}09375$, soit un écart-type d'environ $0{,}306\,\%$.
+      5. Une version possible :
+
+      ```python
+      def couverture(r):
+          r = r.dropna()
+          h = r["ACTION"].cov(r["MARCHE"]) / r["MARCHE"].var()
+          z = r["ACTION"] - h * r["MARCHE"]
+          return h, z.std()
+      ```
+
+      En réalité, $h^*$ est estimé sur le passé et le bêta change, surtout en crise. De plus, il faut rééquilibrer la position, avec des coûts de transaction et de vente à découvert. L'écart-type calculé sur les données qui ont servi à choisir $h^*$ est donc trop optimiste.
+    bareme:
+      - critere: Expression de $V(h)$
+        points: 1.5
+      - critere: Minimum et identification du bêta
+        points: 2
+      - critere: Lien avec $R^2$ et application
+        points: 2
+      - critere: Application numérique
+        points: 2
+      - critere: Fonction pandas et critique
+        points: 2.5
+    etapes: [beta-regression]

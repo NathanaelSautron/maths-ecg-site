@@ -1,0 +1,18 @@
+pont:
+  titre: Les données, première source d'erreur en gestion d'actifs
+  sections:
+    - titre: "Trois biais qui embellissent un historique"
+      contenu: |
+        - **Biais du survivant** : une base qui ne contient que les fonds encore ouverts oublie ceux qui ont fermé, souvent les moins bons. La performance moyenne est surestimée.
+        - **Biais d'anticipation** : utiliser une donnée avant sa date de publication, par exemple un bénéfice annuel dès le $31$ décembre alors qu'il est publié en mars.
+        - **Surajustement** : tester des centaines de règles et garder la meilleure. Une partie de sa performance vient du hasard (chapitre 0.7).
+    - titre: "Prix, dividendes et divisions d'actions"
+      contenu: |
+        Quand une action est divisée par $2$, son prix passe par exemple de $200$ à $100$ EUR, sans perte pour l'actionnaire. Le rendement brut calculé serait de $-50\,\%$. On utilise donc des **prix ajustés** des divisions et des dividendes. Vérifie toujours si une série est ajustée avant de calculer un rendement.
+    - titre: "Du passé au futur"
+      contenu: |
+        Moyenne, volatilité et bêta sont des estimations sous la probabilité **historique**. La moyenne est la moins fiable : avec une volatilité annuelle de $20\,\%$ et $25$ ans de données, son erreur type est $\frac{20\,\%}{\sqrt{25}} = 4\,\%$ par an, sous l'hypothèse de rendements annuels non corrélés et de même loi. La volatilité **implicite**, lue dans les prix d'options, appartient au monde **risque-neutre** et intègre une prime de risque.
+    - titre: Données et apprentissage automatique
+      horsProgramme: true
+      contenu: |
+        Pour évaluer un modèle sur des séries temporelles, on ne mélange jamais les dates au hasard. On entraîne sur le passé, on teste sur la période qui suit, puis on avance. Un découpage aléatoire laisserait le modèle voir le futur, exactement comme le biais d'anticipation.

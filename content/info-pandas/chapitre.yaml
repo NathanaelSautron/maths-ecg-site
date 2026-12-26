@@ -1,0 +1,44 @@
+id: info-pandas
+titre: Données financières avec pandas et statistiques
+ect: partiel
+prerequis: [info-numpy, regression-lineaire]
+programme:
+  annee: 1
+  semestres: [1, 3]
+  rubriques:
+    - Statistiques descriptives et données avec pandas (appliquées, 1re année, commandes non exigibles)
+    - Statistiques bivariées et régression linéaire (appliquées, 2e année)
+    - Séries temporelles, jointures et fenêtres glissantes (compléments au-delà du programme)
+manuel: []
+objectif:
+  savoirFaire:
+    - Charger, sélectionner et nettoyer un tableau de données
+    - Agréger par groupe et joindre deux tables sans perdre ni dupliquer de lignes
+    - Passer des prix aux rendements, puis à une volatilité annualisée
+    - Estimer un bêta par régression et en connaître les limites
+finance:
+  titre: Un tableur, une erreur de jointure et un résultat faux
+  probleme: |
+    Un gérant a deux tables : ses positions nettes par titre, et les cours de clôture.
+
+    | Titre | Quantité | Coût net (EUR) |
+    |---|---|---|
+    | AAA | $150$ | $7\,600$ |
+    | BBB | $-40$ | $-3\,200$ |
+    | OBL | $6$ | $5\,840$ |
+    | CDS | $20$ | $2\,000$ |
+
+    Les cours disponibles sont AAA : $53$, BBB : $78$, OBL : $985$. Le cours de CDS manque.
+    1. Calculer le résultat latent (valeur de marché moins coût net) de chaque titre.
+    2. Que se passe-t-il avec une jointure interne ? Et avec une jointure à gauche ?
+    3. Que devient le total si la table des cours contient **deux fois** la ligne AAA ?
+  resolution: |
+    1. AAA : $150 \times 53 - 7\,600 = 350$. BBB : $-40 \times 78 + 3\,200 = 80$. OBL : $6 \times 985 - 5\,840 = 70$. CDS : inconnu. Le total des trois titres valorisés est $500$ EUR.
+    2. Jointure **interne** : la ligne CDS disparaît sans aucun message, et le total $500$ paraît complet. Jointure **à gauche** : la ligne CDS reste, avec un cours manquant (`NaN`). On voit le problème, à condition de compter les valeurs manquantes.
+    3. La ligne AAA est dupliquée par la jointure : son résultat compte deux fois, et le total devient $850$ EUR. Le programme ne signale rien.
+
+    **Leçon** : après chaque jointure, on vérifie le nombre de lignes et le nombre de `NaN`. Une erreur de données est plus fréquente, et souvent plus coûteuse, qu'une erreur de formule.
+visualisations:
+  - id: volatilite-glissante
+    titre: "Volatilité glissante : quelle fenêtre choisir ?"
+    description: "Rendements simulés, dont la vraie volatilité double au milieu de la période. Une fenêtre courte est bruitée, une fenêtre longue réagit en retard."

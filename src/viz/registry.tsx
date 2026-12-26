@@ -47,6 +47,7 @@ import { IntegraleRiemann } from './IntegraleRiemann';
 import { PortraitPhase } from './PortraitPhase';
 import { BayesPopulation } from './BayesPopulation';
 import { NewtonDichotomie } from './NewtonDichotomie';
+import { VolatiliteGlissante } from './VolatiliteGlissante';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -97,6 +98,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'portrait-phase': PortraitPhase,
   'bayes-population': BayesPopulation,
   'newton-dichotomie': NewtonDichotomie,
+  'volatilite-glissante': VolatiliteGlissante,
 };
 
 export function Viz({ id }: { id: string }) {

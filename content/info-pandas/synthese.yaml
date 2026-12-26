@@ -1,0 +1,18 @@
+resume: "Regarder les données, compter les trous, contrôler chaque jointure. Puis passer des prix aux rendements, et seulement ensuite aux indicateurs."
+sections:
+  - titre: Manipuler un tableau
+    statut: simplifie
+    contenu: |
+      `.loc` (étiquettes, fin incluse), `.iloc` (positions, fin exclue), `isna().sum()`, `dropna()`, `ffill()`, `groupby(…).sum()`, `merge(…, how="left")`, `rolling(n)`.
+  - titre: Rendements
+    statut: demontre
+    contenu: |
+      $\sum r_t = \ln\frac{P_n}{P_0}$ et $\prod (1 + R_t) = \frac{P_n}{P_0}$ : produits télescopiques. Le rendement arithmétique d'un portefeuille est la moyenne pondérée des rendements arithmétiques.
+  - titre: Volatilité
+    statut: demontre
+    contenu: |
+      $\sigma_{\text{an}} = \sigma_j\sqrt{252}$ si les rendements sont non corrélés et de même variance. Avec une corrélation $\rho$ entre jours voisins : $\V(S_n) = n\sigma^2\left(1 + 2\rho\frac{n - 1}{n}\right)$.
+  - titre: Bêta et couverture
+    statut: demontre
+    contenu: |
+      $\hat\beta = \frac{\mathrm{cov}(x, y)}{s_x^2}$ minimise la variance de $y - hx$. La variance restante est $s_y^2(1 - R^2)$.
