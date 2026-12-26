@@ -37,6 +37,7 @@ import { ObligationConvexite } from './ObligationConvexite';
 import { FrontiereMarkowitz } from './FrontiereMarkowitz';
 import { SmlAlphaBeta } from './SmlAlphaBeta';
 import { VarExpectedShortfall } from './VarExpectedShortfall';
+import { MonteCarloConvergence } from './MonteCarloConvergence';
 
 /** Table des visualisations : tout identifiant de VIZ_IDS doit y figurer (vérifié par le typage). */
 export const VIZ: Record<VizId, ComponentType> = {
@@ -77,6 +78,7 @@ export const VIZ: Record<VizId, ComponentType> = {
   'frontiere-markowitz': FrontiereMarkowitz,
   'sml-alpha-beta': SmlAlphaBeta,
   'var-expected-shortfall': VarExpectedShortfall,
+  'monte-carlo-convergence': MonteCarloConvergence,
 };
 
 export function Viz({ id }: { id: string }) {

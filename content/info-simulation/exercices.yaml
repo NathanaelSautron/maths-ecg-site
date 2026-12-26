@@ -1,0 +1,168 @@
+exercices:
+  - id: ex-sim-inversion-base
+    palier: 1
+    minutes: 12
+    titre: Trois tirages, deux lois
+    enonce: |
+      Un générateur uniforme sur $[0, 1[$ a produit $u_1 = 0{,}20$, $u_2 = 0{,}73$ et $u_3 = 0{,}95$.
+      1. Transformer ces trois tirages en réalisations de la loi $\mathcal{E}(0{,}5)$ par la méthode d'inversion.
+      2. Les transformer en réalisations de la variable $N$ telle que $\P(N = 0) = 0{,}5$, $\P(N = 1) = 0{,}3$ et $\P(N = 2) = 0{,}2$.
+      3. Écrire une fonction Python `simule_N(rng)` qui renvoie une réalisation de $N$.
+    indices:
+      - |
+        Pour une loi à densité, on résout $F(x) = u$. Pour une loi discrète, on cherche dans quel morceau de $[0, 1[$ tombe $u$.
+      - |
+        Pour $\mathcal{E}(0{,}5)$ : $1 - e^{-0{,}5x} = u \iff x = -2\ln(1 - u)$.
+      - |
+        Pour $N$, les seuils cumulés sont $0{,}5$, puis $0{,}8$, puis $1$.
+    correction: |
+      1. Pour $x \geqslant 0$, $F(x) = 1 - e^{-0{,}5x}$. La fonction $F$ est continue et strictement croissante de $]0, +\infty[$ sur $]0, 1[$, et $F(x) = u \iff x = -2\ln(1 - u)$. On obtient :
+         - $x_1 = -2\ln(0{,}80) \approx 0{,}446$ ;
+         - $x_2 = -2\ln(0{,}27) \approx 2{,}619$ ;
+         - $x_3 = -2\ln(0{,}05) \approx 5{,}991$.
+      2. On pose $N = 0$ si $u < 0{,}5$, $N = 1$ si $0{,}5 \leqslant u < 0{,}8$ et $N = 2$ si $u \geqslant 0{,}8$. Donc $u_1$ donne $0$, $u_2$ donne $1$ et $u_3$ donne $2$.
+      3. Un seul tirage uniforme suffit, comparé aux seuils cumulés :
+
+      ```python
+      def simule_N(rng):
+          u = rng.random()
+          if u < 0.5:
+              return 0
+          elif u < 0.8:
+              return 1
+          else:
+              return 2
+      ```
+      On n'appelle `rng.random()` qu'**une** fois. Un nouveau tirage dans le `elif` changerait les probabilités.
+    bareme:
+      - critere: Inversion correcte de $F$ et trois valeurs correctes ($0{,}446$, $2{,}619$, $5{,}991$)
+        points: 4
+      - critere: Seuils cumulés $0{,}5$ et $0{,}8$, et valeurs $0$, $1$, $2$
+        points: 3
+      - critere: Code correct avec un seul tirage uniforme
+        points: 3
+    etapes: [inversion]
+
+  - id: ex-sim-budget
+    palier: 2
+    minutes: 15
+    titre: Combien de trajectoires pour un prix au dixième d'euro
+    enonce: |
+      Une banque estime le prix d'une option par Monte-Carlo. Sur $n = 10\,000$ gains actualisés simulés, indépendants et de même loi, elle obtient une moyenne de $8{,}95$ EUR et un écart-type empirique de $13{,}80$ EUR.
+      1. Donner l'erreur standard, puis l'intervalle de confiance asymptotique à $95\,\%$ du prix.
+      2. Combien de simulations faut-il pour une marge d'erreur de $0{,}10$ EUR à $95\,\%$ ?
+      3. Le calcul de $10\,000$ gains dure $0{,}2$ seconde et la durée est proportionnelle à $n$. Combien de temps faudrait-il pour une marge de $0{,}01$ EUR ?
+      4. L'intervalle obtenu tient-il compte du risque que la volatilité utilisée soit fausse ?
+    indices:
+      - |
+        L'erreur standard est l'écart-type de la **moyenne**, pas celui des gains.
+      - |
+        La marge vaut $1{,}96 \times \frac{13{,}80}{\sqrt{n}}$. On résout une inéquation en $n$.
+      - |
+        Passer d'une marge de $0{,}10$ à $0{,}01$ multiplie $n$ par $100$.
+    correction: |
+      Les gains sont indépendants, de même loi, et on suppose qu'ils admettent une variance non nulle : le théorème limite central s'applique.
+      1. L'erreur standard vaut $\frac{13{,}80}{\sqrt{10\,000}} = 0{,}138$ EUR et la marge $1{,}96 \times 0{,}138 \approx 0{,}270$ EUR. L'intervalle est $[8{,}68\,;\ 9{,}22]$ EUR.
+      2. On veut $1{,}96 \times \frac{13{,}80}{\sqrt{n}} \leqslant 0{,}10$, c'est-à-dire $n \geqslant \left(\frac{1{,}96 \times 13{,}80}{0{,}10}\right)^2 = 270{,}48^2 \approx 73\,159{,}4$. Il faut donc $n = 73\,160$ simulations.
+      3. Pour une marge $10$ fois plus petite, il faut $100$ fois plus de simulations, soit environ $7{,}316 \times 10^6$. La durée est $\frac{7{,}316 \times 10^6}{10^4} \times 0{,}2 \approx 146$ secondes, presque deux minutes et demie pour **un seul** prix. D'où l'intérêt des techniques de réduction de variance (chapitre 8.5).
+      4. Non. L'intervalle mesure seulement l'erreur d'échantillonnage. Si la volatilité est fausse, la simulation converge avec précision vers un **mauvais** prix. C'est le risque de modèle.
+    bareme:
+      - critere: Erreur standard $0{,}138$ et intervalle $[8{,}68\,;\ 9{,}22]$, avec les hypothèses du TLC
+        points: 3
+      - critere: Inéquation résolue et $n = 73\,160$
+        points: 3
+      - critere: Facteur $100$ et durée d'environ $146$ s
+        points: 2
+      - critere: Distinction entre erreur de simulation et risque de modèle
+        points: 2
+    etapes: [monte-carlo-ic]
+
+  - id: ex-sim-recouvrement
+    palier: 3
+    minutes: 20
+    titre: Deux façons de simuler un taux de recouvrement
+    enonce: |
+      Le taux de recouvrement $R$ d'une créance garantie a pour densité $f(x) = 2x$ sur $[0, 1]$, et $0$ ailleurs.
+      1. Vérifier que $f$ est une densité et déterminer la fonction de répartition $F$ de $R$.
+      2. Montrer que $\sqrt{U}$ a la même loi que $R$ lorsque $U \hookrightarrow \mathcal{U}([0, 1])$.
+      3. Soit $U_1, U_2$ indépendantes de loi $\mathcal{U}([0, 1])$. Montrer que $\max(U_1, U_2)$ a aussi la même loi que $R$.
+      4. Calculer $\E(R^2)$ et $\V(R^2)$. En déduire l'erreur standard de l'estimateur Monte-Carlo de $\E(R^2)$ pour $n = 30\,000$ tirages.
+      5. Quelle méthode de simulation, entre les questions 2 et 3, préférer pour $30\,000$ tirages ?
+    indices:
+      - |
+        Pour les questions 2 et 3, calcule des fonctions de répartition. La fonction de répartition caractérise la loi.
+      - |
+        $\{\max(U_1, U_2) \leqslant x\} = \{U_1 \leqslant x\} \cap \{U_2 \leqslant x\}$.
+      - |
+        $\E(R^2) = \int_0^1 2x^3\,dx$ et $\E(R^4) = \int_0^1 2x^5\,dx$.
+    correction: |
+      1. $f$ est positive, continue sur $\R$ sauf en $1$, et $\int_0^1 2x\,dx = 1$ : c'est une densité. On a $F(x) = 0$ si $x < 0$, $F(x) = x^2$ si $0 \leqslant x \leqslant 1$, et $F(x) = 1$ si $x > 1$.
+      2. $\sqrt{U}$ est à valeurs dans $[0, 1]$. Pour $x \in [0, 1]$, par croissance de la fonction carré sur $\R_+$, $\P(\sqrt{U} \leqslant x) = \P(U \leqslant x^2) = x^2 = F(x)$. Donc $\sqrt{U}$ a la même loi que $R$ : c'est la méthode d'inversion.
+      3. Le maximum est à valeurs dans $[0, 1]$. Pour $x \in [0, 1]$, par **indépendance**,
+         $$\P(\max(U_1, U_2) \leqslant x) = \P(U_1 \leqslant x)\,\P(U_2 \leqslant x) = x^2 = F(x).$$
+         Même fonction de répartition, donc même loi.
+      4. $R$ est bornée, donc elle admet des moments de tout ordre. Par le théorème de transfert, $\E(R^2) = \int_0^1 2x^3\,dx = \frac{1}{2}$ et $\E(R^4) = \int_0^1 2x^5\,dx = \frac{1}{3}$. D'après la formule de König-Huygens, $\V(R^2) = \frac{1}{3} - \frac{1}{4} = \frac{1}{12}$.
+
+         L'erreur standard vaut $\sqrt{\frac{1/12}{30\,000}} = \sqrt{\frac{1}{360\,000}} = \frac{1}{600} \approx 0{,}0017$.
+      5. L'inversion demande un seul tirage uniforme par réalisation, contre deux pour le maximum. On préfère $\sqrt{U}$, soit `np.sqrt(rng.random(30000))`. La précision statistique est la même, puisque les deux lois sont identiques.
+    bareme:
+      - critere: Densité vérifiée et fonction de répartition complète
+        points: 2
+      - critere: Loi de $\sqrt{U}$ par la fonction de répartition
+        points: 2
+      - critere: Loi du maximum, avec l'indépendance citée
+        points: 2
+      - critere: $\E(R^2) = \frac12$, $\V(R^2) = \frac1{12}$ et erreur standard $\frac{1}{600}$
+        points: 3
+      - critere: Comparaison argumentée des deux méthodes
+        points: 1
+    etapes: [inversion, monte-carlo-ic]
+
+  - id: ex-sim-tir-ou-moyenne
+    palier: 4
+    minutes: 35
+    titre: "Tir ou moyenne : quel estimateur d'intégrale est le meilleur ?"
+    origine: type concours
+    enonce: |
+      Soit $g$ une fonction continue sur $[0, 1]$, à valeurs dans $[0, 1]$, et $I = \int_0^1 g(x)\,dx$. Soit $(U_i)_{i \geqslant 1}$ et $(V_i)_{i \geqslant 1}$ des variables de loi $\mathcal{U}([0, 1])$, toutes mutuellement indépendantes. Pour $n \in \N^*$, on pose
+      $$A_n = \frac{1}{n}\sum_{i=1}^n X_i \quad \text{avec } X_i = \mathbf{1}_{\{V_i \leqslant g(U_i)\}}, \qquad B_n = \frac{1}{n}\sum_{i=1}^n g(U_i).$$
+      On admet que $\P(V_1 \leqslant g(U_1)) = I$ (aire sous la courbe de $g$).
+      1. Montrer que $A_n$ et $B_n$ sont deux estimateurs sans biais de $I$, et exprimer leurs variances en fonction de $I$ et de $J = \int_0^1 g(x)^2\,dx$.
+      2. Montrer que $\V(B_n) \leqslant \V(A_n)$. À quelle condition sur $g$ y a-t-il égalité ?
+      3. À l'aide de l'inégalité de Bienaymé-Tchebychev, trouver un entier $n$, valable pour **toute** fonction $g$ de l'énoncé, tel que $\P(|A_n - I| \geqslant 0{,}01) \leqslant 0{,}05$.
+      4. Donner l'ordre de grandeur de $n$ obtenu avec le théorème limite central dans le cas le plus défavorable. Comparer.
+      5. Application : $g(x) = \sqrt{1 - x^2}$. Calculer $I$ et $J$, puis le rapport $\frac{\V(A_n)}{\V(B_n)}$ à $10^{-2}$ près. Interpréter.
+    indices:
+      - |
+        $X_i$ suit une loi de Bernoulli de paramètre $I$. Pour $g(U_i)$, utilise le théorème de transfert et la formule de König-Huygens.
+      - |
+        Comme $0 \leqslant g \leqslant 1$, on a $g^2 \leqslant g$. Et une fonction continue, positive, d'intégrale nulle est nulle.
+      - |
+        Pour tout $p \in [0, 1]$, $p(1 - p) \leqslant \frac{1}{4}$. Pour l'application, $I = \frac{\pi}{4}$ est l'aire d'un quart de disque.
+    correction: |
+      1. $X_i$ suit la loi $\mathcal{B}(I)$, donc $\E(X_i) = I$ et $\V(X_i) = I(1 - I)$. La fonction $g$ est continue sur le segment $[0, 1]$, donc bornée : $g(U_i)$ admet une variance. Par le théorème de transfert, $\E(g(U_i)) = \int_0^1 g(x)\,dx = I$ et $\E(g(U_i)^2) = J$, donc $\V(g(U_i)) = J - I^2$.
+
+         Par linéarité, $\E(A_n) = \E(B_n) = I$ : les deux estimateurs sont sans biais. Par indépendance des termes de chaque somme (lemme des coalitions),
+         $$\V(A_n) = \frac{I(1 - I)}{n}, \qquad \V(B_n) = \frac{J - I^2}{n}.$$
+      2. On calcule $\V(A_n) - \V(B_n) = \frac{I - J}{n} = \frac{1}{n}\int_0^1 g(x)\bigl(1 - g(x)\bigr)\,dx$. Comme $0 \leqslant g \leqslant 1$, l'intégrande est positif, donc $\V(B_n) \leqslant \V(A_n)$.
+
+         Il y a égalité si et seulement si l'intégrale de la fonction **continue et positive** $g(1 - g)$ est nulle, donc si $g(x) \in \{0, 1\}$ pour tout $x \in [0, 1]$. Par le théorème des valeurs intermédiaires, une fonction continue ne prenant que les valeurs $0$ et $1$ est constante. L'égalité a donc lieu si et seulement si $g = 0$ ou $g = 1$.
+      3. $A_n$ admet une variance et $\E(A_n) = I$. L'inégalité de Bienaymé-Tchebychev donne, pour $\varepsilon = 0{,}01$,
+         $$\P(|A_n - I| \geqslant \varepsilon) \leqslant \frac{I(1 - I)}{n\varepsilon^2} \leqslant \frac{1}{4n\varepsilon^2}.$$
+         Il suffit que $\frac{1}{4n \times 10^{-4}} \leqslant 0{,}05$, soit $n \geqslant 50\,000$.
+      4. Dans le cas le plus défavorable, l'écart-type de $X_i$ vaut $\frac{1}{2}$ (pour $I = \frac12$). Le théorème limite central conduit à $1{,}96 \times \frac{1/2}{\sqrt{n}} \leqslant 0{,}01$, soit $n \geqslant 98^2 = 9\,604$. C'est environ cinq fois moins. Mais Bienaymé-Tchebychev est une majoration **rigoureuse pour tout $n$**, alors que le TLC donne une approximation, valable pour $n$ grand.
+      5. $I$ est l'aire d'un quart de disque de rayon $1$ : $I = \frac{\pi}{4}$. Et $J = \int_0^1 (1 - x^2)\,dx = \frac{2}{3}$. Donc
+         $$\frac{\V(A_n)}{\V(B_n)} = \frac{\frac{\pi}{4}\left(1 - \frac{\pi}{4}\right)}{\frac{2}{3} - \frac{\pi^2}{16}} \approx \frac{0{,}16855}{0{,}04982} \approx 3{,}38.$$
+         À précision égale, la méthode de la moyenne demande environ $3{,}4$ fois moins de simulations, et chacune n'utilise qu'un tirage uniforme au lieu de deux.
+    bareme:
+      - critere: Absence de biais et variances $\frac{I(1-I)}{n}$ et $\frac{J - I^2}{n}$, avec transfert et indépendance
+        points: 3
+      - critere: Comparaison des variances et cas d'égalité complet (continuité et TVI)
+        points: 2.5
+      - critere: Bienaymé-Tchebychev avec $p(1-p) \leqslant \frac14$ et $n = 50\,000$
+        points: 1.5
+      - critere: Ordre de grandeur $9\,604$ et comparaison des garanties
+        points: 1.5
+      - critere: $I = \frac{\pi}{4}$, $J = \frac23$ et rapport $3{,}38$ interprété
+        points: 1.5
+    etapes: [monte-carlo-ic, visualiser-convergence]

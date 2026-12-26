@@ -1,0 +1,37 @@
+id: info-simulation
+titre: Simulation aléatoire et Monte-Carlo
+prerequis: [info-numpy, densites, convergences]
+programme:
+  annee: 2
+  semestres: [3, 4]
+  rubriques:
+    - Simulation de variables aléatoires discrètes et à densité
+    - Méthode d'inversion de la fonction de répartition
+    - Méthode de Monte-Carlo, intervalle de confiance asymptotique
+    - "Illustration de la loi faible des grands nombres et du théorème limite central"
+manuel: []
+objectif:
+  savoirFaire:
+    - Simuler les lois usuelles avec `numpy.random.default_rng` et rendre une expérience reproductible grâce à la graine
+    - Démontrer et appliquer la méthode d'inversion, pour une loi à densité comme pour une loi discrète
+    - Estimer une espérance ou une intégrale par Monte-Carlo et donner son erreur standard et son intervalle de confiance
+    - Choisir le nombre de simulations qui garantit une précision donnée, et illustrer la LGN et le TLC
+finance:
+  titre: Le prix d'un call par simulation, avec sa marge d'erreur
+  probleme: |
+    Une action vaut $S_0 = 100$ EUR. On admet que, sous la **probabilité risque-neutre** (chapitre 8.5), son cours dans un an s'écrit
+    $$S_1 = 100\,\exp\!\left(0{,}02 - \tfrac{0{,}2^2}{2} + 0{,}2\,Z\right), \qquad Z \hookrightarrow \mathcal{N}(0, 1).$$
+    Un call de prix d'exercice $K = 100$ EUR verse $(S_1 - 100)_+ = \max(S_1 - 100, 0)$ dans un an. Son prix est $C = \E\bigl(e^{-0{,}02}(S_1 - 100)_+\bigr)$.
+    1. Comment approcher $C$ sans calculer d'intégrale ?
+    2. Quelle confiance accorder au nombre affiché par l'ordinateur ?
+  resolution: |
+    1. On simule $n$ réalisations indépendantes $z_1, \dots, z_n$ de $Z$, on calcule les gains actualisés $y_i = e^{-0{,}02}(s_i - 100)_+$ et on prend leur moyenne. Avec $n = 100\,000$ et la graine $42$, NumPy donne $\bar{y}_n \approx 8{,}894$ EUR et un écart-type empirique $s_n \approx 13{,}870$ EUR.
+    2. L'erreur standard vaut $\frac{s_n}{\sqrt{n}} \approx 0{,}0439$ EUR. L'intervalle de confiance asymptotique à $95\,\%$ est donc
+       $$\left[8{,}894 \pm 1{,}96 \times 0{,}0439\right] \approx [8{,}808\,;\ 8{,}979].$$
+       La valeur exacte, donnée par la formule de Black-Scholes (chapitre 8.6), est $C \approx 8{,}916$ EUR : elle est bien dans l'intervalle.
+
+    **À retenir** : un prix Monte-Carlo sans marge d'erreur ne vaut rien. Et cette marge ne mesure que l'erreur de **simulation**. Elle ne dit rien de l'erreur de **modèle** (volatilité constante, absence de sauts, queues trop fines).
+visualisations:
+  - id: monte-carlo-convergence
+    titre: "Convergence Monte-Carlo : estimer π avec des points au hasard"
+    description: La moyenne courante se rapproche de $\pi$ dans une bande de largeur proportionnelle à $1/\sqrt{n}$. Change la graine pour voir une autre trajectoire.

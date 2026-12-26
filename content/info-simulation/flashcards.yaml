@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-sim-graine
+    type: definition
+    recto: À quoi sert la graine dans `np.random.default_rng(42)` ?
+    verso: |
+      Elle fixe l'état initial du générateur pseudo-aléatoire. Même graine, mêmes tirages : l'expérience est **reproductible**. On crée le générateur une seule fois, hors des boucles.
+  - id: fc-sim-inversion
+    type: hypotheses
+    recto: "Méthode d'inversion : énoncé et hypothèses ?"
+    verso: |
+      Si $F$ est une fonction de répartition continue et strictement croissante d'un intervalle ouvert $I$ sur $]0, 1[$, et si $U \hookrightarrow \mathcal{U}(]0, 1[)$, alors $F^{-1}(U)$ a pour fonction de répartition $F$.
+  - id: fc-sim-expo
+    type: formule
+    recto: Comment simuler $\mathcal{E}(\lambda)$ à partir de $U \hookrightarrow \mathcal{U}([0, 1[)$ ?
+    verso: |
+      $X = -\frac{1}{\lambda}\ln(1 - U)$. En NumPy, `rng.exponential(1 / lam, n)` attend l'espérance $\frac{1}{\lambda}$.
+  - id: fc-sim-discrete
+    type: methode
+    recto: Comment simuler une loi discrète de probabilités $p_0, \dots, p_m$ avec un seul tirage uniforme ?
+    verso: |
+      On calcule les cumuls $c_k = p_0 + \dots + p_k$ et on renvoie $x_k$ lorsque $c_{k-1} \leqslant U < c_k$ (avec $c_{-1} = 0$).
+  - id: fc-sim-estimateur
+    type: formule
+    recto: Espérance et variance de l'estimateur Monte-Carlo $\overline{Y}_n$ ?
+    verso: |
+      Pour des tirages indépendants, de même loi, de variance $\sigma^2$ : $\E(\overline{Y}_n) = \E(Y)$ (sans biais) et $\V(\overline{Y}_n) = \frac{\sigma^2}{n}$. L'erreur standard est $\frac{\sigma}{\sqrt{n}}$.
+  - id: fc-sim-ic
+    type: formule
+    recto: Intervalle de confiance asymptotique à $95\,\%$ d'une estimation Monte-Carlo ?
+    verso: |
+      $\left[\overline{Y}_n \pm 1{,}96\,\frac{S_n}{\sqrt{n}}\right]$, par le TLC, si les tirages sont indépendants, de même loi et de variance finie non nulle.
+  - id: fc-sim-n
+    type: formule
+    recto: Combien de simulations pour une marge $\varepsilon$ à $95\,\%$ ?
+    verso: |
+      $n \geqslant \left(\frac{1{,}96\,\sigma}{\varepsilon}\right)^2$. Une décimale de plus coûte $100$ fois plus de tirages.
+  - id: fc-sim-integrale
+    type: methode
+    recto: Comment écrire $\int_a^b g(x)\,dx$ comme une espérance ?
+    verso: |
+      $\int_a^b g(x)\,dx = (b - a)\,\E(g(U))$ avec $U \hookrightarrow \mathcal{U}([a, b])$, par le théorème de transfert ($g$ continue sur $[a, b]$).
+  - id: fc-sim-cumsum
+    type: methode
+    recto: Comment calculer toutes les moyennes courantes d'un tableau `y` de taille `n` ?
+    verso: |
+      `np.cumsum(y) / np.arange(1, n + 1)`. Le graphique illustre la loi faible des grands nombres.
+  - id: fc-sim-proba
+    type: hypotheses
+    recto: Sous quelle probabilité simule-t-on pour une VaR ? Pour le prix d'une option ?
+    verso: |
+      VaR : probabilité **historique** (ce qui peut arriver). Prix d'option : probabilité **risque-neutre** (coût de la couverture).

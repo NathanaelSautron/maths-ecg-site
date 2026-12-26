@@ -37,5 +37,6 @@ export const VIZ_IDS = [
   'frontiere-markowitz',
   'sml-alpha-beta',
   'var-expected-shortfall',
+  'monte-carlo-convergence',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

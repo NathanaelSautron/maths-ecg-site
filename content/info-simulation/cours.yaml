@@ -1,0 +1,164 @@
+rappelECT: |
+  **En 3 minutes.** Tu sais déjà simuler une pièce ou un dé et calculer une fréquence. Deux résultats du chapitre 6.1 justifient tout ce qui suit. Soit $(Y_i)$ une suite de variables **indépendantes, de même loi**, admettant une espérance $m$ et une variance $\sigma^2$, et $\overline{Y}_n = \frac{1}{n}\sum_{i=1}^n Y_i$.
+  - **Loi faible des grands nombres** : $\overline{Y}_n$ converge en probabilité vers $m$.
+  - **Théorème limite central** : si $\sigma > 0$, $\sqrt{n}\,\frac{\overline{Y}_n - m}{\sigma}$ converge en loi vers $\mathcal{N}(0, 1)$.
+
+  Le premier dit que la simulation **marche**, le second dit **à quelle vitesse**.
+
+etapes:
+  - id: generateur-graine
+    titre: Générateur pseudo-aléatoire, graine et reproductibilité
+    intuition: |
+      Un ordinateur ne tire rien au hasard. Il applique une formule déterministe à un état interne et produit une suite de nombres qui **ressemble** à des tirages uniformes indépendants. La **graine** (*seed*) fixe l'état de départ : même graine, même suite. C'est précieux en finance, car un collègue ou un auditeur doit pouvoir retrouver ton résultat au centime près (avec la même version de NumPy).
+    exemple: |
+      ```python
+      import numpy as np
+
+      rng = np.random.default_rng(42)
+      print(rng.random(3))    # [0.77395605 0.43887844 0.85859792]
+      print(rng.random(3))    # [0.69736803 0.09417735 0.97562235]
+
+      rng2 = np.random.default_rng(42)
+      print(rng2.random(3))   # [0.77395605 0.43887844 0.85859792]
+      ```
+      Le deuxième appel donne la **suite** de la séquence. Seul un nouveau générateur de même graine repart du début.
+    enonce: |
+      On crée **un seul** générateur `rng = np.random.default_rng(graine)`, puis on l'utilise partout.
+
+      | Loi | Code (`n` tirages) |
+      |---|---|
+      | Uniforme sur $[0, 1[$ | `rng.random(n)` |
+      | Uniforme sur $[a, b[$ | `rng.uniform(a, b, n)` |
+      | Uniforme sur $\llbracket a, b \rrbracket$ | `rng.integers(a, b + 1, n)` |
+      | $\mathcal{B}(N, p)$ | `rng.binomial(N, p, n)` |
+      | Géométrique $\mathcal{G}(p)$ (à valeurs dans $\N^*$) | `rng.geometric(p, n)` |
+      | $\mathcal{P}(\lambda)$ | `rng.poisson(lam, n)` |
+      | $\mathcal{E}(\lambda)$ | `rng.exponential(1 / lam, n)` |
+      | $\mathcal{N}(\mu, \sigma^2)$ | `rng.normal(mu, sigma, n)` |
+
+      Au concours, on rencontre l'ancienne écriture `import numpy.random as rd` puis `rd.random()`, `rd.normal(mu, sigma, n)`, etc. Les arguments sont les mêmes. Seul un nom change, pour les entiers : `rd.randint(a, b + 1, n)`.
+
+      **Simplification assumée** : dans tout le chapitre, on raisonne comme si les nombres produits étaient de vrais tirages indépendants. C'est un modèle, excellent en pratique pour ce générateur, mais pas un théorème.
+    piege: |
+      Trois erreurs classiques :
+      - `rng.exponential` attend l'**espérance** $1/\lambda$, pas $\lambda$ ;
+      - `rng.normal` attend l'**écart-type** $\sigma$, pas la variance ;
+      - recréer le générateur avec la même graine **dans** une boucle donne toujours le même tirage, donc une fausse simulation sans aucun aléa.
+    question:
+      id: q-sim-expo
+      type: qcm
+      enonce: Quelle instruction simule $1000$ durées de vie de loi $\mathcal{E}(0{,}25)$ ?
+      choix:
+        - "`rng.exponential(0.25, 1000)`"
+        - "`rng.normal(4, 4, 1000)`"
+        - "`rng.exponential(4, 1000)`"
+        - "`rng.exponential(1000, 4)`"
+      reponses: [2]
+      explication: |
+        L'argument est l'espérance $\frac{1}{\lambda} = \frac{1}{0{,}25} = 4$. La première instruction simulerait une loi $\mathcal{E}(4)$, d'espérance $0{,}25$.
+
+  - id: inversion
+    titre: Méthode d'inversion de la fonction de répartition
+    intuition: |
+      Avec un tirage uniforme sur $]0, 1[$, on peut fabriquer **n'importe quelle** loi. On choisit une hauteur au hasard sur l'axe des ordonnées, puis on lit l'abscisse correspondante sur la courbe de $F$. Là où $F$ monte vite (forte densité), beaucoup de hauteurs mènent à la même zone : on y tombe donc souvent.
+    exemple: |
+      **Date de défaut.** La durée avant défaut d'un emprunteur suit $\mathcal{E}(0{,}5)$ (en années). Pour $x \geqslant 0$, $F(x) = 1 - e^{-0{,}5x}$, donc $F(x) = u \iff x = -2\ln(1 - u)$. Le tirage $u = 0{,}73$ donne $x = -2\ln(0{,}27) \approx 2{,}62$ ans.
+
+      **Loi discrète.** Une note évolue ainsi : stable avec probabilité $0{,}5$, dégradée avec probabilité $0{,}3$, défaut avec probabilité $0{,}2$. On découpe $[0, 1[$ en $[0\,;\,0{,}5[$, $[0{,}5\,;\,0{,}8[$ et $[0{,}8\,;\,1[$. Le tirage $0{,}73$ tombe dans le deuxième intervalle : la note est dégradée.
+    enonce: |
+      **Théorème (inversion, démontré).** Soit $F$ une fonction de répartition continue, strictement croissante sur un intervalle ouvert $I$, avec $F(I) = {]0, 1[}$. Alors $F$ réalise une bijection de $I$ sur $]0, 1[$. Si $U \hookrightarrow \mathcal{U}(]0, 1[)$, la variable $X = F^{-1}(U)$ a pour fonction de répartition $F$.
+
+      *Preuve.* Soit $x \in I$. Comme $F$ est strictement croissante sur $I$, $F^{-1}(U) \leqslant x \iff U \leqslant F(x)$. Donc $\P(X \leqslant x) = \P(U \leqslant F(x)) = F(x)$, car $F(x) \in {]0, 1[}$. De plus $X$ est à valeurs dans $I$, et $F$ tend vers $0$ et $1$ aux bornes de $I$ : les deux fonctions de répartition coïncident aussi hors de $I$. $\square$
+
+      **Cas discret (démontré).** Soit $X$ à valeurs $x_0 < x_1 < \dots < x_m$ de probabilités $p_0, \dots, p_m$ strictement positives et de somme $1$. On pose $c_{-1} = 0$ et $c_k = p_0 + \dots + p_k$. Si $U \hookrightarrow \mathcal{U}([0, 1[)$, la variable qui vaut $x_k$ lorsque $c_{k-1} \leqslant U < c_k$ a la loi voulue, car $\P(c_{k-1} \leqslant U < c_k) = c_k - c_{k-1} = p_k$.
+
+      **Deux formules à connaître.**
+      - $\mathcal{E}(\lambda)$ : $X = -\frac{1}{\lambda}\ln(1 - U)$. On peut remplacer $1 - U$ par $U$, qui a la même loi.
+      - Pareto, $\P(X > x) = x^{-\gamma}$ pour $x \geqslant 1$ ($\gamma > 0$) : $X = (1 - U)^{-1/\gamma}$.
+    piege: |
+      `rng.random()` peut renvoyer exactement $0$ mais jamais $1$. Écris donc `np.log(1 - u)` et non `np.log(u)` : tu évites $\ln(0)$. Autre limite : la loi normale n'a pas de $F^{-1}$ exprimable avec les fonctions usuelles. On utilise `rng.normal`.
+    question:
+      id: q-sim-inversion
+      type: numerique
+      enonce: On simule $X \hookrightarrow \mathcal{E}(2)$ par $X = -\frac{1}{2}\ln(1 - U)$. Quelle valeur donne le tirage $U = 0{,}75$ (à $10^{-3}$ près) ?
+      reponse: 0.693
+      tolerance: 0.002
+      explication: |
+        $X = -\frac{1}{2}\ln(0{,}25) = \frac{1}{2}\ln 4 = \ln 2 \approx 0{,}693$.
+
+  - id: monte-carlo-ic
+    titre: Estimation Monte-Carlo, erreur standard et intervalle de confiance
+    viz: monte-carlo-convergence
+    intuition: |
+      Une intégrale est souvent une espérance déguisée, et une espérance s'estime par une moyenne. Le prix d'une option, une probabilité de ruine ou l'aire d'une surface se calculent donc de la même façon : on simule, on moyenne, on donne la marge d'erreur.
+    exemple: |
+      **Estimer $\pi$.** Soit $U, V$ indépendantes de loi $\mathcal{U}([0, 1])$ et $Y = 4 \times \mathbf{1}_{\{U^2 + V^2 \leqslant 1\}}$. Le quart de disque a pour aire $\frac{\pi}{4}$, donc $\E(Y) = \pi$. L'indicatrice suit une loi de Bernoulli de paramètre $\frac{\pi}{4}$, d'où
+      $$\sigma(Y) = 4\sqrt{\tfrac{\pi}{4}\left(1 - \tfrac{\pi}{4}\right)} \approx 1{,}642.$$
+      Avec $n = 10\,000$ points, l'erreur standard vaut $\frac{1{,}642}{100} \approx 0{,}0164$ et la marge à $95\,\%$ environ $0{,}032$. On n'obtient qu'**une décimale fiable** de $\pi$ !
+    enonce: |
+      Soit $Y$ une variable admettant une espérance $m = \E(Y)$ et une variance $\sigma^2 > 0$, et $Y_1, \dots, Y_n$ **indépendantes, de même loi** que $Y$.
+
+      - **Estimateur** : $\overline{Y}_n = \frac{1}{n}\sum_{i=1}^n Y_i$. Il est sans biais, $\E(\overline{Y}_n) = m$, et $\V(\overline{Y}_n) = \frac{\sigma^2}{n}$ *(démontré par linéarité et indépendance)*.
+      - **Erreur standard** : $\sigma(\overline{Y}_n) = \frac{\sigma}{\sqrt{n}}$, estimée par $\frac{S_n}{\sqrt{n}}$ avec $S_n^2 = \frac{1}{n-1}\sum_{i=1}^n (Y_i - \overline{Y}_n)^2$.
+      - **Intervalle de confiance asymptotique à $95\,\%$** *(TLC et lemme de Slutsky, admis ; Slutsky est hors programme strict)* :
+        $$\left[\overline{Y}_n - 1{,}96\,\frac{S_n}{\sqrt{n}}\ ;\ \overline{Y}_n + 1{,}96\,\frac{S_n}{\sqrt{n}}\right].$$
+      - **Nombre de simulations** pour une marge $\varepsilon$ : $n \geqslant \left(\frac{1{,}96\,\sigma}{\varepsilon}\right)^2$.
+
+      **Application aux intégrales.** Si $g$ est continue sur $[a, b]$ et $U \hookrightarrow \mathcal{U}([a, b])$, le théorème de transfert donne $\int_a^b g(x)\,dx = (b - a)\,\E(g(U))$. On moyenne donc $(b - a)\,g(U_i)$.
+
+      **Vitesse.** L'erreur décroît en $\frac{1}{\sqrt{n}}$ : pour gagner **une** décimale, il faut $100$ fois plus de simulations. C'est lent. Mais cette vitesse ne dépend pas du nombre de variables, ce qui rend la méthode irremplaçable pour un portefeuille de $50$ actifs.
+    piege: |
+      Ne confonds pas l'écart-type $S_n$ des **gains simulés**, qui se stabilise autour de $\sigma$, et l'erreur standard $\frac{S_n}{\sqrt{n}}$ de leur **moyenne**, qui tend vers $0$. Et si $Y$ n'a pas de variance (queue de Pareto avec $\gamma \leqslant 2$), le TLC ne s'applique pas : l'intervalle affiché est trompeur.
+    question:
+      id: q-sim-taille
+      type: numerique
+      enonce: Une première simulation de $n = 10\,000$ trajectoires donne une marge d'erreur de $0{,}40$ EUR. Combien de trajectoires faut-il au total pour ramener cette marge à $0{,}10$ EUR ?
+      reponse: 160000
+      tolerance: 0
+      explication: |
+        On veut diviser la marge par $4$. Elle est proportionnelle à $\frac{1}{\sqrt{n}}$, donc il faut multiplier $n$ par $4^2 = 16$, soit $160\,000$ trajectoires.
+
+  - id: visualiser-convergence
+    titre: Voir la LGN et le TLC, et mesurer l'erreur sur une VaR
+    intuition: |
+      Deux graphiques suffisent à contrôler une simulation. Le premier trace la moyenne courante $\overline{Y}_n$ en fonction de $n$ : elle doit se stabiliser (LGN). Le second trace l'histogramme de nombreuses moyennes centrées réduites : il doit épouser la cloche gaussienne (TLC).
+    exemple: |
+      **VaR à $99\,\%$ d'une perte $L \hookrightarrow \mathcal{N}(0, 1)$.** La valeur exacte est $q = 2{,}326$ et la densité y vaut $\varphi(q) \approx 0{,}02665$. Avec $n = 10\,000$ pertes simulées, l'erreur standard du quantile empirique vaut environ
+      $$\frac{1}{0{,}02665}\sqrt{\frac{0{,}99 \times 0{,}01}{10\,000}} \approx 0{,}037.$$
+      Pour comparaison, l'erreur standard de la moyenne n'est que de $\frac{1}{100} = 0{,}010$ : un quantile extrême est presque quatre fois plus difficile à estimer.
+    enonce: |
+      **Moyenne courante.** Si `y` contient les $n$ tirages, `np.cumsum(y) / np.arange(1, n + 1)` contient $\overline{Y}_1, \dots, \overline{Y}_n$. On ajoute les courbes $m \pm 1{,}96\,\frac{\sigma}{\sqrt{k}}$ : à **chaque rang $k$ fixé** assez grand, la probabilité d'être dans la bande est proche de $0{,}95$.
+
+      **Histogramme du TLC.** On simule une matrice `Y` de $M$ lignes et $n$ colonnes. `Y.mean(axis=1)` donne $M$ moyennes indépendantes. On trace l'histogramme de $\sqrt{n}\,\frac{\overline{Y}_n - m}{\sigma}$ avec `density=True` et on superpose $\varphi$.
+
+      **Quantile empirique (admis, hors programme ECG).** Si $L$ possède une densité $f$ continue et strictement positive au voisinage de son quantile $q_\alpha$, le quantile empirique $\widehat{q}_n$ vérifie
+      $$\sqrt{n}\,(\widehat{q}_n - q_\alpha) \xrightarrow{\mathcal{L}} \mathcal{N}\!\left(0\,,\ \frac{\alpha(1 - \alpha)}{f(q_\alpha)^2}\right).$$
+      Plus la densité est faible au quantile (queue de distribution), plus l'erreur est grande.
+    piege: |
+      La bande $m \pm 1{,}96\,\frac{\sigma}{\sqrt{k}}$ est centrée sur la vraie valeur $m$ ; l'intervalle de confiance, lui, est centré sur l'estimation $\overline{Y}_n$. En moyenne, **un intervalle de confiance sur vingt** ne contient pas $m$, et c'est normal. En revanche, relancer avec d'autres graines jusqu'à obtenir « le bon » chiffre est une faute de méthode : on fixe la graine **avant** de regarder le résultat.
+    question:
+      id: q-sim-couverture
+      type: numerique
+      enonce: On construit $400$ intervalles de confiance à $95\,\%$ à partir de simulations indépendantes, avec $n$ grand. Combien, en moyenne, **ne** contiennent **pas** la vraie valeur ?
+      reponse: 20
+      tolerance: 0
+      explication: |
+        Chaque intervalle manque la vraie valeur avec une probabilité proche de $5\,\%$. Le nombre d'échecs suit à peu près $\mathcal{B}(400\,;\,0{,}05)$, d'espérance $400 \times 0{,}05 = 20$.
+
+methodes:
+  - id: m-sim-inversion
+    si: On te demande de simuler une loi à partir d'une uniforme.
+    alors: |
+      1) Calcule $F(x)$ sur l'intervalle utile $I$. 2) Vérifie que $F$ est continue et strictement croissante sur $I$. 3) Résous $F(x) = u$ pour $u \in {]0, 1[}$. 4) Conclus que $F^{-1}(U)$ suit la loi voulue, en rédigeant $\P(F^{-1}(U) \leqslant x) = \P(U \leqslant F(x)) = F(x)$.
+  - id: m-sim-integrale
+    si: On te demande d'approcher une intégrale $\int_a^b g(x)\,dx$ par simulation.
+    alors: |
+      Écris-la $(b - a)\,\E(g(U))$ avec $U \hookrightarrow \mathcal{U}([a, b])$ par le théorème de transfert, vérifie que $g(U)$ admet une variance, puis code `y = (b - a) * g(rng.uniform(a, b, n))` et renvoie `np.mean(y)`.
+  - id: m-sim-ic
+    si: On te demande la précision d'un résultat Monte-Carlo.
+    alors: |
+      Calcule `se = np.std(y, ddof=1) / np.sqrt(n)`, donne l'intervalle $[\bar{y}_n \pm 1{,}96 \times \mathrm{se}]$ et cite le TLC avec ses hypothèses : tirages indépendants, de même loi, avec une variance finie non nulle.
+  - id: m-sim-n
+    si: On te demande combien de simulations lancer pour une marge $\varepsilon$.
+    alors: |
+      Lance un essai pilote pour estimer $\sigma$ par $s$, puis prends le plus petit entier $n \geqslant \left(\frac{1{,}96\,s}{\varepsilon}\right)^2$. Diviser $\varepsilon$ par $10$ multiplie $n$ par $100$.

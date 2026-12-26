@@ -1,0 +1,24 @@
+resume: "Simuler, moyenner, donner la marge d'erreur : la loi des grands nombres garantit la convergence, le théorème limite central en donne la vitesse, en 1/√n."
+sections:
+  - titre: Générateur et lois usuelles
+    statut: simplifie
+    contenu: |
+      `rng = np.random.default_rng(graine)`, créé une seule fois. Attention aux paramètres : `rng.exponential` attend $\frac{1}{\lambda}$, `rng.normal` attend l'écart-type, `rng.integers(a, b + 1)` exclut la borne haute. On traite les nombres pseudo-aléatoires comme de vrais tirages indépendants.
+  - titre: Méthode d'inversion
+    statut: demontre
+    contenu: |
+      $F$ continue, strictement croissante de $I$ sur $]0, 1[$ et $U \hookrightarrow \mathcal{U}(]0, 1[)$ : $\P(F^{-1}(U) \leqslant x) = \P(U \leqslant F(x)) = F(x)$.
+      - $\mathcal{E}(\lambda)$ : $-\frac{1}{\lambda}\ln(1 - U)$.
+      - Densité $2x$ sur $[0, 1]$ : $\sqrt{U}$.
+      - Loi discrète : comparer $U$ aux probabilités cumulées.
+  - titre: Estimateur Monte-Carlo
+    statut: demontre
+    contenu: |
+      Tirages indépendants, de même loi, de variance $\sigma^2$ : $\E(\overline{Y}_n) = m$ et $\V(\overline{Y}_n) = \frac{\sigma^2}{n}$. Pour une intégrale : $\int_a^b g = (b - a)\,\E(g(U))$, $U \hookrightarrow \mathcal{U}([a, b])$.
+  - titre: Précision
+    statut: admis
+    contenu: |
+      IC asymptotique à $95\,\%$ : $\left[\overline{Y}_n \pm 1{,}96\,\frac{S_n}{\sqrt{n}}\right]$. Nombre de tirages : $n \geqslant \left(\frac{1{,}96\,\sigma}{\varepsilon}\right)^2$. Un quantile extrême est plus difficile à estimer qu'une moyenne.
+  - titre: Limites
+    contenu: |
+      L'intervalle ne couvre que l'erreur de simulation, jamais l'erreur de modèle. Il est faux si les tirages sont dépendants ou si la variance est infinie.

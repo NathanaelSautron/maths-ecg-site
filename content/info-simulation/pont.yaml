@@ -1,0 +1,25 @@
+pont:
+  titre: Monte-Carlo dans une salle de marché
+  sections:
+    - titre: "Quelle probabilité simuler ? Historique ou risque-neutre"
+      horsProgramme: true
+      contenu: |
+        La même technique sert à deux métiers différents, avec deux probabilités différentes.
+        - **Mesurer un risque** (VaR, Expected Shortfall) : on simule sous la **probabilité historique**, avec le rendement réellement attendu des actifs. La question est « que peut-il arriver ? ».
+        - **Valoriser une option** : on simule sous la **probabilité risque-neutre**, où tout actif rapporte en moyenne le taux sans risque. La question est « combien coûte la couverture ? ».
+
+        Mélanger les deux est une erreur de fond : une probabilité risque-neutre n'est **pas** une prévision.
+    - titre: VaR et Expected Shortfall par simulation
+      horsProgramme: true
+      contenu: |
+        On simule $n$ pertes $L_1, \dots, L_n$, on les trie, puis on lit le quantile empirique pour la VaR et on moyenne les pertes au-delà pour l'Expected Shortfall (chapitre 8.4). À $99\,\%$ avec $n = 10\,000$, l'Expected Shortfall repose sur $100$ valeurs seulement. Il faut donc toujours donner une marge d'erreur, par exemple en répétant la simulation avec des graines différentes.
+    - titre: "Limites : ce que Monte-Carlo ne corrige pas"
+      contenu: |
+        - **Hypothèse d'indépendance** : si les tirages sont corrélés, $\V(\overline{Y}_n) \neq \frac{\sigma^2}{n}$ et l'intervalle est faux.
+        - **Queues épaisses** : sans variance finie, le TLC ne s'applique plus.
+        - **Événements rares** : pour estimer une probabilité $p = 10^{-4}$ à $10\,\%$ près, à $95\,\%$, il faut environ $\frac{1{,}96^2(1 - p)}{0{,}1^2\,p} \approx 3{,}8$ millions de tirages.
+        - **Modèle faux** : une infinité de simulations d'un mauvais modèle donne un résultat très précis et faux.
+    - titre: En apprentissage automatique
+      horsProgramme: true
+      contenu: |
+        La descente de gradient stochastique est une méthode de Monte-Carlo. À chaque pas, on remplace le gradient moyen sur tout le jeu de données par le gradient moyen sur un petit lot tiré au hasard. L'estimateur est sans biais et sa variance diminue comme l'inverse de la taille du lot (tirages indépendants).

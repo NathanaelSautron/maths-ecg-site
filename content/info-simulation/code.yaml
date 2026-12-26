@@ -1,0 +1,167 @@
+code:
+  - id: py-sim-inversion
+    langage: python
+    titre: Simuler par inversion une loi exponentielle et une loi discrète
+    consigne: |
+      Complète les deux fonctions sans utiliser `rng.exponential` ni `rng.choice` :
+      1. `simule_expo(lam, n, rng)` renvoie $n$ réalisations de $\mathcal{E}(\lambda)$ ;
+      2. `simule_discrete(valeurs, probas, n, rng)` renvoie $n$ réalisations de la loi discrète donnée. Aide : `np.cumsum(probas)` donne les seuils cumulés.
+    code: |
+      import numpy as np
+
+      def simule_expo(lam, n, rng):
+          u = rng.random(n)
+          # À COMPLÉTER : inverser F(x) = 1 - exp(-lam * x)
+          return u
+
+      def simule_discrete(valeurs, probas, n, rng):
+          seuils = np.cumsum(probas)
+          x = np.zeros(n)
+          for i in range(n):
+              u = rng.random()
+              k = 0
+              # À COMPLÉTER : avancer k tant que u dépasse le seuil numéro k
+              x[i] = valeurs[k]
+          return x
+
+      rng = np.random.default_rng(42)
+      durees = simule_expo(0.5, 100000, rng)
+      notes = simule_discrete([0, 1, 2], [0.5, 0.3, 0.2], 50000, rng)
+      print("Durée moyenne :", durees.mean(), "(théorie : 2)")
+      print("Note moyenne  :", notes.mean(), "(théorie : 0.7)")
+    solution: |
+      import numpy as np
+
+      def simule_expo(lam, n, rng):
+          u = rng.random(n)
+          return -np.log(1 - u) / lam
+
+      def simule_discrete(valeurs, probas, n, rng):
+          seuils = np.cumsum(probas)
+          x = np.zeros(n)
+          for i in range(n):
+              u = rng.random()
+              k = 0
+              while k < len(valeurs) - 1 and u >= seuils[k]:
+                  k = k + 1
+              x[i] = valeurs[k]
+          return x
+
+      rng = np.random.default_rng(42)
+      durees = simule_expo(0.5, 100000, rng)
+      notes = simule_discrete([0, 1, 2], [0.5, 0.3, 0.2], 50000, rng)
+      print("Durée moyenne :", durees.mean(), "(théorie : 2)")
+      print("Note moyenne  :", notes.mean(), "(théorie : 0.7)")
+    test: |
+      assert np.min(durees) >= 0, "une durée est positive"
+      assert abs(durees.mean() - 2) < 0.04, "l'espérance doit être proche de 2"
+      assert abs(np.mean(durees > 2) - np.exp(-1)) < 0.01, "P(X > 2) doit être proche de exp(-1)"
+      assert abs(np.mean(notes == 0) - 0.5) < 0.015
+      assert abs(np.mean(notes == 1) - 0.3) < 0.015
+      assert abs(np.mean(notes == 2) - 0.2) < 0.015
+
+  - id: py-sim-call
+    langage: python
+    titre: Prix d'un call par Monte-Carlo avec intervalle de confiance
+    consigne: |
+      Complète `call_mc(S0, K, r, sigma, T, n, rng)`. La fonction simule $S_T = S_0\exp\left((r - \frac{\sigma^2}{2})T + \sigma\sqrt{T}\,Z\right)$ sous la probabilité risque-neutre, puis renvoie le prix estimé, la borne basse et la borne haute de l'intervalle de confiance asymptotique à $95\,\%$.
+    code: |
+      import numpy as np
+
+      def call_mc(S0, K, r, sigma, T, n, rng):
+          z = rng.normal(0, 1, n)
+          # À COMPLÉTER : cours final, gains actualisés, moyenne et marge
+          prix = 0.0
+          marge = 0.0
+          return prix, prix - marge, prix + marge
+
+      rng = np.random.default_rng(42)
+      prix, bas, haut = call_mc(100, 100, 0.02, 0.2, 1, 100000, rng)
+      print(f"Prix : {prix:.3f} EUR, IC à 95 % : [{bas:.3f} ; {haut:.3f}]")
+    solution: |
+      import numpy as np
+
+      def call_mc(S0, K, r, sigma, T, n, rng):
+          z = rng.normal(0, 1, n)
+          ST = S0 * np.exp((r - sigma**2 / 2) * T + sigma * np.sqrt(T) * z)
+          y = np.exp(-r * T) * np.maximum(ST - K, 0)
+          prix = np.mean(y)
+          marge = 1.96 * np.std(y, ddof=1) / np.sqrt(n)
+          return prix, prix - marge, prix + marge
+
+      rng = np.random.default_rng(42)
+      prix, bas, haut = call_mc(100, 100, 0.02, 0.2, 1, 100000, rng)
+      print(f"Prix : {prix:.3f} EUR, IC à 95 % : [{bas:.3f} ; {haut:.3f}]")
+    test: |
+      assert abs(prix - 8.916) < 0.25, "le prix exact est 8,916 EUR"
+      assert abs((haut - bas) / 2 - 0.0855) < 0.003, "la marge doit être proche de 0,0855"
+      assert abs((haut + bas) / 2 - prix) < 1e-9, "l'intervalle est centré sur l'estimation"
+
+  - id: py-sim-convergence
+    langage: python
+    titre: Moyenne courante, bande à 95 % et taux de couverture
+    consigne: |
+      On estime $\pi$ avec $Y = 4 \times \mathbf{1}_{\{U^2 + V^2 \leqslant 1\}}$.
+      1. Calcule la moyenne courante `moy` de $Y$ sur $20\,000$ points, puis observe le graphique.
+      2. Complète `couverture(M, n, rng)` : la fonction construit $M$ intervalles à $95\,\%$, chacun à partir de $n$ points, et renvoie la proportion d'intervalles qui contiennent $\pi$.
+    code: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      rng = np.random.default_rng(7)
+      n = 20000
+      y = 4.0 * (rng.random(n)**2 + rng.random(n)**2 <= 1)
+      k = np.arange(1, n + 1)
+      # À COMPLÉTER : moyenne courante avec np.cumsum
+      moy = np.zeros(n)
+
+      def couverture(M, n, rng):
+          # À COMPLÉTER : compter les intervalles qui contiennent pi
+          return 0.0
+
+      sigma = 4 * np.sqrt(np.pi / 4 * (1 - np.pi / 4))
+      plt.plot(k, moy)
+      plt.plot(k, np.pi + 1.96 * sigma / np.sqrt(k), "r--")
+      plt.plot(k, np.pi - 1.96 * sigma / np.sqrt(k), "r--")
+      plt.ylim(2.9, 3.4)
+      plt.xlabel("n")
+      plt.title("Moyenne courante et bande à 95 %")
+      plt.show()
+      print("Estimation finale :", moy[-1])
+      taux = couverture(2000, 1000, rng)
+      print("Taux de couverture :", taux)
+    solution: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      rng = np.random.default_rng(7)
+      n = 20000
+      y = 4.0 * (rng.random(n)**2 + rng.random(n)**2 <= 1)
+      k = np.arange(1, n + 1)
+      moy = np.cumsum(y) / k
+
+      def couverture(M, n, rng):
+          succes = 0
+          for j in range(M):
+              y = 4.0 * (rng.random(n)**2 + rng.random(n)**2 <= 1)
+              m = np.mean(y)
+              marge = 1.96 * np.std(y, ddof=1) / np.sqrt(n)
+              if m - marge <= np.pi and np.pi <= m + marge:
+                  succes = succes + 1
+          return succes / M
+
+      sigma = 4 * np.sqrt(np.pi / 4 * (1 - np.pi / 4))
+      plt.plot(k, moy)
+      plt.plot(k, np.pi + 1.96 * sigma / np.sqrt(k), "r--")
+      plt.plot(k, np.pi - 1.96 * sigma / np.sqrt(k), "r--")
+      plt.ylim(2.9, 3.4)
+      plt.xlabel("n")
+      plt.title("Moyenne courante et bande à 95 %")
+      plt.show()
+      print("Estimation finale :", moy[-1])
+      taux = couverture(2000, 1000, rng)
+      print("Taux de couverture :", taux)
+    test: |
+      assert abs(moy[-1] - np.mean(y)) < 1e-9, "la dernière moyenne courante est la moyenne de tous les points"
+      assert abs(moy[-1] - np.pi) < 0.06, "l'estimation doit être proche de pi"
+      assert abs(taux - 0.95) < 0.025, "le taux de couverture doit être proche de 95 %"

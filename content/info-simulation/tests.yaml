@@ -1,0 +1,155 @@
+entree:
+  - id: e-sim-unif
+    type: numerique
+    enonce: Soit $U \hookrightarrow \mathcal{U}([0, 1])$. Que vaut $\P(0{,}2 \leqslant U \leqslant 0{,}7)$ ?
+    reponse: 0.5
+    tolerance: 0.001
+    explication: |
+      Pour la loi uniforme sur $[0, 1]$, la probabilité d'un intervalle est sa longueur, $0{,}7 - 0{,}2 = 0{,}5$.
+  - id: e-sim-expo
+    type: qcm
+    enonce: Quelle est la fonction de répartition de $\mathcal{E}(\lambda)$ sur $\R_+$ ?
+    choix:
+      - $e^{-\lambda x}$
+      - $1 - e^{-\lambda x}$
+      - $\lambda e^{-\lambda x}$
+      - $1 - \lambda e^{-x}$
+    reponses: [1]
+    explication: |
+      $F(x) = \int_0^x \lambda e^{-\lambda t}\,dt = 1 - e^{-\lambda x}$. La troisième réponse est la densité.
+  - id: e-sim-varmoy
+    type: numerique
+    enonce: Des variables indépendantes de même loi ont une variance égale à $9$. Quel est l'écart-type de la moyenne de $100$ d'entre elles ?
+    reponse: 0.3
+    tolerance: 0.001
+    explication: |
+      $\sigma(\overline{Y}_{100}) = \frac{\sqrt{9}}{\sqrt{100}} = 0{,}3$.
+  - id: e-sim-transfert
+    type: numerique
+    enonce: Soit $U \hookrightarrow \mathcal{U}([0, 1])$. Que vaut $\E(3U^2)$ ?
+    reponse: 1
+    tolerance: 0.001
+    explication: |
+      Par le théorème de transfert, $\E(3U^2) = \int_0^1 3x^2\,dx = 1$.
+  - id: e-sim-lgn
+    type: vraifaux
+    enonce: La loi faible des grands nombres donne la vitesse de convergence de $\overline{Y}_n$ vers $\E(Y)$.
+    reponse: false
+    explication: |
+      Faux. Elle affirme seulement la convergence en probabilité. C'est le théorème limite central qui fait apparaître l'échelle $\frac{1}{\sqrt{n}}$.
+
+sortie:
+  - id: s-sim-graine
+    etape: generateur-graine
+    type: vraifaux
+    enonce: Deux générateurs créés par `np.random.default_rng(5)` et interrogés par les mêmes appels, dans le même ordre, produisent la même suite de nombres.
+    reponse: true
+    explication: |
+      Vrai. Le générateur est déterministe : la graine fixe toute la suite.
+  - id: s-sim-normal
+    etape: generateur-graine
+    type: qcm
+    enonce: Quelle instruction simule $n$ tirages de $\mathcal{N}(5, 9)$, où $9$ est la variance ?
+    choix:
+      - "`rng.normal(5, 3, n)`"
+      - "`rng.normal(5, 9, n)`"
+      - "`rng.normal(9, 5, n)`"
+      - "`3 + 5 * rng.normal(0, 1, n)`"
+    reponses: [0]
+    explication: |
+      `rng.normal` attend l'écart-type $\sqrt{9} = 3$. L'écriture `5 + 3 * rng.normal(0, 1, n)` conviendrait aussi.
+  - id: s-sim-boucle
+    etape: generateur-graine
+    type: qcm
+    enonce: Que se passe-t-il si l'on écrit `rng = np.random.default_rng(0)` à l'intérieur d'une boucle, juste avant `x[i] = rng.random()` ?
+    choix:
+      - Les valeurs de `x` sont indépendantes
+      - Python renvoie une erreur
+      - Les valeurs de `x` sont triées
+      - Toutes les valeurs de `x` sont égales
+    reponses: [3]
+    explication: |
+      Le générateur repart à chaque tour du même état : le premier tirage est toujours le même.
+  - id: s-sim-inv-calc
+    etape: inversion
+    type: numerique
+    enonce: On simule la loi de densité $2x$ sur $[0, 1]$ par inversion. Quelle valeur donne le tirage $U = 0{,}81$ ?
+    reponse: 0.9
+    tolerance: 0.001
+    explication: |
+      $F(x) = x^2$ sur $[0, 1]$, donc $F^{-1}(u) = \sqrt{u}$ et $\sqrt{0{,}81} = 0{,}9$.
+  - id: s-sim-inv-pareto
+    etape: inversion
+    type: numerique
+    enonce: Une perte vérifie $\P(X > x) = x^{-2}$ pour $x \geqslant 1$. Par inversion, quelle valeur donne le tirage $U = 0{,}96$ ?
+    reponse: 5
+    tolerance: 0.001
+    explication: |
+      $X = (1 - U)^{-1/2} = \frac{1}{\sqrt{0{,}04}} = \frac{1}{0{,}2} = 5$.
+  - id: s-sim-inv-discrete
+    etape: inversion
+    type: qcm
+    enonce: On a $\P(X = 1) = 0{,}2$, $\P(X = 2) = 0{,}5$ et $\P(X = 3) = 0{,}3$. Par inversion (valeurs rangées dans l'ordre croissant), que donne $U = 0{,}65$ ?
+    choix:
+      - $X = 1$
+      - $X = 2$
+      - $X = 3$
+      - On ne peut pas conclure
+    reponses: [1]
+    explication: |
+      Les cumuls sont $0{,}2$, $0{,}7$ et $1$. Comme $0{,}2 \leqslant 0{,}65 < 0{,}7$, on obtient $X = 2$.
+  - id: s-sim-se
+    etape: monte-carlo-ic
+    type: numerique
+    enonce: Sur $n = 2\,500$ simulations, l'écart-type empirique des gains est $20$ EUR. Quelle est l'erreur standard de la moyenne, en EUR ?
+    reponse: 0.4
+    tolerance: 0.001
+    explication: |
+      $\frac{20}{\sqrt{2\,500}} = \frac{20}{50} = 0{,}4$ EUR.
+  - id: s-sim-n
+    etape: monte-carlo-ic
+    type: numerique
+    enonce: L'écart-type des gains est $10$ EUR. Quel est le plus petit nombre de simulations donnant une marge à $95\,\%$ d'au plus $0{,}20$ EUR (quantile $1{,}96$) ?
+    reponse: 9604
+    tolerance: 0
+    explication: |
+      $n \geqslant \left(\frac{1{,}96 \times 10}{0{,}20}\right)^2 = 98^2 = 9\,604$.
+  - id: s-sim-integrale
+    etape: monte-carlo-ic
+    type: qcm
+    enonce: "Soit `u = rng.uniform(0, 3, n)`, avec `n` grand. Quelle expression approche $\\int_0^3 e^{-x^2}\\,dx$ ?"
+    choix:
+      - "`np.mean(np.exp(-u**2))`"
+      - "`np.sum(np.exp(-u**2))`"
+      - "`3 * np.mean(np.exp(-u**2))`"
+      - "`np.mean(np.exp(-u**2)) / 3`"
+    reponses: [2]
+    explication: |
+      $\int_0^3 g(x)\,dx = (3 - 0)\,\E(g(U))$ avec $U \hookrightarrow \mathcal{U}([0, 3])$. Il ne faut pas oublier le facteur $b - a = 3$.
+  - id: s-sim-modele
+    etape: monte-carlo-ic
+    type: vraifaux
+    enonce: Si l'intervalle de confiance Monte-Carlo est très étroit, alors le prix obtenu est nécessairement proche du prix de marché.
+    reponse: false
+    explication: |
+      Faux. L'intervalle mesure l'erreur de simulation, pas l'erreur de modèle. On peut converger avec précision vers un prix faux.
+  - id: s-sim-decimale
+    etape: visualiser-convergence
+    type: numerique
+    enonce: Par combien faut-il multiplier le nombre de simulations pour diviser la marge d'erreur par $5$ ?
+    reponse: 25
+    tolerance: 0
+    explication: |
+      La marge est proportionnelle à $\frac{1}{\sqrt{n}}$ : il faut multiplier $n$ par $5^2 = 25$.
+  - id: s-sim-quantile
+    etape: visualiser-convergence
+    type: qcm
+    enonce: Pourquoi la VaR à $99\,\%$ estimée par simulation est-elle moins précise que la moyenne, pour une perte de loi $\mathcal{N}(0, 1)$ et un même nombre de tirages ?
+    choix:
+      - Parce que la densité est faible autour du quantile, donc peu de tirages tombent dans cette zone
+      - Parce que la loi des grands nombres ne s'applique pas à la loi normale
+      - Parce que le quantile empirique n'est pas calculable en Python
+      - Parce que la variance de la perte est infinie
+    reponses: [0]
+    explication: |
+      L'erreur standard du quantile est environ $\frac{1}{f(q_\alpha)}\sqrt{\frac{\alpha(1 - \alpha)}{n}}$ : elle est grande quand $f(q_\alpha)$ est petite (résultat admis, hors programme ECG).
