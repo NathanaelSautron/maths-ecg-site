@@ -1,0 +1,148 @@
+exercices:
+  - id: ex-fct-limites
+    palier: 1
+    minutes: 12
+    titre: Limites et prolongement
+    enonce: |
+      1. Calculer $\lim_{x \to 0} \frac{e^{3x} - 1}{x}$ et $\lim_{x \to +\infty} \frac{x^2 + \ln x}{2x^2 - x}$.
+      2. Calculer $\lim_{x \to +\infty}\left(\sqrt{x^2 + 4x} - x\right)$.
+      3. On pose $f(x) = x\ln x$ pour $x > 0$. Montrer que $f$ se prolonge par continuité en $0$. Le prolongement est-il dérivable en $0$ ?
+    indices:
+      - |
+        Pour la première limite, fais apparaître $\frac{e^{u} - 1}{u}$ avec $u = 3x$. Pour la deuxième, factorise par $x^2$.
+      - |
+        Pour la racine, multiplie et divise par la quantité conjuguée $\sqrt{x^2 + 4x} + x$.
+      - |
+        Pour la dérivabilité, étudie le taux d'accroissement $\frac{f(x) - f(0)}{x - 0}$.
+    correction: |
+      1. $\frac{e^{3x} - 1}{x} = 3 \times \frac{e^{3x} - 1}{3x} \to 3$. Pour $x > 1$, $\frac{x^2 + \ln x}{2x^2 - x} = \frac{1 + \frac{\ln x}{x^2}}{2 - \frac1x} \to \frac12$, car $\frac{\ln x}{x^2} \to 0$ par croissances comparées.
+      2. Pour $x > 0$,
+         $$\sqrt{x^2 + 4x} - x = \frac{4x}{\sqrt{x^2 + 4x} + x} = \frac{4}{\sqrt{1 + \frac4x} + 1} \to 2.$$
+      3. Par croissances comparées, $x\ln x \to 0$ quand $x \to 0^+$. On prolonge donc $f$ par continuité en posant $f(0) = 0$. Pour $x > 0$, $\frac{f(x) - f(0)}{x} = \ln x \to -\infty$. Le prolongement n'est pas dérivable en $0$ : sa courbe y a une demi-tangente verticale.
+    bareme:
+      - critere: Limites $3$ et $\frac12$ justifiées
+        points: 4
+      - critere: Quantité conjuguée et limite $2$
+        points: 3
+      - critere: Prolongement par $0$ et non-dérivabilité par le taux d'accroissement
+        points: 3
+    etapes: [limites-continuite, rolle-taf]
+
+  - id: ex-fct-etude
+    palier: 2
+    minutes: 22
+    titre: Étude complète d'une fonction et nombre de solutions
+    enonce: |
+      Soit $f$ la fonction définie sur $\R_+$ par $f(x) = x\,e^{-x}$. Elle modélise le bénéfice d'un produit $x$ années après son lancement.
+      1. Étudier les variations de $f$ et sa limite en $+\infty$.
+      2. Étudier la convexité de $f$ et déterminer son point d'inflexion.
+      3. Soit $m \in \R$. Déterminer, selon $m$, le nombre de solutions de l'équation $f(x) = m$ sur $\R_+$.
+      4. Montrer que, pour tout $x \geqslant 0$, $f(x) \leqslant x$, et interpréter graphiquement.
+    indices:
+      - |
+        $f'(x) = (1 - x)e^{-x}$. Son signe est celui de $1 - x$.
+      - |
+        $f''(x) = (x - 2)e^{-x}$.
+      - |
+        Applique le théorème de la bijection sur $[0, 1]$, puis sur $[1, +\infty[$.
+    correction: |
+      1. $f$ est dérivable sur $\R_+$ comme produit, et $f'(x) = (1 - x)e^{-x}$, du signe de $1 - x$. $f$ est donc strictement croissante sur $[0, 1]$, strictement décroissante sur $[1, +\infty[$, avec un maximum $f(1) = \frac1e \approx 0{,}368$. De plus $f(0) = 0$ et $f(x) = \frac{x}{e^x} \to 0$ en $+\infty$ par croissances comparées.
+      2. $f''(x) = -e^{-x} - (1 - x)e^{-x} = (x - 2)e^{-x}$. $f$ est concave sur $[0, 2]$ et convexe sur $[2, +\infty[$. $f''$ s'annule en changeant de signe en $2$ : le point d'inflexion est $\left(2\,;\,2e^{-2}\right)$, avec $2e^{-2} \approx 0{,}271$. Le bénéfice décroît alors le plus vite.
+      3. $f$ est continue et strictement croissante sur $[0, 1]$ : elle réalise une bijection de $[0, 1]$ sur $\left[0, \frac1e\right]$. Elle est continue et strictement décroissante sur $[1, +\infty[$ : elle réalise une bijection de $[1, +\infty[$ sur $\left]0, \frac1e\right]$. D'où :
+         - si $m < 0$ ou $m > \frac1e$ : aucune solution ;
+         - si $m = 0$ : une seule solution, $x = 0$ ;
+         - si $0 < m < \frac1e$ : exactement deux solutions, une dans $]0, 1[$ et une dans $]1, +\infty[$ ;
+         - si $m = \frac1e$ : une seule solution, $x = 1$.
+      4. Pour $x \geqslant 0$, $e^{-x} \leqslant 1$ et $x \geqslant 0$, donc $f(x) \leqslant x$. Comme $f(0) = 0$ et $f'(0) = 1$, la droite $y = x$ est la tangente à la courbe en $0$ : la courbe reste sous cette tangente sur tout $\R_+$.
+    bareme:
+      - critere: Variations, maximum $\frac1e$ et limite nulle
+        points: 3
+      - critere: Convexité et point d'inflexion $(2\,;\,2e^{-2})$
+        points: 2.5
+      - critere: Théorème de la bijection sur les deux intervalles et discussion complète
+        points: 3.5
+      - critere: Inégalité et tangente en $0$
+        points: 1
+    etapes: [tvi-bijection, convexite-jensen]
+
+  - id: ex-fct-implicite
+    palier: 3
+    minutes: 28
+    titre: Une suite définie implicitement
+    origine: type concours
+    enonce: |
+      Pour tout $n \in \N^*$, on pose $f_n(x) = x^n + x - 1$ pour $x \in [0, 1]$.
+      1. Montrer que l'équation $f_n(x) = 0$ admet une unique solution $u_n$ dans $[0, 1]$, et que $u_n \in {]0, 1[}$. Calculer $u_1$ et $u_2$.
+      2. Montrer que $f_{n+1}(u_n) < 0$. En déduire que $(u_n)$ est strictement croissante.
+      3. Montrer que $(u_n)$ converge vers un réel $\ell \in {]0, 1]}$.
+      4. Montrer que $\ell = 1$. On pourra raisonner par l'absurde.
+    indices:
+      - |
+        $f_n$ est continue et strictement croissante sur $[0, 1]$, avec $f_n(0) = -1$ et $f_n(1) = 1$.
+      - |
+        Par définition, $u_n^n = 1 - u_n$. Compare $u_n^{n+1}$ et $u_n^n$ sachant que $0 < u_n < 1$.
+      - |
+        Si $\ell < 1$, alors $0 \leqslant u_n^n \leqslant \ell^n$, qui tend vers $0$. Passe à la limite dans $u_n^n + u_n - 1 = 0$.
+    correction: |
+      1. $f_n$ est dérivable sur $[0, 1]$, et $f_n'(x) = nx^{n-1} + 1 > 0$. Elle est donc continue et strictement croissante sur l'intervalle $[0, 1]$, avec $f_n(0) = -1$ et $f_n(1) = 1$. Par le théorème de la bijection, elle réalise une bijection de $[0, 1]$ sur $[-1, 1]$. Comme $0 \in [-1, 1]$, l'équation admet une unique solution $u_n$, et $u_n \notin \{0, 1\}$ car $f_n(0) \neq 0$ et $f_n(1) \neq 0$.
+
+         $2u_1 - 1 = 0$ donne $u_1 = \frac12$. $u_2^2 + u_2 - 1 = 0$ donne $u_2 = \frac{\sqrt5 - 1}{2} \approx 0{,}618$, seule racine dans $[0, 1]$.
+      2. Comme $0 < u_n < 1$, $u_n^{n+1} < u_n^n$. Donc $f_{n+1}(u_n) = u_n^{n+1} + u_n - 1 < u_n^n + u_n - 1 = 0$. Ainsi $f_{n+1}(u_n) < f_{n+1}(u_{n+1})$, et comme $f_{n+1}$ est strictement croissante, $u_n < u_{n+1}$.
+      3. $(u_n)$ est croissante et majorée par $1$ : par le théorème de la limite monotone, elle converge vers un réel $\ell \leqslant 1$. De plus $\ell \geqslant u_1 = \frac12 > 0$.
+      4. Supposons $\ell < 1$. La suite est croissante de limite $\ell$, donc $0 < u_n \leqslant \ell$ pour tout $n$, et $0 < u_n^n \leqslant \ell^n$. Comme $0 < \ell < 1$, $\ell^n \to 0$, donc $u_n^n \to 0$ par encadrement. En passant à la limite dans $u_n^n + u_n - 1 = 0$, on obtient $\ell = 1$ : contradiction. Donc $\ell = 1$.
+    bareme:
+      - critere: Théorème de la bijection avec ses hypothèses, $u_1$ et $u_2$
+        points: 3
+      - critere: Signe de $f_{n+1}(u_n)$ et stricte croissance
+        points: 3
+      - critere: Convergence par limite monotone
+        points: 1.5
+      - critere: Raisonnement par l'absurde complet
+        points: 2.5
+    etapes: [tvi-bijection, limites-continuite]
+
+  - id: ex-fct-utilite
+    palier: 4
+    minutes: 35
+    titre: Équivalent certain et aversion au risque
+    origine: type concours
+    enonce: |
+      Soit $u$ une fonction de classe $\mathcal{C}^2$ sur $]0, +\infty[$, avec $u' > 0$ et $u'' < 0$. Soit $X$ une variable aléatoire prenant un nombre fini de valeurs, toutes strictement positives, qui représente une richesse future sous la probabilité historique.
+      1. Montrer qu'il existe un unique réel $c_u(X) > 0$ tel que $u(c_u(X)) = \E(u(X))$. On l'appelle l'**équivalent certain** de $X$.
+      2. Montrer que $c_u(X) \leqslant \E(X)$. Interpréter la **prime de risque** $\pi_u(X) = \E(X) - c_u(X)$.
+      3. Soit $m > 0$ et $h \in {]0, 1[}$. On suppose que $X$ vaut $m(1 + h)$ ou $m(1 - h)$, avec probabilité $\frac12$ chacune. Calculer $c_u(X)$ et $\pi_u(X)$ pour $u = \ln$, puis pour $v(x) = -\frac1x$.
+      4. Donner un équivalent de ces deux primes quand $h \to 0$ ($m$ fixé). Que remarque-t-on ?
+      5. Plus généralement, soit $g$ une fonction concave et strictement croissante sur l'intervalle $u(]0, +\infty[)$, et $v = g \circ u$. On note $c_v(X)$ l'équivalent certain associé à $v$. Montrer que $c_v(X) \leqslant c_u(X)$. Vérifier que ce résultat s'applique à la question 3.
+    indices:
+      - |
+        $\E(u(X))$ est une moyenne pondérée : elle est comprise entre la plus petite et la plus grande valeur de $u(X)$. Applique ensuite le théorème de la bijection.
+      - |
+        Jensen pour la fonction concave $u$, puis la stricte croissance de $u$.
+      - |
+        $\sqrt{1 - h^2} = 1 - \frac{h^2}{2} + o(h^2)$. Pour la question 5, écris $-\frac1x = g(\ln x)$ avec $g(t) = -e^{-t}$.
+    correction: |
+      1. $u$ est continue et strictement croissante sur l'intervalle $]0, +\infty[$ : elle réalise une bijection de $]0, +\infty[$ sur l'intervalle $J = u(]0, +\infty[)$. Soit $x_1 \leqslant \dots \leqslant x_n$ les valeurs de $X$. Comme $u$ est croissante, $u(x_1) \leqslant \E(u(X)) \leqslant u(x_n)$. $J$ est un intervalle contenant $u(x_1)$ et $u(x_n)$, donc $\E(u(X)) \in J$. Il a un unique antécédent $c_u(X) \in {]0, +\infty[}$.
+      2. Comme $u'' < 0$, $u$ est concave. Jensen donne $u(c_u(X)) = \E(u(X)) \leqslant u(\E(X))$. Comme $u$ est strictement croissante, $c_u(X) \leqslant \E(X)$. La prime $\pi_u(X) \geqslant 0$ est ce que l'investisseur accepte de perdre en espérance pour supprimer le risque.
+      3. On a $\E(X) = m$.
+         - Pour $u = \ln$ : $\ln c_u = \frac12\ln\bigl(m^2(1 - h^2)\bigr)$, donc $c_u(X) = m\sqrt{1 - h^2}$ et $\pi_u(X) = m\left(1 - \sqrt{1 - h^2}\right)$.
+         - Pour $v(x) = -\frac1x$ : $\frac{1}{c_v} = \frac{1}{2m}\left(\frac{1}{1 + h} + \frac{1}{1 - h}\right) = \frac{1}{m(1 - h^2)}$, donc $c_v(X) = m(1 - h^2)$ et $\pi_v(X) = mh^2$.
+
+         Avec $m = 100$ et $h = 0{,}5$ : $\pi_u \approx 13{,}40$ et $\pi_v = 25$.
+      4. Comme $\sqrt{1 - h^2} = 1 - \frac{h^2}{2} + o(h^2)$, on a $\pi_u(X) \sim \frac{mh^2}{2}$, tandis que $\pi_v(X) = mh^2$. Pour un petit risque, la prime est proportionnelle à la **variance** ($\V(X) = m^2h^2$), et elle est deux fois plus grande pour $v$ : cet investisseur est deux fois plus averse aux petits risques. Ce rapport n'est qu'une limite : pour $h = 0{,}5$, il vaut $\frac{25}{13{,}40} \approx 1{,}87$.
+      5. $v = g \circ u$ est continue et strictement croissante sur $]0, +\infty[$ : une fonction concave est continue sur un intervalle ouvert (résultat admis), et $u(]0, +\infty[)$ en est un puisque $u$ est continue et strictement croissante sur un intervalle ouvert. Donc $c_v(X)$ est bien défini par l'argument de la question 1. Comme $g$ est concave, Jensen appliqué à la variable $u(X)$ donne
+         $$v(c_v(X)) = \E(g(u(X))) \leqslant g(\E(u(X))) = g(u(c_u(X))) = v(c_u(X)).$$
+         $v$ est strictement croissante, donc $c_v(X) \leqslant c_u(X)$.
+
+         Pour la question 3, $-\frac1x = -e^{-\ln x} = g(\ln x)$ avec $g(t) = -e^{-t}$. Or $g'(t) = e^{-t} > 0$ et $g''(t) = -e^{-t} < 0$ : $g$ est strictement croissante et concave. On retrouve $m(1 - h^2) \leqslant m\sqrt{1 - h^2}$, vrai car $1 - h^2 \in {]0, 1[}$.
+    bareme:
+      - critere: Existence et unicité de l'équivalent certain, avec l'encadrement de $\E(u(X))$
+        points: 2
+      - critere: Jensen dans le bon sens et interprétation
+        points: 1.5
+      - critere: Calculs pour $\ln$ et pour $-\frac1x$
+        points: 2.5
+      - critere: Équivalents et comparaison
+        points: 1.5
+      - critere: Comparaison générale par Jensen et vérification
+        points: 2.5
+    etapes: [tvi-bijection, convexite-jensen]

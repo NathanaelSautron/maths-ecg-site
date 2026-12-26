@@ -1,0 +1,155 @@
+entree:
+  - id: e-fct-deriv
+    type: qcm
+    enonce: Quelle est la dérivée de $x \mapsto e^{-2x}$ ?
+    choix:
+      - $e^{-2x}$
+      - $-2x\,e^{-2x}$
+      - $-2\,e^{-2x}$
+      - $2\,e^{-2x}$
+    reponses: [2]
+    explication: |
+      $(e^u)' = u'e^u$ avec $u(x) = -2x$ et $u' = -2$.
+  - id: e-fct-ln
+    type: numerique
+    enonce: Que vaut $\ln(e^3) - \ln 1$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      $\ln(e^3) = 3$ et $\ln 1 = 0$.
+  - id: e-fct-croiss
+    type: qcm
+    enonce: Quelle est la limite de $\frac{\ln x}{x}$ en $+\infty$ ?
+    choix:
+      - $0$
+      - $1$
+      - $+\infty$
+      - Elle n'existe pas
+    reponses: [0]
+    explication: |
+      C'est une croissance comparée : $x$ l'emporte sur $\ln x$.
+  - id: e-fct-variation
+    type: vraifaux
+    enonce: Si $f'(x) > 0$ pour tout $x$ d'un intervalle $I$, alors $f$ est strictement croissante sur $I$.
+    reponse: true
+    explication: |
+      Vrai, et le mot « intervalle » est indispensable.
+  - id: e-fct-tangente
+    type: numerique
+    enonce: Quel est le coefficient directeur de la tangente à la courbe de $x \mapsto x^3$ au point d'abscisse $2$ ?
+    reponse: 12
+    tolerance: 0
+    explication: |
+      $3x^2 = 12$ en $x = 2$.
+
+sortie:
+  - id: s-fct-limite
+    etape: limites-continuite
+    type: numerique
+    enonce: Que vaut $\lim_{x \to +\infty}\left(\sqrt{x^2 + 6x} - x\right)$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      $\frac{6x}{\sqrt{x^2 + 6x} + x} = \frac{6}{\sqrt{1 + 6/x} + 1} \to 3$.
+  - id: s-fct-segment
+    etape: limites-continuite
+    type: vraifaux
+    enonce: Toute fonction continue sur $]0, 1]$ y est bornée.
+    reponse: false
+    explication: |
+      Faux. $x \mapsto \frac1x$ est continue sur $]0, 1]$ et tend vers $+\infty$ en $0^+$. Il faudrait un segment.
+  - id: s-fct-unicite
+    etape: tvi-bijection
+    type: qcm
+    enonce: Pour prouver qu'une équation $f(x) = 0$ admet une **unique** solution sur un intervalle $I$, que faut-il ajouter à la continuité et au changement de signe ?
+    choix:
+      - Que $f$ est dérivable
+      - Que $I$ est un segment
+      - Que $f$ est positive
+      - Que $f$ est strictement monotone sur $I$
+    reponses: [3]
+    explication: |
+      La stricte monotonie rend $f$ injective : c'est elle qui donne l'unicité.
+  - id: s-fct-reciproque
+    etape: tvi-bijection
+    type: numerique
+    enonce: Soit $f(x) = e^x + x$, bijection strictement croissante de $\R$ sur $\R$. Que vaut $(f^{-1})'(1)$ ?
+    reponse: 0.5
+    tolerance: 0.001
+    explication: |
+      $f(0) = 1$, donc $f^{-1}(1) = 0$. $f'(0) = e^0 + 1 = 2$, donc $(f^{-1})'(1) = \frac12$.
+  - id: s-fct-arctan
+    etape: fonctions-usuelles
+    type: qcm
+    enonce: Que vaut $\arctan\left(\tan\frac{3\pi}{4}\right)$ ?
+    choix:
+      - $\frac{3\pi}{4}$
+      - $-\frac{\pi}{4}$
+      - $\frac{\pi}{4}$
+      - Ce nombre n'existe pas
+    reponses: [1]
+    explication: |
+      $\tan\frac{3\pi}{4} = -1$, et l'angle de $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$ dont la tangente vaut $-1$ est $-\frac{\pi}{4}$.
+  - id: s-fct-puissance
+    etape: fonctions-usuelles
+    type: numerique
+    enonce: Soit $f(x) = x^x = e^{x\ln x}$ pour $x > 0$. Que vaut $f'(1)$ ?
+    reponse: 1
+    tolerance: 0
+    explication: |
+      $f'(x) = (\ln x + 1)\,x^x$, donc $f'(1) = (0 + 1) \times 1 = 1$.
+  - id: s-fct-iaf
+    etape: rolle-taf
+    type: numerique
+    enonce: Soit $f$ dérivable sur $\R$, avec $|f'| \leqslant 0{,}2$ et $f(3) = 3$. Quelle est la meilleure majoration de $|f(8) - 3|$ par l'inégalité des accroissements finis ?
+    reponse: 1
+    tolerance: 0.001
+    explication: |
+      $|f(8) - f(3)| \leqslant 0{,}2 \times 5 = 1$.
+  - id: s-fct-rolle
+    etape: rolle-taf
+    type: vraifaux
+    enonce: La fonction $x \mapsto |x|$ vérifie les hypothèses du théorème de Rolle sur $[-1, 1]$.
+    reponse: false
+    explication: |
+      Faux. Elle est continue et prend la même valeur en $-1$ et $1$, mais elle n'est pas dérivable en $0$. D'ailleurs sa dérivée ne s'annule jamais.
+  - id: s-fct-c1
+    etape: rolle-taf
+    type: qcm
+    enonce: On pose $f(x) = x\ln x$ pour $x > 0$ et $f(0) = 0$. Que peut-on dire de $f$ sur $[0, 1]$ ?
+    choix:
+      - Elle est continue, mais pas dérivable en $0$
+      - Elle est de classe $\mathcal{C}^1$
+      - Elle n'est pas continue en $0$
+      - Elle est dérivable en $0$ avec $f'(0) = 1$
+    reponses: [0]
+    explication: |
+      $x\ln x \to 0$, donc $f$ est continue. Mais $\frac{f(x) - f(0)}{x} = \ln x \to -\infty$.
+  - id: s-fct-inflexion
+    etape: convexite-jensen
+    type: numerique
+    enonce: Quelle est l'abscisse du point d'inflexion de la courbe de $x \mapsto x^3 - 6x^2 + 5$ ?
+    reponse: 2
+    tolerance: 0
+    explication: |
+      La dérivée seconde $6x - 12$ s'annule en changeant de signe en $x = 2$.
+  - id: s-fct-ce
+    etape: convexite-jensen
+    type: numerique
+    enonce: Un placement vaut $40$ ou $90$ EUR avec une chance sur deux. L'utilité est $u(x) = \ln x$. Quel est l'équivalent certain, en EUR ?
+    reponse: 60
+    tolerance: 0.01
+    explication: |
+      $c = \sqrt{40 \times 90} = \sqrt{3\,600} = 60$ EUR, contre une espérance de $65$ EUR.
+  - id: s-fct-jensen-sens
+    etape: convexite-jensen
+    type: qcm
+    enonce: Pour $X$ prenant un nombre fini de valeurs, que donne l'inégalité de Jensen avec la fonction $\exp$ ?
+    choix:
+      - $\E(e^X) \leqslant e^{\E(X)}$
+      - $\E(e^X) = e^{\E(X)}$
+      - $\E(e^X) \geqslant e^{\E(X)}$
+      - $\E(e^X) \geqslant 1$
+    reponses: [2]
+    explication: |
+      $\exp$ est convexe, donc $e^{\E(X)} \leqslant \E(e^X)$. La dernière affirmation est fausse si $X$ est négative.

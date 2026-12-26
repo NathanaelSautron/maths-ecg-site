@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-fct-bijection
+    type: hypotheses
+    recto: Hypothèses et conclusion du théorème de la bijection ?
+    verso: |
+      $f$ **continue** et **strictement monotone** sur un **intervalle** $I$. Alors $f$ est une bijection de $I$ sur l'intervalle $f(I)$, et $f^{-1}$ est continue, de même sens de variation.
+  - id: fc-fct-bornes
+    type: hypotheses
+    recto: Quand une fonction continue est-elle bornée et atteint-elle ses bornes ?
+    verso: |
+      Quand elle est continue sur un **segment** $[a, b]$ (fermé et borné).
+  - id: fc-fct-reciproque
+    type: formule
+    recto: Dérivée d'une fonction réciproque ?
+    verso: |
+      $(f^{-1})'(y) = \frac{1}{f'(f^{-1}(y))}$, si $f$ est dérivable en $f^{-1}(y)$ avec une dérivée non nulle.
+  - id: fc-fct-arctan
+    type: formule
+    recto: "Arctangente : ensemble d'arrivée, dérivée, limites ?"
+    verso: |
+      $\arctan : \R \to {\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[}$, $\arctan'(x) = \frac{1}{1 + x^2}$, limites $\pm\frac{\pi}{2}$ en $\pm\infty$, fonction impaire.
+  - id: fc-fct-rolle
+    type: hypotheses
+    recto: Théorème de Rolle ?
+    verso: |
+      $a < b$, $f$ continue sur $[a, b]$, dérivable sur $]a, b[$, $f(a) = f(b)$ : il existe $c \in {]a, b[}$ tel que $f'(c) = 0$.
+  - id: fc-fct-taf
+    type: formule
+    recto: Égalité et inégalité des accroissements finis ?
+    verso: |
+      $a < b$, $f$ continue sur $[a, b]$, dérivable sur $]a, b[$ : $f(b) - f(a) = (b - a)f'(c)$ pour un $c \in {]a, b[}$. Si $|f'| \leqslant k$, alors $|f(b) - f(a)| \leqslant k|b - a|$.
+  - id: fc-fct-c1
+    type: methode
+    recto: Comment prouver qu'un prolongement est de classe $\mathcal{C}^1$ en $a$ ?
+    verso: |
+      $f$ continue en $a$, de classe $\mathcal{C}^1$ ailleurs, et $f'(x) \to \ell$ **fini** quand $x \to a$. Alors $f'(a) = \ell$ et $f$ est $\mathcal{C}^1$.
+  - id: fc-fct-convexe
+    type: definition
+    recto: Trois façons de reconnaître une fonction convexe ?
+    verso: |
+      Cordes au-dessus de la courbe ; $f'$ croissante, donc courbe au-dessus des tangentes (si dérivable) ; $f'' \geqslant 0$ (si deux fois dérivable).
+  - id: fc-fct-jensen
+    type: formule
+    recto: Inégalité de Jensen pour $f$ convexe ?
+    verso: |
+      $f(\E(X)) \leqslant \E(f(X))$. L'inégalité s'inverse si $f$ est concave. Contrôle : avec $f(x) = x^2$, on retrouve $\V(X) \geqslant 0$.
+  - id: fc-fct-comparees
+    type: formule
+    recto: Croissances comparées en $+\infty$ et en $0^+$ ($\alpha, \beta > 0$) ?
+    verso: |
+      $\frac{(\ln x)^\beta}{x^\alpha} \to 0$ et $\frac{x^\alpha}{e^{\beta x}} \to 0$ en $+\infty$ ; $x^\alpha|\ln x|^\beta \to 0$ en $0^+$.

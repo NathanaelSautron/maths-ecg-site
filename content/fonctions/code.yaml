@@ -1,0 +1,158 @@
+code:
+  - id: py-fct-dichotomie
+    langage: python
+    titre: Résoudre une équation par dichotomie
+    consigne: |
+      Complète `dichotomie(f, a, b, eps)` : $f$ est continue et strictement croissante sur $[a, b]$, avec $f(a) < 0 < f(b)$. La fonction renvoie une valeur approchée à `eps` près de l'unique solution de $f(x) = 0$. Le programme affiche ensuite les premiers termes de la suite implicite $u_n^n + u_n - 1 = 0$.
+    code: |
+      def dichotomie(f, a, b, eps):
+          while b - a > eps:
+              m = (a + b) / 2
+              # À COMPLÉTER : garder la moitié qui contient la solution
+              b = m
+          return (a + b) / 2
+
+      def u(n):
+          def f(x):
+              return x**n + x - 1
+          return dichotomie(f, 0, 1, 1e-10)
+
+      for n in [1, 2, 3, 10, 100, 1000]:
+          print("u_", n, "=", u(n))
+    solution: |
+      def dichotomie(f, a, b, eps):
+          while b - a > eps:
+              m = (a + b) / 2
+              if f(m) < 0:
+                  a = m
+              else:
+                  b = m
+          return (a + b) / 2
+
+      def u(n):
+          def f(x):
+              return x**n + x - 1
+          return dichotomie(f, 0, 1, 1e-10)
+
+      for n in [1, 2, 3, 10, 100, 1000]:
+          print("u_", n, "=", u(n))
+    test: |
+      assert abs(u(1) - 0.5) < 1e-9
+      assert abs(u(2) - (5**0.5 - 1) / 2) < 1e-9
+      assert abs(u(3) - 0.6823278038) < 1e-9
+      assert u(1000) > u(100) > u(10) > u(3), "la suite doit être croissante"
+      assert u(1000) > 0.99, "la suite tend vers 1"
+
+  - id: py-fct-obligation
+    langage: python
+    titre: Tangente et convexité du prix d'une obligation
+    consigne: |
+      Complète `derivee(f, x, h)`, qui approche $f'(x)$ par le taux d'accroissement symétrique $\frac{f(x + h) - f(x - h)}{2h}$. Le programme compare ensuite le prix exact d'un zéro-coupon à $10$ ans avec sa tangente en $y = 3\,\%$.
+    code: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def prix(y):
+          return 100 * (1 + y)**(-10)
+
+      def derivee(f, x, h):
+          # À COMPLÉTER
+          return 0.0
+
+      y0 = 0.03
+      pente = derivee(prix, y0, 1e-5)
+
+      def tangente(y):
+          return prix(y0) + pente * (y - y0)
+
+      y = np.linspace(0, 0.1, 101)
+      plt.plot(100 * y, prix(y), label="prix exact")
+      plt.plot(100 * y, tangente(y), "--", label="tangente en 3 %")
+      plt.xlabel("Taux (%)")
+      plt.legend()
+      plt.show()
+      print("Pente :", pente)
+      print("À 4 % : exact", prix(0.04), "| tangente", tangente(0.04))
+    solution: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      def prix(y):
+          return 100 * (1 + y)**(-10)
+
+      def derivee(f, x, h):
+          return (f(x + h) - f(x - h)) / (2 * h)
+
+      y0 = 0.03
+      pente = derivee(prix, y0, 1e-5)
+
+      def tangente(y):
+          return prix(y0) + pente * (y - y0)
+
+      y = np.linspace(0, 0.1, 101)
+      plt.plot(100 * y, prix(y), label="prix exact")
+      plt.plot(100 * y, tangente(y), "--", label="tangente en 3 %")
+      plt.xlabel("Taux (%)")
+      plt.legend()
+      plt.show()
+      print("Pente :", pente)
+      print("À 4 % : exact", prix(0.04), "| tangente", tangente(0.04))
+    test: |
+      assert abs(pente + 722.4213) < 1e-3, "pente attendue : environ -722,42"
+      assert abs(tangente(0.04) - 67.1852) < 1e-3
+      assert np.all(prix(y) >= tangente(y) - 1e-6), "la courbe convexe doit rester au-dessus de sa tangente"
+
+  - id: py-fct-equivalent
+    langage: python
+    titre: Équivalent certain pour plusieurs utilités
+    consigne: |
+      Complète `utilite_esperee(u, valeurs, probas)` qui renvoie $\E(u(X))$. Le programme en déduit l'équivalent certain grâce à la fonction réciproque de $u$, pour le placement qui vaut $50$ ou $150$ EUR.
+    code: |
+      import numpy as np
+
+      valeurs = np.array([50, 150])
+      probas = np.array([0.5, 0.5])
+
+      def utilite_esperee(u, valeurs, probas):
+          # À COMPLÉTER
+          return 1.0
+
+      def inverse(x):
+          return -1 / x
+
+      def carre(x):
+          return x**2
+
+      ce_ln = np.exp(utilite_esperee(np.log, valeurs, probas))
+      ce_racine = carre(utilite_esperee(np.sqrt, valeurs, probas))
+      ce_inverse = inverse(utilite_esperee(inverse, valeurs, probas))
+      print("Espérance :", np.sum(probas * valeurs))
+      print("Équivalent certain, racine :", ce_racine)
+      print("Équivalent certain, ln     :", ce_ln)
+      print("Équivalent certain, -1/x   :", ce_inverse)
+    solution: |
+      import numpy as np
+
+      valeurs = np.array([50, 150])
+      probas = np.array([0.5, 0.5])
+
+      def utilite_esperee(u, valeurs, probas):
+          return np.sum(probas * u(valeurs))
+
+      def inverse(x):
+          return -1 / x
+
+      def carre(x):
+          return x**2
+
+      ce_ln = np.exp(utilite_esperee(np.log, valeurs, probas))
+      ce_racine = carre(utilite_esperee(np.sqrt, valeurs, probas))
+      ce_inverse = inverse(utilite_esperee(inverse, valeurs, probas))
+      print("Espérance :", np.sum(probas * valeurs))
+      print("Équivalent certain, racine :", ce_racine)
+      print("Équivalent certain, ln     :", ce_ln)
+      print("Équivalent certain, -1/x   :", ce_inverse)
+    test: |
+      assert abs(ce_ln - 7500**0.5) < 1e-9, "86,60 EUR attendus pour ln"
+      assert abs(ce_inverse - 75) < 1e-9, "75 EUR attendus pour -1/x"
+      assert ce_inverse < ce_ln < ce_racine < 100, "plus l'utilité est concave, plus l'équivalent certain est faible"

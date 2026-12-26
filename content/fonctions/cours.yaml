@@ -1,0 +1,189 @@
+rappelECT: |
+  **En 5 minutes.** Tu connais déjà les dérivées usuelles, le tableau de variations et le théorème des valeurs intermédiaires. Trois réflexes à réveiller :
+  - **Croissances comparées** : pour $\alpha, \beta > 0$, $\frac{(\ln x)^\beta}{x^\alpha} \to 0$ et $\frac{x^\alpha}{e^{\beta x}} \to 0$ en $+\infty$, et $x^\alpha|\ln x|^\beta \to 0$ en $0^+$.
+  - **Taux d'accroissement** : $\frac{e^x - 1}{x} \to 1$ et $\frac{\ln(1 + x)}{x} \to 1$ en $0$. Nouveau : de même, $\frac{\sin x}{x} \to 1$, car $\sin'(0) = \cos 0 = 1$.
+  - **Dérivée d'une composée** : $(g \circ f)' = f' \times (g' \circ f)$.
+
+  Ce qui change en approfondies : on énonce précisément les hypothèses (intervalle, segment, continuité) et on démontre avec Rolle, les accroissements finis et la convexité.
+
+etapes:
+  - id: limites-continuite
+    titre: Borne supérieure, limites et continuité
+    intuition: |
+      Une fonction est continue en un point si ses valeurs voisines s'approchent de sa valeur en ce point. Quand la valeur manque mais que la limite existe, on « bouche le trou » : c'est le **prolongement par continuité**. La **borne supérieure** remplace le maximum quand celui-ci n'est pas atteint : $1$ borne l'intervalle $[0, 1[$ sans lui appartenir.
+    exemple: |
+      - $f(x) = \frac{e^{2x} - 1}{x}$ sur $\R^*$. On écrit $f(x) = 2 \times \frac{e^{2x} - 1}{2x} \to 2$ quand $x \to 0$. On prolonge donc $f$ par continuité en posant $f(0) = 2$.
+      - $\sqrt{x^2 + x} - x$ en $+\infty$ : forme $\infty - \infty$. La quantité conjuguée donne $\frac{x}{\sqrt{x^2 + x} + x} = \frac{1}{\sqrt{1 + 1/x} + 1} \to \frac12$.
+    enonce: |
+      **Borne supérieure (admis).** Toute partie de $\R$ non vide et majorée admet un plus petit majorant, noté $\sup$. De même avec $\inf$ pour une partie non vide et minorée.
+
+      **Continuité.** Soit $f$ définie sur un intervalle $I$ et $a \in I$. $f$ est continue en $a$ si $\lim_{x \to a} f(x) = f(a)$. Sommes, produits, quotients (dénominateur non nul) et composées de fonctions continues sont continus.
+
+      **Prolongement par continuité.** Si $f$ est définie sur $I \setminus \{a\}$ et admet une limite **finie** $\ell$ en $a$, la fonction qui vaut $f$ sur $I \setminus \{a\}$ et $\ell$ en $a$ est continue en $a$.
+
+      **Théorème de la limite monotone (admis).** Une fonction croissante sur $]a, b[$ admet une limite en $b$ : finie si elle est majorée, $+\infty$ sinon. Résultat analogue en $a$, et pour une fonction décroissante.
+
+      **Théorème des bornes (admis).** Une fonction continue sur un **segment** $[a, b]$ est bornée et atteint ses bornes.
+    piege: |
+      Le théorème des bornes exige un segment, donc un intervalle fermé et borné. La fonction $x \mapsto \frac1x$ est continue sur $]0, 1]$, mais elle n'y est pas majorée. Autre erreur : une fonction peut être bornée sans avoir de limite, comme $\sin$ en $+\infty$.
+    question:
+      id: q-fct-prolongement
+      type: numerique
+      enonce: Soit $f(x) = \frac{\ln(1 + 3x)}{x}$ pour $x \in {\left]-\frac13, +\infty\right[} \setminus \{0\}$. Quelle valeur faut-il donner à $f(0)$ pour que $f$ soit continue en $0$ ?
+      reponse: 3
+      tolerance: 0
+      explication: |
+        $f(x) = 3 \times \frac{\ln(1 + 3x)}{3x} \to 3$ quand $x \to 0$.
+
+  - id: tvi-bijection
+    titre: Valeurs intermédiaires et théorème de la bijection
+    intuition: |
+      Une courbe continue qui passe de $-1$ à $1$ coupe forcément l'axe : c'est le théorème des valeurs intermédiaires. Si en plus elle ne fait que monter, elle ne le coupe qu'une fois : c'est le théorème de la bijection. Le premier donne l'**existence**, le second ajoute l'**unicité**.
+    exemple: |
+      **L'équation $x^3 + x - 1 = 0$ a une unique solution réelle.** Soit $f(x) = x^3 + x - 1$. $f$ est continue et dérivable sur $\R$, avec $f'(x) = 3x^2 + 1 > 0$ : elle est strictement croissante. Ses limites sont $-\infty$ et $+\infty$. Elle réalise donc une bijection de $\R$ sur $\R$ et $0$ a un unique antécédent. Comme $f(0{,}68) \approx -0{,}006$ et $f(0{,}69) \approx 0{,}019$, cette solution est dans $]0{,}68\,;\,0{,}69[$.
+    enonce: |
+      **Théorème des valeurs intermédiaires (admis).** Soit $f$ continue sur un intervalle $I$, et $a, b \in I$. Pour tout réel $y$ compris entre $f(a)$ et $f(b)$, il existe $c$ entre $a$ et $b$ tel que $f(c) = y$. Conséquence : l'image d'un intervalle par une fonction continue est un intervalle.
+
+      **Théorème de la bijection (admis).** Soit $f$ **continue** et **strictement monotone** sur un **intervalle** $I$. Alors :
+      1. $J = f(I)$ est un intervalle, dont les bornes sont les limites de $f$ aux bornes de $I$ ;
+      2. $f$ réalise une bijection de $I$ sur $J$ ;
+      3. $f^{-1}$ est continue sur $J$, strictement monotone, de même sens de variation que $f$.
+
+      **Dérivée de la réciproque (admis).** Si de plus $f$ est dérivable en $x_0 \in I$ avec $f'(x_0) \neq 0$, alors $f^{-1}$ est dérivable en $y_0 = f(x_0)$ et
+      $$(f^{-1})'(y_0) = \frac{1}{f'(x_0)} = \frac{1}{f'(f^{-1}(y_0))}.$$
+    piege: |
+      N'écris pas « d'après le TVI, il existe une unique solution » : le TVI ne donne jamais l'unicité. Et la stricte monotonie doit porter sur un **intervalle** : $x \mapsto -\frac1x$ a une dérivée strictement positive sur $\R^*$, mais elle n'y est pas croissante.
+    question:
+      id: q-fct-reciproque
+      type: numerique
+      enonce: Soit $f(x) = x^3 + x$, bijection strictement croissante de $\R$ sur $\R$. Que vaut $(f^{-1})'(2)$ ?
+      reponse: 0.25
+      tolerance: 0.001
+      explication: |
+        $f(1) = 2$, donc $f^{-1}(2) = 1$. Et $f'(1) = 3 + 1 = 4$, donc $(f^{-1})'(2) = \frac14$.
+
+  - id: fonctions-usuelles
+    titre: "Fonctions usuelles : exponentielle, puissances, trigonométrie et arctangente"
+    intuition: |
+      Presque toutes les fonctions du programme se construisent à partir de $\exp$, $\ln$, des puissances et des fonctions trigonométriques. Pour toi, les nouveautés sont les fonctions trigonométriques $\sin$, $\cos$, $\tan$, absentes du programme ECT, et surtout **arctan** : l'angle dont la tangente vaut $x$. Elle écrase toute la droite réelle entre $-\frac{\pi}{2}$ et $\frac{\pi}{2}$, et sa dérivée est une simple fraction. C'est ce qui la rend précieuse pour les primitives.
+    exemple: |
+      - $\arctan 1 = \frac{\pi}{4}$, car $\tan\frac{\pi}{4} = 1$ et $\frac{\pi}{4} \in {\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[}$.
+      - Pour $x > 0$, $\arctan x + \arctan\frac1x = \frac{\pi}{2}$. En effet, la dérivée du membre de gauche est $\frac{1}{1 + x^2} - \frac{1}{x^2} \times \frac{1}{1 + 1/x^2} = 0$ sur l'**intervalle** $]0, +\infty[$. La fonction y est donc constante, égale à sa valeur en $1$, soit $\frac{\pi}{2}$.
+    enonce: |
+      | Fonction | Domaine | Dérivée | À retenir |
+      |---|---|---|---|
+      | $\exp$ | $\R$ | $e^x$ | $e^{a+b} = e^ae^b$, bijection de $\R$ sur $\R_+^*$ |
+      | $\ln$ | $\R_+^*$ | $\frac1x$ | réciproque de $\exp$ |
+      | $x^\alpha = e^{\alpha\ln x}$ ($\alpha \in \R$) | $\R_+^*$ | $\alpha x^{\alpha - 1}$ | croissante si $\alpha > 0$ |
+      | $\sin$, $\cos$ | $\R$ | $\cos$, $-\sin$ | $2\pi$-périodiques, $\cos^2 + \sin^2 = 1$ |
+      | $\tan = \frac{\sin}{\cos}$ | $x \neq \frac{\pi}{2} + k\pi$, $k \in \mathbb{Z}$ | $1 + \tan^2 = \frac{1}{\cos^2}$ | impaire, $\pi$-périodique |
+      | $\arctan$ | $\R$ | $\frac{1}{1 + x^2}$ | impaire, limites $\pm\frac{\pi}{2}$ en $\pm\infty$ |
+
+      **Construction de l'arctangente (démontrée).** Sur $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$, $\tan$ est continue et strictement croissante, de limites $-\infty$ et $+\infty$. Par le théorème de la bijection, elle admet une réciproque $\arctan : \R \to {\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[}$. Comme $\tan' = 1 + \tan^2$ ne s'annule pas, $\arctan$ est dérivable et
+      $$\arctan'(x) = \frac{1}{1 + \tan^2(\arctan x)} = \frac{1}{1 + x^2}.$$
+    piege: |
+      $\tan(\arctan x) = x$ pour tout $x \in \R$, mais $\arctan(\tan x) = x$ **seulement** si $x \in {\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[}$. Et ne dérive pas $u^v$ avec la formule des puissances : passe par $u^v = e^{v\ln u}$ (pour $u > 0$).
+    question:
+      id: q-fct-arctan
+      type: numerique
+      enonce: Soit $f(x) = \arctan(2x)$. Que vaut $f'(1)$ ?
+      reponse: 0.4
+      tolerance: 0.001
+      explication: |
+        $f'(x) = \frac{2}{1 + (2x)^2} = \frac{2}{1 + 4x^2}$, donc $f'(1) = \frac25 = 0{,}4$.
+
+  - id: rolle-taf
+    titre: Dérivation, Rolle, accroissements finis et prolongement de classe C¹
+    intuition: |
+      Tu parcours $130$ km en une heure sur une route : à un instant au moins, ton compteur a affiché exactement $130$ km/h. C'est le théorème des accroissements finis : la pente moyenne est égale à une pente instantanée. Il permet de passer d'une information sur la dérivée à une information sur la fonction.
+    exemple: |
+      **Encadrer $\ln(1{,}02)$.** La fonction $\ln$ est continue sur $[1\,;\,1{,}02]$ et dérivable sur $]1\,;\,1{,}02[$. Il existe donc $c \in {]1\,;\,1{,}02[}$ tel que $\ln(1{,}02) - \ln 1 = \frac{0{,}02}{c}$. Comme $1 < c < 1{,}02$,
+      $$0{,}01960 < \frac{0{,}02}{1{,}02} < \ln(1{,}02) < 0{,}02.$$
+      Un rendement simple de $2\,\%$ correspond donc à un rendement logarithmique un peu inférieur, ici $1{,}98\,\%$.
+    enonce: |
+      **Théorème de Rolle.** Soit $a < b$ et $f$ **continue sur $[a, b]$**, **dérivable sur $]a, b[$**, avec $f(a) = f(b)$. Alors il existe $c \in {]a, b[}$ tel que $f'(c) = 0$.
+
+      *Preuve.* $f$ atteint un minimum $m$ et un maximum $M$ sur $[a, b]$ (théorème des bornes). Si $m = M$, $f$ est constante et tout $c$ convient. Sinon, l'un des deux diffère de $f(a) = f(b)$, donc il est atteint en un point $c \in {]a, b[}$. En un extremum intérieur, la dérivée est nulle. $\square$
+
+      **Accroissements finis.** Soit $a < b$. Si $f$ est continue sur $[a, b]$ et dérivable sur $]a, b[$, il existe $c \in {]a, b[}$ tel que $f(b) - f(a) = (b - a)f'(c)$.
+
+      *Preuve.* On applique Rolle à $g(x) = f(x) - \frac{f(b) - f(a)}{b - a}(x - a)$. $\square$
+
+      **Inégalité.** Si de plus $|f'| \leqslant k$ sur $]a, b[$, alors $|f(b) - f(a)| \leqslant k\,|b - a|$.
+
+      **Conséquence.** Sur un **intervalle** $I$, si $f$ est dérivable : $f' = 0$ équivaut à $f$ constante, $f' \geqslant 0$ équivaut à $f$ croissante. Si $f' \geqslant 0$ et ne s'annule qu'en un nombre fini de points, $f$ est strictement croissante.
+
+      **Prolongement de classe $\mathcal{C}^1$.** Soit $f$ **continue** sur $[a, b]$ et de classe $\mathcal{C}^1$ sur $]a, b]$. Si $f'(x) \to \ell \in \R$ quand $x \to a$, alors $f$ est de classe $\mathcal{C}^1$ sur $[a, b]$ et $f'(a) = \ell$.
+
+      *Preuve.* Pour $x \in {]a, b]}$, les accroissements finis sur $[a, x]$ donnent $c_x \in {]a, x[}$ tel que $\frac{f(x) - f(a)}{x - a} = f'(c_x)$. Quand $x \to a$, $c_x \to a$ par encadrement, donc le taux tend vers $\ell$ : $f$ est dérivable en $a$ et $f'(a) = \ell = \lim_{x \to a} f'(x)$. $\square$
+    piege: |
+      Avant d'utiliser le prolongement $\mathcal{C}^1$, vérifie que $f$ est **continue** en $a$. Exemple modèle : $f(x) = x^2\ln x$ sur $]0, 1]$. On pose d'abord $f(0) = 0$ (limite par croissances comparées). Puis $f'(x) = 2x\ln x + x \to 0$, donc $f$ est $\mathcal{C}^1$ sur $[0, 1]$ avec $f'(0) = 0$. En revanche $\frac{f'(x) - f'(0)}{x} = 2\ln x + 1 \to -\infty$ : $f$ n'est pas deux fois dérivable en $0$.
+    question:
+      id: q-fct-iaf
+      type: numerique
+      enonce: Soit $f$ dérivable sur $\R$ avec $|f'(x)| \leqslant 0{,}3$ pour tout $x$. Quelle est la meilleure majoration de $|f(7) - f(2)|$ donnée par l'inégalité des accroissements finis ?
+      reponse: 1.5
+      tolerance: 0.001
+      explication: |
+        $|f(7) - f(2)| \leqslant 0{,}3 \times |7 - 2| = 1{,}5$.
+
+  - id: convexite-jensen
+    titre: Convexité, inégalité de Jensen et étude complète
+    viz: jensen-convexite
+    intuition: |
+      Une fonction convexe sourit : toute corde est au-dessus de la courbe, et la courbe est au-dessus de toutes ses tangentes. Une fonction concave fait le contraire. En finance, la concavité d'une utilité mesure l'aversion au risque, et la convexité du prix d'une obligation joue en faveur de son détenteur.
+    exemple: |
+      **Prix d'une obligation zéro-coupon à $10$ ans** : $P(y) = 100(1 + y)^{-10}$. On a $P''(y) = 11\,000\,(1 + y)^{-12} > 0$ : $P$ est convexe. En $y = 3\,\%$, $P = 74{,}41$ EUR et $P' \approx -722{,}4$. Si le taux passe à $4\,\%$ :
+      - la tangente prévoit $74{,}41 - 7{,}22 = 67{,}19$ EUR ;
+      - le prix exact est $67{,}56$ EUR, **au-dessus** de la tangente, comme l'impose la convexité.
+    enonce: |
+      **Définition.** $f$ est **convexe** sur un intervalle $I$ si
+      $$\forall (x, y) \in I^2,\ \forall \lambda \in [0, 1],\quad f(\lambda x + (1 - \lambda)y) \leqslant \lambda f(x) + (1 - \lambda)f(y).$$
+      $f$ est **concave** si $-f$ est convexe.
+
+      **Caractérisations.**
+      - Si $f$ est dérivable sur $I$ : $f$ convexe $\iff$ $f'$ croissante $\iff$ la courbe est au-dessus de ses tangentes, c'est-à-dire $f(x) \geqslant f(a) + f'(a)(x - a)$.
+      - Si $f$ est deux fois dérivable sur $I$ : $f$ convexe $\iff$ $f'' \geqslant 0$.
+      - **Point d'inflexion** (pour $f$ deux fois dérivable) : point où $f''$ s'annule **en changeant de signe**.
+
+      Ces caractérisations sont admises ici. De plus, si $f'' > 0$ sur $I$, $f$ est **strictement convexe** : l'inégalité de la définition est stricte dès que $x \neq y$ et $\lambda \in {]0, 1[}$.
+
+      **Inégalité de Jensen, forme finie (démontrée).** Soit $f$ convexe sur $I$, $x_1, \dots, x_n \in I$ et $\lambda_1, \dots, \lambda_n \geqslant 0$ de somme $1$. Alors
+      $$f\!\left(\sum_{i=1}^n \lambda_ix_i\right) \leqslant \sum_{i=1}^n \lambda_if(x_i).$$
+      Pour une variable aléatoire $X$ prenant un nombre fini de valeurs dans $I$, cela s'écrit $f(\E(X)) \leqslant \E(f(X))$. L'inégalité est inversée si $f$ est concave. Elle est stricte si $f$ est strictement convexe (ou concave) et si $X$ n'est pas presque sûrement constante (admis).
+
+      *Preuve, par récurrence sur $n$.* Le cas $n = 1$ est évident. Passage de $n$ à $n + 1$ : si $\lambda_{n+1} = 1$, les autres poids sont nuls et c'est évident. Sinon, on pose $\mu = 1 - \lambda_{n+1} > 0$ et $y = \sum_{i=1}^n \frac{\lambda_i}{\mu}x_i \in I$. La définition donne $f(\mu y + \lambda_{n+1}x_{n+1}) \leqslant \mu f(y) + \lambda_{n+1}f(x_{n+1})$. Les poids $\frac{\lambda_i}{\mu}$ ont pour somme $1$ : l'hypothèse de récurrence donne $\mu f(y) \leqslant \sum_{i=1}^n \lambda_if(x_i)$, d'où le résultat. $\square$
+
+      **Plan d'étude d'une fonction.** Domaine, parité ou périodicité, limites et asymptotes, dérivée et variations, convexité et inflexions, tracé.
+    piege: |
+      $f''(a) = 0$ ne suffit pas pour un point d'inflexion : $x \mapsto x^4$ a une dérivée seconde nulle en $0$, mais elle est convexe sur $\R$. Il faut un **changement de signe**. Retiens le sens de Jensen avec le carré, qui est convexe : $\E(X)^2 \leqslant \E(X^2)$, ce qui équivaut à $\V(X) \geqslant 0$.
+    question:
+      id: q-fct-jensen
+      type: qcm
+      enonce: Soit $X$ une variable non constante prenant un nombre fini de valeurs strictement positives. Quelle inégalité est vraie ?
+      choix:
+        - $\E(\ln X) > \ln\E(X)$
+        - $\E(\ln X) < \ln\E(X)$
+        - $\E(\ln X) = \ln\E(X)$
+        - Cela dépend de la loi de $X$
+      reponses: [1]
+      explication: |
+        $\ln$ est strictement concave ($\ln''(x) = -\frac{1}{x^2} < 0$), donc Jensen donne $\E(\ln X) \leqslant \ln\E(X)$, avec inégalité stricte puisque $X$ n'est pas constante.
+
+methodes:
+  - id: m-fct-bijection
+    si: On te demande de montrer qu'une équation $f(x) = y$ a une unique solution sur un intervalle $I$.
+    alors: |
+      1) $f$ est continue sur l'intervalle $I$. 2) $f$ est strictement monotone (signe de $f'$). 3) Calcule les limites aux bornes et vérifie que $y$ est dans $f(I)$. 4) Conclus par le théorème de la bijection, en le citant.
+  - id: m-fct-c1
+    si: On te demande de montrer qu'une fonction prolongée est de classe $\mathcal{C}^1$.
+    alors: |
+      1) Continuité au point : limite de $f$. 2) $f$ est $\mathcal{C}^1$ ailleurs, par opérations. 3) Limite **finie** de $f'$ au point. 4) Cite le théorème de prolongement. Si la limite de $f'$ n'existe pas ou est infinie, reviens au taux d'accroissement : on ne peut pas conclure directement.
+  - id: m-fct-inegalite
+    si: On te demande une inégalité valable sur tout un intervalle.
+    alors: |
+      Trois outils, dans cet ordre : étudier la différence des deux membres ; reconnaître une position par rapport à une tangente (convexité), comme $e^x \geqslant 1 + x$ ou $\ln x \leqslant x - 1$ ; appliquer les accroissements finis entre deux points.
+  - id: m-fct-suite-implicite
+    si: On te demande d'étudier la suite $(u_n)$ des solutions d'une équation $f_n(x) = 0$.
+    alors: |
+      Compare $f_{n+1}(u_n)$ à $0 = f_{n+1}(u_{n+1})$, puis utilise la monotonie de $f_{n+1}$ pour comparer $u_n$ et $u_{n+1}$. Conclus la convergence par le théorème de la limite monotone, puis identifie la limite.

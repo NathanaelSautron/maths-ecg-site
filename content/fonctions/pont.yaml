@@ -1,0 +1,18 @@
+pont:
+  titre: Dérivées et convexité en finance et en apprentissage automatique
+  sections:
+    - titre: "Élasticité et sensibilité : la dérivée comme outil de décision"
+      contenu: |
+        L'**élasticité** d'une demande $D$ dérivable et strictement positive au prix $p > 0$ est $\varepsilon(p) = \frac{p\,D'(p)}{D(p)}$. Pour une petite hausse de prix de $1\,\%$, la demande varie d'environ $\varepsilon\,\%$. La recette $R(p) = pD(p)$ vérifie $R'(p) = D(p)(1 + \varepsilon(p))$ : augmenter le prix n'accroît la recette que si $\varepsilon(p) > -1$.
+
+        En taux, la même idée donne la **duration modifiée** $-\frac{P'(y)}{P(y)}$. Pour le zéro-coupon du cours, elle vaut $\frac{10}{1{,}03} \approx 9{,}71$ : au premier ordre, un point de taux en plus fait baisser le prix d'environ $9{,}7\,\%$. La baisse exacte, de $3\,\%$ à $4\,\%$, n'est que de $9{,}2\,\%$ grâce à la convexité (chapitre 8.1).
+    - titre: "Rendement simple ou logarithmique ?"
+      contenu: |
+        Si un cours passe de $S_0$ à $S_1 = S_0(1 + R)$, le rendement logarithmique est $\ln(1 + R)$. Pour $R > -1$, la concavité de $\ln$ donne $\ln(1 + R) \leqslant R$. Les deux sont proches pour de petits mouvements, mais $-50\,\%$ correspond à $\ln 0{,}5 \approx -69{,}3\,\%$. Les rendements logarithmiques s'additionnent dans le temps, tandis que le rendement simple d'un portefeuille est la moyenne des rendements simples de ses actifs, pondérée par leurs poids en début de période.
+    - titre: "Jensen, probabilité historique et prime de risque"
+      contenu: |
+        L'équivalent certain se calcule sous la probabilité **historique**, avec les préférences de l'investisseur. Le prix d'une option répliquable se calcule sous la probabilité **risque-neutre**, sans aucune préférence (chapitre 8.5). Limite du modèle d'utilité : il suppose une personne cohérente, qui connaît les probabilités exactes.
+    - titre: Convexité et apprentissage automatique
+      horsProgramme: true
+      contenu: |
+        Entraîner un modèle, c'est minimiser une fonction de perte. Si elle est convexe (régression linéaire ou logistique), tout minimum local est global et la descente de gradient est fiable. Pour un réseau de neurones, la perte n'est pas convexe : on trouve en général un bon point, sans garantie qu'il soit le meilleur.

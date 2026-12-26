@@ -1,0 +1,24 @@
+resume: "Continuité pour l'existence, stricte monotonie pour l'unicité, dérivée pour mesurer les variations, convexité pour comparer une moyenne et l'image d'une moyenne."
+sections:
+  - titre: Continuité et bijection
+    statut: admis
+    contenu: |
+      - Continue sur un segment : bornée, et les bornes sont atteintes.
+      - TVI : existence. Bijection (continue + strictement monotone sur un intervalle) : existence **et** unicité.
+      - $(f^{-1})'(y) = \frac{1}{f'(f^{-1}(y))}$ si $f'(f^{-1}(y)) \neq 0$.
+  - titre: Arctangente
+    statut: demontre
+    contenu: |
+      Réciproque de $\tan$ sur $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$. $\arctan'(x) = \frac{1}{1 + x^2}$. Pour $x > 0$, $\arctan x + \arctan\frac1x = \frac{\pi}{2}$.
+  - titre: Rolle et accroissements finis
+    statut: demontre
+    contenu: |
+      $f$ continue sur $[a, b]$ et dérivable sur $]a, b[$ : $f(b) - f(a) = (b - a)f'(c)$. Si $|f'| \leqslant k$ : $|f(b) - f(a)| \leqslant k|b - a|$. Prolongement $\mathcal{C}^1$ : $f$ continue en $a$ et $f'$ de limite finie en $a$.
+  - titre: Convexité et Jensen
+    statut: simplifie
+    contenu: |
+      $f'' \geqslant 0$ : convexe, au-dessus de ses tangentes, sous ses cordes (admis). Jensen (démontré pour un nombre fini de valeurs) : $f(\E(X)) \leqslant \E(f(X))$. Pour une utilité continue, strictement croissante et concave, l'équivalent certain $c$ défini par $u(c) = \E(u(X))$ vérifie $c \leqslant \E(X)$.
+  - titre: Inégalités à connaître
+    statut: demontre
+    contenu: |
+      $e^x \geqslant 1 + x$ pour tout $x \in \R$, et $\ln x \leqslant x - 1$ pour tout $x > 0$ (position par rapport à une tangente).

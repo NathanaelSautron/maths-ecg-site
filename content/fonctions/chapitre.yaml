@@ -1,0 +1,36 @@
+id: fonctions
+titre: Fonctions d'une variable et dérivation
+ect: partiel
+prerequis: [suites]
+programme:
+  annee: 1
+  semestres: [1, 2]
+  rubriques:
+    - Limites, continuité, théorème des valeurs intermédiaires et théorème de la bijection
+    - Fonctions usuelles, dont la fonction arctangente
+    - Dérivation, théorème de Rolle et accroissements finis, classe des fonctions
+    - Convexité et étude complète d'une fonction
+manuel: []
+objectif:
+  savoirFaire:
+    - Lever une forme indéterminée et prolonger une fonction par continuité
+    - Prouver l'existence et l'unicité d'une solution par le théorème de la bijection
+    - Encadrer un accroissement avec Rolle ou les accroissements finis, et prouver un prolongement de classe $\mathcal{C}^1$
+    - Étudier la convexité d'une fonction et appliquer l'inégalité de Jensen à l'aversion au risque
+finance:
+  titre: Combien payer pour éviter un risque ?
+  probleme: |
+    Un investisseur possède un placement qui vaudra $50$ EUR ou $150$ EUR dans un an, avec une chance sur deux pour chaque issue. Sa satisfaction pour une richesse $x > 0$ est mesurée par l'**utilité** $u(x) = \ln x$.
+    1. Pourquoi une fonction concave traduit-elle l'aversion au risque ?
+    2. Quelle somme certaine lui donne la même satisfaction que ce placement ?
+  resolution: |
+    1. Avec une fonction strictement concave, perdre $50$ EUR fait plus mal que gagner $50$ EUR ne fait plaisir. Ici $\ln 100 - \ln 50 \approx 0{,}693$, alors que $\ln 150 - \ln 100 \approx 0{,}405$. L'inégalité de Jensen le traduit : $\E(u(X)) \leqslant u(\E(X))$.
+    2. L'utilité espérée est $\frac12\ln 50 + \frac12\ln 150 = \ln\sqrt{7\,500}$. La fonction $\ln$ est une bijection, donc la somme certaine équivalente est unique :
+       $$c = \sqrt{7\,500} \approx 86{,}60 \text{ EUR}.$$
+       Le placement a pour espérance $100$ EUR. L'investisseur accepte donc de renoncer à $100 - 86{,}60 = 13{,}40$ EUR en moyenne pour éviter le risque : c'est sa **prime de risque**.
+
+    **Limite** : une fonction d'utilité est un modèle de comportement, pas une mesure observable. Des expériences montrent que beaucoup de décisions s'en écartent.
+visualisations:
+  - id: jensen-convexite
+    titre: "Inégalité de Jensen : la corde sous la courbe d'une utilité concave"
+    description: "Le placement vaut $a$ ou $b$. Compare l'utilité espérée (sur la corde) et l'utilité de l'espérance (sur la courbe), puis lis l'équivalent certain."
