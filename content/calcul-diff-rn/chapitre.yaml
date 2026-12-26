@@ -2,12 +2,11 @@ id: calcul-diff-rn
 titre: Topologie de R^n, dérivées partielles et gradient
 prerequis: [produit-scalaire, developpements-limites]
 programme:
-  annee: 2
-  semestres: [3]
+  semestres: [3, 4]
   rubriques:
     - "Topologie de $\\R^n$ : boules, ouverts, fermés, bornés, continuité et théorème des bornes atteintes (admis)"
     - "Dérivées partielles d'ordre 1, fonctions de classe $\\mathcal{C}^1$ sur un ouvert et vecteur gradient $\\nabla f(a)$"
-    - "Développement limité à l'ordre 1 : $f(a + h) = f(a) + \\langle \\nabla f(a), h \\rangle + \\|h\\|\\varepsilon(h)$ et règle de la chaîne"
+    - "Développement limité à l'ordre 1 : $f(a + h) = f(a) + \\langle \\nabla f(a), h \\rangle + \\|h\\|\\varepsilon(h)$ et règle de la chaîne (cas général : complément)"
     - "Dérivée directionnelle, direction de plus forte pente et orthogonalité du gradient aux lignes de niveau"
 manuel:
   - source: complements

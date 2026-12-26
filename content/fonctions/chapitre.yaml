@@ -3,7 +3,6 @@ titre: Fonctions d'une variable et dérivation
 ect: partiel
 prerequis: [suites]
 programme:
-  annee: 1
   semestres: [1, 2]
   rubriques:
     - Limites, continuité, théorème des valeurs intermédiaires et théorème de la bijection

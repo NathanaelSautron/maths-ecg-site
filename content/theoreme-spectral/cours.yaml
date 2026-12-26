@@ -87,7 +87,7 @@ etapes:
         2. $A$ est **définie positive** ($A \in \mathcal{S}_n^{++}(\R) \iff \forall X \neq 0,\ q_A(X) > 0$) $\iff \operatorname{Sp}(A) \subset \R_+^*$.
         3. $A$ est **négative** (resp. **définie négative**) $\iff \operatorname{Sp}(A) \subset \R_-$ (resp. $\R_-^*$).
         4. Si $A$ a deux valeurs propres non nulles de signes contraires, $q_A$ est **indéfinie** (change de signe).
-      - **Quotient de Rayleigh** *(démontré)* : pour tout $X \in \R^n \setminus \{0\}$,
+      - **Quotient de Rayleigh** *(au-delà du programme, démontré)* : pour tout $X \in \R^n \setminus \{0\}$,
         $$\lambda_{\min} \leqslant \frac{{}^t X A X}{\|X\|_2^2} \leqslant \lambda_{\max},$$
         avec égalité à gauche (resp. à droite) ssi $X \in E_{\lambda_{\min}}(A) \setminus \{0\}$ (resp. $E_{\lambda_{\max}}(A) \setminus \{0\}$).
         *(Preuve : avec $Y = {}^t P X$, $\|Y\|_2^2 = \|X\|_2^2$ et $\lambda_{\min} \sum y_k^2 \leqslant \sum \lambda_k y_k^2 \leqslant \lambda_{\max} \sum y_k^2$.)*

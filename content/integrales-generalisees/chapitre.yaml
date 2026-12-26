@@ -3,13 +3,12 @@ titre: Intégrales généralisées
 ect: nouveau
 prerequis: [integration, developpements-limites]
 programme:
-  annee: 1
-  semestres: [2]
+  semestres: [2, 3]
   rubriques:
     - Intégration sur un intervalle quelconque, convergence et divergence
     - Intégrales de référence et règles de comparaison pour les fonctions positives
     - Convergence absolue, intégration par parties et changement de variable
-    - Fonction Gamma et loi gamma (complément 2e année)
+    - Fonction Gamma et loi gamma (semestre 3)
 manuel: []
 objectif:
   savoirFaire:

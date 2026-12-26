@@ -2,7 +2,6 @@ id: info-simulation
 titre: Simulation aléatoire et Monte-Carlo
 prerequis: [info-numpy, densites, convergences]
 programme:
-  annee: 2
   semestres: [3, 4]
   rubriques:
     - Simulation de variables aléatoires discrètes et à densité

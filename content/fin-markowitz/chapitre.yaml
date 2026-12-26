@@ -2,8 +2,6 @@ id: fin-markowitz
 titre: Théorie du portefeuille de Markowitz à n actifs
 prerequis: [theoreme-spectral, optimisation-contraintes, kkt-prog-quadratique]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Finance : rendement espéré wᵀμ et variance wᵀΣw d'un portefeuille à n actifs"
     - "Finance : portefeuille de variance minimale (GMVP), frontière efficiente et théorème des deux fonds"

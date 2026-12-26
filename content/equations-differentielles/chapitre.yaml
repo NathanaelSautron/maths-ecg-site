@@ -3,7 +3,6 @@ titre: Équations différentielles linéaires
 ect: nouveau
 prerequis: [integration, diagonalisation]
 programme:
-  annee: 1
   semestres: [2, 3]
   rubriques:
     - Équations différentielles linéaires à coefficients constants (appliquées, 1re année)

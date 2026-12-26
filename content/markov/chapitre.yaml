@@ -2,7 +2,6 @@ id: markov
 titre: Chaînes de Markov
 prerequis: [diagonalisation, va-discretes, graphes]
 programme:
-  annee: 2
   semestres: [4]
   rubriques:
     - "Chaîne de Markov homogène à espace d'états fini et matrice de transition stochastique"

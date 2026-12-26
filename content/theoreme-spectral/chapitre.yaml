@@ -2,13 +2,12 @@ id: theoreme-spectral
 titre: Matrices symétriques, théorème spectral et formes quadratiques
 prerequis: [diagonalisation, projection-orthogonale]
 programme:
-  annee: 2
   semestres: [4]
   rubriques:
     - "Endomorphismes symétriques, stabilité de $F^\\perp$ et orthogonalité des sous-espaces propres"
     - "Théorème spectral : diagonalisation en base orthonormée ($A = P D {}^t P$, $P \\in \\mathcal{O}_n(\\R)$)"
     - "Forme quadratique $q_A(x) = {}^t X A X$ et réduction en somme de carrés $\\sum \\lambda_k y_k^2$"
-    - "Matrices symétriques positives ($\\mathcal{S}_n^+(\\R)$), définies positives ($\\mathcal{S}_n^{++}(\\R)$) et quotient de Rayleigh"
+    - "Matrices symétriques positives ($\\mathcal{S}_n^+(\\R)$), définies positives ($\\mathcal{S}_n^{++}(\\R)$) et quotient de Rayleigh (au-delà du programme)"
 manuel:
   - source: complements
     chapitre: Chapitre 14

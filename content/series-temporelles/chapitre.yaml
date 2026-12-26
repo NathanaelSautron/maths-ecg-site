@@ -2,8 +2,6 @@ id: series-temporelles
 titre: Séries temporelles (AR, GARCH)
 prerequis: [estimation, tests-regression-multiple, suites]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Au-delà ECG : stationnarité faible, autocorrélation (ACF/PACF) et bruit blanc"
     - "Au-delà ECG : processus autorégressifs AR(1) et AR(p), condition de stationnarité et estimation"

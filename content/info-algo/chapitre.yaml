@@ -3,10 +3,9 @@ titre: Algorithmique et méthodes numériques
 ect: partiel
 prerequis: [info-python, fonctions]
 programme:
-  annee: 1
   semestres: [1, 2]
   rubriques:
-    - Recherche dans une liste
+    - Recherche dans une liste (appliquées)
     - Résolution approchée d'une équation par dichotomie
     - Tris, méthode de Newton, récursivité et complexité (compléments)
 manuel: []

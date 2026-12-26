@@ -2,7 +2,6 @@ id: estimation
 titre: Estimation ponctuelle, vraisemblance et intervalles de confiance
 prerequis: [convergences]
 programme:
-  annee: 2
   semestres: [4]
   rubriques:
     - "Estimateur, biais, estimateur sans biais et convergence en probabilité"

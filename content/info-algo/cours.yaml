@@ -6,7 +6,7 @@ rappelECT: |
 
   Ces questions ont des réponses mathématiques : une démonstration, pas quelques essais.
 
-  **Périmètre.** Recherche dans une liste et dichotomie sont au programme. Les tris, la méthode de Newton, la notation $O$ et la récursivité sont traités ici comme des compléments, ainsi que les preuves de terminaison et de correction.
+  **Périmètre.** La dichotomie est au programme d'approfondies ; la recherche dans une liste, à celui d'appliquées. Les tris, la méthode de Newton, la notation $O$ et la récursivité sont traités ici comme des compléments, ainsi que les preuves de terminaison et de correction.
 
 etapes:
   - id: recherche-tris

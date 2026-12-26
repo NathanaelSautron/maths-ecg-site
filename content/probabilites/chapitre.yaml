@@ -3,7 +3,6 @@ titre: Probabilités discrètes et conditionnement
 ect: partiel
 prerequis: [raisonnement]
 programme:
-  annee: 1
   semestres: [1, 2]
   rubriques:
     - Espace probabilisé, événements négligeables et théorème de la limite monotone

@@ -2,13 +2,12 @@ id: hessienne-extrema
 titre: Hessienne, convexité et extrema libres
 prerequis: [calcul-diff-rn, theoreme-spectral]
 programme:
-  annee: 2
   semestres: [4]
   rubriques:
     - "Fonctions de classe $\\mathcal{C}^2$, théorème de Schwarz, matrice hessienne $\\nabla^2 f(a)$ et DL d'ordre 2"
     - "Condition nécessaire d'extremum local sur un ouvert ($\\nabla f(a) = 0$)"
     - "Conditions suffisantes du second ordre via le spectre de la hessienne (théorème spectral)"
-    - "Convexité sur un ouvert convexe : caractérisation par la hessienne et extrema globaux"
+    - "Convexité sur un ouvert convexe (fonctions convexes de n variables : complément) : caractérisation par la hessienne et extrema globaux"
 manuel:
   - source: complements
     chapitre: Chapitre 12

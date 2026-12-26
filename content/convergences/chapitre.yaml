@@ -2,8 +2,7 @@ id: convergences
 titre: Inégalités, loi des grands nombres et théorème limite central
 prerequis: [sommes-convolution, developpements-limites]
 programme:
-  annee: 2
-  semestres: [4]
+  semestres: [2, 4]
   rubriques:
     - "Inégalités de Markov et de Bienaymé-Tchebychev"
     - "Convergence en probabilité et loi faible des grands nombres"

@@ -150,7 +150,7 @@ sortie:
     etape: iaf-contraction
   - id: s-suit-point-fixe
     type: vraifaux
-    enonce: "Si $f$ est croissante sur un intervalle stable $I$ et $u_0 \\in I$, alors la suite définie par $u_{n+1} = f(u_n)$ est toujours croissante *(complément 2e année)*."
+    enonce: "Si $f$ est croissante sur un intervalle stable $I$ et $u_0 \\in I$, alors la suite définie par $u_{n+1} = f(u_n)$ est toujours croissante."
     reponse: false
     explication: "Faux : la croissance de $f$ entraîne que $(u_n)$ est **monotone**, mais son sens dépend du signe de $u_1 - u_0$. Si $u_1 < u_0$, la suite est décroissante."
     etape: point-fixe-recurrentes

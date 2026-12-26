@@ -3,8 +3,7 @@ titre: Intégration sur un segment
 ect: partiel
 prerequis: [fonctions]
 programme:
-  annee: 1
-  semestres: [2]
+  semestres: [1]
   rubriques:
     - Intégrale d'une fonction continue sur un segment, propriétés
     - Primitives et fonctions définies par une intégrale

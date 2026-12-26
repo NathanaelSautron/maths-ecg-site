@@ -2,8 +2,6 @@ id: fin-capm-facteurs
 titre: CAPM, modèles factoriels et mesures de performance
 prerequis: [fin-markowitz, tests-regression-multiple]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Finance : CAPM (MEDAF), bêta systématique et droite de marché des titres (SML)"
     - "Finance : modèles multi-facteurs (Fama-French 3/5 facteurs, APT) et estimation MCO"

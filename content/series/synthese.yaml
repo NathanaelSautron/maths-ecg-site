@@ -12,7 +12,7 @@ sections:
     contenu: |
       - **Comparaison** ($0 \leqslant u_n \leqslant v_n$ ou $u_n = o(v_n)$) : $\sum v_n$ CV $\implies \sum u_n$ CV ; $\sum u_n$ DV $\implies \sum v_n$ DV.
       - **Équivalents** : si $u_n \sim v_n$ **de signe constant** à partir d'un rang, $\sum u_n$ et $\sum v_n$ sont de même nature.
-      - **d'Alembert** ($u_n > 0$, $u_{n+1}/u_n \to \ell$) : $\ell < 1 \implies$ CV, $\ell > 1 \implies$ DV, $\ell = 1 \implies$ cas douteux.
+      - **d'Alembert** (complément hors programme ; $u_n > 0$, $u_{n+1}/u_n \to \ell$) : $\ell < 1 \implies$ CV, $\ell > 1 \implies$ DV, $\ell = 1 \implies$ cas douteux.
       - **Série-intégrale** ($f$ continue, positive, décroissante) : $\int_k^{k+1} f \leqslant f(k) \leqslant \int_{k-1}^k f$ (encadrement de $S_n$ et du reste $R_n$).
   - titre: Convergence absolue et finance
     statut: demontre

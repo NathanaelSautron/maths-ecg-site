@@ -66,8 +66,8 @@ export const ChapitreMetaSchema = z.object({
   ect: z.enum(['vu', 'partiel', 'nouveau']).optional(),
   prerequis: z.array(Id),
   programme: z.object({
-    annee: z.union([z.literal(1), z.literal(2)]),
-    semestres: z.array(z.number().int().min(1).max(4)).min(1),
+    /** Semestres du programme officiel ; vide si le chapitre est entièrement au-delà du programme ECG. */
+    semestres: z.array(z.number().int().min(1).max(4)).default([]),
     /** Rubriques du programme officiel couvertes (intitulés courts, pas de recopie). */
     rubriques: z.array(z.string().min(3)).min(1),
   }),

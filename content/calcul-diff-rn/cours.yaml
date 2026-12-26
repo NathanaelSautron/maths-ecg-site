@@ -67,7 +67,7 @@ etapes:
       - **Développement limité d'ordre 1 (DL1)** *(admis)* : si $f : \Omega \to \R$ est de classe $\mathcal{C}^1$ sur un ouvert $\Omega$ et $a \in \Omega$, il existe une fonction $\varepsilon$ définie au voisinage de $0$, continue en $0$ avec $\varepsilon(0) = 0$, telle que :
         $$f(a + h) = f(a) + \langle \nabla f(a), h \rangle + \|h\|_2\,\varepsilon(h).$$
         Ce développement est unique. La partie affine $h \mapsto f(a) + \langle \nabla f(a), h \rangle$ définit l'hyperplan tangent (plan tangent en dimension $2$).
-      - **Règle de la chaîne le long d'une courbe** *(démontré à partir du DL1)* : si $f \in \mathcal{C}^1(\Omega, \R)$ et $\gamma : I \to \Omega$ a ses composantes $\gamma_1, \dots, \gamma_n$ de classe $\mathcal{C}^1$ sur l'intervalle $I$, alors $g = f \circ \gamma$ est de classe $\mathcal{C}^1$ sur $I$ et :
+      - **Règle de la chaîne le long d'une courbe** *(démontré à partir du DL1 ; le programme se limite aux droites $t \mapsto f(x + th)$)* : si $f \in \mathcal{C}^1(\Omega, \R)$ et $\gamma : I \to \Omega$ a ses composantes $\gamma_1, \dots, \gamma_n$ de classe $\mathcal{C}^1$ sur l'intervalle $I$, alors $g = f \circ \gamma$ est de classe $\mathcal{C}^1$ sur $I$ et :
         $$\forall t \in I, \qquad g'(t) = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle = \sum_{i=1}^n \partial_i f(\gamma(t))\,\gamma_i'(t).$$
         *(Preuve : en posant $h = \gamma(t + \delta) - \gamma(t) = \delta \gamma'(t) + o(\delta)$, le DL1 de $f$ en $\gamma(t)$ donne $\frac{g(t+\delta) - g(t)}{\delta} = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle + o(1)$.)*
       - **Changement de variables** : en posant $\Phi(u, v) = (x(u, v), y(u, v))$ et $h(u, v) = f(\Phi(u, v))$ avec $f, x, y$ de classe $\mathcal{C}^1$, on a :

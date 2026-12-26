@@ -2,11 +2,10 @@ id: info-python
 titre: Bases de Python
 prerequis: []
 programme:
-  annee: 1
   semestres: [1, 2]
   rubriques:
     - Types de base, variables, opérateurs et flottants
-    - Listes, tuples, dictionnaires et compréhensions
+    - "Listes, tuples, dictionnaires et compréhensions (compléments : absents des commandes exigibles en approfondies)"
     - Structures de contrôle (conditions, boucles for et while)
     - Fonctions, portée, mutabilité et tests simples
 manuel: []

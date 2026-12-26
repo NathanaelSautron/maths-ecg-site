@@ -2,8 +2,6 @@ id: fin-binomial-mc
 titre: Arbre binomial (CRR) et valorisation Monte-Carlo
 prerequis: [va-discretes, matrices, info-simulation, calcul-stochastique]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Finance : absence d'opportunité d'arbitrage, réplication et probabilité risque-neutre"
     - "Finance : modèle binomial de Cox-Ross-Rubinstein, options européennes et américaines"

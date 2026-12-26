@@ -2,8 +2,6 @@ id: vecteurs-gaussiens
 titre: Couples à densité, vecteurs gaussiens et matrices de covariance
 prerequis: [theoreme-spectral, densites, vecteurs-aleatoires]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Couples et vecteurs à densité dans R^n, lois marginales et changement de variable (jacobien)"
     - "Vecteurs gaussiens : définition par combinaisons linéaires, moyenne et matrice de covariance Σ"

@@ -83,6 +83,8 @@ etapes:
       - Si $X \sim \mathcal{P}(\lambda)$ : $G_X(t) = \sum_{k=0}^{+\infty} e^{-\lambda}\frac{(\lambda t)^k}{k!} = e^{\lambda(t - 1)}$.
       On lit immédiatement $G_{X+Y}(t) = e^{\lambda(t-1)} e^{\mu(t-1)} = e^{(\lambda + \mu)(t - 1)} \implies X + Y \sim \mathcal{P}(\lambda + \mu)$ !
     enonce: |
+      *Cette étape est au-delà du programme ECG.*
+
       Soit $X$ une variable aléatoire discrète à valeurs dans $\N$.
       - **Définition** : la **fonction génératrice** de $X$ est définie (au moins pour $t \in [-1, 1]$) par :
         $$G_X(t) = \E(t^X) = \sum_{k=0}^{+\infty} \P(X = k)\,t^k.$$

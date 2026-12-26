@@ -3,8 +3,6 @@ titre: Optimisation numérique en Python
 ect: nouveau
 prerequis: [info-numpy, hessienne-extrema, kkt-prog-quadratique]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - Gradient et extrema (prolongement du programme)
     - Descente de gradient, scipy.optimize et moindres carrés non linéaires (au-delà du programme)

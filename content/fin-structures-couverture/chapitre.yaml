@@ -2,8 +2,6 @@ id: fin-structures-couverture
 titre: Produits structurés et couverture dynamique
 prerequis: [fin-obligations, fin-black-scholes, fin-var-es]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Finance : décomposition d'un produit structuré en zéro-coupon et options"
     - "Finance : options à barrière et autocalls, valorisation Monte-Carlo"

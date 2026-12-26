@@ -213,7 +213,7 @@ exercices:
 
       1. Étudier les variations de $f$ sur $[0, +\infty[$ et montrer que l'intervalle $I = [0, 1]$ est stable par $f$.
       2. Montrer par récurrence que pour tout $n \in \N$, $0 \leqslant u_n \leqslant u_{n+1} \leqslant 1$.
-      3. En déduire que $(u_n)$ converge vers un réel $\ell \in [0, 1]$, puis déterminer $\ell$ *(on citera le théorème du point fixe, complément 2e année)*.
+      3. En déduire que $(u_n)$ converge vers un réel $\ell \in [0, 1]$, puis déterminer $\ell$ *(on citera le théorème du point fixe)*.
       4. Montrer que pour tout $x \in [0, 1]$, $0 < f'(x) \leqslant \dfrac{5}{8}$. À l'aide de l'inégalité des accroissements finis, démontrer que :
          $$\forall n \in \N,\qquad |u_n - 1| \leqslant \left(\frac{5}{8}\right)^n.$$
       5. Déterminer le plus petit entier $n_0$ tel que $\left(\dfrac{5}{8}\right)^{n_0} \leqslant 10^{-4}$. Que peut-on en déduire sur $|u_{n_0} - 1|$ ?
@@ -241,7 +241,7 @@ exercices:
 
       **3.** D'après la question précédente, la suite $(u_n)$ est croissante et majorée par $1$. Par le **théorème de la limite monotone**, $(u_n)$ converge vers un réel $\ell$. De plus, par passage à la limite dans l'encadrement $0 \leqslant u_n \leqslant 1$, on a $\ell \in [0, 1]$.
 
-      Comme $f$ est continue sur $[0, +\infty[$, en particulier en $\ell$, le **théorème du point fixe** *(complément 2e année)* donne $f(\ell) = \ell$ :
+      Comme $f$ est continue sur $[0, +\infty[$, en particulier en $\ell$, le **théorème du point fixe** donne $f(\ell) = \ell$ :
       $$\frac{3\ell + 2}{\ell + 4} = \ell \iff 3\ell + 2 = \ell^2 + 4\ell \iff \ell^2 + \ell - 2 = 0 \iff (\ell - 1)(\ell + 2) = 0.$$
       Les solutions sont $\ell = 1$ et $\ell = -2$. Comme $\ell \in [0, 1]$, on conclut **$\ell = 1$**.
 

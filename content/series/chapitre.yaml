@@ -2,11 +2,10 @@ id: series
 titre: Séries numériques
 prerequis: [suites, developpements-limites]
 programme:
-  annee: 1
   semestres: [2]
   rubriques:
     - "Sommes partielles, convergence, terme général, séries télescopiques et séries de référence (géométriques et dérivées, exponentielle, Riemann)"
-    - "Séries à termes positifs : comparaison, équivalents, règle de d'Alembert et comparaison série-intégrale"
+    - "Séries à termes positifs : comparaison, équivalents, règle de d'Alembert et comparaison série-intégrale (ces deux dernières : compléments)"
     - "Convergence absolue, calculs de sommes et encadrements de restes"
 manuel:
   - source: manuel-1

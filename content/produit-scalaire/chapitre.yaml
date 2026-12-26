@@ -2,7 +2,6 @@ id: produit-scalaire
 titre: Produit scalaire, Cauchy-Schwarz et orthogonalité
 prerequis: [espaces-vectoriels, info-numpy]
 programme:
-  annee: 2
   semestres: [3]
   rubriques:
     - "Produit scalaire sur un espace euclidien (R^n, intégrales, tr(^t A B) sur M_n(R))"

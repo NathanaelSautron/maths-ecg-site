@@ -2,7 +2,6 @@ id: optimisation-contraintes
 titre: Extrema sous contraintes et multiplicateurs de Lagrange
 prerequis: [hessienne-extrema, projection-orthogonale]
 programme:
-  annee: 2
   semestres: [4]
   rubriques:
     - "Extrema sous contraintes d'égalités linéaires : $\\nabla f(x_0) \\in H^\\perp = \\operatorname{Vect}(\\nabla g_1, \\dots, \\nabla g_p)$"

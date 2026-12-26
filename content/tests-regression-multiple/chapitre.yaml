@@ -2,8 +2,6 @@ id: tests-regression-multiple
 titre: Tests d'hypothèses et régression linéaire multiple
 prerequis: [estimation, projection-orthogonale, vecteurs-gaussiens]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Principes d'un test statistique : H_0, H_1, erreurs de 1re et 2e espèces, p-valeur et tests de Student/Fisher"
     - "Modèle linéaire multiple Y = X β + ε et estimateur MCO β̂ = (X^T X)^{-1} X^T Y"

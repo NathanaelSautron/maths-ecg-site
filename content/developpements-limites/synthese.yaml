@@ -15,7 +15,7 @@ sections:
     statut: demontre
     contenu: |
       - $e^x = \sum_{k=0}^n \frac{x^k}{k!} + o(x^n)$ ; $\frac{1}{1-x} = \sum_{k=0}^n x^k + o(x^n)$ ; $\ln(1+x) = \sum_{k=1}^n \frac{(-1)^{k-1}}{k}x^k + o(x^n)$ ; $(1+x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2}x^2 + o(x^2)$.
-      - Composition $f(g(x))$ licite uniquement si $g(x) \to 0$ ; intégration terme à terme augmente l'ordre de $1$.
+      - Composition $f(g(x))$ (hors programme en approfondies) licite uniquement si $g(x) \to 0$ ; intégration terme à terme (complément) augmente l'ordre de $1$.
   - titre: Applications (tangente, asymptotes, finance)
     statut: simplifie
     contenu: |

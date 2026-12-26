@@ -2,7 +2,6 @@ id: applications-lineaires
 titre: Applications linéaires, rang et changement de base
 prerequis: [espaces-vectoriels]
 programme:
-  annee: 2
   semestres: [2, 3]
   rubriques:
     - Applications linéaires, noyau, image, injectivité, surjectivité, isomorphismes

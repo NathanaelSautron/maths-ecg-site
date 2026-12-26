@@ -5,8 +5,7 @@ niveau: A
 ect: partiel
 prerequis: [series, probabilites]
 programme:
-  annee: 1
-  semestres: [2]
+  semestres: [1, 2]
   rubriques:
     - Généralités sur les variables aléatoires réelles
     - Variable aléatoire discrète, loi, loi de g(X)

@@ -2,13 +2,12 @@ id: sommes-convolution
 titre: Sommes de variables indépendantes et convolution
 prerequis: [vecteurs-aleatoires, densites]
 programme:
-  annee: 2
-  semestres: [3]
+  semestres: [2, 3]
   rubriques:
     - "Produit de convolution discret et stabilité des lois binomiale et de Poisson"
     - "Produit de convolution à densité et stabilité des lois normale et gamma"
     - "Lois du minimum et du maximum de variables aléatoires indépendantes"
-    - "Fonctions génératrices (cas discret) et applications aux sommes aléatoires"
+    - "Fonctions génératrices (cas discret) et applications aux sommes aléatoires (au-delà du programme)"
 manuel:
   - source: complements
     chapitre: Chapitres 6 & 9

@@ -5,8 +5,7 @@ niveau: A
 ect: vu
 prerequis: [raisonnement]
 programme:
-  annee: 1
-  semestres: [1]
+  semestres: [1, 2]
   rubriques:
     - "Systèmes linéaires : système homogène, système de Cramer, résolution par pivot de Gauss"
     - "Ensemble des solutions (unique, vide, infini) et stabilité des solutions d'un système homogène"
@@ -16,7 +15,7 @@ programme:
     - "Écriture matricielle AX = Y d'un système linéaire, matrices inversibles et inverse d'un produit"
     - "Inversion par le système AX = Y, par un polynôme annulateur et cas d'une matrice triangulaire"
     - "Déterminant et caractérisation de l'inversibilité d'une matrice 2 × 2"
-    - "Rang par échelonnement et inversion par la méthode de Gauss-Jordan (complément aux appliquées)"
+    - "Rang par échelonnement et inversion par la méthode de Gauss-Jordan"
 manuel: []
 objectif:
   savoirFaire:

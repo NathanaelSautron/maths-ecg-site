@@ -47,7 +47,7 @@ etapes:
       ```
     enonce: |
       - **Indexation & slicing** : les indices commencent à `0` ; `L[-1]` est le dernier élément ; `L[a:b]` extrait les indices $a, a+1, \dots, b-1$ (la borne `b` est exclue) et renvoie une **nouvelle liste**.
-      - **Compréhensions** : `[expr for x in iterable if cond]` construit une liste de manière concise et lisible. (Note programme ECG : en copie d'examen, les boucles explicites avec `.append()` restent toujours acceptées et parfois attendues.)
+      - **Compréhensions** : `[expr for x in iterable if cond]` construit une liste de manière concise et lisible. (Les listes, tuples et dictionnaires ne figurent pas dans les commandes exigibles en maths approfondies ; en copie, les boucles explicites avec `.append()` restent toujours acceptées et parfois attendues.)
       - **Dictionnaires** (`dict`) : accès en temps moyen $O(1)$ par `d[cle]` (lève `KeyError` si absent) ou `d.get(cle, defaut)`. Itération sur les clés (`for k in d:`) ou les couples (`for k, v in d.items():`).
       - **Tuples** : `(a, b)` est **immuable** (non modifiable après création) et peut servir de clé de dictionnaire, contrairement à une liste.
     piege: |

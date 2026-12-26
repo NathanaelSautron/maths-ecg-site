@@ -2,8 +2,6 @@ id: fin-obligations
 titre: "Obligations : taux actuariel, duration et convexité"
 prerequis: [suites, series, developpements-limites]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Finance : prix d'une obligation, coupon couru, taux actuariel (YTM) et courbe zéro-coupon"
     - "Finance : duration de Macaulay, sensibilité (duration modifiée) et convexité (DL d'ordre 2)"

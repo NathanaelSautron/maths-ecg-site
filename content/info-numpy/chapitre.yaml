@@ -2,7 +2,6 @@ id: info-numpy
 titre: Calcul matriciel avec numpy et graphiques matplotlib
 prerequis: [info-python, matrices]
 programme:
-  annee: 1
   semestres: [1, 2, 3, 4]
   rubriques:
     - Tableaux ndarray, indexation 2D, slicing et vectorisation

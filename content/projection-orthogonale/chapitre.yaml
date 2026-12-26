@@ -2,8 +2,7 @@ id: projection-orthogonale
 titre: Projection orthogonale et moindres carrés
 prerequis: [produit-scalaire, sommes-directes-trace]
 programme:
-  annee: 2
-  semestres: [3]
+  semestres: [3, 4]
   rubriques:
     - "Supplémentaire orthogonal $F^\\perp$, somme directe $E = F \\oplus F^\\perp$ et complétion d'une BON"
     - "Projecteur orthogonal $p_F$ : expression en BON et matrice $\\sum U_k {}^t U_k$"

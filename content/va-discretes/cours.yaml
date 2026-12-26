@@ -287,5 +287,5 @@ methodes:
     alors: |
       - Avec `rd.random()`, qui suit une loi uniforme sur $[0, 1[$, une épreuve de Bernoulli de paramètre $p$ s'écrit `rd.random() < p`.
       - Binomiale : je compte les succès de $n$ épreuves. Géométrique : boucle `while` jusqu'au premier succès, en comptant les épreuves.
-      - Pour vérifier, je compare la moyenne empirique d'un grand échantillon à $\E(X)$ : la loi faible des grands nombres, vue en 2e année, justifie ce contrôle.
+      - Pour vérifier, je compare la moyenne empirique d'un grand échantillon à $\E(X)$ : la loi faible des grands nombres (chapitre 6.1) justifie ce contrôle.
       - Les fonctions `rd.binomial(n, p, N)`, `rd.geometric(p, N)` et `rd.poisson(lam, N)` génèrent directement des échantillons.

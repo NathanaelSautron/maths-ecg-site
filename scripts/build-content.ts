@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync
 import { join, relative, resolve, sep } from 'node:path';
 import { parse } from 'yaml';
 import { CarteSchema, ChapitreSchema, DiagnosticSchema, type Carte, type Chapitre, type ChapitreIndex, type Diagnostic } from '../src/content/schema';
+import { auProgramme } from '../src/lib/programme';
 import { VIZ_IDS } from '../src/viz/ids';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -78,6 +79,8 @@ export function loadChapitre(dir: string, carte: Carte): Chapitre {
   if (c.meta.id !== id) errs.push(`  ${id} › meta.id (${c.meta.id}) ≠ nom du dossier`);
   const prevu = carte.chapitres.find((x) => x.id === id);
   if (!prevu) errs.push(`  ${id} : absent de carte.yaml`);
+  if (prevu && auProgramme(prevu.tags) !== c.meta.programme.semestres.length > 0)
+    errs.push(`  ${id} › programme.semestres : à remplir si le chapitre est au programme, à omettre sinon`);
   const known = new Set(carte.chapitres.map((x) => x.id));
   for (const p of c.meta.prerequis) if (!known.has(p)) errs.push(`  ${id} › prérequis inconnu ${p}`);
   for (const v of c.meta.visualisations)

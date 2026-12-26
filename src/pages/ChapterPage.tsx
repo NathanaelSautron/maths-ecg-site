@@ -12,6 +12,7 @@ import { Viz } from '../viz/registry';
 import { ajouterMinutes, majChapitre, useProgress } from '../store/progress';
 import { SEUIL_SORTIE } from '../lib/grading';
 import { chapitreValide } from '../lib/statut';
+import { repereProgramme } from '../lib/programme';
 
 const ONGLETS = [
   ['objectif', 'Objectif'],
@@ -312,7 +313,7 @@ function Objectif({ ch, aller }: { ch: Chapitre; aller: Aller }) {
       </p>
       <div className="label-block">Programme officiel</div>
       <p>
-        {m.programme.annee === 1 ? 'Première' : 'Deuxième'} année, semestre{m.programme.semestres.length > 1 ? 's' : ''} {m.programme.semestres.join(' et ')} :{' '}
+        {repereProgramme(planifieById(m.id)?.tags ?? [], m.programme.semestres)}{' '}
         {m.programme.rubriques.join(' ; ')}.
       </p>
       <div className="label-block">Dans le manuel</div>

@@ -2,13 +2,12 @@ id: densites
 titre: Fonctions de répartition et lois à densité
 prerequis: [integrales-generalisees, va-discretes]
 programme:
-  annee: 2
   semestres: [3]
   rubriques:
     - "Fonction de répartition $F_X$ : propriétés caractéristiques et passage à la densité $f_X$"
     - "Lois usuelles à densité : uniforme $\\mathcal{U}([a, b])$, exponentielle $\\mathcal{E}(\\lambda)$, normale $\\mathcal{N}(\\mu, \\sigma^2)$ et gamma $\\gamma(\\nu)$"
     - "Fonction d'une variable à densité $g(X)$ : méthode de la fonction de répartition et théorème de transfert"
-    - "Espérance, variance, moments et quantiles d'une variable à densité"
+    - "Espérance, variance, moments et quantiles d'une variable à densité (quantiles : complément)"
 manuel:
   - source: complements
     chapitre: Chapitre 9

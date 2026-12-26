@@ -2,8 +2,7 @@ id: regression-lineaire
 titre: Régression linéaire simple
 prerequis: [projection-orthogonale, vecteurs-aleatoires]
 programme:
-  annee: 2
-  semestres: [4]
+  semestres: [3, 4]
   rubriques:
     - "Ajustement affine par moindres carrés ordinaires : formules de la pente et de l'ordonnée à l'origine"
     - "Interprétation géométrique comme projection orthogonale dans R^n"

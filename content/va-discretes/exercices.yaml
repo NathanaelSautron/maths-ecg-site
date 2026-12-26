@@ -232,7 +232,7 @@ exercices:
 
       **4.** Les rôles de « gagnant » et « perdant » sont symétriques : chaque ordre est perdant avec probabilité $1 - p \in \left]0,1\right[$, indépendamment. Le même calcul, avec $1-p$ à la place de $p$, donne $L \hookrightarrow \mathcal{P}\big(\lambda(1-p)\big)$.
 
-      *Remarque, complément 2e année (indépendance de deux variables discrètes)* : $K$ et $L$ sont même indépendantes. C'est la propriété d'**amincissement** de la loi de Poisson, qui sert à modéliser les sinistres d'un assureur par type de risque.
+      *Remarque (indépendance de deux variables discrètes)* : $K$ et $L$ sont même indépendantes. C'est la propriété d'**amincissement** de la loi de Poisson, qui sert à modéliser les sinistres d'un assureur par type de risque.
     bareme:
       - { critere: "Q1 : les deux cas, y compris $n < k$", points: 2 }
       - { critere: "Q2 : système complet cité et $P(N=n) > 0$ justifié", points: 3 }

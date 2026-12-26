@@ -5,8 +5,7 @@ niveau: B
 ect: partiel
 prerequis: [raisonnement]
 programme:
-  annee: 1
-  semestres: [1, 2, 3]
+  semestres: [1]
   rubriques:
     - "Généralités sur les suites réelles : monotonie, suites bornées"
     - "Suites arithmétiques et géométriques, somme des termes d'une suite géométrique"
@@ -16,7 +15,7 @@ programme:
     - "Théorème de la limite monotone, suites adjacentes, suites extraites (u2n) et (u2n+1)"
     - "Croissances comparées des suites ((ln n)^b, n^a, q^n)"
     - "Inégalité des accroissements finis appliquée à un+1 = f(un) (|f'| ≤ k < 1)"
-    - "Suites récurrentes un+1 = f(un) : point fixe, cas f croissante (complément 2e année)"
+    - "Suites récurrentes un+1 = f(un) : point fixe, cas f croissante (au programme sur des exemples)"
 manuel:
   - source: manuel-2
     chapitre: Chapitre 6
@@ -28,7 +27,7 @@ objectif:
     - "Calculer une somme géométrique finie sans oublier le cas $q = 1$ ni le nombre de termes."
     - "Prouver la convergence d'une suite par encadrement, limite monotone, suites adjacentes ou suites extraites $(u_{2n})$ et $(u_{2n+1})$."
     - "Lever une forme indéterminée à l'aide des croissances comparées entre $(\\ln n)^b$, $n^a$ et $q^n$."
-    - "Majorer l'erreur $|u_n - \\ell|$ par l'inégalité des accroissements finis lorsque $|f'| \\leqslant k < 1$, et étudier une suite $u_{n+1} = f(u_n)$ via le point fixe *(complément 2e année)*."
+    - "Majorer l'erreur $|u_n - \\ell|$ par l'inégalité des accroissements finis lorsque $|f'| \\leqslant k < 1$, et étudier une suite $u_{n+1} = f(u_n)$ via le point fixe."
     - "Modéliser un emprunt amortissable ou une rente constante et calculer numériquement une suite récurrente en Python."
 finance:
   titre: Quelle mensualité pour amortir un emprunt immobilier ?

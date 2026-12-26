@@ -2,8 +2,6 @@ id: calcul-stochastique
 titre: Loi log-normale, martingales, mouvement brownien et lemme d'Itô
 prerequis: [vecteurs-gaussiens, convergences, developpements-limites]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Loi log-normale : espérance, variance, quantiles et lien avec les rendements logarithmiques"
     - "Filtrations et martingales en temps discret (marché équitable, temps d'arrêt intuitif)"

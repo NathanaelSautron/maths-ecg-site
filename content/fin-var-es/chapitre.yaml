@@ -2,8 +2,6 @@ id: fin-var-es
 titre: "Mesures de risque : VaR et Expected Shortfall"
 prerequis: [densites, convergences, vecteurs-gaussiens]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Finance : Value-at-Risk (VaR) paramétrique, historique et Monte-Carlo"
     - "Finance : axiomes d'une mesure de risque cohérente et défaut de sous-additivité de la VaR"

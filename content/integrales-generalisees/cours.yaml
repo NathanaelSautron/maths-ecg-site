@@ -134,7 +134,7 @@ etapes:
       - Pour $n \in \N$, $\Gamma(n + 1) = n!$, par récurrence à partir de $\Gamma(1) = 1$.
       - $\Gamma\left(\frac12\right) = \sqrt\pi$. Ce résultat vient de l'**intégrale de Gauss** (admise) : $\int_{-\infty}^{+\infty} e^{-t^2/2}\,\mathrm{d}t = \sqrt{2\pi}$.
 
-      **Loi gamma (complément 2e année).** Pour $\nu > 0$, la fonction $f(t) = \frac{1}{\Gamma(\nu)}t^{\nu - 1}e^{-t}$ pour $t > 0$, nulle pour $t \leqslant 0$, est une densité : celle de la loi $\gamma(\nu)$. Son espérance et sa variance valent $\nu$. En effet, si $X \hookrightarrow \gamma(\nu)$, alors $\E(X) = \frac{\Gamma(\nu + 1)}{\Gamma(\nu)} = \nu$ et $\E(X^2) = \frac{\Gamma(\nu + 2)}{\Gamma(\nu)} = \nu(\nu + 1)$, donc $\V(X) = \nu$.
+      **Loi gamma (programme du semestre 3).** Pour $\nu > 0$, la fonction $f(t) = \frac{1}{\Gamma(\nu)}t^{\nu - 1}e^{-t}$ pour $t > 0$, nulle pour $t \leqslant 0$, est une densité : celle de la loi $\gamma(\nu)$. Son espérance et sa variance valent $\nu$. En effet, si $X \hookrightarrow \gamma(\nu)$, alors $\E(X) = \frac{\Gamma(\nu + 1)}{\Gamma(\nu)} = \nu$ et $\E(X^2) = \frac{\Gamma(\nu + 2)}{\Gamma(\nu)} = \nu(\nu + 1)$, donc $\V(X) = \nu$.
     piege: |
       Attention au décalage : $\Gamma(n) = (n - 1)!$, donc $\Gamma(5) = 24$ et non $120$. Et la relation $\Gamma(x + 1) = x\Gamma(x)$ se démontre par parties sur un segment $[\varepsilon, A]$ : si $x < 1$, la borne $0$ pose aussi problème.
     question:

@@ -2,8 +2,6 @@ id: fin-black-scholes
 titre: Modèle de Black-Scholes et grecques
 prerequis: [fin-binomial-mc, calcul-stochastique, developpements-limites]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Finance : modèle de Black-Scholes, équation aux dérivées partielles et formules fermées"
     - "Finance : grecques et gestion du risque d'un livre d'options"

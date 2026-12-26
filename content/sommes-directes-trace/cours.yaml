@@ -68,7 +68,7 @@ etapes:
       Soit $E$ de dimension finie $n \geqslant 1$.
       - **Hyperplan** : $H$ est un hyperplan de $E$ $\iff \dim(H) = n - 1$ $\iff H = \ker(\varphi)$ pour une forme linéaire $\varphi \in \mathcal{L}(E, \R)$ non nulle (démontré par le théorème du rang).
       - **Supplémentaire d'un hyperplan** (démontré) : pour tout vecteur $u \notin H$, $E = H \oplus \operatorname{Vect}(u)$.
-      - **Sous-espace stable** : $F$ est stable par $f \in \mathcal{L}(E)$ si $f(F) \subset F$. Dans une base adaptée à $E = F \oplus G$ :
+      - **Sous-espace stable** *(écriture par blocs : complément)* : $F$ est stable par $f \in \mathcal{L}(E)$ si $f(F) \subset F$. Dans une base adaptée à $E = F \oplus G$ :
         - si $F$ est stable par $f$, la matrice de $f$ est **triangulaire par blocs** $\begin{pmatrix} A & B \\ 0 & C \end{pmatrix}$ ;
         - si $F$ et $G$ sont **tous deux stables** par $f$, elle est **diagonale par blocs** $\begin{pmatrix} A & 0 \\ 0 & C \end{pmatrix}$.
     piege: |

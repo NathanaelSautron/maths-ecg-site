@@ -2,8 +2,7 @@ id: vecteurs-aleatoires
 titre: Vecteurs aléatoires, covariance et espérance conditionnelle
 prerequis: [densites, probabilites]
 programme:
-  annee: 2
-  semestres: [3]
+  semestres: [2, 3]
   rubriques:
     - "Couples discrets : loi conjointe, lois marginales, lois conditionnelles et indépendance"
     - "Vecteurs aléatoires, indépendance mutuelle et lemme des coalitions"

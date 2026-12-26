@@ -2,7 +2,6 @@ id: diagonalisation
 titre: Valeurs propres, polynômes annulateurs et diagonalisation
 prerequis: [sommes-directes-trace, polynomes]
 programme:
-  annee: 2
   semestres: [3]
   rubriques:
     - Valeurs propres, vecteurs propres et sous-espaces propres

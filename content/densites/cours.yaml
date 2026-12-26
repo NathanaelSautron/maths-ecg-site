@@ -93,7 +93,7 @@ etapes:
       - **Moment d'ordre $r \in \N^*$** : $X$ admet un moment d'ordre $r$ ssi $\int_{-\infty}^{+\infty} |t|^r f_X(t)\,\mathrm{d}t < +\infty$, et alors $\E(X^r) = \int_{-\infty}^{+\infty} t^r f_X(t)\,\mathrm{d}t$.
       - **Variance (Koenig-Huygens)** : $X$ admet une variance ssi $X$ admet un moment d'ordre $2$ (ce qui entraîne l'existence de $\E(X)$ car $|t| \leqslant 1 + t^2$), et :
         $$\V(X) = \E\big((X - \E(X))^2\big) = \E(X^2) - \E(X)^2, \qquad \V(a X + b) = a^2 \V(X).$$
-      - **Quantile d'ordre $\alpha \in ]0, 1[$** : si $F_X$ est continue et strictement croissante sur son support, le quantile $q_\alpha$ est l'unique réel tel que $F_X(q_\alpha) = \P(X \leqslant q_\alpha) = \alpha$, soit $q_\alpha = F_X^{-1}(\alpha)$. En finance, pour un rendement $R$, la **Value-at-Risk** au niveau $1 - \alpha$ (ex. $95\,\%$, $\alpha = 5\,\%$) est $\text{VaR}_{1-\alpha} = -q_\alpha$.
+      - **Quantile d'ordre $\alpha \in ]0, 1[$** *(complément)* : si $F_X$ est continue et strictement croissante sur son support, le quantile $q_\alpha$ est l'unique réel tel que $F_X(q_\alpha) = \P(X \leqslant q_\alpha) = \alpha$, soit $q_\alpha = F_X^{-1}(\alpha)$. En finance, pour un rendement $R$, la **Value-at-Risk** au niveau $1 - \alpha$ (ex. $95\,\%$, $\alpha = 5\,\%$) est $\text{VaR}_{1-\alpha} = -q_\alpha$.
     piege: |
       Ne jamais dire « par parité de $f_X$, $\E(X) = 0$ » sans avoir d'abord prouvé que $\int_{-\infty}^{+\infty} |t| f_X(t)\,\mathrm{d}t$ **converge** ! (Contre-exemple : la loi de Cauchy.)
     question:

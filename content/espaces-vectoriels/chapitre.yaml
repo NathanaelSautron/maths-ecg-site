@@ -2,8 +2,7 @@ id: espaces-vectoriels
 titre: Espaces vectoriels, bases et dimension
 prerequis: [matrices]
 programme:
-  annee: 1
-  semestres: [2, 3]
+  semestres: [1, 2]
   rubriques:
     - "Espaces vectoriels réels usuels : R^n, R_n[X], M_{n,p}(R), fonctions"
     - Sous-espaces vectoriels et sous-espace engendré Vect(...)

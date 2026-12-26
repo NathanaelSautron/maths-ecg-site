@@ -175,7 +175,7 @@ chapitres:
       - Somme de sous-espaces, somme directe, supplémentaires et formule de Grassmann
       - Projecteurs (p^2 = p), symétries et hyperplans (noyaux de formes linéaires)
       - "Trace d'une matrice et d'un endomorphisme : linéarité, tr(AB) = tr(BA) et invariance par similitude"
-      - Sous-espaces stables et matrices par blocs
+      - Sous-espaces stables et matrices par blocs (complément)
   - id: diagonalisation
     code: "1.4"
     module: mod-1-algebre-lineaire
@@ -225,7 +225,7 @@ chapitres:
       - "Endomorphismes symétriques et matrices symétriques réelles : orthogonalité des sous-espaces propres"
       - "Théorème spectral : diagonalisation en base orthonormée (A = P D ^tP)"
       - Formes quadratiques associées à une matrice symétrique et signe via les valeurs propres
-      - Matrices symétriques positives et définies positives, quotient de Rayleigh
+      - Matrices symétriques positives et définies positives, quotient de Rayleigh (Au-delà)
 
   # ---------- Module 3 : Analyse ----------
   - id: developpements-limites
@@ -236,9 +236,9 @@ chapitres:
     prerequis: [fonctions, suites]
     finance: Approximation duration-convexité du prix d'une obligation et développement Delta-Gamma d'une option.
     sommaire:
-      - Négligeabilité (o), domination (O) et équivalence (~) au voisinage d'un point ou de l'infini
+      - Négligeabilité (o), domination (O, complément) et équivalence (~) au voisinage d'un point ou de l'infini
       - Formules de Taylor-Young, Taylor-Lagrange et Taylor avec reste intégral
-      - Développements limités usuels en 0 et opérations (somme, produit, composition, intégration)
+      - "Développements limités usuels en 0 et opérations (somme, produit ; composition et intégration : compléments)"
       - "Applications : limites, position par rapport à la tangente et asymptotes"
   - id: series
     code: "3.2"
@@ -249,7 +249,7 @@ chapitres:
     finance: Perpétuités, modèle de Gordon-Shapiro et valorisation de flux infinis actualisés.
     sommaire:
       - Convergence, somme partielle, terme général et séries de référence (géométrique, exponentielle, Riemann)
-      - "Séries à termes positifs : comparaison, équivalents, règle de d'Alembert et comparaison série-intégrale"
+      - "Séries à termes positifs : comparaison, équivalents, règle de d'Alembert et comparaison série-intégrale (ces deux dernières : compléments)"
       - Convergence absolue (implique convergence) et séries télescopiques
       - Premiers calculs de sommes et encadrements de restes
   - id: integrales-generalisees
@@ -288,7 +288,7 @@ chapitres:
     sommaire:
       - Ouverts, fermés, bornés de R^n, continuité et théorème des bornes atteintes (admis)
       - Dérivées partielles d'ordre 1, fonctions de classe C^1 et vecteur gradient
-      - Développement limité à l'ordre 1, différentielle et règle de la chaîne
+      - "Développement limité à l'ordre 1, différentielle et règle de la chaîne (cas général : complément)"
       - Lignes de niveau, orthogonalité du gradient et dérivée directionnelle
   - id: hessienne-extrema
     code: "4.2"
@@ -301,7 +301,7 @@ chapitres:
       - Fonctions de classe C^2, théorème de Schwarz, matrice hessienne et DL d'ordre 2
       - Points critiques et condition nécessaire d'extremum local sur un ouvert
       - Conditions suffisantes du second ordre via les valeurs propres de la hessienne (théorème spectral)
-      - "Fonctions convexes de n variables : caractérisation par la hessienne et extrema globaux"
+      - "Fonctions convexes de n variables (complément) : caractérisation par la hessienne et extrema globaux"
   - id: optimisation-contraintes
     code: "4.3"
     module: mod-4-optimisation
@@ -327,7 +327,7 @@ chapitres:
       - "Fonction de répartition F_X : propriétés caractéristiques et passage à la densité"
       - "Lois usuelles à densité : uniforme, exponentielle (absence de mémoire), normale N(μ, σ^2) et gamma γ(ν)"
       - "Fonction d'une variable à densité g(X) : méthode de la fonction de répartition et théorème de transfert"
-      - Espérance, variance, moments et quantiles d'une variable à densité
+      - "Espérance, variance, moments et quantiles d'une variable à densité (quantiles : complément)"
   - id: vecteurs-aleatoires
     code: "5.2"
     module: mod-5-probas
@@ -351,7 +351,7 @@ chapitres:
       - Produit de convolution discret et stabilité des lois binomiale et de Poisson
       - Produit de convolution à densité et stabilité des lois normale et gamma
       - Lois du minimum et du maximum de variables indépendantes
-      - Fonctions génératrices (cas discret) et applications aux sommes aléatoires
+      - "Fonctions génératrices (cas discret) et applications aux sommes aléatoires (Au-delà)"
   - id: markov
     code: "5.4"
     module: mod-5-probas
@@ -572,7 +572,7 @@ chapitres:
     prerequis: []
     finance: Calculs de rendements, capitalisation et manipulation de séries de prix en Python pur.
     sommaire:
-      - Types de base, listes, tuples, dictionnaires et compréhensions
+      - "Types de base ; listes, tuples, dictionnaires et compréhensions (compléments)"
       - Structures de contrôle (conditions, boucles for/while) et fonctions
       - "Pièges fréquents : mutabilité des listes, flottants (0.1 + 0.2), effets de bord et copies"
       - Bonnes pratiques de structuration et d'écriture de tests simples

@@ -2,8 +2,6 @@ id: kkt-prog-quadratique
 titre: Conditions KKT et programmation quadratique
 prerequis: [optimisation-contraintes, theoreme-spectral]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Optimisation convexe sous contraintes d'inégalités g_j(x) ≤ 0 et d'égalités h_i(x) = 0"
     - "Conditions de Karush-Kuhn-Tucker (KKT) : stationnarité, faisabilité primale/duale et complémentarité"

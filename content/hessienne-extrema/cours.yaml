@@ -100,7 +100,7 @@ etapes:
       Dans l'exemple finance $U(w) = {}^t \mu w - {}^t w \Sigma w$ sur $\R^2$ (ouvert convexe), $\nabla^2 U(w) = -2\Sigma$ a ses valeurs propres $\{-12, -2\} \subset \R_-$ **en tout point** $w \in \R^2$ : $U$ est concave sur $\R^2$, donc son point critique $w^*$ est automatiquement un **maximum global**.
     enonce: |
       - **Ouvert convexe** : $\Omega \subset \R^n$ est **convexe** si $\forall (x, y) \in \Omega^2,\ \forall \lambda \in [0, 1],\ \lambda x + (1 - \lambda)y \in \Omega$ (ex. $\R^n$, boules ouvertes, $]0, +\infty[^n$, produits d'intervalles).
-      - **Fonction convexe** : $f : \Omega \to \R$ est **convexe** sur un convexe $\Omega$ si $\forall (x, y) \in \Omega^2,\ \forall \lambda \in [0, 1],\ f(\lambda x + (1-\lambda)y) \leqslant \lambda f(x) + (1-\lambda)f(y)$ (et **concave** si $-f$ est convexe).
+      - **Fonction convexe** *(complément : seule la notion d'ouvert convexe est au programme)* : $f : \Omega \to \R$ est **convexe** sur un convexe $\Omega$ si $\forall (x, y) \in \Omega^2,\ \forall \lambda \in [0, 1],\ f(\lambda x + (1-\lambda)y) \leqslant \lambda f(x) + (1-\lambda)f(y)$ (et **concave** si $-f$ est convexe).
       - **Théorème de convexité et extrema globaux** *(admis)* : soit $f \in \mathcal{C}^2(\Omega)$ sur un **ouvert convexe** $\Omega \subset \R^n$ :
         1. $f$ est convexe sur $\Omega \iff \forall x \in \Omega,\ \operatorname{Sp}(\nabla^2 f(x)) \subset \R_+$ (hessienne positive partout).
         2. Si $f$ est **convexe** sur $\Omega$ (en particulier si $\forall x \in \Omega,\ \operatorname{Sp}(\nabla^2 f(x)) \subset \R_+$), alors **tout point critique $a \in \Omega$ est un minimum global** de $f$ sur $\Omega$.

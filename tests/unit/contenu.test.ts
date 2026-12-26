@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { carte, chapitres as index, diagnostic } from '../../src/data';
 import { corriger, type Reponse } from '../../src/lib/grading';
+import { auProgramme, repereProgramme } from '../../src/lib/programme';
 import type { Chapitre, Question } from '../../src/content/schema';
 
 const lire = (f: string) => JSON.parse(readFileSync(`src/generated/${f}.json`, 'utf8'));
@@ -17,6 +18,15 @@ describe('contenu compilé', () => {
     expect(lire('flashcards')).toEqual(chapitres.map((c) => ({ id: c.meta.id, flashcards: c.flashcards })));
     expect(lire('syntheses')).toEqual(chapitres.map((c) => ({ id: c.meta.id, synthese: c.synthese })));
     for (const c of chapitres) expect(lire(`chapitres/${c.meta.id}`)).toEqual(c);
+  });
+
+  it('des semestres sont annoncés seulement pour les chapitres au programme', () => {
+    for (const c of chapitres) {
+      const { tags } = carte.chapitres.find((x) => x.id === c.meta.id)!;
+      expect(c.meta.programme.semestres.length > 0, c.meta.id).toBe(auProgramme(tags));
+    }
+    expect(repereProgramme(['approfondies', 'finance'], [2, 3, 4])).toBe('Maths approfondies, semestres 2, 3 et 4 :');
+    expect(repereProgramme(['au-dela', 'finance'], [])).toBe('Chapitre au-delà du programme ECG. Contenu :');
   });
 
   it('la carte contient les 10 modules et 50 chapitres avec sommaires, étiquettes et prérequis valides', () => {

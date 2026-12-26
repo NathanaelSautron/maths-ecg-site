@@ -45,5 +45,5 @@ flashcards:
     verso: "1. $I$ intervalle stable par $f$ avec $u_0 \\in I$ (donc $u_n \\in I$). 2. $\\ell \\in I$ point fixe ($f(\\ell) = \\ell$). 3. $f$ dérivable sur $I$ et $|f'| \\leqslant k$ sur $I$ avec **$k < 1$**."
   - id: fc-suit-point-fixe
     type: hypotheses
-    recto: "Théorème du point fixe et rôle de la croissance de $f$ pour $u_{n+1} = f(u_n)$ *(complément 2e année)* ?"
+    recto: "Théorème du point fixe et rôle de la croissance de $f$ pour $u_{n+1} = f(u_n)$ ?"
     verso: "Si $(u_n)$ **converge** vers $\\ell$ et $f$ est **continue en $\\ell$**, alors $f(\\ell) = \\ell$. Si $f$ est croissante sur $I$ stable, $(u_n)$ est **monotone** (croissante si $u_1 \\geqslant u_0$, décroissante si $u_1 \\leqslant u_0$)."

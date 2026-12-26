@@ -2,12 +2,11 @@ id: sommes-directes-trace
 titre: Sommes directes, projecteurs, hyperplans et trace
 prerequis: [applications-lineaires]
 programme:
-  annee: 2
-  semestres: [3]
+  semestres: [2, 3, 4]
   rubriques:
     - Somme de sous-espaces, somme directe, supplémentaires et formule de Grassmann
     - Projecteurs (p^2 = p), symétries et hyperplans
-    - Sous-espaces stables et matrices par blocs
+    - Sous-espaces stables (semestre 4) et matrices par blocs (complément)
     - Trace d'une matrice et d'un endomorphisme, invariance par similitude
 manuel:
   - source: manuel-2

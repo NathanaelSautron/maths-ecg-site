@@ -10,7 +10,7 @@ etapes:
     enonce: |
       Au voisinage d'un point $a \in \overline{\R}$ (ou pour des suites en $+\infty$) :
       - **Négligeabilité** : $f(x) = o_a(g(x))$ s'il existe $\varepsilon$ définie au voisinage de $a$ telle que $f(x) = \varepsilon(x) g(x)$ et $\lim_{x \to a} \varepsilon(x) = 0$ (si $g \neq 0$ près de $a$, cela équivaut à $\frac{f(x)}{g(x)} \to 0$).
-      - **Domination** : $f(x) = O_a(g(x))$ s'il existe $M > 0$ tel que $|f(x)| \leqslant M |g(x)|$ au voisinage de $a$.
+      - **Domination** *(complément, hors programme)* : $f(x) = O_a(g(x))$ s'il existe $M > 0$ tel que $|f(x)| \leqslant M |g(x)|$ au voisinage de $a$.
       - **Équivalence** : $f(x) \sim_a g(x) \iff f(x) - g(x) = o_a(g(x))$ (si $g \neq 0$ près de $a$, $\iff \frac{f(x)}{g(x)} \to 1$).
       - **Opérations autorisées sur les équivalents** *(démontrées)* : produit, quotient, puissance fixe $\alpha \in \R$ (si $> 0$), valeur absolue. Deux fonctions équivalentes ont le **même signe** au voisinage de $a$ et la même limite.
     piege: |
@@ -72,8 +72,8 @@ etapes:
         - $\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} + \dots$, $\quad \sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} + \dots$
       - **Opérations** :
         - **Somme / Produit** : on tronque au degré $n$ (ordre minimal des deux DL).
-        - **Composition** $f(g(x))$ : licite si **$\lim_{x\to 0} g(x) = 0$** (sinon il faut d'abord se ramener en $0$ par translation !).
-        - **Intégration** : si $f$ est continue et $f(x) = P_n(x) + o(x^n)$, toute primitive $F$ admet le $\mathrm{DL}_{n+1}(0)$ : $F(x) = F(0) + \int_0^x P_n(t)\,dt + o(x^{n+1})$.
+        - **Composition** $f(g(x))$ *(hors programme en approfondies : dans une copie, pose $u = g(x)$ et justifie que $u \to 0$)* : licite si **$\lim_{x\to 0} g(x) = 0$** (sinon il faut d'abord se ramener en $0$ par translation !).
+        - **Intégration** *(complément)* : si $f$ est continue et $f(x) = P_n(x) + o(x^n)$, toute primitive $F$ admet le $\mathrm{DL}_{n+1}(0)$ : $F(x) = F(0) + \int_0^x P_n(t)\,dt + o(x^{n+1})$.
     piege: |
       **Piège de la composition** : pour développer $e^{\cos x}$ en $0$, ne surtout pas substituer $\cos x$ dans $e^u = 1 + u + \dots$ car $\cos 0 = 1 \neq 0$ ! Écrire d'abord $e^{\cos x} = e \cdot e^{\cos x - 1}$ où $u = \cos x - 1 = -\frac{x^2}{2} + o(x^2) \to 0$.
     question:

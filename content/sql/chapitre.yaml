@@ -3,7 +3,6 @@ titre: Bases de données et SQL
 ect: partiel
 prerequis: []
 programme:
-  annee: 2
   semestres: [3]
   rubriques:
     - Modèle relationnel, clés primaires et étrangères (appliquées, 2e année)

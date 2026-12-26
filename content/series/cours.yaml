@@ -43,7 +43,7 @@ etapes:
          - $\sum v_n$ converge $\implies \sum u_n$ converge ;
          - $\sum u_n$ diverge $\implies \sum v_n$ diverge.
       2. **Équivalents** : si $u_n \sim v_n$ (avec $u_n, v_n$ de **signe constant** à partir d'un rang), alors $\sum u_n$ et $\sum v_n$ sont de **même nature**.
-      3. **Règle de d'Alembert** : si $u_n > 0$ et $\lim_{n \to +\infty} \frac{u_{n+1}}{u_n} = \ell \in [0, +\infty]$ :
+      3. **Règle de d'Alembert** *(complément, absente du programme officiel : redémontre-la avant de l'utiliser)* : si $u_n > 0$ et $\lim_{n \to +\infty} \frac{u_{n+1}}{u_n} = \ell \in [0, +\infty]$ :
          - si $\ell < 1$, $\sum u_n$ converge ;
          - si $\ell > 1$, $\sum u_n$ diverge (grossièrement) ;
          - si $\ell = 1$, **on ne peut pas conclure** (ex. $\sum \frac{1}{n}$ et $\sum \frac{1}{n^2}$ ont toutes deux $\ell = 1$).
@@ -70,7 +70,7 @@ etapes:
       $$\int_k^{k+1} \frac{dt}{t^2} \leqslant \frac{1}{k^2} \leqslant \int_{k-1}^k \frac{dt}{t^2}.$$
       En sommant de $k = n + 1$ à $+\infty$ : $\frac{1}{n + 1} \leqslant R_n = \sum_{k=n+1}^{+\infty} \frac{1}{k^2} \leqslant \frac{1}{n}$, d'où $R_n \sim \frac{1}{n}$.
     enonce: |
-      **Théorème — Comparaison série-intégrale *(démontré)*.** Soit $f : [n_0, +\infty[ \to \R_+$ continue, positive et **décroissante**.
+      **Théorème — Comparaison série-intégrale *(démontré ; complément : dans une copie, on refait l'encadrement)*.** Soit $f : [n_0, +\infty[ \to \R_+$ continue, positive et **décroissante**.
       - Pour tout entier $k \geqslant n_0 + 1$ :
         $$\int_k^{k+1} f(t)\,dt \leqslant f(k) \leqslant \int_{k-1}^k f(t)\,dt.$$
       - En sommant de $k = n_0 + 1$ à $n$ :
@@ -119,7 +119,7 @@ methodes:
     alors: "1) Vérifier si $u_n \\to 0$ (sinon divergence grossière) ; 2) Si $u_n$ change de signe, tester la convergence absolue $\\sum |u_n|$ ; 3) Pour $u_n \\geqslant 0$, chercher un équivalent simple (via DL), comparer à une série de Riemann/géométrique, ou appliquer d'Alembert si factorielles/puissances."
   - id: m-ser-somme
     si: "On demande la valeur exacte de la somme $\\sum u_n$."
-    alors: "Identifier l'une des 4 familles calculables au programme : 1) série géométrique ou dérivée 1re/2nde (en ajustant les indices !) ; 2) série exponentielle $\\sum x^n / n! = e^x$ (souvent après décomposition d'un polynôme en $n(n-1) + a n + b$) ; 3) série télescopique (ex. fraction rationnelle décomposée en éléments simples) ; 4) combinaison linéaire des précédentes."
+    alors: "Identifier l'une des 4 familles que l'on sait calculer : 1) série géométrique ou dérivée 1re/2nde (en ajustant les indices !) ; 2) série exponentielle $\\sum x^n / n! = e^x$ (souvent après décomposition d'un polynôme en $n(n-1) + a n + b$) ; 3) série télescopique (ex. fraction rationnelle décomposée en éléments simples) ; 4) combinaison linéaire des précédentes."
   - id: m-ser-reste
     si: "On demande un équivalent ou un encadrement d'une somme partielle divergente ou d'un reste $R_n = \\sum_{k=n+1}^{+\\infty} u_k$."
     alors: "Écrire $u_k = f(k)$ avec $f$ continue, positive et décroissante, appliquer $\\int_k^{k+1} f(t)\\,dt \\leqslant f(k) \\leqslant \\int_{k-1}^k f(t)\\,dt$, sommer sur $k$ et calculer les primitives."

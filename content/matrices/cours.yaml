@@ -20,7 +20,7 @@ etapes:
       $$\forall i \in \llbracket 1, n \rrbracket, \qquad \sum_{j=1}^{p} a_{i,j}\,x_j = b_i,$$
       où les $a_{i,j}$ sont les coefficients et les $b_i$ forment le second membre.
 
-      - Le système est **homogène** lorsque $b_1 = \dots = b_n = 0$. Il admet toujours la solution nulle $(0, \dots, 0)$. De plus, **stabilité** : si $X_1$ et $X_2$ sont deux solutions d'un système homogène et $\lambda, \mu \in \R$, alors $\lambda X_1 + \mu X_2$ est encore solution (cette propriété prépare les sous-espaces vectoriels du second semestre).
+      - Le système est **homogène** lorsque $b_1 = \dots = b_n = 0$. Il admet toujours la solution nulle $(0, \dots, 0)$. De plus, **stabilité** : si $X_1$ et $X_2$ sont deux solutions d'un système homogène et $\lambda, \mu \in \R$, alors $\lambda X_1 + \mu X_2$ est encore solution (cette propriété prépare les sous-espaces vectoriels).
       - Un système est dit **de Cramer** s'il a autant d'équations que d'inconnues ($n = p$) et admet une **unique** solution.
       - **Opérations élémentaires licites** (méthode du pivot de Gauss) : échanger deux lignes ($L_i \leftrightarrow L_j$), multiplier une ligne par un réel non nul ($L_i \leftarrow \lambda L_i$, $\lambda \neq 0$), ajouter à une ligne un multiple d'une autre ligne ($L_i \leftarrow L_i + \lambda L_j$, $i \neq j$). Elles transforment le système en un système **équivalent** (même ensemble de solutions).
       - **Trois issues possibles** pour tout système linéaire réel : une **solution unique**, **aucune solution** (apparition d'une ligne incompatible $0 = c$ avec $c \neq 0$), ou une **infinité de solutions** (présence d'inconnues secondaires libres, servant de paramètres).

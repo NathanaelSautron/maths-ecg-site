@@ -5,7 +5,6 @@ niveau: C
 ect: vu
 prerequis: [raisonnement]
 programme:
-  annee: 1
   semestres: [1]
   rubriques:
     - "Fonctions polynômes, ensembles R[x] et Rn[x]"
@@ -14,7 +13,7 @@ programme:
     - "Pratique de la division euclidienne sur des exemples"
     - "Trinômes du second degré : discriminant, factorisation et signe"
     - "Somme, produit et signe des racines d'un trinôme"
-    - "Multiplicité d'une racine et formule de Taylor pour les polynômes (complément aux appliquées)"
+    - "Multiplicité d'une racine et formule de Taylor pour les polynômes"
 manuel: []
 objectif:
   savoirFaire:

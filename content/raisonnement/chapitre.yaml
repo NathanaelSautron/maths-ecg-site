@@ -5,7 +5,6 @@ niveau: C
 ect: vu
 prerequis: []
 programme:
-  annee: 1
   semestres: [1]
   rubriques:
     - "Logique : connecteurs et/ou, quantificateurs ∀ et ∃, négation"
@@ -14,7 +13,7 @@ programme:
     - "Notations ∑ et ∏, formules des sommes des entiers et des carrés, télescopage, sommes doubles finies"
     - "Ensembles, parties P(E), opérations (∪, ∩, complémentaire), lois de De Morgan, produit cartésien ℝⁿ"
     - "Applications : composition, injection, surjection, bijection, application réciproque"
-    - "Récurrences double et forte, coefficients binomiaux et formule du binôme (complément aux appliquées)"
+    - "Récurrences double et forte, coefficients binomiaux et formule du binôme"
 manuel: []
 objectif:
   savoirFaire:

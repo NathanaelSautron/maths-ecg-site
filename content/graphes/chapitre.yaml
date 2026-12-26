@@ -3,7 +3,6 @@ titre: Graphes, parcours et plus courts chemins
 ect: nouveau
 prerequis: [matrices, info-python]
 programme:
-  annee: 1
   semestres: [1, 2]
   rubriques:
     - Graphes, matrice d'adjacence, chaînes, connexité, degrés (appliquées, 1re année)

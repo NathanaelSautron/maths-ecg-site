@@ -2,8 +2,6 @@ id: acp-svd-cholesky
 titre: ACP, décomposition en valeurs singulières (SVD) et Cholesky
 prerequis: [theoreme-spectral, vecteurs-gaussiens]
 programme:
-  annee: 2
-  semestres: [4]
   rubriques:
     - "Analyse en composantes principales (ACP) : diagonalisation de Σ, variance expliquée et réduction de dimension"
     - "Décomposition en valeurs singulières (SVD) d'une matrice rectangulaire et approximation de rang k"
