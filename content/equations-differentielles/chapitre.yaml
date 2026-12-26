@@ -1,0 +1,40 @@
+id: equations-differentielles
+titre: Équations différentielles linéaires
+ect: nouveau
+prerequis: [integration, diagonalisation]
+programme:
+  annee: 1
+  semestres: [2, 3]
+  rubriques:
+    - Équations différentielles linéaires à coefficients constants (appliquées, 1re année)
+    - Systèmes différentiels linéaires à coefficients constants (appliquées, 2e année)
+    - Trajectoires, équilibre et stabilité
+    - Coefficients variables et racines complexes (compléments au-delà du programme)
+manuel: []
+objectif:
+  savoirFaire:
+    - Résoudre une équation linéaire d'ordre $1$ avec une condition initiale
+    - Résoudre une équation d'ordre $2$ à coefficients constants grâce à l'équation caractéristique
+    - Résoudre un système $X' = AX$ quand $A$ est diagonalisable
+    - Trouver un équilibre et dire s'il est stable
+finance:
+  titre: Un taux d'intérêt attiré par sa moyenne
+  probleme: |
+    Le taux court vaut aujourd'hui $1\,\%$. On suppose qu'il est attiré par un niveau moyen $b = 3\,\%$, avec une vitesse $a = 0{,}5$ par an :
+    $$r'(t) = a\,(b - r(t)).$$
+    C'est le modèle de Vasicek sans son terme aléatoire.
+    1. Que vaut le taux dans $2$ ans ?
+    2. En combien de temps l'écart à la moyenne est-il divisé par $2$ ?
+    3. Quel est, dans ce modèle, le prix d'un zéro-coupon qui paie $1$ EUR dans $5$ ans ?
+  resolution: |
+    1. L'écart $x = r - b$ vérifie $x' = -ax$, donc $x(t) = x(0)e^{-at}$ et $r(t) = b + (r(0) - b)e^{-at}$. À $2$ ans : $r(2) = 3 - 2e^{-1} \approx 2{,}26\,\%$.
+    2. On cherche $t$ tel que $e^{-at} = \frac12$ : $t = \frac{\ln 2}{a} \approx 1{,}39$ an. C'est la **demi-vie** de l'écart.
+    3. On actualise au taux instantané :
+       $$\int_0^5 r(t)\,\mathrm{d}t = 0{,}03 \times 5 - 0{,}02 \times \frac{1 - e^{-2{,}5}}{0{,}5} \approx 0{,}1133,$$
+       donc $P(5) = e^{-0{,}1133} \approx 0{,}893$ EUR.
+
+    **Limite** : ici, l'avenir est connu avec certitude. Le vrai modèle de Vasicek ajoute un mouvement brownien (chapitre 7.5). De plus, la moyenne estimée sur le passé (probabilité **historique**) diffère en général de celle qui sert à calculer des prix (probabilité **risque-neutre**).
+visualisations:
+  - id: portrait-phase
+    titre: "Trajectoires d'un système : le signe des valeurs propres décide"
+    description: "Choisis les deux valeurs propres. Les droites en pointillés sont les directions propres. Observe si les trajectoires rejoignent l'équilibre, au centre."

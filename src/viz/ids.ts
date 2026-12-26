@@ -44,5 +44,6 @@ export const VIZ_IDS = [
   'jensen-convexite',
   'sommes-riemann',
   'integrale-riemann',
+  'portrait-phase',
 ] as const;
 export type VizId = (typeof VIZ_IDS)[number];

@@ -1,0 +1,51 @@
+flashcards:
+  - id: fc-ed-homogene
+    type: formule
+    recto: Solutions de $y' + ay = 0$ ($a \in \R$) ?
+    verso: |
+      $t \mapsto Ce^{-at}$, avec $C \in \R$.
+  - id: fc-ed-structure
+    type: methode
+    recto: Structure des solutions d'une équation différentielle linéaire ?
+    verso: |
+      Une solution particulière de l'équation complète, plus toutes les solutions de l'équation homogène. La condition initiale se place à la fin.
+  - id: fc-ed-variation
+    type: methode
+    recto: Principe de la variation de la constante pour $y' + ay = b(t)$ ?
+    verso: |
+      Chercher $y_p(t) = C(t)e^{-at}$. On obtient $C'(t) = b(t)e^{at}$, puis une primitive.
+  - id: fc-ed-caract
+    type: formule
+    recto: Solutions de $y'' + ay' + by = 0$ quand $\Delta > 0$, et quand $\Delta = 0$ ?
+    verso: |
+      $\Delta > 0$ : $\lambda e^{r_1t} + \mu e^{r_2t}$. $\Delta = 0$ : $(\lambda + \mu t)e^{r_0t}$.
+  - id: fc-ed-cauchy
+    type: definition
+    recto: Qu'est-ce qu'un problème de Cauchy ?
+    verso: |
+      Une équation différentielle avec ses conditions initiales : $y(t_0)$ à l'ordre $1$, $y(t_0)$ et $y'(t_0)$ à l'ordre $2$, $X(t_0)$ pour un système. Dans le cas linéaire à coefficients constants, la solution existe et est unique.
+  - id: fc-ed-systeme
+    type: formule
+    recto: Solutions de $X' = AX$ quand $A$ est diagonalisable ?
+    verso: |
+      $X(t) = \sum_i \alpha_ie^{\lambda_it}V_i$, où $(V_i)$ est une base de vecteurs propres associés aux $\lambda_i$.
+  - id: fc-ed-equilibre
+    type: definition
+    recto: Équilibre de $X' = AX + B$ ?
+    verso: |
+      Solution constante $X^*$ : $AX^* + B = 0$. L'écart $Z = X - X^*$ vérifie $Z' = AZ$.
+  - id: fc-ed-stabilite
+    type: hypotheses
+    recto: Quand toutes les trajectoires de $X' = AX$ tendent-elles vers $0$ ($A$ diagonalisable sur $\R$) ?
+    verso: |
+      Si et seulement si toutes les valeurs propres sont **strictement négatives**.
+  - id: fc-ed-vasicek
+    type: formule
+    recto: Solution de $r' = a(b - r)$ et demi-vie de l'écart ($a > 0$) ?
+    verso: |
+      $r(t) = b + (r(0) - b)e^{-at}$. L'écart est divisé par $2$ tous les $\frac{\ln 2}{a}$.
+  - id: fc-ed-euler
+    type: methode
+    recto: Méthode d'Euler pour $y' = F(y)$ (hors programme ECG) ?
+    verso: |
+      $y_{k+1} = y_k + h\,F(y_k)$, où $h$ est le pas de temps. Sur un horizon fixé et pour $F$ régulière, l'erreur est de l'ordre de $h$.

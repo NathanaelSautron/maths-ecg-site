@@ -1,0 +1,156 @@
+exercices:
+  - id: ex-ed-gammes
+    palier: 1
+    minutes: 15
+    titre: Trois résolutions directes
+    enonce: |
+      Résoudre sur $\R$ les problèmes suivants.
+      1. $y' + 2y = 6$, avec $y(0) = 1$.
+      2. $y' + y = e^{-t}$, avec $y(0) = 1$. On pourra chercher une solution particulière de la forme $t \mapsto kte^{-t}$.
+      3. $y'' - 5y' + 6y = 0$, avec $y(0) = 1$ et $y'(0) = 0$.
+    indices:
+      - |
+        Pour la première, la solution particulière est constante.
+      - |
+        Dérive $kte^{-t}$, reporte dans l'équation et identifie $k$.
+      - |
+        $r^2 - 5r + 6 = (r - 2)(r - 3)$.
+    correction: |
+      1. Les solutions homogènes sont $t \mapsto Ce^{-2t}$. La constante $3$ est solution particulière. Donc $y(t) = 3 + Ce^{-2t}$, et $y(0) = 1$ donne $C = -2$ : $y(t) = 3 - 2e^{-2t}$.
+      2. Solutions homogènes : $Ce^{-t}$. Pour $y_p(t) = kte^{-t}$, $y_p'(t) + y_p(t) = k(1 - t)e^{-t} + kte^{-t} = ke^{-t}$, donc $k = 1$. Ainsi $y(t) = (t + C)e^{-t}$ et $y(0) = 1$ donne $C = 1$ : $y(t) = (t + 1)e^{-t}$.
+      3. L'équation caractéristique a pour racines $2$ et $3$ : $y(t) = \lambda e^{2t} + \mu e^{3t}$. Les conditions donnent $\lambda + \mu = 1$ et $2\lambda + 3\mu = 0$, soit $\mu = -2$ et $\lambda = 3$ : $y(t) = 3e^{2t} - 2e^{3t}$.
+    bareme:
+      - critere: Première équation, avec condition initiale
+        points: 3
+      - critere: Solution particulière et solution de la deuxième équation
+        points: 3.5
+      - critere: Équation caractéristique et constantes de la troisième
+        points: 3.5
+    etapes: [ordre-un, ordre-deux]
+
+  - id: ex-ed-retraite
+    palier: 2
+    minutes: 22
+    titre: Combien retirer chaque année de son capital ?
+    enonce: |
+      Une personne place un capital $K_0 > 0$ au taux continu $r > 0$ et retire $c > 0$ par an, en continu. Tant que le capital est positif, il vérifie $K'(t) = rK(t) - c$.
+      1. Résoudre cette équation avec $K(0) = K_0$.
+      2. Discuter le sens de variation de $K$ selon le signe de $K_0 - \frac cr$. L'équilibre est-il stable ?
+      3. On suppose $c > rK_0$. À quelle date $T$ le capital est-il épuisé ?
+      4. On fixe maintenant l'horizon $T > 0$. Montrer que le retrait qui épuise le capital exactement à la date $T$ est $c = \frac{rK_0}{1 - e^{-rT}}$. Calculer $c$ pour $K_0 = 500$ (milliers d'euros), $r = 4\,\%$ et $T = 25$ ans.
+      5. Retrouver ce résultat en écrivant que $K_0$ est la valeur actuelle des retraits. Quelle est la limite principale de ce calcul ?
+    indices:
+      - |
+        La solution constante est $\frac cr$.
+      - |
+        Résous $K(T) = 0$. Le logarithme existe car $c > rK_0$.
+      - |
+        La valeur actuelle d'un flux continu $c$ pendant $T$ années est $\int_0^T ce^{-rt}\,\mathrm{d}t$.
+    correction: |
+      1. $K = \frac cr$ est une solution constante, et les solutions homogènes sont $Ce^{rt}$. Avec $K(0) = K_0$ : $K(t) = \frac cr + \left(K_0 - \frac cr\right)e^{rt}$.
+      2. $K'(t) = r\left(K_0 - \frac cr\right)e^{rt}$ a le signe de $K_0 - \frac cr$. Si $K_0 > \frac cr$, le capital croît. Si $K_0 = \frac cr$, il est constant : on ne retire que les intérêts. Si $K_0 < \frac cr$, il décroît jusqu'à la ruine. L'écart à l'équilibre est multiplié par $e^{rt}$ avec $r > 0$ : l'équilibre est **instable**.
+      3. $K(T) = 0 \iff e^{rT} = \frac{c/r}{c/r - K_0} = \frac{c}{c - rK_0}$. Comme $c > rK_0 > 0$, ce quotient est supérieur à $1$ et
+         $$T = \frac1r\ln\left(\frac{c}{c - rK_0}\right) > 0.$$
+      4. $K(T) = 0 \iff \frac cr\left(e^{rT} - 1\right) = K_0e^{rT} \iff c = \frac{rK_0}{1 - e^{-rT}}$. Numériquement, $c = \frac{0{,}04 \times 500}{1 - e^{-1}} = \frac{20}{0{,}63212} \approx 31{,}64$ milliers d'euros par an. C'est bien plus que $rK_0 = 20$, donc le capital décroît.
+      5. $K_0 = \int_0^T ce^{-rt}\,\mathrm{d}t = \frac cr\left(1 - e^{-rT}\right)$ redonne la même formule. Limite principale : le rendement est supposé constant et certain. Avec des rendements aléatoires, de mauvaises années au début, pendant que l'on retire, peuvent provoquer la ruine bien avant $T$. L'inflation et la durée de vie sont aussi incertaines.
+    bareme:
+      - critere: Résolution avec condition initiale
+        points: 2
+      - critere: Discussion et instabilité
+        points: 2.5
+      - critere: Date d'épuisement avec justification du logarithme
+        points: 2
+      - critere: Formule du retrait et application numérique
+        points: 2
+      - critere: Valeur actuelle et limite du modèle
+        points: 1.5
+    etapes: [ordre-un, cauchy-stabilite]
+
+  - id: ex-ed-deux-taux
+    palier: 3
+    minutes: 32
+    titre: Un taux court qui suit une cible mobile
+    origine: type concours
+    enonce: |
+      Le taux court $r$ est attiré par une cible $m$, fixée par la politique monétaire. Cette cible est elle-même attirée par un niveau de long terme $b = 3\,\%$. On note $x = r - b$ et $y = m - b$ les écarts, en points de pourcentage. Le modèle s'écrit
+      $$x'(t) = -x(t) + y(t), \qquad y'(t) = -\tfrac14y(t).$$
+      1. Écrire le système sous la forme $X' = AX$. Montrer que $A$ est diagonalisable et donner une base de vecteurs propres.
+      2. En déduire toutes les solutions. L'équilibre est-il stable ?
+      3. Aujourd'hui, $r(0) = 1\,\%$ et $m(0) = 4\,\%$. Montrer que $x(t) = \frac43e^{-t/4} - \frac{10}{3}e^{-t}$.
+      4. Montrer que le taux court dépasse $3\,\%$ à partir d'une certaine date, que l'on calculera. Déterminer sa valeur maximale.
+      5. Montrer que $x$ est solution d'une équation différentielle linéaire d'ordre $2$ et faire le lien avec les valeurs propres de $A$.
+    indices:
+      - |
+        $A$ est triangulaire : ses valeurs propres se lisent sur la diagonale.
+      - |
+        Cherche un vecteur propre pour $-\frac14$ : $-x + y = -\frac14x$, donc $y = \frac34x$.
+      - |
+        Pour la question 4, factorise par $e^{-t/4}$ dans $x(t)$ puis dans $x'(t)$.
+    correction: |
+      1. $A = \begin{pmatrix} -1 & 1 \\ 0 & -\frac14 \end{pmatrix}$ est triangulaire, de valeurs propres $-1$ et $-\frac14$. Elles sont distinctes en dimension $2$ : $A$ est diagonalisable. Pour $-1$ : $V_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$. Pour $-\frac14$ : $y = \frac34x$, soit $V_2 = \begin{pmatrix} 4 \\ 3 \end{pmatrix}$.
+      2. $X(t) = \alpha e^{-t}V_1 + \beta e^{-t/4}V_2$, c'est-à-dire $x(t) = \alpha e^{-t} + 4\beta e^{-t/4}$ et $y(t) = 3\beta e^{-t/4}$. Les deux valeurs propres sont strictement négatives : toutes les trajectoires tendent vers $0$, donc l'équilibre $r = m = 3\,\%$ est stable.
+      3. $x(0) = -2$ et $y(0) = 1$. Donc $3\beta = 1$, soit $\beta = \frac13$, et $\alpha = -2 - \frac43 = -\frac{10}{3}$. On obtient $x(t) = \frac43e^{-t/4} - \frac{10}{3}e^{-t}$.
+      4. $x(t) = \frac13e^{-t/4}\left(4 - 10e^{-3t/4}\right)$. Donc $x(t) > 0 \iff e^{-3t/4} < \frac25 \iff t > \frac43\ln\frac52 \approx 1{,}22$ an.
+
+         $x'(t) = -\frac13e^{-t/4} + \frac{10}{3}e^{-t} = \frac13e^{-t/4}\left(10e^{-3t/4} - 1\right)$, positif si et seulement si $t \leqslant t^* = \frac43\ln 10 \approx 3{,}07$ ans. $x$ croît donc sur $[0, t^*]$, puis décroît. En $t^*$, $e^{-3t^*/4} = \frac1{10}$, donc $x(t^*) = \frac13e^{-t^*/4}(4 - 1) = e^{-t^*/4} = 10^{-1/3} \approx 0{,}46$. Le taux court atteint au maximum $3{,}46\,\%$ environ, puis revient vers $3\,\%$.
+      5. $x' = -x + y$ est dérivable, car $x$ et $y$ le sont. $y = x' + x$, donc $y' = x'' + x'$. En reportant dans $y' = -\frac14y$ : $x'' + x' = -\frac14(x' + x)$, soit
+         $$x'' + \frac54x' + \frac14x = 0.$$
+         L'équation caractéristique $\lambda^2 + \frac54\lambda + \frac14 = (\lambda + 1)\left(\lambda + \frac14\right) = 0$ a pour racines les valeurs propres de $A$.
+    bareme:
+      - critere: Matrice, diagonalisabilité et vecteurs propres
+        points: 2.5
+      - critere: Solutions générales et stabilité
+        points: 2
+      - critere: Constantes à partir des conditions initiales
+        points: 1.5
+      - critere: Date de dépassement et maximum
+        points: 2.5
+      - critere: Équation d'ordre $2$ et lien avec les valeurs propres
+        points: 1.5
+    etapes: [systemes, cauchy-stabilite, ordre-deux]
+
+  - id: ex-ed-logistique
+    palier: 4
+    minutes: 38
+    titre: Croissance logistique et modèle de Solow
+    origine: type concours
+    enonce: |
+      **Partie A.** Une fintech gagne des clients. Leur nombre $y(t)$, en millions, vérifie $y(0) = y_0$ et
+      $$y'(t) = a\,y(t)\left(1 - \frac{y(t)}{M}\right), \qquad a > 0,\ M > 0,\ 0 < y_0 < M.$$
+      On admet que cette équation a une unique solution sur $\R_+$, et qu'elle est strictement positive.
+      1. On pose $z = \frac1y$. Montrer que $z' = -az + \frac aM$.
+      2. En déduire $y(t) = \dfrac{M}{1 + \left(\frac{M}{y_0} - 1\right)e^{-at}}$, puis la limite de $y$ et son sens de variation.
+      3. On suppose $y_0 < \frac M2$. Montrer, à partir de l'équation, que la courbe de $y$ a un point d'inflexion quand $y = \frac M2$. À quelle date ? Calculer pour $M = 10$, $y_0 = 1$ et $a = 0{,}6$.
+
+      **Partie B.** Dans le modèle de Solow, le capital par tête $k(t) > 0$ vérifie $k' = s\sqrt k - \delta k$, où $s \in {]0, 1[}$ est le taux d'épargne et $\delta > 0$ le taux de dépréciation.
+
+      4. On pose $u = \sqrt k$. Montrer que $u' = \frac s2 - \frac\delta2u$. En déduire la limite $k^*$ de $k$. Dépend-elle de $k(0)$ ?
+      5. La consommation par tête de long terme est $c^* = (1 - s)\sqrt{k^*}$. Quel taux d'épargne la rend maximale ?
+    indices:
+      - |
+        $z' = -\frac{y'}{y^2}$. Remplace $y'$ par son expression.
+      - |
+        Pour l'inflexion, dérive $y' = a\left(y - \frac{y^2}{M}\right)$ : $y'' = a\,y'\left(1 - \frac{2y}{M}\right)$.
+      - |
+        $u' = \frac{k'}{2\sqrt k}$, défini car $k > 0$. L'équation obtenue est linéaire d'ordre $1$ à second membre constant.
+    correction: |
+      1. $y$ est dérivable et ne s'annule pas, donc $z$ est dérivable et
+         $$z' = -\frac{y'}{y^2} = -\frac{a}{y}\left(1 - \frac yM\right) = -az + \frac aM.$$
+      2. La solution constante est $\frac1M$, donc $z(t) = \frac1M + Ce^{-at}$, avec $C = \frac{1}{y_0} - \frac1M > 0$. En multipliant par $M$ : $\frac{M}{y(t)} = 1 + \left(\frac{M}{y_0} - 1\right)e^{-at}$, d'où la formule. Comme $a > 0$, $y(t) \to M$. Le dénominateur est strictement décroissant et positif, donc $y$ est strictement croissante. En particulier, $0 < y(t) < M$.
+      3. $y' = a\left(y - \frac{y^2}{M}\right)$ est dérivable et $y'' = a\,y'\left(1 - \frac{2y}{M}\right)$. Comme $y' > 0$, $y''$ a le signe de $\frac M2 - y$. $y$ est continue, strictement croissante, de $y_0 < \frac M2$ à la limite $M > \frac M2$ : elle prend la valeur $\frac M2$ une seule fois, et $y''$ y change de signe. C'est un point d'inflexion : la croissance est alors la plus rapide.
+
+         $y(t) = \frac M2 \iff \left(\frac{M}{y_0} - 1\right)e^{-at} = 1 \iff t = \frac1a\ln\left(\frac{M}{y_0} - 1\right)$. Ici, $t = \frac{\ln 9}{0{,}6} \approx 3{,}66$ ans.
+      4. $k > 0$, donc $u = \sqrt k$ est dérivable et $u' = \frac{k'}{2\sqrt k} = \frac{s\sqrt k - \delta k}{2\sqrt k} = \frac s2 - \frac\delta2u$. La solution constante est $\frac s\delta$ et $u(t) = \frac s\delta + \left(u(0) - \frac s\delta\right)e^{-\delta t/2} \to \frac s\delta$. Donc $k(t) \to k^* = \frac{s^2}{\delta^2}$, qui ne dépend pas de $k(0)$ : deux pays de mêmes paramètres convergent vers le même niveau.
+      5. $c^* = \frac{(1 - s)s}{\delta}$. La fonction $s \mapsto s(1 - s)$ est maximale sur $]0, 1[$ en $s = \frac12$. C'est la **règle d'or** pour cette fonction de production : au-delà de $\frac12$, épargner davantage augmente encore le capital, mais réduit la consommation de long terme. En dessous, cela augmente les deux.
+    bareme:
+      - critere: Changement de fonction $z = \frac1y$
+        points: 1.5
+      - critere: Solution logistique, limite et variations
+        points: 2.5
+      - critere: Point d'inflexion et date
+        points: 2.5
+      - critere: Changement de fonction et équilibre de Solow
+        points: 2.5
+      - critere: Règle d'or
+        points: 1
+    etapes: [ordre-un, cauchy-stabilite]

@@ -1,0 +1,164 @@
+rappelECT: |
+  **En 5 minutes.** Une équation différentielle a pour inconnue une **fonction**. Tu connais déjà la plus importante : les fonctions qui vérifient $y' = ay$ sont les $t \mapsto Ce^{at}$, avec $C \in \R$. Un capital placé au taux continu $a$ évolue ainsi.
+
+  Les outils à réveiller : calculer une primitive (chapitre 0.5), résoudre $r^2 + br + c = 0$, et diagonaliser une matrice (chapitre 1.4).
+
+  **Périmètre.** Ce chapitre vient du programme de mathématiques **appliquées**. Il est très utile en finance, même s'il ne fait pas partie du cœur des maths approfondies. Les coefficients variables et les racines complexes sont des compléments, comme la méthode d'Euler des codes Python.
+
+etapes:
+  - id: ordre-un
+    titre: Équations linéaires d'ordre 1
+    intuition: |
+      Une équation d'ordre $1$ donne la vitesse d'évolution en fonction de l'état actuel. Toute solution est la somme de deux morceaux : une solution particulière, qui décrit le régime imposé de l'extérieur, et une solution de l'équation sans second membre, qui décrit l'effet du point de départ.
+    exemple: |
+      **Vivre de son capital.** Un capital de $100$ (en milliers d'euros) est placé au taux continu $4\,\%$. On retire $5$ par an, en continu : $K' = 0{,}04K - 5$.
+      - Solution constante : $0 = 0{,}04K - 5$, soit $K = 125$.
+      - Solutions : $K(t) = 125 + Ce^{0{,}04t}$. Avec $K(0) = 100$, $C = -25$.
+      - Le capital est épuisé quand $25e^{0{,}04t} = 125$, soit $t = \frac{\ln 5}{0{,}04} \approx 40{,}2$ ans.
+    enonce: |
+      **Équation $y' + ay = b(t)$**, avec $a \in \R$ et $b$ continue sur un intervalle $I$.
+      1. **Équation homogène** $y' + ay = 0$ : ses solutions sont les $t \mapsto Ce^{-at}$, $C \in \R$.
+      2. **Structure** : si $y_p$ est une solution particulière, les solutions de l'équation complète sont les $t \mapsto y_p(t) + Ce^{-at}$, $C \in \R$.
+      3. **Cas $b$ constante et $a \neq 0$** : $y_p = \frac ba$ est une solution constante.
+      4. **Problème de Cauchy** : pour $t_0 \in I$ et $y_0 \in \R$, il existe une **unique** solution telle que $y(t_0) = y_0$.
+
+      *Preuve du point 1.* Soit $y$ une solution et $z(t) = y(t)e^{at}$. Alors $z'(t) = (y'(t) + ay(t))e^{at} = 0$ sur l'intervalle $I$, donc $z$ est constante. La réciproque est immédiate. $\square$ Le point 2 s'obtient en soustrayant deux solutions, et le point 4 en remarquant que $y(t_0) = y_0$ détermine $C$. Une solution particulière existe toujours : c'est la variation de la constante, car $t \mapsto b(t)e^{at}$ est continue et admet une primitive.
+
+      **Variation de la constante.** On cherche $y_p(t) = C(t)e^{-at}$. En reportant, $C'(t) = b(t)e^{at}$ : il reste à trouver une primitive.
+
+      **Complément (coefficient variable, au-delà du programme d'appliquées).** Si $a$ et $b$ sont continues sur $I$ et si $\mathcal{A}$ est une primitive de $a$, les solutions de $y' + a(t)y = 0$ sont les $t \mapsto Ce^{-\mathcal{A}(t)}$. La variation de la constante fonctionne de la même façon, avec $C'(t) = b(t)e^{\mathcal{A}(t)}$.
+    piege: |
+      Attention au signe : $y' + ay = 0$ donne $e^{-at}$, avec un **moins**. Et la condition initiale se place **à la fin**, sur la solution complète, jamais sur la solution homogène seule.
+    question:
+      id: q-ed-ordre1
+      type: numerique
+      enonce: Soit $y$ la solution de $y' + 2y = 6$ avec $y(0) = 1$. Quelle est la limite de $y(t)$ quand $t \to +\infty$ ?
+      reponse: 3
+      tolerance: 0
+      explication: |
+        $y(t) = 3 - 2e^{-2t} \to 3$, la solution constante.
+
+  - id: ordre-deux
+    titre: Équations linéaires d'ordre 2 à coefficients constants
+    intuition: |
+      On cherche des solutions de la forme $e^{rt}$. L'équation différentielle se transforme alors en une équation du second degré : l'**équation caractéristique**. Ses racines donnent les vitesses d'évolution du phénomène.
+    exemple: |
+      **Résoudre $y'' + 3y' + 2y = 4$ avec $y(0) = 0$ et $y'(0) = 1$.**
+      - Équation caractéristique : $r^2 + 3r + 2 = (r + 1)(r + 2) = 0$, de racines $-1$ et $-2$.
+      - Solution constante : $2y = 4$, soit $y = 2$.
+      - Solutions : $y(t) = 2 + \lambda e^{-t} + \mu e^{-2t}$. Les conditions donnent $\lambda + \mu = -2$ et $-\lambda - 2\mu = 1$, soit $\mu = 1$ et $\lambda = -3$.
+
+      Donc $y(t) = 2 - 3e^{-t} + e^{-2t}$, qui tend vers $2$.
+    enonce: |
+      **Équation $y'' + ay' + by = c(t)$**, avec $a, b \in \R$ et $c$ continue sur un intervalle $I$. L'équation caractéristique est $r^2 + ar + b = 0$, de discriminant $\Delta = a^2 - 4b$.
+
+      **Solutions de l'équation homogène** ($\lambda, \mu \in \R$) :
+      - $\Delta > 0$, racines réelles $r_1 \neq r_2$ : $t \mapsto \lambda e^{r_1t} + \mu e^{r_2t}$ ;
+      - $\Delta = 0$, racine double $r_0$ : $t \mapsto (\lambda + \mu t)e^{r_0t}$ ;
+      - $\Delta < 0$ (complément au-delà du programme, admis), racines $\alpha \pm i\omega$ avec $\omega > 0$ : $t \mapsto e^{\alpha t}(\lambda\cos\omega t + \mu\sin\omega t)$.
+
+      Dans les trois cas, l'ensemble des solutions homogènes est un espace vectoriel de dimension $2$.
+
+      **Solutions de l'équation complète** : une solution particulière plus les solutions homogènes. Si $c$ est constante et $b \neq 0$, $y_p = \frac cb$ convient.
+
+      **Superposition.** Si $y_1$ est solution avec le second membre $c_1$ et $y_2$ avec $c_2$, alors $y_1 + y_2$ est solution avec le second membre $c_1 + c_2$.
+
+      **Problème de Cauchy (admis).** Il existe une unique solution vérifiant $y(t_0) = y_0$ **et** $y'(t_0) = y_1$.
+
+      *Preuve du cas $\Delta \geqslant 0$.* Soit $r_1$ et $r_2$ les racines (éventuellement égales). On a $a = -(r_1 + r_2)$ et $b = r_1r_2$. On pose $z = y' - r_1y$. L'équation homogène équivaut à $z' - r_2z = 0$, donc $z(t) = Ke^{r_2t}$. Il reste l'équation d'ordre $1$ $y' - r_1y = Ke^{r_2t}$, dont une solution particulière est $\frac{K}{r_2 - r_1}e^{r_2t}$ si $r_1 \neq r_2$, et $Kte^{r_1t}$ si $r_1 = r_2$. $\square$
+    piege: |
+      Avec une racine double, ne cherche pas deux exponentielles différentes : la seconde solution est $te^{r_0t}$. Et il faut **deux** conditions initiales pour fixer une solution d'ordre $2$.
+    question:
+      id: q-ed-ordre2
+      type: qcm
+      enonce: Quelles sont les solutions de $y'' - 4y' + 4y = 0$ ?
+      choix:
+        - $t \mapsto \lambda e^{2t} + \mu e^{-2t}$
+        - $t \mapsto \lambda e^{2t}$
+        - $t \mapsto (\lambda + \mu t)e^{2t}$
+        - $t \mapsto \lambda\cos 2t + \mu\sin 2t$
+      reponses: [2]
+      explication: |
+        $r^2 - 4r + 4 = (r - 2)^2$ : racine double $2$.
+
+  - id: systemes
+    titre: Systèmes différentiels et diagonalisation
+    intuition: |
+      Quand plusieurs grandeurs s'influencent, les équations sont mêlées. Diagonaliser la matrice, c'est choisir de nouvelles coordonnées dans lesquelles chaque grandeur évolue **seule**. On résout alors des équations d'ordre $1$ séparées, puis on revient aux grandeurs de départ.
+    exemple: |
+      **Système $x' = -3x + y$, $y' = x - 3y$, avec $x(0) = 3$ et $y(0) = 1$.** La matrice $A = \begin{pmatrix} -3 & 1 \\ 1 & -3 \end{pmatrix}$ a pour valeurs propres $-2$, de vecteur propre $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$, et $-4$, de vecteur propre $\begin{pmatrix} 1 \\ -1 \end{pmatrix}$. Donc
+      $$X(t) = \alpha e^{-2t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + \beta e^{-4t}\begin{pmatrix} 1 \\ -1 \end{pmatrix}.$$
+      En $t = 0$ : $\alpha + \beta = 3$ et $\alpha - \beta = 1$, soit $\alpha = 2$ et $\beta = 1$. Ainsi $x(t) = 2e^{-2t} + e^{-4t}$ et $y(t) = 2e^{-2t} - e^{-4t}$.
+    enonce: |
+      **Théorème.** Soit $A \in \mathcal{M}_n(\R)$ **diagonalisable** sur $\R$, $(V_1, \dots, V_n)$ une base de vecteurs propres et $\lambda_1, \dots, \lambda_n$ les valeurs propres associées. Les solutions de $X' = AX$ sur $\R$ sont les fonctions
+      $$X(t) = \alpha_1e^{\lambda_1t}V_1 + \dots + \alpha_ne^{\lambda_nt}V_n, \qquad (\alpha_1, \dots, \alpha_n) \in \R^n.$$
+
+      *Preuve.* On écrit $A = PDP^{-1}$ avec $P$ de colonnes $V_1, \dots, V_n$, et on pose $Y = P^{-1}X$. Comme $P$ est constante, $Y' = P^{-1}X' = P^{-1}AX = DY$. Chaque coordonnée vérifie $y_i' = \lambda_iy_i$, donc $y_i(t) = \alpha_ie^{\lambda_it}$. On revient à $X = PY$. $\square$
+
+      **Condition initiale.** $X(0) = X_0$ équivaut à $\alpha = P^{-1}X_0$ : la solution est unique. En pratique, inutile d'inverser $P$, on résout le petit système.
+
+      **Lien avec l'ordre 2.** En posant $X = \begin{pmatrix} y \\ y' \end{pmatrix}$, l'équation $y'' + ay' + by = 0$ devient $X' = \begin{pmatrix} 0 & 1 \\ -b & -a \end{pmatrix}X$. Le polynôme caractéristique de cette matrice est $r^2 + ar + b$ : c'est l'équation caractéristique.
+    piege: |
+      La méthode demande une matrice diagonalisable. La matrice $\begin{pmatrix} 0 & 1 \\ -4 & 4 \end{pmatrix}$, issue d'une racine double, ne l'est pas : on revient alors à l'équation d'ordre $2$. Et ne confonds pas : pour une **suite** $X_{n+1} = AX_n$, on trouve $\lambda^n$ ; pour une **équation différentielle**, $e^{\lambda t}$.
+    question:
+      id: q-ed-systeme
+      type: qcm
+      enonce: Une matrice $A \in \mathcal{M}_2(\R)$ a pour valeurs propres $-1$ et $2$, de vecteurs propres associés $V_1$ et $V_2$. Quelle est la forme des solutions de $X' = AX$ ?
+      choix:
+        - $\alpha e^{-t}V_1 + \beta e^{2t}V_2$
+        - $\alpha(-1)^tV_1 + \beta 2^tV_2$
+        - $\alpha e^{t}V_1 + \beta e^{-2t}V_2$
+        - $(\alpha + \beta t)e^{-t}V_1$
+      reponses: [0]
+      explication: |
+        Deux valeurs propres distinctes en dimension $2$ : $A$ est diagonalisable, et chaque direction propre évolue en $e^{\lambda t}$.
+
+  - id: cauchy-stabilite
+    titre: Équilibre, stabilité et trajectoires
+    viz: portrait-phase
+    intuition: |
+      Un équilibre est un état qui ne bouge plus. La vraie question est : si on s'en écarte un peu, y revient-on ? Une bille au fond d'un bol y revient, une bille au sommet d'une colline s'en éloigne. Le signe des valeurs propres fait la différence.
+    exemple: |
+      - $r' = 0{,}5\,(0{,}03 - r)$ : l'équilibre est $3\,\%$, et l'écart évolue en $e^{-0{,}5t}$. L'équilibre est **stable**.
+      - $K' = 0{,}04K - 5$ : l'équilibre est $125$, mais l'écart évolue en $e^{0{,}04t}$. Avec $124$ de capital, on finit ruiné ; avec $126$, le capital augmente sans fin. L'équilibre est **instable**.
+    enonce: |
+      **Équilibre.** Un équilibre de $X' = AX + B$ (avec $A$ et $B$ constantes) est une solution constante $X^*$, donc une solution de $AX^* + B = 0$. Si $A$ est inversible, il est unique : $X^* = -A^{-1}B$.
+
+      L'écart $Z = X - X^*$ vérifie $Z' = AZ$ : on se ramène toujours au système homogène.
+
+      **Vocabulaire.** Dans ce chapitre, un équilibre est dit **stable** si toutes les trajectoires tendent vers lui (on dit aussi *asymptotiquement stable*). Il est dit **instable** si certaines trajectoires, parties aussi près que l'on veut, s'en éloignent sans limite. Quand la plus grande valeur propre est nulle, il n'est ni l'un ni l'autre : certaines trajectoires restent simplement à distance.
+
+      **Convergence.** Si $A$ est diagonalisable sur $\R$ :
+      - toutes les trajectoires de $Z' = AZ$ tendent vers $0$ **si et seulement si** toutes les valeurs propres de $A$ sont **strictement négatives** ;
+      - si une valeur propre est strictement positive, certaines trajectoires s'éloignent à l'infini, même en partant tout près de $0$.
+
+      *Preuve.* $Z(t) = \sum_i \alpha_ie^{\lambda_it}V_i$. Si tous les $\lambda_i < 0$, chaque terme tend vers $0$. Si un $\lambda_i \geqslant 0$, la trajectoire $e^{\lambda_it}V_i$ ne tend pas vers $0$, et elle est non bornée si $\lambda_i > 0$. $\square$
+
+      **Trajectoires.** Par unicité de la solution du problème de Cauchy (admise en général), deux trajectoires d'un même système $X' = AX + B$, avec $A$ et $B$ constantes, sont confondues ou disjointes. Si une trajectoire converge, sa limite est un équilibre (admis).
+    piege: |
+      Un équilibre peut exister sans être atteint. Si les valeurs propres sont de signes contraires (**point selle**), certaines trajectoires s'approchent d'abord de l'équilibre avant de s'en éloigner. Observer un rapprochement ne prouve donc pas la stabilité.
+    question:
+      id: q-ed-stable
+      type: vraifaux
+      enonce: "Si $A$ est diagonalisable de valeurs propres $-3$ et $0$, alors toutes les solutions de $X' = AX$ tendent vers $0$."
+      reponse: false
+      explication: |
+        Faux. Le long du vecteur propre associé à $0$, la solution est constante et non nulle. Il faut des valeurs propres **strictement** négatives.
+
+methodes:
+  - id: m-ed-ordre1
+    si: Tu dois résoudre une équation linéaire d'ordre $1$ avec une condition initiale.
+    alors: |
+      1) Solutions homogènes $Ce^{-at}$. 2) Solution particulière : constante si le second membre l'est, sinon une forme proche du second membre ou la variation de la constante. 3) Somme des deux. 4) Condition initiale. 5) Vérifie en dérivant.
+  - id: m-ed-ordre2
+    si: Tu dois résoudre $y'' + ay' + by = c$.
+    alors: |
+      1) Racines de $r^2 + ar + b = 0$. 2) Forme des solutions homogènes selon $\Delta$. 3) Solution particulière $\frac cb$ si $b \neq 0$. 4) Les **deux** conditions initiales donnent $\lambda$ et $\mu$.
+  - id: m-ed-systeme
+    si: Tu dois résoudre un système $X' = AX + B$, avec $A$ diagonalisable.
+    alors: |
+      1) Équilibre $X^*$, solution de $AX^* + B = 0$ (il existe toujours si $A$ est inversible). 2) Valeurs propres et vecteurs propres de $A$. 3) $X(t) = X^* + \sum \alpha_ie^{\lambda_it}V_i$. 4) Condition initiale. 5) Signe des valeurs propres pour la stabilité.
+  - id: m-ed-changement
+    si: L'équation n'est pas linéaire, mais l'énoncé donne un changement de fonction.
+    alors: |
+      Exprime $z'$ en fonction de $y$ et $y'$, puis remplace $y'$ grâce à l'équation. Tu dois obtenir une équation linéaire en $z$. Résous-la, puis reviens à $y$ en vérifiant que l'opération est possible (dénominateur non nul, signe).

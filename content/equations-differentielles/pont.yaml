@@ -1,0 +1,16 @@
+pont:
+  titre: De la croissance certaine aux modèles de taux
+  sections:
+    - titre: "Taux continu et capitalisation"
+      contenu: |
+        Un placement capitalisé $n$ fois par an au taux annuel $r$ vaut $\left(1 + \frac rn\right)^n$ au bout d'un an. Quand $n \to +\infty$, on obtient $e^r$, la solution de $y' = ry$ avec $y(0) = 1$, prise en $1$. À $5\,\%$, la capitalisation annuelle donne $1{,}05$ et la capitalisation continue $1{,}0513$.
+    - titre: "Du retour à la moyenne à Vasicek"
+      contenu: |
+        Le modèle de Vasicek s'écrit $\mathrm{d}r_t = a(b - r_t)\,\mathrm{d}t + \sigma\,\mathrm{d}W_t$. En prenant l'espérance, on retrouve exactement l'équation du chapitre : $\E(r_t) = b + (r_0 - b)e^{-at}$. La partie aléatoire ne disparaît pas pour autant du prix d'une obligation, car $\E\left(e^{-\int r}\right) \neq e^{-\E\left(\int r\right)}$ en général (inégalité de Jensen, chapitre 0.4). Passer de la probabilité **historique** à la probabilité **risque-neutre** change la moyenne $b$, et aussi la vitesse $a$ si la prime de risque dépend du taux.
+    - titre: "Temps discret et temps continu"
+      contenu: |
+        En temps discret, $X_{n+1} = AX_n$ converge vers $0$ quand toutes les valeurs propres vérifient $|\lambda| < 1$ (pour $A$ diagonalisable). En temps continu, $X' = AX$ demande $\lambda < 0$. Ce n'est pas la même condition : l'une porte sur $\lambda^n$, l'autre sur $e^{\lambda t}$.
+    - titre: Descente de gradient et stabilité numérique
+      horsProgramme: true
+      contenu: |
+        La descente de gradient $x_{k+1} = x_k - h\nabla f(x_k)$ est la méthode d'Euler appliquée à $x' = -\nabla f(x)$. Avec un pas trop grand, Euler peut diverger même si l'équation exacte est stable. Pour $y' = -ay$ avec $a > 0$, il faut $|1 - ha| < 1$, soit $h < \frac2a$. C'est le même phénomène qu'un taux d'apprentissage trop élevé en apprentissage automatique.

@@ -1,0 +1,160 @@
+entree:
+  - id: e-ed-deriv
+    type: qcm
+    enonce: Quelle fonction vérifie $y' = -3y$ et $y(0) = 2$ ?
+    choix:
+      - $t \mapsto 2e^{3t}$
+      - $t \mapsto 2e^{-3t}$
+      - $t \mapsto e^{-3t} + 1$
+      - $t \mapsto 2 - 3t$
+    reponses: [1]
+    explication: |
+      La dérivée de $2e^{-3t}$ est $-6e^{-3t} = -3 \times 2e^{-3t}$, et sa valeur en $0$ est $2$.
+  - id: e-ed-racines
+    type: numerique
+    enonce: Quelle est la plus grande racine de $r^2 - r - 6 = 0$ ?
+    reponse: 3
+    tolerance: 0
+    explication: |
+      $r^2 - r - 6 = (r - 3)(r + 2)$.
+  - id: e-ed-vp
+    type: qcm
+    enonce: Quelles sont les valeurs propres de $\begin{pmatrix} 2 & 5 \\ 0 & -1 \end{pmatrix}$ ?
+    choix:
+      - $2$ et $5$
+      - $5$ et $-1$
+      - $1$ et $-2$
+      - $2$ et $-1$
+    reponses: [3]
+    explication: |
+      La matrice est triangulaire : ses valeurs propres sont ses coefficients diagonaux.
+  - id: e-ed-limite
+    type: numerique
+    enonce: Quelle est la limite de $5 - 3e^{-0{,}2t}$ quand $t \to +\infty$ ?
+    reponse: 5
+    tolerance: 0
+    explication: |
+      $e^{-0{,}2t} \to 0$.
+  - id: e-ed-capital
+    type: numerique
+    enonce: Un capital de $100$ EUR est placé au taux continu de $5\,\%$. Que vaut-il au bout de $10$ ans, en EUR, à $0{,}01$ près ?
+    reponse: 164.87
+    tolerance: 0.011
+    explication: |
+      $100e^{0{,}5} \approx 164{,}87$ EUR.
+
+sortie:
+  - id: s-ed-ordre1
+    etape: ordre-un
+    type: qcm
+    enonce: Quelles sont les solutions de $y' - 3y = 6$ ?
+    choix:
+      - $t \mapsto -2 + Ce^{3t}$
+      - $t \mapsto 2 + Ce^{3t}$
+      - $t \mapsto -2 + Ce^{-3t}$
+      - $t \mapsto 6 + Ce^{3t}$
+    reponses: [0]
+    explication: |
+      Solution constante : $-3y = 6$, soit $-2$. Solutions homogènes : $Ce^{3t}$.
+  - id: s-ed-demivie
+    etape: ordre-un
+    type: numerique
+    enonce: Un taux vérifie $r' = 0{,}2\,(b - r)$. En combien d'années l'écart à $b$ est-il divisé par $2$ ? (À $0{,}01$ près.)
+    reponse: 3.47
+    tolerance: 0.011
+    explication: |
+      $\frac{\ln 2}{0{,}2} \approx 3{,}466$ ans.
+  - id: s-ed-variation
+    etape: ordre-un
+    type: numerique
+    enonce: Soit $y$ la solution de $y' + y = 2t$ avec $y(0) = 0$. Que vaut $y(1)$, à $0{,}001$ près ? (On cherchera une solution particulière affine.)
+    reponse: 0.7358
+    tolerance: 0.001
+    explication: |
+      $y_p(t) = 2t - 2$ convient, donc $y(t) = 2t - 2 + 2e^{-t}$ et $y(1) = 2e^{-1} \approx 0{,}736$.
+  - id: s-ed-double
+    etape: ordre-deux
+    type: qcm
+    enonce: Quelles sont les solutions de $y'' + 6y' + 9y = 0$ ?
+    choix:
+      - $t \mapsto \lambda e^{3t} + \mu e^{-3t}$
+      - $t \mapsto \lambda e^{-3t}$
+      - $t \mapsto (\lambda + \mu t)e^{3t}$
+      - $t \mapsto (\lambda + \mu t)e^{-3t}$
+    reponses: [3]
+    explication: |
+      $r^2 + 6r + 9 = (r + 3)^2$ : racine double $-3$.
+  - id: s-ed-cauchy2
+    etape: ordre-deux
+    type: numerique
+    enonce: Soit $y$ la solution de $y'' - y = 0$ avec $y(0) = 2$ et $y'(0) = 0$. Que vaut $y(\ln 2)$ ?
+    reponse: 2.5
+    tolerance: 0.001
+    explication: |
+      $y(t) = e^t + e^{-t}$, donc $y(\ln 2) = 2 + \frac12 = 2{,}5$.
+  - id: s-ed-particuliere
+    etape: ordre-deux
+    type: numerique
+    enonce: Quelle est la solution constante de $y'' + 2y' + 4y = 10$ ?
+    reponse: 2.5
+    tolerance: 0
+    explication: |
+      $4y = 10$, donc $y = 2{,}5$.
+  - id: s-ed-systeme
+    etape: systemes
+    type: qcm
+    enonce: Soit $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Quelle fonction est solution de $X' = AX$ ?
+    choix:
+      - $t \mapsto e^{-t}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$
+      - $t \mapsto e^{t}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$
+      - $t \mapsto e^{-t}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$
+      - $t \mapsto \begin{pmatrix} e^t \\ e^{-t} \end{pmatrix}$
+    reponses: [2]
+    explication: |
+      $\begin{pmatrix} 1 \\ -1 \end{pmatrix}$ est vecteur propre de $A$ pour la valeur propre $-1$.
+  - id: s-ed-passage
+    etape: systemes
+    type: vraifaux
+    enonce: L'équation $y'' + 3y' + 2y = 0$ équivaut au système $X' = \begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix}X$ avec $X = \begin{pmatrix} y \\ y' \end{pmatrix}$.
+    reponse: true
+    explication: |
+      Vrai : la première ligne dit $(y)' = y'$, la seconde $y'' = -2y - 3y'$.
+  - id: s-ed-equilibre
+    etape: cauchy-stabilite
+    type: numerique
+    enonce: Quel est l'équilibre de $p' = -0{,}4p + 12$ ?
+    reponse: 30
+    tolerance: 0
+    explication: |
+      $0{,}4p = 12$, donc $p = 30$.
+  - id: s-ed-stabilite
+    etape: cauchy-stabilite
+    type: qcm
+    enonce: $A$ est diagonalisable, de valeurs propres $-0{,}5$ et $0{,}1$. Que peut-on dire de l'équilibre $0$ de $X' = AX$ ?
+    choix:
+      - Il est stable, car la valeur propre négative est la plus grande en valeur absolue
+      - Il est instable, car une valeur propre est strictement positive
+      - Il est stable si $X(0)$ est assez petit
+      - On ne peut rien dire sans connaître $A$
+    reponses: [1]
+    explication: |
+      Le long du vecteur propre associé à $0{,}1$, la solution croît en $e^{0{,}1t}$, même en partant tout près de $0$.
+  - id: s-ed-capital
+    etape: cauchy-stabilite
+    type: vraifaux
+    enonce: Un capital placé au taux continu de $5\,\%$, dont on retire $10$ par an en continu, augmente si et seulement s'il vaut plus de $200$ au départ.
+    reponse: true
+    explication: |
+      Vrai : $K' = 0{,}05K - 10 > 0 \iff K > 200$, et l'écart à $200$ garde son signe.
+  - id: s-ed-discret
+    etape: systemes
+    type: qcm
+    enonce: $A$ est diagonalisable, de valeurs propres $0{,}5$ et $0{,}8$. Quelle affirmation est vraie ?
+    choix:
+      - La suite $X_{n+1} = AX_n$ tend vers $0$, et les solutions de $X' = AX$ aussi
+      - Ni l'une ni les autres ne tendent vers $0$ en général
+      - Les solutions de $X' = AX$ tendent vers $0$, mais pas la suite en général
+      - La suite tend vers $0$, mais les solutions non nulles de $X' = AX$ ne tendent pas vers $0$
+    reponses: [3]
+    explication: |
+      $0{,}8^n \to 0$, mais $e^{0{,}8t} \to +\infty$. En temps discret, on compare $|\lambda|$ à $1$ ; en temps continu, on regarde le signe de $\lambda$.

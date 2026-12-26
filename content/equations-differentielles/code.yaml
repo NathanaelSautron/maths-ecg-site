@@ -1,0 +1,194 @@
+code:
+  - id: py-ed-euler
+    langage: python
+    titre: Méthode d'Euler sur le retour à la moyenne
+    consigne: |
+      **Hors programme ECG** : la discrétisation d'une équation différentielle n'est pas exigible. La méthode d'Euler avance pas à pas en suivant la tangente : $r_{k+1} = r_k + h\,r'(t_k)$. Complète la boucle pour $r' = a(b - r)$, puis compare avec la solution exacte.
+    code: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      a, b, r0 = 0.5, 0.03, 0.01
+
+      def euler(T, n):
+          h = T / n
+          r = np.zeros(n + 1)
+          r[0] = r0
+          for k in range(n):
+              # À COMPLÉTER
+              r[k + 1] = r[k]
+          return r
+
+      def exacte(t):
+          return b + (r0 - b) * np.exp(-a * t)
+
+      t = np.linspace(0, 10, 21)
+      plt.plot(t, 100 * exacte(t), label="exacte")
+      plt.plot(t, 100 * euler(10, 20), "o", label="Euler, pas 0,5")
+      plt.xlabel("Années")
+      plt.ylabel("Taux (%)")
+      plt.legend()
+      plt.show()
+      for n in [10, 20, 40, 80]:
+          print(n, "pas, erreur à 2 ans :", euler(2, n)[n] - exacte(2))
+    solution: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      a, b, r0 = 0.5, 0.03, 0.01
+
+      def euler(T, n):
+          h = T / n
+          r = np.zeros(n + 1)
+          r[0] = r0
+          for k in range(n):
+              r[k + 1] = r[k] + h * a * (b - r[k])
+          return r
+
+      def exacte(t):
+          return b + (r0 - b) * np.exp(-a * t)
+
+      t = np.linspace(0, 10, 21)
+      plt.plot(t, 100 * exacte(t), label="exacte")
+      plt.plot(t, 100 * euler(10, 20), "o", label="Euler, pas 0,5")
+      plt.xlabel("Années")
+      plt.ylabel("Taux (%)")
+      plt.legend()
+      plt.show()
+      for n in [10, 20, 40, 80]:
+          print(n, "pas, erreur à 2 ans :", euler(2, n)[n] - exacte(2))
+    test: |
+      assert abs(exacte(2) - 0.0226424) < 1e-6
+      assert abs(euler(2, 2000)[2000] - exacte(2)) < 1e-5
+      e1 = euler(2, 40)[40] - exacte(2)
+      e2 = euler(2, 80)[80] - exacte(2)
+      assert 1.8 < e1 / e2 < 2.2, "l'erreur d'Euler est divisée par 2 environ quand n double"
+
+  - id: py-ed-systeme
+    langage: python
+    titre: Résoudre un système par diagonalisation
+    consigne: |
+      Complète `solution(A, X0, t)` : `al.eig(A)` renvoie les valeurs propres `L` et la matrice `P` des vecteurs propres. On calcule les coefficients $\alpha = P^{-1}X_0$, puis $X(t) = \sum_i \alpha_ie^{\lambda_it}V_i$, c'est-à-dire $P$ fois le vecteur des $\alpha_ie^{\lambda_it}$. On l'applique au modèle à deux taux. (Si l'ordinateur renvoie des nombres complexes de partie imaginaire nulle, `np.real` garde la partie réelle.)
+    code: |
+      import numpy as np
+      import numpy.linalg as al
+      import matplotlib.pyplot as plt
+
+      A = np.array([[-1, 1], [0, -0.25]])
+      X0 = np.array([-2, 1])
+
+      def solution(A, X0, t):
+          L, P = al.eig(A)
+          alpha = al.solve(P, X0)
+          # À COMPLÉTER
+          return X0
+
+      T = np.linspace(0, 15, 151)
+      r = np.zeros(151)
+      m = np.zeros(151)
+      for k in range(151):
+          X = solution(A, X0, T[k])
+          r[k] = 3 + X[0]
+          m[k] = 3 + X[1]
+      plt.plot(T, r, label="taux court")
+      plt.plot(T, m, label="cible")
+      plt.xlabel("Années")
+      plt.ylabel("Taux (%)")
+      plt.legend()
+      plt.show()
+      print("Maximum du taux court :", np.max(r), "%")
+    solution: |
+      import numpy as np
+      import numpy.linalg as al
+      import matplotlib.pyplot as plt
+
+      A = np.array([[-1, 1], [0, -0.25]])
+      X0 = np.array([-2, 1])
+
+      def solution(A, X0, t):
+          L, P = al.eig(A)
+          alpha = al.solve(P, X0)
+          return np.real(np.dot(P, alpha * np.exp(L * t)))
+
+      T = np.linspace(0, 15, 151)
+      r = np.zeros(151)
+      m = np.zeros(151)
+      for k in range(151):
+          X = solution(A, X0, T[k])
+          r[k] = 3 + X[0]
+          m[k] = 3 + X[1]
+      plt.plot(T, r, label="taux court")
+      plt.plot(T, m, label="cible")
+      plt.xlabel("Années")
+      plt.ylabel("Taux (%)")
+      plt.legend()
+      plt.show()
+      print("Maximum du taux court :", np.max(r), "%")
+    test: |
+      for t in [0, 1, 3]:
+          X = solution(A, X0, t)
+          assert abs(X[0] - (4 / 3 * np.exp(-t / 4) - 10 / 3 * np.exp(-t))) < 1e-9, "formule de l'exercice"
+          assert abs(X[1] - np.exp(-t / 4)) < 1e-9
+      assert abs(np.max(r) - (3 + 10**(-1 / 3))) < 1e-3
+
+  - id: py-ed-solow
+    langage: python
+    titre: Convergence dans le modèle de Solow
+    consigne: |
+      **Hors programme ECG** (discrétisation). Complète `solow(k0, s, T, n)` : méthode d'Euler pour $k' = s\sqrt k - \delta k$. On part de trois capitaux initiaux différents. Le programme trace les trajectoires et les compare au niveau d'équilibre $\left(\frac s\delta\right)^2$.
+    code: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      delta = 0.1
+
+      def solow(k0, s, T, n):
+          h = T / n
+          k = np.zeros(n + 1)
+          k[0] = k0
+          for i in range(n):
+              # À COMPLÉTER
+              k[i + 1] = k[i]
+          return k
+
+      s = 0.3
+      t = np.linspace(0, 100, 1001)
+      for k0 in [1, 5, 20]:
+          k = solow(k0, s, 100, 1000)
+          plt.plot(t, k, label="k(0) = " + str(k0))
+          print("k(0) =", k0, " -> k(100) =", k[1000])
+      plt.xlabel("Temps")
+      plt.ylabel("Capital par tête")
+      plt.legend()
+      plt.show()
+      print("Équilibre :", (s / delta)**2)
+    solution: |
+      import numpy as np
+      import matplotlib.pyplot as plt
+
+      delta = 0.1
+
+      def solow(k0, s, T, n):
+          h = T / n
+          k = np.zeros(n + 1)
+          k[0] = k0
+          for i in range(n):
+              k[i + 1] = k[i] + h * (s * np.sqrt(k[i]) - delta * k[i])
+          return k
+
+      s = 0.3
+      t = np.linspace(0, 100, 1001)
+      for k0 in [1, 5, 20]:
+          k = solow(k0, s, 100, 1000)
+          plt.plot(t, k, label="k(0) = " + str(k0))
+          print("k(0) =", k0, " -> k(100) =", k[1000])
+      plt.xlabel("Temps")
+      plt.ylabel("Capital par tête")
+      plt.legend()
+      plt.show()
+      print("Équilibre :", (s / delta)**2)
+    test: |
+      for k0 in [1, 5, 20]:
+          u = 3 + (np.sqrt(k0) - 3) * np.exp(-0.05 * 10)
+          assert abs(solow(k0, 0.3, 10, 1000)[1000] - u**2) < 0.01, "solution exacte de l'exercice"
+          assert abs(solow(k0, 0.3, 200, 2000)[2000] - 9) < 0.01, "équilibre égal à 9"

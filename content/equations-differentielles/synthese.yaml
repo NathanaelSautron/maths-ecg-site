@@ -1,0 +1,22 @@
+resume: "Solution générale = solution particulière + solutions homogènes. Pour un système, on diagonalise. Le signe des valeurs propres dit si l'équilibre est stable."
+sections:
+  - titre: Ordre 1
+    statut: demontre
+    contenu: |
+      $y' + ay = b$ avec $a \neq 0$ : $y(t) = \frac ba + Ce^{-at}$. Pour $b(t)$ quelconque : variation de la constante, $C'(t) = b(t)e^{at}$.
+  - titre: Ordre 2
+    statut: simplifie
+    contenu: |
+      Équation caractéristique $r^2 + ar + b = 0$. $\Delta > 0$ : $\lambda e^{r_1t} + \mu e^{r_2t}$. $\Delta = 0$ : $(\lambda + \mu t)e^{r_0t}$. Ces deux cas sont démontrés. Le cas $\Delta < 0$ est un complément admis.
+  - titre: Systèmes
+    statut: demontre
+    contenu: |
+      $A$ diagonalisable : $X(t) = \sum_i \alpha_ie^{\lambda_it}V_i$. Avec un second membre constant $B$, on ajoute l'équilibre $X^*$ tel que $AX^* + B = 0$, s'il existe (toujours si $A$ est inversible).
+  - titre: Stabilité
+    statut: demontre
+    contenu: |
+      $A$ diagonalisable sur $\R$ : retour à l'équilibre depuis tout point de départ $\iff$ toutes les valeurs propres sont strictement négatives.
+  - titre: Modèles
+    statut: demontre
+    contenu: |
+      Retour à la moyenne : $r(t) = b + (r_0 - b)e^{-at}$. Capital avec retraits : $K(t) = \frac cr + \left(K_0 - \frac cr\right)e^{rt}$, équilibre instable.
